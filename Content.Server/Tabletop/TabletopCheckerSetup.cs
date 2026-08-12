@@ -1,25 +1,23 @@
 using JetBrains.Annotations;
 using Robust.Shared.Map;
 using Robust.Shared.Prototypes;
-using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom.Prototype;
 
 namespace Content.Server.Tabletop
 {
     [UsedImplicitly]
     public sealed partial class TabletopCheckerSetup : TabletopSetup
     {
+        [DataField(required: true)]
+        public EntProtoId PrototypePieceWhite;
 
-        [DataField("prototypePieceWhite", customTypeSerializer: typeof(PrototypeIdSerializer<EntityPrototype>))]
-        public string PrototypePieceWhite = default!;
+        [DataField(required: true)]
+        public EntProtoId PrototypeCrownWhite;
 
-        [DataField("prototypeCrownWhite", customTypeSerializer: typeof(PrototypeIdSerializer<EntityPrototype>))]
-        public string PrototypeCrownWhite = default!;
+        [DataField(required: true)]
+        public EntProtoId PrototypePieceBlack;
 
-        [DataField("prototypePieceBlack", customTypeSerializer: typeof(PrototypeIdSerializer<EntityPrototype>))]
-        public string PrototypePieceBlack = default!;
-
-        [DataField("prototypeCrownBlack", customTypeSerializer: typeof(PrototypeIdSerializer<EntityPrototype>))]
-        public string PrototypeCrownBlack = default!;
+        [DataField(required: true)]
+        public EntProtoId PrototypeCrownBlack;
 
         public override void SetupTabletop(TabletopSession session, IEntityManager entityManager)
         {
