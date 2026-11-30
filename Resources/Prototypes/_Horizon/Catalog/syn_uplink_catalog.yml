@@ -110,11 +110,11 @@
   - UplinkAmmo
 
 - type: listing
-  id: UplinkHardsuitExperimentalSyndyRamzi
-  name: uplink-hardsuit-experimental-syndy-ramzi-name
-  description: uplink-hardsuit-experimental-syndy-ramzi-desc
+  id: UplinkHardsuitCybersunRamzi
+  name: uplink-hardsuit-cybersun-ramzi-name
+  description: uplink-hardsuit-cybersun-ramzi-desc
   icon: { sprite: _StarHorizon/Clothing/OuterClothing/Hardsuits/syndicateramzi.rsi, state: icon }
-  productEntity: ClothingOuterExperimentalSyndy
+  productEntity: ClothingOuterHardsuitCybersunRamzi
   discountCategory: veryRareDiscounts
   discountDownTo:
     Telecrystal: 4

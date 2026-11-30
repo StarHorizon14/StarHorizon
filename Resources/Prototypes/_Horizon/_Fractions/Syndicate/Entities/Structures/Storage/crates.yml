@@ -1,0 +1,230 @@
+# SYNDICATE
+#==========================================================================================================
+
+- type: entity
+  parent: [ BaseC3SyndicateContraband, CrateGenericSteel ]
+  id: CrateBaseSyndicate
+  name: ящик синдиката
+  description: Ящик из тёмной стали с красной маркировкой и выбитой на передней части буквой S.
+  components:
+  - type: Icon
+    sprite: _Horizon/_Fractions/Syndicate/Structures/Storage/Crates/syndi_crate.rsi
+  - type: Sprite
+    sprite: _Horizon/_Fractions/Syndicate/Structures/Storage/Crates/syndi_crate.rsi
+
+- type: entity
+  parent: [ BaseC3SyndicateContraband, CrateBaseSecure ]
+  id: CrateSecureSyndicate
+  name: защищённый ящик синдиката
+  suffix: Закрыт
+  description: Армированный ящик с красными полосами. Крышку украшает Трёх-главая Гидра.
+  components:
+  - type: Icon
+    sprite: _Horizon/_Fractions/Syndicate/Structures/Storage/Crates/syndi_secure.rsi
+  - type: Sprite
+    sprite: _Horizon/_Fractions/Syndicate/Structures/Storage/Crates/syndi_secure.rsi
+
+- type: entity
+  parent: [ CrateSecureSyndicate ]
+  id: CrateSecureSyndicateRestricted
+  suffix: Синдикат, Закрыт
+  components:
+    - type: AccessReader
+      access: [["SyndicateAgent"]]
+
+# CYBERSUN
+#=================================================================================================
+
+- type: entity
+  parent: [ BaseC1Contraband, CrateGenericSteel ]
+  id: CrateBaseCybersun
+  name: ящик Киберсан
+  description: Армированный ящик с гравировкой «Cybersun Industries».
+  components:
+  - type: Icon
+    sprite: _Horizon/_Fractions/Syndicate/Structures/Storage/Crates/cybersun_crate.rsi
+  - type: Sprite
+    sprite: _Horizon/_Fractions/Syndicate/Structures/Storage/Crates/cybersun_crate.rsi
+
+- type: entity
+  parent: [ BaseC1Contraband, CrateBaseSecure ]
+  id: CrateSecureCybersun
+  name: защищённый ящик Киберсан
+  suffix: Закрыт
+  description: Тяжелый ящик с электронным замком и гравировкой «Cybersun Industries».
+  components:
+  - type: Icon
+    sprite: _Horizon/_Fractions/Syndicate/Structures/Storage/Crates/cybersun_secure.rsi
+  - type: Sprite
+    sprite: _Horizon/_Fractions/Syndicate/Structures/Storage/Crates/cybersun_secure.rsi
+
+- type: entity
+  parent: [ CrateSecureCybersun ]
+  id: CrateSecureCybersunRestricted
+  suffix: Синдикат, Закрыт
+  components:
+    - type: AccessReader
+      access: [["SyndicateAgent"]]
+
+# INTERDYNE
+#=======================================================================================================================
+
+- type: entity
+  parent: [ BaseC1Contraband, CrateGenericSteel ]
+  id: CrateBaseInterdyne
+  name: холодильник Интердайн
+  description: Промышленный холодильник «Interdyne Pharmaceuticals». Вы можете поместиться туда целиком и по частям.
+  components:
+  - type: Icon
+    sprite: _Horizon/_Fractions/Syndicate/Structures/Storage/Crates/interdyne_crate.rsi
+  - type: Sprite
+    sprite: _Horizon/_Fractions/Syndicate/Structures/Storage/Crates/interdyne_crate.rsi
+  - type: AntiRottingContainer
+  - type: ExplosionResistance
+    damageCoefficient: 0.5
+  - type: Paintable
+    group: null
+
+- type: entity
+  parent: [ BaseC1Contraband, CrateBaseSecure ]
+  id: CrateSecureInterdyne
+  name: защищённый ящик Интердайн
+  suffix: Закрыт
+  description: Надёжно запертый ящик «Interdyne Pharmaceuticals». Никто не знает, что внутри — а лучше и не проверять.
+  components:
+  - type: Icon
+    sprite: _Horizon/_Fractions/Syndicate/Structures/Storage/Crates/interdyne_secure.rsi
+  - type: Sprite
+    sprite: _Horizon/_Fractions/Syndicate/Structures/Storage/Crates/interdyne_secure.rsi
+
+- type: entity
+  parent: [ CrateSecureInterdyne ]
+  id: CrateSecureInterdyneRestricted
+  suffix: Синдикат, Закрыт
+  components:
+    - type: AccessReader
+      access: [["SyndicateAgent"]]
+
+# MARAUDERS
+#==============================================================================================================================
+
+- type: entity
+  parent: [ BaseC3Contraband, CrateGenericSteel ]
+  id: CrateBaseGXM
+  name: кроваво-красный ящик
+  description: Ящик из тёмной стали с кроваво-красной маркировкой. Несёт на себе около-религиозные текста о «Расплате и воздаянии».
+  components:
+  - type: Icon
+    sprite: _Horizon/_Fractions/Syndicate/Structures/Storage/Crates/gxm_crate.rsi
+  - type: Sprite
+    sprite: _Horizon/_Fractions/Syndicate/Structures/Storage/Crates/gxm_crate.rsi
+
+- type: entity
+  parent: [ BaseC3Contraband, CrateBaseSecure ]
+  id: CrateSecureGXM
+  name: защищённый кроваво-красный ящик
+  suffix: Закрыт
+  description: Жуткий ящик с кроваво-красными полосами. Вы чувствуете привкус металла во рту.
+  components:
+  - type: Icon
+    sprite: _Horizon/_Fractions/Syndicate/Structures/Storage/Crates/gxm_secure.rsi
+  - type: Sprite
+    sprite: _Horizon/_Fractions/Syndicate/Structures/Storage/Crates/gxm_secure.rsi
+  - type: RadiationSource # ideally only when opened.
+    intensity: 1
+
+- type: entity
+  parent: [ CrateSecureGXM ]
+  id: CrateSecureGXMRestricted
+  suffix: Синдикат, Закрыт
+  components:
+    - type: AccessReader
+      access: [["SyndicateAgent"],["AccessGSec"],[NuclearOperative]]
+
+# DONK CO.
+#=======================================================================================================================
+
+- type: entity
+  parent: [ BaseC1Contraband, CrateGenericSteel ]
+  id: CrateBaseDonkCo
+  name: холодильник Donk Co.
+  description: Холодильный ящик корпорации Donk Co. Поддерживает температуру для хранения продукции и реагентов.
+  components:
+  - type: Icon
+    sprite: _Horizon/_Fractions/Syndicate/Structures/Storage/Crates/donk_crate.rsi
+  - type: Sprite
+    sprite: _Horizon/_Fractions/Syndicate/Structures/Storage/Crates/donk_crate.rsi
+  - type: AntiRottingContainer
+  - type: ExplosionResistance
+    damageCoefficient: 0.5
+  - type: Paintable
+    group: null
+
+- type: entity
+  parent: [ BaseC1Contraband, CrateBaseSecure ]
+  id: CrateSecureDonkCo
+  name: защищённый холодильник Donk Co.
+  suffix: Закрыт
+  description: В наше тяжелое время даже еду нужно держать под замком, если там действительно еда.
+  components:
+  - type: Icon
+    sprite: _Horizon/_Fractions/Syndicate/Structures/Storage/Crates/donk_secure.rsi
+  - type: Sprite
+    sprite: _Horizon/_Fractions/Syndicate/Structures/Storage/Crates/donk_secure.rsi
+  - type: AntiRottingContainer
+  - type: ExplosionResistance
+    damageCoefficient: 0.5
+  - type: Paintable
+    group: null
+
+- type: entity
+  parent: [ CrateSecureDonkCo ]
+  id: CrateSecureDonkCoRestricted
+  suffix: Синдикат, Закрыт
+  components:
+    - type: AccessReader
+      access: [["SyndicateAgent"]]
+
+# WAFFLE CO.
+#=======================================================================================================================
+
+- type: entity
+  parent: [ BaseC2Contraband, CrateGenericSteel ]
+  id: CrateBaseWaffle
+  name: холодильник Waffle Co.
+  description: Холодильный ящик компании Waffle Co. не вызывает доверия и, скорее всего, хранит внутри что-нибудь незарегестрированное.
+  components:
+  - type: Icon
+    sprite: _Horizon/_Fractions/Syndicate/Structures/Storage/Crates/waffle_crate.rsi
+  - type: Sprite
+    sprite: _Horizon/_Fractions/Syndicate/Structures/Storage/Crates/waffle_crate.rsi
+  - type: AntiRottingContainer
+  - type: ExplosionResistance
+    damageCoefficient: 0.5
+  - type: Paintable
+    group: null
+
+- type: entity
+  parent: [ BaseC2Contraband, CrateBaseSecure ]
+  id: CrateSecureWaffle
+  name: защищённый холодильник Waffle Co.
+  suffix: Закрыт
+  description: Холодильник компании Waffle Co. защищенный электронным замком. Вероятно, внутри не хранится ничего хорошего.
+  components:
+  - type: Icon
+    sprite: _Horizon/_Fractions/Syndicate/Structures/Storage/Crates/waffle_secure.rsi
+  - type: Sprite
+    sprite: _Horizon/_Fractions/Syndicate/Structures/Storage/Crates/waffle_secure.rsi
+  - type: AntiRottingContainer
+  - type: ExplosionResistance
+    damageCoefficient: 0.5
+  - type: Paintable
+    group: null
+
+- type: entity
+  parent: [ CrateSecureWaffle ]
+  id: CrateSecureWaffleRestricted
+  suffix: Синдикат, Закрыт
+  components:
+    - type: AccessReader
+      access: [["SyndicateAgent"]]

@@ -34,7 +34,7 @@
   parent: ClothingOuterHardsuitSyndieElite
   id: ClothingOuterHardsuitShadowDark
   name: экзоскелет теневой мглы
-  description: Переливающиеся фиолетовым цветом Экзоскелет, кажется... или он пропитан темной энергией?
+  description: Переливающийся фиолетовым цветом экзоскелет, кажется... или он пропитан темной энергией?
   suffix: StarHorizon
   components:
   - type: Sprite
@@ -64,7 +64,7 @@
   parent: [ClothingOuterHardsuitBase]
   id: ClothingOuterOldSpacer
   name: древний скафандр
-  description: Скафандр времен древних колонизаций
+  description: Скафандр времен древних колонизаций.
   suffix: StarHorizon
   components:
   - type: Sprite
@@ -75,34 +75,34 @@
     highPressureMultiplier: 0.02
     lowPressureMultiplier: 1000
   - type: ExplosionResistance
-    damageCoefficient: 0.2
+    damageCoefficient: 0.6
   - type: Armor
     modifiers:
       coefficients:
-        Blunt: 0.80
-        Slash: 0.80
-        Piercing: 0.85
-        Heat: 0.80
-        Radiation: 0.85
-        Caustic: 0.80
+        Blunt: 0.8
+        Slash: 0.8
+        Piercing: 0.8
+        Heat: 0.8
+        Radiation: 0.8
+        Caustic: 0.8
   - type: ClothingSpeedModifier
     walkModifier: 1.0
-    sprintModifier: 1.0
+    sprintModifier: 0.9
   - type: HeldSpeedModifier
   - type: ToggleableClothing
     clothingPrototype: ClothingHeadHelmetHardsuitSpacerOld
 
 - type: entity
   parent: [ClothingOuterHardsuitBase]
-  id: ClothingOuterIndeep1
-  name: глубинный скафандр Cybersun
-  description: Специальный скафандр киберсан для экспедиций туда,где просто прибывание грозит летальным исходом
+  id: ClothingOuterHardsuitCybersunIndeep
+  name: глубинный скафандр Кибресан
+  description: Специальный скафандр Cybersun для экспедиций туда, где просто прибывание грозит летальным исходом.
   suffix: StarHorizon
   components:
   - type: Sprite
-    sprite: _StarHorizon/Clothing/OuterClothing/Hardsuits/indeep.rsi
+    sprite: _Horizon/_Fractions/Syndicate/Clothing/OuterClothing/Hardsuits/cybersun_indeep.rsi
   - type: Clothing
-    sprite: _StarHorizon/Clothing/OuterClothing/Hardsuits/indeep.rsi
+    sprite: _Horizon/_Fractions/Syndicate/Clothing/OuterClothing/Hardsuits/cybersun_indeep.rsi
   - type: PressureProtection
     highPressureMultiplier: 0.02
     lowPressureMultiplier: 1000
@@ -113,48 +113,48 @@
      coefficients:
         Blunt: 0.5
         Slash: 0.5
-        Piercing: 0.5
+        Piercing: 0.7
         Heat: 0.3
         Radiation: 0.3
-        Caustic: 0.3
+        Caustic: 0.5
   - type: HeldSpeedModifier
   - type: ClothingSpeedModifier
     walkModifier: 0.75
     sprintModifier: 0.75
   - type: ToggleableClothing
-    clothingPrototype: ClothingHeadHelmetHardsuitIndeep1
+    clothingPrototype: ClothingHeadHelmetHardsuitCybersunIndeep
 
 - type: entity
   parent: [ClothingOuterHardsuitBase]
-  id: ClothingOuterIndeep2
-  name: глубинный медицинский скафандр Cybersun
-  description: Специальный скафандр киберсан для экспедиций туда,где просто прибывание грозит летальным исходом. Этот вариант предназначается медикам
+  id: ClothingOuterHardsuitCybersunMed
+  name: глубинный медицинский скафандр Киберсан
+  description: Специальный скафандр Киберсан для экспедиций туда, где просто прибывание грозит летальным исходом. Облегченный вариант для медиков.
   suffix: StarHorizon
   components:
   - type: Sprite
-    sprite: _StarHorizon/Clothing/OuterClothing/Hardsuits/indeep2.rsi
+    sprite: _Horizon/_Fractions/Syndicate/Clothing/OuterClothing/Hardsuits/cybersun_medic.rsi
   - type: Clothing
-    sprite: _StarHorizon/Clothing/OuterClothing/Hardsuits/indeep2.rsi
+    sprite: _Horizon/_Fractions/Syndicate/Clothing/OuterClothing/Hardsuits/cybersun_medic.rsi
   - type: PressureProtection
     highPressureMultiplier: 0.02
     lowPressureMultiplier: 1000
   - type: ExplosionResistance
-    damageCoefficient: 0.2
+    damageCoefficient: 0.3
   - type: Armor
     modifiers:
      coefficients:
         Blunt: 0.5
-        Slash: 0.5
-        Piercing: 0.5
-        Heat: 0.3
+        Slash: 0.6
+        Piercing: 0.7
+        Heat: 0.5
         Radiation: 0.3
-        Caustic: 0.3
+        Caustic: 0.6
   - type: HeldSpeedModifier
   - type: ClothingSpeedModifier
     walkModifier: 0.8
     sprintModifier: 0.8
   - type: ToggleableClothing
-    clothingPrototype: ClothingHeadHelmetHardsuitIndeep2
+    clothingPrototype: ClothingHeadHelmetHardsuitCybersunMedic
 
 - type: entity
   parent: [ClothingOuterHardsuitBase]
@@ -191,15 +191,15 @@
 
 - type: entity
   parent: [ClothingOuterHardsuitBase]
-  id: ClothingOuterExperimentalSyndy
+  id: ClothingOuterHardsuitCybersunRamzi
   name: "Рамзи"
-  description: Экспериментальный скафандр синдиката, так и не попавший на рынки.
+  description: Иконический скафандр Киберсан, ещё давно закрепившийся в культуре благодаря десяткам боевиков. Уже давно устарел, но ещё живёт в сердцах прошлого поколения.
   suffix: StarHorizon
   components:
   - type: Sprite
-    sprite: _StarHorizon/Clothing/OuterClothing/Hardsuits/syndicateramzi.rsi
+    sprite: _Horizon/_Fractions/Syndicate/Clothing/OuterClothing/Hardsuits/cybersun_ramzi.rsi
   - type: Clothing
-    sprite: _StarHorizon/Clothing/OuterClothing/Hardsuits/syndicateramzi.rsi
+    sprite: _Horizon/_Fractions/Syndicate/Clothing/OuterClothing/Hardsuits/cybersun_ramzi.rsi
   - type: PressureProtection
     highPressureMultiplier: 0.02
     lowPressureMultiplier: 1000
@@ -208,31 +208,31 @@
   - type: Armor
     modifiers:
      coefficients:
-        Blunt: 0.50
-        Slash: 0.55
-        Piercing: 0.55
+        Blunt: 0.65
+        Slash: 0.6
+        Piercing: 0.5
         Heat: 0.5
-        Radiation: 0.55
+        Radiation: 0.5
         Caustic: 0.75
   - type: ClothingSpeedModifier
     walkModifier: 0.90
     sprintModifier: 0.90
   - type: HeldSpeedModifier
   - type: ToggleableClothing
-    clothingPrototype: ClothingHeadHelmetHardsuitExperimentalSyndy
+    clothingPrototype: ClothingHeadHelmetHardsuitCybersunRamzi
 
 
 - type: entity
   parent: [ClothingOuterHardsuitBase]
   id: ClothingOuterCybersunResearch
-  name: скафандр ученого Cybersun
-  description: Редкий и очень дорогой скафандр который обеспечивает почти полную защиту от всех внешних угроз.
+  name: скафандр ученого Киберсан
+  description: Очень дорогой скафандр, специализирующийся на защите от враждебной атмосферы.
   suffix: StarHorizon
   components:
   - type: Sprite
-    sprite: _StarHorizon/Clothing/OuterClothing/Hardsuits/syndicatecybersun.rsi
+    sprite: _Horizon/_Fractions/Syndicate/Clothing/OuterClothing/Hardsuits/cybersun_research.rsi
   - type: Clothing
-    sprite: _StarHorizon/Clothing/OuterClothing/Hardsuits/syndicatecybersun.rsi
+    sprite: _Horizon/_Fractions/Syndicate/Clothing/OuterClothing/Hardsuits/cybersun_research.rsi
   - type: PressureProtection
     highPressureMultiplier: 0.02
     lowPressureMultiplier: 1000
@@ -255,97 +255,97 @@
     clothingPrototype: ClothingHeadHelmetHardsuitCybersunResearch
 
 - type: entity
-  parent: [ClothingOuterHardsuitBase]
-  id: ClothingOuterNukeDark
+  parent: [ClothingOuterHardsuitBase, BaseC2ExpeditionContraband]
+  id: ClothingOuterGorlexOld
   name: скафандр отступника
-  description: Темный,так как те кто ушел из Горлакса замазывают любые опозначение
+  description: Один из давно снятых с производства боевых скафандров Горлекс. Часто любим пиратами и мусорщиками.
   suffix: StarHorizon
   components:
   - type: Sprite
-    sprite: _StarHorizon/Clothing/OuterClothing/Hardsuits/corpsec.rsi
+    sprite: _Horizon/_Fractions/Syndicate/Clothing/OuterClothing/Hardsuits/gorlex_old.rsi
   - type: Clothing
-    sprite: _StarHorizon/Clothing/OuterClothing/Hardsuits/corpsec.rsi
+    sprite: _Horizon/_Fractions/Syndicate/Clothing/OuterClothing/Hardsuits/gorlex_old.rsi
   - type: PressureProtection
     highPressureMultiplier: 0.02
     lowPressureMultiplier: 1000
   - type: ExplosionResistance
-    damageCoefficient: 0.2
+    damageCoefficient: 0.4
   - type: Armor
     modifiers:
      coefficients:
-        Blunt: 0.50
-        Slash: 0.55
-        Piercing: 0.55
+        Blunt: 0.5
+        Slash: 0.5
+        Piercing: 0.4
         Heat: 0.5
-        Radiation: 0.55
-        Caustic: 0.75
+        Radiation: 0.4
+        Caustic: 1.1
   - type: ClothingSpeedModifier
     walkModifier: 0.90
     sprintModifier: 0.90
   - type: HeldSpeedModifier
   - type: ToggleableClothing
-    clothingPrototype: ClothingHeadHelmetHardsuitNukeDark
+    clothingPrototype: ClothingHeadHelmetHardsuitGorlexOld
 
 - type: entity
-  parent: [ClothingOuterHardsuitBase]
+  parent: [ClothingOuterHardsuitBase, BaseC3PirateContraband]
   id: ClothingOuterHunter
   name: скафандр охотника
-  description: Скафандр группы охотников за головами,ищущие по Фронтирам в поисках наживы
+  description: Скафандр охотников за головами, нередко применяется пиратами.
   suffix: StarHorizon
   components:
   - type: Sprite
-    sprite: _StarHorizon/Clothing/OuterClothing/Hardsuits/hardsuit.rsi
+    sprite: _Horizon/_Fractions/Pirate/Clothing/OuterClothing/Hardsuits/hunter.rsi
   - type: Clothing
-    sprite: _StarHorizon/Clothing/OuterClothing/Hardsuits/hardsuit.rsi
+    sprite: _Horizon/_Fractions/Pirate/Clothing/OuterClothing/Hardsuits/hunter.rsi
   - type: PressureProtection
     highPressureMultiplier: 0.02
     lowPressureMultiplier: 1000
   - type: ExplosionResistance
-    damageCoefficient: 0.2
+    damageCoefficient: 0.7
   - type: Armor
     modifiers:
      coefficients:
-        Blunt: 0.60
-        Slash: 0.65
-        Piercing: 0.65
-        Heat: 0.65
-        Radiation: 0.65
-        Caustic: 0.75
+        Blunt: 0.6
+        Slash: 0.6
+        Piercing: 0.6
+        Heat: 0.6
+        Radiation: 0.6
+        Caustic: 0.8
   - type: ClothingSpeedModifier
-    walkModifier: 0.90
+    walkModifier: 0.95
     sprintModifier: 0.90
   - type: HeldSpeedModifier
   - type: ToggleableClothing
     clothingPrototype: ClothingHeadHelmetHardsuitHunter
 
 - type: entity
-  parent: [ClothingOuterHardsuitBase]
+  parent: [ClothingOuterHardsuitBase, BaseC3PirateContraband]
   id: ClothingOuterHunterElite
   name: элитный скафандр охотника
-  description: Дорогой скафандр стилизованный под самурайский костюм.
+  description: Дорогой скафандр, усиленный плитами.
   suffix: StarHorizon
   components:
   - type: Sprite
-    sprite: _StarHorizon/Clothing/OuterClothing/Hardsuits/hardsuitelite.rsi
+    sprite: _Horizon/_Fractions/Pirate/Clothing/OuterClothing/Hardsuits/hunterelite.rsi
   - type: Clothing
-    sprite: _StarHorizon/Clothing/OuterClothing/Hardsuits/hardsuitelite.rsi
+    sprite: _Horizon/_Fractions/Pirate/Clothing/OuterClothing/Hardsuits/hunterelite.rsi
   - type: PressureProtection
     highPressureMultiplier: 0.02
     lowPressureMultiplier: 1000
   - type: ExplosionResistance
-    damageCoefficient: 0.2
+    damageCoefficient: 0.5
   - type: Armor
     modifiers:
      coefficients:
-        Blunt: 0.60
-        Slash: 0.60
-        Piercing: 0.60
-        Heat: 0.60
-        Radiation: 0.60
-        Caustic: 0.75
+        Blunt: 0.7
+        Slash: 0.5
+        Piercing: 0.5
+        Heat: 0.7
+        Radiation: 0.6
+        Caustic: 0.8
   - type: ClothingSpeedModifier
-    walkModifier: 0.90
-    sprintModifier: 0.90
+    walkModifier: 0.8
+    sprintModifier: 0.8
   - type: HeldSpeedModifier
   - type: ToggleableClothing
     clothingPrototype: ClothingHeadHelmetHardsuitHunterElite
@@ -355,7 +355,7 @@
   parent: [ClothingOuterHardsuitBase]
   id: ClothingOuterNano
   name: продвинутый скафандр Nanotrasen
-  description: Крайне прочный скафандр,покрытый толстым слоем нанопленки
+  description: Крайне прочный скафандр,покрытый толстым слоем нанопленки.
   suffix: StarHorizon
   components:
   - type: Sprite

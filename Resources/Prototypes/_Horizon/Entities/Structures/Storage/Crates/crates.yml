@@ -1,0 +1,136 @@
+# NANOTRASEN
+#=================================================================================================
+
+- type: entity
+  parent: [ BaseC1Contraband, CrateGenericSteel ]
+  id: CrateBaseNanotrasen
+  name: ящик Нанотрейзен
+  description: Стальной ящик с великой «NanoTrasen».
+  components:
+  - type: Icon
+    sprite: _Horizon/Structures/Storage/Crates/nanotrasen_crate.rsi
+  - type: Sprite
+    sprite: _Horizon/Structures/Storage/Crates/nanotrasen_crate.rsi
+
+- type: entity
+  parent: [ BaseC1Contraband, CrateBaseSecure ]
+  id: CrateSecureNanotrasen
+  name: защищённый ящик Нанотрейзен
+  suffix: Закрыт
+  description: Тяжелый ящик с электронным замком и символикой мега-компании «NanoTrasen». Без санкции не открывать!
+  components:
+  - type: Icon
+    sprite: _Horizon/Structures/Storage/Crates/nanotrasen_secure.rsi
+  - type: Sprite
+    sprite: _Horizon/Structures/Storage/Crates/nanotrasen_secure.rsi
+
+- type: entity
+  parent: [ CrateSecureNanotrasen ]
+  id: CrateSecureNanotrasenRestricted
+  suffix: Коммандование, Закрыт
+  components:
+    - type: AccessReader
+      access: [["Command"]]
+
+# NAKAMURA
+#=================================================================================================
+
+- type: entity
+  parent: [ BaseC1Contraband, CrateGenericSteel ]
+  id: CrateBaseNakamura
+  name: ящик Накамуры
+  description: Стальной ящик «Nakamura Engineering». Скорее весего, наполнен электроникой.
+  components:
+  - type: Icon
+    sprite: _Horizon/Structures/Storage/Crates/nakamura_crate.rsi
+  - type: Sprite
+    sprite: _Horizon/Structures/Storage/Crates/nakamura_crate.rsi
+
+- type: entity
+  parent: [ BaseC1Contraband, CrateBaseSecure ]
+  id: CrateSecureNakamura
+  name: защищённый ящик Накамуры
+  suffix: Закрыт
+  description: Защищённый ящик «Nakamura Engineering». Внимание, травмоопасно!
+  components:
+  - type: Icon
+    sprite: _Horizon/Structures/Storage/Crates/nakamura_secure.rsi
+  - type: Sprite
+    sprite: _Horizon/Structures/Storage/Crates/nakamura_secure.rsi
+
+- type: entity
+  parent: [ CrateSecureNakamura ]
+  id: CrateSecureNakamuraRestricted
+  suffix: Инженерный, Закрыт
+  components:
+    - type: AccessReader
+      access: [["Engineering"]]
+
+# ARCADIA
+#=================================================================================================
+
+- type: entity
+  parent: [ BaseC1Contraband, CrateGenericSteel ]
+  id: CrateBaseArcadia
+  name: аркадианский ящик
+  description: Армированный ящик «Arcadia Indusries». Здесь могло быть что-то важное.
+  components:
+  - type: Icon
+    sprite: _Horizon/Structures/Storage/Crates/arcadia_crate.rsi
+  - type: Sprite
+    sprite: _Horizon/Structures/Storage/Crates/arcadia_crate.rsi
+
+- type: entity
+  parent: [ BaseC1Contraband, CrateBaseSecure ]
+  id: CrateSecureArcadia
+  name: защищённый аркадианский ящик
+  suffix: Закрыт
+  description: Защищённый ящик «Arcadia Indusries». Кто знает, что таится внутри...
+  components:
+  - type: Icon
+    sprite: _Horizon/Structures/Storage/Crates/arcadia_secure.rsi
+  - type: Sprite
+    sprite: _Horizon/Structures/Storage/Crates/arcadia_secure.rsi
+
+- type: entity
+  parent: [ CrateSecureNakamura ]
+  id: CrateSecureArcadiaRestricted
+  suffix: Синдикат, Закрыт
+  components:
+    - type: AccessReader
+      access: [["SyndicateAgent"]]
+
+# HEPHAESTUS
+#==============================================================================================================================
+
+- type: entity
+  parent: [ BaseC3Contraband, CrateGenericSteel ]
+  id: CrateBaseHephaestus
+  name: ящик Гефеста
+  description: Оружейный ящик из тёмной стали. Несёт на себе маркеровку «Hephaestus Industries».
+  components:
+  - type: Icon
+    sprite: _Horizon/Structures/Storage/Crates/hephaestus_crate.rsi
+  - type: Sprite
+    sprite: _Horizon/Structures/Storage/Crates/hephaestus_crate.rsi
+
+- type: entity
+  parent: [ BaseC3Contraband, CrateBaseSecure, BaseStructureAccessReaderImmuneToEmag]
+  id: CrateSecureHephaestus
+  name: защищённый ящик Гефеста
+  suffix: Закрыт
+  description: Оружейный ящик из тёмной стали. Несёт на себе маркеровку «Hephaestus Industries». Ящик словно сам выбирает, кому доверить своё содержимое.
+  components:
+  - type: Icon
+    sprite: _Horizon/Structures/Storage/Crates/hephaestus_secure.rsi
+  - type: Sprite
+    sprite: _Horizon/Structures/Storage/Crates/hephaestus_secure.rsi
+
+- type: entity
+  parent: [ CrateSecureHephaestus ]
+  id: CrateSecureHephaestusRestricted
+  suffix: Контрабанда, Закрыт
+  components:
+    - type: AccessReader
+      access: [["SyndicateAgent"],["AccessGSec"],[NuclearOperative],[Armory],[Security],[Pirate]]
+

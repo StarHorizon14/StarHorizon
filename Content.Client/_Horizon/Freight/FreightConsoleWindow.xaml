@@ -1,0 +1,52 @@
+<controls:FancyWindow xmlns="https://spacestation14.io"
+                      xmlns:gfx="clr-namespace:Robust.Client.Graphics;assembly=Robust.Client"
+                      xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
+                      Title="{Loc 'freight-console-window-title'}"
+                      MinSize="960 400"
+                      SetSize="1120 520">
+    <BoxContainer Orientation="Vertical" Margin="8" VerticalExpand="True" HorizontalExpand="True">
+        <!-- Header -->
+        <BoxContainer Orientation="Horizontal" Margin="0 0 0 6">
+            <RichTextLabel Name="HereLabel" HorizontalExpand="True" VerticalAlignment="Center"/>
+            <Label Name="RefreshLabel" StyleClasses="LabelSubText" VerticalAlignment="Center"/>
+        </BoxContainer>
+
+        <TabContainer Name="Tabs" VerticalExpand="True" HorizontalExpand="True">
+            <!-- Tab 1: orders -->
+            <BoxContainer Name="OrdersTab" Orientation="Vertical" Margin="4">
+                <ScrollContainer VerticalExpand="True" HScrollEnabled="False">
+                    <BoxContainer Name="OffersContainer" Orientation="Vertical" Margin="0 0 12 0"/>
+                </ScrollContainer>
+                <Label Name="NoOffersLabel" Text="{Loc 'freight-console-no-offers'}"
+                       StyleClasses="LabelSubText" HorizontalAlignment="Center" VerticalAlignment="Center"
+                       VerticalExpand="True" Visible="False"/>
+            </BoxContainer>
+
+            <!-- Tab 2: manifest + selling -->
+            <BoxContainer Name="ManifestTab" Orientation="Vertical" Margin="4">
+                <PanelContainer VerticalExpand="True">
+                    <PanelContainer.PanelOverride>
+                        <gfx:StyleBoxFlat BackgroundColor="#1B1B1E" BorderColor="#3A3A42" BorderThickness="1"/>
+                    </PanelContainer.PanelOverride>
+                    <BoxContainer Orientation="Vertical" Margin="8 6">
+                        <Label Text="{Loc 'freight-console-manifest-header'}" StyleClasses="LabelHeading"/>
+                        <ScrollContainer VerticalExpand="True" HScrollEnabled="False" Margin="0 4">
+                            <RichTextLabel Name="ManifestLabel" HorizontalExpand="True"/>
+                        </ScrollContainer>
+                        <Button Name="SpawnButton" Text="{Loc 'freight-console-spawn-button'}"/>
+                    </BoxContainer>
+                </PanelContainer>
+                <PanelContainer Margin="0 6 0 0">
+                    <PanelContainer.PanelOverride>
+                        <gfx:StyleBoxFlat BackgroundColor="#1B1B1E" BorderColor="#3A3A42" BorderThickness="1"/>
+                    </PanelContainer.PanelOverride>
+                    <BoxContainer Orientation="Vertical" Margin="8 6">
+                        <Label Text="{Loc 'freight-console-sell-header'}" StyleClasses="LabelHeading"/>
+                        <RichTextLabel Name="SellStatusLabel" Margin="0 4"/>
+                        <Button Name="SellButton" Text="{Loc 'freight-console-sell-button'}"/>
+                    </BoxContainer>
+                </PanelContainer>
+            </BoxContainer>
+        </TabContainer>
+    </BoxContainer>
+</controls:FancyWindow>

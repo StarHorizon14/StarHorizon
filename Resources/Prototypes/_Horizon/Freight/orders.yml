@@ -1,0 +1,258 @@
+# Заказы на перевозку. Консоль предлагает несколько случайных вариантов; пункт загрузки выбирается среди
+# существующих адресов (sources - необязательное ограничение), адреса доставки - из пулов.
+- type: freightOrder
+  id: FreightOrderEngineering1
+  name: freight-order-engineering
+  description: freight-order-engineering-desc
+  weight: 3
+  entries:
+  - { crate: TradeGoodsEngineerTools, count: 2, pool: FreightPoolMarket }
+  - { crate: TradeGoodsEngineerFuel, count: 1, pool: FreightPoolCivil }
+
+- type: freightOrder
+  id: FreightOrderEngineering2
+  name: freight-order-engineering
+  description: freight-order-engineering-desc
+  weight: 3
+  entries:
+  - { crate: TradeGoodsNakamuraCorp, count: 2, pool: FreightPoolCorp }
+  - { crate: TradeGoodsEngineerFuel, count: 1, pool: FreightPoolMarket }
+
+- type: freightOrder
+  id: FreightOrderEngineering3
+  name: freight-order-engineering
+  description: freight-order-engineering-desc
+  weight: 3
+  entries:
+  - { crate: TradeGoodsEngineerFuel, count: 2, pool: FreightPoolMarket }
+  - { crate: TradeGoodsEngineerElec, count: 1, pool: FreightPoolCivil }
+
+- type: freightOrder
+  id: FreightOrderEngineering4
+  name: freight-order-engineering
+  description: freight-order-engineering-desc
+  weight: 3
+  sources:
+  - Edison
+  entries:
+  - { crate: TradeGoodsEngineerFuel, count: 3, pool: FreightPoolMarket }
+  - { crate: TradeGoodsEngineerElec, count: 1, pool: FreightPoolMarket }
+
+- type: freightOrder
+  id: FreightOrderMedical1
+  name: freight-order-medical
+  description: freight-order-medical-desc
+  weight: 3
+  entries:
+  - { crate: TradeGoodsMedBase, count: 2, pool: FreightPoolCivil }
+  - { crate: TradeGoodsMedChem, count: 1, pool: FreightPoolCorp }
+
+- type: freightOrder
+  id: FreightOrderMedical2
+  name: freight-order-medical
+  description: freight-order-medical-desc
+  weight: 3
+  entries:
+  - { crate: TradeGoodsMedBase, count: 1, pool: FreightPoolCivil }
+  - { crate: TradeGoodsMedOrgans, count: 1, pool: FreightPoolCivil }
+  - { crate: TradeGoodsMedImplants, count: 1, pool: FreightPoolCorp }
+
+- type: freightOrder
+  id: FreightOrderScience1
+  name: freight-order-science
+  description: freight-order-science-desc
+  weight: 2
+  entries:
+  - { crate: TradeGoodsSciBase, count: 1, pool: FreightPoolCorp }
+  - { crate: TradeGoodsSciArtifacts, count: 1, pool: FreightPoolCorp }
+
+- type: freightOrder
+  id: FreightOrderSupplies1
+  name: freight-order-supplies
+  description: freight-order-supplies-desc
+  weight: 4
+  entries:
+  - { crate: TradeGoodsGeneralSupplies, count: 3, pool: FreightPoolMarket }
+  - { crate: TradeGoodsServiceFood, count: 2, pool: FreightPoolCivil }
+
+- type: freightOrder
+  id: FreightOrderSupplies2
+  name: freight-order-supplies
+  description: freight-order-supplies-desc
+  weight: 4
+  entries:
+  - { crate: TradeGoodsServiceToys, count: 1, pool: FreightPoolCivil }
+  - { crate: TradeGoodsServiceFood, count: 2, pool: FreightPoolCivil }
+
+- type: freightOrder
+  id: FreightOrderArms1
+  name: freight-order-arms
+  description: freight-order-arms-desc
+  weight: 2
+  entries:
+  - { crate: TradeGoodAmmo, count: 2, pool: FreightPoolArms }
+  - { crate: TradeGoodGunparts, count: 1, pool: FreightPoolArms }
+
+- type: freightOrder
+  id: FreightOrderArms2
+  name: freight-order-arms
+  description: freight-order-arms-desc
+  weight: 2
+  entries:
+  - { crate: TradeGoodAmmo, count: 2, pool: FreightPoolArms }
+  - { crate: TradeGoodGunparts, count: 1, pool: FreightPoolArms }
+
+- type: freightOrder
+  id: FreightOrderArms3
+  name: freight-order-arms
+  description: freight-order-arms-desc
+  weight: 2
+  entries:
+  - { crate: TradeGoodsCybersunCorp, count: 1, pool: FreightPoolArms }
+  - { crate: TradeGoodsHephaestusCorp, count: 1, pool: FreightPoolArms }
+
+- type: freightOrder
+  id: FreightOrderArms4
+  name: freight-order-arms
+  description: freight-order-arms-desc
+  weight: 2
+  sources:
+  - GSecDeport
+  entries:
+  - { crate: TradeGoodsGSecCorp, count: 1, pool: FreightPoolArms }
+  - { crate: TradeGoodsGSecDetal, count: 1, pool: FreightPoolMarket }
+
+- type: freightOrder
+  id: FreightOrderArms5
+  name: freight-order-arms
+  description: freight-order-arms-desc
+  weight: 2
+  sources:
+  - GSecDeport
+  entries:
+  - { crate: TradeGoodsGSecCorp, count: 1, pool: FreightPoolArms }
+  - { crate: TradeGoodsGSecAmmo, count: 1, pool: FreightPoolMarket }
+
+# BLACK MARKET
+
+- type: freightOrder
+  id: FreightOrderBlackMarket1
+  name: freight-order-black-market
+  description: freight-order-black-market-desc
+  weight: 1
+  sources:
+  - PirateDeport
+  - SyndicateDeport
+  entries:
+  - { crate: TradeGoodSyndicateDetal, count: 2, pool: FreightPoolBlack }
+  - { crate: TradeGoodSyndicateSubs, count: 1, pool: FreightPoolBlack }
+
+- type: freightOrder
+  id: FreightOrderBlackMarket2
+  name: freight-order-black-market
+  description: freight-order-black-market-desc
+  weight: 1
+  sources:
+  - PirateDeport
+  - SyndicateDeport
+  - McHobo
+  entries:
+  - { crate: TradeGoodsDonkCorp, count: 2, pool: FreightPoolBlack }
+  - { crate: TradeGoodsGXMCorp, count: 2, pool: FreightPoolBlack }
+  - { crate: TradeGoodsSyndiCorp, count: 1, pool: FreightPoolBlack }
+
+- type: freightOrder
+  id: FreightOrderBlackMarket3
+  name: freight-order-black-market
+  description: freight-order-black-market-desc
+  weight: 1
+  sources:
+  - PirateDeport
+  - SyndicateDeport
+  entries:
+  - { crate: TradeGoodsCybersunCorp, count: 2, pool: FreightPoolBlack }
+  - { crate: TradeGoodsInterdyneCorp, count: 1, pool: FreightPoolBlack }
+
+- type: freightOrder
+  id: FreightOrderBlackMarket4
+  name: freight-order-black-market
+  description: freight-order-black-market-desc
+  weight: 1
+  sources:
+  - PirateDeport
+  - SyndicateDeport
+  - McHobo
+  entries:
+  - { crate: TradeGoodsGXMCorp, count: 1, pool: FreightPoolBlack }
+  - { crate: TradeGoodsSyndiCorp, count: 1, pool: FreightPoolBlack }
+  - { crate: TradeGoodsPirateCorp, count: 1, pool: FreightPoolBlack }
+
+- type: freightOrder
+  id: FreightOrderBlackMarket5
+  name: freight-order-black-market
+  description: freight-order-black-market-desc
+  weight: 1
+  sources:
+  - PirateDeport
+  - McHobo
+  entries:
+  - { crate: TradeGoodsCybersunCorp, count: 1, pool: FreightPoolBlack }
+  - { crate: TradeGoodsWaffleCorp, count: 1, pool: FreightPoolBlack }
+  - { crate: TradeGoodsInterdyneCorp, count: 1, pool: FreightPoolBlack }
+
+# CONTRABAND
+
+- type: freightOrder
+  id: FreightOrderContraband1
+  name: freight-order-black-market
+  description: freight-order-black-market-desc
+  weight: 1
+  sources:
+  - PirateDeport
+  entries:
+  - { crate: TradeGoodPirateNarc, count: 2, pool: FreightPoolCntraband }
+  - { crate: TradeGoodPirateWater, count: 1, pool: FreightPoolCntraband }
+
+- type: freightOrder
+  id: FreightOrderContraband2
+  name: freight-order-black-market
+  description: freight-order-black-market-desc
+  weight: 1
+  sources:
+  - PirateDeport
+  entries:
+  - { crate: TradeGoodPirateNarc, count: 2, pool: FreightPoolCntraband }
+  - { crate: TradeGoodsPirateCorp, count: 1, pool: FreightPoolCntraband }
+
+- type: freightOrder
+  id: FreightOrderContraband3
+  name: freight-order-black-market
+  description: freight-order-black-market-desc
+  weight: 1
+  sources:
+  - SyndicateDeport
+  entries:
+  - { crate: TradeGoodsWaffleCorp, count: 2, pool: FreightPoolCntraband }
+  - { crate: TradeGoodsGXMCorp, count: 1, pool: FreightPoolCntraband }
+
+- type: freightOrder
+  id: FreightOrderContraband4
+  name: freight-order-black-market
+  description: freight-order-black-market-desc
+  weight: 1
+  sources:
+  - SyndicateDeport
+  entries:
+  - { crate: TradeGoodsSyndiCorp, count: 2, pool: FreightPoolCntraband }
+  - { crate: TradeGoodsGXMCorp, count: 1, pool: FreightPoolCntraband }
+
+- type: freightOrder
+  id: FreightOrderContraband5
+  name: freight-order-black-market
+  description: freight-order-black-market-desc
+  weight: 1
+  sources:
+  - SyndicateDeport
+  entries:
+  - { crate: TradeGoodsCybersunCorp, count: 2, pool: FreightPoolCntraband }
+  - { crate: TradeGoodsInterdyneCorp, count: 1, pool: FreightPoolCntraband }

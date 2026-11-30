@@ -1,0 +1,189 @@
+- type: entity
+  parent: [WeaponCaseLong, BaseC1Contraband]
+  id: WeaponCaseLongC1Bundle
+  name: оружейный ящик
+  description: Ящик для хранения крупнокалиберного оружия и аксессуаров к нему.
+  components:
+  - type: Sprite
+    sprite: _NF/Objects/Storage/Cases/guncaselong.rsi
+  - type: Item
+    sprite: _NF/Objects/Storage/Cases/guncaselong.rsi
+    size: Large
+    shape:
+    - 0,0,5,3
+
+- type: entity
+  parent: [WeaponCaseShort, BaseC1Contraband]
+  id: WeaponCaseShortC1Bunle
+  name: оружейный ящик
+  description: Ящик для хранения малокалиберного оружия и аксессуаров к нему.
+  suffix: Short
+  components:
+  - type: Sprite
+    sprite: _NF/Objects/Storage/Cases/guncaseshort.rsi
+  - type: Item
+    sprite: _NF/Objects/Storage/Cases/guncaseshort.rsi
+    size: Normal
+    shape:
+    - 0,0,3,1
+
+- type: entity
+  parent: WeaponCaseLongC1Bundle
+  id: WeaponCaseLongC1RifleCybersun
+  name: Набор 'Грейвульф' Киберсан
+  description: "Точная винтовка под .20 калибр, лёгкая и приятно лежит в руках."
+  components:
+  - type: StorageFill
+    contents:
+      - id: WeaponRifleCybersunGrayWolf
+      - id: NFMagazineRifle20
+        amount: 2
+
+- type: entity
+  parent: WeaponCaseShortC1Bunle
+  id: WeaponCaseShortC1BunlePistolCybersun
+  name: Набор 'Магнум' Киберсан
+  description: "Тяжелый пистолет под .25 калибр, достать такие потроны - задача не из лёгких."
+  components:
+  - type: StorageFill
+    contents:
+      - id: WeaponPistolCybersunMagnum
+      - id: MagazinePistol25
+        amount: 2
+
+- type: entity
+  parent: WeaponCaseLongC1Bundle
+  id: WeaponCaseLongC1RifleInterdyne
+  name: Набор 'UTAP-2' Интердайн
+  description: "Штурмовая винтовка под .30 калибр, на 60% из полимеров. Теперь с изоляционным покрытием!"
+  components:
+  - type: StorageFill
+    contents:
+      - id: WeaponRifleInterdyneUTAP
+      - id: NFMagazineRifle30
+        amount: 2
+
+- type: entity
+  parent: WeaponCaseShortC1Bunle
+  id: WeaponCaseShortC1BunlePistolInterdyne
+  name: Набор 'ITP-3' Интердайн
+  description: "Тактический пистолет под .45 калибр, имеет встроенный глушитель и на 70% состоит из полимеров. Теперь с изоляционным покрытием!"
+  components:
+  - type: StorageFill
+    contents:
+      - id: WeaponPistolInterdyneITP
+      - id: NFMagazinePistol45
+        amount: 2
+
+- type: entity
+  parent: ClothingBackpackDuffelSyndicate
+  id: ClothingBackpackDuffelSyndicateLMGMarauders
+  name: Набор 'LMG-7'
+  description: "Ручной пулемет под .30 калибр, выглядит сногсшибательно. Подствольная пила идёт в комплекте!"
+  components:
+  - type: StorageFill
+    contents:
+      - id: WeaponLightMachineGunGXM
+      - id: NFAmmunitionBoxBigRifle30
+      - id: MagazineDrum30
+        amount: 2
+
+- type: entity
+  parent: WeaponCaseShortC1Bunle
+  id: ClothingBackpackDuffelSyndicateShotgunMarauders
+  name: Набор 'Потрашитель' Горлекс
+  description: "Компактное военное преступление под калибр .50, имеет маркировку Мародёров Горлекса. Жестко!"
+  components:
+  - type: StorageFill
+    contents:
+      - id: WeaponShotgunGXM
+      - id: NFAmmunitionBoxShellShotgunBuckshot
+        amount: 2
+
+- type: entity
+  parent: CrateBaseInterdyne
+  id: CrateInterdyneOrgansBundle
+  name: Набор бионики Интердайн
+  description: "Набор бионических органов по доступной цене."
+  components:
+  - type: StorageFill
+    contents:
+      - id: OrganBioLungs
+      - id: OrganBioHeart
+      - id: OrganBioLiver
+      - id: OrganBioStomach
+      - id: OrganBioKidneys
+      - id: BloodPumpImplant
+      - id: VesselsImplant
+
+- type: entity
+  parent: CrateSecureInterdyne
+  id: CrateInterdyneEyeBundle
+  name: Набор глазных имплантов Интердайн
+  description: "Набор глазных импалнтов по доступной цене."
+  components:
+  - type: StorageFill
+    contents:
+      - id: EyeImplantWelding
+      - id: EyeImplantDiagnostic
+      - id: EyeImplantMedical
+      - id: EyeImplantChemical
+      - id: EyeImplantSecurity
+      - id: EyeImplantNight
+
+- type: entity
+  parent: CrateSecureInterdyne
+  id: CrateInterdyneCigsBundle
+  name: Набор травяных сигарет Интердайн
+  description: "Набор травяных сигарет. Фирменные зажигалки в подарок!"
+  components:
+  - type: StorageFill
+    contents:
+      - id: InterdyneFlippo
+        amount: 2
+      - id: CigPackGSec
+        amount: 4
+
+- type: entity
+  parent: CrateBaseDonkCo
+  id: CrateDonkBundle
+  name: Набор Донк-пакетов
+  description: "Аппетитное ассорти от компании Donk Co!"
+  components:
+  - type: StorageFill
+    contents:
+      - id: FoodBoxDonkpocket
+        amount: 2
+      - id: FoodBoxDonkpocketHonk
+        amount: 2
+      - id: FoodBoxDonkpocketPizza
+        amount: 2
+      - id: FoodBoxDonkpocketTeriyaki
+        amount: 2
+      - id: FoodBoxDonkpocketSpicy
+        amount: 2
+      - id: FoodBoxDonkpocketBerry
+        amount: 2
+      - id: FoodBoxDonkpocketCarp
+        amount: 2
+      - id: FoodBoxDonkpocketMoth
+        amount: 2
+
+- type: entity
+  parent: CrateBaseWaffle
+  id: CrateWaffleBundle
+  name: Вафельное ассорти
+  description: "Аппетитное ассорти от компании Waffle Co!"
+  components:
+  - type: StorageFill
+    contents:
+      - id: FoodBakedWaffle
+        amount: 2
+      - id: FoodBakedWaffleRoffle
+        amount: 2
+      - id: FoodBakedWaffleSoy
+        amount: 2
+      - id: FoodBakedWaffleSoylent
+        amount: 2
+      - id: WaffleCoFlippo
+        amount: 2

@@ -1,0 +1,85 @@
+- type: entity
+  id: MagazineDrum30
+  name: барабанный магазин
+  suffix: .30 винтовочные
+  parent: BaseItem
+  components:
+  - type: Tag
+    tags:
+      - MagazineDrum30
+  - type: BallisticAmmoProvider
+    mayTransfer: true
+    capacity: 60
+    proto: NFCartridgeRifle30
+    whitelist:
+      tags:
+        - NFCartridgeRifle30
+  - type: ContainerContainer
+    containers:
+      ballistic-ammo: !type:Container
+  - type: Item
+    sprite: _Horizon/_Fractions/Syndicate/Objects/Weapons/Ammo/Magazine/gxm-lmg.rsi
+    size: Small
+    shape:
+    - 0,0,1,1
+    inhandVisuals:
+      left:
+      - state: inhand-left-mag
+      right:
+      - state: inhand-right-mag
+  - type: Sprite
+    netsync: false
+    sprite: _Horizon/_Fractions/Syndicate/Objects/Weapons/Ammo/Magazine/gxm-lmg.rsi
+    layers:
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+    - state: mag-2
+      map: ["enum.GunVisualLayers.Mag"]
+  - type: MagazineVisuals
+    magState: mag
+    steps: 3
+    zeroVisible: false
+  - type: Appearance
+
+- type: entity
+  id: MagazinePistol25
+  name: пистолетный магазин
+  suffix: .25 винтовочные
+  parent: BaseItem
+  components:
+  - type: Tag
+    tags:
+      - MagazinePistol25
+  - type: BallisticAmmoProvider
+    mayTransfer: true
+    capacity: 8
+    proto: NFCartridgeRifle25
+    whitelist:
+      tags:
+        - NFCartridgeRifle25
+  - type: ContainerContainer
+    containers:
+      ballistic-ammo: !type:Container
+  - type: Item
+    sprite: _Horizon/_Fractions/Syndicate/Objects/Weapons/Ammo/Magazine/int-pistol.rsi
+    size: Small
+    shape:
+    - 0,0,0,1
+    inhandVisuals:
+      left:
+      - state: inhand-left-mag
+      right:
+      - state: inhand-right-mag
+  - type: Sprite
+    netsync: false
+    sprite: _Horizon/_Fractions/Syndicate/Objects/Weapons/Ammo/Magazine/int-pistol.rsi
+    layers:
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+    - state: mag-2
+      map: ["enum.GunVisualLayers.Mag"]
+  - type: MagazineVisuals
+    magState: mag
+    steps: 6
+    zeroVisible: false
+  - type: Appearance
