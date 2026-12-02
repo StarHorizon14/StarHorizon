@@ -185,6 +185,28 @@
   categories:
   - GSecUplinkHandguns
 
+- type: listing
+  id: GSecCrateGSecNorthStarBundle
+  name: "Премиальный набор НордСтар Горлекс (Т2)"
+  icon: { sprite: _Horizon/_Fractions/GSec/Objects/Weapons/Guns/gsec-northstar.rsi, state: icon }
+  description: "Комплект тяжелого пистолета ЧВК «Gorlex Securities LLC». «Ты только что узнал, что нужно, чтобы стать легендой»."
+  productEntity: CrateGSecNorthStarBundle
+  cost:
+    Speso: 200000
+  categories:
+  - GSecUplinkPistols
+
+- type: listing
+  id: GSecCrateGSecBlackWaterBundle
+  name: "Набор Блэкуотер (Т3)"
+  icon: { sprite: _Horizon/_Fractions/GSec/Objects/Weapons/Guns/gsec-blackwater.si, state: icon }
+  description: "Набор Blackwater от «AnCo - MiliGalax», патроны в комплект не входят. «Это не военное приступление, если тебя не поймали»."
+  productEntity: CrateGSecBlackWaterBundle
+  cost:
+    Speso: 70000
+  categories:
+  - GSecUplinkPistols
+
 # 1. РЕВОЛЬВЕРЫ
 # ================================================================================================================================
 
@@ -576,6 +598,17 @@
 # ================================================================================================================================
 
 - type: listing
+  id: GSecCrateGSecPraetorBundle
+  name: "Набор Перторианца (Т3)"
+  icon: { sprite: _Horizon/_Fractions/GSec/Objects/Weapons/Guns/gsec-blackwater.si, state: icon }
+  description: "Набор Praetor от «AnCo - MiliGalax». «Это не военное приступление, если тебя не поймали»."
+  productEntity: CrateGSecPraetorBundle
+  cost:
+    Speso: 200000
+  categories:
+  - GSecUplinkRifle
+
+- type: listing
   id: GSecWeaponRifleGSecDepredator
   name: "GXS-50 Депредатор (ТОЛЬКО ДЛЯ ПЕРСОНАЛА)"
   description: "Разрушительная боевая винтовка, способная проглотить любой калибр достаточного размер. Может использовать большинство снайперских патронов и идеально подходит для обороны частной собственности."
@@ -930,6 +963,17 @@
 
 # 5. ДРОБОВИКИ
 # ================================================================================================================================
+
+- type: listing
+  id: GSecCrateGSecSaigaBundle
+  icon: { sprite: _Horizon/_Fractions/GSec/Objects/Weapons/Guns/Saiga/gsec-saiga-big.rsi, state: icon }
+  name: "Премиальный набор Сайги Горлекс (ТОЛЬКО ДЛЯ ПЕРСОНАЛА)"
+  description: "Полная комплектация прямиком от ЧВК «Gorlex Securities LLC». Покажи им всепоглощающую мощь."
+  productEntity: CrateGSecSaigaBundle
+  cost:
+    Speso: 150000
+  categories:
+  - GSecUplinkShotguns
 
 - type: listing
   id: GSecNFWeaponShotgunDoubleBarreled
@@ -2354,45 +2398,6 @@
   categories:
   - GSecUplinkOther
 
-- type: listing
-  id: GSecCrateGSecSaigaBundle
-  name: "Премиальный набор Сайги Горлекс (ТОЛЬКО ДЛЯ ПЕРСОНАЛА)"
-  description: "Полная комплектация прямиком от ЧВК «Gorlex Securities LLC». Покажи им всепоглощающую мощь."
-  productEntity: CrateGSecSaigaBundle
-  cost:
-    Speso: 150000
-  categories:
-  - GSecUplinkOther
-
-- type: listing
-  id: GSecCrateGSecBlackWaterBundle
-  name: "Набор Блэкуотер (Т3)"
-  description: "Набор Blackwater от «AnCo - MiliGalax», патроны в комплект не входят. «Это не военное приступление, если тебя не поймали»."
-  productEntity: CrateGSecBlackWaterBundle
-  cost:
-    Speso: 70000
-  categories:
-  - GSecUplinkOther
-
-- type: listing
-  id: GSecCrateGSecPraetorBundle
-  name: "Набор Перторианца (Т3)"
-  description: "Набор Praetor от «AnCo - MiliGalax». «Это не военное приступление, если тебя не поймали»."
-  productEntity: CrateGSecPraetorBundle
-  cost:
-    Speso: 200000
-  categories:
-  - GSecUplinkOther
-
-- type: listing
-  id: GSecCrateGSecNorthStarBundle
-  name: "Премиальный набор НордСтар Горлекс (Т2)"
-  description: "Комплект тяжелого пистолета ЧВК «Gorlex Securities LLC». «Ты только что узнал, что нужно, чтобы стать легендой»."
-  productEntity: CrateGSecNorthStarBundle
-  cost:
-    Speso: 200000
-  categories:
-  - GSecUplinkOther
 
 - type: listing
   id: GSecCrateGSecOldBundle

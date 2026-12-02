@@ -1,0 +1,59 @@
+- type: entity
+  parent: [ClothingBackpack, BaseGSecContraband]
+  id: ClothingRadioBackpackSyndi
+  name: радиорюкзак Синдиката
+  suffix: Comms, Syndicate
+  description: Переносная система коммуникации со встроенным зарядником.
+  components:
+  - type: Sprite
+    sprite: _Horizon/_Fractions/Syndicate/Clothing/Back/Specific/radiopack.rsi
+  - type: Storage
+    grid:
+    - 0,0,1,1
+    - 0,3,1,4
+    - 3,0,6,3
+    - 8,0,9,1
+    - 8,3,9,4
+  - type: AmbientSound
+    volume: -15
+    range: 3
+    enabled: true
+    sound:
+      path: /Audio/Ambience/Objects/server_fans.ogg
+  - type: ClothingSpeedModifier
+    walkModifier: 0.9
+    sprintModifier: 0.9
+  - type: EncryptionKeyHolder
+    keysExtractionMethod: Prying
+    keySlots: 3
+  - type: ApcPowerReceiver
+    needsPower: false
+    powerLoad: 1
+  - type: TelecomServer
+  - type: ContainerContainer
+    containers:
+      key_slots: !type:Container
+  - type: Charger
+    chargeRate: 50
+    slotId: charger_slot
+    portable: true
+  - type: ItemSlots
+    slots:
+      charger_slot:
+        whitelist:
+          components:
+          - HitscanBatteryAmmoProvider
+          - ProjectileBatteryAmmoProvider
+          - Stunbaton
+          - PowerCell
+        blacklist:
+          components:
+          - WizardStaffRechargeable
+          - BloodCultStaffRechargeable
+          tags:
+          - PotatoBattery
+  - type: ContainerFill
+    containers:
+      key_slots:
+      - EncryptionKeySyndie
+      - EncryptionKeyCommon

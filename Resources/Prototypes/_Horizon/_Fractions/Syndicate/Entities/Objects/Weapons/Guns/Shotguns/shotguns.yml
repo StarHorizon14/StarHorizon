@@ -1,0 +1,55 @@
+- type: entity
+  name: GXM Потрашитель
+  parent: [BaseWeaponShotgun, BaseC3SyndicateContraband]
+  id: WeaponShotgunGXM
+  description: Компактное военное преступление, легко помещается куда угодно и наполняет ужасом глаза жертв. Используя этот дробовик, вы можете забыть о пощаде.
+  suffix: StarHorizon, Дробовик
+  components:
+  - type: Sprite
+    sprite: _Horizon/_Fractions/Syndicate/Objects/Weapons/Guns/GXMarauders/gxm_shotgun.rsi
+    layers:
+    - state: icon
+      map: [ "enum.GunVisualLayers.Base" ]
+  - type: Clothing
+    sprite: _Horizon/_Fractions/Syndicate/Objects/Weapons/Guns/GXMarauders/gxm_shotgun.rsi
+    quickEquip: false
+    slots:
+    - Back
+    - suitStorage
+  - type: Item
+    size: Large
+    shape:
+    - 0,0,2,2
+  - type: AmmoCounter
+  - type: GunSpreadModifier
+    spread: 2
+  - type: Gun
+    cameraRecoilScalar: 150
+    fireRate: 4
+    selectedMode: SemiAuto
+    availableModes:
+    - SemiAuto
+    soundGunshot:
+      path: /Audio/Weapons/Guns/Gunshots/shotgun.ogg
+    soundEmpty:
+      path: /Audio/Weapons/Guns/Empty/empty.ogg
+  - type: BallisticAmmoProvider
+    whitelist:
+      tags:
+      - ShellShotgun
+    capacity: 5
+    proto: NFShellShotgunBuckshot
+    soundInsert:
+      path: /Audio/Weapons/Guns/MagIn/shotgun_insert.ogg
+  - type: ContainerContainer
+    containers:
+      ballistic-ammo: !type:Container
+        ents: []
+  - type: Wieldable
+    unwieldOnUse: false
+  - type: GunRequiresWield
+  - type: NFWeaponDetails
+    class: weapon-details-class-shotgun
+  - type: StaticPrice
+    price: 700
+    vendPrise: 15000

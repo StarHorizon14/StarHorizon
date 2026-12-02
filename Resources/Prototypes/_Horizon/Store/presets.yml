@@ -1,0 +1,47 @@
+- type: entity
+  id: StorePresetFTU
+  abstract: true
+  components:
+  - type: Store
+    canWithdraw: true
+    currencyWhitelist:
+    - TradeToken
+    balance:
+      TradeToken: 0
+    categories:
+    - FTUGuns
+    - FTUAmmo
+    - FTUArmor
+    - FTUChemistry
+    - FTUImplants
+    - FTUFun
+
+- type: storeCategory
+  id: FTUGuns
+  name: "Вооружение"
+  priority: 0
+
+- type: storeCategory
+  id: FTUAmmo
+  name: "Боеприпасы"
+  priority: 1
+
+- type: storeCategory
+  id: FTUArmor
+  name: "Броня"
+  priority: 2
+
+- type: storeCategory
+  id: FTUChemistry
+  name: "Химикаты"
+  priority: 3
+
+- type: storeCategory
+  id: FTUImplants
+  name: "Импланты"
+  priority: 4
+
+- type: storeCategory
+  id: FTUFun
+  name: "Безделушки"
+  priority: 5

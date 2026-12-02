@@ -1,0 +1,35 @@
+- type: entity
+  parent: [ BaseC1Contraband, CrateGenericSteel ]
+  id: CrateBasePirate
+  name: деревянный пиратский ящик
+  description: Старинный ящик из настоящей древесины.
+  components:
+  - type: Icon
+    sprite: _Horizon/_Fractions/Pirate/Structures/Storage/Crates/pirate_crate.rsi
+  - type: Sprite
+    sprite: _Horizon/_Fractions/Pirate/Structures/Storage/Crates/pirate_crate.rsi
+  - type: AntiRottingContainer
+  - type: ExplosionResistance
+    damageCoefficient: 0.5
+  - type: Paintable
+    group: null
+
+- type: entity
+  parent: [ BaseC1Contraband, CrateBaseSecure ]
+  id: CrateSecurePirate
+  name: защищённый пиратский ящик
+  suffix: Закрыт
+  description: Ржавый ящик с яркой маркировкой. Не для станционных крыс!
+  components:
+  - type: Icon
+    sprite: _Horizon/_Fractions/Pirate/Structures/Storage/Crates/pirate_secure.rsi
+  - type: Sprite
+    sprite: _Horizon/_Fractions/Pirate/Structures/Storage/Crates/pirate_secure.rsi
+
+- type: entity
+  parent: [ CrateSecurePirate ]
+  id: CrateSecurePirateRestricted
+  suffix: Пират, Закрыт
+  components:
+    - type: AccessReader
+      access: [["Pirate"]]

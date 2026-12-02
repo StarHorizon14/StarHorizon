@@ -1,0 +1,35 @@
+- type: entity
+  id: DefibInterdyne
+  parent: [ DefibrillatorCompact, BaseC1Contraband ]
+  name: дефибриллятор Интердайн
+  description: Компактное устройство для спасения жизней в условиях отсутствия сложного медицинского оборудования.
+  components:
+  - type: Sprite
+    sprite: _Horizon/_Fractions/Syndicate/Objects/Specific/Medical/defib-interdyne.rsi
+    layers:
+      - state: icon
+      - state: screen
+        map: [ "enum.ToggleableVisuals.Layer" ]
+        visible: false
+        shader: unshaded
+      - state: ready
+        map: ["enum.PowerDeviceVisualLayers.Powered"]
+        shader: unshaded
+  - type: MeleeWeapon
+    damage:
+      types:
+        Blunt: 8
+  - type: ItemToggleMeleeWeapon
+    activatedSoundOnHit:
+      path: /Audio/Items/Defib/defib_zap.ogg
+      params:
+        variation: 0.250
+    activatedSoundOnHitNoDamage:
+      path: /Audio/Items/Defib/defib_zap.ogg
+      params:
+        variation: 0.250
+        volume: -10
+    activatedDamage:
+      types:
+        Blunt: 8
+        Shock: 16

@@ -1,0 +1,81 @@
+
+- type: entity
+  name: кроваво-красный LMG-7
+  parent: [BaseWeaponPistol, NFBaseGunMeleeAttackHigh, BaseAttachableHolder, BaseC3SyndicateContraband]
+  id: WeaponLightMachineGunGXM
+  suffix: StarHorizon, Пулемет
+  description: Полноразмерный ручной пулемет в угрожающей палитре. Ужасно жуткий и ужасно нелегальный, подствольная пила идёт в комплекте
+  components:
+  - type: Sprite
+    sprite: _Horizon/_Fractions/Syndicate/Objects/Weapons/Guns/GXMarauders/GXLMG/gxm_lmg-big.rsi
+    layers:
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+    - state: mag-0
+      map: ["enum.GunVisualLayers.Mag"]
+  - type: Clothing
+    sprite: _Horizon/_Fractions/Syndicate/Objects/Weapons/Guns/GXMarauders/GXLMG/gxm_lmg.rsi
+    quickEquip: false
+    slots:
+    - suitStorage
+    - Back
+  - type: Item
+    sprite: _Horizon/_Fractions/Syndicate/Objects/Weapons/Guns/GXMarauders/GXLMG/gxm_lmg.rsi
+    size: Large
+    shape:
+    - 0,0,4,2
+  - type: Gun
+    cameraRecoilScalar: 10
+    soundGunshot:
+      path: /Audio/Weapons/Guns/Gunshots/lmg.ogg
+    soundEmpty:
+      path: /Audio/Weapons/Guns/Empty/lmg_empty.ogg
+    projectileSpeed: 40
+    minAngle: 1.2
+    maxAngle: 9
+    angleIncrease: 1.7
+    angleDecay: 6
+    fireRate: 6
+    selectedMode: FullAuto
+    availableModes:
+    - SemiAuto
+    - FullAuto
+  - type: ItemSlots
+    slots:
+      gun_magazine:
+        name: Magazine
+        startingItem: MagazineDrum30
+        insertSound: /Audio/Weapons/Guns/MagIn/batrifle_magin.ogg
+        ejectSound: /Audio/Weapons/Guns/MagOut/batrifle_magout.ogg
+        priority: 2
+        whitelist:
+          tags:
+            - MagazineDrum30
+      gun_chamber:
+        name: Chamber
+        startingItem: NFCartridgeRifle30
+        priority: 1
+        whitelist:
+          tags:
+          - NFCartridgeRifle30
+  - type: MagazineVisuals
+    magState: mag
+    steps: 1
+    zeroVisible: true
+  - type: Appearance
+  - type: Wieldable
+    unwieldOnUse: false
+  - type: GunRequiresWield
+  - type: NFWeaponDetails
+    class: weapon-details-class-light-machine-gun
+  - type: AttachableHolder
+    slots:
+      rmc-aslot-rail:
+        whitelist:
+          tags:
+          - AttachmentMagneticHarness
+          - AttachmentReflexSight
+          - AttachmentT2Miniscope
+  - type: AttachableHolderVisuals
+    offsets:
+      rmc-aslot-rail: -0.17575, 3.0575

@@ -1,0 +1,119 @@
+
+- type: entity
+  parent: [ BaseC1Contraband, NFBaseWeaponFramePistol ]
+  id: WeaponPistolCybersunMagnum
+  name: Магнум Киберсан
+  suffix: Киберсан, Пистолет
+  description: Тяжелый пистолет с тяжелой отдачей. Использует неконвенциональный патрон .25. С этим пистолетом, удержать мушку на цели - задача не для начинающего стрелка.
+  components:
+  - type: Sprite
+    sprite: _Horizon/_Fractions/Syndicate/Objects/Weapons/Guns/Cybersun/cbs_pistol.rsi
+  - type: Item
+    sprite: _Horizon/_Fractions/Syndicate/Objects/Weapons/Guns/Cybersun/cbs_pistol.rsi
+    shape:
+    - 0,0,2,0
+    - 0,1,0,1
+  - type: Gun
+    projectileSpeed: 60
+    minAngle: 3.4
+    maxAngle: 32
+    angleIncrease: 7.5
+    angleDecay: 12
+    fireRate: 5
+    selectedMode: SemiAuto
+    availableModes:
+    - SemiAuto
+    soundGunshot:
+      path: /Audio/Weapons/Guns64/Snipers/garand.ogg
+    soundEmpty:
+      path: /Audio/Weapons/Guns64/Pistols/deagle_empty.ogg
+  - type: ChamberMagazineAmmoProvider
+  - type: ItemSlots
+    slots:
+      gun_magazine:
+        name: Magazine
+        startingItem: MagazinePistol25
+        insertSound: /Audio/Weapons/Guns64/Pistols/deagle_reload.ogg
+        ejectSound: /Audio/Weapons/Guns64/Pistols/deagle_unload.ogg
+        priority: 2
+        whitelist:
+          tags:
+            - MagazinePistol25
+      gun_chamber:
+        name: Chamber
+        startingItem: NFCartridgeRifle25
+        priority: 1
+        whitelist:
+          tags:
+            - NFCartridgeRifle25
+  - type: MagazineVisuals
+    magState: mag
+    steps: 1
+    zeroVisible: true
+  - type: ContainerContainer
+    containers:
+      gun_magazine: !type:ContainerSlot
+      gun_chamber: !type:ContainerSlot
+  - type: NFWeaponDetails
+    class: weapon-details-class-pistol
+    manufacturer: weapon-details-manufacturer-cybersun-industries
+
+
+- type: entity
+  parent: [ BaseC1Contraband, NFBaseWeaponFramePistol ]
+  id: WeaponPistolInterdyneITP
+  name: Интердайн ITP-3
+  suffix: Инетрдайн, Пистолет
+  description: Тяжелый пистолет с тяжелой отдачей. Использует неконвенциональный патрон .25 С этим пистолетом, удержать мушку на цели - задача не для начинающего стрелка.
+  components:
+  - type: Sprite
+    sprite: _Horizon/_Fractions/Syndicate/Objects/Weapons/Guns/Interdyne/int_pistol.rsi
+  - type: Item
+    sprite: _Horizon/_Fractions/Syndicate/Objects/Weapons/Guns/Interdyne/int_pistol.rsi
+    shape:
+    - 0,0,2,0
+    - 0,1,0,1
+  - type: Gun
+    projectileSpeed: 60
+    minAngle: 3.4
+    maxAngle: 32
+    angleIncrease: 7.5
+    angleDecay: 12
+    fireRate: 5
+    selectedMode: SemiAuto
+    availableModes:
+    - SemiAuto
+    soundGunshot:
+      path: /Audio/Weapons/Guns64/Snipers/garand.ogg
+    soundEmpty:
+      path: /Audio/Weapons/Guns64/Pistols/deagle_empty.ogg
+  - type: ChamberMagazineAmmoProvider
+  - type: ItemSlots
+    slots:
+      gun_magazine:
+        name: Magazine
+        startingItem: NFMagazinePistol45
+        insertSound: /Audio/Weapons/Guns64/Pistols/deagle_reload.ogg
+        ejectSound: /Audio/Weapons/Guns64/Pistols/deagle_unload.ogg
+        priority: 2
+        whitelist:
+          tags:
+            - NFMagazinePistol45
+      gun_chamber:
+        name: Chamber
+        startingItem: NFCartridgePistol45
+        priority: 1
+        whitelist:
+          tags:
+            - NFCartridgePistol45
+  - type: MagazineVisuals
+    magState: mag
+    steps: 1
+    zeroVisible: true
+  - type: ContainerContainer
+    containers:
+      gun_magazine: !type:ContainerSlot
+      gun_chamber: !type:ContainerSlot
+  - type: NFWeaponDetails
+    class: weapon-details-class-pistol
+    manufacturer: weapon-details-manufacturer-gorlex-steel-works

@@ -1,0 +1,111 @@
+- type: entity
+  id: CrateBaseC1AnCo
+  parent: [CrateBaseAnCo, BaseC1Contraband]
+  suffix: StarHorizon, AnCo, Structure
+  name: ящик АнКо
+  components:
+  - type: StorageFill
+    contents:
+      - id: ClothingOuterHardsuitPetal
+        amount: 1
+      - id: JetpackAnCoFilled
+        amount: 1
+
+- type: entity
+  parent: [WeaponCaseLong, BaseC1Contraband]
+  id: AnCoCaseLongC1Bundle
+  name: оружейный ящик
+  description: Ящик для хранения крупнокалиберного оружия и аксессуаров к нему.
+  components:
+  - type: Sprite
+    sprite: _Horizon/_Fractions/AnCo/Objects/Storage/Cases/miligalax-case-long.rsi
+  - type: Item
+    sprite: _Horizon/_Fractions/AnCo/Objects/Storage/Cases/miligalax-case-long.rsi
+    size: Large
+    shape:
+    - 0,0,5,3
+
+- type: entity
+  parent: [WeaponCaseShort, BaseC1Contraband]
+  id: AnCoCaseShortC1Bundle
+  name: оружейный ящик
+  description: Ящик для хранения малокалиберного оружия и аксессуаров к нему.
+  suffix: Short
+  components:
+  - type: Sprite
+    sprite: _Horizon/_Fractions/AnCo/Objects/Storage/Cases/miligalax-case-short.rsi
+  - type: Item
+    sprite: _Horizon/_Fractions/AnCo/Objects/Storage/Cases/miligalax-case-short.rsi
+    size: Normal
+    shape:
+    - 0,0,3,1
+
+- type: entity
+  parent: AnCoCaseShortC1Bundle
+  id: WeaponCaseShortC1BunlePistolAnCo
+  name: Набор 'Игла' АнКо
+  description: "Небольшой, но эффективный полу-автоматический пистолет, использует корпоративный боеприпас .35 АнКо."
+  components:
+  - type: StorageFill
+    contents:
+      - id: WeaponPistolAnCo
+      - id: MagazinePistol35
+        amount: 2
+
+- type: entity
+  parent: AnCoCaseLongC1Bundle
+  id: WeaponCaseShortC1BunleRifleAnCo
+  name: Набор 'Шершень' АнКо
+  description: "Легкий полу-автоматический карабин, использует корпоративный боеприпас .20 АнКо."
+  components:
+  - type: StorageFill
+    contents:
+      - id: WeaponRiflesAnCo
+      - id: MagazineRifle20
+        amount: 2
+
+- type: entity
+  parent: AnCoCaseLongC1Bundle
+  id: WeaponCaseShortC1BunleShotgunAnCo
+  name: Набор 'Метеор' АнКо
+  description: "Полу-автоматический дробовик, использует корпоративный боеприпас .50 АнКо."
+  components:
+  - type: StorageFill
+    contents:
+      - id: WeaponShotgunAnCo
+      - id: MagazineAnCoShotgun50
+        amount: 2
+
+- type: entity
+  parent: CrateBaseC1AnCo
+  id: HardsuitCrateAnCoPetal
+  name: Набор 'Лепесток' АнКо
+  description: "Продвинутый E.V.A. для работ в космическом пространстве"
+  components:
+  - type: StorageFill
+    contents:
+      - id: ClothingOuterHardsuitPetal
+      - id: JetpackAnCoFilled
+
+- type: entity
+  parent: CrateBaseC1AnCo
+  id: HardsuitCrateAnCoGranite
+  name: Набор 'Гранит' АнКо
+  description: "Защитный скафандр АнКо."
+  components:
+  - type: StorageFill
+    contents:
+      - id: ClothingOuterHardsuitGranite
+      - id: ClothingBeltWebbingAnCo
+      - id: JetpackAnCoFilled
+
+- type: entity
+  parent: CrateBaseC1AnCo
+  id: HardsuitCrateAnCoSalvage
+  name: Набор утилизатора АнКо
+  description: "Корпоративная модификация утилизаторского скафандра АнКо. Джетпак АнКо в комплекте."
+  components:
+  - type: StorageFill
+    contents:
+      - id: ClothingOuterHardsuitAnCoMaximPrototype
+      - id: JetpackAnCoFilled

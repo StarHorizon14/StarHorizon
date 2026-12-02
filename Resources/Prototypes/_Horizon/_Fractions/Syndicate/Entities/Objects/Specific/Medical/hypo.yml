@@ -1,0 +1,39 @@
+- type: entity
+  name: гипоспрей Интердайн
+  parent: [BaseItem]
+  description: "Корпоративный гипоспрей Interdyne, использует редкую технологию ввода медикоментов, хранит рекордные объёмы смесей, жертвуя рскоростью подачи."
+  id: HypoInterdyne
+  suffix: Interdyne
+  components:
+  - type: Sprite
+    sprite: _Horizon/_Fractions/Syndicate/Objects/Specific/Medical/hypo-interdyne.rsi
+    layers:
+      - state: hypo
+        map: ["enum.SolutionContainerLayers.Base"]
+      - state: hypo_fill1
+        map: ["enum.SolutionContainerLayers.Fill"]
+        visible: false
+  - type: Item
+    sprite: _Horizon/_Fractions/Syndicate/Objects/Specific/Medical/hypo-interdyne.rsi
+  - type: SolutionContainerManager
+    solutions:
+      hypospray:
+        maxVol: 35
+  - type: RefillableSolution
+    solution: hypospray
+  - type: ExaminableSolution
+    solution: hypospray
+    exactVolume: true
+  - type: Hypospray
+    onlyAffectsMobs: false
+  - type: UseDelay
+    delay: 0.5
+  - type: Appearance
+  - type: SolutionContainerVisuals
+    maxFillLevels: 4
+    fillBaseName: hypo_fill
+    solutionName: hypospray
+  - type: Contraband
+    turnInValues:
+      FrontierUplinkCoin: 4
+      Doubloon: 4

@@ -4,6 +4,7 @@
   id: GSecOfficer
   name: Офицер Горлекс
   description: Полевой командир агентов ЧВК «Gorlex Securities LLC».
+  salary: 65000
   playTimeTracker: JobGSecOfficerOld
   forceFaction: FactionGSec
   requirements:
@@ -57,6 +58,7 @@
   id: GSecAgent
   name: Агент Горлекс
   description: Сотрудник ЧВК «Gorlex Securities LLC».
+  salary: 35000
   playTimeTracker: JobGSecAgentOld
   forceFaction: FactionGSec
   requirements:
@@ -106,6 +108,7 @@
   id: GSecTech
   name: Техник Горлекс
   description: Специалист по решению практических задач.
+  salary: 50000
   playTimeTracker: JobGSecTechOld
   forceFaction: FactionGSec
   requirements:
@@ -154,6 +157,7 @@
   id: GSecMedic
   name: Санитар Горлекс
   description: Спасай жизни тех, кого надо.
+  salary: 55000
   playTimeTracker: JobGSecMedicOld
   forceFaction: FactionGSec
   requirements:
@@ -206,6 +210,7 @@
   id: GSecRecruit
   name: Рекрут Горлекс
   description: Новый сотрудник ЧВК «Gorlex Securities LLC».
+  salary: 25000
   playTimeTracker: JobGSecRecruitOld
   forceFaction: FactionGSec
   startingGear: BaseGSecRecruitGear

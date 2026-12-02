@@ -237,7 +237,7 @@
   - type: Contraband
     severity: Class3General
   - type: AccessReader
-    access: [[ AccessGSec], [AccessAnCoKnight ]]
+    access: [[  ]]
 
 - type: entity
   id: CrateGSecPraetorBundle
@@ -260,7 +260,7 @@
   - type: Contraband
     severity: Class3General
   - type: AccessReader
-    access: [[ AccessGSec], [AccessAnCoKnight ]]
+    access: [[  ]]
 
 - type: entity
   id: CrateGSecFoodBundle

@@ -47,7 +47,7 @@
     sprite: _Horizon/Structures/Specific/trade.rsi
     layers:
     - state: engi_base
-    - state: smuggling_base
+    - state: line_smuggling
     - state: engi_tool
   - type: HorizonFactionPrice
     priceMarket: 4000
@@ -67,7 +67,7 @@
     sprite: _Horizon/Structures/Specific/trade.rsi
     layers:
     - state: engi_base
-    - state: smuggling_base
+    - state: line_smuggling
     - state: engi_fuel
   - type: HorizonFactionPrice
     priceMarket: 6000
@@ -87,7 +87,7 @@
     sprite: _Horizon/Structures/Specific/trade.rsi
     layers:
     - state: engi_base
-    - state: smuggling_base
+    - state: line_smuggling
     - state: engi_elec
   - type: HorizonFactionPrice
     priceMarket: 6000
@@ -109,7 +109,7 @@
     sprite: _Horizon/Structures/Specific/trade.rsi
     layers:
     - state: med_base
-    - state: smuggling_base
+    - state: line_blue
     - state: med_medical
   - type: HorizonFactionPrice
     priceMarket: 5000
@@ -129,7 +129,7 @@
     sprite: _Horizon/Structures/Specific/trade.rsi
     layers:
     - state: med_base
-    - state: smuggling_base
+    - state: line_orange
     - state: med_chem
   - type: HorizonFactionPrice
     priceMarket: 5000
@@ -149,10 +149,30 @@
     sprite: _Horizon/Structures/Specific/trade.rsi
     layers:
     - state: med_base
-    - state: smuggling_base
+    - state: line_blue
     - state: med_implants
   - type: HorizonFactionPrice
     priceMarket: 5000
+    priceAnCo: 1.3
+    priceNanoTrasen: 1.2
+    pricePirate: 0.5
+    priceSyndicate: 1.1
+    priceFrontier: 0.5
+
+- type: entity
+  parent: BaseHorizonTradeItem
+  id: TradeGoodsMedOrgans
+  name: запечатанный ящик органов
+  description: "Запечатанный ящик с донорскими органами."
+  components:
+  - type: Sprite
+    sprite: _Horizon/Structures/Specific/trade.rsi
+    layers:
+    - state: med_base
+    - state: line_blue
+    - state: med_organs
+  - type: HorizonFactionPrice
+    priceMarket: 7000
     priceAnCo: 1.3
     priceNanoTrasen: 1.2
     pricePirate: 0.5
@@ -171,7 +191,7 @@
     sprite: _Horizon/Structures/Specific/trade.rsi
     layers:
     - state: sci_base
-    - state: smuggling_base
+    - state: line_green
     - state: sci_equipment
   - type: HorizonFactionPrice
     priceMarket: 7000
@@ -191,7 +211,7 @@
     sprite: _Horizon/Structures/Specific/trade.rsi
     layers:
     - state: sci_base
-    - state: smuggling_base
+    - state: line_green
     - state: sci_artefact
   - type: HorizonFactionPrice
     priceMarket: 5000
@@ -211,7 +231,7 @@
     sprite: _Horizon/Structures/Specific/trade.rsi
     layers:
     - state: sci_base
-    - state: smuggling_base
+    - state: line_green
     - state: sci_prototype
   - type: HorizonFactionPrice
     priceMarket: 7000
@@ -225,6 +245,26 @@
 
 - type: entity
   parent: BaseHorizonTradeItem
+  id: TradeGoodsServiceToys
+  name: запечатанный ящик плюшевых игрушек
+  description: "Запечатанный ящик с мягкими игрушками."
+  components:
+  - type: Sprite
+    sprite: _Horizon/Structures/Specific/trade.rsi
+    layers:
+    - state: serv_base
+    - state: line_smuggling
+    - state: nt_cyber
+  - type: HorizonFactionPrice
+    priceMarket: 5000
+    priceAnCo: 0.7
+    priceNanoTrasen: 1.0
+    pricePirate: 0.7
+    priceSyndicate: 0.7
+    priceFrontier: 0.7
+
+- type: entity
+  parent: BaseHorizonTradeItem
   id: TradeGoodsServiceFood
   name: запечатанный ящик провизии
   description: "Запечатанный ящик с готовой едой и продовольственными припасами."
@@ -233,7 +273,7 @@
     sprite: _Horizon/Structures/Specific/trade.rsi
     layers:
     - state: serv_base
-    - state: smuggling_base
+    - state: line_smuggling
     - state: serv_eat
   - type: HorizonFactionPrice
     priceMarket: 3000
@@ -253,7 +293,7 @@
     sprite: _Horizon/Structures/Specific/trade.rsi
     layers:
     - state: serv_base
-    - state: smuggling_base
+    - state: line_smuggling
     - state: serv_water
   - type: HorizonFactionPrice
     priceMarket: 3000
@@ -273,7 +313,7 @@
     sprite: _Horizon/Structures/Specific/trade.rsi
     layers:
     - state: serv_base
-    - state: smuggling_base
+    - state: line_smuggling
     - state: serv_seed
   - type: HorizonFactionPrice
     priceMarket: 3000
@@ -293,7 +333,7 @@
     sprite: _Horizon/Structures/Specific/trade.rsi
     layers:
     - state: serv_base
-    - state: smuggling_base
+    - state: line_smuggling
     - state: serv_soap
   - type: HorizonFactionPrice
     priceMarket: 3000
@@ -313,8 +353,8 @@
     sprite: _Horizon/Structures/Specific/trade.rsi
     layers:
     - state: serv_base
-    - state: smuggling_base
-    - state: serv_supplay
+    - state: line_smuggling
+    - state: serv_supply
   - type: HorizonFactionPrice
     priceMarket: 5000
     priceAnCo: 0.5
@@ -333,7 +373,7 @@
     sprite: _Horizon/Structures/Specific/trade.rsi
     layers:
     - state: serv_base
-    - state: smuggling_base
+    - state: line_smuggling
     - state: serv_suit
   - type: HorizonFactionPrice
     priceMarket: 5000
@@ -347,7 +387,7 @@
 
 - type: entity
   parent: BaseHorizonTradeItem
-  id: TradeGoodAmmo
+  id: TradeGoodsAmmo
   name: Запечатанный ящик боеприпасов
   description: Герметично запечатанный ящик с довоенными боеприпасами. Наклейка на боку указывает на консоль экспорта.
   components:
@@ -355,7 +395,7 @@
     sprite: _Horizon/Structures/Specific/trade.rsi
     layers:
     - state: nfsd_base
-    - state: smuggling_base
+    - state: line_nfsd
     - state: nfsd_ammo
   - type: HorizonFactionPrice
     priceMarket: 7000
@@ -367,7 +407,7 @@
 
 - type: entity
   parent: BaseHorizonTradeItem
-  id: TradeGoodGunparts
+  id: TradeGoodsGunparts
   name: Запечатанный ящик оружейных деталей
   description: Герметично запечатанный ящик с разнообразными оружейными деталями. Наклейка на боку указывает на консоль экспорта.
   components:
@@ -375,7 +415,7 @@
     sprite: _Horizon/Structures/Specific/trade.rsi
     layers:
     - state: nfsd_base
-    - state: smuggling_base
+    - state: line_nfsd
     - state: nfsd_gun_detail
   - type: HorizonFactionPrice
     priceMarket: 7000
@@ -389,7 +429,7 @@
 
 - type: entity
   parent: BaseHorizonTradeItem
-  id: TradeGoodAlloys
+  id: TradeGoodsAlloys
   name: Поставка высокосортных сплавов
   description: Запечатанный ящик со специализированными пластальными сплавами. Чаще всего используются в военных судах.
   components:
@@ -397,7 +437,7 @@
     sprite: _Horizon/Structures/Specific/trade.rsi
     layers:
     - state: steel_base
-    - state: smuggling_base
+    - state: line_smuggling
     - state: steel_alloys
   - type: HorizonFactionPrice
     priceMarket: 7000
@@ -409,7 +449,7 @@
 
 - type: entity
   parent: BaseHorizonTradeItem
-  id: TradeGoodScrap
+  id: TradeGoodsScrap
   name: Запечатанный ящик лома
   description: Герметично запечатанный ящик с разнообразным ломом. Наклейка на боку указывает на консоль экспорта.
   components:
@@ -417,7 +457,7 @@
     sprite: _Horizon/Structures/Specific/trade.rsi
     layers:
     - state: steel_base
-    - state: smuggling_base
+    - state: line_smuggling
     - state: steel_scrap
   - type: HorizonFactionPrice
     priceMarket: 4000
@@ -431,7 +471,7 @@
 
 - type: entity
   parent: BaseHorizonTradeItem
-  id: TradeGoodFabrics
+  id: TradeGoodsFabrics
   name: Запечатанная поставка тканей
   description: Запечатанная поставка качественных имперских тканей.
   components:
@@ -439,7 +479,7 @@
     sprite: _Horizon/Structures/Specific/trade.rsi
     layers:
     - state: steel_base
-    - state: smuggling_base
+    - state: line_smuggling
     - state: steel_textile
   - type: HorizonFactionPrice
     priceMarket: 3000
@@ -454,7 +494,7 @@
 
 - type: entity
   parent: BaseHorizonTradeItem
-  id: TradeGoodNanoTrasen
+  id: TradeGoodsNanoTrasen
   name: Корпоративный ящик NanoTrasen
   description: Антикварный грузовой ящик, полный потребительских товаров NanoTrasen, которые так и не были доставлены. Сам по себе не стоит много, но коллекционеры могут заплатить приличную сумму.
   components:
@@ -462,7 +502,7 @@
     sprite: _Horizon/Structures/Specific/trade.rsi
     layers:
     - state: nt_base
-    - state: smuggling_base
+    - state: line_nt
     - state: nt_nt
   - type: HorizonFactionPrice
     priceMarket: 15000
@@ -473,7 +513,7 @@
 
 - type: entity
   parent: BaseHorizonTradeItem
-  id: TradeGoodOldCyber
+  id: TradeGoodsOldCyber
   name: Антикварный ящик кибернетики
   description: Антикварный грузовой ящик, полный кибернетики NanoTrasen и запчастей, которые так и не были доставлены. Большая часть сломана, но запечатанные ящики перепродаются мусорщикам по приличной цене.
   components:
@@ -481,7 +521,7 @@
     sprite: _Horizon/Structures/Specific/trade.rsi
     layers:
     - state: nt_base
-    - state: smuggling_base
+    - state: line_nt
     - state: nt_cyber
   - type: HorizonFactionPrice
     priceMarket: 15000
@@ -493,7 +533,7 @@
 
 - type: entity
   parent: BaseHorizonTradeItem
-  id: TradeGoodOldParts
+  id: TradeGoodsOldParts
   name: Антикварный ящик запчастей
   description: Антикварный грузовой ящик, полный механических изделий NanoTrasen и запчастей, которые так и не были доставлены. Большая часть сломана, но запечатанные ящики перепродаются мусорщикам по приличной цене.
   components:
@@ -501,7 +541,7 @@
     sprite: _Horizon/Structures/Specific/trade.rsi
     layers:
     - state: nt_base
-    - state: smuggling_base
+    - state: line_nt
     - state: nt_detal
   - type: HorizonFactionPrice
     priceMarket: 15000
@@ -516,7 +556,7 @@
 
 - type: entity
   parent: [BaseHorizonTradeItem, BaseAnCoContraband]
-  id: TradeGoodUnionWeapon
+  id: TradeGoodsUnionWeapon
   name: Ящик оружейных деталей АнКо
   description: Ящик с массово производимыми оружейными деталями, изготовленными AnroxComputer`s.
   components:
@@ -524,7 +564,7 @@
     sprite: _Horizon/Structures/Specific/trade.rsi
     layers:
     - state: anco_base
-    - state: anco_smuggling
+    - state: line_anco
     - state: anco_gun_detail
   - type: HorizonFactionPrice
     priceMarket: 15000
@@ -536,7 +576,7 @@
 
 - type: entity
   parent: [BaseHorizonTradeItem, BaseAnCoContraband]
-  id: TradeGoodUnionArmor
+  id: TradeGoodsUnionArmor
   name: Ящик бронедеталей АнКо
   description: Ящик с массово производимыми бронедеталями, изготовленными AnroxComputer`s.
   components:
@@ -544,7 +584,7 @@
     sprite: _Horizon/Structures/Specific/trade.rsi
     layers:
     - state: anco_base
-    - state: anco_smuggling
+    - state: line_anco
     - state: anco_shield
   - type: HorizonFactionPrice
     priceMarket: 15000
@@ -556,7 +596,7 @@
 
 - type: entity
   parent: [BaseHorizonTradeItem, BaseAnCoContraband]
-  id: TradeGoodUnionBallistic
+  id: TradeGoodsUnionBallistic
   name: Запечатанный ящик баллистики АнКо
   description: Ящик с деталями баллистического вооружения производства AnroxComputer`s.
   components:
@@ -564,7 +604,7 @@
     sprite: _Horizon/Structures/Specific/trade.rsi
     layers:
     - state: anco_base
-    - state: anco_smuggling
+    - state: line_anco
     - state: anco_ballistic
   - type: HorizonFactionPrice
     priceMarket: 15000
@@ -575,16 +615,16 @@
     priceFrontier: 1.0
 
 - type: entity
-  parent: [BaseHorizonTradeItem]
-  id: TradeGoodSyndicateFuel
+  parent: [BaseHorizonTradeItem, BaseC3SyndicateContraband]
+  id: TradeGoodsSyndicateFuel
   name: Ящик контрабандного топлива
   description: Ящик с контрабандным топливом
   components:
   - type: Sprite
     sprite: _Horizon/Structures/Specific/trade.rsi
     layers:
-    - state: synd_base
-    - state: contraband_base
+    - state: syndi_base
+    - state: line_syndi
     - state: engi_fuelcontr
   - type: HorizonFactionPrice
     priceMarket: 10000
@@ -595,16 +635,16 @@
     priceFrontier: 2
 
 - type: entity
-  parent: [BaseHorizonTradeItem]
-  id: TradeGoodSyndicateDetal
+  parent: [BaseHorizonTradeItem, BaseC3SyndicateContraband]
+  id: TradeGoodsSyndicateDetal
   name: Ящик контрабандных деталей
   description: Ящик с контрабандными деталями для оружия
   components:
   - type: Sprite
     sprite: _Horizon/Structures/Specific/trade.rsi
     layers:
-    - state: synd_base
-    - state: contraband_base
+    - state: syndi_base
+    - state: line_syndi
     - state: nfsd_gun_detail
   - type: HorizonFactionPrice
     priceMarket: 10000
@@ -615,16 +655,16 @@
     priceFrontier: 2
 
 - type: entity
-  parent: [BaseHorizonTradeItem]
-  id: TradeGoodSyndicateSubs
+  parent: [BaseHorizonTradeItem, BaseC3SyndicateContraband]
+  id: TradeGoodsSyndicateSubs
   name: Ящик контрабандных веществ
   description: Ящик с контрабандными химическими веществами
   components:
   - type: Sprite
     sprite: _Horizon/Structures/Specific/trade.rsi
     layers:
-    - state: synd_base
-    - state: contraband_base
+    - state: syndi_base
+    - state: line_orange
     - state: med_chem
   - type: HorizonFactionPrice
     priceMarket: 10000
@@ -635,8 +675,8 @@
     priceFrontier: 2
 
 - type: entity
-  parent: [BaseHorizonTradeItem]
-  id: TradeGoodPirateNarc
+  parent: [BaseHorizonTradeItem, BaseC3PirateContraband]
+  id: TradeGoodsPirateNarc
   name: Ящик контрабандных наркотиков
   description: Ящик с контрабандными припаса наркотических веществ
   components:
@@ -644,7 +684,7 @@
     sprite: _Horizon/Structures/Specific/trade.rsi
     layers:
     - state: pirate_base
-    - state: contraband_base
+    - state: line_blackmarket
     - state: med_narc
   - type: HorizonFactionPrice
     priceMarket: 10000
@@ -655,8 +695,8 @@
     priceFrontier: 2
 
 - type: entity
-  parent: [BaseHorizonTradeItem]
-  id: TradeGoodPirateWater
+  parent: [BaseHorizonTradeItem, BaseC3PirateContraband]
+  id: TradeGoodsPirateWater
   name: Ящик контрабандных алкогольных напитков
   description: Ящик с контрабандной выпивкой
   components:
@@ -664,7 +704,7 @@
     sprite: _Horizon/Structures/Specific/trade.rsi
     layers:
     - state: pirate_base
-    - state: contraband_base
+    - state: line_blackmarket
     - state: serv_water
   - type: HorizonFactionPrice
     priceMarket: 10000
@@ -675,8 +715,8 @@
     priceFrontier: 2
 
 - type: entity
-  parent: [BaseHorizonTradeItem]
-  id: TradeGoodPirateGold
+  parent: [BaseHorizonTradeItem, BaseC3PirateContraband]
+  id: TradeGoodsPirateGold
   name: Ящик контрабандных украшений
   description: Ящик с контрабандными украшениями.
   components:
@@ -684,7 +724,7 @@
     sprite: _Horizon/Structures/Specific/trade.rsi
     layers:
     - state: pirate_base
-    - state: contraband_base
+    - state: line_blackmarket
     - state: steel_alloys
   - type: HorizonFactionPrice
     priceMarket: 10000
@@ -693,3 +733,256 @@
     pricePirate: 0.5
     priceSyndicate: 0.8
     priceFrontier: 2
+
+# Corpos+Unique
+
+- type: entity
+  parent: [BaseHorizonTradeItem]
+  id: TradeGoodsGSecDetal
+  name: Ящик военных деталей
+  description: Ящик с деталями для военного вооружения
+  components:
+  - type: Sprite
+    sprite: _Horizon/Structures/Specific/trade.rsi
+    layers:
+    - state: gsec_base
+    - state: line_gsec
+    - state: nt_detal
+  - type: HorizonFactionPrice
+    priceMarket: 10000
+    priceAnCo: 1.5
+    priceNanoTrasen: 1.3
+    pricePirate: 0.8
+    priceSyndicate: 0.5
+    priceFrontier: 2
+
+- type: entity
+  parent: BaseHorizonTradeItem
+  id: TradeGoodsGSecAmmo
+  name: Запечатанный ящик боеприпасов
+  description: Герметично запечатанный ящик с довоенными боеприпасами. Наклейка на боку указывает на консоль экспорта.
+  components:
+  - type: Sprite
+    sprite: _Horizon/Structures/Specific/trade.rsi
+    layers:
+    - state: gsec_base
+    - state: line_gsec
+    - state: nfsd_ammo
+  - type: HorizonFactionPrice
+    priceMarket: 7000
+    priceAnCo: 0.7
+    priceNanoTrasen: 0.5
+    pricePirate: 1.2
+    priceSyndicate: 1.5
+    priceFrontier: 0.7
+
+- type: entity
+  parent: [BaseHorizonTradeItem]
+  id: TradeGoodsGSecCorp
+  name: Ящик поставок Горлекс
+  description: Тяжелый ящик товаров и снаряжения «Gorlex Securities LLC».
+  components:
+  - type: Sprite
+    sprite: _Horizon/_Fractions/GSec/Structures/Storage/crate_secure.rsi
+    layers:
+    - state: icon
+    - state: locked
+  - type: HorizonFactionPrice
+    priceMarket: 10000
+    priceAnCo: 0.5
+    priceNanoTrasen: 0.5
+    pricePirate: 1.5
+    priceSyndicate: 1.5
+    priceFrontier: 1
+
+- type: entity
+  parent: [BaseHorizonTradeItem, BaseC3SyndicateContraband]
+  id: TradeGoodsGXMCorp
+  name: Ящик контрабанды Мародёров Горлекса
+  description: Ящик с крайне опасным содержимым. Возможно взрывоопасен.
+  components:
+  - type: Sprite
+    sprite: _Horizon/_Fractions/Syndicate/Structures/Storage/Crates/gxm_secure.rsi
+    layers:
+    - state: icon
+    - state: locked
+  - type: HorizonFactionPrice
+    priceMarket: 10000
+    priceAnCo: 0.5
+    priceNanoTrasen: 0.5
+    pricePirate: 1.5
+    priceSyndicate: 1.5
+    priceFrontier: 1
+  - type: RadiationSource
+    intensity: 1
+
+- type: entity
+  parent: [BaseHorizonTradeItem, BaseC3SyndicateContraband]
+  id: TradeGoodsSyndiCorp
+  name: Ящик поставок Трёх-главой Гидры
+  description: Ящик поставок Синдиката. Без приказа не открывать!
+  components:
+  - type: Sprite
+    sprite: _Horizon/_Fractions/Syndicate/Structures/Storage/Crates/syndi_secure.rsi
+    layers:
+    - state: icon
+    - state: locked
+  - type: HorizonFactionPrice
+    priceMarket: 10000
+    priceAnCo: 0.7
+    priceNanoTrasen: 0.5
+    pricePirate: 1.5
+    priceSyndicate: 1.5
+    priceFrontier: 0.5
+
+- type: entity
+  parent: [BaseHorizonTradeItem]
+  id: TradeGoodsCybersunCorp
+  name: Ящик электроники Киберсан
+  description: Ящик микросхем и электроники «Cybersun Industries».
+  components:
+  - type: Sprite
+    sprite: _Horizon/_Fractions/Syndicate/Structures/Storage/Crates/cybersun_secure.rsi
+    layers:
+    - state: icon
+    - state: locked
+  - type: HorizonFactionPrice
+    priceMarket: 10000
+    priceAnCo: 0.7
+    priceNanoTrasen: 1.5
+    pricePirate: 0.5
+    priceSyndicate: 1.5
+    priceFrontier: 0.7
+
+- type: entity
+  parent: [BaseHorizonTradeItem]
+  id: TradeGoodsInterdyneCorp
+  name: Ящик медикаменов Интердайн
+  description: Ящик лекарств и реагентов «Interdyne Pharmaceutics».
+  components:
+  - type: Sprite
+    sprite: _Horizon/_Fractions/Syndicate/Structures/Storage/Crates/interdyne_secure.rsi
+    layers:
+    - state: icon
+    - state: locked
+  - type: HorizonFactionPrice
+    priceMarket: 15000
+    priceAnCo: 0.5
+    priceNanoTrasen: 0.7
+    pricePirate: 0.7
+    priceSyndicate: 1.5
+    priceFrontier: 0.5
+
+- type: entity
+  parent: [BaseHorizonTradeItem]
+  id: TradeGoodsDonkCorp
+  name: Ящик донк-пакетов
+  description: Ящик лекарств и реагентов «Donk Co.».
+  components:
+  - type: Sprite
+    sprite: _Horizon/_Fractions/Syndicate/Structures/Storage/Crates/donk_secure.rsi
+    layers:
+    - state: icon
+    - state: locked
+  - type: HorizonFactionPrice
+    priceMarket: 3000
+    priceAnCo: 0.7
+    priceNanoTrasen: 1
+    pricePirate: 1
+    priceSyndicate: 1
+    priceFrontier: 1.2
+
+- type: entity
+  parent: [BaseHorizonTradeItem]
+  id: TradeGoodsWaffleCorp
+  name: Ящик выпечки Waffle Co.
+  description: Ящик лекарств и реагентов «Waffle Co.».
+  components:
+  - type: Sprite
+    sprite: _Horizon/_Fractions/Syndicate/Structures/Storage/Crates/waffle_secure.rsi
+    layers:
+    - state: icon
+    - state: locked
+  - type: HorizonFactionPrice
+    priceMarket: 3000
+    priceAnCo: 0.7
+    priceNanoTrasen: 1.2
+    pricePirate: 1
+    priceSyndicate: 1.2
+    priceFrontier: 1
+
+- type: entity
+  parent: [BaseHorizonTradeItem]
+  id: TradeGoodsNakamuraCorp
+  name: Ящик поставок Накамуры
+  description: Ящик электроники «Nakamura Engineering».
+  components:
+  - type: Sprite
+    sprite: _Horizon/Structures/Storage/Crates/nakamura_secure.rsi
+    layers:
+    - state: icon
+    - state: locked
+  - type: HorizonFactionPrice
+    priceMarket: 15000
+    priceAnCo: 0.5
+    priceNanoTrasen: 0.7
+    pricePirate: 0.5
+    priceSyndicate: 0.5
+    priceFrontier: 1.0
+
+- type: entity
+  parent: [BaseHorizonTradeItem]
+  id: TradeGoodsArcadiaCorp
+  name: Запечатанный ящик Аркадии
+  description: Защищенный ящик «Arcadia Industries».
+  components:
+  - type: Sprite
+    sprite: _Horizon/Structures/Storage/Crates/arcadia_secure.rsi
+    layers:
+    - state: icon
+    - state: locked
+  - type: HorizonFactionPrice
+    priceMarket: 20000
+    priceAnCo: 0.7
+    priceNanoTrasen: 0.7
+    pricePirate: 0.7
+    priceSyndicate: 1.0
+    priceFrontier: 0.7
+
+- type: entity
+  parent: [BaseHorizonTradeItem, BaseC1Contraband]
+  id: TradeGoodsHephaestusCorp
+  name: Запечатанный ящик Гефеста
+  description: Защищенный ящик «Hephaestus Industries».
+  components:
+  - type: Sprite
+    sprite: _Horizon/Structures/Storage/Crates/hephaestus_secure.rsi
+    layers:
+    - state: icon
+    - state: locked
+  - type: HorizonFactionPrice
+    priceMarket: 20000
+    priceAnCo: 0.7
+    priceNanoTrasen: 0.7
+    pricePirate: 0.7
+    priceSyndicate: 1.0
+    priceFrontier: 0.7
+
+- type: entity
+  parent: [BaseHorizonTradeItem, BaseC3PirateContraband]
+  id: TradeGoodsPirateCorp
+  name: Запечатанный пиратский ящик
+  description: Ящик, наполненный пиратскими припасами.
+  components:
+  - type: Sprite
+    sprite: _Horizon/_Fractions/Pirate/Structures/Storage/Crates/pirate_secure.rsi
+    layers:
+    - state: icon
+    - state: locked
+  - type: HorizonFactionPrice
+    priceMarket: 7000
+    priceAnCo: 0.5
+    priceNanoTrasen: 0.5
+    pricePirate: 1
+    priceSyndicate: 0.7
+    priceFrontier: 0.5
