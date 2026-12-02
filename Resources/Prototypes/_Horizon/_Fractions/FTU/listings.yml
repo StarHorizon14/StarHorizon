@@ -1,0 +1,84 @@
+# Ассортимент консоли заказов FTU (цены в кредитах, списываются с банковского счёта).
+
+# Инструменты торговца
+- type: listing
+  id: FTUAppraisalTool
+  name: "Оценщик"
+  description: "Показывает рыночную стоимость предмета."
+  productEntity: AppraisalTool
+  cost:
+    Speso: 600
+  categories:
+  - FTUOrdersTools
+
+- type: listing
+  id: FTUHandLabeler
+  name: "Этикетировщик"
+  description: "Подпишите ящики, чтобы не перепутать адресатов."
+  productEntity: HandLabeler
+  cost:
+    Speso: 400
+  categories:
+  - FTUOrdersTools
+
+- type: listing
+  id: FTUHandheldGPS
+  name: "Портативный GPS"
+  description: "Чтобы найти дорогу до адресата."
+  productEntity: HandheldGPSBasic
+  cost:
+    Speso: 800
+  categories:
+  - FTUOrdersTools
+
+- type: listing
+  id: FTURadioHandheld
+  name: "Портативная рация"
+  description: "Связь с заказчиком в пути."
+  productEntity: RadioHandheld
+  cost:
+    Speso: 500
+  categories:
+  - FTUOrdersTools
+
+# Грузовое оборудование
+- type: listing
+  id: FTUCargoPallet
+  name: "Грузовой поддон"
+  description: "Поддон для погрузки и продажи ящиков."
+  productEntity: CargoPallet
+  cost:
+    Speso: 1500
+  categories:
+  - FTUOrdersCargo
+
+- type: listing
+  id: FTUCrateGenericSteel
+  name: "Стальной ящик"
+  description: "Пустой ящик для перевозки груза."
+  productEntity: CrateGenericSteel
+  cost:
+    Speso: 300
+  categories:
+  - FTUOrdersCargo
+
+# Снаряжение
+- type: listing
+  id: FTUBeltUtilityFilled
+  name: "Пояс с инструментами"
+  description: "Полный набор инструментов на поясе."
+  productEntity: ClothingBeltUtilityFilled
+  cost:
+    Speso: 1200
+  categories:
+  - FTUOrdersEquipment
+
+- type: listing
+  id: FTUBackpackDuffel
+  name: "Вещмешок"
+  description: "Вместительная сумка для мелких грузов."
+  productEntity: ClothingBackpackDuffel
+  cost:
+    Speso: 700
+  categories:
+  - FTUOrdersEquipment

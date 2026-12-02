@@ -1,0 +1,8 @@
+# Накладная, печатается консолью перевозок (содержимое и адрес загрузки задаются при печати).
+- type: entity
+  id: PaperFreightManifest
+  parent: PaperCargoInvoice
+  name: накладная на перевозку
+  description: Накладная с перечнем грузов и адресов. Внесите её в консоль перевозок на пункте загрузки, чтобы получить ящики.
+  components:
+  - type: FreightManifest

@@ -1,0 +1,20 @@
+- type: entity
+  parent: [BaseComputer, StorePresetFTUOrders]
+  id: ComputerFTUOrders
+  name: консоль заказов FTU
+  description: Заказ снаряжения для торговцев. Оплата списывается с банковского счёта; торговые токены, вложенные в консоль, дают скидку.
+  suffix: FTU
+  components:
+  - type: StoreBankPayment
+    discountPerToken: 0.02
+    maxDiscount: 0.30
+  - type: UserInterface
+    interfaces:
+      enum.StoreUiKey.Key:
+        type: StoreBoundUserInterface
+  - type: ActivatableUI
+    key: enum.StoreUiKey.Key
+  - type: PointLight
+    radius: 1.5
+    energy: 1.6
+    color: "#e6b23c"
