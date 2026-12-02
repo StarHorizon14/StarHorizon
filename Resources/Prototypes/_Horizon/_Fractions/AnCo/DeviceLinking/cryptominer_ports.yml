@@ -1,0 +1,10 @@
+- type: sourcePort
+  id: CryptominerHubSender
+  name: signal-port-name-cryptominer-hub-sender
+  description: signal-port-description-cryptominer-hub-sender
+  defaultLinks: [ CryptominerHubReceiver ]
+
+- type: sinkPort
+  id: CryptominerHubReceiver
+  name: signal-port-name-cryptominer-hub-receiver
+  description: signal-port-description-cryptominer-hub-receiver

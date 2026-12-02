@@ -49,6 +49,15 @@
 
 - type: entity
   parent: BaseAnCoFlatpack
+  id: CryptominerHubFlatpack
+  suffix: StarHorizon, Anco
+  name: плоскоблок хаба криптомайнеров
+  components:
+  - type: Flatpack
+    entity: CryptominerHub
+
+- type: entity
+  parent: BaseAnCoFlatpack
   id: AnCoComputerShuttleFlatpack
   suffix: StarHorizon, Anco
   name: плоскоблок консоли управления
