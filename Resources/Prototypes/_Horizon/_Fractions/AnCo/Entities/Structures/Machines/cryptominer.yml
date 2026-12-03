@@ -59,6 +59,9 @@
   - type: ApcPowerReceiver
     powerLoad: 500
   - type: ExtensionCableReceiver
+  - type: DeviceLinkSource
+    ports:
+    - CryptominerHubSender
   - type: ActivatableUI
     key: enum.CryptominerUiKey.Key
   - type: UserInterface
@@ -103,6 +106,71 @@
       disk_slot_2: !type:ContainerSlot
       disk_slot_3: !type:ContainerSlot
       disk_slot_4: !type:ContainerSlot
+
+- type: entity
+  id: CryptominerHub
+  parent: [ BaseMachinePowered, ConstructibleMachine, BaseTKAnCoContraband ]
+  name: хаб криптомайнеров
+  suffix: StarHorizon, AnCo, Structure
+  description: Собирает енды с привязанных криптомайнеров и записывает их на вставленный ардониевый диск. Майнеры привязываются мультитулом.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: CryptominerHub
+  - type: Sprite
+    sprite: _Horizon/_Fractions/AnCo/Structures/Machines/server.rsi
+    snapCardinals: true
+    layers:
+      - state: icon
+  - type: Appearance
+  - type: DeviceLinkSink
+    ports:
+    - CryptominerHubReceiver
+  - type: ItemSlots
+    slots:
+      hub_disk_slot:
+        name: cryptominer-hub-slot-disk
+        whitelist:
+          tags:
+            - CryptominerDisk
+  - type: ApcPowerReceiver
+    powerLoad: 200
+  - type: ExtensionCableReceiver
+  - type: Machine
+    board: CryptominerHubMachineCircuitboard
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 200
+      behaviors:
+        - !type:DoActsBehavior
+          acts: [ "Destruction" ]
+    - trigger:
+        !type:DamageTrigger
+        damage: 100
+      behaviors:
+      - !type:DoActsBehavior
+        acts: ["Destruction"]
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          SheetSteel1:
+            min: 1
+            max: 2
+  - type: AmbientOnPowered
+  - type: AmbientSound
+    volume: -9
+    range: 5
+    sound:
+      path: /Audio/Ambience/Objects/server_fans.ogg
+  - type: ContainerContainer
+    containers:
+      machine_board: !type:Container
+      machine_parts: !type:Container
+      hub_disk_slot: !type:ContainerSlot
 
 - type: entity
   parent: [CybersunDataMiner, BaseAnCoContraband]

@@ -3,6 +3,7 @@ using Content.Server.Power.Components;
 using Content.Server.Power.EntitySystems;
 using Content.Shared._Horizon._Fractions.AnCo.Cryptominer;
 using Content.Shared.Containers.ItemSlots;
+using Content.Shared.DeviceLinking;
 using Content.Shared.Power;
 using Robust.Server.GameObjects;
 using Robust.Shared.Containers;
@@ -16,6 +17,7 @@ public sealed class AnCoCryptominerSystem : EntitySystem
     [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
     [Dependency] private readonly UserInterfaceSystem _ui = default!;
     [Dependency] private readonly ItemSlotsSystem _itemSlots = default!;
+    [Dependency] private readonly CryptominerHubSystem _hub = default!;
 
     private float _updateTimer;
     private const float UpdateTime = 1.0f; // Status/temperature update interval
@@ -214,6 +216,9 @@ public sealed class AnCoCryptominerSystem : EntitySystem
                     // Add credits to disks
                     AddCreditsToDisks(uid, creditsGenerated);
                 }
+
+                // Send everything accumulated on the disks to the linked hub
+                TransferToHub(uid, miner);
             }
 
             if (previousState != miner.State)
@@ -276,24 +281,80 @@ public sealed class AnCoCryptominerSystem : EntitySystem
     /// Distributes credits evenly across all inserted disks.
     /// Returns the number of credits actually stored.
     /// </summary>
-    private int AddCreditsToDisks(EntityUid minerUid, int amount)
+    private static readonly string[] DiskSlots =
+    {
+        AnCoCryptominerComponent.DiskSlot1,
+        AnCoCryptominerComponent.DiskSlot2,
+        AnCoCryptominerComponent.DiskSlot3,
+        AnCoCryptominerComponent.DiskSlot4,
+    };
+
+    /// <summary>
+    /// Collects all disks with <see cref="CryptominerDiskComponent"/> inserted into the miner.
+    /// </summary>
+    private List<(EntityUid Uid, CryptominerDiskComponent Disk)> GetDisks(EntityUid minerUid)
     {
         var disks = new List<(EntityUid Uid, CryptominerDiskComponent Disk)>();
 
-        // Collect all disks with CryptominerDiskComponent
-        var disk1 = _itemSlots.GetItemOrNull(minerUid, AnCoCryptominerComponent.DiskSlot1);
-        var disk2 = _itemSlots.GetItemOrNull(minerUid, AnCoCryptominerComponent.DiskSlot2);
-        var disk3 = _itemSlots.GetItemOrNull(minerUid, AnCoCryptominerComponent.DiskSlot3);
-        var disk4 = _itemSlots.GetItemOrNull(minerUid, AnCoCryptominerComponent.DiskSlot4);
+        foreach (var slot in DiskSlots)
+        {
+            var disk = _itemSlots.GetItemOrNull(minerUid, slot);
+            if (disk != null && TryComp<CryptominerDiskComponent>(disk, out var diskComp))
+                disks.Add((disk.Value, diskComp));
+        }
 
-        if (disk1 != null && TryComp<CryptominerDiskComponent>(disk1, out var diskComp1))
-            disks.Add((disk1.Value, diskComp1));
-        if (disk2 != null && TryComp<CryptominerDiskComponent>(disk2, out var diskComp2))
-            disks.Add((disk2.Value, diskComp2));
-        if (disk3 != null && TryComp<CryptominerDiskComponent>(disk3, out var diskComp3))
-            disks.Add((disk3.Value, diskComp3));
-        if (disk4 != null && TryComp<CryptominerDiskComponent>(disk4, out var diskComp4))
-            disks.Add((disk4.Value, diskComp4));
+        return disks;
+    }
+
+    /// <summary>
+    /// Moves credits stored on the miner's disks onto the disk of a linked hub (if any).
+    /// Credits that the hub cannot accept stay on the miner's disks.
+    /// </summary>
+    private void TransferToHub(EntityUid minerUid, AnCoCryptominerComponent miner)
+    {
+        if (!TryComp<DeviceLinkSourceComponent>(minerUid, out var source))
+            return;
+
+        var disks = GetDisks(minerUid);
+        if (disks.Count == 0)
+            return;
+
+        foreach (var (hub, ports) in source.LinkedPorts)
+        {
+            if (!HasComp<CryptominerHubComponent>(hub))
+                continue;
+
+            var linkedViaHubPort = false;
+            foreach (var (sourcePort, _) in ports)
+            {
+                if (sourcePort == miner.HubPort)
+                {
+                    linkedViaHubPort = true;
+                    break;
+                }
+            }
+
+            if (!linkedViaHubPort)
+                continue;
+
+            foreach (var (diskUid, disk) in disks)
+            {
+                if (disk.StoredCredits <= 0)
+                    continue;
+
+                var accepted = _hub.TryDeposit(hub, disk.StoredCredits);
+                if (accepted <= 0)
+                    break; // Hub is unpowered, has no disk or its disk is full
+
+                disk.StoredCredits -= accepted;
+                Dirty(diskUid, disk);
+            }
+        }
+    }
+
+    private int AddCreditsToDisks(EntityUid minerUid, int amount)
+    {
+        var disks = GetDisks(minerUid);
 
         if (disks.Count == 0)
             return 0;

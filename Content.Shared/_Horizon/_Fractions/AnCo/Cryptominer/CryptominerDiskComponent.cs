@@ -18,5 +18,5 @@ public sealed partial class CryptominerDiskComponent : Component
     /// Maximum amount of credits that can be stored on this disk.
     /// </summary>
     [DataField, AutoNetworkedField]
-    public int MaxCredits = 10000;
+    public int MaxCredits = 50000;
 }

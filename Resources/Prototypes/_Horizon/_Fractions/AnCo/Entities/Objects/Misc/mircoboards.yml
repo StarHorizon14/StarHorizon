@@ -113,6 +113,28 @@
       Capacitor: 4
 
 - type: entity
+  id: CryptominerHubMachineCircuitboard
+  parent: [BaseItem, BaseTKAnCoContraband]
+  name: микросхема хаба криптомайнеров АнКо
+  description: Красная прозрачная микросхема с множеством разъёмов для связи.
+  components:
+  - type: Sprite
+    sprite: _Horizon/_Fractions/AnCo/Objects/Misc/ciruitboard.rsi
+    state: boardcrypto
+  - type: Item
+    storedRotation: -90
+  - type: StaticPrice
+    price: 50
+  - type: MachineBoard
+    prototype: CryptominerHub
+    stackRequirements:
+      ArdonSheetStack: 10
+      KazmieSheetStack: 20
+    requirements:
+      MatterBin: 1
+      Capacitor: 2
+
+- type: entity
   id: EngineMachineCircuitboard
   parent: [BaseItem, BaseAnCoContraband]
   name: микросхема двигателя
