@@ -192,15 +192,11 @@ marketplace-examine-more = ПКМ или Shift+ЛКМ осмотреть пре�
 
 marketplace-crystal-slot-name = Блюспейс-кристаллы
 marketplace-delivery-accept = Принять и доставить
-marketplace-delivery-title = [bold]Доставка через секторный телепорт[/bold]
+marketplace-delivery-title = [bold]Доставка телепортом прямо к вам[/bold]
 marketplace-delivery-item = [color={$mutedColor}]Посылка:[/color] {$item} ×{$count}
 marketplace-delivery-crystals = [color={$mutedColor}]Блюспейс-кристаллов в КПК:[/color] [color={$accentColor}]{$count}[/color] [color={$mutedColor}]· за доставку спишется {$cost}[/color]
 marketplace-delivery-crystals-missing = [color=#FF6B6B]Нужен {$cost} блюспейс-кристалл в КПК (сейчас {$count}).[/color] [color={$mutedColor}]Вставьте кристаллы в КПК.[/color]
-marketplace-delivery-no-teleporters = В секторе нет секторных телепортов.
-marketplace-delivery-unpowered = нет питания
-marketplace-delivery-send = Доставить сюда
+marketplace-delivery-send = Доставить ко мне
 marketplace-delivery-cancel = Отмена
-marketplace-delivery-error-teleporter = Этот телепорт недоступен.
-marketplace-delivery-error-unpowered = У телепорта нет питания.
 marketplace-delivery-error-crystals = Для доставки нужен {$cost} блюспейс-кристалл в КПК.
-marketplace-delivery-popup-sent = {$item} отправлен через телепорт: {$destination}.
+marketplace-delivery-popup-sent = {$item} телепортируется к вам.
