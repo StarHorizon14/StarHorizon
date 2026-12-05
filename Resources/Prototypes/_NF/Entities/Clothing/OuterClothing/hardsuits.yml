@@ -174,8 +174,9 @@
         Heat: 0.6
         Radiation: 0.5
         Caustic: 0.75
-  - type: ClothingSpeedModifier #horizon
-    sprintModifier: 0.9
+  - type: ClothingSpeedModifier
+    walkModifier: 0.90
+    sprintModifier: 0.90
 #EDIT END
 
 - type: entity
