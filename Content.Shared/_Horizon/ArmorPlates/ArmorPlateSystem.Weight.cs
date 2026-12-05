@@ -42,17 +42,56 @@ public sealed partial class ArmorPlateSystem
         while (query.MoveNext(out var uid, out var plate))
         {
             UpdateCarrier((uid, plate));
+            UpdateActive((uid, plate));
         }
     }
 
     private void OnPlateInserted(Entity<ArmorPlateComponent> ent, ref EntGotInsertedIntoContainerMessage args)
     {
         UpdateCarrier(ent);
+        UpdateActive(ent);
+        RefreshActivePlates(args.Container.Owner);
     }
 
     private void OnPlateRemoved(Entity<ArmorPlateComponent> ent, ref EntGotRemovedFromContainerMessage args)
     {
         UpdateCarrier(ent);
+        UpdateActive(ent);
+        RefreshActivePlates(args.Container.Owner);
+    }
+
+    /// <summary>
+    /// Сервер пересчитывает флаг активности пластины и отправляет его клиенту, если он изменился.
+    /// </summary>
+    private void UpdateActive(Entity<ArmorPlateComponent> ent)
+    {
+        if (_net.IsClient || TerminatingOrDeleted(ent))
+            return;
+
+        var active = ComputeIsPlateActive(ent);
+        if (ent.Comp.Active == active)
+            return;
+
+        ent.Comp.Active = active;
+        Dirty(ent);
+    }
+
+    /// <summary>
+    /// Пересчитывает активность всех пластин, лежащих в контейнерах вещи.
+    /// </summary>
+    private void RefreshActivePlates(EntityUid holder)
+    {
+        if (_net.IsClient || TerminatingOrDeleted(holder) || !TryComp<ContainerManagerComponent>(holder, out var manager))
+            return;
+
+        foreach (var container in _container.GetAllContainers(holder, manager))
+        {
+            foreach (var contained in container.ContainedEntities)
+            {
+                if (TryComp<ArmorPlateComponent>(contained, out var plate))
+                    UpdateActive((contained, plate));
+            }
+        }
     }
 
     private void OnPlateShutdown(Entity<ArmorPlateComponent> ent, ref ComponentShutdown args)

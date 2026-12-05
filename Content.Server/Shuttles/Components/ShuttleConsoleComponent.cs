@@ -59,6 +59,12 @@ namespace Content.Server.Shuttles.Components
         [DataField]
         public string AutopilotRotationKey = "TargetRotation";
 
+        /// <summary>
+        /// Horizon: blackboard key of the pilot-chosen obstacle distance multiplier.
+        /// </summary>
+        [DataField]
+        public string AutopilotSafetyKey = "AutopilotSafety";
+
         [DataField]
         public SoundSpecifier? AutopilotDoneSound = new SoundPathSpecifier("/Audio/Effects/Shuttle/radar_ping.ogg");
         // </Mono>

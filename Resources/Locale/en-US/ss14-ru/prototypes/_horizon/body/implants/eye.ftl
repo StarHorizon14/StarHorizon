@@ -11,6 +11,6 @@ ent-EyeImplantChemical = Chemical Implant
 ent-EyeImplantSecurity = Security Implant
     .desc = Enables you to see information about station crew without security glasses.
 ent-EyeImplantSyndie = Syndie Implant
-    .desc = Enables you to see information about station crew, humanoids and syndie without any glasses.
+    .desc = Enables you to see information about station crew and humanoids without any glasses.
 ent-EyeImplantNight = Nightvision Implant
     .desc = Enables you tu see in the dark without glasses.

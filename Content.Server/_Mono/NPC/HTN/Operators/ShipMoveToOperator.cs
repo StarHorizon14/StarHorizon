@@ -45,6 +45,12 @@ public sealed partial class ShipMoveToOperator : HTNOperator, IHtnConditionalShu
     public string AngleKey = "ShipTargetAngle";
 
     /// <summary>
+    /// Horizon: optional key of the obstacle distance multiplier, see <see cref="ShipSteererComponent.SafetyScale"/>.
+    /// </summary>
+    [DataField]
+    public string SafetyKey = "ShipSafetyScale";
+
+    /// <summary>
     /// Whether to keep facing target if backing off due to RangeTolerance.
     /// </summary>
     [DataField]
@@ -238,6 +244,13 @@ public sealed partial class ShipMoveToOperator : HTNOperator, IHtnConditionalShu
         comp.RangeTolerance = RangeTolerance;
         comp.TargetRotation = TargetRotation;
         comp.FullStop = FullStop;
+        comp.SafetyScale = GetSafetyScale(blackboard); // Horizon
+    }
+
+    // Horizon
+    private float GetSafetyScale(NPCBlackboard blackboard)
+    {
+        return blackboard.TryGetValue<float>(SafetyKey, out var scale, _entManager) ? scale : 1f;
     }
 
     public override HTNOperatorStatus Update(NPCBlackboard blackboard, float frameTime)
@@ -262,6 +275,7 @@ public sealed partial class ShipMoveToOperator : HTNOperator, IHtnConditionalShu
 
         Angle? targetAngle = blackboard.TryGetValue<Angle>(AngleKey, out var keyAngle, _entManager) ? keyAngle : null;
         comp.InRangeRotation = targetAngle;
+        comp.SafetyScale = GetSafetyScale(blackboard); // Horizon: may change along with the destination
 
         if (target.EntityId == EntityUid.Invalid || !xform.Coordinates.TryDistance(_entManager, target, out var distance) || distance > MaxTargetingRange)
             return HTNOperatorStatus.Finished;

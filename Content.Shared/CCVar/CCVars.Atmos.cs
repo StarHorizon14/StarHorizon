@@ -81,6 +81,13 @@ public sealed partial class CCVars
         CVarDef.Create("atmos.wind_damage_scale", 0f, CVar.SERVERONLY);
 
     /// <summary>
+    ///     Horizon: explosive depressurization neither rips tiles nor breaks structures where the pressure
+    ///     of the tile is below this, in kPa.
+    /// </summary>
+    public static readonly CVarDef<float> AtmosWindDamageMinPressure =
+        CVarDef.Create("atmos.wind_damage_min_pressure", 50f, CVar.SERVERONLY);
+
+    /// <summary>
     ///     Whether explosive depressurization will cause the grid to gain an impulse.
     ///     Needs <see cref="MonstermosEqualization"/> and <see cref="MonstermosDepressurization"/> to be enabled to work.
     /// </summary>

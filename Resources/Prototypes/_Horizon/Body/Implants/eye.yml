@@ -81,7 +81,7 @@
 - type: entity
   id: EyeImplantSyndie
   name: Syndie Implant
-  description: Enables you to see information about station crew, humanoids and syndie without any glasses.
+  description: Enables you to see information about station crew and humanoids without any glasses.
   parent: BaseEntityEyeImplant
   components:
   - type: Sprite
@@ -93,7 +93,6 @@
     - type: ShowJobIcons
     - type: ShowMindShieldIcons
     - type: ShowCriminalRecordIcons
-    - type: ShowSyndicateIcons
 
 - type: entity
   id: EyeImplantNight

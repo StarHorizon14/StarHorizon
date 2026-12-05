@@ -20,4 +20,10 @@ public sealed partial class StationDevelopmentComponent : Component
     /// </summary>
     [DataField]
     public Dictionary<ProtoId<StationUpgradePurchasePrototype>, int> Purchases = new();
+
+    /// <summary>
+    /// Upgrades that are paid for but not yet installed.
+    /// </summary>
+    [DataField]
+    public Dictionary<ProtoId<StationUpgradePurchasePrototype>, int> Pending = new();
 }

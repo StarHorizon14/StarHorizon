@@ -37,6 +37,9 @@ public sealed partial class ShipSteeringSystem : EntitySystem
     private const float HaltedLinearSpeed = 0.3f;
     private const float HaltedAngularSpeed = 0.05f;
 
+    // Horizon: grids bigger than this are avoided by their closest point instead of as one huge circle
+    private const float MaxBlobRadius = 80f;
+
     public override void Initialize()
     {
         base.Initialize();
@@ -157,8 +160,9 @@ public sealed partial class ShipSteeringSystem : EntitySystem
             MaxObstructorDistance = ent.Comp.MaxObstructorDistance,
             MinObstructorDistance = ent.Comp.MinObstructorDistance,
             MinObstructorScanDistance = ent.Comp.MinObstructorScanDistance,
-            GridObstacleClearance = ent.Comp.GridObstacleClearance,
-            EvasionBuffer = ent.Comp.EvasionBuffer,
+            GridObstacleClearance = ent.Comp.GridObstacleClearance * ent.Comp.SafetyScale, // Horizon
+            LargeGridPadding = MaxBlobRadius * 0.4f * ent.Comp.SafetyScale, // Horizon
+            EvasionBuffer = ent.Comp.EvasionBuffer * ent.Comp.SafetyScale, // Horizon
             SearchBuffer = ent.Comp.GridSearchBuffer,
             ScanDistanceBuffer = ent.Comp.GridSearchDistanceBuffer,
             ProjectileSearchBounds = ent.Comp.ProjectileSearchBounds,
@@ -430,7 +434,6 @@ public sealed partial class ShipSteeringSystem : EntitySystem
 
             Vector2 obsPos;
             float obsRadius;
-            const float MaxBlobRadius = 80f;
             if (isGrid && halfDiag > MaxBlobRadius)
             {
                 if (worldAabb.Contains(shipPosVec))
@@ -443,7 +446,7 @@ public sealed partial class ShipSteeringSystem : EntitySystem
                     obsPos = new Vector2(
                         Math.Clamp(shipPosVec.X, worldAabb.Left, worldAabb.Right),
                         Math.Clamp(shipPosVec.Y, worldAabb.Bottom, worldAabb.Top));
-                    obsRadius = MaxBlobRadius * 0.4f + config.GridObstacleClearance;
+                    obsRadius = config.LargeGridPadding + config.GridObstacleClearance;
                 }
             }
             else
@@ -871,6 +874,7 @@ public sealed partial class ShipSteeringSystem : EntitySystem
         public float MinObstructorDistance;
         public float MinObstructorScanDistance;
         public float GridObstacleClearance;
+        public float LargeGridPadding;
         public float EvasionBuffer;
         public float SearchBuffer;
         public float ScanDistanceBuffer;

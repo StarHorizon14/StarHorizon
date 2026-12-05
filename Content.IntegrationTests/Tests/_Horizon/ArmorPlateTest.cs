@@ -102,6 +102,10 @@ public sealed class ArmorPlateTest
             var plateComp = ent.GetComponent<ArmorPlateComponent>(plate);
             var backComp = ent.GetComponent<ArmorPlateComponent>(backPlate);
 
+            // Флаг активности (для значка в хранилище): в РПС — активна, в рюкзаке — нет.
+            Assert.That(plateComp.Active, Is.True);
+            Assert.That(backComp.Active, Is.False);
+
             // 20 пробивного: металлическая пластина 0.75 => 15 носителю, 5 в пластину.
             var dealt = damageable.TryChangeDamage(mob, new DamageSpecifier(piercing, 20));
             Assert.That(dealt, Is.Not.Null);
@@ -113,6 +117,7 @@ public sealed class ArmorPlateTest
             // Ломаем: огромный урон, пластина поглощает только оставшиеся 95 прочности.
             dealt = damageable.TryChangeDamage(mob, new DamageSpecifier(piercing, 1000));
             Assert.That(plateComp.Broken, Is.True);
+            Assert.That(plateComp.Active, Is.False);
             Assert.That(dealt!.GetTotal(), Is.EqualTo(FixedPoint2.New(905)));
 
             // Сломанная пластина больше не защищает.
