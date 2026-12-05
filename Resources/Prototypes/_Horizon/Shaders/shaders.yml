@@ -27,3 +27,9 @@
   id: ShiftStartBackground
   kind: source
   path: "/Textures/_Horizon/Shaders/shift_start_bg.swsl"
+
+# _Horizon: хитстоп парирования
+- type: shader
+  id: HorizonParryFreeze
+  kind: source
+  path: "/Textures/_Horizon/Shaders/parry_freeze.swsl"
