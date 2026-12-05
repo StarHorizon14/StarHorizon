@@ -66,6 +66,12 @@ public sealed partial class ArmorPlateComponent : Component
     public bool Broken;
 
     /// <summary>
+    /// Защищает ли пластина носителя прямо сейчас. Считается сервером, клиент только читает (значок в хранилище).
+    /// </summary>
+    [ViewVariables, AutoNetworkedField]
+    public bool Active;
+
+    /// <summary>
     /// Префикс состояний спрайта: {prefix}-icon, {prefix}-world, {prefix}-broken.
     /// </summary>
     [DataField]
