@@ -6,8 +6,8 @@ namespace Content.Shared._Horizon.StationDeployment.Prototypes;
 
 /// <summary>
 /// A piece of equipment a station's control console can purchase once the station's development
-/// reaches the required category level. Delivered to a CargoPalletBuy pallet on the station's own
-/// grid, and only becomes functional once activated there with the station owner's ID card.
+/// reaches the required category level. The station owner then installs it on the station's grid
+/// with the console's placement camera.
 /// </summary>
 [Prototype]
 public sealed partial class StationUpgradePurchasePrototype : IPrototype
@@ -34,7 +34,7 @@ public sealed partial class StationUpgradePurchasePrototype : IPrototype
     public int Price;
 
     /// <summary>
-    /// The entity prototype spawned on the purchase pallet.
+    /// The entity prototype spawned where the owner places it.
     /// </summary>
     [DataField(required: true)]
     public EntProtoId Entity;
@@ -44,6 +44,12 @@ public sealed partial class StationUpgradePurchasePrototype : IPrototype
     /// </summary>
     [DataField]
     public int? Limit;
+
+    /// <summary>
+    /// If true, once installed it can neither be moved with the camera nor unanchored.
+    /// </summary>
+    [DataField]
+    public bool Permanent;
 
     [DataField]
     public SpriteSpecifier? Sprite;
