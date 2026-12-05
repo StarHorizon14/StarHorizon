@@ -81,6 +81,5 @@
   - type: FlashImmunity
   - type: EyeProtection
     protectionTime: 5
-  - type: ShowSyndicateIcons
   - type: StaticPrice
     price: 3300
