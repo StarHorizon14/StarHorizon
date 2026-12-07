@@ -151,6 +151,7 @@
     - NFServiceToolsStatic # Frontier
     - NFServiceStatic # Frontier
     - ReportingStatic # DeltaV
+    - WGTetherStatic # WOLFGATE(Tether)
     - NFPaperAndPaperAccessories # Frontier
     - NFChemistryBasicStatic # Frontier
     - NFMedicalMobilityStatic # Frontier

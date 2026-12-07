@@ -185,6 +185,17 @@ public abstract partial class SharedGunSystem : EntitySystem
         gunEntity = default;
         gunComp = null;
 
+        // WOLFGATE(Tether) START: a mounted weapon can stand in for whatever the entity is holding, e.g. a manned harpoon turret
+        var relayEv = new Content.Shared._WG.Tether.Harpoon.MannedTurretGetGunEvent();
+        RaiseLocalEvent(entity, ref relayEv);
+        if (relayEv.Gun is { } relayed && TryComp(relayed, out GunComponent? relayedGun))
+        {
+            gunEntity = relayed;
+            gunComp = relayedGun;
+            return true;
+        }
+        // WOLFGATE END
+
         // Horizon Mech start
         // If the entity is a mech pilot, only allow mech equipment guns.
         // Personal weapons held in hands must not be usable from inside a mech.
