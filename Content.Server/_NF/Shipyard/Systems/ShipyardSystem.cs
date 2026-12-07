@@ -241,7 +241,10 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
                 break;
         }
 
-        if (!isDocked)
+        // WOLFGATE(ShiftEnd) START: the shift-end panel sells a ship wherever it is
+        // if (!isDocked)
+        if (!isDocked && !_wgShiftEndSelling)
+        // WOLFGATE END
         {
             _sawmill.Warning($"shuttle is not docked to that station");
             result.Error = ShipyardSaleError.Undocked;

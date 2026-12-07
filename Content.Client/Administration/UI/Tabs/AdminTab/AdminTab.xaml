@@ -4,6 +4,7 @@
     xmlns:cc="clr-namespace:Content.Client.Administration.UI.CustomControls"
     xmlns:at="clr-namespace:Content.Client.Administration.UI.Tabs.AdminTab"
     xmlns:vehiclecrew="clr-namespace:Content.Client._WG.NpcVehicleCrew"
+    xmlns:shiftend="clr-namespace:Content.Client._WG.ShiftEnd"
     Margin="4"
     MinSize="50 50">
     <BoxContainer Orientation="Vertical">
@@ -22,6 +23,7 @@
             <cc:CommandButton Command="adminstats" Text="{Loc admin-player-actions-window-admin-stats}"/> <!-- Lua -->
             <cc:CommandButton Command="timetransferpanel" Text="{Loc admin-player-actions-window-time-transfer}"/> <!-- Goobstation -->
             <cc:UICommandButton Command="wg_vehiclecrew" Text="{Loc wg-vehiclecrew-panel-title}" WindowType="{x:Type vehiclecrew:WGVehicleCrewPanel}" /> <!-- WOLFGATE(NpcVehicleCrew) -->
+            <cc:UICommandButton Command="wg_shiftend" Text="{Loc wg-shift-end-admin-button}" WindowType="{x:Type shiftend:WGShiftEndAdminWindow}" /> <!-- WOLFGATE(ShiftEnd) -->
         </GridContainer>
     </BoxContainer>
 </Control>
