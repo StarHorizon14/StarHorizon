@@ -13,6 +13,10 @@ public sealed class ShuttleBoundUserInterfaceState : BoundUserInterfaceState
     public bool Broken; // Horizon tweak
     public bool FireControlConnected; // Lua
     public FireControllableEntry[]? FireControllables; // Lua
+    // WOLFGATE(TractorBeam) START: expose active tractor sources to the captured ship's helm
+    /// <summary>Names of the distinct ships currently applying an active tractor beam to this shuttle.</summary>
+    public string[] TractorSources = Array.Empty<string>();
+    // WOLFGATE END
 
     public ShuttleBoundUserInterfaceState(NavInterfaceState navState, ShuttleMapInterfaceState mapState, DockingInterfaceState dockState, bool broken, bool fireControlConnected = false, FireControllableEntry[]? fireControllables = null)   // Horizon - broken bool
     {

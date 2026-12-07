@@ -331,6 +331,7 @@ public sealed partial class MoverController : SharedMoverController
 
     private void HandleShuttleMovement(float frameTime)
     {
+        _shuttlePropulsion.Clear(); // WOLFGATE(TractorBeam)
         var newPilots = new Dictionary<EntityUid, (ShuttleComponent Shuttle, List<(EntityUid PilotUid, PilotComponent Pilot, InputMoverComponent Mover, TransformComponent ConsoleXform)>)>();
 
         // We just mark off their movement and the shuttle itself does its own movement
@@ -404,6 +405,9 @@ public sealed partial class MoverController : SharedMoverController
         {
             if (Paused(shuttleUid) || CanPilot(shuttleUid) || !TryComp<PhysicsComponent>(shuttleUid, out var body))
                 continue;
+
+            var forceBefore = body.Force; // WOLFGATE(TractorBeam)
+            var torqueBefore = body.Torque; // WOLFGATE(TractorBeam)
 
             var shuttleNorthAngle = _xformSystem.GetWorldRotation(shuttleUid, xformQuery);
 
@@ -717,6 +721,8 @@ public sealed partial class MoverController : SharedMoverController
                     _thruster.SetAngularThrust(shuttle, true);
                 }
             }
+
+            _shuttlePropulsion[shuttleUid] = (linearInput, angularInput, body.Force - forceBefore, body.Torque - torqueBefore); // WOLFGATE(TractorBeam)
         }
     }
 

@@ -189,6 +189,7 @@ public sealed partial class ShuttleConsoleWindow : FancyWindow,
         MapContainer.SetShuttle(coordinates?.EntityId);
         MapContainer.SetConsole(owner);
 
+        WgUpdateTractorCapture(cState.TractorSources); // WOLFGATE(TractorBeam)
         NavContainer.UpdateState(cState.NavState);
         NavContainer.UpdateWeapons(cState.FireControlConnected, cState.FireControllables); // Lua
         MapContainer.UpdateState(cState.MapState);

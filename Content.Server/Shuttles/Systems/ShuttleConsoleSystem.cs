@@ -328,7 +328,10 @@ public sealed partial class ShuttleConsoleSystem : SharedShuttleConsoleSystem
                 fcControllables = list.ToArray();
             }
             // End Lua
-            _ui.SetUiState(consoleUid, ShuttleConsoleUiKey.Key, new ShuttleBoundUserInterfaceState(navState, mapState, dockState, consoleComp.Broken, fcConnected, fcControllables)); // Horizon + Lua
+            _ui.SetUiState(consoleUid, ShuttleConsoleUiKey.Key, new ShuttleBoundUserInterfaceState(navState, mapState, dockState, consoleComp.Broken, fcConnected, fcControllables)
+            {
+                TractorSources = GetTractorCaptureSources(shuttleGridUid), // WOLFGATE(TractorBeam)
+            }); // Horizon + Lua
         }
     }
 
@@ -358,6 +361,7 @@ public sealed partial class ShuttleConsoleSystem : SharedShuttleConsoleSystem
     public override void Update(float frameTime)
     {
         base.Update(frameTime);
+        UpdateTractorCaptureWarnings(frameTime); // WOLFGATE(TractorBeam)
 
         var toRemove = new ValueList<(EntityUid, PilotComponent)>();
         var query = EntityQueryEnumerator<PilotComponent>();
