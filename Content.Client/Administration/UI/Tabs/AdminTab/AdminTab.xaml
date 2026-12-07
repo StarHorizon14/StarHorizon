@@ -5,6 +5,7 @@
     xmlns:at="clr-namespace:Content.Client.Administration.UI.Tabs.AdminTab"
     xmlns:vehiclecrew="clr-namespace:Content.Client._WG.NpcVehicleCrew"
     xmlns:shiftend="clr-namespace:Content.Client._WG.ShiftEnd"
+    xmlns:internet="clr-namespace:Content.Client._WG.Administration.UI.InternetSound"
     Margin="4"
     MinSize="50 50">
     <BoxContainer Orientation="Vertical">
@@ -15,6 +16,8 @@
             <cc:UICommandButton Command="tpto" Text="{Loc admin-player-actions-window-teleport}" WindowType="{x:Type at:TeleportWindow}" />
             <cc:CommandButton Command="permissions" Text="{Loc admin-player-actions-window-permissions}" />
             <cc:CommandButton Command="announceui" Text="{Loc admin-player-actions-window-announce}"/>
+            <cc:CommandButton Command="rpannounce" Text="{Loc wg-announce-button}" /> <!-- WOLFGATE(Announcements) -->
+            <cc:UICommandButton Command="playinternetsound" Text="{Loc wg-admin-tab-internet-sound}" WindowType="{x:Type internet:InternetSoundAdminWindow}" /> <!-- WOLFGATE(Audio) -->
             <cc:UICommandButton Command="callshuttle" Text="{Loc admin-player-actions-window-shuttle}" WindowType="{x:Type at:AdminShuttleWindow}"/>
             <cc:CommandButton Command="adminlogs" Text="{Loc admin-player-actions-window-admin-logs}"/>
             <cc:CommandButton Command="faxui" Text="{Loc admin-player-actions-window-admin-fax}"/>
@@ -24,6 +27,7 @@
             <cc:CommandButton Command="timetransferpanel" Text="{Loc admin-player-actions-window-time-transfer}"/> <!-- Goobstation -->
             <cc:UICommandButton Command="wg_vehiclecrew" Text="{Loc wg-vehiclecrew-panel-title}" WindowType="{x:Type vehiclecrew:WGVehicleCrewPanel}" /> <!-- WOLFGATE(NpcVehicleCrew) -->
             <cc:UICommandButton Command="wg_shiftend" Text="{Loc wg-shift-end-admin-button}" WindowType="{x:Type shiftend:WGShiftEndAdminWindow}" /> <!-- WOLFGATE(ShiftEnd) -->
+            <cc:CommandButton Command="testdummies" Text="{Loc wg-test-dummy-button}" /> <!-- WOLFGATE(TestDummies) -->
         </GridContainer>
     </BoxContainer>
 </Control>
