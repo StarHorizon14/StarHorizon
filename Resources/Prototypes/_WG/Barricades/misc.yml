@@ -5,6 +5,9 @@
   name: wooden barricade
   description: A wall made out of wooden planks nailed together. Not very sturdy, but can provide some concealment.
   components:
+  - type: VehicleSmashable
+    minDestroyWeightClass: Light
+    minContinueWeightClass: Medium
   - type: Sprite
     sprite: _WG/Barricades/Structures/barricade.rsi
     drawdepth: WallTops
@@ -39,6 +42,9 @@
   name: snow barricade
   description: A mound of snow shaped into a sloped wall. Statistically better than thin air as cover.
   components:
+  - type: VehicleSmashable
+    minDestroyWeightClass: Light
+    minContinueWeightClass: Medium
   - type: Sprite
     sprite: _WG/Barricades/Structures/barricade.rsi
     drawdepth: WallTops
@@ -66,6 +72,9 @@
   name: sandbag barricade
   description: A makeshift barricade made out of the sand from the ground. Tough to beat but easy to pierce.
   components:
+  - type: VehicleSmashable
+    minDestroyWeightClass: Light
+    minContinueWeightClass: Medium
   - type: BarricadeSandbag
   - type: Climbable
   - type: MeleeSound
@@ -130,6 +139,9 @@
   name: HESCO barricade
   description: A sandbag wall. Provides better protection than a makeshift sandbag barricade, but requires specialized equipment to set up.
   components:
+  - type: VehicleSmashable
+    minDestroyWeightClass: Light
+    minContinueWeightClass: Medium
   - type: BarricadeSandbag
   - type: Climbable
   - type: MeleeSound
@@ -223,6 +235,7 @@
   name: handrail
   description: A railing, for your hands. Woooow.
   components:
+  - type: VehicleSmashable
   - type: Anchorable
   - type: Sprite
     sprite: _WG/Barricades/Structures/barricade.rsi

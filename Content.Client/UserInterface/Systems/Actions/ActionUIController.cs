@@ -251,6 +251,10 @@ public sealed partial class ActionUIController : UIController, IOnStateChanged<G
         if (_actionsSystem?.GetAction(actionId) is not {} action)
             return;
 
+        // WOLFGATE(Vehicles): Keep panel-only vehicle controls out of the action hotbar.
+        if (!action.Comp.AutoPopulate)
+            return;
+
         // TODO: event
         // if the action is toggled when we add it, start targeting
         if (action.Comp.Toggled && EntityManager.TryGetComponent<TargetActionComponent>(actionId, out var target))

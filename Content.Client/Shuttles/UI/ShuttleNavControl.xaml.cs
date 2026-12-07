@@ -182,6 +182,7 @@ public partial class ShuttleNavControl : BaseShuttleControl // Mono
     protected virtual bool ShowRadarPositionMarker => true; // Lua
     public void SetMatrix(EntityCoordinates? coordinates, Angle? angle)
     {
+        _wgRadarOrigin = coordinates; // WOLFGATE(Vehicles): the scanner marks the moving origin even while panned
         if (_wasPanned) // Mono hack
             return;
 
@@ -533,6 +534,7 @@ public partial class ShuttleNavControl : BaseShuttleControl // Mono
 
         // Horizon: the radius that must be clear around the shuttle while FTL concentration shrinks it
         DrawFtlConcentration(handle, xform, worldToShuttle, shuttleToView);
+        DrawWgVehicleScanner(handle, worldToShuttle * shuttleToView); // WOLFGATE(Vehicles): a vehicle scanner marks the vehicle and its position.
 
         // Horizon: stars and black holes at their real size, and expedition planets as discs
         _sectorIcons.DrawNavBodies(

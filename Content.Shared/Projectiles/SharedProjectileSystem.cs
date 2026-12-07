@@ -206,6 +206,11 @@ public abstract partial class SharedProjectileSystem : EntitySystem
         }
     }
 
+    // WOLFGATE(Vehicles): a projectile hits a target without a physics contact; the server deals the damage.
+    public virtual void ProjectileCollide(Entity<ProjectileComponent, PhysicsComponent> projectile, EntityUid target, MapCoordinates? collisionCoordinates = null)
+    {
+    }
+
     public void SetShooter(EntityUid id, ProjectileComponent component, EntityUid shooterId)
     {
         if (component.Shooter == shooterId)

@@ -1,0 +1,67 @@
+# Driver actions. Granted at runtime to whoever sits in a driver seat or peeks through a viewport, never in a loadout.
+# The names and descriptions are in Resources/Locale/en-US/_WG/Vehicles/interiors.ftl.
+
+- type: entity
+  id: ActionVehicleToggleView
+  categories: [ WGVehicles ]
+  components:
+  - type: Action
+    autoPopulate: false
+    icon: Interface/Actions/eyeopen.png
+    iconOn: Interface/Actions/eyeclose.png
+    itemIconStyle: BigAction
+  - type: InstantAction
+    event: !type:VehicleToggleViewActionEvent
+
+- type: entity
+  id: ActionVehicleLock
+  categories: [ WGVehicles ]
+  components:
+  - type: Action
+    autoPopulate: false
+    icon:
+      sprite: _WG/Vehicles/Actions/id_lock_actions.rsi
+      state: id_lock_unlocked
+    iconOn:
+      sprite: _WG/Vehicles/Actions/id_lock_actions.rsi
+      state: id_lock_locked
+    itemIconStyle: BigItem
+  - type: InstantAction
+    event: !type:VehicleLockActionEvent
+
+# The vehicle's mass scanner, from the driver's seat (WGVehicleScanner).
+- type: entity
+  id: WGActionVehicleScanner
+  categories: [ WGVehicles ]
+  components:
+  - type: Action
+    autoPopulate: false
+    icon:
+      sprite: Objects/Tools/handheld_mass_scanner.rsi
+      state: icon
+    checkCanInteract: false
+    raiseOnUser: true
+    itemIconStyle: NoItem
+    useDelay: 0.5
+  - type: InstantAction
+    event: !type:WGVehicleScannerActionEvent
+
+# The driver's switch between free steering (lit) and the four-way drive. Given to whoever drives, taken back when they stop.
+- type: entity
+  id: WGActionVehicleSteeringMode
+  categories: [ WGVehicles ]
+  components:
+  - type: Action
+    autoPopulate: false
+    icon:
+      sprite: Interface/Actions/actions_mecha.rsi
+      state: mech_thrusters_off
+    iconOn:
+      sprite: Interface/Actions/actions_mecha.rsi
+      state: mech_thrusters_on
+    checkCanInteract: false
+    raiseOnUser: true
+    itemIconStyle: NoItem
+    useDelay: 1
+  - type: InstantAction
+    event: !type:VehicleSteeringModeActionEvent

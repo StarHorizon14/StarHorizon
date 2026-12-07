@@ -8,6 +8,17 @@ public sealed partial class ProtectedGridSystem : EntitySystem
 {
     [Dependency] private SharedMapSystem _map = default!;
 
+    // WOLFGATE(Vehicles) START: vehicle interiors are shielded at runtime.
+    public void SetProtection(Entity<ProtectedGridComponent> ent, bool floorRemoval, bool floorPlacement, bool rcd, bool explosions)
+    {
+        ent.Comp.PreventFloorRemoval = floorRemoval;
+        ent.Comp.PreventFloorPlacement = floorPlacement;
+        ent.Comp.PreventRCDUse = rcd;
+        ent.Comp.PreventExplosions = explosions;
+        Dirty(ent);
+    }
+    // WOLFGATE END
+
     /// <inheritdoc/>
     public override void Initialize()
     {

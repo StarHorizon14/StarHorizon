@@ -1,0 +1,44 @@
+# Given to the carrier while someone drives it by remote, and taken back and deleted when the link ends. The names and
+# descriptions are in Resources/Locale/en-US/_WG/Vehicles/bison.ftl.
+- type: entity
+  id: CMUActionCargoVehicleReturn
+  categories: [ WGVehicles ]
+  components:
+  - type: Action
+    autoPopulate: false
+    icon:
+      sprite: _WG/Vehicles/Objects/command_tablet.rsi
+      state: cotablet
+    checkCanInteract: false
+    itemIconStyle: BigItem
+  - type: InstantAction
+    event: !type:CMUCargoVehicleReturnActionEvent
+
+- type: entity
+  id: CMUActionCargoVehicleToggleBay
+  categories: [ WGVehicles ]
+  components:
+  - type: Action
+    autoPopulate: false
+    icon:
+      sprite: _WG/Vehicles/CMU/cargo_carrier.rsi
+      state: cargo_open
+    checkCanInteract: false
+    itemIconStyle: BigItem
+  - type: InstantAction
+    event: !type:CMUCargoVehicleToggleBayActionEvent
+
+# CMU's icon is a 20mm grenade; Wolfgate's own grenade stands in for it.
+- type: entity
+  id: CMUActionCargoVehicleSelfDestruct
+  categories: [ WGVehicles ]
+  components:
+  - type: Action
+    autoPopulate: false
+    icon:
+      sprite: Objects/Weapons/Grenades/grenade.rsi
+      state: icon
+    checkCanInteract: false
+    itemIconStyle: BigItem
+  - type: InstantAction
+    event: !type:CMUCargoVehicleSelfDestructActionEvent

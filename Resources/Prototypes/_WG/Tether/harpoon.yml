@@ -170,30 +170,33 @@
   name: Reel in
   description: Winds the tow cable in. Stalls if the load is too much for the winch.
   components:
-  - type: InstantAction
+  - type: Action
     icon: { sprite: _WG/Tether/harpoon_turret.rsi, state: icon-reel-in }
-    event: !type:HarpoonReelInActionEvent
     checkCanInteract: false
+  - type: InstantAction
+    event: !type:HarpoonReelInActionEvent
 
 - type: entity
   id: WGActionHarpoonPayOut
   name: Pay out
   description: Lets the tow cable run out.
   components:
-  - type: InstantAction
+  - type: Action
     icon: { sprite: _WG/Tether/harpoon_turret.rsi, state: icon-pay-out }
-    event: !type:HarpoonPayOutActionEvent
     checkCanInteract: false
+  - type: InstantAction
+    event: !type:HarpoonPayOutActionEvent
 
 - type: entity
   id: WGActionHarpoonRelease
   name: Release cable
   description: Cuts the tow cable loose at the turret. The harpoon stays where it is.
   components:
-  - type: InstantAction
+  - type: Action
     icon: { sprite: _WG/Tether/harpoon_turret.rsi, state: icon-release }
-    event: !type:HarpoonReleaseActionEvent
     checkCanInteract: false
+  - type: InstantAction
+    event: !type:HarpoonReleaseActionEvent
 
 # Construction
 

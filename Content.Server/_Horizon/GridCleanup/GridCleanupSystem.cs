@@ -105,6 +105,10 @@ public sealed class GridCleanupSystem : EntitySystem
         if (HasComp<GatewayGeneratorDestinationComponent>(gridUid))
             return;
 
+        // WOLFGATE(Vehicles): grids marked immune, such as vehicle interiors
+        if (HasComp<GridCleanupImmuneComponent>(gridUid))
+            return;
+
         // Skip if already scheduled for deletion
         if (_pendingCleanup.ContainsKey(gridUid))
             return;
@@ -200,7 +204,7 @@ public sealed class GridCleanupSystem : EntitySystem
         foreach (var (gridUid, targetTime) in _pendingCleanup)
         {
             // Skip gateway destination grids
-            if (HasComp<GatewayGeneratorDestinationComponent>(gridUid))
+            if (HasComp<GatewayGeneratorDestinationComponent>(gridUid) || HasComp<GridCleanupImmuneComponent>(gridUid)) // WOLFGATE(Vehicles): immune grids
             {
                 toRemove.Add(gridUid);
                 continue;
@@ -285,6 +289,17 @@ public sealed class GridCleanupSystem : EntitySystem
             _pendingCleanup.Remove(gridUid);
         }
     }
+
+    // WOLFGATE(Vehicles) START: a grid with someone inside a vehicle parked on it gets its full delay again.
+    /// <summary>
+    /// Restarts the cleanup delay of a grid that is waiting to be cleaned up.
+    /// </summary>
+    public void Postpone(EntityUid gridUid)
+    {
+        if (_pendingCleanup.ContainsKey(gridUid))
+            _pendingCleanup[gridUid] = _timing.CurTime + TimeSpan.FromSeconds(CleanupDelay);
+    }
+    // WOLFGATE END
 
     private int CountTiles(Entity<MapGridComponent> ent)
     {
@@ -380,7 +395,7 @@ public sealed class GridCleanupSystem : EntitySystem
             }
 
             // Skip gateway destination grids
-            if (HasComp<GatewayGeneratorDestinationComponent>(gridUid))
+            if (HasComp<GatewayGeneratorDestinationComponent>(gridUid) || HasComp<GridCleanupImmuneComponent>(gridUid)) // WOLFGATE(Vehicles): immune grids
             {
                 toRemove.Add(gridUid);
                 continue;

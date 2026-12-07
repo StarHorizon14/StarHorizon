@@ -273,6 +273,12 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
         }
 
         bill = (int)_pricing.AppraiseGrid(shuttleUid, LacksPreserveOnSaleComp);
+
+        // WOLFGATE(Vehicles) START: last look at the grid before it goes; parked vehicles hand back the IDs and cash in their interiors.
+        var wgSoldEv = new Content.Server._WG.Vehicles.Safety.WGVehicleShipSoldEvent(shuttleUid, consoleUid);
+        RaiseLocalEvent(ref wgSoldEv);
+        // WOLFGATE END
+
         QueueDel(shuttleUid);
         _sawmill.Info($"Sold shuttle {shuttleUid} for {bill}");
 

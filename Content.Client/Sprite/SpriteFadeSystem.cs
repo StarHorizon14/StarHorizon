@@ -88,7 +88,7 @@ public sealed partial class SpriteFadeSystem : EntitySystem
             foreach (var (mapPos, excludeBB) in _points)
             {
                 // Also want to handle large entities even if they may not be clickable.
-                foreach (var ent in state.GetClickableEntities(mapPos, excludeFaded: false))
+                foreach (var ent in state.GetClickableEntities(mapPos, excludeFaded: false, ignoreInteractionTransparency: true)) // WOLFGATE(Vehicles): roofs the player stands under still fade
                 {
                     if (ent == player ||
                         !_fadeQuery.HasComponent(ent) ||

@@ -1,5 +1,6 @@
 using System.Linq;
 using System.Numerics;
+using Content.Client._WG.Vehicles.Interaction; // WOLFGATE(Vehicles)
 using Content.Client.Clickable;
 using Content.Client.UserInterface;
 using Content.Client.Viewport;
@@ -119,12 +120,14 @@ namespace Content.Client.Gameplay
             return GetClickableEntities(transformSystem.ToMapCoordinates(coordinates), excludeFaded);
         }
 
-        public IEnumerable<EntityUid> GetClickableEntities(MapCoordinates coordinates, bool excludeFaded = true)
+        // WOLFGATE(Vehicles): ignoreInteractionTransparency lets the sprite fade system still see cabin roofs
+        public IEnumerable<EntityUid> GetClickableEntities(MapCoordinates coordinates, bool excludeFaded = true, bool ignoreInteractionTransparency = false)
         {
-            return GetClickableEntities(coordinates, _eyeManager.CurrentEye, excludeFaded);
+            return GetClickableEntities(coordinates, _eyeManager.CurrentEye, excludeFaded, ignoreInteractionTransparency); // WOLFGATE(Vehicles): passes the flag on
         }
 
-        public IEnumerable<EntityUid> GetClickableEntities(MapCoordinates coordinates, IEye? eye, bool excludeFaded = true)
+        // WOLFGATE(Vehicles): takes the click-through flag of the overload above
+        public IEnumerable<EntityUid> GetClickableEntities(MapCoordinates coordinates, IEye? eye, bool excludeFaded = true, bool ignoreInteractionTransparency = false)
         {
             /*
              * TODO:
@@ -146,6 +149,11 @@ namespace Content.Client.Gameplay
 
             foreach (var entity in entities)
             {
+                // WOLFGATE(Vehicles) START: a click passes through the cabin roof or wall the player stands inside
+                if (!ignoreInteractionTransparency && _entitySystemManager.GetEntitySystem<InteractionTransparencySystem>().IsTransparent(entity.Uid, _playerManager.LocalEntity, eye))
+                    continue;
+                // WOLFGATE END
+
                 if (clickQuery.TryGetComponent(entity.Uid, out var component) &&
                     clickables.CheckClick((entity.Uid, component, entity.Component, entity.Transform), coordinates.Position, eye, excludeFaded, out var drawDepthClicked, out var renderOrder, out var bottom))
                 {
