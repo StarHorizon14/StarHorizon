@@ -1,5 +1,6 @@
 using System.Linq;
 using System.Numerics;
+using Content.Client._WG.Spawning; // WOLFGATE(Spawning)
 using Content.Client.Administration.Managers;
 using Content.Client.ContextMenu.UI;
 using Content.Client.Decals;
@@ -113,6 +114,7 @@ public sealed partial class MappingState : GameplayStateBase
         Screen.EntityPlacementMode.OnItemSelected += OnEntityPlacementSelected;
         Screen.EraseEntityButton.OnToggled += OnEraseEntityPressed;
         Screen.EraseDecalButton.OnToggled += OnEraseDecalPressed;
+        Screen.CategoriesButton.OnPressed += OnCategoriesPressed; // WOLFGATE(Spawning)
         _placement.PlacementChanged += OnPlacementChanged;
 
         CommandBinds.Builder
@@ -145,6 +147,12 @@ public sealed partial class MappingState : GameplayStateBase
         ReloadPrototypes();
     }
 
+    // WOLFGATE(Spawning): the categorised spawn menu, placing through the same placement manager as this screen.
+    private void OnCategoriesPressed(ButtonEventArgs args)
+    {
+        UserInterfaceManager.GetUIController<WolfgateSpawnUIController>().ToggleWindow();
+    }
+
     private bool HandleOpenContextMenu(in PointerInputCmdArgs args)
     {
         Deselect();
@@ -172,6 +180,8 @@ public sealed partial class MappingState : GameplayStateBase
         Screen.EntityPlacementMode.OnItemSelected -= OnEntityPlacementSelected;
         Screen.EraseEntityButton.OnToggled -= OnEraseEntityPressed;
         Screen.EraseDecalButton.OnToggled -= OnEraseDecalPressed;
+        Screen.CategoriesButton.OnPressed -= OnCategoriesPressed; // WOLFGATE(Spawning)
+        UserInterfaceManager.GetUIController<WolfgateSpawnUIController>().CloseWindow(); // WOLFGATE(Spawning)
         _placement.PlacementChanged -= OnPlacementChanged;
         _prototypeManager.PrototypesReloaded -= OnPrototypesReloaded;
 
