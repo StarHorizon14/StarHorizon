@@ -63,12 +63,13 @@ public sealed partial class ShuttleConsoleBoundUserInterface : BoundUserInterfac
     }
 
     // Mono
-    private void OnAutopilotRequest(MapCoordinates coords, Angle angle)
+    private void OnAutopilotRequest(MapCoordinates coords, Angle angle, float safety)
     {
         SendMessage(new ShuttleConsoleAutopilotPositionMessage()
         {
             Coordinates = coords,
             Angle = angle,
+            Safety = safety, // Horizon
         });
     }
 

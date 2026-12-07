@@ -175,15 +175,11 @@ marketplace-examine-more = Right click or Shift+click for the full examine with 
 
 marketplace-crystal-slot-name = Bluespace crystals
 marketplace-delivery-accept = Accept and deliver
-marketplace-delivery-title = [bold]Delivery via sector teleporter[/bold]
+marketplace-delivery-title = [bold]Teleport delivery straight to you[/bold]
 marketplace-delivery-item = [color={$mutedColor}]Parcel:[/color] {$item} ×{$count}
 marketplace-delivery-crystals = [color={$mutedColor}]Bluespace crystals in PDA:[/color] [color={$accentColor}]{$count}[/color] [color={$mutedColor}]· a delivery uses {$cost}[/color]
 marketplace-delivery-crystals-missing = [color=#FF6B6B]You need {$cost} bluespace crystal in your PDA (now {$count}).[/color] [color={$mutedColor}]Insert crystals into the PDA.[/color]
-marketplace-delivery-no-teleporters = There are no sector teleporters in the sector.
-marketplace-delivery-unpowered = no power
-marketplace-delivery-send = Deliver here
+marketplace-delivery-send = Deliver to me
 marketplace-delivery-cancel = Cancel
-marketplace-delivery-error-teleporter = That teleporter is unavailable.
-marketplace-delivery-error-unpowered = The teleporter has no power.
 marketplace-delivery-error-crystals = A delivery needs {$cost} bluespace crystal in your PDA.
-marketplace-delivery-popup-sent = {$item} sent through the teleporter: {$destination}.
+marketplace-delivery-popup-sent = {$item} is being teleported to you.

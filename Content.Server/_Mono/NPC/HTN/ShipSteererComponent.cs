@@ -192,6 +192,13 @@ public sealed partial class ShipSteererComponent : Component
     [ViewVariables(VVAccess.ReadWrite)]
     public float TurnEaseIn = 0.2f;
 
+    /// <summary>
+    /// Horizon: multiplier of every distance margin kept from obstacles.
+    /// Lower lets the ship squeeze through tighter gaps at a higher risk of collision.
+    /// </summary>
+    [ViewVariables(VVAccess.ReadWrite)]
+    public float SafetyScale = 1f;
+
     // Horizon: blocked-path handling
 
     /// <summary>

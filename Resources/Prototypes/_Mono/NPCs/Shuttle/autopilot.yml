@@ -24,6 +24,7 @@
         leadingEnabled: false
         targetKey: Target
         angleKey: TargetRotation
+        safetyKey: AutopilotSafety # Horizon: chosen by the pilot
         maxRotateRate: 0.1
         requireSolo: true
         alwaysFaceTarget: true

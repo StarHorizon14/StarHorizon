@@ -19,6 +19,7 @@ namespace Content.Server.Atmos.EntitySystems
         public float MonstermosRipStrength { get; private set; } // Horizon
         public float WindDamageThreshold { get; private set; } // Horizon
         public float WindDamageScale { get; private set; } // Horizon
+        public float WindDamageMinPressure { get; private set; } // Horizon
         public bool GridImpulse { get; private set; }
         public float SpacingEscapeRatio { get; private set; }
         public float SpacingMinGas { get; private set; }
@@ -55,6 +56,7 @@ namespace Content.Server.Atmos.EntitySystems
             Subs.CVar(_cfg, CCVars.MonstermosRipStrength, value => MonstermosRipStrength = value, true); // Horizon
             Subs.CVar(_cfg, CCVars.AtmosWindDamageThreshold, value => WindDamageThreshold = value, true); // Horizon
             Subs.CVar(_cfg, CCVars.AtmosWindDamageScale, value => WindDamageScale = value, true); // Horizon
+            Subs.CVar(_cfg, CCVars.AtmosWindDamageMinPressure, value => WindDamageMinPressure = value, true); // Horizon
             Subs.CVar(_cfg, CCVars.AtmosGridImpulse, value => GridImpulse = value, true);
             Subs.CVar(_cfg, CCVars.AtmosSpacingEscapeRatio, value => SpacingEscapeRatio = value, true);
             Subs.CVar(_cfg, CCVars.AtmosSpacingMinGas, value => SpacingMinGas = value, true);

@@ -55,11 +55,6 @@ public sealed class MarketplaceCartridgeState : BoundUserInterfaceState
     public int MaxRequestsPerPlayer;
 
     /// <summary>
-    /// Sector teleporters parcels can be delivered to.
-    /// </summary>
-    public List<MarketplaceDeliveryPoint> DeliveryPoints = new();
-
-    /// <summary>
     /// Bluespace crystals in the PDA's tray, and how many a delivery takes.
     /// </summary>
     public int Crystals;

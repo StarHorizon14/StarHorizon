@@ -37,3 +37,6 @@ teabagmurder - проект Echo Dream.
 
 Начиная с коммита [80cc200d970332a7f4e978509d53b275aeaa2411](https://github.com/StarHorizon14/StarHorizon/commit/80cc200d970332a7f4e978509d53b275aeaa2411), права на использование ассетов StarHorizon предоставлены только следующим лицам и проектам:
 teabagmurder - проект Echo Dream.
+mallkaros2 - проект Siberia.Frontier.
+
+Использование ассетов из папки `Resources/Textures/_Horizon/_Fractions` разрешается только после отдельного запроса.
