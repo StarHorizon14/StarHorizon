@@ -1,4 +1,5 @@
 using System.Linq;
+using Content.Server._Horizon.Store; // Horizon
 using Content.Server.Actions;
 using Content.Server.Administration.Logs;
 using Content.Server.Stack;
@@ -30,6 +31,7 @@ public sealed partial class StoreSystem
     [Dependency] private SharedAudioSystem _audio = default!;
     [Dependency] private StackSystem _stack = default!;
     [Dependency] private UserInterfaceSystem _ui = default!;
+    [Dependency] private StoreBankPaymentSystem _bankPayment = default!; // Horizon
 
     private void InitializeUi()
     {
@@ -87,6 +89,12 @@ public sealed partial class StoreSystem
         if (!Resolve(store, ref component))
             return;
 
+        // Horizon: trade-token discount for bank-paid stores
+        TryComp<StoreBankPaymentComponent>(store, out var bankPayment);
+        if (bankPayment != null)
+            _bankPayment.RefreshDiscount(store, component, bankPayment);
+        // Horizon end
+
         //this is the person who will be passed into logic for all listing filtering.
         if (user != null) //if we have no "buyer" for this update, then don't update the listings
         {
@@ -103,6 +111,11 @@ public sealed partial class StoreSystem
             if (component.Balance.TryGetValue(supported, out var value))
                 allCurrency[supported] = value;
         }
+
+        // Horizon: show the buyer's bank balance as the bank currency
+        if (bankPayment != null && _bankPayment.TryGetDisplayBalance(user, out var bankBalance))
+            allCurrency[bankPayment.BankCurrency] = bankBalance;
+        // Horizon end
 
         // TODO: if multiple users are supposed to be able to interact with a single BUI & see different
         // stores/listings, this needs to use session specific BUI states.
@@ -155,6 +168,21 @@ public sealed partial class StoreSystem
 
         //check that we have enough money
         var cost = listing.Cost;
+
+        // Horizon: bank-paid stores charge the buyer's bank account (no refunds)
+        if (TryComp<StoreBankPaymentComponent>(uid, out var bankPayment))
+        {
+            if (!_bankPayment.TryPay(uid, component, bankPayment, buyer, cost))
+            {
+                UpdateUserInterface(buyer, uid, component);
+                return;
+            }
+
+            DisableRefund(uid, component);
+        }
+        else
+        {
+        // Horizon end
         foreach (var (currency, amount) in cost)
         {
             if (!component.Balance.TryGetValue(currency, out var balance) || balance < amount)
@@ -175,6 +203,7 @@ public sealed partial class StoreSystem
 
             component.BalanceSpent[currency] += amount;
         }
+        } // Horizon
 
         //spawn entity
         if (listing.ProductEntity != null)

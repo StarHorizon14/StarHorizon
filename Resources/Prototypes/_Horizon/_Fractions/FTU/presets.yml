@@ -1,0 +1,32 @@
+# Пресет магазина консоли заказов FTU.
+# Товары оплачиваются кредитами с банковского счёта покупателя (StoreBankPayment).
+# В консоль принимаются только торговые токены — они дают скидку и тратятся при покупке.
+- type: entity
+  id: StorePresetFTUOrders
+  abstract: true
+  components:
+  - type: Store
+    canWithdraw: true
+    currencyWhitelist:
+    - TradeToken
+    balance:
+      TradeToken: 0
+    categories:
+    - FTUOrdersTools
+    - FTUOrdersCargo
+    - FTUOrdersEquipment
+
+- type: storeCategory
+  id: FTUOrdersTools
+  name: "Инструменты торговца"
+  priority: 0
+
+- type: storeCategory
+  id: FTUOrdersCargo
+  name: "Грузовое оборудование"
+  priority: 1
+
+- type: storeCategory
+  id: FTUOrdersEquipment
+  name: "Снаряжение"
+  priority: 2
