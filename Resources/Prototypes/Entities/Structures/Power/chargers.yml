@@ -267,11 +267,12 @@
         map: ["enum.WiresVisualLayers.MaintenancePanel"]
         visible: false
   - type: Charger
-    chargeRate: 30
+    chargeRate: 1000 # WOLFGATE(Modsuits): 30 >> 1000, TG-scaled MOD cells need a high fixed rate, and this charger has no upgrades
     slotId: entity_storage
     whitelist:
       components:
       - BorgChassis
+      - Inventory # WOLFGATE(Modsuits): charges a worn MODsuit core
   - type: Construction
     containers:
     - machine_parts

@@ -20,6 +20,24 @@ namespace Content.Server.Emp;
 public sealed partial class EmpSystem : SharedEmpSystem
 {
     [Dependency] private EntityLookupSystem _lookup = default!;
+    [Dependency] private Robust.Shared.Containers.SharedContainerSystem _wgContainer = default!; // WOLFGATE(Modsuits)
+
+    // WOLFGATE(Modsuits) START: true when a container holding this entity (a warded suit) cancels the pulse.
+    private bool IsEmpWardedByContainer(EntityUid uid)
+    {
+        var current = uid;
+        while (_wgContainer.TryGetContainingContainer((current, null, null), out var container))
+        {
+            current = container.Owner;
+            var ev = new Content.Shared._WG.Modsuits.Modules.ContainedEmpAttemptEvent(uid);
+            RaiseLocalEvent(current, ref ev);
+            if (ev.Cancelled)
+                return true;
+        }
+
+        return false;
+    }
+    // WOLFGATE END
     [Dependency] private PvsOverrideSystem _pvs = default!; // Frontier: EMP Blast PVS
     [Dependency] private IConfigurationManager _cfg = default!; // Frontier: EMP Blast PVS
     [Dependency] private ExamineSystem _examine = default!; // Frontier: examine verb
@@ -87,6 +105,11 @@ public sealed partial class EmpSystem : SharedEmpSystem
     /// <param name="duration">The duration of the EMP effects.</param>
     public void TryEmpEffects(EntityUid uid, float energyConsumption, float duration)
     {
+        // WOLFGATE(Modsuits) START: the EMP ward module shields whatever container it sits in.
+        if (IsEmpWardedByContainer(uid))
+            return;
+        // WOLFGATE END
+
         var attemptEv = new EmpAttemptEvent();
         RaiseLocalEvent(uid, attemptEv);
         if (attemptEv.Cancelled)

@@ -110,7 +110,8 @@ public sealed partial class RadioSystem : EntitySystem
         {
             // Horizon start
             var language = languageOverride ?? _language.GetCurrentLanguage(messageSource);
-            if (language.LanguageType is not Generic gen)
+            if (language.LanguageType is not Generic gen
+                && !LanguageRadioOverride(messageSource, ref language, out gen)) // WOLFGATE(Modsuits): glove translator
                 return;
             // Horizon end
 
@@ -296,4 +297,24 @@ public sealed partial class RadioSystem : EntitySystem
         }
         return false;
     }
+
+    // WOLFGATE(Modsuits) START: the glove translator relays a language the radio would otherwise drop (e.g. sign language).
+    private bool LanguageRadioOverride(EntityUid speaker, ref LanguagePrototype language, out Generic gen)
+    {
+        gen = default!;
+        var ev = new Content.Shared._WG.Modsuits.Modules.LanguageRadioAttemptEvent(language.ID);
+        RaiseLocalEvent(speaker, ref ev);
+        if (!ev.Allowed)
+            return false;
+
+        if (ev.TranslateTo != null && _prototype.TryIndex<LanguagePrototype>(ev.TranslateTo, out var translated))
+            language = translated;
+
+        if (language.LanguageType is not Generic translatedGen)
+            return false;
+
+        gen = translatedGen;
+        return true;
+    }
+    // WOLFGATE END
 }

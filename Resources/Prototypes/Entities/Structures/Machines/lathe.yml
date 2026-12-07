@@ -388,6 +388,9 @@
     # Horizon
     - HorizonMechs # Horizon Mech
     - StarlightSurgeryLimbs # Starlight
+    - Modsuits # WOLFGATE(Modsuits): suit parts and cores
+    - ModsuitModules # WOLFGATE(Modsuits): module recipes
+    - ModsuitPlating # WOLFGATE(Modsuits): plating recipes
   - type: MaterialStorage
     whitelist:
       tags:

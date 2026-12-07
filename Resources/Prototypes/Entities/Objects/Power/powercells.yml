@@ -345,6 +345,12 @@
     - map: [ "enum.PowerCellVisualLayers.Unshaded" ]
       state: o2
       shader: unshaded
+  # WOLFGATE(Modsuits) START: MODsuit cores reject medium power cages.
+  - type: Tag
+    tags:
+    - PowerCage
+    - ModsuitCellBlocked
+  # WOLFGATE END
   - type: Battery
     maxCharge: 2700
     startingCharge: 2700
@@ -363,6 +369,12 @@
     - map: [ "enum.PowerCellVisualLayers.Unshaded" ]
       state: o2
       shader: unshaded
+  # WOLFGATE(Modsuits) START: MODsuit cores reject high power cages.
+  - type: Tag
+    tags:
+    - PowerCage
+    - ModsuitCellBlocked
+  # WOLFGATE END
   - type: Battery
     maxCharge: 6200
     startingCharge: 6200

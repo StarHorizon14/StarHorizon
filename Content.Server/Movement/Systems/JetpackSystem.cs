@@ -15,6 +15,11 @@ public sealed partial class JetpackSystem : SharedJetpackSystem
 
     protected override bool CanEnable(EntityUid uid, JetpackComponent component)
     {
+        // WOLFGATE(Modsuits) START: the ion jetpack module burns the suit core, not a gas tank
+        if (HasComp<Content.Shared._WG.Modsuits.Modules.ModJetpackModuleComponent>(uid))
+            return base.CanEnable(uid, component);
+        // WOLFGATE END
+
         return base.CanEnable(uid, component) &&
                TryComp<GasTankComponent>(uid, out var gasTank) &&
                !(gasTank.Air.TotalMoles < component.MoleUsage);

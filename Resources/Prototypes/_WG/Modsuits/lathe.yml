@@ -1,0 +1,881 @@
+# WOLFGATE(Modsuits): MODsuit parts, plating and module recipes, ported from GoobStation.
+
+
+- type: latheCategory
+  id: ModsuitModules
+  name: lathe-category-modsuit-modules
+
+- type: latheRecipe
+  id: ModsuitChestplate
+  result: ModsuitChestplate
+  categories:
+  - Modsuit
+  completetime: 5
+  materials:
+    Steel: 250
+
+- type: latheRecipe
+  id: ModsuitBoots
+  result: ModsuitBoots
+  categories:
+  - Modsuit
+  completetime: 5
+  materials:
+    Steel: 250
+
+- type: latheRecipe
+  id: ModsuitHelmet
+  result: ModsuitHelmet
+  categories:
+  - Modsuit
+  completetime: 5
+  materials:
+    Steel: 250
+
+- type: latheRecipe
+  id: ModsuitGauntlets
+  result: ModsuitGauntlets
+  categories:
+  - Modsuit
+  completetime: 5
+  materials:
+    Steel: 250
+
+- type: latheRecipe
+  id: ModsuitShell
+  result: ModsuitShell
+  categories:
+  - Modsuit
+  completetime: 5
+  materials:
+    Steel: 500
+    Plasma: 250
+
+- type: latheRecipe
+  id: ModsuitPlatingExternal
+  result: ModsuitPlatingExternal
+  categories:
+  - Modsuit
+  completetime: 5
+  materials:
+    Steel: 300
+    Glass: 150
+    Plasma: 50
+
+- type: latheRecipe
+  id: ModsuitPlatingParamedic
+  result: ModsuitPlatingParamedic
+  categories:
+  - Modsuit
+  completetime: 5
+  materials:
+    Steel: 300
+    Silver: 100
+    Glass: 50
+    Plasma: 50
+
+- type: latheRecipe
+  id: ModsuitPlatingMining
+  result: ModsuitPlatingMining
+  categories:
+  - Modsuit
+  completetime: 5
+  materials:
+    Steel: 300
+    Plasma: 100
+    Glass: 50
+    Silver: 50
+
+- type: latheRecipe
+  id: ModsuitPlatingEngineer
+  result: ModsuitPlatingEngineer
+  categories:
+  - Modsuit
+  completetime: 5
+  materials:
+    Steel: 300
+    Gold: 100
+    Glass: 50
+    Plasma: 50
+
+- type: latheRecipe
+  id: ModsuitPlatingSecurity
+  result: ModsuitPlatingSecurity
+  categories:
+  - Modsuit
+  completetime: 5
+  materials:
+    Steel: 300
+    Plasteel: 100
+    Silver: 50
+    Glass: 50
+    Plasma: 50
+
+- type: latheRecipe
+  id: ModsuitPlatingBrigMed
+  result: ModsuitPlatingBrigMed
+  categories:
+  - Modsuit
+  completetime: 5
+  materials:
+    Steel: 300
+    Silver: 100
+    Plasteel: 50
+    Glass: 50
+    Plasma: 50
+
+- type: latheRecipe
+  id: ModsuitPlatingAtmostech
+  result: ModsuitPlatingAtmostech
+  categories:
+  - Modsuit
+  completetime: 5
+  materials:
+    Steel: 300
+    Plasteel: 100
+    Glass: 50
+    Plasma: 50
+
+# Modules
+
+- type: latheRecipe
+  abstract: true
+  id: BaseModsuitModuleRecipe
+  categories:
+  - ModsuitModules
+  completetime: 5
+
+- type: latheRecipe
+  parent: BaseModsuitModuleRecipe
+  id: ModsuitCoreStandard
+  result: ModsuitCoreStandard
+  materials:
+    Steel: 300
+    Glass: 200
+    Plasma: 100
+
+- type: latheRecipe
+  parent: BaseModsuitModuleRecipe
+  id: ModsuitCoreStandardMicroreactor
+  result: ModsuitCoreStandardMicroreactor
+  completetime: 10
+  materials:
+    Steel: 600
+    Glass: 400
+    Uranium: 300
+    Gold: 100
+    Plasma: 200
+    UraniumFissile: 300
+    Diamond: 200
+
+- type: latheRecipe
+  parent: BaseModsuitModuleRecipe
+  id: ModsuitCorePlasma
+  result: ModsuitCorePlasma
+  materials:
+    Steel: 300
+    Glass: 200
+    Plasma: 500
+
+- type: latheRecipe
+  parent: BaseModsuitModuleRecipe
+  id: ModsuitModuleStorageCompact
+  result: ModsuitModuleStorageCompact
+  materials:
+    Steel: 500
+    Glass: 100
+    Plastic: 300
+
+- type: latheRecipe
+  parent: BaseModsuitModuleRecipe
+  id: ModsuitModuleStorageLarge
+  result: ModsuitModuleStorageLarge
+  materials:
+    Steel: 1000
+    Glass: 100
+    Plastic: 500
+
+- type: latheRecipe
+  parent: BaseModsuitModuleRecipe
+  id: ModsuitModuleStorageBluespace
+  result: ModsuitModuleStorageBluespace
+  completetime: 10
+  materials:
+    Steel: 1000
+    Glass: 100
+    Silver: 500
+    Plasma: 500
+    Uranium: 150
+    Diamond: 400
+    Bluespace: 500
+
+- type: latheRecipe
+  parent: BaseModsuitModuleRecipe
+  id: ModsuitModuleFlashlight
+  result: ModsuitModuleFlashlight
+  materials:
+    Steel: 300
+    Glass: 200
+
+- type: latheRecipe
+  parent: BaseModsuitModuleRecipe
+  id: ModsuitModuleMouthhole
+  result: ModsuitModuleMouthhole
+  materials:
+    Steel: 300
+    Glass: 100
+    Plastic: 200
+
+- type: latheRecipe
+  parent: BaseModsuitModuleRecipe
+  id: ModsuitModuleMagboots
+  result: ModsuitModuleMagboots
+  materials:
+    Steel: 600
+    Glass: 100
+    Silver: 300
+
+- type: latheRecipe
+  parent: BaseModsuitModuleRecipe
+  id: ModsuitModuleVoidBoots
+  result: ModsuitModuleVoidBoots
+  materials:
+    Steel: 800
+    Silver: 400
+    Gold: 200
+    Bluespace: 300
+
+- type: latheRecipe
+  parent: BaseModsuitModuleRecipe
+  id: ModsuitModuleWelding
+  result: ModsuitModuleWelding
+  materials:
+    Steel: 300
+    Glass: 400
+
+- type: latheRecipe
+  parent: BaseModsuitModuleRecipe
+  id: ModsuitModuleThermalRegulator
+  result: ModsuitModuleThermalRegulator
+  materials:
+    Steel: 400
+    Glass: 200
+    Plasma: 200
+
+- type: latheRecipe
+  parent: BaseModsuitModuleRecipe
+  id: ModsuitModuleGps
+  result: ModsuitModuleGps
+  materials:
+    Steel: 300
+    Glass: 300
+
+- type: latheRecipe
+  parent: BaseModsuitModuleRecipe
+  id: ModsuitModuleHealthAnalyzer
+  result: ModsuitModuleHealthAnalyzer
+  materials:
+    Steel: 300
+    Glass: 300
+    Silver: 100
+
+- type: latheRecipe
+  parent: BaseModsuitModuleRecipe
+  id: ModsuitModuleVisorMedical
+  result: ModsuitModuleVisorMedical
+  materials:
+    Steel: 300
+    Glass: 300
+    Silver: 100
+
+- type: latheRecipe
+  parent: BaseModsuitModuleRecipe
+  id: ModsuitModuleVisorDiagnostic
+  result: ModsuitModuleVisorDiagnostic
+  materials:
+    Steel: 300
+    Glass: 300
+    Silver: 100
+
+- type: latheRecipe
+  parent: BaseModsuitModuleRecipe
+  id: ModsuitModuleVisorSecurity
+  result: ModsuitModuleVisorSecurity
+  materials:
+    Steel: 300
+    Glass: 300
+    Silver: 100
+    Gold: 100
+
+- type: latheRecipe
+  parent: BaseModsuitModuleRecipe
+  id: ModsuitModuleEmpShield
+  result: ModsuitModuleEmpShield
+  materials:
+    Steel: 500
+    Glass: 200
+    Uranium: 200
+
+- type: latheRecipe
+  parent: BaseModsuitModuleRecipe
+  id: ModsuitModuleJetpack
+  result: ModsuitModuleJetpack
+  completetime: 10
+  materials:
+    Steel: 1000
+    Glass: 100
+    Plasma: 500
+    Silver: 300
+    Gold: 200
+
+- type: latheRecipe
+  parent: BaseModsuitModuleRecipe
+  id: ModsuitModuleQuickCarry
+  result: ModsuitModuleQuickCarry
+  materials:
+    Steel: 500
+    Glass: 200
+    Gold: 100
+
+- type: latheRecipe
+  parent: BaseModsuitModuleRecipe
+  id: ModsuitModuleInjector
+  result: ModsuitModuleInjector
+  materials:
+    Steel: 300
+    Glass: 300
+    Plastic: 200
+
+- type: latheRecipe
+  parent: BaseModsuitModuleRecipe
+  id: ModsuitModuleDefibrillator
+  result: ModsuitModuleDefibrillator
+  materials:
+    Steel: 500
+    Glass: 300
+    Silver: 300
+    Gold: 100
+
+- type: latheRecipe
+  parent: BaseModsuitModuleRecipe
+  id: ModsuitModulePatientTransport
+  result: ModsuitModulePatientTransport
+  materials:
+    Steel: 500
+    Glass: 500
+    Plasma: 300
+    Silver: 200
+
+- type: latheRecipe
+  parent: BaseModsuitModuleRecipe
+  id: ModsuitModuleTRay
+  result: ModsuitModuleTRay
+  materials:
+    Steel: 300
+    Glass: 300
+    Silver: 100
+
+- type: latheRecipe
+  parent: BaseModsuitModuleRecipe
+  id: ModsuitModuleRadProtection
+  result: ModsuitModuleRadProtection
+  materials:
+    Steel: 600
+    Glass: 200
+    Uranium: 200
+
+- type: latheRecipe
+  parent: BaseModsuitModuleRecipe
+  id: ModsuitModuleHeadProtector
+  result: ModsuitModuleHeadProtector
+  materials:
+    Steel: 600
+    Plastic: 200
+
+- type: latheRecipe
+  parent: BaseModsuitModuleRecipe
+  id: ModsuitModuleTether
+  result: ModsuitModuleTether
+  materials:
+    Steel: 600
+    Glass: 100
+    Plastic: 200
+
+- type: latheRecipe
+  parent: BaseModsuitModuleRecipe
+  id: ModsuitModuleMister
+  result: ModsuitModuleMister
+  materials:
+    Steel: 500
+    Glass: 200
+    Plastic: 200
+
+- type: latheRecipe
+  parent: BaseModsuitModuleRecipe
+  id: ModsuitModuleResinMister
+  result: ModsuitModuleResinMister
+  materials:
+    Steel: 600
+    Glass: 300
+    Plastic: 300
+    Silver: 100
+
+- type: latheRecipe
+  parent: BaseModsuitModuleRecipe
+  id: ModsuitModuleHolster
+  result: ModsuitModuleHolster
+  materials:
+    Steel: 500
+    Plastic: 300
+
+- type: latheRecipe
+  parent: BaseModsuitModuleRecipe
+  id: ModsuitModuleMegaphone
+  result: ModsuitModuleMegaphone
+  materials:
+    Steel: 300
+    Glass: 200
+    Plastic: 200
+
+- type: latheRecipe
+  parent: BaseModsuitModuleRecipe
+  id: ModsuitModulePepperShoulders
+  result: ModsuitModulePepperShoulders
+  materials:
+    Steel: 400
+    Glass: 200
+    Plastic: 200
+
+- type: latheRecipe
+  parent: BaseModsuitModuleRecipe
+  id: ModsuitModuleRestraintAssist
+  result: ModsuitModuleRestraintAssist
+  materials:
+    Steel: 400
+    Plastic: 200
+    Silver: 100
+
+- type: latheRecipe
+  parent: BaseModsuitModuleRecipe
+  id: ModsuitModuleBulwark
+  result: ModsuitModuleBulwark
+  materials:
+    Steel: 1000
+    Plasma: 200
+    Silver: 300
+
+- type: latheRecipe
+  parent: BaseModsuitModuleRecipe
+  id: ModsuitModuleDrill
+  result: ModsuitModuleDrill
+  materials:
+    Steel: 600
+    Glass: 200
+    Silver: 200
+
+- type: latheRecipe
+  parent: BaseModsuitModuleRecipe
+  id: ModsuitModuleOreBag
+  result: ModsuitModuleOreBag
+  materials:
+    Steel: 500
+    Plastic: 300
+
+- type: latheRecipe
+  parent: BaseModsuitModuleRecipe
+  id: ModsuitModuleCandelaSpool
+  result: ModsuitModuleCandelaSpool
+  materials:
+    Steel: 400
+    Glass: 100
+
+- type: latheRecipe
+  parent: BaseModsuitModuleRecipe
+  id: ModsuitModuleClamp
+  result: ModsuitModuleClamp
+  materials:
+    Steel: 1000
+    Glass: 200
+    Gold: 200
+
+- type: latheRecipe
+  parent: BaseModsuitModuleRecipe
+  id: ModsuitModuleReagentScanner
+  result: ModsuitModuleReagentScanner
+  materials:
+    Steel: 300
+    Glass: 300
+    Silver: 100
+
+- type: latheRecipe
+  parent: BaseModsuitModuleRecipe
+  id: ModsuitModuleAntiGravity
+  result: ModsuitModuleAntiGravity
+  materials:
+    Steel: 600
+    Glass: 300
+    Plasma: 500
+    Uranium: 200
+    Gold: 200
+
+- type: latheRecipe
+  parent: BaseModsuitModuleRecipe
+  id: ModsuitModuleBikeHorn
+  result: ModsuitModuleBikeHorn
+  materials:
+    Steel: 300
+    Plastic: 300
+
+- type: latheRecipe
+  parent: BaseModsuitModuleRecipe
+  id: ModsuitModuleWaddle
+  result: ModsuitModuleWaddle
+  materials:
+    Steel: 300
+    Plastic: 300
+
+- type: latheRecipe
+  parent: BaseModsuitModuleRecipe
+  id: ModsuitModuleJanitorMister
+  result: ModsuitModuleJanitorMister
+  materials:
+    Steel: 500
+    Glass: 200
+    Plastic: 200
+
+- type: latheRecipe
+  parent: BaseModsuitModuleRecipe
+  id: ModsuitModuleStorageCase
+  result: ModsuitModuleStorageCase
+  materials:
+    Steel: 300
+    Plastic: 100
+
+- type: latheRecipe
+  parent: BaseModsuitModuleRecipe
+  id: ModsuitModuleStorageHolding
+  result: ModsuitModuleStorageHolding
+  materials:
+    Steel: 2000
+    Silver: 750
+    Plasma: 1500
+    Uranium: 150
+    Diamond: 600
+    Bluespace: 1500
+
+- type: latheRecipe
+  parent: BaseModsuitModuleRecipe
+  id: ModsuitModuleJetpackAdvanced
+  result: ModsuitModuleJetpackAdvanced
+  materials:
+    Steel: 1000
+    Plasma: 500
+    Gold: 200
+    Silver: 200
+
+- type: latheRecipe
+  parent: BaseModsuitModuleRecipe
+  id: ModsuitModuleThermalVisor
+  result: ModsuitModuleThermalVisor
+  materials:
+    Steel: 400
+    Glass: 400
+    Gold: 150
+
+- type: latheRecipe
+  parent: BaseModsuitModuleRecipe
+  id: ModsuitModuleNightVisor
+  result: ModsuitModuleNightVisor
+  materials:
+    Steel: 400
+    Glass: 400
+    Silver: 100
+
+- type: latheRecipe
+  parent: BaseModsuitModuleRecipe
+  id: ModsuitModuleQuickCarryAdvanced
+  result: ModsuitModuleQuickCarryAdvanced
+  materials:
+    Steel: 600
+    Plastic: 300
+    Gold: 100
+
+- type: latheRecipe
+  parent: BaseModsuitModuleRecipe
+  id: ModsuitModuleShockAbsorber
+  result: ModsuitModuleShockAbsorber
+  materials:
+    Steel: 600
+    Plastic: 400
+    Silver: 100
+
+- type: latheRecipe
+  parent: BaseModsuitModuleRecipe
+  id: ModsuitModuleBurgerDispenser
+  result: ModsuitModuleBurgerDispenser
+  materials:
+    Steel: 400
+    Plastic: 200
+
+- type: latheRecipe
+  parent: BaseModsuitModuleRecipe
+  id: ModsuitModulePaperDispenser
+  result: ModsuitModulePaperDispenser
+  materials:
+    Steel: 200
+    Plastic: 100
+
+- type: latheRecipe
+  parent: BaseModsuitModuleRecipe
+  id: ModsuitModuleBalloonBlower
+  result: ModsuitModuleBalloonBlower
+  materials:
+    Steel: 200
+    Plastic: 200
+
+- type: latheRecipe
+  parent: BaseModsuitModuleRecipe
+  id: ModsuitModuleStamper
+  result: ModsuitModuleStamper
+  materials:
+    Steel: 200
+    Plastic: 100
+
+- type: latheRecipe
+  parent: BaseModsuitModuleRecipe
+  id: ModsuitModuleFishingGlove
+  result: ModsuitModuleFishingGlove
+  materials:
+    Steel: 300
+    Plastic: 200
+
+- type: latheRecipe
+  parent: BaseModsuitModuleRecipe
+  id: ModsuitModuleMagbootsAdvanced
+  result: ModsuitModuleMagbootsAdvanced
+  materials:
+    Steel: 1000
+    Silver: 300
+    Gold: 200
+
+- type: latheRecipe
+  parent: BaseModsuitModuleRecipe
+  id: ModsuitModuleKinesis
+  result: ModsuitModuleKinesis
+  materials:
+    Steel: 1500
+    Silver: 500
+    Plasma: 500
+    Uranium: 200
+
+- type: latheRecipe
+  parent: BaseModsuitModuleRecipe
+  id: ModsuitModuleJumpJet
+  result: ModsuitModuleJumpJet
+  materials:
+    Steel: 1000
+    Plasma: 400
+    Gold: 100
+
+- type: latheRecipe
+  parent: BaseModsuitModuleRecipe
+  id: ModsuitModuleSpringlock
+  result: ModsuitModuleSpringlock
+  materials:
+    Steel: 600
+    Glass: 300
+
+- type: latheRecipe
+  parent: BaseModsuitModuleRecipe
+  id: ModsuitModuleMagneticDeployment
+  result: ModsuitModuleMagneticDeployment
+  materials:
+    Steel: 600
+    Gold: 200
+    Glass: 200
+
+- type: latheRecipe
+  parent: BaseModsuitModuleRecipe
+  id: ModsuitModuleJointTorsion
+  result: ModsuitModuleJointTorsion
+  materials:
+    Steel: 400
+    Gold: 100
+
+- type: latheRecipe
+  parent: BaseModsuitModuleRecipe
+  id: ModsuitModuleGloveTranslator
+  result: ModsuitModuleGloveTranslator
+  materials:
+    Steel: 300
+    Glass: 200
+
+- type: latheRecipe
+  parent: BaseModsuitModuleRecipe
+  id: ModsuitModulePlasmaStabilizer
+  result: ModsuitModulePlasmaStabilizer
+  materials:
+    Plasma: 300
+    Glass: 300
+
+- type: latheRecipe
+  parent: BaseModsuitModuleRecipe
+  id: ModsuitModuleHatStabilizer
+  result: ModsuitModuleHatStabilizer
+  materials:
+    Steel: 200
+
+- type: latheRecipe
+  parent: BaseModsuitModuleRecipe
+  id: ModsuitModuleRecycler
+  result: ModsuitModuleRecycler
+  materials:
+    Steel: 1000
+    Glass: 500
+    Plastic: 200
+
+- type: latheRecipe
+  parent: BaseModsuitModuleRecipe
+  id: ModsuitModuleDonkRecycler
+  result: ModsuitModuleDonkRecycler
+  materials:
+    Steel: 1000
+    Glass: 500
+    Plastic: 400
+
+- type: latheRecipe
+  parent: BaseModsuitModuleRecipe
+  id: ModsuitModuleCriminalCapture
+  result: ModsuitModuleCriminalCapture
+  materials:
+    Steel: 500
+    Glass: 300
+    Silver: 100
+
+- type: latheRecipe
+  parent: BaseModsuitModuleRecipe
+  id: ModsuitModuleMagneticHarness
+  result: ModsuitModuleMagneticHarness
+  materials:
+    Steel: 800
+    Silver: 200
+    Gold: 100
+
+- type: latheRecipe
+  parent: BaseModsuitModuleRecipe
+  id: ModsuitModuleProjectileDampener
+  result: ModsuitModuleProjectileDampener
+  materials:
+    Steel: 1000
+    Silver: 300
+    Diamond: 300
+    Bluespace: 500
+
+- type: latheRecipe
+  parent: BaseModsuitModuleRecipe
+  id: ModsuitModuleShootingAssistant
+  result: ModsuitModuleShootingAssistant
+  materials:
+    Steel: 1000
+    Silver: 200
+    Gold: 100
+    Diamond: 50
+
+# WOLFGATE(Modsuits) START: every module is printed at the exosuit fabricator
+- type: latheRecipePack
+  id: ModsuitModules
+  recipes:
+  - ModsuitCoreStandard
+  - ModsuitCorePlasma
+  - ModsuitCoreStandardMicroreactor
+  - ModsuitModuleStorageCompact
+  - ModsuitModuleStorageLarge
+  - ModsuitModuleStorageBluespace
+  - ModsuitModuleStorageHolding
+  - ModsuitModuleStorageCase
+  - ModsuitModuleKinesis
+  - ModsuitModuleSpringlock
+  - ModsuitModuleMagneticDeployment
+  - ModsuitModuleJointTorsion
+  - ModsuitModuleGloveTranslator
+  - ModsuitModulePlasmaStabilizer
+  - ModsuitModuleHatStabilizer
+  - ModsuitModuleRecycler
+  - ModsuitModuleDonkRecycler
+  - ModsuitModuleFlashlight
+  - ModsuitModuleWelding
+  - ModsuitModuleThermalRegulator
+  - ModsuitModuleGps
+  - ModsuitModuleVisorDiagnostic
+  - ModsuitModuleReagentScanner
+  - ModsuitModuleMagboots
+  - ModsuitModuleVoidBoots
+  - ModsuitModuleTRay
+  - ModsuitModuleTether
+  - ModsuitModuleMister
+  - ModsuitModuleHeadProtector
+  - ModsuitModuleJetpack
+  - ModsuitModuleRadProtection
+  - ModsuitModuleResinMister
+  - ModsuitModuleAntiGravity
+  - ModsuitModuleJetpackAdvanced
+  - ModsuitModuleMagbootsAdvanced
+  - ModsuitModuleJumpJet
+  - ModsuitModuleHealthAnalyzer
+  - ModsuitModuleVisorMedical
+  - ModsuitModuleQuickCarry
+  - ModsuitModuleInjector
+  - ModsuitModuleDefibrillator
+  - ModsuitModulePatientTransport
+  - ModsuitModuleQuickCarryAdvanced
+  - ModsuitModuleNightVisor
+  - ModsuitModuleVisorSecurity
+  - ModsuitModuleHolster
+  - ModsuitModuleMegaphone
+  - ModsuitModulePepperShoulders
+  - ModsuitModuleRestraintAssist
+  - ModsuitModuleBulwark
+  - ModsuitModuleEmpShield
+  - ModsuitModuleThermalVisor
+  - ModsuitModuleShockAbsorber
+  - ModsuitModuleCriminalCapture
+  - ModsuitModuleMagneticHarness
+  - ModsuitModuleProjectileDampener
+  - ModsuitModuleShootingAssistant
+  - ModsuitModuleBikeHorn
+  - ModsuitModuleWaddle
+  - ModsuitModuleJanitorMister
+  - ModsuitModuleMouthhole
+  - ModsuitModuleBurgerDispenser
+  - ModsuitModulePaperDispenser
+  - ModsuitModuleBalloonBlower
+  - ModsuitModuleStamper
+  - ModsuitModuleFishingGlove
+  - ModsuitModuleCandelaSpool
+  - ModsuitModuleDrill
+  - ModsuitModuleOreBag
+  - ModsuitModuleClamp
+# WOLFGATE END
+
+# Plating is printed at the exosuit fabricator alongside the modules.
+- type: latheRecipePack
+  id: ModsuitPlating
+  recipes:
+  - ModsuitPlatingParamedic
+  - ModsuitPlatingMining
+  - ModsuitPlatingEngineer
+  - ModsuitPlatingSecurity
+  - ModsuitPlatingBrigMed
+  - ModsuitPlatingAtmostech
+
+# StarHorizon: Wolfgate keeps this pack in Recipes/Lathes/Packs/robotics.yml; StarHorizon has no MODsuits there.
+- type: latheRecipePack
+  id: Modsuits
+  recipes:
+  - ModsuitChestplate
+  - ModsuitBoots
+  - ModsuitHelmet
+  - ModsuitGauntlets
+  - ModsuitShell
+  - ModsuitPlatingExternal
+  - ModsuitCoreStandard

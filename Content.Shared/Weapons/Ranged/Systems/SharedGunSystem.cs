@@ -479,6 +479,14 @@ public abstract partial class SharedGunSystem : EntitySystem
             Projectiles.SetShooter(uid, projectile, shooter.Value);
 
         TransformSystem.SetWorldRotation(uid, direction.ToWorldAngle() + projectile.Angle);
+
+        // WOLFGATE(Modsuits) START: the shooting assistant module reacts to player-fired projectiles.
+        if (user is { } shotBy)
+        {
+            var shotEv = new Content.Shared._WG.Modsuits.Modules.PlayerShotProjectileEvent(uid, shotBy);
+            RaiseLocalEvent(ref shotEv);
+        }
+        // WOLFGATE END
     }
 
     protected abstract void Popup(string message, EntityUid? uid, EntityUid? user);

@@ -140,6 +140,11 @@ public abstract partial class SharedChameleonClothingSystem : EntitySystem
 
     protected virtual void UpdateSprite(EntityUid uid, EntityPrototype proto) { }
 
+    // WOLFGATE(Modsuits) START: MOD chameleon modules drive the disguise from shared code
+    public virtual void SetSelectedPrototype(EntityUid uid, string? protoId, bool forceUpdate = false,
+        ChameleonClothingComponent? component = null) { }
+    // WOLFGATE END
+
     /// <summary>
     ///     Check if this entity prototype is valid target for chameleon item.
     /// </summary>
