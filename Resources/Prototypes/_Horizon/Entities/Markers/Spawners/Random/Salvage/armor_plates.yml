@@ -1,0 +1,77 @@
+# Бронепластины в луте утилизаторов (подключаются в tables_loot.yml).
+# Чем выше уровень таблицы, тем сильнее пластины и выше их редкость.
+
+# Обычные пластины и немного необычных.
+- type: entityTable
+  id: SalvageArmorPlatesUncommon
+  table: !type:GroupSelector
+    children:
+    - id: ArmorPlateMetal
+    - id: ArmorPlateCeramic
+    - id: ArmorPlateLead
+    - id: ArmorPlateMetalUncommon
+      weight: 0.2
+    - id: ArmorPlateCeramicUncommon
+      weight: 0.2
+    - id: ArmorPlateLeadUncommon
+      weight: 0.2
+
+# Необычные и редкие простые пластины, синдикатские (Т2).
+- type: entityTable
+  id: SalvageArmorPlatesRare
+  table: !type:GroupSelector
+    children:
+    - id: ArmorPlateMetalUncommon
+    - id: ArmorPlateCeramicUncommon
+    - id: ArmorPlateLeadUncommon
+    - id: ArmorPlateMetalRare
+      weight: 0.5
+    - id: ArmorPlateCeramicRare
+      weight: 0.5
+    - id: ArmorPlateLeadRare
+      weight: 0.5
+    - id: ArmorPlateMetalSyndicate
+      weight: 0.5
+    - id: ArmorPlateHeavySyndicate
+      weight: 0.25
+    - id: ArmorPlateMetalSyndicateUncommon
+      weight: 0.15
+    - id: ArmorPlateHeavySyndicateUncommon
+      weight: 0.1
+
+# Эпические и легендарные пластины, редкие синдикатские и джаггернаут (Т3).
+- type: entityTable
+  id: SalvageArmorPlatesLegendary
+  table: !type:GroupSelector
+    children:
+    - id: ArmorPlateMetalEpic
+    - id: ArmorPlateCeramicEpic
+    - id: ArmorPlateLeadEpic
+    - id: ArmorPlateMetalLegendary
+      weight: 0.5
+    - id: ArmorPlateCeramicLegendary
+      weight: 0.5
+    - id: ArmorPlateLeadLegendary
+      weight: 0.5
+    - id: ArmorPlateMetalSyndicateRare
+      weight: 0.5
+    - id: ArmorPlateMetalSyndicateEpic
+      weight: 0.3
+    - id: ArmorPlateMetalSyndicateLegendary
+      weight: 0.15
+    - id: ArmorPlateHeavySyndicateRare
+      weight: 0.4
+    - id: ArmorPlateHeavySyndicateEpic
+      weight: 0.2
+    - id: ArmorPlateHeavySyndicateLegendary
+      weight: 0.1
+    - id: ArmorPlateJuggernaut
+      weight: 0.2
+    - id: ArmorPlateJuggernautUncommon
+      weight: 0.1
+    - id: ArmorPlateJuggernautRare
+      weight: 0.05
+    - id: ArmorPlateJuggernautEpic
+      weight: 0.03
+    - id: ArmorPlateJuggernautLegendary
+      weight: 0.01

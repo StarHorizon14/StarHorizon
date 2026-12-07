@@ -99,7 +99,7 @@
     price: 175
 
 - type: entity
-  parent: BaseArmorPlate
+  parent: [ BaseArmorPlate, BaseC2Contraband ]
   id: ArmorPlateMetalSyndicate
   name: syndicate armor plate
   description: A reinforced plate of suspicious origin.
@@ -122,7 +122,7 @@
     price: 400
 
 - type: entity
-  parent: BaseArmorPlate
+  parent: [ BaseArmorPlate, BaseC2Contraband ]
   id: ArmorPlateHeavySyndicate
   name: heavy syndicate armor plate
   description: A thick composite plate of suspicious origin. Holds a lot of punishment.
@@ -146,7 +146,7 @@
     price: 650
 
 - type: entity
-  parent: BaseArmorPlate
+  parent: [ BaseArmorPlate, BaseC3SyndicateContraband ]
   id: ArmorPlateJuggernaut
   name: juggernaut armor plate
   description: A massive plate from juggernaut armor. Almost impenetrable.
@@ -156,14 +156,14 @@
     - state: jaggernaut-icon
   - type: ArmorPlate
     spritePrefix: jaggernaut
-    walkSpeedModifier: 0.92
-    sprintSpeedModifier: 0.92
+    walkSpeedModifier: 0.90
+    sprintSpeedModifier: 0.90
     maxDurability: 350
     modifiers:
       coefficients:
-        Blunt: 0.55
-        Slash: 0.55
-        Piercing: 0.45
+        Blunt: 0.70
+        Slash: 0.70
+        Piercing: 0.65
         Heat: 0.7
         Shock: 0.8
         Caustic: 0.85
