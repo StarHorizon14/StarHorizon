@@ -8479,22 +8479,6 @@ entities:
     - type: Transform
       pos: 0.5,22.5
       parent: 1
-- proto: ComputerShipyardBlackMarket
-  entities:
-  - uid: 1378
-    components:
-    - type: Transform
-      rot: 1.5707963267948966 rad
-      pos: 3.5,20.5
-      parent: 1
-- proto: ComputerShipyardExpedition
-  entities:
-  - uid: 1379
-    components:
-    - type: Transform
-      rot: -1.5707963267948966 rad
-      pos: 20.5,12.5
-      parent: 1
 - proto: ComputerShipyardParking
   entities:
   - uid: 1380

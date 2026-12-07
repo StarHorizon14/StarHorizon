@@ -1,3 +1,4 @@
+using Content.Shared._Horizon.Parry; // _Horizon
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using System.Numerics;
@@ -377,18 +378,29 @@ public abstract partial class SharedMeleeWeaponSystem : EntitySystem
         return AttemptAttack(user, weaponUid, weapon, new DisarmAttackEvent(GetNetEntity(target), GetNetCoordinates(targetXform.Coordinates)), null);
     }
 
+    // _Horizon start: автопарирование
+    /// <summary>
+    /// Принудительный широкий взмах (ПКМ) в сторону <paramref name="coordinates"/>, без режима боя.
+    /// Не сработает, если оружие ещё не готово к удару.
+    /// </summary>
+    public bool AttemptForcedHeavyAttack(EntityUid user, EntityUid weaponUid, MeleeWeaponComponent weapon, EntityCoordinates coordinates)
+    {
+        return AttemptAttack(user, weaponUid, weapon, new HeavyAttackEvent(GetNetEntity(weaponUid), new HashSet<NetEntity>(), GetNetCoordinates(coordinates)), null, forced: true);
+    }
+    // _Horizon end
+
     /// <summary>
     /// Called when a windup is finished and an attack is tried.
     /// </summary>
     /// <returns>True if attack successful</returns>
-    private bool AttemptAttack(EntityUid user, EntityUid weaponUid, MeleeWeaponComponent weapon, AttackEvent attack, ICommonSession? session)
+    private bool AttemptAttack(EntityUid user, EntityUid weaponUid, MeleeWeaponComponent weapon, AttackEvent attack, ICommonSession? session, bool forced = false) // _Horizon: forced
     {
         var curTime = Timing.CurTime;
 
         if (weapon.NextAttack > curTime)
             return false;
 
-        if (!CombatMode.IsInCombatMode(user))
+        if (!forced && !CombatMode.IsInCombatMode(user)) // _Horizon: forced
             return false;
 
         // Если у оружия есть MechEquipmentComponent, атака невозможна.
@@ -499,8 +511,16 @@ public abstract partial class SharedMeleeWeaponSystem : EntitySystem
                     throw new NotImplementedException();
             }
 
-            DoLungeAnimation(user, weaponUid, weapon.Angle, TransformSystem.ToMapCoordinates(GetCoordinates(attack.Coordinates)), weapon.Range, animation);
+            DoLungeAnimation(user, weaponUid, weapon.Angle, TransformSystem.ToMapCoordinates(GetCoordinates(attack.Coordinates)), weapon.Range, animation, predicted: !forced); // _Horizon: forced
         }
+
+        // _Horizon start: парирование
+        if (attack is LightAttackEvent or HeavyAttackEvent)
+        {
+            var swingEv = new MeleeSwingEvent(user, TransformSystem.ToMapCoordinates(GetCoordinates(attack.Coordinates)), attack is HeavyAttackEvent);
+            RaiseLocalEvent(weaponUid, ref swingEv);
+        }
+        // _Horizon end
 
         var attackEv = new MeleeAttackEvent(weaponUid);
         RaiseLocalEvent(user, ref attackEv);
@@ -992,7 +1012,7 @@ public abstract partial class SharedMeleeWeaponSystem : EntitySystem
         return true;
     }
 
-    private void DoLungeAnimation(EntityUid user, EntityUid weapon, Angle angle, MapCoordinates coordinates, float length, string? animation)
+    private void DoLungeAnimation(EntityUid user, EntityUid weapon, Angle angle, MapCoordinates coordinates, float length, string? animation, bool predicted = true) // _Horizon: predicted
     {
         // TODO: Assert that offset eyes are still okay.
         if (!TryComp(user, out TransformComponent? userXform))
@@ -1013,7 +1033,7 @@ public abstract partial class SharedMeleeWeaponSystem : EntitySystem
         if (localPos.Length() > visualLength)
             localPos = localPos.Normalized() * visualLength;
 
-        DoLunge(user, weapon, angle, localPos, animation);
+        DoLunge(user, weapon, angle, localPos, animation, predicted); // _Horizon: predicted
     }
 
     public abstract void DoLunge(EntityUid user, EntityUid weapon, Angle angle, Vector2 localPos, string? animation, bool predicted = true);

@@ -515,6 +515,9 @@ namespace Content.Server.Atmos.EntitySystems
                         sum = Math.Max(SpacingMinGas, SpacingMaxWind - otherTile.MonstermosInfo.CurrentTransferAmount);
                     }
                 }
+                // Horizon: remembered before the air leaves, an almost empty tile has nothing to break things with
+                var pressureBeforeDrain = otherTile.Air.Pressure;
+
                 totalMolesRemoved += sum;
                 otherTile.MonstermosInfo.CurrentTransferAmount += sum;
                 otherTile2.MonstermosInfo.CurrentTransferAmount += otherTile.MonstermosInfo.CurrentTransferAmount;
@@ -553,7 +556,9 @@ namespace Content.Server.Atmos.EntitySystems
                 }
 
                 InvalidateVisuals(ent, otherTile);
-                HandleDecompressionFloorRip((owner, mapGrid), otherTile, otherTile.MonstermosInfo.CurrentTransferAmount);
+                // Horizon: no damage where the pressure is low
+                if (pressureBeforeDrain >= WindDamageMinPressure)
+                    HandleDecompressionFloorRip((owner, mapGrid), otherTile, otherTile.MonstermosInfo.CurrentTransferAmount);
             }
 
             if (GridImpulse && tileCount > 0)

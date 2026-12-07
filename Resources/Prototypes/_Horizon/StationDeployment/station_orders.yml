@@ -44,7 +44,7 @@
   description: station-order-description-grenades
   category: NFArsenalMercenary
   entries:
-  - item: GrenadeFrag
+  - item: NFGrenadeFlash
     amount: 4
 
 - type: stationOrder
@@ -109,9 +109,9 @@
   description: station-order-description-gas-canisters
   category: NFEngineering
   entries:
-  - item: OxygenTank
+  - item: OxygenTankFilled
     amount: 8
-  - item: FuelTankFirethrower
+  - item: NitrogenTankFilled
     amount: 4
 
 - type: stationOrder
@@ -182,7 +182,7 @@
   entries:
   - item: Handcuffs
     amount: 8
-  - item: WeaponTaser
+  - item: Stunbaton
     amount: 3
 
 - type: stationOrder
@@ -190,11 +190,11 @@
   description: station-order-description-grenade-cache
   category: NFArsenalMercenary
   entries:
-  - item: ExGrenade
+  - item: NFGrenadeEMP
     amount: 5
   - item: GrenadeFlashBang
     amount: 5
-  - item: MagazineGrenadeFrag
+  - item: NFGrenadeFlash
     amount: 3
 
 - type: stationOrder
@@ -205,8 +205,8 @@
   - item: NFMagazineSubMachineGun35
     tag: NFMagazineSubMachineGunPistol35
     amount: 6
-  - item: NFMagazineSubMachineGun45
-    tag: NFMagazineSubMachineGunPistol45
+  - item: NFMagazineSubMachineGunTopMounted35Empty
+    tag: NFMagazineSubMachineGunTopMountedPistol35
     amount: 4
 
 # Science - bulk/varied orders
@@ -218,7 +218,8 @@
   entries:
   - item: PillCanister
     amount: 8
-  - item: PillBicaridine
+  - item: Pill
+    component: Pill
     amount: 20
 
 - type: stationOrder
@@ -333,7 +334,7 @@
     amount: 5
   - item: PlushieLizard
     amount: 5
-  - item: PlushieGhost
+  - item: PlushieMoth
     amount: 5
 
 - type: stationOrder
