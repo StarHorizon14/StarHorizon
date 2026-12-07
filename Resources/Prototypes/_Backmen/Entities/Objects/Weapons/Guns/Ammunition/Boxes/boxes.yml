@@ -299,7 +299,7 @@
     proto: CartridgePistolACP
     whitelist:
       tags:
-        - CartridgePistolACP
+        - CartridgePistol45ACP
 
 - type: entity
   parent: MagazinePacketRifle556UEGIncendiary
@@ -310,7 +310,7 @@
     proto: CartridgePistolACPIncendiary
     whitelist:
       tags:
-        - CartridgePistolACP
+        - CartridgePistol45ACP
 
 - type: entity
   parent: MagazinePacketRifle556UEG
@@ -377,7 +377,7 @@
     capacity: 10
     whitelist:
       tags:
-        - Cartridge50BMG
+        - CartridgeRifle50BMG
 
 - type: entity
   parent: MagazinePacketRifle556UEG
@@ -432,7 +432,7 @@
     proto: CartridgeRevolver357Magnum
     whitelist:
       tags:
-        - CartridgeRevolver357Magnum
+        - CartridgeMagnum
 
 - type: entity
   parent: MagazinePacketRifle556UEGAP
@@ -443,4 +443,4 @@
     proto: CartridgeRevolver357MagnumAP
     whitelist:
       tags:
-        - CartridgeRevolver357Magnum
+        - CartridgeMagnum

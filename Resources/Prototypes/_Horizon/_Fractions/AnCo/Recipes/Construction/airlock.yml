@@ -1,6 +1,6 @@
 - type: construction
   id: AnCoAirlock
-  name: шлюз АнКо
+  name: construction-an-co-airlock-name
   graph: GraphAnCoAirlock
   startNode: start
   targetNode: NodeAnCoAirlock
@@ -14,7 +14,7 @@
 
 - type: construction
   id: AnCoAirlockGlass
-  name: стеклянный шлюз АнКо
+  name: construction-an-co-airlock-glass-name
   graph: GraphAnCoAirlock
   startNode: start
   targetNode: NodeAnCoAirlockGlass
@@ -28,7 +28,7 @@
 
 - type: construction
   id: AnCoAirlockGlassOpen
-  name: открытый стеклянный шлюз АнКо
+  name: construction-an-co-airlock-glass-open-name
   graph: GraphAnCoAirlock
   startNode: start
   targetNode: NodeAnCoAirlockGlassOpen
@@ -42,7 +42,7 @@
 
 - type: construction
   id: AnCoAirlockShuttle
-  name: стыковочный шлюз АнКо
+  name: construction-an-co-airlock-shuttle-name
   graph: GraphAnCoAirlock
   startNode: start
   targetNode: NodeAnCoAirlockShuttle
@@ -56,7 +56,7 @@
 
 - type: construction
   id: AnCoAirlockGlassShuttle
-  name: стеклянный стыковочный шлюз АнКо
+  name: construction-an-co-airlock-glass-shuttle-name
   graph: GraphAnCoAirlock
   startNode: start
   targetNode: NodeAnCoAirlockGlassShuttle

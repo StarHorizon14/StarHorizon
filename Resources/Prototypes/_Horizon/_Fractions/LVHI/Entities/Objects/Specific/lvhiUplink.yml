@@ -53,7 +53,6 @@
   - type: ActivatableUI
     key: enum.StoreUiKey.Key
   - type: Store
-    canWithdraw: true
     currencyWhitelist:
     - LVHICrystal
     - Speso
@@ -633,7 +632,6 @@
   productEntity: LVHIPlushAria
   cost:
     Speso: 3500
-  restockLimit: 1
   categories:
   - LVHIUplinkSpesoCrystal
 

@@ -8,7 +8,6 @@
   - type: SpeechBarks
     data:
       proto: SiliconClassic
-      sound: /Audio/Voice/Talk/Silicon/borg.ogg
       maxVar: 0.3
       minVar: 0.3
       pitch: 0.7
@@ -59,7 +58,7 @@
       Unsexed: UnisexSilicon
   - type: Damageable
     damageContainer: Inorganic
-    damageModifierSet: FireResStrongMetallic
+    damageModifierSet: StrongMetallic
   - type: Destructible
     thresholds:
     - trigger:
@@ -165,7 +164,6 @@
   - type: BatteryDrinker
   - type: EncryptionKeyHolder
     keySlots: 4
-    examineWhileLocked: false
     keysExtractionMethod: Cutting
     keysUnlocked: false
   - type: DeadStartupButton

@@ -1,11 +1,10 @@
 ﻿- type: reagent
   id: MintExtract
-  name: экстракт мяты
+  name: reagent-mint-extract-name
   group: Foods
   # parent: BaseJuice
-  desc: Приятно пахнущий мятный экстракт
-  suffix: Horizon
-  physicalDesc: мятное
+  desc: reagent-mint-extract-desc
+  physicalDesc: reagent-mint-extract-physical-desc
   flavor: minty
   color: "#18ad45"
   metabolisms:
@@ -21,12 +20,11 @@
 
 - type: reagent
   id: CatNipExtract
-  name: экстракт котовика
+  name: reagent-cat-nip-extract-name
   group: Foods
   # parent: BaseJuice
-  desc: Подозрительно муррчащий экстракт котовика
-  suffix: Horizon
-  physicalDesc: котомятное
+  desc: reagent-cat-nip-extract-desc
+  physicalDesc: reagent-cat-nip-extract-physical-desc
   flavor: minty
   color: "#18ad45"
   metabolisms:
@@ -70,9 +68,9 @@
 
 - type: reagent
   id: EarthBlood
-  name: кровь земли
+  name: reagent-earth-blood-name
   group: Medicine
-  desc: Легендарное лекарство, остерегайтесь побочных эффектов!
+  desc: reagent-earth-blood-desc
   physicalDesc: reagent-physical-desc-soothing
   flavor: medicine
   color: "#f4bf20"

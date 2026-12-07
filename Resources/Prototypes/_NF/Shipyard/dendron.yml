@@ -13,7 +13,6 @@
   category: Medium
   group: Shipyard
   shuttlePath: /Maps/_NF/Shuttles/dendron.yml
-  guidebookPage: ShipyardDendron
   class:
   - Botany
   engine:

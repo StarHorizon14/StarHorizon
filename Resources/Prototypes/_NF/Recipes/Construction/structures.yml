@@ -24,9 +24,6 @@
   canBuildInImpassable: true 
   conditions:
     - !type:TileNotBlocked
-  icon:
-    sprite: _NF/Structures/Piping/Atmospherics/gaslock.rsi
-    state: closed
 
 - type: construction
   id: WoodSecretDoorConstruction

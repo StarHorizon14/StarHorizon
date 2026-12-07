@@ -28,7 +28,7 @@
     - state: recruit
   - type: Item
   - type: IdCard
-    jobTitle: Пекрут Горлекс
+    jobTitle: horizon-g-sec-recruit-id-job-title
     jobIcon: JobIconRecruitGSec
   - type: Access
     tags:
@@ -49,7 +49,7 @@
     - state: agent
   - type: Item
   - type: IdCard
-    jobTitle: Агент Горлекс
+    jobTitle: horizon-g-sec-agent-id-job-title
     jobIcon: JobIconAgentGSec
   - type: Access
     tags:
@@ -71,7 +71,7 @@
     - state: tech
   - type: Item
   - type: IdCard
-    jobTitle: Техник Горлекс
+    jobTitle: horizon-g-sec-tech-id-job-title
     jobIcon: JobIconTechGSec
   - type: Access
     tags:
@@ -94,7 +94,7 @@
     - state: medic
   - type: Item
   - type: IdCard
-    jobTitle: Санитар Горлекс
+    jobTitle: horizon-g-sec-medic-id-job-title
     jobIcon: JobIconMedicGSec
   - type: Access
     tags:
@@ -117,7 +117,7 @@
     - state: officer
   - type: Item
   - type: IdCard
-    jobTitle: Офицер Горлекс
+    jobTitle: horizon-g-sec-officer-id-job-title
     jobIcon: JobIconOfficerGSec
   - type: Access
     tags:

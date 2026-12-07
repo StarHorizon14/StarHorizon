@@ -129,11 +129,6 @@
       path: /Audio/Items/wirecutter.ogg
   - type: ToolTileCompatible
   - type: Scalpel
-    successRate: 0.35
-    startSound:
-      path: /Audio/_Horizon/Medical/Surgery/scalpel1.ogg
-    endSound:
-      path: /Audio/_Horizon/Medical/Surgery/scalpel2.ogg
 
 
 - type: entity

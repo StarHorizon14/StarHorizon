@@ -7,7 +7,6 @@
   category: Medium
   group: Syndicate
   shuttlePath: /Maps/_NF/Shuttles/Syndicate/voltage.yml
-  guidebookPage: ShipyardVoltage
   class:
   - Cargo
   - Syndicate

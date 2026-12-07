@@ -30,7 +30,7 @@
     radarColor: "#F05A5AFF"
     highlightedRadarColor: "#FF4500FF"
   - type: RadiationBlockingContainer
-    radResistance: 4
+    resistance: 4
   - type: Reflect
     reflects:
     - Energy

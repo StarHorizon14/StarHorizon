@@ -29,10 +29,6 @@
     sprite: _Horizon/_Fractions/GSec/Clothing/Underwear/Socks/gsecthigh.rsi
   - type: StaticPrice
     price: 170
-  - type: Armor
-    modifiers:
-      coefficients:
-        Bleed: 0.97
 
 - type: entity
   parent: ClothingUnderwearSocksThighGSec
@@ -43,7 +39,3 @@
     sprite: _Horizon/_Fractions/GSec/Clothing/Underwear/Socks/gsecmedicthigh.rsi
   - type: StaticPrice
     price: 200
-  - type: Armor
-    modifiers:
-      coefficients:
-        Bleed: 0.95

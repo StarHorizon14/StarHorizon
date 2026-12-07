@@ -3,7 +3,8 @@
 - type: latheRecipe
   id: OrganBsStomach
   result: OrganBsStomach
-  category: Implants
+  categories:
+  - Implants
   completetime: 3
   materials:
     Plastic: 100
@@ -14,7 +15,8 @@
 - type: latheRecipe
   id: OrganCyberStomach
   result: OrganCyberStomach
-  category: Implants
+  categories:
+  - Implants
   completetime: 3
   materials:
     Plastic: 250
@@ -25,7 +27,8 @@
 - type: latheRecipe
   id: OrganBioStomach
   result: OrganBioStomach
-  category: Implants
+  categories:
+  - Implants
   completetime: 3
   materials:
     Plastic: 100
@@ -36,7 +39,8 @@
 - type: latheRecipe
   id: OrganBsLungs
   result: OrganBsLungs
-  category: Implants
+  categories:
+  - Implants
   completetime: 3
   materials:
     Plastic: 100
@@ -47,7 +51,8 @@
 - type: latheRecipe
   id: OrganCyberLungs
   result: OrganCyberLungs
-  category: Implants
+  categories:
+  - Implants
   completetime: 3
   materials:
     Plastic: 250
@@ -58,7 +63,8 @@
 - type: latheRecipe
   id: OrganBioLungs
   result: OrganBioLungs
-  category: Implants
+  categories:
+  - Implants
   completetime: 3
   materials:
     Plastic: 100
@@ -69,7 +75,8 @@
 - type: latheRecipe
   id: OrganBsHeart
   result: OrganBsHeart
-  category: Implants
+  categories:
+  - Implants
   completetime: 3
   materials:
     Plastic: 100
@@ -80,7 +87,8 @@
 - type: latheRecipe
   id: OrganCyberHeart
   result: OrganCyberHeart
-  category: Implants
+  categories:
+  - Implants
   completetime: 3
   materials:
     Plastic: 250
@@ -91,7 +99,8 @@
 - type: latheRecipe
   id: OrganBioHeart
   result: OrganBioHeart
-  category: Implants
+  categories:
+  - Implants
   completetime: 3
   materials:
     Plastic: 100
@@ -102,7 +111,8 @@
 - type: latheRecipe
   id: OrganBsLiver
   result: OrganBsLiver
-  category: Implants
+  categories:
+  - Implants
   completetime: 3
   materials:
     Plastic: 100
@@ -113,7 +123,8 @@
 - type: latheRecipe
   id: OrganCyberLiver
   result: OrganCyberLiver
-  category: Implants
+  categories:
+  - Implants
   completetime: 3
   materials:
     Plastic: 250
@@ -124,7 +135,8 @@
 - type: latheRecipe
   id: OrganBioLiver
   result: OrganBioLiver
-  category: Implants
+  categories:
+  - Implants
   completetime: 3
   materials:
     Plastic: 100
@@ -135,7 +147,8 @@
 - type: latheRecipe
   id: OrganBsKidneys
   result: OrganBsKidneys
-  category: Implants
+  categories:
+  - Implants
   completetime: 3
   materials:
     Plastic: 100
@@ -146,7 +159,8 @@
 - type: latheRecipe
   id: OrganCyberKidneys
   result: OrganCyberKidneys
-  category: Implants
+  categories:
+  - Implants
   completetime: 3
   materials:
     Plastic: 250
@@ -157,7 +171,8 @@
 - type: latheRecipe
   id: OrganBioKidneys
   result: OrganBioKidneys
-  category: Implants
+  categories:
+  - Implants
   completetime: 3
   materials:
     Plastic: 100
@@ -170,7 +185,8 @@
 - type: latheRecipe
   id: BorgModuleCombatPKA
   result: BorgModuleCombatPKA
-  category: Robotics
+  categories:
+  - Robotics
   completetime: 5
   materials:
     Titan: 500
@@ -179,7 +195,8 @@
 - type: latheRecipe
   id: BorgModuleCombatEchis
   result: BorgModuleCombatEchis
-  category: Robotics
+  categories:
+  - Robotics
   completetime: 5
   materials:
     Titan: 500
@@ -188,7 +205,8 @@
 - type: latheRecipe
   id: BorgModuleCombatLaserAdvanced
   result: BorgModuleCombatLaserAdvanced
-  category: Robotics
+  categories:
+  - Robotics
   completetime: 5
   materials:
     Titan: 500
@@ -197,7 +215,8 @@
 - type: latheRecipe
   id: BorgModuleCombatPKAHeavy
   result: BorgModuleCombatPKAHeavy
-  category: Robotics
+  categories:
+  - Robotics
   completetime: 5
   materials:
     Titan: 750
@@ -206,7 +225,8 @@
 - type: latheRecipe
   id: BorgModuleCombatPKARailgun
   result: BorgModuleCombatPKARailgun
-  category: Robotics
+  categories:
+  - Robotics
   completetime: 5
   materials:
     Titan: 750
@@ -215,7 +235,8 @@
 - type: latheRecipe
   id: BorgModuleCombatPKARepeater
   result: BorgModuleCombatPKARepeater
-  category: Robotics
+  categories:
+  - Robotics
   completetime: 5
   materials:
     Titan: 750
@@ -224,7 +245,8 @@
 - type: latheRecipe
   id: BorgModuleCombatPKAShotgun
   result: BorgModuleCombatPKAShotgun
-  category: Robotics
+  categories:
+  - Robotics
   completetime: 5
   materials:
     Titan: 750
@@ -233,7 +255,8 @@
 - type: latheRecipe
   id: BorgModuleCombatL6C
   result: BorgModuleCombatL6C
-  category: Robotics
+  categories:
+  - Robotics
   completetime: 5
   materials:
     Titan: 500
@@ -242,7 +265,8 @@
 - type: latheRecipe
   id: BorgModuleCombatLaserHeavy
   result: BorgModuleCombatLaserHeavy
-  category: Robotics
+  categories:
+  - Robotics
   completetime: 5
   materials:
     Titan: 500
@@ -251,7 +275,8 @@
 - type: latheRecipe
   id: BorgModuleCombatCloakingDevice
   result: BorgModuleCombatCloakingDevice
-  category: Robotics
+  categories:
+  - Robotics
   completetime: 5
   materials:
     Titan: 400

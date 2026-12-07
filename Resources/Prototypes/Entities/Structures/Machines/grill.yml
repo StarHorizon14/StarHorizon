@@ -65,4 +65,3 @@
     joints: {}
   - type: Anchorable
     snap: true
-    limit: OnTop

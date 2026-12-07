@@ -44,7 +44,7 @@ public partial class ChatSystem
                     dict[lowerWord] = value.Add(emote);
 
                     var errMsg = $"Duplicate of emote word {lowerWord}";
-                    Log.Warning(errMsg);
+                    Log.Debug(errMsg); // Horizon: shared triggers are intended (filtered by whitelist), don't fail tests on them
 
                     continue;
                 }

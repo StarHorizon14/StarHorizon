@@ -2,7 +2,7 @@
   id: ActionRecallCursedKatana
   name: Вернуть катану назад
   description: Телепортирует проклятую катану назад к вам в руки.
-  noSpawn: true
+  categories: [ HideSpawnMenu ]
   components:
   - type: Action
     useDelay: 60
@@ -18,7 +18,7 @@
   id: ActionActivateCursedKatana
   name: Активировать катану
   description: Активировать катану для получения сверхъестественных способностей.
-  noSpawn: true
+  categories: [ HideSpawnMenu ]
   components:
   - type: Action
     icon:
@@ -33,7 +33,7 @@
   id: ActionDeactivateCursedKatana
   name: Отключить катану
   description: Отключить катану и скрыть её силу.
-  noSpawn: true
+  categories: [ HideSpawnMenu ]
   components:
   - type: Action
     icon:
@@ -48,7 +48,7 @@
   id: ActionGetDemonMask
   name: Получить маску дьявола
   description: Вы получаете уникальную маску которая даёт вам лишь больше сил.
-  noSpawn: true
+  categories: [ HideSpawnMenu ]
   components:
   - type: Action
     icon:

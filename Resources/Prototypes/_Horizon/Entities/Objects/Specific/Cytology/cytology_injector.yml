@@ -7,7 +7,7 @@
   - type: Item
     size: Tiny
   - type: CytologyInjector
-    TakeDelay: 5.0
+    takeDelay: 5.0
   - type: CytologySampleContainer
     maxSamples: 5
   - type: Sprite

@@ -27,8 +27,6 @@
     holidays:
       festive:
       - FestiveSeason
-      pride:
-      - PrideMonth
   - type: GenericVisualizer
     visuals:
       enum.HolidayVisuals.Holiday:
@@ -159,8 +157,6 @@
     holidays:
       festive:
       - FestiveSeason
-      pride:
-      - PrideMonth
   - type: GenericVisualizer
     visuals:
       enum.HolidayVisuals.Holiday:

@@ -14,7 +14,7 @@
       collection: ShellEject
   - type: EmitSoundOnLand
     sound:
-      collection: ShellLand
+      collection: ShellEject
       params:
         volume: 1
 

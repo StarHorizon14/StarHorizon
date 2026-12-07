@@ -55,5 +55,5 @@
     preventFloorRemoval: true
     preventRCDUse: true
     killHostileMobs: true
-    PreventImpactDamage: true
+    preventImpactDamage: true
   - type: LinkedLifecycleGridParent

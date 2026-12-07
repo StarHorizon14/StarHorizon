@@ -109,7 +109,6 @@
   desc: faction-gsec-desc
   color: "#586429"
   roundstart: false
-  outpostSpawnListProto: FactionGSec
 
 - type: characterFaction
   id: FactionSyndicate

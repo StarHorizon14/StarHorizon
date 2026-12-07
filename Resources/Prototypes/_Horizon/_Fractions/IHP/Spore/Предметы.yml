@@ -19,10 +19,10 @@
 # region Люменол 
 - type: reagent
   id: SporeLumenol 
-  name: Люменол
+  name: reagent-spore-lumenol-name
   group: Medicine
-  desc: Необычное вещество на базе Мицеливой Инфекции, требует сильной обработки для синтеза. Обладает крайне необычными свойствами нарастаемого временного усиления организма носителя, единственное ограничение в мощности реагента время его действия. При больших количествах смертельно опасно. 
-  physicalDesc: любопытное
+  desc: reagent-spore-lumenol-desc
+  physicalDesc: reagent-spore-lumenol-physical-desc
   flavor: medicine
   color: "#da2f386f"
   metabolisms:
@@ -208,9 +208,9 @@
 
 - type: reagent
   id: SporeArithrazine
-  name: Эктра-Аритразин
+  name: reagent-spore-arithrazine-name
   group: Medicine
-  desc: Усиленный раствор аритразина совмещённый с Экстрактом спор, при этом сам реагент более не способен заразить гуманоида инфекцией. При передозе зеркально меняет свои свойства. 
+  desc: reagent-spore-arithrazine-desc
   physicalDesc: reagent-physical-desc-cloudy
   flavor: medicine
   color: "#d6a274"
@@ -253,10 +253,10 @@
 
 - type: reagent
   id: SporeDexalin
-  name: Экстра-Дексалин
+  name: reagent-spore-dexalin-name
   group: Medicine
-  desc: Усиленный раствор дексалина совмещённый с Экстрактом спор, при этом сам реагент более не способен заразить гуманоида инфекцией. Выполняет все те же функции лекарства, при передозе более усиленно. 
-  physicalDesc: Облачное
+  desc: reagent-spore-dexalin-desc
+  physicalDesc: reagent-spore-dexalin-physical-desc
   flavor: medicine
   color: "#92afdd"
   metabolisms:
@@ -301,10 +301,10 @@
 # region Эктра-Дермалин
 - type: reagent
   id: SporeDermaline
-  name: Эктра-Дермалин
+  name: reagent-spore-dermaline-name
   group: Medicine
-  desc: Усиленный раствор дермалина совмещённый с Экстрактом спор, при этом сам реагент более не способен заразить гуманоида инфекцией.
-  physicalDesc: скучное
+  desc: reagent-spore-dermaline-desc
+  physicalDesc: reagent-spore-dermaline-physical-desc
   flavor: medicine
   color: "#7683ca"
   metabolisms:
@@ -348,10 +348,10 @@
 # region Эктра-Диловен
 - type: reagent
   id: SporeDylovene
-  name: Экстра-Диловен
+  name: reagent-spore-dylovene-name
   group: Medicine
-  desc: Усиленный раствор диловена совмещённый с Экстрактом Спор, при этом сам реагент более не способен заразить гуманоида инфекцией. 
-  physicalDesc: увлекательное
+  desc: reagent-spore-dylovene-desc
+  physicalDesc: reagent-spore-dylovene-physical-desc
   flavor: medicine
   color: "#6a3ee0"
   metabolisms:
@@ -417,10 +417,10 @@
 
 - type: reagent
   id: SporeBicaridine
-  name: Экстра-Бикаридин
+  name: reagent-spore-bicaridine-name
   group: Medicine
-  desc: Усиленный раствор Бикаридина совмещённый с Экстрактом Спор, при этом сам реагент более не способен заразить гуманоида инфекцией. 
-  physicalDesc: любопытное
+  desc: reagent-spore-bicaridine-desc
+  physicalDesc: reagent-spore-bicaridine-physical-desc
   flavor: medicine
   color: "#bb8f38"
   metabolisms:
@@ -468,10 +468,10 @@
 # region Экстракт Спор
 - type: reagent
   id: SporeExctrate
-  name: Экстракт Спор
+  name: reagent-spore-exctrate-name
   group: Medicine
-  desc: Выделенный экстракт грибного заражения, представляет собой микроскопический Мицелий представляющий из себя обычно сгустки и небольшие корешки, на изначальных стадиях может вызывать рвоту головокружение и потерю сознания. Сам по себе не страшен если не является более сильной версией вируса, в небольших количествах почти безвреден для обычных гуманоидов. 
-  physicalDesc: непривычное
+  desc: reagent-spore-exctrate-desc
+  physicalDesc: reagent-spore-exctrate-physical-desc
   flavor: medicine
   color: "#803d3d"
   metabolisms:
@@ -535,9 +535,9 @@
 # region Реагенты Базовые 
 - type: reagent
   id: SporePoison
-  name: Мицелиальный ядовитый агент
-  desc: Салатовая разъедающая жидкость вызывающее при попадании на кожу сильные ожоги в последствии приводящее к отмиранию тканей, по большей части используется заражёнными Мицелием. 
-  physicalDesc: ужасающее
+  name: reagent-spore-poison-name
+  desc: reagent-spore-poison-desc
+  physicalDesc: reagent-spore-poison-physical-desc
   flavor: bitter
   color: "#95e485"
   boilingPoint: 55.5
@@ -555,9 +555,9 @@
 
 - type: reagent
   id: SporeBlood
-  name: Заражённая кровь 
-  desc: Необычная довольно вязкая жидкость выкущая по сосудам заражённых Мицелием существ, обладает крайне необычными свойствами что характеризуется в нестандартных реакциях на температуру и общее использование реагента
-  physicalDesc: ужасающее
+  name: reagent-spore-blood-name
+  desc: reagent-spore-blood-desc
+  physicalDesc: reagent-spore-blood-physical-desc
   flavor: bitter
   color: "#503131"
   boilingPoint: 55.5
@@ -581,9 +581,9 @@
 
 - type: reagent
   id: SporeMycelium
-  name: Мицеливая Инфекция
-  desc: Инфекция в жидком виде, представляет собой микроскопический Мицелий представляющий из себя обычно сгустки и небольшие корешки, на изначальных стадиях может вызывать рвоту головокружение и потерю сознания. Сам по себе не страшен если не является более сильной версией вируса, почти безвреден для обычных гуманоидов. 
-  physicalDesc: грибное
+  name: reagent-spore-mycelium-name
+  desc: reagent-spore-mycelium-desc
+  physicalDesc: reagent-spore-mycelium-physical-desc
   flavor: bitter
   color: "#6e4332"
   boilingPoint: 55.5
@@ -842,10 +842,10 @@
 
 - type: reagent
   id: SporeAgent
-  name: Жидкий Агент
+  name: reagent-spore-agent-name
   group: Toxins
-  desc: Вещество с крайне необычными свойствами, способно на крайне большие изменения и мутации. 
-  physicalDesc: Изменяющееся
+  desc: reagent-spore-agent-desc
+  physicalDesc: reagent-spore-agent-physical-desc
   flavor: sharp
   color: "#5c4f4f"
   boilingPoint: 55.5
@@ -879,10 +879,10 @@
 
 - type: reagent
   id: SporeArmoredAgent
-  name: Укрепляющий Агент
+  name: reagent-spore-armored-agent-name
   group: Toxins
-  desc: Необычное кристальнообразное вещество состоящее из небольших кусочкой и иголочек, фактически является полужидкой субстанцией больше похожее на лёгкую и крайне тонкую ткань.
-  physicalDesc: Крепкое
+  desc: reagent-spore-armored-agent-desc
+  physicalDesc: reagent-spore-armored-agent-physical-desc
   flavor: sharp
   color: "#a87171"
   boilingPoint: 55.5
@@ -915,10 +915,10 @@
 
 - type: reagent
   id: SporePowerAgent
-  name: Силовой Агент
+  name: reagent-spore-power-agent-name
   group: Toxins
-  desc: Вещество схожее с адреналином, временно увеличивает физические способности, правда увеличивает исключительно для зараженных организмов.. 
-  physicalDesc: Пылающее
+  desc: reagent-spore-power-agent-desc
+  physicalDesc: reagent-spore-power-agent-physical-desc
   flavor: sharp
   color: "#b64d4d"
   boilingPoint: 55.5
@@ -947,10 +947,10 @@
 
 - type: reagent
   id: SporeTemperedAgent
-  name: Закалённый Агент
+  name: reagent-spore-tempered-agent-name
   group: Toxins
-  desc: Необычное полужидкое вещество вызывающее средний прилив сил исключительно у зараженных. 
-  physicalDesc: Энергичное 
+  desc: reagent-spore-tempered-agent-desc
+  physicalDesc: reagent-spore-tempered-agent-physical-desc
   flavor: sharp
   color: "#8d7979"
   boilingPoint: 55.5
@@ -973,9 +973,9 @@
 # region Синтез Кургана уровня 1 
 - type: reagent
   id: SporeExtractGribnitsy
-  name: Экстракт Грибницы
-  desc: Слизистое и вязкое вещество добываемое из Мицеливых Курганов, при особой смеси способно создать живое существо. 
-  physicalDesc: ужасающее
+  name: reagent-spore-extract-gribnitsy-name
+  desc: reagent-spore-extract-gribnitsy-desc
+  physicalDesc: reagent-spore-blood-physical-desc
   flavor: bitter
   color: "#503131"
   boilingPoint: 55.5
@@ -1021,9 +1021,9 @@
 
 - type: reagent
   id: SporeExtractIIGribnitsy
-  name: Мутированный Экстракт Грибницы
-  desc: Крайне вязкое вещество синтезируемое из простого Экстракта, при особой смеси способно создать мутированное живое существо. 
-  physicalDesc: ужасающее
+  name: reagent-spore-extract-ii-gribnitsy-name
+  desc: reagent-spore-extract-ii-gribnitsy-desc
+  physicalDesc: reagent-spore-blood-physical-desc
   flavor: bitter
   color: "#724545"
   boilingPoint: 55.5

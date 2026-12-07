@@ -1,6 +1,5 @@
 - type: startingGear
   id: DFIAgentGear
-  suffix: StarHorizon
   equipment:
     jumpsuit: ClothingUniformJumpsuitDFI
     back: ClothingBackpackCadetFillDFI
@@ -14,7 +13,6 @@
 
 - type: startingGear
   id: DFICadetGear
-  suffix: StarHorizon
   equipment:
     jumpsuit: ClothingUniformJumpsuitDFI
     back: ClothingBackpackCadetFillDFI
@@ -28,7 +26,6 @@
 
 - type: startingGear
   id: DFICriminologistGear
-  suffix: StarHorizon
   equipment:
     jumpsuit: ClothingUniformJumpsuitDFI
     back: ClothingBackpackCadetFillDFI
@@ -42,7 +39,6 @@
 
 - type: startingGear
   id: DFIDetectiveGear
-  suffix: StarHorizon
   equipment:
     jumpsuit: ClothingUniformJumpsuitDFI
     back: ClothingBackpackCadetFillDFI
@@ -56,7 +52,6 @@
 
 - type: startingGear
   id: DFIDetectiveSergeantGear
-  suffix: StarHorizon
   equipment:
     jumpsuit: ClothingUniformJumpsuitDFI
     back: ClothingBackpackCadetFillDFI
@@ -70,7 +65,6 @@
 
 - type: startingGear
   id: DFIEngineerGear
-  suffix: StarHorizon
   equipment:
     jumpsuit: ClothingUniformJumpsuitDFI
     back: ClothingBackpackCadetFillDFI
@@ -84,7 +78,6 @@
 
 - type: startingGear
   id: DFIMedicGear
-  suffix: StarHorizon
   equipment:
     jumpsuit: ClothingUniformJumpsuitDFI
     back: ClothingBackpackCadetFillDFI
@@ -98,7 +91,6 @@
 
 - type: startingGear
   id: DFIOfficerGear
-  suffix: StarHorizon
   equipment:
     jumpsuit: ClothingUniformJumpsuitDFI
     back: ClothingBackpackCadetFillDFI
@@ -112,7 +104,6 @@
 
 - type: startingGear
   id: DFISSEmployeeGear
-  suffix: StarHorizon
   equipment:
     jumpsuit: ClothingUniformJumpsuitDFI
     back: ClothingBackpackCadetFillDFI

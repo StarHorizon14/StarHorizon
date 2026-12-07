@@ -1,9 +1,9 @@
 - type: reagent
   id: AnConanits
-  name: наниты
+  name: reagent-an-conanits-name
   group: Medicine
-  desc: Вам возможно не стоит пить это
-  physicalDesc: Пульсирующее
+  desc: reagent-an-conanits-desc
+  physicalDesc: reagent-an-conanits-physical-desc
   flavor: medicine
   color: "#f03c3c"
   worksOnTheDead: true
@@ -21,8 +21,8 @@
             Airloss: -10
             Brute: -10
           types:
-          Piercing: -10
-          Heat: -10
+            Piercing: -10
+            Heat: -10
 # создание репликантов наниты находят себя же в организме и реплицируют себя
       - !type:Jitter
         conditions:
@@ -52,10 +52,10 @@
 
 - type: reagent
   id: AnCoCompoundSpeed
-  name: сыворотка скорости
+  name: reagent-an-co-compound-speed-name
   group: Medicine
-  desc: Вам возможно не стоит пить это
-  physicalDesc: Пульсирующее
+  desc: reagent-an-co-compound-speed-desc
+  physicalDesc: reagent-an-co-compound-speed-physical-desc
   flavor: medicine
   color: "#f03c3c"
   worksOnTheDead: true
@@ -98,10 +98,10 @@
 
 - type: reagent
   id: AnCoCompoundRegeneration
-  name: сыворотка восстановления
+  name: reagent-an-co-compound-regeneration-name
   group: Medicine
-  desc: Вам возможно не стоит пить это
-  physicalDesc: Пульсирующее
+  desc: reagent-an-co-compound-speed-desc
+  physicalDesc: reagent-an-co-compound-speed-physical-desc
   flavor: medicine
   color: "#f03c3c"
   worksOnTheDead: true
@@ -134,8 +134,8 @@
             Airloss: -2.5
             Brute: -2.5
           types:
-          Piercing: -2.5
-          Heat: -2.5
+            Piercing: -2.5
+            Heat: -2.5
 #  2 уровень
       - !type:HealthChange
         conditions:
@@ -148,8 +148,8 @@
             Airloss: -3.5
             Brute: -3.5
           types:
-          Piercing: -3.5
-          Heat: -3.5
+            Piercing: -3.5
+            Heat: -3.5
 #  3 уровень
       - !type:HealthChange
         conditions:
@@ -162,16 +162,16 @@
             Airloss: -5
             Brute: -5
           types:
-          Piercing: -5
-          Heat: -5
+            Piercing: -5
+            Heat: -5
 
 
 - type: reagent
   id: AnCoCompoundTitans
-  name: сыворотка Титанов
+  name: reagent-an-co-compound-titans-name
   group: Medicine
-  desc: Вам возможно не стоит пить это
-  physicalDesc: Пульсирующее
+  desc: reagent-an-co-compound-speed-desc
+  physicalDesc: reagent-an-co-compound-speed-physical-desc
   flavor: medicine
   color: "#f03c3c"
   worksOnTheDead: true
@@ -204,8 +204,8 @@
             Airloss: -20
             Brute: -20
           types:
-          Piercing: -20
-          Heat: -20
+            Piercing: -20
+            Heat: -20
       - !type:MovespeedModifier
         walkSpeedModifier: 1
         sprintSpeedModifier: 2

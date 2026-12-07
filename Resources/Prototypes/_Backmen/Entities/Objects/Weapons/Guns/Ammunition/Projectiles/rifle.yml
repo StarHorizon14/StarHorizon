@@ -296,9 +296,6 @@
         Structural: 80
   - type: StaminaDamageOnCollide
     damage: 50
-    penetrationThreshold: 260
-    penetrationDamageTypeRequirement:
-    - Structural
 
 - type: entity
   id: Bullet50BMGAP

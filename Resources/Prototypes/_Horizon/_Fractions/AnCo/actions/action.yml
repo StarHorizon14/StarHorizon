@@ -4,12 +4,13 @@
   name: Невидимость Паука
   description: Переключение режима метаматериала для маскировки
   components:
-  - type: InstantAction
+  - type: Action
     useDelay: 10
     icon:
       sprite: _Horizon/_Fractions/AnCo/Interface/Actions/action.rsi
       state: invisibility
     itemIconStyle: NoItem
+  - type: InstantAction
     event: !type:ToggleActionEvent
 
 - type: entity
@@ -18,12 +19,13 @@
   name: Метаматериал
   description: Переключение режима метаматериала для защиты
   components:
-  - type: InstantAction
+  - type: Action
     useDelay: 10
     icon:
       sprite: _Horizon/_Fractions/AnCo/Interface/Actions/action.rsi
       state: shield
     itemIconStyle: NoItem
+  - type: InstantAction
     event: !type:ToggleActionEvent
 
 - type: entity
@@ -32,7 +34,7 @@
   name: Активировать деление нанитов
   description: Активация деления нанитов. Внимание! Вероятность смерти пользователя 99.9%!
   components:
-  - type: InstantAction
+  - type: Action
     checkCanInteract: false
     checkConsciousness: false
     itemIconStyle: NoItem
@@ -40,6 +42,7 @@
     icon:
       sprite: _Horizon/_Fractions/AnCo/Interface/Actions/action.rsi
       state: acid
+  - type: InstantAction
     event: !type:ActivateImplantEvent
 
 - type: entity
@@ -48,13 +51,14 @@
   name: Инъекция реагентов
   description: Впрыскивает 5 единиц реагентов из капсулы скафандра в кровь пользователя
   components:
-  - type: InstantAction
+  - type: Action
     checkCanInteract: false
     itemIconStyle: BigAction
     priority: -20
     icon:
       sprite: _Horizon/_Fractions/AnCo/Objects/Specific/Medical/hypospray.rsi
       state: hypo
+  - type: InstantAction
     event: !type:TitanSuitInjectEvent
 
 - type: entity
@@ -63,14 +67,16 @@
   name: Синтезировать бота
   description: Синтез защитного бота АнКо из нанитов в организме
   components:
-  - type: InstantAction
+  - type: LimitedCharges
+    maxCharges: 3
+  - type: Action
     checkCanInteract: false
-    charges: 3
     checkConsciousness: false
     itemIconStyle: NoItem
     priority: -19
     icon:
       sprite: _Horizon/_Fractions/AnCo/Interface/Actions/action.rsi
       state: drone
+  - type: InstantAction
     event: !type:ActivateImplantEvent
 

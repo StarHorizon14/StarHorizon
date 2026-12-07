@@ -26,7 +26,7 @@
   result: UraniumReactorFuelRod
   materials:
     Steel: 500
-    UraniumFissile: 30
+    Uranium: 30
 
 - type: latheRecipe
   parent: BaseReactorPartRecipe

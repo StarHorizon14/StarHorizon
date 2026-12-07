@@ -34,8 +34,6 @@
       weight: 1
     - id: SpawnDungeonLootAmmoLethal
       weight: 1
-    - id: SpawnDungeonLootAmmoPractice
-      weight: 1
     - id: SpawnDungeonLootAmmoRandom
       weight: 1
     - id: SpawnDungeonLootAmmoRubber

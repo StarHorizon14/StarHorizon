@@ -19,7 +19,6 @@
   category: Large
   group: Shipyard
   shuttlePath: /Maps/_NF/Shuttles/spectre.yml
-  guidebookPage: ShipyardSpectre
   class:
   - Science
   engine:

@@ -19,7 +19,7 @@
       - right leg
       - left leg
       organs:
-        brain: PositronicBrain
+        brain: OrganIPCBrain
         heart: OrganIPCPump
         vessels_implant: null # Horizon
         blood_pump_implant: null

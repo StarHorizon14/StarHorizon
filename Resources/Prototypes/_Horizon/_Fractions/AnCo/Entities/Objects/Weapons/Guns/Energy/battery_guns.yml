@@ -34,7 +34,7 @@
   suffix: StarHorizon, AnCo, Weapon
   components:
   - type: NFWeaponDetails
-    manufacturer: "AnroxComputer`s"
+    manufacturer: horizon-manufacturer-an-co-manufacturer
 
 - type: entity
   id: BaseWeaponPowerCellAnCo
@@ -241,8 +241,6 @@
     - type: GunWieldBonus
       minAngle: -25
       maxAngle: -25
-      soundGunshot:
-        path: /Audio/Weapons/Guns/Gunshots/taser2.ogg
     - type: ProjectileBatteryAmmoProvider
       proto: SniperDisablerAnCo
       fireCost: 60

@@ -14,7 +14,7 @@
     requirements:
       MatterBin: 2
       Manipulator: 2
-    materialRequirements:
+    stackRequirements:
       Steel: 5
 
 # Инженерный торговый фабрикатор
@@ -31,7 +31,7 @@
     requirements:
       MatterBin: 2
       Manipulator: 2
-    materialRequirements:
+    stackRequirements:
       Steel: 5
 
 # Медицинский торговый фабрикатор
@@ -48,7 +48,7 @@
     requirements:
       MatterBin: 2
       Manipulator: 2
-    materialRequirements:
+    stackRequirements:
       Steel: 5
       Glass: 2
 
@@ -66,7 +66,7 @@
     requirements:
       MatterBin: 2
       Manipulator: 2
-    materialRequirements:
+    stackRequirements:
       Steel: 5
       Gold: 1
 
@@ -84,7 +84,7 @@
     requirements:
       MatterBin: 2
       Manipulator: 1
-    materialRequirements:
+    stackRequirements:
       Steel: 5
 
 # Универсальный торговый фабрикатор
@@ -101,7 +101,7 @@
     requirements:
       MatterBin: 2
       Manipulator: 1
-    materialRequirements:
+    stackRequirements:
       Steel: 5
 
 # Военный торговый фабрикатор
@@ -118,7 +118,7 @@
     requirements:
       MatterBin: 2
       Manipulator: 2
-    materialRequirements:
+    stackRequirements:
       Steel: 5
       Plasteel: 2
 
@@ -136,7 +136,7 @@
     requirements:
       MatterBin: 3
       Manipulator: 2
-    materialRequirements:
+    stackRequirements:
       Steel: 5
 
 # Продовольственный торговый фабрикатор
@@ -153,7 +153,7 @@
     requirements:
       MatterBin: 2
       Manipulator: 1
-    materialRequirements:
+    stackRequirements:
       Steel: 5
 
 # Пиратский торговый фабрикатор
@@ -171,7 +171,7 @@
     requirements:
       MatterBin: 2
       Manipulator: 2
-    materialRequirements:
+    stackRequirements:
       Steel: 5
       Plasteel: 2
 
@@ -190,6 +190,6 @@
     requirements:
       MatterBin: 2
       Manipulator: 2
-    materialRequirements:
+    stackRequirements:
       Steel: 5
       Plasteel: 2

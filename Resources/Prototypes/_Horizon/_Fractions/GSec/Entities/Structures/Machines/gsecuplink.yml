@@ -26,7 +26,7 @@
   - type: ActivatableUI
     key: enum.StoreUiKey.Key
   - type: ActiveRadio
-    channels: [ GSec ]
+    channels: [ GSecRadio ]
   - type: PointLight
     radius: 1.5
     energy: 4.0
@@ -37,7 +37,6 @@
     - FactionSyndicate
     unlockAccess: AccessGSecOfficer
     deniedMessage: "gsec-faction-access-denied"
-    examinedEvent: "gsec-faction-access-denied"
 
 # ТОВАРЫ
 # ================================================================================================================================

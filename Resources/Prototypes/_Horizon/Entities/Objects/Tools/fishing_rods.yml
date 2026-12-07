@@ -52,9 +52,6 @@
   - type: FishingRod
     floatPrototype: FishingLureMakeshift
     efficiency: 0.8
-  - type: Construction
-    graph: FishingRodMakeshift
-    node: makeshiftRod
 
 # Golden rod
 - type: entity
