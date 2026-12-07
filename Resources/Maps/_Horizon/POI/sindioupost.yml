@@ -20619,7 +20619,7 @@ entities:
     - type: Physics
       canCollide: False
     - type: InsideEntityStorage
-- proto: ClothingOuterIndeep2
+- proto: ClothingOuterHardsuitCybersunMed
   entities:
   - uid: 2361
     components:

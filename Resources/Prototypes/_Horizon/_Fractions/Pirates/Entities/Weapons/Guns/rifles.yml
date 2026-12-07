@@ -1,0 +1,71 @@
+
+- type: entity
+  name: Сорвиголова
+  parent: [BaseWeaponPistol, NFBaseGunMeleeAttackMedium, BaseC3PirateContraband]
+  id: WeaponRiflePirate
+  suffix: StarHorizon, Штурмовая винтовка
+  description: Древняя штурмовая винтовка приведённая, в рабочее состояние подручными инструментами. Каждый экземпляр по своему уникален.
+  components:
+  - type: Sprite
+    sprite: _Horizon/_Fractions/Pirate/Objects/Weapons/Guns/PirateRifle/pirate_rifle-big.rsi
+    layers:
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+    - state: mag-0
+      map: ["enum.GunVisualLayers.Mag"]
+  - type: Clothing
+    sprite: _Horizon/_Fractions/Pirate/Objects/Weapons/Guns/PirateRifle/pirate_rifle.rsi
+    quickEquip: false
+    slots:
+    - suitStorage
+    - Back
+  - type: Item
+    sprite: _Horizon/_Fractions/Pirate/Objects/Weapons/Guns/PirateRifle/pirate_rifle.rsi
+    size: Large
+    shape:
+    - 0,0,3,2
+  - type: Gun
+    cameraRecoilScalar: 5
+    soundGunshot:
+      path: /Audio/Weapons/Guns/Gunshots/rifle2.ogg
+    soundEmpty:
+      path: /Audio/Weapons/Guns64/Rifles/m41a_empty.ogg
+    projectileSpeed: 40
+    minAngle: 3
+    maxAngle: 15
+    angleIncrease: 2.5
+    angleDecay: 7
+    fireRate: 5
+    selectedMode: FullAuto
+    availableModes:
+    - SemiAuto
+    - FullAuto
+  - type: ItemSlots
+    slots:
+      gun_magazine:
+        name: Magazine
+        startingItem: NFMagazineRifle30
+        insertSound: /Audio/Weapons/Guns/MagIn/ltrifle_magin.ogg
+        ejectSound: /Audio/Weapons/Guns/MagOut/ltrifle_magout.ogg
+        priority: 2
+        whitelist:
+          tags:
+            - NFMagazineRifle30
+      gun_chamber:
+        name: Chamber
+        startingItem: NFCartridgeRifle30
+        priority: 1
+        whitelist:
+          tags:
+          - NFCartridgeRifle30
+  - type: MagazineVisuals
+    magState: mag
+    steps: 1
+    zeroVisible: true
+  - type: Appearance
+  - type: Wieldable
+    unwieldOnUse: false
+  - type: GunRequiresWield
+  - type: NFWeaponDetails
+    xlass: weapon-details-class-assault-rifle
+    manufacturer: weapon-details-manufacturer-custom-made

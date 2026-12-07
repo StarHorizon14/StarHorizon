@@ -1,7 +1,7 @@
 {
   "version": 1,
   "license": "CLA",
-  "copyright": "Sprites by TheGypsyBaron DS:701266770429739008 and modify by Xigovir DS:623559319543349268",
+  "copyright": "Sprites by TheGypsyBaron DS:701266770429739008, modified by Xigovir DS:623559319543349268 and TheDark_",
   "size": {
     "x": 32,
     "y": 32
@@ -41,16 +41,19 @@
       "name": "sci_base"
     },
     {
-      "name": "smuggling_base"
+      "name": "line_smuggling"
     },
     {
-      "name": "contraband_base"
+      "name": "line_syndi"
+    },
+    {
+      "name": "line_blackmarket"
     },
     {
       "name": "pirate_base"
     },
     {
-      "name": "synd_base"
+      "name": "syndi_base"
     },
     {
       "name": "engi_tool"
@@ -83,13 +86,16 @@
       "name": "serv_soap"
     },
     {
-      "name": "serv_supplay"
+      "name": "serv_supply"
     },
     {
       "name": "serv_suit"
     },
     {
       "name": "nfsd_base"
+    },
+    {
+      "name": "line_nfsd"
     },
     {
       "name": "nfsd_ammo"
@@ -113,6 +119,9 @@
       "name": "nt_base"
     },
     {
+      "name": "line_nt"
+    },
+    {
       "name": "nt_nt"
     },
     {
@@ -125,7 +134,7 @@
       "name": "anco_base"
     },
     {
-      "name": "anco_smuggling"
+      "name": "line_anco"
     },
     {
       "name": "anco_gun_detail"
@@ -135,6 +144,27 @@
     },
     {
       "name": "anco_ballistic"
+    },
+    {
+      "name": "gsec_base"
+    },
+    {
+      "name": "line_gsec"
+    },
+    {
+      "name": "line_orange"
+    },
+    {
+      "name": "line_green"
+    },
+    {
+      "name": "line_blue"
+    },
+    {
+      "name": "line_purple"
+    },
+    {
+      "name": "line_base"
     }
   ]
 }

@@ -1,7 +1,7 @@
 - type: entity
   parent: ClothingHeadHardsuitBase
   id: ClothingHeadHelmetHardsuitCentcom
-  name: шлем скафандра Центком
+  name: Шлем скафандра Центком.
   description: Специализированный шлем для скафандра Центком.
   suffix: StarHorizon
   components:
@@ -26,7 +26,7 @@
   parent: ClothingHeadHelmetHardsuitSyndieElite
   id: ClothingHeadHelmetHardsuitShadowDark
   categories: [ HideSpawnMenu ]
-  name: шлем теневой мглы
+  name: Шлем теневой мглы.
   description: Переливающиеся фиолетовым цветом шлем, кажется... или он пропитан темной энергией?
   suffix: StarHorizon
   components:
@@ -42,7 +42,7 @@
 - type: entity
   parent: ClothingHeadHelmetHardsuitERTLeader
   id: ClothingHeadHelmetHardsuitBlueshield
-  name: шлем скафандра офицера "Синий щит"
+  name: Шлем офицера "Синего щита".
   categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
@@ -56,7 +56,7 @@
   parent: [ NFClothingHeadHardsuitWithLightBase ]
   id: ClothingHeadHelmetHardsuitSpacerOld
   name: древний шлем
-  description: древний шлем
+  description: Древний шлем.
   components:
   - type: Sprite
     sprite: _StarHorizon/Clothing/Head/Hardsuits/old.rsi
@@ -69,32 +69,32 @@
     lowPressureMultiplier: 1000
 
 - type: entity
-  parent: [ ClothingHeadHardsuitBase ]
-  id: ClothingHeadHelmetHardsuitIndeep1
+  parent: [ NFClothingHeadHardsuitWithLightBase ]
+  id: ClothingHeadHelmetHardsuitCybersunIndeep
   name: глубинный шлем
-  description: защищает от всего
+  description: Береги голову.
   components:
   - type: Sprite
-    sprite: _StarHorizon/Clothing/Head/Hardsuits/indeep.rsi
+    sprite: _Horizon/_Fractions/Syndicate/Clothing/Head/Hardsuits/cybersun_indeep.rsi
   - type: Clothing
-    sprite: _StarHorizon/Clothing/Head/Hardsuits/indeep.rsi
-  - type: PNV
+    sprite: _Horizon/_Fractions/Syndicate/Clothing/Head/Hardsuits/cybersun_indeep.rsi
+  - type: PointLight
     color: "#CC5500"
   - type: PressureProtection
     highPressureMultiplier: 0.1
     lowPressureMultiplier: 1000
 
 - type: entity
-  parent: [ NFClothingHeadHardsuitWithLightBase ]
-  id: ClothingHeadHelmetHardsuitIndeep2
+  parent: [ ClothingHeadHardsuitBase ]
+  id: ClothingHeadHelmetHardsuitCybersunMedic
   name: глубинный шлем медика
-  description: защищает от всего
+  description: Береги голову.
   components:
   - type: Sprite
-    sprite: _StarHorizon/Clothing/Head/Hardsuits/indeep2.rsi
+    sprite: _Horizon/_Fractions/Syndicate/Clothing/Head/Hardsuits/cybersun_medic.rsi
   - type: Clothing
-    sprite: _StarHorizon/Clothing/Head/Hardsuits/indeep2.rsi
-  - type: PointLight
+    sprite: _Horizon/_Fractions/Syndicate/Clothing/Head/Hardsuits/cybersun_medic.rsi
+  - type: PNV
     color: "#CC5500"
   - type: PressureProtection
     highPressureMultiplier: 0.1
@@ -104,7 +104,7 @@
   parent: [ NFClothingHeadHardsuitWithLightBase ]
   id: ClothingHeadHelmetHardsuitFight
   name: боевой шлем
-  description: старая модель
+  description: Старая модель.
   components:
   - type: Sprite
     sprite: _StarHorizon/Clothing/Head/Hardsuits/fight.rsi
@@ -119,14 +119,14 @@
 
 - type: entity
   parent: [ NFClothingHeadHardsuitWithLightBase ]
-  id: ClothingHeadHelmetHardsuitExperimentalSyndy
-  name: экспериментальный шлем
-  description: прочный, удобный, красивый
+  id: ClothingHeadHelmetHardsuitCybersunRamzi
+  name: шлем Рамзи
+  description: Прочный и удобный, вызывает сильное чувство настальгии.
   components:
   - type: Sprite
-    sprite: _StarHorizon/Clothing/Head/Hardsuits/syndicateramzi.rsi
+    sprite: _Horizon/_Fractions/Syndicate/Clothing/Head/Hardsuits/cybersun_ramzi.rsi
   - type: Clothing
-    sprite: _StarHorizon/Clothing/Head/Hardsuits/syndicateramzi.rsi
+    sprite: _Horizon/_Fractions/Syndicate/Clothing/Head/Hardsuits/cybersun_ramzi.rsi
   - type: PointLight
     color: "#F4C430"
   - type: PressureProtection
@@ -136,13 +136,13 @@
 - type: entity
   parent: [ NFClothingHeadHardsuitWithLightBase ]
   id: ClothingHeadHelmetHardsuitCybersunResearch
-  name: шлем скафандра ученого киберсан
-  description: красный шлем,выглядит опасно
+  name: шлем ученого Киберсан
+  description: Красный шлем, выглядит надёжно.
   components:
   - type: Sprite
-    sprite: _StarHorizon/Clothing/Head/Hardsuits/cybersunhelmet.rsi
+    sprite: _Horizon/_Fractions/Syndicate/Clothing/Head/Hardsuits/cybersun_research.rsi
   - type: Clothing
-    sprite: _StarHorizon/Clothing/Head/Hardsuits/cybersunhelmet.rsi
+    sprite: _Horizon/_Fractions/Syndicate/Clothing/Head/Hardsuits/cybersun_research.rsi
   - type: PointLight
     color: "#FFF5EE"
   - type: PressureProtection
@@ -151,14 +151,14 @@
 
 - type: entity
   parent: [ NFClothingHeadHardsuitWithLightBase ]
-  id: ClothingHeadHelmetHardsuitNukeDark
+  id: ClothingHeadHelmetHardsuitGorlexOld
   name: шлем отступника
-  description: черный как и душа
+  description: Затертый едва-ли не до дыр.
   components:
   - type: Sprite
-    sprite: _StarHorizon/Clothing/Head/Hardsuits/corpsec.rsi
+    sprite: _Horizon/_Fractions/Syndicate/Clothing/Head/Hardsuits/gorlex_old.rsi
   - type: Clothing
-    sprite: _StarHorizon/Clothing/Head/Hardsuits/corpsec.rsi
+    sprite: _Horizon/_Fractions/Syndicate/Clothing/Head/Hardsuits/gorlex_old.rsi
   - type: PointLight
     color: "#FFA812"
   - type: PressureProtection
@@ -169,12 +169,12 @@
   parent: [ ClothingHeadHardsuitBase ]
   id: ClothingHeadHelmetHardsuitHunter
   name: шлем охотника
-  description: снабжен ПНВ
+  description: Снабжен ПНВ.
   components:
   - type: Sprite
-    sprite: _StarHorizon/Clothing/Head/Hardsuits/hardsuit.rsi
+    sprite: _Horizon/_Fractions/Pirate/Clothing/Head/Hardsuits/hunter.rsi
   - type: Clothing
-    sprite: _StarHorizon/Clothing/Head/Hardsuits/hardsuit.rsi
+    sprite: _Horizon/_Fractions/Pirate/Clothing/Head/Hardsuits/hunter.rsi
   - type: PNV
     color: "#CC5500"
   - type: PressureProtection
@@ -185,12 +185,12 @@
   parent: [ ClothingHeadHardsuitBase ]
   id: ClothingHeadHelmetHardsuitHunterElite
   name: элитный шлем охотника
-  description: снабжен ПНВ
+  description: Снабжен ПНВ.
   components:
   - type: Sprite
-    sprite: _StarHorizon/Clothing/Head/Hardsuits/hardsuitelite.rsi
+    sprite: _Horizon/_Fractions/Pirate/Clothing/Head/Hardsuits/hunterelite.rsi
   - type: Clothing
-    sprite: _StarHorizon/Clothing/Head/Hardsuits/hardsuitelite.rsi
+    sprite: _Horizon/_Fractions/Pirate/Clothing/Head/Hardsuits/hunterelite.rsi
   - type: PNV
     color: "#CC5500"
   - type: PressureProtection
@@ -201,7 +201,7 @@
   parent: [ ClothingHeadHardsuitBase ]
   id: ClothingHeadHelmetHardsuitNano
   name: продвинутый шлем
-  description: снабжен ПНВ
+  description: Снабжен ПНВ.
   components:
   - type: Sprite
     sprite: _StarHorizon/Clothing/Head/Hardsuits/zhanshi.rsi

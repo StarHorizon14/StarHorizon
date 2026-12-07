@@ -1,0 +1,170 @@
+- type: entity
+  parent: [ClothingOuterHardsuitBase, BaseC3SyndicateContraband, ContrabandClothing]
+  id: ClothingOuterHardsuitSyndiCargo
+  name: лазутчик Синдиката
+  description: Легкий скафандр для технических работ или эстренного отступления в услових космоса. Часто используется курьерами Синдиката.
+  suffix: StarHorizon
+  components:
+  - type: Sprite
+    sprite: _Horizon/_Fractions/Syndicate/Clothing/OuterClothing/Hardsuits/syndi_cargo.rsi
+  - type: Item
+    size: Normal
+    shape:
+    - 0,0,1,2
+  - type: Clothing
+    sprite: _Horizon/_Fractions/Syndicate/Clothing/OuterClothing/Hardsuits/syndi_cargo.rsi
+  - type: PressureProtection
+    highPressureMultiplier: 0.05
+    lowPressureMultiplier: 1000
+  - type: TemperatureProtection
+    heatingCoefficient: 0.001
+    coolingCoefficient: 0.001
+  - type: ExplosionResistance
+    damageCoefficient: 0.85
+  - type: StaminaResistance
+    damageCoefficient: 0.8
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.8
+        Slash: 0.8
+        Piercing: 0.65
+        Heat: 0.8
+        Radiation: 0.8
+        Caustic: 0.8
+  - type: ClothingSpeedModifier
+    walkModifier: 1.0
+    sprintModifier: 1.0
+  - type: HeldSpeedModifier
+  - type: ToggleableClothing
+    clothingPrototype: ClothingHeadHelmetHardsuitSyndiCargo
+
+- type: entity
+  parent: [ClothingOuterHardsuitBase, BaseC3SyndicateContraband, ContrabandClothing]
+  id: ClothingOuterHardsuitSyndiCombat
+  name: боевой скафандр Синдиката
+  description: Скафандр нацеленный на непродолжительные стычки. Часто используется оперативниками Синдиката.
+  suffix: StarHorizon
+  components:
+  - type: Sprite
+    sprite: _Horizon/_Fractions/Syndicate/Clothing/OuterClothing/Hardsuits/syndi_combat.rsi
+  - type: Item
+    size: Large
+    shape:
+    - 0,0,3,3
+  - type: Clothing
+    sprite: _Horizon/_Fractions/Syndicate/Clothing/OuterClothing/Hardsuits/syndi_combat.rsi
+  - type: PressureProtection
+    highPressureMultiplier: 0.05
+    lowPressureMultiplier: 1000
+  - type: TemperatureProtection
+    heatingCoefficient: 0.001
+    coolingCoefficient: 0.001
+  - type: ExplosionResistance
+    damageCoefficient: 0.6
+  - type: StaminaResistance
+    damageCoefficient: 0.75
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.6
+        Slash: 0.6
+        Piercing: 0.4
+        Heat: 0.6
+        Radiation: 0.6
+        Caustic: 0.6
+  - type: ClothingSpeedModifier
+    walkModifier: 0.9
+    sprintModifier: 0.85
+  - type: HeldSpeedModifier
+  - type: ToggleableClothing
+    clothingPrototype: ClothingHeadHelmetHardsuitSyndiCombat
+
+- type: entity
+  parent: [ClothingOuterHardsuitBase, BaseC3SyndicateContraband, ContrabandClothing]
+  id: ClothingOuterHardsuitSyndiOfficer
+  name: скафандр офицера Синдиката
+  description: Скафандр для важных лиц Синдиката. На случай, когда нужно заморать руки
+  suffix: StarHorizon
+  components:
+  - type: Sprite
+    sprite: _Horizon/_Fractions/Syndicate/Clothing/OuterClothing/Hardsuits/syndi_officer.rsi
+  - type: Item
+    size: Large
+    shape:
+    - 0,0,2,3
+  - type: Clothing
+    sprite: _Horizon/_Fractions/Syndicate/Clothing/OuterClothing/Hardsuits/syndi_officer.rsi
+  - type: PressureProtection
+    highPressureMultiplier: 0.05
+    lowPressureMultiplier: 1000
+  - type: TemperatureProtection
+    heatingCoefficient: 0.001
+    coolingCoefficient: 0.001
+  - type: ExplosionResistance
+    damageCoefficient: 0.5
+  - type: StaminaResistance
+    damageCoefficient: 0.7
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.7
+        Slash: 0.5
+        Piercing: 0.4
+        Heat: 0.5
+        Radiation: 0.6
+        Caustic: 0.5
+  - type: ClothingSpeedModifier
+    walkModifier: 0.9
+    sprintModifier: 0.9
+  - type: HeldSpeedModifier
+  - type: ToggleableClothing
+    clothingPrototype: ClothingHeadHelmetHardsuitSyndiOfficer
+
+- type: entity
+  parent: [ClothingOuterHardsuitBase, BaseC1Contraband, ContrabandClothing]
+  id: ClothingOuterHardsuitInterdyne
+  name: экзоскафандр CBURN Интердайн
+  description: Коммерческая коллаборация Cybersun и Interdyne. Надёжная конструкция и превосходная био-защита.
+  suffix: StarHorizon
+  components:
+  - type: Sprite
+    sprite: _Horizon/_Fractions/Syndicate/Clothing/OuterClothing/Hardsuits/interdyne_cburn.rsi
+  - type: Item
+    size: Huge
+  - type: Clothing
+    sprite: _Horizon/_Fractions/Syndicate/Clothing/OuterClothing/Hardsuits/interdyne_cburn.rsi
+  - type: PressureProtection
+    highPressureMultiplier: 0.05
+    lowPressureMultiplier: 1000
+  - type: TemperatureProtection
+    heatingCoefficient: 0.001
+    coolingCoefficient: 0.001
+  - type: ExplosionResistance
+    damageCoefficient: 0.4
+  - type: FireProtection
+    reduction: 0.8
+  - type: StaminaResistance
+    damageCoefficient: 0.8
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.7
+        Slash: 0.6
+        Piercing: 0.7
+        Heat: 0.4
+        Cold: 0.4
+        Radiation: 0.3
+        Caustic: 0.3
+        Cellular: 0.9
+  - type: ClothingSpeedModifier
+    walkModifier: 0.9
+    sprintModifier: 0.9
+  - type: ZombificationResistance
+    zombificationResistanceCoefficient: 0.3 # Зомби вирус разработан Интердайн, так что они знают методы противодействия
+  - type: HeldSpeedModifier
+  - type: ToggleableClothing
+    clothingPrototype: ClothingHeadHelmetHardsuitInterdyne
+  - type: ClothingGrantComponent # Goobstation - Make sure the CE doesn't get cooked by supermatter
+    component:
+    - type: SupermatterImmune

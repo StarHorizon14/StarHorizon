@@ -1,0 +1,171 @@
+- type: entity
+  name: Интердайн UTAP-2
+  parent: [BaseWeaponPistol, NFBaseGunMeleeAttackMedium, BaseAttachableHolder, BaseC1Contraband]
+  id: WeaponRifleInterdyneUTAP
+  suffix: StarHorizon, Штурмовая винтовка
+  description: Штурмовая винтовка, способная проглотить любой винтовочный калибр и даже боеприпасы для дробовика. Легается как пиздец и убивает любое желание использовать её повторно.
+  components:
+  - type: Sprite
+    sprite: _Horizon/_Fractions/Syndicate/Objects/Weapons/Guns/Interdyne/Rifle/int_rifle-big.rsi
+    layers:
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+    - state: mag-0
+      map: ["enum.GunVisualLayers.Mag"]
+  - type: Clothing
+    sprite: _Horizon/_Fractions/Syndicate/Objects/Weapons/Guns/Interdyne/Rifle/int_rifle.rsi
+    quickEquip: false
+    slots:
+    - suitStorage
+    - Back
+  - type: Item
+    sprite: _Horizon/_Fractions/Syndicate/Objects/Weapons/Guns/Interdyne/Rifle/int_rifle.rsi
+    size: Large
+    shape:
+    - 0,0,3,2
+  - type: Gun
+    cameraRecoilScalar: 5
+    soundGunshot:
+      path: /Audio/Weapons/Guns64/Snipers/garand.ogg
+    soundEmpty:
+      path: /Audio/Weapons/Guns64/Rifles/m41a_empty.ogg
+    projectileSpeed: 50
+    minAngle: -0.2
+    maxAngle: 7
+    angleIncrease: 0.7
+    angleDecay: 2.7
+    fireRate: 6
+    selectedMode: FullAuto
+    availableModes:
+    - SemiAuto
+    - FullAuto
+  - type: ItemSlots
+    slots:
+      gun_magazine:
+        name: Magazine
+        startingItem: NFMagazineRifle30
+        insertSound: /Audio/Weapons/Guns64/Rifles/m41a_reload.ogg
+        ejectSound: /Audio/Weapons/Guns64/Rifles/m41a_unload.ogg
+        priority: 2
+        whitelist:
+          tags:
+            - NFMagazineRifle30
+      gun_chamber:
+        name: Chamber
+        startingItem: NFCartridgeRifle30
+        priority: 1
+        whitelist:
+          tags:
+          - NFCartridgeRifle30
+  - type: MagazineVisuals
+    magState: mag
+    steps: 1
+    zeroVisible: true
+  - type: Appearance
+  - type: Wieldable
+    unwieldOnUse: false
+  - type: GunRequiresWield
+  - type: NFWeaponDetails
+    class: weapon-details-class-assault-rifle
+    manufacturer: weapon-details-manufacturer-gorlex-steel-works
+  - type: AttachableHolder
+    slots:
+      rmc-aslot-rail:
+        whitelist:
+          tags:
+          - AttachmentMagneticHarness
+          - AttachmentReflexSight
+          - AttachmentT2Miniscope
+  - type: AttachableHolderVisuals
+    offsets:
+      rmc-aslot-rail: -0.0775, 0.0575
+
+- type: entity
+  name: Грейвульф Киберсан
+  parent: [BaseWeaponPistol, NFBaseGunMeleeAttackMedium, BaseAttachableHolder, BaseC1Contraband]
+  id: WeaponRifleCybersunGrayWolf
+  suffix: StarHorizon, Винтовка
+  description: Боевая винтовка для стрельбы на средней-дальней дистанции, лёгкая и удобно вкладывается. Хирургический инструмент для опытного стрелка, да и цена соответствующая.
+  components:
+  - type: Sprite
+    sprite: _Horizon/_Fractions/Syndicate/Objects/Weapons/Guns/Cybersun/Rifle/cbs_rifle-big.rsi
+    layers:
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+    - state: mag-0
+      map: ["enum.GunVisualLayers.Mag"]
+  - type: Clothing
+    sprite: _Horizon/_Fractions/Syndicate/Objects/Weapons/Guns/Cybersun/Rifle/cbs_rifle.rsi
+    quickEquip: false
+    slots:
+    - suitStorage
+    - Back
+  - type: Item
+    sprite: _Horizon/_Fractions/Syndicate/Objects/Weapons/Guns/Cybersun/Rifle/cbs_rifle.rsi
+    size: Large
+    shape:
+    - 0,0,3,2
+  - type: Gun
+    cameraRecoilScalar: 5
+    soundGunshot:
+      path: /Audio/Weapons/Guns/Gunshots/rifle2.ogg
+    soundEmpty:
+      path: /Audio/Weapons/Guns64/Rifles/m41a_empty.ogg
+    projectileSpeed: 60
+    minAngle: -0.2
+    maxAngle: 10
+    angleIncrease: 2.5
+    angleDecay: 5
+    fireRate: 6.5
+    selectedMode: Burst
+    availableModes:
+    - SemiAuto
+    - Burst
+  - type: ItemSlots
+    slots:
+      gun_magazine:
+        name: Magazine
+        startingItem: NFMagazineRifle20
+        insertSound: /Audio/Weapons/Guns64/Rifles/m41a_reload.ogg
+        ejectSound: /Audio/Weapons/Guns64/Rifles/m41a_unload.ogg
+        priority: 2
+        whitelist:
+          tags:
+            - NFMagazineRifle20
+      gun_chamber:
+        name: Chamber
+        startingItem: NFCartridgeRifle20
+        priority: 1
+        whitelist:
+          tags:
+          - NFCartridgeRifle20
+  - type: MagazineVisuals
+    magState: mag
+    steps: 1
+    zeroVisible: true
+  - type: Appearance
+  - type: Wieldable
+    unwieldOnUse: false
+  - type: GunRequiresWield
+  - type: NFWeaponDetails
+    class: Марксманская винтовка
+    manufacturer: weapon-details-manufacturer-cybersun-industries
+  - type: AttachableHolder
+    slots:
+      rmc-aslot-rail:
+        whitelist:
+          tags:
+          - AttachmentMagneticHarness
+          - AttachmentReflexSight
+          - AttachmentT2Miniscope
+      rmc-aslot-underbarrel:
+        whitelist:
+          tags:
+          - AttachmentM90GrenadeLauncher
+          - AttachmentM90UnderbarrelShotgun
+          - AttachmentVerticalGrip
+          - AttachmentLaserSight
+  - type: AttachableHolderVisuals
+    offsets:
+      rmc-aslot-rail: 0.1775, 0
+      rmc-aslot-underbarrel: 0.2, -0.15

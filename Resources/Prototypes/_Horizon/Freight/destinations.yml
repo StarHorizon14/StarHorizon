@@ -48,6 +48,10 @@
   name: freight-destination-nt-deport
 
 - type: freightDestination
+  id: McHobo
+  name: freight-destination-mchobo
+
+- type: freightDestination
   id: PirateDeport
   name: freight-destination-pirate-deport
 

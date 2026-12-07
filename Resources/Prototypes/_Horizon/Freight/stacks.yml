@@ -4,6 +4,13 @@
   spawn: TradeToken
   maxCount: 100
 
+- type: currency
+  id: TradeToken
+  displayName: ТТ
+  canWithdraw: true
+  cash:
+    1: TradeToken
+
 - type: entity
   parent: BaseItem
   id: TradeToken
@@ -18,16 +25,41 @@
   - type: Stack
     stackType: TradeToken
     count: 1
-  - type: StaticPrice
-    price: 0
-  - type: CargoSellBlacklist
-  - type: Currency # FTU order console discount
+  - type: Currency
     price:
       TradeToken: 1
+  - type: StaticPrice
+    price: 100
+  - type: CargoSellBlacklist
 
-- type: currency
-  id: TradeToken
-  displayName: store-currency-display-trade-token
-  cash:
-    1: TradeToken
-  canWithdraw: true
+- type: entity
+  parent: TradeToken
+  id: TradeToken10
+  suffix: 10
+  components:
+  - type: Stack
+    count: 10
+
+- type: entity
+  parent: TradeToken
+  id: TradeToken20
+  suffix: 20
+  components:
+  - type: Stack
+    count: 20
+
+- type: entity
+  parent: TradeToken
+  id: TradeToken50
+  suffix: 50
+  components:
+  - type: Stack
+    count: 50
+
+- type: entity
+  parent: TradeToken
+  id: TradeToken100
+  suffix: 100
+  components:
+  - type: Stack
+    count: 100

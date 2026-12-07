@@ -45,6 +45,7 @@ freight-destination-edison = Электростанция Эдисона
 freight-destination-nfsd = Аванпост ДШНФ
 freight-destination-frontier = Аванпост Фронтира
 freight-destination-nt-deport = Склад NT
+freight-destination-mchobo = Наркопритон
 freight-destination-pirate-deport = Точка Продажи Пиратов
 freight-destination-syndicate-deport = Точка Продажи Синдиката
 freight-destination-gsec-deport = Торговый аутпост Горлекс

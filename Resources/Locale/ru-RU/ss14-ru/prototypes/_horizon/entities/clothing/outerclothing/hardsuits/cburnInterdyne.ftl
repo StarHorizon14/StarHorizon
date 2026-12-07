@@ -1,4 +1,4 @@
-ent-ClothingOuterHardsuitInterdyne = экзоскафандр CBURN Inderdyne
-    .desc = Скрещенная версия элитного скафандра Cybersun и технологий био-защиты Interdyne
-ent-ClothingHeadHelmetHardsuitInterdyne = шлем экзоскафандра CBURN Inderdyne
-    .desc = Скрещенная версия элитного скафандра Cybersun и технологий био-защиты Interdyne
+ent-ClothingOuterHardsuitInterdyne = экзоскафандр CBURN Интердайн
+    .desc = Коммерческая коллаборация Cybersun и Interdyne. Надёжная конструкция и превосходная био-защита.
+ent-ClothingHeadHelmetHardsuitInterdyne = шлем CBURN Интердайн
+    .desc = Коммерческая коллаборация Cybersun и Interdyne. Надёжная конструкция и превосходная био-защита.
