@@ -67,7 +67,7 @@
     - 0,0,7,3
     quickInsert: false
     areaInsert: false
-    сlickInsert: false
+    clickInsert: false
     openOnActivate: true
     storageInsertSound: null
     whitelist:

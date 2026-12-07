@@ -53,7 +53,7 @@
     price: 10000
   - type: NFWeaponDetails
     class: weapon-details-class-pistol
-    manufacturer: "AnCo - MiliGalax"
+    manufacturer: horizon-weapon-pistol-g-sec-black-water-manufacturer
 
 - type: entity
   parent: [ BaseC2Contraband, NFBaseWeaponFramePistol ]

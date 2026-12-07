@@ -434,6 +434,7 @@
         conditions:
           - !type:OrganType
             type: Animal
+          - !type:ReagentThreshold
             reagent: Theobromine
             min: 0.5
   pricePerUnit: 1 # Horizon

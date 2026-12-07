@@ -10,6 +10,5 @@
   components:
   - type: Sharp
   - type: Reflect
-    enabled: true
     reflectProb: .3
     spread: 45

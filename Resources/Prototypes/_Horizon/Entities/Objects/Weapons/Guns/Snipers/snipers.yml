@@ -94,7 +94,6 @@
       gun_magazine: !type:ContainerSlot
       gun_chamber: !type:ContainerSlot
   - type: Wieldable
-    wieldTime: 1.5
   - type: GunWieldBonus
     minAngle: -50
     maxAngle: -60

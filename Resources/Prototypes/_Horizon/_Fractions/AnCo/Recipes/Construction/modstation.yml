@@ -8,6 +8,7 @@
         - to: done
           steps:
             - tag: AnCoUpgradeMaximPrototype
+              name: construction-graph-tag-horizon-an-co-upgrade-maxim-prototype
               doAfter: 4
     - node: done
       entity: ClothingOuterHardsuitAnCoMaximPrototype
@@ -22,6 +23,7 @@
         - to: done
           steps:
             - tag: AnCoUpgradeJuggernaut
+              name: construction-graph-tag-horizon-an-co-upgrade-juggernaut
               doAfter: 4
     - node: done
       entity: ClothingOuterHardsuitAnCoJuggernaut
@@ -36,6 +38,7 @@
         - to: done
           steps:
             - tag: AnCoUpgradeElite
+              name: construction-graph-tag-horizon-an-co-upgrade-elite
               doAfter: 4
     - node: done
       entity: ClothingOuterHardsuitAnCoElite
@@ -50,6 +53,7 @@
         - to: done
           steps:
             - tag: AnCoUpgradeSyndie
+              name: construction-graph-tag-horizon-an-co-upgrade-syndie
               doAfter: 4
     - node: done
       entity: ClothingOuterHardsuitAnCoSyndie

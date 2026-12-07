@@ -388,7 +388,7 @@
     sprite: Backmen/Objects/Weapons/Gunsx64/Pistols/ucs/tiny.rsi
   - type: ChamberMagazineAmmoProvider
     autoEject: true
-    soundAutoEject: /Audio/Backmen/Misc/empty_alarm.ogg
+    soundAutoEject: /Audio/Weapons/Guns/EmptyAlarm/smg_empty_alarm.ogg
   - type: ItemSlots
     slots:
       gun_magazine:
@@ -409,7 +409,7 @@
   - type: Gun
     fireRate: 6
     cameraRecoilScalar: 0.5
-    soundEmpty: /Audio/Backmen/Misc/error.ogg
+    soundEmpty: /Audio/Weapons/Guns/Empty/empty.ogg
     soundGunshot:
       path: /Audio/Weapons/Guns64/SMGs/uzi.ogg
   - type: NFWeaponDetails

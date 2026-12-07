@@ -1,9 +1,9 @@
 - type: reagent
   id: Ardon
-  name: Ардон
+  name: reagent-ardon-name
   group: Narcotics
-  desc: Горячий, вязкий словно ардоновая лава, погодите, она и есть.
-  physicalDesc: Горячая
+  desc: reagent-ardon-desc
+  physicalDesc: reagent-ardon-physical-desc
   flavor: metallic
   color: "#f05a5a"
   worksOnTheDead: true
@@ -25,10 +25,10 @@
 
 - type: reagent
   id: ArdonVodka
-  name: Эпицентр
+  name: reagent-ardon-vodka-name
   parent: BaseAlcohol
-  desc: Два огня, один коктейль.
-  physicalDesc: Горячая с едким запахом.
+  desc: reagent-ardon-vodka-desc
+  physicalDesc: reagent-ardon-vodka-physical-desc
   flavor: metallic
   color: "#f05a5a"
   worksOnTheDead: true
@@ -62,10 +62,10 @@
 
 - type: reagent
   id: ArdonWine
-  name: Распад
+  name: reagent-ardon-wine-name
   parent: BaseAlcohol
-  desc: Словно тлеющие угли разорванной звезды,
-  physicalDesc: Горячая с едким запахом.
+  desc: reagent-ardon-wine-desc
+  physicalDesc: reagent-ardon-wine-physical-desc
   flavor: metallic
   color: "#f05a5a"
   worksOnTheDead: true

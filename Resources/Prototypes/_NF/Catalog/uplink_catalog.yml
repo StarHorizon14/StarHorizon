@@ -95,7 +95,7 @@
   - UplinkAmmo
 
 - type: listing
-  id: UplinkNFPistol.30Magazine
+  id: UplinkNFMagazineRifle30
   name: магазин для винтовок .30
   description: Магазин для автоматических и полу-автоматических винтовок калибра .30 на 30 патрон.
   icon: { sprite: /Textures/Objects/Weapons/Guns/Ammunition/Magazine/LightRifle/light_rifle_mag.rsi, state: base }

@@ -7,13 +7,12 @@
   components:
   - type: Sprite
     sprite: _Horizon/_Fractions/DFI/pda_dfi.rsi
-    state: pda-dfi
+    state: pda
   - type: Icon
     sprite: _Horizon/_Fractions/DFI/pda_dfi.rsi
-    state: pda-dfi
+    state: pda
   - type: Pda
     id: DFIAgentID
-    state: pda-dfi
   - type: PdaBorderColor
     borderColor: "#9999FF"
 
@@ -26,7 +25,6 @@
   components:
   - type: Pda
     id: DFICadetID
-    state: pda-dfi
 
 - type: entity
   parent: PDADFI
@@ -37,7 +35,6 @@
   components:
   - type: Pda
     id: DFICriminologistID
-    state: pda-dfi
 
 - type: entity
   parent: PDADFI
@@ -48,7 +45,6 @@
   components:
   - type: Pda
     id: DFIDetectiveID
-    state: pda-dfi
 
 - type: entity
   parent: PDADFI
@@ -59,7 +55,6 @@
   components:
   - type: Pda
     id: DFIDetectiveSergeantID
-    state: pda-dfi
 
 - type: entity
   parent: PDADFI
@@ -70,7 +65,6 @@
   components:
   - type: Pda
     id: DFIEngineerID
-    state: pda-dfi
 
 - type: entity
   parent: PDADFI
@@ -81,7 +75,6 @@
   components:
   - type: Pda
     id: DFIMedicID
-    state: pda-dfi
 
 - type: entity
   parent: PDADFI
@@ -92,7 +85,6 @@
   components:
   - type: Pda
     id: DFIOfficerID
-    state: pda-dfi
 
 - type: entity
   parent: PDADFI
@@ -103,4 +95,3 @@
   components:
   - type: Pda
     id: DFISSEmployeeID
-    state: pda-dfi

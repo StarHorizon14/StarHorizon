@@ -4,7 +4,7 @@
   suffix: Syndicate
   components:
   - type: IdCard
-    jobTitle: Офицер теле-коммуникаций Синдиката
+    jobTitle: horizon-syndicate-id-card-officer-job-title
     jobIcon: JobIconSyndicateOfficer
 
 - type: entity
@@ -13,7 +13,7 @@
   suffix: Syndicate
   components:
   - type: IdCard
-    jobTitle: Оперативник Синдиката
+    jobTitle: horizon-syndicate-id-card-operative-job-title
     jobIcon: JobIconSyndicateOperative
 
 - type: entity
@@ -22,7 +22,7 @@
   suffix: Syndicate
   components:
   - type: IdCard
-    jobTitle: Медик Синдиката
+    jobTitle: horizon-syndicate-id-card-medic-job-title
     jobIcon: JobIconSyndicateMedic
 
 - type: entity
@@ -31,5 +31,5 @@
   suffix: Syndicate
   components:
   - type: IdCard
-    jobTitle: Курьер Синдиката
+    jobTitle: horizon-syndicate-id-card-delivery-job-title
     jobIcon: JobIconSyndicateDelivery

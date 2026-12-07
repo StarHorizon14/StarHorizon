@@ -138,7 +138,6 @@
   bodyPart: Head
   markingCategory: Head
   speciesRestriction: [TajaranSpecies]
-  sponsorOnly: false
   sprites:
     - sprite: _Void/Mobs/Customization/tajaran_head.rsi
       state: patch_SPONSOR_ONLY

@@ -1,7 +1,7 @@
 
 - type: metabolizerType
   id: Akulki
-  name: Akulki
+  name: metabolizer-type-akulki-name
 
 - type: entity
   save: false
@@ -150,7 +150,7 @@
 - type: entity
   parent: BaseMobAkulki
   id: MobAkulkiDummy
-  noSpawn: true
+  categories: [ HideSpawnMenu ]
   components:
   - type: Inventory
     femaleDisplacements:

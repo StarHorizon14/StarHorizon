@@ -16,7 +16,7 @@
     state: icon
   - type: GuardianCreator
     guardianProto: MobDemonM
-    InjectionDelay: 3
+    delay: 3
 
 #рация
 - type: entity
@@ -39,7 +39,7 @@
     - Demon
 - type: radioChannel
   id: Demon
-  name: Разум
+  name: radio-channel-demon-name
   keycode: 'р'
   frequency: 6666
   color: "#701198"

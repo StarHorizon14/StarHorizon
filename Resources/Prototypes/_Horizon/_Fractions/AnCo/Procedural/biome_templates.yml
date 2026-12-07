@@ -24,15 +24,15 @@
         seed: 1
         frequency: 1
       decals:
-        - Kazmie1
-        - Kazmie2
-        - Kazmie3
-        - Kazmie4
-        - Kazmie5
-        - Kazmie6
-        - Kazmie7
-        - Kazmie8
-        - Kazmie9
+        - kazmie1
+        - kazmie2
+        - kazmie3
+        - kazmie4
+        - kazmie5
+        - kazmie6
+        - kazmie7
+        - kazmie8
+        - kazmie9
 
     - !type:BiomeEntityLayer
       threshold: 0.90

@@ -1480,7 +1480,7 @@
 - type: entity
   parent: GasCanisterBrokenBase
   id: BZCanisterBroken
-  noSpawn: true
+  categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
     state: storage-1 # Frontier
@@ -1488,7 +1488,7 @@
 - type: entity
   parent: GasCanisterBrokenBase
   id: PluoxiumCanisterBroken
-  noSpawn: true
+  categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
     state: storage-1 # Frontier
@@ -1496,7 +1496,7 @@
 - type: entity
   parent: GasCanisterBrokenBase
   id: HydrogenCanisterBroken
-  noSpawn: true
+  categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
     state: storage-1 # Frontier
@@ -1504,7 +1504,7 @@
 - type: entity
   parent: GasCanisterBrokenBase
   id: NitriumCanisterBroken
-  noSpawn: true
+  categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
     state: storage-1 # Frontier
@@ -1512,7 +1512,7 @@
 - type: entity
   parent: GasCanisterBrokenBase
   id: HealiumCanisterBroken
-  noSpawn: true
+  categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
     state: storage-1 # Frontier
@@ -1520,7 +1520,7 @@
 - type: entity
   parent: GasCanisterBrokenBase
   id: HyperNobliumCanisterBroken
-  noSpawn: true
+  categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
     state: storage-1 # Frontier
@@ -1528,7 +1528,7 @@
 - type: entity
   parent: GasCanisterBrokenBase
   id: ProtoNitrateCanisterBroken
-  noSpawn: true
+  categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
     state: storage-1 # Frontier
@@ -1536,7 +1536,7 @@
 - type: entity
   parent: GasCanisterBrokenBase
   id: ZaukerCanisterBroken
-  noSpawn: true
+  categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
     state: storage-1 # Frontier
@@ -1544,7 +1544,7 @@
 - type: entity
   parent: GasCanisterBrokenBase
   id: HalonCanisterBroken
-  noSpawn: true
+  categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
     state: storage-1 # Frontier
@@ -1552,7 +1552,7 @@
 - type: entity
   parent: GasCanisterBrokenBase
   id: HeliumCanisterBroken
-  noSpawn: true
+  categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
     state: storage-1 # Frontier
@@ -1560,7 +1560,7 @@
 - type: entity
   parent: GasCanisterBrokenBase
   id: AntiNobliumCanisterBroken
-  noSpawn: true
+  categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
     state: storage-1 # Frontier

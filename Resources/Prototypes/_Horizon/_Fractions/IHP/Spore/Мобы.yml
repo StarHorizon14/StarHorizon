@@ -8,7 +8,7 @@
   parent: BaseSubdermalImplant
   id: BaseImplantSpore
   name: Способность 
-  noSpawn: true
+  categories: [ HideSpawnMenu ]
   components:
     - type: SubdermalImplant
       implantAction: ActionSpawnSporeLighthouseI  
@@ -25,7 +25,7 @@
   parent: BaseImplantSpore 
   id: SporeCreateLighthouse # Сама способность - Это копируем. 
   name: Сотворить Курган 
-  noSpawn: true
+  categories: [ HideSpawnMenu ]
   components:
     - type: SubdermalImplant
       implantAction: ActionSpawnSporeLighthouseI
@@ -33,7 +33,7 @@
 - type: entity
   id: ActionSpawnSporeLighthouseI # Способность на создание КУРГАНОВ. 
   name: Сотворить Курган
-  noSpawn: true
+  categories: [ HideSpawnMenu ]
   components:
   - type: Action
     icon:
@@ -49,7 +49,6 @@
       - id: SporeLighthouseI
         amount: 1
       offset: 0, 1
-      speech: 
 
 # region Создание Стены Плоти
 - type: entity
@@ -87,7 +86,7 @@
   parent: BaseImplantSpore 
   id: SporeCreateWall # Сама способность - Это копируем. 
   name: Сотворить Стену
-  noSpawn: true
+  categories: [ HideSpawnMenu ]
   components:
     - type: SubdermalImplant
       implantAction: ActionSpawnSporeWall
@@ -95,7 +94,7 @@
 - type: entity
   id: ActionSpawnSporeWall # Способность на создание стены
   name: Сотворить Стену
-  noSpawn: true
+  categories: [ HideSpawnMenu ]
   components:
   - type: Action
     icon:
@@ -111,14 +110,13 @@
       - id: SporeWall
         amount: 1
       offset: 0, 1
-      speech: 
 
 # region Создание Кокона
 - type: entity
   parent: BaseImplantSpore 
   id: SporeCreateSporeEgg # Сама способность - Это копируем. 
   name: Сотворить кокон
-  noSpawn: true
+  categories: [ HideSpawnMenu ]
   components:
     - type: SubdermalImplant
       implantAction: ActionSpawnSporeEgg
@@ -127,7 +125,7 @@
 - type: entity
   id: ActionSpawnSporeEgg # Способность на создание коконов
   name: Сотворить кокон
-  noSpawn: true
+  categories: [ HideSpawnMenu ]
   components:
   - type: Action
     icon:
@@ -143,14 +141,13 @@
       - id: SporeEgg
         amount: 1
       offset: 0, 1
-      speech: 
 
 # region Создание напольного мицелия
 - type: entity
   parent: BaseImplantSpore 
   id: SporeCreateSporeSpiderWeb # Сама способность - Это копируем. 
   name: Сотворить покров Мицелия
-  noSpawn: true
+  categories: [ HideSpawnMenu ]
   components:
     - type: SubdermalImplant
       implantAction: ActionSpawnSporeSpiderWeb
@@ -158,7 +155,7 @@
 - type: entity
   id: ActionSpawnSporeSpiderWeb # # Способность на создание Мицелия
   name: Сотворить покров Мицелия
-  noSpawn: true
+  categories: [ HideSpawnMenu ]
   components:
   - type: Action
     icon:
@@ -174,7 +171,6 @@
       - id: SporeSpiderWeb
         amount: 1
       offset: 0, 1
-      speech: 
 
 
 #  - type: AutoImplant
@@ -2373,7 +2369,7 @@
   parent: BaseImplantSpore 
   id: SporeCreateMobsII # Сама способность - Это копируем. 
   name: Отколоть часть себя
-  noSpawn: true
+  categories: [ HideSpawnMenu ]
   components:
     - type: SubdermalImplant
       implantAction: ActionSpawnSporeMobsII
@@ -2381,7 +2377,7 @@
 - type: entity
   id: ActionSpawnSporeMobsII # Способность на создание существ (Т2)
   name: Отколоть часть себя
-  noSpawn: true 
+  categories: [ HideSpawnMenu ]
   components:
   - type: Action
     icon:
@@ -2397,7 +2393,6 @@
       - id: SporeRandomMobsIIAll
         amount: 1
       offset: 0, 1
-      speech: 
 
 
 

@@ -10,4 +10,4 @@
     - state: closed
   - type: Icon
     sprite: _Horizon/Structures/Doors/pocket-shuttle.rsi
-    snapCardinals: false
+    state: closed

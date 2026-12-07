@@ -18,9 +18,7 @@
     key: enum.StoreUiKey.Key
   - type: Store
     categories:
-    - UplinkMechMechs
-    - UplinkMechWeapon
-    - UplinkMechEquipment
+    - UplinkSyndieMechas
     balance:
       Telecrystal: 0
     #storeCordsSpawn: true

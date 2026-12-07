@@ -8,9 +8,6 @@
     sprite: _StarHorizon/Clothing/Shoes/Clothfootwraps/clothfootwraps_white.rsi
   - type: Clothing
     sprite: _StarHorizon/Clothing/Shoes/Clothfootwraps/clothfootwraps_white.rsi
-  - type: FootstepModifier
-    footstepSoundCollection:
-      collection: FootstepClothfootwraps
 
 - type: entity
   parent: ClothingShoesBaseButcherable
@@ -22,9 +19,6 @@
     sprite: _StarHorizon/Clothing/Shoes/Clothfootwraps/clothfootwraps_black.rsi
   - type: Clothing
     sprite: _StarHorizon/Clothing/Shoes/Clothfootwraps/clothfootwraps_black.rsi
-  - type: FootstepModifier
-    footstepSoundCollection:
-      collection: FootstepClothfootwraps
 
 - type: entity
   parent: ClothingShoesBaseButcherable
@@ -36,9 +30,6 @@
     sprite: _StarHorizon/Clothing/Shoes/Clothfootwraps/clothfootwraps_blue.rsi
   - type: Clothing
     sprite: _StarHorizon/Clothing/Shoes/Clothfootwraps/clothfootwraps_blue.rsi
-  - type: FootstepModifier
-    footstepSoundCollection:
-      collection: FootstepClothfootwraps
 
 - type: entity
   parent: ClothingShoesBaseButcherable
@@ -50,9 +41,6 @@
     sprite: _StarHorizon/Clothing/Shoes/Clothfootwraps/clothfootwraps_brown.rsi
   - type: Clothing
     sprite: _StarHorizon/Clothing/Shoes/Clothfootwraps/clothfootwraps_brown.rsi
-  - type: FootstepModifier
-    footstepSoundCollection:
-      collection: FootstepClothfootwraps
 
 - type: entity
   parent: ClothingShoesBaseButcherable
@@ -64,9 +52,6 @@
     sprite: _StarHorizon/Clothing/Shoes/Clothfootwraps/clothfootwraps_red.rsi
   - type: Clothing
     sprite: _StarHorizon/Clothing/Shoes/Clothfootwraps/clothfootwraps_red.rsi
-  - type: FootstepModifier
-    footstepSoundCollection:
-      collection: FootstepClothfootwraps
 
 - type: entity
   parent: ClothingShoesBaseButcherable
@@ -78,9 +63,6 @@
     sprite: _StarHorizon/Clothing/Shoes/Clothfootwraps/clothfootwraps_silver.rsi
   - type: Clothing
     sprite: _StarHorizon/Clothing/Shoes/Clothfootwraps/clothfootwraps_silver.rsi
-  - type: FootstepModifier
-    footstepSoundCollection:
-      collection: FootstepClothfootwraps
 
 - type: entity
   parent: ClothingShoesBaseButcherable
@@ -92,6 +74,3 @@
     sprite: _StarHorizon/Clothing/Shoes/Clothfootwraps/clothfootwraps_yellow.rsi
   - type: Clothing
     sprite: _StarHorizon/Clothing/Shoes/Clothfootwraps/clothfootwraps_yellow.rsi
-  - type: FootstepModifier
-    footstepSoundCollection:
-      collection: FootstepClothfootwraps

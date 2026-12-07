@@ -17,7 +17,6 @@
   category: Small
   group: Shipyard
   shuttlePath: /Maps/_NF/Shuttles/coffeehouse.yml
-  guidebookPage: ShipyardCoffeehouse
   class:
   - Kitchen
   engine:

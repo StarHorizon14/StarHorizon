@@ -105,7 +105,7 @@
       distanceAllowed: 700
       damageShare: 0.05
       injectSound: !type:SoundPathSpecifier
-        path: /Audio/_Horizon/Magic/Eldritch/voidblink.ogg
+        path: /Audio/Magic/Eldritch/voidblink.ogg
       deathSound: !type:SoundPathSpecifier
         path: /Audio/_Horizon/Magic/Demon/demon_attack1.ogg
       criticalSound: !type:SoundPathSpecifier
@@ -208,7 +208,7 @@
     useDelay: 5
     itemIconStyle: BigAction
     sound: !type:SoundPathSpecifier
-      path: /Audio/_Horizon/Magic/Eldritch/voidblink.ogg
+      path: /Audio/Magic/Eldritch/voidblink.ogg
     icon:
       sprite: _Horizon/Objects/Magic/demon.rsi
       state: blink
@@ -253,7 +253,7 @@
       sprite: _Horizon/Objects/Magic/demon.rsi
       state: goliath_tentacle_wiggle
     sound:
-      path: "/Audio/Magic/Demon/demon_consume.ogg"
+      path: "/Audio/_Horizon/Magic/Demon/demon_consume.ogg"
     useDelay: 5
   - type: TargetAction
     range: 20
@@ -269,11 +269,6 @@
   - type: Action
     useDelay: 90
     itemIconStyle: BigAction
-    whitelist:
-      components:
-      - Body
-    canTargetSelf: false
-    interactOnMiss: false
     sound: !type:SoundPathSpecifier
       path: /Audio/_Horizon/Magic/Demon/demon_attack1.ogg
     icon:
@@ -281,6 +276,10 @@
       state: gib
   - type: EntityTargetAction
     event: !type:SmiteSpellEvent
+    whitelist:
+      components:
+      - Body
+    canTargetSelf: false
 
 ###misc
 - type: inventoryTemplate

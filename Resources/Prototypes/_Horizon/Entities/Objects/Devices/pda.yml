@@ -19,7 +19,6 @@
       visible: false
   - type: Pda
     id: ERTJuggernautIDCard
-    state: pda-ERTJuggernaut
   - type: PdaBorderColor
     borderColor: "#4169E1"
     accentHColor: "#191970"

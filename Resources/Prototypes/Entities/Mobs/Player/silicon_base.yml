@@ -79,8 +79,7 @@
       atmosTemperatureTransferEfficiency: 0.05
     - type: KillOnOverheat # GoobStation
     - type: Deathgasp
-      prototype: SiliconDeathgasp
-      needsCritical: false
+      prototype: DefaultDeathgasp
     - type: MobState
       allowedStates:
         - Alive
@@ -96,7 +95,7 @@
           behaviors:
             - !type:GibBehavior { }
     - type: Icon
-      sprite: Mobs/Species/IPC/parts.rsi
+      sprite: _StarHorizon/Mobs/Species/IPC/parts.rsi
       state: full
     - type: Sprite
       noRot: true
@@ -164,8 +163,8 @@
       bloodMaxVolume: 500
       chemicalMaxVolume: 0
       bleedPuddleThreshold: 3
-      bleedRefreshAmount: 0
-      bloodLossThreshold: 0
+      bloodRefreshAmount: 0
+      bloodlossThreshold: 0
       maxBleedAmount: 14
       bloodlossDamage:
         types:
@@ -185,8 +184,6 @@
     #     types:
     #       Blunt: 0.28 #per second, scales with pressure and other constants.
     - type: Identity
-      soundHit:
-        path: /Audio/Effects/metalbreak.ogg
     - type: RangedDamageSound
       soundGroups:
         Brute:
@@ -243,7 +240,6 @@
     - type: Body
       prototype: IPC
       requiredLegs: 2
-      thermalVisibility: false
     - type: Ensnareable
       sprite: Objects/Misc/ensnare.rsi
     - type: Speech
@@ -257,7 +253,7 @@
         Female: UnisexIPC
         Unsexed: UnisexIPC
     - type: BodyEmotes
-      soundsId: IPCBodyEmotes
+      soundsId: GeneralBodyEmotes
     - type: MeleeWeapon
       hidden: true
       soundHit:
@@ -268,11 +264,6 @@
       damage:
         types:
           Blunt: 6 # It's tough.
-      heavyRateModifier: 1
-      heavyDamageBaseModifier: 1
-      heavyPartDamageMultiplier: 1
-      heavyStaminaCost: 0
-      maxTargets: 1
     - type: MobPrice
       price: 1500 # Kidnapping a living person and selling them for cred is a good move.
       deathPenalty: 0.01 # However they really ought to be living and intact, otherwise they're worth 100x less.

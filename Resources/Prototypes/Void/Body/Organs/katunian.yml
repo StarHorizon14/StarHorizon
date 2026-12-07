@@ -3,10 +3,9 @@
   id: OrganKatunianStomach
   name: желудок катунианца
   parent: OrganHumanStomach
-  noSpawn: true
+  categories: [ HideSpawnMenu ]
   components:
   - type: Stomach
-    maxVolume: 50
   - type: Metabolizer
     maxReagents: 3
     metabolizerTypes: [Katunian]
@@ -17,7 +16,7 @@
 - type: entity
   id: OrganKatunianHeart
   parent: OrganHumanHeart
-  noSpawn: true
+  categories: [ HideSpawnMenu ]
   components:
   - type: Metabolizer
     maxReagents: 2

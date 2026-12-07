@@ -9,5 +9,6 @@
   components:
   - type: Icon
     sprite: _Horizon/_Fractions/TTI/Structures/Storage/buhanka.rsi
+    state: base
   - type: Sprite
     sprite: _Horizon/_Fractions/TTI/Structures/Storage/buhanka.rsi

@@ -1,11 +1,10 @@
 - type: reagent
   id: MilkThatMakesYouMurr
-  name: Муррргент
+  name: reagent-milk-that-makes-you-murr-name
   # group: Drinks
   group: Special
-  desc: Чистая сущность фелинидов. Заставляет вас Муррчать!
-  suffix: Horizon
-  physicalDesc: муррчащее
+  desc: reagent-milk-that-makes-you-murr-desc
+  physicalDesc: reagent-milk-that-makes-you-murr-physical-desc
   flavor: magical
   color: "#dcf0ea"
   metabolisms:
@@ -77,17 +76,17 @@
 
 - type: reagent
   id: JuiceThatMakesYouBuzz
-  name: молотые пчёлы
+  name: reagent-juice-that-makes-you-buzz-name
   group: Toxins
-  desc: Буквально молотые пчёлы, и чем ты этим решил добиться?
+  desc: reagent-juice-that-makes-you-buzz-desc
   physicalDesc: reagent-physical-desc-vibrant
-  flavor: buzz
+  flavor: bees
   color: "#fbec5d"
   metabolisms:
     Poison:
       metabolismRate: 0.25
       effects:
       - !type:Emote
-        emote: Buzzing
+        emote: Buzz
         showInChat: true
         probability: 0.5

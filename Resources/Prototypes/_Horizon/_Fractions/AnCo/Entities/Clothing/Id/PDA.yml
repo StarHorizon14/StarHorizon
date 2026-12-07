@@ -14,7 +14,6 @@
       whitelist:
         tags:
         - Write
-    state: pda
   - type: PdaBorderColor
     borderColor: "#2b2f35"
   - type: FactionClothing

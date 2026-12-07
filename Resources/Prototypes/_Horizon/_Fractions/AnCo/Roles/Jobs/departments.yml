@@ -1,7 +1,7 @@
 - type: department
   id: Anrox
-  name: Корпоративные силы
-  description: Выполняйте контракты внешних клиентов.
+  name: department-anrox-name
+  description: department-anrox-description
   color: "#f05a5a"
   weight: 90 # accounted for in jobs
   roles:

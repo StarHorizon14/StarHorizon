@@ -32,6 +32,5 @@
     size: Large
     shape:
     - 0,0,3,2
-    maxItemSize: Medium
   - type: ToggleableClothing
     clothingPrototype: ClothingHeadHelmetHardsuitARCHTech

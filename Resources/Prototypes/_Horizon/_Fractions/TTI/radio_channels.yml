@@ -1,6 +1,6 @@
 - type: radioChannel
   id: Trauma
-  name: ТТИ
+  name: radio-channel-trauma-name
   keycode: 'я' # Horizon
   frequency: 9027
   color: "#b30202"

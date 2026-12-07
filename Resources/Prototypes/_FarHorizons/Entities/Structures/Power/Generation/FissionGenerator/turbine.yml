@@ -110,12 +110,6 @@
     radarColor: "#b8860b"
     scale: 2
     shape: diamond
-    gridConfig:
-      color: "#b8860b"
-      shape: Square
-      respectZoom: true
-      rotate: true
-      bounds: "-1.5,-1.5,1.5,1.5"
 
 - type: entity
   id: TurbineSmall
@@ -152,12 +146,6 @@
     radarColor: "#b8860b"
     scale: 1.5
     shape: diamond
-    gridConfig:
-      color: "#b8860b"
-      shape: Square
-      respectZoom: true
-      rotate: true
-      bounds: "-1.5,-1.5,1.5,1.5"
 
 # Arrow to indicate flow
 - type: entity
