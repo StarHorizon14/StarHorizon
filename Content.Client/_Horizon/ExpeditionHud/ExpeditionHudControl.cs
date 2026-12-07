@@ -3,29 +3,29 @@ using Content.Shared._Horizon.ExpeditionHud;
 using Robust.Client.Graphics;
 using Robust.Client.ResourceManagement;
 using Robust.Client.UserInterface;
-using Robust.Shared.Enums;
 using Robust.Shared.Timing;
 
 namespace Content.Client._Horizon.ExpeditionHud;
 
 /// <summary>
-/// Рисует интерфейс экспедиции (<see cref="ExpeditionHudSystem"/>) в стиле Deep Rock Galactic: тёмные полупрозрачные
-/// плашки с цветной полосой, задачи с галочками и прогрессом, крупный таймер эвакуации по центру.
+/// Интерфейс экспедиции (<see cref="ExpeditionHudSystem"/>) в стиле Deep Rock Galactic: тёмные полупрозрачные плашки
+/// с цветной полосой. Лежит поверх игровой сцены (во вьюпорте) и следует за ней при смене раскладки и масштаба UI:
+/// таймер сверху по центру, компас справа от него, задачи в правом нижнем углу. Если на место плашки попадает другой
+/// интерфейс (чат, хотбар), плашка его обходит.
 /// </summary>
-public sealed class ExpeditionHudOverlay : Overlay
+public sealed class ExpeditionHudControl : Control
 {
     [Dependency] private readonly IResourceCache _cache = default!;
-    [Dependency] private readonly IUserInterfaceManager _ui = default!;
     [Dependency] private readonly IGameTiming _timing = default!;
     [Dependency] private readonly IEyeManager _eye = default!;
 
-    public override OverlaySpace Space => OverlaySpace.ScreenSpace;
-
-    /// <summary>Отступ от верхнего и правого края экрана и зазор между таймером, компасом и задачами.</summary>
+    /// <summary>Отступ от краёв сцены и зазор между таймером и компасом.</summary>
     private const float EdgeMargin = 6f;
     private const float Gap = 10f;
     private const float CompassRadius = 26f;
     private const float ObjectivesWidth = 260f;
+    /// <summary>Высота верхней полосы (таймер и компас с подписью).</summary>
+    private const float TopBandHeight = 90f;
 
     private static readonly Color Accent = Color.FromHex("#A6E35A"); // салатовый
     private static readonly Color Panel = Color.Black.WithAlpha(0.55f);
@@ -39,10 +39,14 @@ public sealed class ExpeditionHudOverlay : Overlay
     private Font _text = default!;
     private Font _timer = default!;
 
-    public ExpeditionHudOverlay(ExpeditionHudSystem system)
+    /// <summary>Прямоугольники другого интерфейса поверх сцены (чат, хотбар) в своих пикселях: плашки их обходят.</summary>
+    public Func<List<UIBox2>>? Obstacles;
+
+    public ExpeditionHudControl(ExpeditionHudSystem system)
     {
         IoCManager.InjectDependencies(this);
         _system = system;
+        MouseFilter = MouseFilterMode.Ignore;
     }
 
     private void EnsureFonts(float scale)
@@ -58,53 +62,81 @@ public sealed class ExpeditionHudOverlay : Overlay
         _timer = new VectorFont(bold, (int) MathF.Round(18 * scale));
     }
 
-    protected override bool BeforeDraw(in OverlayDrawArgs args)
+    protected override void FrameUpdate(FrameEventArgs args)
     {
-        return _system.TryGetView(out _);
+        Visible = _system.TryGetView(out _);
     }
 
-    protected override void Draw(in OverlayDrawArgs args)
+    protected override void Draw(DrawingHandleScreen h)
     {
         if (!_system.TryGetView(out var view))
             return;
 
-        var scale = _ui.DefaultUIScale;
+        var scale = UIScale;
         EnsureFonts(scale);
-        var h = args.ScreenHandle;
-        var bounds = args.ViewportBounds;
-
-        // Всё в верхней полосе экрана, чтобы не закрывать обзор: маленький таймер по центру, компас слева от него
-        // (между кнопками меню и таймером), задачи справа у края экрана.
-        var top = bounds.Top + EdgeMargin * scale;
+        var size = PixelSize;
+        var margin = EdgeMargin * scale;
         var gap = Gap * scale;
-        var centerX = (bounds.Left + bounds.Right) / 2f;
-        var (timerLeft, timerRight) = DrawTimer(h, view, new Vector2(centerX, top), scale);
 
-        DrawCompass(h, view, new Vector2(timerLeft - gap - CompassRadius * scale, top), scale);
+        var obstacles = Obstacles?.Invoke() ?? new List<UIBox2>();
 
-        DrawObjectives(h, view, bounds.Right - EdgeMargin * scale, timerRight + gap, top, scale);
+        // Верхняя группа: таймер по центру сцены и компас справа от него. Если справа мешает чат, группа сдвигается
+        // влево от него.
+        var timerWidth = TimerWidth(h, scale);
+        var compassWidth = CompassWidth(h, view, scale);
+        var top = margin;
+        var band = TopBandHeight * scale;
+        var timerCenter = size.X / 2f;
+        var limit = size.X - margin;
+        foreach (var box in obstacles)
+        {
+            if (box.Top < top + band && box.Bottom > top && box.Left > timerCenter - timerWidth / 2f)
+                limit = MathF.Min(limit, box.Left - margin);
+        }
+
+        var groupRight = timerCenter + timerWidth / 2f + gap + compassWidth;
+        if (groupRight > limit)
+            timerCenter -= groupRight - limit;
+        timerCenter = MathF.Max(timerCenter, timerWidth / 2f + margin);
+
+        DrawTimer(h, view, new Vector2(timerCenter, top), scale);
+        DrawCompass(h, view, new Vector2(timerCenter + timerWidth / 2f + gap + compassWidth / 2f, top), scale);
+
+        // Задачи в правом нижнем углу; если там хотбар или чат, плашка поднимается над ними.
+        var objectives = ObjectivesSize(h, view, scale);
+        var bottom = size.Y - margin;
+        var left = size.X - margin - objectives.X;
+        foreach (var box in obstacles)
+        {
+            if (box.Left < size.X - margin && box.Right > left && box.Top < bottom && box.Bottom > bottom - objectives.Y)
+                bottom = MathF.Min(bottom, box.Top - margin);
+        }
+
+        DrawObjectives(h, view, new Vector2(size.X - margin, bottom), objectives, scale);
     }
 
-    /// <param name="right">Правый край плашки (край экрана).</param>
-    /// <param name="minLeft">Левее этого плашка не заходит, чтобы не наезжать на таймер.</param>
-    private void DrawObjectives(DrawingHandleScreen h, ExpeditionHudView view, float right, float minLeft, float top, float scale)
+    private Vector2 ObjectivesSize(DrawingHandleScreen h, ExpeditionHudView view, float scale)
+    {
+        var pad = 6 * scale;
+        var header = Loc.GetString(view.Completed ? "expedition-hud-objectives-done" : "expedition-hud-objectives");
+
+        // Ширина плашки по самой длинной строке, но не меньше фиксированной, чтобы не дёргалась от смены цифр.
+        var width = h.GetDimensions(_header, header, 1f).X;
+        foreach (var o in view.Objectives)
+            width = MathF.Max(width, 16 * scale + h.GetDimensions(_text, o.Text, 1f).X);
+        width = MathF.Max(width + pad * 2 + 4 * scale, ObjectivesWidth * scale);
+        return new Vector2(width, pad * 2 + (1 + view.Objectives.Count) * 17 * scale);
+    }
+
+    /// <param name="bottomRight">Правый нижний угол плашки.</param>
+    private void DrawObjectives(DrawingHandleScreen h, ExpeditionHudView view, Vector2 bottomRight, Vector2 size, float scale)
     {
         var pad = 6 * scale;
         var line = 17 * scale;
         var box = 10 * scale;
         var header = Loc.GetString(view.Completed ? "expedition-hud-objectives-done" : "expedition-hud-objectives");
-
-        // Ширина плашки по самой длинной строке.
-        var width = h.GetDimensions(_header, header, 1f).X;
-        foreach (var o in view.Objectives)
-            width = MathF.Max(width, box + 6 * scale + h.GetDimensions(_text, o.Text, 1f).X);
-        width += pad * 2 + 4 * scale;
-        // Ширина не дёргается от смены цифр прогресса: не меньше фиксированной.
-        width = MathF.Max(width, ObjectivesWidth * scale);
-        var origin = new Vector2(MathF.Max(minLeft, right - width), top);
-
-        var rows = 1 + view.Objectives.Count;
-        var height = pad * 2 + rows * line;
+        var (width, height) = (size.X, size.Y);
+        var origin = bottomRight - size;
         h.DrawRect(UIBox2.FromDimensions(origin, new Vector2(width, height)), Panel);
         h.DrawRect(UIBox2.FromDimensions(origin, new Vector2(3 * scale, height)), view.Completed ? Done : Accent);
 
@@ -127,8 +159,9 @@ public sealed class ExpeditionHudOverlay : Overlay
         }
     }
 
-    /// <returns>Левый и правый края плашки таймера.</returns>
-    private (float Left, float Right) DrawTimer(DrawingHandleScreen h, ExpeditionHudView view, Vector2 top, float scale)
+    private float TimerWidth(DrawingHandleScreen h, float scale) => FixedTimerWidth(h) + 4 * scale * 4;
+
+    private void DrawTimer(DrawingHandleScreen h, ExpeditionHudView view, Vector2 top, float scale)
     {
         var (label, color) = view.Phase switch
         {
@@ -154,7 +187,7 @@ public sealed class ExpeditionHudOverlay : Overlay
         var timerSize = view.Phase == ExpeditionHudPhase.Departed ? Vector2.Zero : h.GetDimensions(_timer, timerText, 1f);
         var pad = 4 * scale;
         // Ширина плашки фиксирована: по самой длинной из надписей таймера, чтобы плашка не меняла размер.
-        var width = FixedTimerWidth(h) + pad * 4;
+        var width = TimerWidth(h, scale);
         var height = pad * 2 + labelSize.Y + timerSize.Y;
         var origin = new Vector2(top.X - width / 2f, top.Y);
 
@@ -170,8 +203,6 @@ public sealed class ExpeditionHudOverlay : Overlay
             h.DrawString(_timer, new Vector2(top.X - timerSize.X / 2f, y), timerText, timerColor);
             y += timerSize.Y;
         }
-
-        return (origin.X, origin.X + width);
     }
 
     private static readonly string[] TimerLabels =
@@ -197,8 +228,25 @@ public sealed class ExpeditionHudOverlay : Overlay
         return width;
     }
 
+    private string? CompassLabel(ExpeditionHudView view)
+    {
+        return view.ToCompassTarget is { } delta
+            ? Loc.GetString("expedition-hud-compass-target-" + view.CompassKind.ToString().ToLowerInvariant(),
+                ("meters", (int) MathF.Round(delta.Length())))
+            : null;
+    }
+
+    /// <summary>Ширина компаса с подписью цели под ним.</summary>
+    private float CompassWidth(DrawingHandleScreen h, ExpeditionHudView view, float scale)
+    {
+        var width = CompassRadius * 2 * scale;
+        if (CompassLabel(view) is { } label)
+            width = MathF.Max(width, h.GetDimensions(_text, label, 1f).X + 8 * scale);
+        return width;
+    }
+
     /// <summary>
-    /// Компас слева от таймера: стороны света и стрелка к цели (комплекс или свой шаттл) с расстоянием.
+    /// Компас справа от таймера: стороны света и стрелка к цели (комплекс или свой шаттл) с расстоянием.
     /// Всё поворачивается вместе с камерой: «С» показывает туда, где на экране север.
     /// </summary>
     private void DrawCompass(DrawingHandleScreen h, ExpeditionHudView view, Vector2 top, float scale)
@@ -244,11 +292,9 @@ public sealed class ExpeditionHudOverlay : Overlay
 
         h.DrawCircle(center, 3 * scale, color);
 
-        var label = Loc.GetString("expedition-hud-compass-target-" + view.CompassKind.ToString().ToLowerInvariant(),
-            ("meters", (int) MathF.Round(distance)));
+        var label = CompassLabel(view)!;
         var labelSize = h.GetDimensions(_text, label, 1f);
-        // Подпись шире круга: выравниваем по правому краю компаса, чтобы не залезать на таймер.
-        var labelPos = new Vector2(center.X + radius - labelSize.X, center.Y + radius + 4 * scale);
+        var labelPos = new Vector2(center.X - labelSize.X / 2f, center.Y + radius + 4 * scale);
         h.DrawRect(UIBox2.FromDimensions(labelPos - new Vector2(4 * scale, 1 * scale), labelSize + new Vector2(8 * scale, 2 * scale)), Panel);
         h.DrawString(_text, labelPos, label, color);
     }

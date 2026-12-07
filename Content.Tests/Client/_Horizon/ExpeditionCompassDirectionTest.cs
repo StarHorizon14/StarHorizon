@@ -28,7 +28,7 @@ public sealed class ExpeditionCompassDirectionTest
             // Вид камеры: Y вверх, на экране Y вниз.
             var viewDir = Vector2.Normalize(Vector2.TransformNormal(dir, view));
             var expected = new Vector2(viewDir.X, -viewDir.Y);
-            var actual = ExpeditionHudOverlay.WorldToScreenDirection(eye.Rotation, dir);
+            var actual = ExpeditionHudControl.WorldToScreenDirection(eye.Rotation, dir);
 
             Assert.That((actual - expected).Length(), Is.LessThan(0.001f), $"камера {degrees}°, направление {dir}: {actual} против {expected}");
         }
@@ -37,7 +37,7 @@ public sealed class ExpeditionCompassDirectionTest
     [Test]
     public void NorthIsUpWithoutRotation()
     {
-        var north = ExpeditionHudOverlay.WorldToScreenDirection(Angle.Zero, new Vector2(0, 1));
+        var north = ExpeditionHudControl.WorldToScreenDirection(Angle.Zero, new Vector2(0, 1));
         Assert.That((north - new Vector2(0, -1)).Length(), Is.LessThan(0.001f), "север вверху экрана");
     }
 }
