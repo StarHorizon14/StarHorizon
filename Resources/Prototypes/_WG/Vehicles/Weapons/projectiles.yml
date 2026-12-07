@@ -411,11 +411,12 @@
 ## Port gun rounds
 
 - type: entity
-  parent: CartridgeLightRifle # StarHorizon: the L6 SAW round in this fork
+  parent: CartridgeRifleLight762x39 # StarHorizon: Backmen's 7.62x39 round; Frontier's .30 round has no projectile
   id: WGVehicleCartridge762x39mmFMJ
   categories: [ HideSpawnMenu, WGVehicles ]
   components:
   - type: CartridgeAmmo
+    proto: BulletRifle762x39 # StarHorizon: a component redefined in a child must give its required fields here
     deleteOnSpawn: true
 
 # The L6 SAW's magazine box with rounds that leave no casing; the APC port guns start with it.

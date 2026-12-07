@@ -9,10 +9,11 @@ namespace Content.Shared._WG.Vehicles.Weapons;
 public sealed partial class GunIgnoreContainerOwnerCollisionSystem : EntitySystem
 {
     [Dependency] private SharedContainerSystem _container = default!;
-    [Dependency] private EntityQuery<ProjectileComponent> _projectileQuery = default!;
+    private EntityQuery<ProjectileComponent> _projectileQuery; // StarHorizon: v268 cannot inject EntityQuery
 
     public override void Initialize()
     {
+        _projectileQuery = GetEntityQuery<ProjectileComponent>();
         SubscribeLocalEvent<RMCVehicleComponent, PreventCollideEvent>(OnPreventCollide);
     }
 

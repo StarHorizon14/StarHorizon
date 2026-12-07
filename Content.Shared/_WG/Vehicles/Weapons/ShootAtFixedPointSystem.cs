@@ -39,13 +39,17 @@ public sealed partial class ShootAtFixedPointSystem : EntitySystem
     [Dependency] private SharedProjectileSystem _projectiles = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private IGameTiming _timing = default!;
-    [Dependency] private EntityQuery<FixturesComponent> _fixturesQuery = default!;
-    [Dependency] private EntityQuery<PhysicsComponent> _physicsQuery = default!;
-    [Dependency] private EntityQuery<ProjectileComponent> _projectileQuery = default!;
-    [Dependency] private EntityQuery<TransformComponent> _xformQuery = default!;
+    private EntityQuery<FixturesComponent> _fixturesQuery; // StarHorizon: v268 cannot inject EntityQuery
+    private EntityQuery<PhysicsComponent> _physicsQuery; // StarHorizon: v268 cannot inject EntityQuery
+    private EntityQuery<ProjectileComponent> _projectileQuery; // StarHorizon: v268 cannot inject EntityQuery
+    private EntityQuery<TransformComponent> _xformQuery; // StarHorizon: v268 cannot inject EntityQuery
 
     public override void Initialize()
     {
+        _fixturesQuery = GetEntityQuery<FixturesComponent>();
+        _physicsQuery = GetEntityQuery<PhysicsComponent>();
+        _projectileQuery = GetEntityQuery<ProjectileComponent>();
+        _xformQuery = GetEntityQuery<TransformComponent>();
         // The sweep looks at the travel of the coming step, so it has to run before the physics step takes it.
         UpdatesBefore.Add(typeof(SharedPhysicsSystem));
 

@@ -51,9 +51,17 @@ public sealed partial class VehicleExitSpotSystem : EntitySystem
     [Dependency] private IMapManager _mapManager = default!; // StarHorizon: engine v268 finds grids through IMapManager
     [Dependency] private SharedTransformSystem _transform = default!;
 
-    [Dependency] private EntityQuery<FixturesComponent> _fixtureQuery = default!;
-    [Dependency] private EntityQuery<MapGridComponent> _gridQuery = default!;
-    [Dependency] private EntityQuery<PhysicsComponent> _physicsQuery = default!;
+    private EntityQuery<FixturesComponent> _fixtureQuery; // StarHorizon: v268 cannot inject EntityQuery
+    private EntityQuery<MapGridComponent> _gridQuery; // StarHorizon: v268 cannot inject EntityQuery
+    private EntityQuery<PhysicsComponent> _physicsQuery; // StarHorizon: v268 cannot inject EntityQuery
+
+    public override void Initialize()
+    {
+        base.Initialize();
+        _fixtureQuery = GetEntityQuery<FixturesComponent>();
+        _gridQuery = GetEntityQuery<MapGridComponent>();
+        _physicsQuery = GetEntityQuery<PhysicsComponent>();
+    }
 
     private static readonly Vector2i[] Steps = { new(1, 0), new(-1, 0), new(0, 1), new(0, -1) };
 

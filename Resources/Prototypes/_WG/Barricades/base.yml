@@ -1,12 +1,11 @@
 # Ported from RMC-14 (MIT); sprites and sounds from cmss13 (CC-BY-SA-3.0).
 
-- type: examinableDamage
+# StarHorizon: this engine has no examinableDamage prototype; ExaminableDamage reads a localizedDataset.
+- type: localizedDataset
   id: RMCBarricadeMessages
-  messages:
-  - rmc-barricade-damaged-1
-  - rmc-barricade-damaged-2
-  - rmc-barricade-damaged-3
-  - rmc-barricade-damaged-4
+  values:
+    prefix: rmc-barricade-damaged-
+    count: 4
 
 - type: damageModifierSet
   id: CMBarricade
