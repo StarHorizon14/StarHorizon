@@ -1,5 +1,6 @@
 using System;
 using System.Numerics;
+using Content.Shared._WG.NpcVehicleCrew;
 using Content.Shared._WG.Vehicles.Base;
 using Content.Shared.Movement.Components;
 using Content.Shared.Stunnable;
@@ -49,7 +50,9 @@ public sealed partial class GridVehicleMoverSystem : EntitySystem
         if (!_actionBlocker.CanConsciouslyPerformAction(op) || HasComp<StunnedComponent>(op))
             return default;
 
-        // StarHorizon: NpcVehicleCrew is deferred, so there is no autopilot input here.
+        // An NPC crew's driver steers through the autopilot instead of held keys.
+        if (TryComp<WGVehicleAutopilotComponent>(uid, out var autopilot) && autopilot.Active)
+            return new VehicleControlInput(autopilot.Direction, autopilot.Throttle, autopilot.Steering);
 
         if (!TryComp<InputMoverComponent>(op, out var inputComp))
             return default;

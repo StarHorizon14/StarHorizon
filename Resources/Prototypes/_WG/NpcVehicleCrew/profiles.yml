@@ -1,0 +1,53 @@
+# Who sits in a crewed vehicle. StarHorizon: Wolfgate builds its crews from NpcCrew bodies, kits and names; here each
+# role draws a stock StarHorizon NPC mob, with that mob's own gear and HTN for when the crew bails out on foot.
+# The crew's faction (crews.yml) replaces the mob's own.
+
+- type: wgCrewProfile
+  id: WGVehicleCrewProfilePirate
+  components:
+  - type: PirateAccent
+  mobs:
+    WGVehicleDriver: [ MobPirateMatrosA, MobPirateMatrosB, MobPirateMatrosC ]
+    WGVehicleGunner: [ MobPirateMatrosA, MobPirateMatrosB, MobPirateMatrosC ]
+    WGVehicleTrooper:
+    - MobPirateMatrosA
+    - MobPirateMatrosB
+    - MobPirateMatrosC
+    - MobPirateMatrosD
+    - MobPirateAbordajA
+    - MobPirateAbordajB
+    - MobPirateAbordajC
+
+- type: wgCrewProfile
+  id: WGVehicleCrewProfileMercenary
+  mobs:
+    WGVehicleDriver: [ MobMercenarySoldierPistol, MobMercenarySoldierRevolver ]
+    WGVehicleGunner: [ MobMercenarySoldierPistol, MobMercenarySoldierRevolver ]
+    WGVehicleTrooper:
+    - MobMercenarySoldierKnife
+    - MobMercenarySoldierPistol
+    - MobMercenarySoldierNovalite
+    - MobMercenaryBreacherMachete
+    - MobMercenaryBreacherShotgun
+    - MobMercenarySpecialistAssault
+
+# Stands in for Wolfgate's TSF and USSP crews, whose factions this fork does not have.
+- type: wgCrewProfile
+  id: WGVehicleCrewProfileSyndicate
+  mobs:
+    WGVehicleDriver: [ MobSyndicateNavalDeckhandA, MobSyndicateNavalDeckhandB, MobSyndicateNavalDeckhandC, MobSyndicateNavalDeckhandD ]
+    WGVehicleGunner: [ MobSyndicateNavalDeckhandA, MobSyndicateNavalDeckhandB, MobSyndicateNavalDeckhandC, MobSyndicateNavalDeckhandD ]
+    WGVehicleTrooper:
+    - MobSyndicateNavalOperatorA
+    - MobSyndicateNavalOperatorB
+    - MobSyndicateNavalOperatorC
+    - MobSyndicateNavalOperatorD
+    - MobSyndicateNavalGrenadierA
+    - MobSyndicateNavalGrenadierB
+
+- type: wgCrewProfile
+  id: WGVehicleCrewProfileCivilian
+  mobs:
+    WGVehicleDriver: [ MobCivilian ]
+    WGVehicleGunner: [ MobCivilian ]
+    WGVehicleTrooper: [ MobCivilian ]

@@ -1,0 +1,121 @@
+# Vehicle crew rosters. Engage range / standoff in tiles: tank 18/10, APC 16/8, humvee 14/6. Only the humvee and APC fire
+# on the move. A Hold crew guards its post and never pursues; a Patrol crew may. The civilian vehicles are unarmed: they
+# patrol, never engage, and the server switches them to Flee when hit.
+
+- type: wgVehicleCrew
+  id: WGVehicleCrewPirateHumvee
+  name: wg-vehicle-crew-name-pirate-humvee
+  vehicle: VehicleHumvee
+  driver: WGVehicleDriver
+  gunner: WGVehicleGunner
+  troopers: [ WGVehicleTrooper, WGVehicleTrooper ]
+  profile: WGVehicleCrewProfilePirate
+  faction: NFPirate
+  behaviour: Patrol
+  engagement: OnSight
+  engageRange: 14
+  standoff: 6
+  fireOnTheMove: true
+  skill: Green
+
+- type: wgVehicleCrew
+  id: WGVehicleCrewPirateTank
+  name: wg-vehicle-crew-name-pirate-tank
+  vehicle: WGVehicleTankArmed
+  driver: WGVehicleDriver
+  gunner: WGVehicleGunner
+  profile: WGVehicleCrewProfilePirate
+  faction: NFPirate
+  behaviour: Patrol
+  engagement: OnSight
+  engageRange: 18
+  standoff: 10
+  fireOnTheMove: false
+  skill: Green
+
+- type: wgVehicleCrew
+  id: WGVehicleCrewPirateApc
+  name: wg-vehicle-crew-name-pirate-apc
+  vehicle: WGVehicleAPCArmed
+  driver: WGVehicleDriver
+  gunner: WGVehicleGunner
+  troopers: [ WGVehicleTrooper, WGVehicleTrooper, WGVehicleTrooper, WGVehicleTrooper ]
+  profile: WGVehicleCrewProfilePirate
+  faction: NFPirate
+  behaviour: Patrol
+  engagement: OnSight
+  engageRange: 16
+  standoff: 8
+  fireOnTheMove: true
+  skill: Green
+
+# MercenariesExpeditionNF is hostile to everyone, so mercenaries use the neutral crew faction (ai_factions.yml).
+- type: wgVehicleCrew
+  id: WGVehicleCrewMercenaryTank
+  name: wg-vehicle-crew-name-mercenary-tank
+  vehicle: WGVehicleTankPMCArmed
+  driver: WGVehicleDriver
+  gunner: WGVehicleGunner
+  profile: WGVehicleCrewProfileMercenary
+  faction: WGCrew
+  behaviour: Hold
+  engagement: WhenAttacked
+  engageRange: 18
+  standoff: 10
+  fireOnTheMove: false
+  guardRadius: 12
+  skill: Veteran
+
+- type: wgVehicleCrew
+  id: WGVehicleCrewSyndicateApc
+  name: wg-vehicle-crew-name-syndicate-apc
+  vehicle: VehicleSPPAPC
+  driver: WGVehicleDriver
+  gunner: WGVehicleGunner
+  troopers: [ WGVehicleTrooper, WGVehicleTrooper, WGVehicleTrooper, WGVehicleTrooper ]
+  profile: WGVehicleCrewProfileSyndicate
+  faction: NFSyndicate
+  behaviour: Patrol
+  engagement: OnSight
+  engageRange: 16
+  standoff: 8
+  fireOnTheMove: true
+  skill: Regular
+
+- type: wgVehicleCrew
+  id: WGVehicleCrewSyndicateTank
+  name: wg-vehicle-crew-name-syndicate-tank
+  vehicle: VehicleSPPTank
+  driver: WGVehicleDriver
+  gunner: WGVehicleGunner
+  profile: WGVehicleCrewProfileSyndicate
+  faction: NFSyndicate
+  behaviour: Hold
+  engagement: OnSight
+  engageRange: 18
+  standoff: 10
+  fireOnTheMove: false
+  skill: Regular
+
+- type: wgVehicleCrew
+  id: WGVehicleCrewCivilianTruck
+  name: wg-vehicle-crew-name-civilian-truck
+  vehicle: AU14VehicleCivTruck
+  driver: WGVehicleDriver
+  profile: WGVehicleCrewProfileCivilian
+  faction: WGCrew
+  behaviour: Patrol
+  engagement: WhenAttacked
+  skill: Green
+
+- type: wgVehicleCrew
+  id: WGVehicleCrewCivilianVan
+  name: wg-vehicle-crew-name-civilian-van
+  vehicle: AU14VehicleCivVan
+  driver: WGVehicleDriver
+  profile: WGVehicleCrewProfileCivilian
+  faction: WGCrew
+  behaviour: Patrol
+  engagement: WhenAttacked
+  skill: Green
+

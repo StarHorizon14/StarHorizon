@@ -1,0 +1,18 @@
+# Seats of a crewed ground vehicle. The driver and gunner are worked by the vehicle brain and sit with their HTN asleep;
+# troopers ride in the cabin and fight on foot once the crew bails.
+# StarHorizon: a role names a stock NPC mob, used when the crew's profile has none for it (see profiles.yml).
+
+- type: wgCrewRole
+  id: WGVehicleDriver
+  mob: MobCivilian
+  title: wg-vehicle-crew-role-driver
+
+- type: wgCrewRole
+  id: WGVehicleGunner
+  mob: MobCivilian
+  title: wg-vehicle-crew-role-gunner
+
+- type: wgCrewRole
+  id: WGVehicleTrooper
+  mob: MobCivilian
+  title: wg-vehicle-crew-role-trooper
