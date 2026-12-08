@@ -4,8 +4,8 @@ meta:
   engineVersion: 268.1.0
   forkId: ""
   forkVersion: ""
-  time: 11/30/2026 04:32:06
-  entityCount: 3069
+  time: 12/08/2026 08:57:16
+  entityCount: 3076
 maps: []
 grids:
 - 1
@@ -8831,6 +8831,15 @@ entities:
       rot: 1.5707963267948966 rad
       pos: -14.5,1.5
       parent: 1
+- proto: CleanerDispenser
+  entities:
+  - uid: 144
+    components:
+    - type: Transform
+      pos: -0.5,29.5
+      parent: 1
+    - type: Fixtures
+      fixtures: {}
 - proto: ClosetFireFilled
   entities:
   - uid: 1299
@@ -8943,6 +8952,13 @@ entities:
     components:
     - type: Transform
       pos: 4.5,14.5
+      parent: 1
+- proto: ComputerShipyardExpedition
+  entities:
+  - uid: 146
+    components:
+    - type: Transform
+      pos: -0.5,6.5
       parent: 1
 - proto: ComputerShipyardParking
   entities:
@@ -14394,6 +14410,13 @@ entities:
     - type: Transform
       pos: 4.5,40.5
       parent: 1
+- proto: LockerJanitorFilled
+  entities:
+  - uid: 139
+    components:
+    - type: Transform
+      pos: -1.5,28.5
+      parent: 1
 - proto: MetalDoor
   entities:
   - uid: 2091
@@ -14564,6 +14587,15 @@ entities:
     - type: Transform
       pos: -20.5,24.5
       parent: 1
+- proto: PosterLegitSecWatch
+  entities:
+  - uid: 137
+    components:
+    - type: Transform
+      pos: -17.5,31.5
+      parent: 1
+    - type: Fixtures
+      fixtures: {}
 - proto: PottedPlantRandom
   entities:
   - uid: 3081
@@ -14948,6 +14980,11 @@ entities:
       parent: 1
 - proto: Rack
   entities:
+  - uid: 140
+    components:
+    - type: Transform
+      pos: -1.5,27.5
+      parent: 1
   - uid: 2176
     components:
     - type: Transform
@@ -14987,6 +15024,13 @@ entities:
     components:
     - type: Transform
       pos: 19.5,16.5
+      parent: 1
+- proto: RagItem
+  entities:
+  - uid: 145
+    components:
+    - type: Transform
+      pos: -1.473271,27.57833
       parent: 1
 - proto: Railing
   entities:
@@ -15132,6 +15176,13 @@ entities:
     components:
     - type: Transform
       pos: 12.5,5.5
+      parent: 1
+- proto: RandomSoap
+  entities:
+  - uid: 141
+    components:
+    - type: Transform
+      pos: -1.5,27.5
       parent: 1
 - proto: RandomVendingDrinks
   entities:
@@ -15940,6 +15991,18 @@ entities:
       rot: 1.5707963267948966 rad
       pos: 1.5,34.5
       parent: 1
+- proto: SprayBottleSpaceCleaner
+  entities:
+  - uid: 142
+    components:
+    - type: Transform
+      pos: -1.3013083,27.687704
+      parent: 1
+  - uid: 143
+    components:
+    - type: Transform
+      pos: -1.4263731,27.625204
+      parent: 1
 - proto: StairDark
   entities:
   - uid: 2318
@@ -16480,12 +16543,12 @@ entities:
     - type: Transform
       pos: -16.445576,27.774519
       parent: 1
-- proto: ToolboxSyndicateFilled
+- proto: VendingMachineAstroVendPOI
   entities:
-  - uid: 2410
+  - uid: 138
     components:
     - type: Transform
-      pos: -0.65735245,30.441153
+      pos: 4.5,5.5
       parent: 1
 - proto: VendingMachineCigsPOI
   entities:
@@ -16536,13 +16599,6 @@ entities:
     components:
     - type: Transform
       pos: -20.5,18.5
-      parent: 1
-- proto: VendingMachineVendomatPOI
-  entities:
-  - uid: 2419
-    components:
-    - type: Transform
-      pos: 4.5,5.5
       parent: 1
 - proto: VendingMachineYouToolPOI
   entities:
