@@ -19,6 +19,9 @@
       state: generic_keys
     - map: [ "enum.WiresVisualLayers.MaintenancePanel" ]
       state: generic_panel_open
+  - type: StoreBankPayment
+    discountPerToken: 0.02
+    maxDiscount: 0.30
   - type: UserInterface
     interfaces:
       enum.StoreUiKey.Key:
@@ -38,11 +41,8 @@
   description: Точная винтовка под .20 калибр, лёгкая и приятно лежит в руках.
   icon: { sprite: _Horizon/_Fractions/Syndicate/Objects/Weapons/Guns/Cybersun/Rifle/cbs_rifle-big.rsi, state: icon }
   productEntity: WeaponCaseLongC1RifleCybersun
-  discountCategory: usualDiscounts
-  discountDownTo:
-    TradeToken: 6
   cost:
-    TradeToken: 12
+    Speso: 32000
   categories:
   - FTUGuns
 
@@ -52,11 +52,8 @@
   description: Тяжелый пистолет под .25 калибр, достать такие потроны - задача не из лёгких.
   icon: { sprite: _Horizon/_Fractions/Syndicate/Objects/Weapons/Guns/Cybersun/cbs_pistol.rsi, state: icon }
   productEntity: WeaponCaseShortC1BunlePistolCybersun
-  discountCategory: usualDiscounts
-  discountDownTo:
-    TradeToken: 4
   cost:
-    TradeToken: 10
+    Speso: 24000
   categories:
   - FTUGuns
 
@@ -66,11 +63,8 @@
   description: Штурмовая винтовка под .30 калибр, на 60% из полимеров. Теперь с изоляционным покрытием!
   icon: { sprite: _Horizon/_Fractions/Syndicate/Objects/Weapons/Guns/Interdyne/Rifle/int_rifle-big.rsi, state: icon }
   productEntity: WeaponCaseLongC1RifleInterdyne
-  discountCategory: usualDiscounts
-  discountDownTo:
-    TradeToken: 6
   cost:
-    TradeToken: 14
+    Speso: 32000
   categories:
   - FTUGuns
 
@@ -80,11 +74,8 @@
   description: Тяжелый пистолет под .25 калибр, достать такие потроны - задача не из лёгких.
   icon: { sprite: _Horizon/_Fractions/Syndicate/Objects/Weapons/Guns/Interdyne/int_pistol.rsi, state: icon }
   productEntity: WeaponCaseShortC1BunlePistolCybersun
-  discountCategory: usualDiscounts
-  discountDownTo:
-    TradeToken: 4
   cost:
-    TradeToken: 8
+    Speso: 18000
   categories:
   - FTUGuns
 
@@ -94,39 +85,30 @@
   description: Небольшой, но эффективный полу-автоматический пистолет, использует корпоративный боеприпас .35 АнКо.
   icon: { sprite: _Horizon/_Fractions/AnCo/Objects/Weapons/Guns/Ballistic/semiauto-pistol.rsi, state: icon }
   productEntity: WeaponCaseShortC1BunlePistolAnCo
-  discountCategory: usualDiscounts
-  discountDownTo:
-    TradeToken: 4
   cost:
-    TradeToken: 8
+    Speso: 30000
   categories:
   - FTUGuns
 
 - type: listing
-  id: FTUPistolAnCo
+  id: FTURifleAnCo
   name: Набор 'Шершень' АнКо
   description: Небольшой, но эффективный полу-автоматический пистолет, использует корпоративный боеприпас .35 АнКо.
   icon: { sprite: _Horizon/_Fractions/AnCo/Objects/Weapons/Guns/Ballistic/semiauto-rifle.rsi, state: icon }
   productEntity: WeaponCaseShortC1BunleRifleAnCo
-  discountCategory: usualDiscounts
-  discountDownTo:
-    TradeToken: 10
   cost:
-    TradeToken: 14
+    Speso: 40000
   categories:
   - FTUGuns
 
 - type: listing
-  id: FTUPistolAnCo
+  id: FTUShotgunAnCo
   name: Набор 'Метеор' АнКо
   description: Полу-автоматический дробовик, использует корпоративный боеприпас .50 АнКо.
   icon: { sprite: _Horizon/_Fractions/AnCo/Objects/Weapons/Guns/Ballistic/shotgun.rsi, state: icon }
   productEntity: WeaponCaseShortC1BunleShotgunAnCo
-  discountCategory: usualDiscounts
-  discountDownTo:
-    TradeToken: 10
   cost:
-    TradeToken: 16
+    Speso: 50000
   categories:
   - FTUGuns
 
@@ -135,11 +117,8 @@
   name: коробка патронов .25
   description: Хранит 60 пистолетных патронов калибра .25.
   productEntity: NFAmmunitionBoxRifle25
-  discountCategory: usualDiscounts
-  discountDownTo:
-    TradeToken: 2
   cost:
-    TradeToken: 6
+    Speso: 12000
   categories:
   - FTUAmmo
 
@@ -148,11 +127,8 @@
   name: коробка патронов .45
   description: Хранит 60 пистолетных патронов калибра .45.
   productEntity: NFAmmunitionBoxRifle25
-  discountCategory: usualDiscounts
-  discountDownTo:
-    TradeToken: 2
   cost:
-    TradeToken: 4
+    Speso: 8000
   categories:
   - FTUAmmo
 
@@ -161,11 +137,8 @@
   name: коробка патронов .30
   description: Хранит 200 винтовочных патронов калибра .30.
   productEntity: NFAmmunitionBoxBigRifle30
-  discountCategory: usualDiscounts
-  discountDownTo:
-    TradeToken: 2
   cost:
-    TradeToken: 5
+    Speso: 10000
   categories:
   - FTUAmmo
 
@@ -174,11 +147,8 @@
   name: коробка патронов .20
   description: Хранит 200 винтовочных патронов калибра .20.
   productEntity: NFAmmunitionBoxBigRifle30
-  discountCategory: usualDiscounts
-  discountDownTo:
-    TradeToken: 2
   cost:
-    TradeToken: 5
+    Speso: 10000
   categories:
   - FTUAmmo
 
@@ -187,11 +157,8 @@
   name: коробка патронов .35 АнКо
   description: Хранит 200 винтовочных патронов калибра .35.
   productEntity: AnCoMagazineBox35
-  discountCategory: usualDiscounts
-  discountDownTo:
-    TradeToken: 5
   cost:
-    TradeToken: 7
+    Speso: 24000
   categories:
   - FTUAmmo
 
@@ -200,11 +167,8 @@
   name: коробка патронов .20 АнКо
   description: Хранит 150 винтовочных патронов калибра .20.
   productEntity: AnCoMagazineBox20
-  discountCategory: usualDiscounts
-  discountDownTo:
-    TradeToken: 5
   cost:
-    TradeToken: 7
+    Speso: 24000
   categories:
   - FTUAmmo
 
@@ -213,11 +177,8 @@
   name: коробка патронов .50 АнКо
   description: Хранит 75 винтовочных патронов калибра .50.
   productEntity: AnCoMagazineBox50
-  discountCategory: usualDiscounts
-  discountDownTo:
-    TradeToken: 5
   cost:
-    TradeToken: 7
+    Speso: 32000
   categories:
   - FTUAmmo
 
@@ -226,11 +187,8 @@
   name: глубинный скафандр Киберсан
   description: Специальный скафандр Cybersun для экспедиций туда, где просто прибывание грозит летальным исходом.
   productEntity: ClothingOuterHardsuitCybersunIndeep
-  discountCategory: usualDiscounts
-  discountDownTo:
-    TradeToken: 8
   cost:
-    TradeToken: 12
+    Speso: 30000
   categories:
   - FTUArmor
 
@@ -239,11 +197,8 @@
   name: глубинный медицинский скафандр Киберсан
   description: Специальный скафандр Киберсан для экспедиций туда, где просто прибывание грозит летальным исходом. Облегченный вариант для медиков.
   productEntity: ClothingOuterHardsuitCybersunMed
-  discountCategory: usualDiscounts
-  discountDownTo:
-    TradeToken: 8
   cost:
-    TradeToken: 12
+    Speso: 36000
   categories:
   - FTUArmor
 
@@ -252,11 +207,8 @@
   name: скафандр ученого Киберсан
   description: Редкий и очень дорогой скафандр который обеспечивает почти полную защиту от всех внешних угроз.
   productEntity: ClothingOuterCybersunResearch
-  discountCategory: usualDiscounts
-  discountDownTo:
-    TradeToken: 8
   cost:
-    TradeToken: 12
+    Speso: 46000
   categories:
   - FTUArmor
 
@@ -265,11 +217,8 @@
   name: скафандр Рамзи
   description: Иконический скафандр Киберсан, ещё давно закрепившийся в культуре благодаря десяткам боевиков. Уже давно устарел, но ещё живёт в сердцах прошлого поколения.
   productEntity: ClothingOuterHardsuitCybersunRamzi
-  discountCategory: usualDiscounts
-  discountDownTo:
-    TradeToken: 7
   cost:
-    TradeToken: 14
+    Speso: 46000
   categories:
   - FTUArmor
 
@@ -278,11 +227,8 @@
   name: экзоскафандр CBURN Интердайн
   description: Коммерческая коллаборация Cybersun и Interdyne. Надёжная конструкция и превосходная био-защита.
   productEntity: ClothingOuterHardsuitInterdyne
-  discountCategory: usualDiscounts
-  discountDownTo:
-    TradeToken: 7
   cost:
-    TradeToken: 14
+    Speso: 44000
   categories:
   - FTUArmor
 
@@ -292,11 +238,8 @@
   description: Набор скафандра АнКо. Джетпак и РПС в комплекте.
   icon: { sprite: _Horizon/_Fractions/AnCo/Clothing/OuterClothing/Hardsuits/granite.rsi, state: icon }
   productEntity: HardsuitCrateAnCoGranite
-  discountCategory: usualDiscounts
-  discountDownTo:
-    TradeToken: 14
   cost:
-    TradeToken: 20
+    Speso: 57000
   categories:
   - FTUArmor
 
@@ -306,11 +249,8 @@
   description: Корпоративная модификация утилизаторского скафандра АнКо. Джетпак АнКо в комплекте.
   icon: { sprite: _Horizon/_Fractions/AnCo/Clothing/OuterClothing/Hardsuits/Modificate/maxim_prototype.rsi, state: icon }
   productEntity: HardsuitCrateAnCoSalvage
-  discountCategory: usualDiscounts
-  discountDownTo:
-    TradeToken: 18
   cost:
-    TradeToken: 22
+    Speso: 62000
   categories:
   - FTUArmor
 
@@ -320,11 +260,8 @@
   description: EVA АнКо. Джетпак АнКо в комплекте.
   icon: { sprite: _Horizon/_Fractions/AnCo/Clothing/OuterClothing/Hardsuits/petal.rsi, state: icon }
   productEntity: HardsuitCrateAnCoPetal
-  discountCategory: usualDiscounts
-  discountDownTo:
-    TradeToken: 10
   cost:
-    TradeToken: 18
+    Speso: 40000
   categories:
   - FTUArmor
 
@@ -334,11 +271,8 @@
   description: Набор травяных сигарет. Фирменные зажигалки в подарок!
   icon: { sprite: _Horizon/_Fractions/GSec/Objects/Food/cigarettes.rsi, state: closed }
   productEntity: CrateInterdyneCigsBundle
-  discountCategory: usualDiscounts
-  discountDownTo:
-    TradeToken: 2
   cost:
-    TradeToken: 6
+    Speso: 12000
   categories:
   - FTUChemistry
 
@@ -347,11 +281,8 @@
   name: гипоспрей Интердайн
   description: Корпоративный гипоспрей Interdyne, использует редкую технологию ввода медикоментов, хранит рекордные объёмы смесей, жертвуя рскоростью подачи.
   productEntity: HypoInterdyne
-  discountCategory: usualDiscounts
-  discountDownTo:
-    TradeToken: 6
   cost:
-    TradeToken: 8
+    Speso: 16000
   categories:
   - FTUChemistry
 
@@ -360,11 +291,8 @@
   name: Боевая аптечка
   description: Аптечка, предназначенная для лечения боевых травм.
   productEntity: MedkitCombatFilled
-  discountCategory: usualDiscounts
-  discountDownTo:
-    TradeToken: 2
   cost:
-    TradeToken: 4
+    Speso: 8000
   categories:
   - FTUChemistry
 
@@ -373,11 +301,8 @@
   name: Продвинутая аптечка первой помощи
   description: Продвинутый набор для оказания помощи при продвинутых ранах.
   productEntity: MedkitAdvancedFilled
-  discountCategory: usualDiscounts
-  discountDownTo:
-    TradeToken: 2
   cost:
-    TradeToken: 4
+    Speso: 8000
   categories:
   - FTUChemistry
 
@@ -386,11 +311,8 @@
   name: Дефибриллятор Интердайн
   description: Компактное устройство для спасения жизней в условиях отсутствия сложного медицинского оборудования.
   productEntity: DefibInterdyne
-  discountCategory: usualDiscounts
-  discountDownTo:
-    TradeToken: 6
   cost:
-    TradeToken: 8
+    Speso: 32000
   categories:
   - FTUChemistry
 
@@ -399,11 +321,8 @@
   name: Продвинутый хирургический набор
   description: Набор сложный хирургических инструментов.
   productEntity: ClothingBackpackDuffelSurgeryAdvancedFilled
-  discountCategory: usualDiscounts
-  discountDownTo:
-    TradeToken: 4
   cost:
-    TradeToken: 8
+    Speso: 32000
   categories:
   - FTUChemistry
 
@@ -412,11 +331,8 @@
   name: Многоцелевая аптечка АнКо
   description: Корпоративный набор медикоментов АнКо.
   productEntity: MedkitAnCoFilledElect
-  discountCategory: usualDiscounts
-  discountDownTo:
-    TradeToken: 12
   cost:
-    TradeToken: 16
+    Speso: 40000
   categories:
   - FTUChemistry
 
@@ -425,11 +341,8 @@
   name: Набор бионики Интердайн
   description: Набор бионических органов по доступной цене.
   productEntity: CrateInterdyneOrgansBundle
-  discountCategory: usualDiscounts
-  discountDownTo:
-    TradeToken: 12
   cost:
-    TradeToken: 16
+    Speso: 46000
   categories:
   - FTUImplants
 
@@ -438,11 +351,8 @@
   name: Набор глазных имплантов Интердайн
   description: Набор глазных имплантов по доступной цене.
   productEntity: CrateInterdyneEyeBundle
-  discountCategory: usualDiscounts
-  discountDownTo:
-    TradeToken: 8
   cost:
-    TradeToken: 12
+    Speso: 32000
   categories:
   - FTUImplants
 
@@ -451,11 +361,8 @@
   name: Набор Донк-пакетов
   description: Аппетитное ассорти от компании Donk Co!
   productEntity: CrateDonkBundle
-  discountCategory: usualDiscounts
-  discountDownTo:
-    TradeToken: 2
   cost:
-    TradeToken: 5
+    Speso: 22000
   categories:
   - FTUFun
 
@@ -464,11 +371,8 @@
   name: Вафельное ассорти
   description: Аппетитное ассорти от компании Waffle Co!
   productEntity: CrateWaffleBundle
-  discountCategory: usualDiscounts
-  discountDownTo:
-    TradeToken: 2
   cost:
-    TradeToken: 5
+    Speso: 22000
   categories:
   - FTUFun
 
@@ -477,11 +381,8 @@
   name: Загадочная коробка сувенирных зажигалок
   description: Коробка снятых с производства рекламных зажигалок, многие из которых с тех пор были объявлены "контрабандой".
   productEntity: MysteryLighterBox
-  discountCategory: usualDiscounts
-  discountDownTo:
-    TradeToken: 1
   cost:
-    TradeToken: 2
+    Speso: 4000
   categories:
   - FTUFun
 
@@ -490,11 +391,8 @@
   name: Костюм клоуна
   description: Полный комплект юмористического персонажа от компании Honk Co.
   productEntity: ClothingBackpackDuffelSyndicateCostumeClown
-  discountCategory: usualDiscounts
-  discountDownTo:
-    TradeToken: 3
   cost:
-    TradeToken: 6
+    Speso: 12000
   categories:
   - FTUFun
 
@@ -503,10 +401,90 @@
   name: Парикмахерские ножницы
   description: Способны придать причёске любую укладку, на ваш вкус.
   productEntity: BarberScissors
-  discountCategory: usualDiscounts
-  discountDownTo:
-    TradeToken: 1
   cost:
-    TradeToken: 2
+    Speso: 4000
   categories:
   - FTUFun
+
+# Инструменты торговца
+- type: listing
+  id: FTUAppraisalTool
+  name: "Оценщик"
+  description: "Показывает рыночную стоимость предмета."
+  productEntity: AppraisalTool
+  cost:
+    Speso: 600
+  categories:
+  - FTUTools
+
+- type: listing
+  id: FTUHandLabeler
+  name: "Этикетировщик"
+  description: "Подпишите ящики, чтобы не перепутать адресатов."
+  productEntity: HandLabeler
+  cost:
+    Speso: 400
+  categories:
+  - FTUTools
+
+- type: listing
+  id: FTUHandheldGPS
+  name: "Портативный GPS"
+  description: "Чтобы найти дорогу до адресата."
+  productEntity: HandheldGPSBasic
+  cost:
+    Speso: 800
+  categories:
+  - FTUTools
+
+- type: listing
+  id: FTURadioHandheld
+  name: "Портативная рация"
+  description: "Связь с заказчиком в пути."
+  productEntity: RadioHandheld
+  cost:
+    Speso: 500
+  categories:
+  - FTUTools
+
+# Грузовое оборудование
+- type: listing
+  id: FTUCargoPallet
+  name: "Грузовой поддон"
+  description: "Поддон для погрузки и продажи ящиков."
+  productEntity: CargoPallet
+  cost:
+    Speso: 1500
+  categories:
+  - FTUCargo
+
+- type: listing
+  id: FTUCrateGenericSteel
+  name: "Стальной ящик"
+  description: "Пустой ящик для перевозки груза."
+  productEntity: CrateGenericSteel
+  cost:
+    Speso: 300
+  categories:
+  - FTUCargo
+
+# Снаряжение
+- type: listing
+  id: FTUBeltUtilityFilled
+  name: "Пояс с инструментами"
+  description: "Полный набор инструментов на поясе."
+  productEntity: ClothingBeltUtilityFilled
+  cost:
+    Speso: 1200
+  categories:
+  - FTUEquipment
+
+- type: listing
+  id: FTUBackpackDuffel
+  name: "Вещмешок"
+  description: "Вместительная сумка для мелких грузов."
+  productEntity: ClothingBackpackDuffel
+  cost:
+    Speso: 700
+  categories:
+  - FTUEquipment
