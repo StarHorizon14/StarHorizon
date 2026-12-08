@@ -3,6 +3,9 @@
   name: shuttle window
   parent: Window # Frontier: WindowRCDResistant<Window
   components:
+  - type: ShipRepairable # WOLFGATE(ShipRepair): repairable by crew and the Mono repair tool
+    repairTime: 6
+    repairCost: 6
   - type: Sprite
     drawdepth: WallTops
     sprite: Structures/Windows/shuttle_window.rsi

@@ -54,6 +54,9 @@ public sealed partial class ShuttleConsoleBoundUserInterface : BoundUserInterfac
         { SendMessage(new ShuttleConsoleRefreshFireControlMessage()); };
         // End Lua
         NfOpen(); // Frontier
+        WgAccessOpen(); // WOLFGATE(ShipAccess)
+        WgHailOpen(); // WOLFGATE(Hailing): the hail window and its requests
+        WgBoardingOpen(); // WOLFGATE(BoardingAction): the banner's release button
         // Horizon: landing pads
         _window.NavContainer.OnLandingRequest += land =>
         {

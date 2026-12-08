@@ -1,0 +1,42 @@
+# WG-PORT(ShipMaps): Wolfgate ship maps are not ported; these vessels would point to missing maps.
+# The whole file is commented out; remove the leading "# " to restore it.
+# #Author: SUI(Discord)
+# - type: vessel
+#   id: WGDread
+#   parent: BaseVessel
+#   name: 'CASC Dread'
+#   description: 'A heavy cruiser designed to defend its assigned position, the Dread features extremely thick armor, though it lacks speed. To compensate, this cruiser boasts a very substantial arsenal, including 2 Bofors, 2 Cyrexas, 6 L85s, and 8 Torveks.'
+#   limit: 1
+#   price: 477013 # appraised at 366933, 30% markup, it's a beeg combat ship
+#   category: Large # 1116 tiles
+#   group: Sr
+#   access: CaelestinusCommand # Overseer only, because they're the goat
+#   shuttlePath: /SharedMaps/_WG/Shipyard/Shuttles/dread.yml
+#   guidebookPage: null
+#   class:
+#   - Capital
+#   - Detainment
+#   - Detective
+#   - Patrol
+#   - Cruiser
+#   - Brawler
+#   engine:
+#   - AME
+
+# - type: gameMap
+#   id: WGDread
+#   mapName: 'Dread'
+#   mapPath: /SharedMaps/_WG/Shipyard/Shuttles/dread.yml
+#   minPlayers: 0
+#   stations:
+#     WGDread:
+#       stationProto: StandardFrontierVessel
+#       components:
+#       - type: StationNameSetup
+#         mapNameTemplate: 'Dread SEC{1}'
+#         nameGenerator:
+#           !type:NanotrasenNameGenerator
+#           prefixCreator: '14'
+#       - type: StationJobs
+#         availableJobs:
+#           Contractor: [ 0, 0 ]

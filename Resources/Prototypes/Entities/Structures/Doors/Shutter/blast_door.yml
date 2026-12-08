@@ -4,6 +4,9 @@
   name: blast door
   description: This one says 'BLAST DONGER'.
   components:
+  - type: ShipRepairable # WOLFGATE(ShipRepair): repairable by crew and the Mono repair tool
+    repairTime: 6
+    repairCost: 8
   - type: AccessReader
     containerAccessProvider: board
   - type: Sprite

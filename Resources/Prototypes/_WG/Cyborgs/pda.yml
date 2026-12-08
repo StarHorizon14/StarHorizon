@@ -1,0 +1,14 @@
+# Opens a cyborg's built-in PDA.
+- type: entity
+  id: WGActionBorgOpenPda
+  name: Open PDA
+  description: Use the PDA built into your chassis.
+  components:
+  - type: InstantAction
+    # WG-PORT(UnknownField): checkCanInteract: false
+    # WG-PORT(UnknownField): itemIconStyle: NoItem
+    # WG-PORT(UnknownField): icon:
+      # sprite: Objects/Devices/pda.rsi
+      # state: pda
+    event: !type:ToggleIntrinsicUIEvent { key: enum.PdaUiKey.Key }
+    # WG-PORT(UnknownField): useDelay: 0.5

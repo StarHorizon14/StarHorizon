@@ -545,6 +545,7 @@ public sealed partial class FireControlSystem : EntitySystem
         // Try to get a gun component and fire the weapon
         if (TryComp<GunComponent>(weapon, out var gun))
         {
+            TrackCrewWeaponFire(weapon, user); // WOLFGATE(NpcCrew): distinguish NPC bursts from later manual fire.
             _gun.AttemptShoot(weapon, user, gun, coords);
             return true;
         }

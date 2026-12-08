@@ -260,7 +260,7 @@ public sealed partial class ShuttleSystem
         {
 
             // Too large to FTL
-            if (FTLMassLimit > 0 && shuttlePhysics.Mass > FTLMassLimit)
+            if (FTLMassLimit > 0 && shuttlePhysics.Mass > FTLMassLimit && !WgIgnoresFtlMassLimit(shuttleUid)) // WOLFGATE(ShipCommand): an unrestricted grid has no mass limit
             {
                 reason = Loc.GetString("shuttle-console-mass");
                 return false;
@@ -381,6 +381,9 @@ public sealed partial class ShuttleSystem
     private bool TrySetupFTL(EntityUid uid, ShuttleComponent? shuttle, [NotNullWhen(true)] out FTLComponent? component)
     {
         component = null;
+
+        if (WgDisruptedDeparture(uid)) // WOLFGATE(BoardingAction): a disrupted or hacked ship can't leave, whatever starts the jump.
+            return false;
 
         if (HasComp<FTLComponent>(uid))
         {

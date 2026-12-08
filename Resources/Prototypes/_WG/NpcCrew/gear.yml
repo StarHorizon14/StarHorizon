@@ -1,0 +1,222 @@
+# Crew loadouts. Weapons sit in equipment slots and pockets, never in a bag: the crew draws from slots. A magazine
+# sits in a pocket and the rest in webbing on the belt, which the crew reloads from once the pocket is spent. What a
+# crewman carries is what a boarder loots.
+
+- type: startingGear
+  id: WGCrewDeckhandGear
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitColorGrey
+    shoes: ClothingShoesColorBlack
+    ears: WGCrewHeadset
+    outerClothing: ClothingOuterHardsuitSpatio
+    head: ClothingHeadHelmetHardsuitSpatio
+    mask: ClothingMaskBreath
+    suitstorage: OxygenTankFilled
+    belt: ClothingBeltSalvageWebbing
+    pocket1: NFWeaponPistolMk58 # WG-PORT(IgnoredPrototypes): StarHorizon makes the vanilla one abstract; Frontier's replacement
+    pocket2: MagazinePistol35 # WOLFGATE(NpcCrew): Magazine45_ACPPistolFMJ
+  storage:
+    belt:
+    - MagazinePistol35 # WOLFGATE(NpcCrew): Magazine45_ACPPistolFMJ
+    - MagazinePistol35 # WOLFGATE(NpcCrew): Magazine45_ACPPistolFMJ
+    - MagazinePistol35 # WOLFGATE(NpcCrew): Magazine45_ACPPistolFMJ
+
+- type: startingGear
+  id: WGCrewJanitorGear
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitJanitor
+    shoes: ClothingShoesGaloshes
+    ears: WGCrewHeadset
+    gloves: ClothingHandsGlovesJanitor
+    belt: NFWeaponPistolMk58 # WG-PORT(IgnoredPrototypes): StarHorizon makes the vanilla one abstract; Frontier's replacement
+    pocket1: MagazinePistol35 # WOLFGATE(NpcCrew): Magazine45_ACPPistolFMJ
+
+- type: startingGear
+  id: WGCrewMarineGear
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitColorGrey
+    shoes: ClothingShoesColorBlack
+    ears: WGCrewHeadset
+    outerClothing: ClothingOuterHardsuitSpatio
+    head: ClothingHeadHelmetHardsuitSpatio
+    mask: ClothingMaskBreath
+    suitstorage: OxygenTankFilled
+    back: NFWeaponRifleAssaultLecter # WG-PORT(IgnoredPrototypes): StarHorizon makes the vanilla one abstract; Frontier's replacement
+    belt: ClothingBeltSecurityWebbing
+    pocket1: NFMagazineRifle20 # WOLFGATE(NpcCrew): Magazine68x52mmCaseless
+    pocket2: NFWeaponPistolMk58 # WG-PORT(IgnoredPrototypes): StarHorizon makes the vanilla one abstract; Frontier's replacement
+  storage:
+    belt:
+    - NFMagazineRifle20 # WOLFGATE(NpcCrew): Magazine68x52mmCaseless
+    - NFMagazineRifle20 # WOLFGATE(NpcCrew): Magazine68x52mmCaseless
+    - NFMagazineRifle20 # WOLFGATE(NpcCrew): Magazine68x52mmCaseless
+    - NFMagazineRifle20 # WOLFGATE(NpcCrew): Magazine68x52mmCaseless
+    - MagazinePistol35 # WOLFGATE(NpcCrew): Magazine45_ACPPistolFMJ
+    - MagazinePistol35 # WOLFGATE(NpcCrew): Magazine45_ACPPistolFMJ
+
+- type: startingGear
+  id: WGCrewOfficerGear
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitColorBlue
+    shoes: ClothingShoesColorBlack
+    ears: WGCrewHeadset
+    outerClothing: ClothingOuterHardsuitSpatio
+    head: ClothingHeadHelmetHardsuitSpatio
+    mask: ClothingMaskBreath
+    suitstorage: OxygenTankFilled
+    belt: ClothingBeltSalvageWebbing
+    pocket1: NFWeaponPistolMk58 # WG-PORT(IgnoredPrototypes): StarHorizon makes the vanilla one abstract; Frontier's replacement
+    pocket2: MagazinePistol35 # WOLFGATE(NpcCrew): Magazine45_ACPPistolFMJ
+  storage:
+    belt:
+    - MagazinePistol35 # WOLFGATE(NpcCrew): Magazine45_ACPPistolFMJ
+    - MagazinePistol35 # WOLFGATE(NpcCrew): Magazine45_ACPPistolFMJ
+    - MagazinePistol35 # WOLFGATE(NpcCrew): Magazine45_ACPPistolFMJ
+
+# Put on crew posted where their ship has no air, over whatever their loadout wore in these slots.
+- type: startingGear
+  id: WGCrewVoidKitGear
+  equipment:
+    outerClothing: ClothingOuterHardsuitSpatio
+    head: ClothingHeadHelmetHardsuitSpatio
+    mask: ClothingMaskBreath
+    suitstorage: OxygenTankFilled
+
+- type: entity
+  parent: ClothingHeadsetGrey
+  id: WGCrewHeadset
+  suffix: NPC crew
+  components:
+  - type: WGCrewRadio
+  - type: TelecomExempt
+  - type: ContainerFill
+    containers:
+      key_slots:
+      - EncryptionKeyCommon
+      - EncryptionKeyTraffic
+      - WGEncryptionKeyCrewIntercom
+
+# The navies' crews wear their own services' headsets, with the faction channel's key beside the common ones.
+- type: entity
+  parent: ClothingHeadsetNfsdGreen # WOLFGATE(NpcCrew): ClothingHeadsetTsfmc
+  id: WGCrewHeadsetTsf
+  suffix: NPC crew
+  components:
+  - type: WGCrewRadio
+  - type: TelecomExempt
+  - type: ContainerFill
+    containers:
+      key_slots:
+      - EncryptionKeyCommon
+      - EncryptionKeyTraffic
+      - EncryptionKeyNfsd
+      - WGEncryptionKeyCrewIntercom
+
+- type: entity
+  parent: ClothingHeadsetFreelance
+  id: WGCrewHeadsetPdv
+  suffix: NPC crew
+  components:
+  - type: WGCrewRadio
+  - type: TelecomExempt
+  - type: ContainerFill
+    containers:
+      key_slots:
+      - EncryptionKeyCommon
+      - EncryptionKeyTraffic
+      - EncryptionKeyFreelance
+      - WGEncryptionKeyCrewIntercom
+
+- type: entity
+  parent: ClothingHeadsetAltMercenary # WOLFGATE(NpcCrew): ClothingHeadsetUSSP
+  id: WGCrewHeadsetUssp
+  suffix: NPC crew
+  components:
+  - type: WGCrewRadio
+  - type: TelecomExempt
+  - type: ContainerFill
+    containers:
+      key_slots:
+      - EncryptionKeyCommon
+      - EncryptionKeyTraffic
+      - EncryptionKeyFreelance # WOLFGATE(NpcCrew): EncryptionKeyUssp
+      - WGEncryptionKeyCrewIntercom
+
+# The crews' own channel, for what they tell each other. Short ranged, and no player kit carries its key.
+- type: radioChannel
+  id: WGCrewIntercom
+  name: wg-crew-radio-channel-intercom
+  keycode: '6'
+  frequency: 1027
+  color: "#8a8f7a"
+  # WG-PORT(UnknownField): wgIcon: /Textures/_WG/ChatInput/Icons/phone.svg.192dpi.png
+  # WG-PORT(UnknownField): maxRange: 400
+
+- type: entity
+  parent: EncryptionKeyTraffic
+  id: WGEncryptionKeyCrewIntercom
+  name: crew intercom encryption key
+  description: An encryption key for a ship's crew intercom. Good for a few hundred metres.
+  components:
+  - type: EncryptionKey
+    channels:
+    - WGCrewIntercom
+    defaultChannel: WGCrewIntercom
+
+# The Reavers' raider suit: a death squad hardsuit in their red and black, with a pirate's armour under it. The
+# riflemen wear it, so it is what a boarding party meets and what a looter takes home; the rest of the kit is in ReaverGear.
+- type: entity
+  parent: ClothingOuterHardsuitBase
+  id: WGClothingOuterHardsuitReaver
+  name: reaver raider hardsuit
+  description: A death squad hardsuit stripped of its plating and painted in Ashfall red. The armour under the paint is a pirate's, not a commando's.
+  components:
+  - type: Sprite
+    sprite: Clothing/OuterClothing/Hardsuits/deathsquad.rsi
+  - type: Clothing
+    sprite: Clothing/OuterClothing/Hardsuits/deathsquad.rsi
+  - type: PressureProtection
+    highPressureMultiplier: 0.02
+    lowPressureMultiplier: 1000
+  - type: ExplosionResistance
+    damageCoefficient: 0.5
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.6
+        Slash: 0.7
+        Piercing: 0.75
+        Heat: 0.4
+        Caustic: 0.75
+  - type: ClothingSpeedModifier
+    walkModifier: 0.8
+    sprintModifier: 0.8
+  - type: HeldSpeedModifier
+  - type: StaminaResistance # WOLFGATE(NpcCrew): StaminaDamageResistance in Wolfgate
+    damageCoefficient: 0.5
+  # WOLFGATE(NpcCrew): StarHorizon's toggleable clothing has one piece, the helmet; Wolfgate's also blocked the
+  # helmet cover and attachment slots.
+  - type: ToggleableClothing
+    requiredSlot: outerclothing
+    clothingPrototype: WGClothingHeadHelmetHardsuitReaver
+  - type: StaticPrice
+    price: 0
+
+- type: entity
+  parent: ClothingHeadHardsuitBase
+  id: WGClothingHeadHelmetHardsuitReaver
+  name: reaver raider helmet
+  description: A death squad helmet in Ashfall red. The lenses still glow; the electronics behind them are long gone.
+  components:
+  - type: Sprite
+    sprite: Clothing/Head/Hardsuits/deathsquad.rsi
+  - type: Clothing
+    sprite: Clothing/Head/Hardsuits/deathsquad.rsi
+    clothingVisuals:
+      head:
+      - state: equipped-HELMET
+      head-vox:
+      - state: equipped-HELMET-vox
+  - type: PressureProtection
+    highPressureMultiplier: 0.3
+    lowPressureMultiplier: 1000

@@ -226,13 +226,19 @@ public sealed partial class BorgSystem : SharedBorgSystem
             Toggle.TryActivate(uid);
         }
 
-        UpdateUI(uid, component);
+        // WOLFGATE(Cyborgs) START: the charge changes every tick with the headlight on
+        // UpdateUI(uid, component);
+        WgUpdateChargeUi(uid, component);
+        // WOLFGATE END
     }
 
     private void OnPowerCellSlotEmpty(EntityUid uid, BorgChassisComponent component, ref PowerCellSlotEmptyEvent args)
     {
         Toggle.TryDeactivate(uid);
-        UpdateUI(uid, component);
+        // WOLFGATE(Cyborgs) START: an empty cell raises this on every failed draw
+        // UpdateUI(uid, component);
+        WgUpdateChargeUi(uid, component);
+        // WOLFGATE END
     }
 
     private void OnGetDeadIC(EntityUid uid, BorgChassisComponent component, ref GetCharactedDeadIcEvent args)
@@ -336,7 +342,9 @@ public sealed partial class BorgSystem : SharedBorgSystem
     {
         Popup.PopupEntity(Loc.GetString("borg-mind-added", ("name", Identity.Name(uid, EntityManager))), uid);
 
-        Toggle.TryActivate(uid);
+        // WOLFGATE(Cyborgs) START: a merge leftover switched on every module even without a charged cell
+        // Toggle.TryActivate(uid);
+        // WOLFGATE END
 
         // Frontier: add cyborg access
         if (TryComp<AccessComponent>(uid, out var oldAccess))

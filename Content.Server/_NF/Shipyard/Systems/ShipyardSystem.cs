@@ -275,14 +275,23 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
             CleanGrid(shuttleUid, consoleUid);
         }
 
-        bill = (int)_pricing.AppraiseGrid(shuttleUid, LacksPreserveOnSaleComp);
+        var wgAppraisal = (int)_pricing.AppraiseGrid(shuttleUid, LacksPreserveOnSaleComp); // WOLFGATE(ShipCommand): appraised before a bargain's discount
+        bill = _wgShipServices.ResaleValue(shuttleUid, wgAppraisal); // WOLFGATE(ShipCommand): a bargain resells less its discount
+
+        // WOLFGATE(Shipyard) START: last look at the grid, with its deed, before it goes; the used lot copies it. See _WG/Shipyard.
+        var soldEv = new Content.Server._WG.Shipyard.ShipSoldEvent(shuttleUid, consoleUid, stationUid, wgAppraisal);
+        RaiseLocalEvent(ref soldEv);
+        // WOLFGATE END
 
         // WOLFGATE(Vehicles) START: last look at the grid before it goes; parked vehicles hand back the IDs and cash in their interiors.
         var wgSoldEv = new Content.Server._WG.Vehicles.Safety.WGVehicleShipSoldEvent(shuttleUid, consoleUid);
         RaiseLocalEvent(ref wgSoldEv);
         // WOLFGATE END
 
-        QueueDel(shuttleUid);
+        // WOLFGATE(Shipyard) START: the hull is parked and taken apart over many ticks, after the used lot's copy is done
+        // QueueDel(shuttleUid);
+        _wgHullRetire.Retire(shuttleUid);
+        // WOLFGATE END
         _sawmill.Info($"Sold shuttle {shuttleUid} for {bill}");
 
         // Update all record UI (skip records, no new records)
@@ -407,4 +416,27 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
         string?[] parts = { comp.ShuttleName, comp.ShuttleNameSuffix };
         return string.Join(' ', parts.Where(it => it != null));
     }
+
+    // WOLFGATE(ShipAccess) START: Mono's deed readers, which Wolfgate's ship access turns on by its rules
+    /// <summary>
+    /// Mono: Adds ShipAccessReaderComponent to all doors and lockers on a ship grid.
+    /// </summary>
+    private void AddShipAccessToEntities(EntityUid gridUid)
+    {
+        if (!TryComp<Robust.Shared.Map.Components.MapGridComponent>(gridUid, out var grid))
+            return;
+
+        var gridEntities = new HashSet<EntityUid>();
+        EntityManager.System<EntityLookupSystem>().GetLocalEntitiesIntersecting(gridUid, grid.LocalAABB, gridEntities);
+
+        foreach (var entity in gridEntities)
+        {
+            if (HasComp<Content.Shared.Doors.Components.DoorComponent>(entity)
+                || HasComp<Content.Shared.Storage.Components.EntityStorageComponent>(entity))
+            {
+                EnsureComp<Content.Shared._Mono.Shipyard.ShipAccessReaderComponent>(entity);
+            }
+        }
+    }
+    // WOLFGATE END
 }

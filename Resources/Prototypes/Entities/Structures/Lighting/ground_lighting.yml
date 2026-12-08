@@ -5,6 +5,9 @@
   suffix: Always Powered
   parent: BaseStructure
   components:
+  - type: ShipRepairable # WOLFGATE(ShipRepair): repairable by crew and the Mono repair tool
+    repairTime: 1
+    repairCost: 2
   - type: Sprite
     sprite: Structures/Lighting/LightPosts/small_light_post.rsi
     snapCardinals: true

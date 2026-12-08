@@ -29,7 +29,7 @@ public enum WGCrewSkill : byte
 }
 
 /// <summary>A seat of a crewed vehicle: the mob that fills it when the crew's profile names none.</summary>
-[Prototype("wgCrewRole")]
+[Prototype("wgVehicleCrewRole")]
 public sealed partial class WGCrewRolePrototype : IPrototype
 {
     [IdDataField]
@@ -49,7 +49,7 @@ public sealed partial class WGCrewRolePrototype : IPrototype
 }
 
 /// <summary>Who a crew is: the mobs each role draws from, and what they all carry.</summary>
-[Prototype("wgCrewProfile")]
+[Prototype("wgVehicleCrewProfile")]
 public sealed partial class WGCrewProfilePrototype : IPrototype
 {
     [IdDataField]

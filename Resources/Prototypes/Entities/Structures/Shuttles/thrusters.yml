@@ -55,6 +55,9 @@
   name: thruster
   parent: [ BaseThruster, ConstructibleMachine ]
   components:
+  - type: ShipRepairable # WOLFGATE(ShipRepair): repairable by crew and the Mono repair tool
+    repairTime: 5
+    repairCost: 5
   - type: Machine
     board: ThrusterMachineCircuitboard
   - type: Destructible
@@ -146,6 +149,9 @@
   name: gyroscope
   description: Increases the shuttle's potential angular rotation.
   components:
+  - type: ShipRepairable # WOLFGATE(ShipRepair): repairable by crew and the Mono repair tool
+    repairTime: 6
+    repairCost: 6
   - type: Thruster
     thrusterType: Angular
     requireSpace: false

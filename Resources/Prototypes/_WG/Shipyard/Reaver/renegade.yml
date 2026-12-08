@@ -1,0 +1,38 @@
+# WG-PORT(ShipMaps): Wolfgate ship maps are not ported; these vessels would point to missing maps.
+# The whole file is commented out; remove the leading "# " to restore it.
+# # Author info
+# # punishedbrungus (discord) Balls2zawall (github)
+
+# - type: vessel
+#   id: WGRenegade
+#   parent: BaseVessel
+#   name: 'RVR Renegade'
+#   description: 'A Hollowed out Zhuangzi with a giant howitzer stuffed in in the former cargo hold. You dont wanna be on the bad end of this thing.'
+#   price: 129215 # appraised at 107679, 20% markup
+#   category: Medium # 418 tiles
+#   group: Custom
+#   shuttlePath: /SharedMaps/_WG/Shipyard/Shuttles/Reaver/renegade.yml
+#   guidebookPage: null
+#   class:
+#   - Patrol
+#   - Corvette
+#   engine:
+#   - NFR
+
+# - type: gameMap
+#   id: WGRenegade
+#   mapName: 'RVR - Renegade'
+#   mapPath: /SharedMaps/_WG/Shipyard/Shuttles/Reaver/renegade.yml
+#   minPlayers: 0
+#   stations:
+#     WGRenegade:
+#       stationProto: StandardFrontierVessel
+#       components:
+#       - type: StationNameSetup
+#         mapNameTemplate: 'Renegade RVR{1}'
+#         nameGenerator:
+#           !type:NanotrasenNameGenerator
+#           prefixCreator: '14'
+#       - type: StationJobs
+#         availableJobs:
+#           Contractor: [ 0, 0 ]

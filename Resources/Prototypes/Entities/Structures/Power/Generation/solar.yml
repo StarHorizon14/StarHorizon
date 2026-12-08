@@ -5,6 +5,10 @@
   placement:
     mode: SnapgridCenter
   components:
+  - type: ShipRepairable # WOLFGATE(ShipRepair): repairable by crew and the Mono repair tool
+    repairTo: SolarPanel
+    repairTime: 1
+    repairCost: 2
   - type: MeleeSound
     soundGroups:
       Brute:

@@ -66,6 +66,13 @@ public sealed partial class EmagSystem : EntitySystem
         if (_tag.HasTag(target, ent.Comp.EmagImmuneTag))
             return false;
 
+        // WOLFGATE(ShipCommand) START: a ship with staff-only wires refuses an emag from anyone below its staff.
+        var wgAttempt = new Content.Shared._WG.ShipCommand.WGEmagAttemptEvent(user, target);
+        RaiseLocalEvent(ref wgAttempt);
+        if (wgAttempt.Cancelled)
+            return false;
+        // WOLFGATE END
+
         Entity<LimitedChargesComponent?> chargesEnt = ent.Owner;
         if (_sharedCharges.IsEmpty(chargesEnt))
         {

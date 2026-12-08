@@ -1020,7 +1020,7 @@ public sealed class ModsuitModuleTest
         await server.WaitAssertion(() =>
         {
             var user = entMan.SpawnEntity("MobHuman", map.GridCoords);
-            var target = entMan.SpawnEntity("WeaponPistolMk58", map.GridCoords);
+            var target = entMan.SpawnEntity("NFWeaponPistolMk58", map.GridCoords);
             var module = entMan.SpawnEntity("ModsuitModuleKinesis", map.GridCoords);
             var comp = entMan.GetComponent<ModKinesisModuleComponent>(module);
 
@@ -1080,7 +1080,7 @@ public sealed class ModsuitModuleTest
             minds.WipeMind(session.ContentData()?.Mind);
             var wearer = entMan.SpawnEntity("MobHuman", map.GridCoords);
             minds.TransferTo(minds.CreateMind(session.UserId).Owner, wearer);
-            gun = entMan.GetNetEntity(entMan.SpawnEntity("WeaponPistolMk58", map.GridCoords));
+            gun = entMan.GetNetEntity(entMan.SpawnEntity("NFWeaponPistolMk58", map.GridCoords));
         });
         await pair.RunTicksSync(20);
 
@@ -1756,7 +1756,7 @@ public sealed class ModsuitModuleTest
         await server.WaitPost(() =>
         {
             mob = entMan.SpawnEntity("MobHuman", map.GridCoords);
-            gun = entMan.SpawnEntity("WeaponPistolMk58", map.GridCoords);
+            gun = entMan.SpawnEntity("NFWeaponPistolMk58", map.GridCoords);
             entMan.EnsureComponent<ModMagneticHarnessComponent>(mob);
 
             Assert.That(hands.TryPickupAnyHand(mob, gun), Is.True);
@@ -1794,7 +1794,7 @@ public sealed class ModsuitModuleTest
         await server.WaitPost(() =>
         {
             mob = entMan.SpawnEntity("MobHuman", map.GridCoords);
-            gun = entMan.SpawnEntity("WeaponPistolMk58", map.GridCoords);
+            gun = entMan.SpawnEntity("NFWeaponPistolMk58", map.GridCoords);
 
             Assert.That(hands.TryPickupAnyHand(mob, gun), Is.True);
 

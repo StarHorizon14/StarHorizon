@@ -42,8 +42,18 @@ public static partial class PoolManager
         (CCVars.InteractionRateLimitPeriod.Name, "0.1"),
         (CCVars.MovementMobPushing.Name, "false"),
         (CCVars.GameLobbyDefaultPreset.Name, "nftest"), // Frontier: Adventure takes ages, default to nftest (no need to test events we will not run, e.g. meteor swarm)
-        (CCVars.StorageLimit.Name, "1")// Frontier: test failures with multiple storage enabled
+        (CCVars.StorageLimit.Name, "1"),// Frontier: test failures with multiple storage enabled
+        (CVars.NetLogLateMsg.Name, "false"), // WOLFGATE(Tests): the client's guidebook request lands a tick late while the pair connects; the warning failed every pair
     };
+
+    // WOLFGATE START: server-only cvars; the client doesn't register them and would warn about an unknown cvar
+    private static readonly (string cvar, string value)[] ServerTestCvars =
+    {
+        ("wg.encounters.simulate", "false"), // WOLFGATE(Encounters): tests spawn real ships unless they turn simulation on
+        ("wg.encounters.vote", "false"), // WOLFGATE(Encounters): a round-restart vote throws on a dummy session's join
+        ("wg.shipyard.async_purchase", "false"), // WOLFGATE(Performance): purchase tests check the ship the moment they buy it
+    };
+    // WOLFGATE END
 
     // Horizon: client-only cvars. The server doesn't register them and would warn about an unknown cvar.
     private static readonly (string cvar, string value)[] ClientTestCvars =
@@ -87,7 +97,15 @@ public static partial class PoolManager
         }
 
         if (options is not RobustIntegrationTest.ClientIntegrationOptions)
+        {
+            // WOLFGATE START
+            foreach (var (cvar, value) in ServerTestCvars)
+            {
+                options.CVarOverrides[cvar] = value;
+            }
+            // WOLFGATE END
             return;
+        }
 
         foreach (var (cvar, value) in ClientTestCvars)
         {

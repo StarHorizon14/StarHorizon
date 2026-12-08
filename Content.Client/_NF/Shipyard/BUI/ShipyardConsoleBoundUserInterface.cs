@@ -37,6 +37,13 @@ public sealed class ShipyardConsoleBoundUserInterface : BoundUserInterface
             _menu.OnDockPortSelected += SelectDockPort;
             _menu.TargetIdButton.OnPressed += _ => SendMessage(new ItemSlotButtonPressedEvent(ShipyardConsoleComponent.TargetIdCardSlotId));
             _menu.Owner = Owner;    // Horizon
+            // WOLFGATE(Traders) START: an NPC dealer only sells; the card is theirs to hold and the server refuses both buttons.
+            if (EntMan.HasComponent<Content.Shared._WG.Traders.TraderComponent>(Owner))
+            {
+                _menu.HideSellControls();
+                _menu.TargetIdButton.Disabled = true;
+            }
+            // WOLFGATE END
 
             // Disable the NFSD popup for now.
             // var rules = new FormattedMessage();

@@ -341,6 +341,9 @@ public sealed partial class NFCargoSystem
             return;
         }
 
+        if (WgShipRefuses(ent, args.Actor)) // WOLFGATE(ShipCommand): a commanded ship's sale pallets don't buy from the barred
+            return; // WOLFGATE(ShipCommand)
+
         if (!SellPallets(ent, gridUid, args.Actor, out var price, out var noMultiplierPrice, out Dictionary<string, double> additionalCurrency)) // Horizon - добавил поле actor
             return;
 

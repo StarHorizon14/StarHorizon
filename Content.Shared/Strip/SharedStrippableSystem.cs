@@ -653,6 +653,8 @@ public abstract partial class SharedStrippableSystem : EntitySystem
         RaiseLocalEvent(user, ref userEv);
         var targetEv = new BeforeGettingStrippedEvent(userEv.Time, userEv.Stealth);
         RaiseLocalEvent(targetPlayer, ref targetEv);
+        var wgStripped = new Content.Shared._WG.NpcCrew.WGStripAttemptEvent(user, targetEv.Stealth); // WOLFGATE(NpcCrew): the one being stripped learns who is doing it
+        RaiseLocalEvent(targetPlayer, ref wgStripped); // WOLFGATE(NpcCrew)
         return (targetEv.Time, targetEv.Stealth);
     }
 

@@ -6,6 +6,9 @@
   placement:
     mode: AlignTileAny
   components:
+  - type: ShipRepairable # WOLFGATE(ShipRepair): repairable by crew and the Mono repair tool
+    repairTime: 15
+    repairCost: 30
   - type: StationAiWhitelist
   - type: AmbientSound
     enabled: false
@@ -89,6 +92,9 @@
   name: mini gravity generator
   description: It's what keeps you to the floor, now in fun size.
   components:
+  - type: ShipRepairable # WOLFGATE(ShipRepair): repairable by crew and the Mono repair tool
+    repairTime: 8
+    repairCost: 20
   - type: StationAiWhitelist
   - type: Sprite
     sprite: Structures/Machines/gravity_generator_mini.rsi

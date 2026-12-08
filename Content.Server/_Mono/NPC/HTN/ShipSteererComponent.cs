@@ -36,6 +36,16 @@ public sealed partial class ShipSteererComponent : Component
     public float AlwaysFaceTargetOffset = 0.0333f; // Mono RotationTolerance
 
     /// <summary>
+    /// WOLFGATE(Mono): Mono's name for <see cref="AlwaysFaceTargetOffset"/>, which crew pilots read.
+    /// </summary>
+    [ViewVariables]
+    public float RotationTolerance
+    {
+        get => AlwaysFaceTargetOffset;
+        set => AlwaysFaceTargetOffset = value;
+    }
+
+    /// <summary>
     /// Whether to avoid obstacles.
     /// </summary>
     [ViewVariables(VVAccess.ReadWrite)]

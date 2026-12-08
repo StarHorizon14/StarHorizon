@@ -738,6 +738,9 @@
   id: WallReinforcedDiagonal
   name: reinforced wall
   components:
+  - type: ShipRepairable # WOLFGATE(ShipRepair): repairable by crew and the Mono repair tool
+    repairTime: 2
+    repairCost: 3
   - type: Sprite
     drawdepth: Walls
     sprite: _NF/Structures/Walls/reinforced_diagonal.rsi # Frontier: _NF folder
@@ -1087,6 +1090,9 @@
   id: WallSolidDiagonal
   name: solid wall
   components:
+  - type: ShipRepairable # WOLFGATE(ShipRepair): repairable by crew and the Mono repair tool
+    repairTime: 2
+    repairCost: 2
   - type: Sprite
     drawdepth: Walls
     sprite: _NF/Structures/Walls/solid_diagonal.rsi # Frontier: use _NF variant

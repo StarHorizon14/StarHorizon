@@ -17,6 +17,26 @@ public sealed partial class NpcFactionPrototype : IPrototype
 
     [DataField]
     public List<ProtoId<NpcFactionPrototype>> Hostile = new();
+
+    // WOLFGATE(NpcCrew) START: Mono's default hostility, which Wolfgate's AI factions use
+    /// <summary>
+    /// Factions left alone even when <see cref="DefaultHostile"/> is set.
+    /// </summary>
+    [DataField]
+    public List<ProtoId<NpcFactionPrototype>> Neutral = new();
+
+    /// <summary>
+    /// Makes every faction hostile except the friendly and neutral ones.
+    /// </summary>
+    [DataField]
+    public bool DefaultHostile;
+
+    /// <summary>
+    /// Whether a default-hostile faction counts this one as an enemy.
+    /// </summary>
+    [DataField]
+    public bool DefaultHostileIncluded = true;
+    // WOLFGATE END
 }
 
 /// <summary>

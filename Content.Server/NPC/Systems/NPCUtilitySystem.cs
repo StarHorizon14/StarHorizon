@@ -1,4 +1,6 @@
 using Content.Server.Fluids.EntitySystems;
+using Content.Server._WG.NpcCrew.HTN; // WOLFGATE(NpcCrew)
+using Content.Server._WG.NpcCrew.Systems; // WOLFGATE(NpcCrew)
 using Content.Server.Hands.Systems;
 using Content.Server.NPC.Queries;
 using Content.Server.NPC.Queries.Considerations;
@@ -379,6 +381,17 @@ public sealed partial class NPCUtilitySystem : EntitySystem
 
                     return temperature.CurrentTemperature <= con.MinTemp ? 1f : 0f;
                 }
+            // WOLFGATE(NpcCrew) START: crew keep their chores on the ship they serve, one crewman to each
+            case WGTargetOnHomeGridCon:
+            {
+                var home = EntityManager.System<WGCrewSystem>().HomeGrid(owner) ?? Transform(owner).GridUid;
+                return home != null && Transform(targetUid).GridUid == home ? 1f : 0f;
+            }
+            case WGTargetUnclaimedCon:
+            {
+                return EntityManager.System<WGCrewClaimSystem>().ClaimedByOther(owner, targetUid, "Target") ? 0f : 1f;
+            }
+            // WOLFGATE END
             default:
                 throw new NotImplementedException();
         }

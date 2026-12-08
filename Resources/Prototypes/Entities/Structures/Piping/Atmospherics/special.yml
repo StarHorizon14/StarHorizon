@@ -6,6 +6,9 @@
   placement:
     mode: SnapgridCenter
   components:
+  - type: ShipRepairable # WOLFGATE(ShipRepair): repairable by crew and the Mono repair tool
+    repairTime: 5
+    repairCost: 10
   - type: Transform
     anchored: true
   - type: Physics
@@ -42,6 +45,9 @@
   placement:
     mode: SnapgridCenter
   components:
+  - type: ShipRepairable # WOLFGATE(ShipRepair): repairable by crew and the Mono repair tool
+    repairTime: 4
+    repairCost: 8
   - type: Transform
     anchored: true
   - type: Physics

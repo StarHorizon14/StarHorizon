@@ -1,0 +1,136 @@
+# WG-PORT(ShipMaps): these encounters fly Wolfgate/Mono hulls StarHorizon lacks; kept as a reference.
+# The whole file is commented out; remove the leading "# " to restore it.
+# # Extorters: Ashfall Reaver ships that roam the sector for as long as they live. Now and then one runs down a player
+# # ship, keeps station a few hundred metres off and hails it for a toll. A ship that pays is left alone for half an hour
+# # and its toll is added to the warrant on the extorter. A ship that refuses, cannot pay, or lets three hails ring out is
+# # boarded as the pirate boarders board: guards hold the port, hands loot, and the ship casts off. Before boarding it
+# # stops the mark with an ion disruptor and an ARACHNE harpoon. Its guns answer ship guns only. Three tiers by hull, crew and skill; the scheduler keeps at most one of each alive.
+
+# # A scrap shuttle with a green crew. A small toll and a small price on it.
+# - type: wgEncounter
+#   id: WGEncounterExtorterLight
+#   name: wg-encounter-name-extorter-light
+#   start: Scheduled
+#   lifetime: Persistent
+#   hidden: true
+#   category: Threat
+#   icon: Skull
+#   weight: 0.6
+#   minPlayers: 3
+#   cooldown: 3600
+#   minDistance: 3000
+#   maxDistance: 5000
+#   stationClearance: 3000
+#   bounty:
+#     ship: extorter
+#     target: Crew
+#     spesos: 15000
+#     title: wg-bounty-title-extorter-light
+#     description: wg-bounty-desc-extorter-light
+#   ships:
+#   - key: extorter
+#     stealth: true
+#     disablers: [ WGIonDisruptor, WGHackHarpoonGunRaider ]
+#     navigation: WGCrewNavigationHunter
+#     vessels: [ Tick ]
+#     side: pirates
+#     faction: PirateNF
+#     distress: false
+#     company: WGAshfallReavers
+#     profile: WGCrewProfilePirate
+#     captain: false
+#     deckhands: 2
+#     guards: 1
+#     skill: Green
+#     evades: false
+#     wander: 6
+#     wanderRadius: 4000
+#     wanderPause: 30
+#     extort:
+#       toll: 25000
+#       reach: 4000
+
+# # An armed corvette with a steady crew and a captain to do the talking.
+# - type: wgEncounter
+#   id: WGEncounterExtorterMedium
+#   name: wg-encounter-name-extorter-medium
+#   start: Scheduled
+#   lifetime: Persistent
+#   hidden: true
+#   category: Threat
+#   icon: Skull
+#   weight: 0.4
+#   minPlayers: 5
+#   cooldown: 4500
+#   minDistance: 3000
+#   maxDistance: 5000
+#   stationClearance: 3000
+#   bounty:
+#     ship: extorter
+#     target: Crew
+#     spesos: 40000
+#     title: wg-bounty-title-extorter-medium
+#     description: wg-bounty-desc-extorter-medium
+#   ships:
+#   - key: extorter
+#     stealth: true
+#     disablers: [ WGIonDisruptor, WGHackHarpoonGunRaider ]
+#     navigation: WGCrewNavigationHunter
+#     vessels: [ Metis, Mudskipper ]
+#     side: pirates
+#     faction: PirateNF
+#     distress: false
+#     company: WGAshfallReavers
+#     profile: WGCrewProfilePirate
+#     deckhands: 2
+#     guards: 2
+#     skill: Regular
+#     evades: false
+#     wander: 6
+#     wanderRadius: 4500
+#     wanderPause: 30
+#     extort:
+#       toll: 60000
+#       reach: 4500
+
+# # A gunship with a veteran crew and a full boarding party. It turns on a ship that fires on it.
+# - type: wgEncounter
+#   id: WGEncounterExtorterHeavy
+#   name: wg-encounter-name-extorter-heavy
+#   start: Scheduled
+#   lifetime: Persistent
+#   hidden: true
+#   category: Threat
+#   icon: Skull
+#   weight: 0.25
+#   minPlayers: 8
+#   cooldown: 5400
+#   minDistance: 3500
+#   maxDistance: 5500
+#   stationClearance: 3500
+#   bounty:
+#     ship: extorter
+#     target: Crew
+#     spesos: 90000
+#     title: wg-bounty-title-extorter-heavy
+#     description: wg-bounty-desc-extorter-heavy
+#   ships:
+#   - key: extorter
+#     stealth: true
+#     disablers: [ WGIonDisruptor, WGHackHarpoonGunRaider ]
+#     navigation: WGCrewNavigationHunter
+#     vessels: [ Kalisto, Scallywag ]
+#     side: pirates
+#     faction: PirateNF
+#     distress: false
+#     company: WGAshfallReavers
+#     profile: WGCrewProfilePirate
+#     deckhands: 3
+#     guards: 4
+#     skill: Veteran
+#     wander: 6
+#     wanderRadius: 5000
+#     wanderPause: 30
+#     extort:
+#       toll: 150000
+#       reach: 5000

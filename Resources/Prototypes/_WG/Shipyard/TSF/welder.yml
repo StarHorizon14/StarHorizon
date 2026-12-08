@@ -1,0 +1,43 @@
+# WG-PORT(ShipMaps): Wolfgate ship maps are not ported; these vessels would point to missing maps.
+# The whole file is commented out; remove the leading "# " to restore it.
+# # Original author: Onezero00 (Discord), OneZerooo0 (Github)
+# # Remastered by Gooorn (Discord), antanananat (Github)
+
+# - type: vessel
+#   id: Welder
+#   parent: BaseVesselIFFDisabled
+#   name: 'TSF-ENG Welder'
+#   description: 'A multipurpose, utilitarian vessel envisioned as an all-in-one multitool for ship-to-ship support operations. Features an entire repair shop''s worth of tools, a drydock for repairing or scrapping shuttles, and a powerful generator with excess power, but offers only minimal armaments and thin armor.'
+#   price: 203497 # appraised at 176954, 15% markup
+#   purchasable: false # voucher only - T0
+#   category: Medium # 371 tiles
+#   group: Security
+#   access: Tsfmc
+#   shuttlePath: /SharedMaps/_WG/Shipyard/Shuttles/TSF/welder.yml
+#   guidebookPage: null
+#   class:
+#   - Patrol
+#   - Salvage
+#   - Engineering
+#   engine:
+#   - AME
+#   company:
+#   - TSF
+
+# - type: gameMap
+#   id: Welder
+#   mapName: 'Welder'
+#   mapPath: /SharedMaps/_WG/Shipyard/Shuttles/TSF/welder.yml
+#   minPlayers: 0
+#   stations:
+#     Welder:
+#       stationProto: StandardFrontierVessel
+#       components:
+#       - type: StationNameSetup
+#         mapNameTemplate: 'Welder TSF{1}'
+#         nameGenerator:
+#           !type:NanotrasenNameGenerator
+#           prefixCreator: '14'
+#       - type: StationJobs
+#         availableJobs:
+#           Contractor: [ 0, 0 ]

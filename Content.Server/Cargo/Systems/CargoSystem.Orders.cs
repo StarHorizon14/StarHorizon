@@ -146,6 +146,9 @@ namespace Content.Server.Cargo.Systems
             if (component.Mode != CargoOrderConsoleMode.DirectOrder)
                 return;
 
+            if (WgShipRefuses(uid, player)) // WOLFGATE(ShipCommand): a commanded ship's order consoles turn the barred away
+                return; // WOLFGATE(ShipCommand)
+
             if (!_accessReaderSystem.IsAllowed(player, uid))
             {
                 ConsolePopup(args.Actor, Loc.GetString("cargo-console-order-not-allowed"));

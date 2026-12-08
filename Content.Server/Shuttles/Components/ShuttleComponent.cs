@@ -100,5 +100,25 @@ namespace Content.Server.Shuttles.Components
         [DataField]
         public float UpperMaxVelocity = 100f;
         // </Mono>
+
+        // WOLFGATE(Mono) START: Mono's per-pilot movement multipliers and last thrust, for AI pilots and steering
+        /// <summary>
+        /// Thrust acceleration vector last update.
+        /// </summary>
+        [ViewVariables]
+        public Vector2 LastThrust = Vector2.Zero;
+
+        /// <summary>
+        /// Multiplier to angular thrust. Set from the shuttle's input sources each update.
+        /// </summary>
+        [ViewVariables]
+        public float AngularMultiplier = 1f;
+
+        /// <summary>
+        /// Multiplier to linear thrust. Set from the shuttle's input sources each update.
+        /// </summary>
+        [ViewVariables]
+        public float AccelerationMultiplier = 1f;
+        // WOLFGATE END
     }
 }

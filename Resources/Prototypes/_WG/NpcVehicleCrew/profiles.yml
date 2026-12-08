@@ -2,7 +2,7 @@
 # role draws a stock StarHorizon NPC mob, with that mob's own gear and HTN for when the crew bails out on foot.
 # The crew's faction (crews.yml) replaces the mob's own.
 
-- type: wgCrewProfile
+- type: wgVehicleCrewProfile
   id: WGVehicleCrewProfilePirate
   components:
   - type: PirateAccent
@@ -18,7 +18,7 @@
     - MobPirateAbordajB
     - MobPirateAbordajC
 
-- type: wgCrewProfile
+- type: wgVehicleCrewProfile
   id: WGVehicleCrewProfileMercenary
   mobs:
     WGVehicleDriver: [ MobMercenarySoldierPistol, MobMercenarySoldierRevolver ]
@@ -32,7 +32,7 @@
     - MobMercenarySpecialistAssault
 
 # Stands in for Wolfgate's TSF and USSP crews, whose factions this fork does not have.
-- type: wgCrewProfile
+- type: wgVehicleCrewProfile
   id: WGVehicleCrewProfileSyndicate
   mobs:
     WGVehicleDriver: [ MobSyndicateNavalDeckhandA, MobSyndicateNavalDeckhandB, MobSyndicateNavalDeckhandC, MobSyndicateNavalDeckhandD ]
@@ -45,7 +45,7 @@
     - MobSyndicateNavalGrenadierA
     - MobSyndicateNavalGrenadierB
 
-- type: wgCrewProfile
+- type: wgVehicleCrewProfile
   id: WGVehicleCrewProfileCivilian
   mobs:
     WGVehicleDriver: [ MobCivilian ]

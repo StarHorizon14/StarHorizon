@@ -1,0 +1,18 @@
+- type: construction
+  # WOLFGATE(ShipPa): StarHorizon takes the name and description from the built entity.
+  # name: PA speaker
+  id: WGShipPaSpeaker
+  graph: WGShipPaSpeaker
+  startNode: start
+  targetNode: speaker
+  category: construction-category-structures
+  # description: A ship-wide public address loudspeaker. Carries the pilot's announcements and the ship's alarms.
+  # WG-PORT(UnknownField): icon:
+    # sprite: _WG/ShipPa/Structures/Wallmounts/ship_speaker.rsi
+    # state: base
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canRotate: true
+  canBuildInImpassable: true
+  conditions:
+  - !type:WallmountCondition {}

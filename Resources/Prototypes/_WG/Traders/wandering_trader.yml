@@ -1,0 +1,954 @@
+# WG-PORT(MissingProto): removed ids StarHorizon lacks: 90mmMagazineAP, 90mmMagazineFlak, 90mmMagazineHE, 90mmMagazineMinelayer, AK570Flatpack, AmmoBox12_gaugeBuckshot, AmmoBox12_gaugeOOBuckshot, AmmoBox12_gaugeSlug, AmmoBox357_magnumFMJ, AmmoBox45_ACPFMJ, AmmoBox556x45mmFMJ, AmmoBox762x39mmFMJ, AmmoBox762x54mmRFMJ, AmmoBox9x19mmFMJ, Asm220TorpedoHESACLOS, AtmosDeviceFanDirectionalFlatpack, Bonesetter, Box220mmAPHE, Box220mmHECluster, Box220mmSmartCluster, Box255mmAPHE, Box255mmEMP, Box255mmMine, CharonApheSlugAmmo, CharonEmpSlugAmmo, ClothingEyesBallisticGlassesGreen, ClothingEyesBallisticGogglesGreen, ClothingEyesNightVisionGoggles, ClothingHeadBPHelmetLight, ClothingOuterArmorBPVestLight, ClothingOuterArmorBPVestMedium, ClothingOuterArmorMakeshiftVestHeavy, ClothingOuterArmorMakeshiftVestLight, ClothingOuterHardsuitBasic, FTLDrive25SFlatpack, FTLDrive50Flatpack, FTLDriveFlatpack, GasThermoMachineHeaterFlatpack, GaslockFlatpack, GeneratorRTGDamagedFlatpack, HoverbikePirateFlatpack, L58Flatpack, M381Flatpack, MachineShieldMS100Circuitboard, MachineShieldMS250Circuitboard, MachineShieldMS500Circuitboard, Magazine12_gaugeBuckshot, Magazine140mm, Magazine140mmSACLOS, Magazine20mm, Magazine20mmAS, Magazine30mm, Magazine30mmHE, Magazine35mm, Magazine35mmHE, Magazine45_ACPPistolFMJ, Magazine45_ACPSubMachineGunFMJ, Magazine46x30mmSubMachineGunTopMountedFMJ, Magazine4_gaugeBuckshot, Magazine556x45mmFMJ, Magazine57mmHE, Magazine57mmSACLOS, Magazine57mmSmart, Magazine762x39mmFMJ, Magazine762x51mmFMJ, Magazine762x54mmRFMJ, Magazine9x19mmPistolFMJ, Magazine9x19mmPistolHighCapacityEmpty, Magazine9x19mmSubMachineGunFMJ, MagazineNovaliteC1, MissileMagazine50mmHE, PaladinMagazine, PaladinMagazineEMPHE, PaladinMagazineHV, PowerCellRechargerFlatpack, R300ShellHE, SalvageRadarFlatpack, ShipRepairDevice, ShipRepairDeviceAmmo, SpeedLoader357_magnumFMJ, SpeedLoader556x45mmFMJ, SpeedLoader762x54mmRFMJ, TegCenterFlatpack, TegCirculatorFlatpack, TovekCartridge, Type35Flatpack, VanykMagazine, WGAutodocProgramDiskTransplant, WGFlatpackShieldDeflectorBroker, WGMachineAutodocFlatpack, WGMedkitSyntheticFilled, WGWolfmedAnalgesicPen, WGWolfmedAnalgesicPillCanister, WGWolfmedIvDripFlatpack, WGWolfmedNaloxonePen, WGWolfmedOpiatePen, WGWolfmedOsteogenPillCanister, WGWolfmedSkinGraft, WGWolfmedSplint, WGWolfmedStimPen, WGWolfmedSuture, WGWolfmedVentilatorFlatpack, WeaponBrassKnuckles, WeaponLaserPistolNF, WeaponPistolMk32, WeaponPistolPollock, WeaponRevolverArgenti, WeaponRifleAK410, WeaponRifleGestio, WeaponRifleIroh, WeaponRifleJackdaw, WeaponRifleLeeEnfield, WeaponRifleM90, WeaponRifleNovaliteC1, WeaponRiflePrometheus, WeaponRifleSVS, WeaponShotgunJack, WeaponSniperCeremonial, WeaponSniperRepeater, WeaponSubMachineGunAK220, WeaponSubMachineGunMalandro, WeaponTurretPinholeFlatpack, WeaponTurretShardFlatpack
+# The wandering trader: a spacer selling a small, random, discounted stock out of a hold. Unlike the
+# station traders this one can be hurt and killed, and when the stock is gone it is gone.
+- type: startingGear
+  id: WGTraderWandererGear
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitColorBrown
+    outerClothing: ClothingOuterCoatJensen
+    shoes: ClothingShoesBootsJack
+    gloves: ClothingHandsGlovesFingerless
+
+- type: traderDialogue
+  id: WGTraderWandererDialogue
+  greeting: trader-wanderer-greeting
+  farewell: trader-wanderer-farewell
+  options:
+  - prompt: trader-wanderer-prompt-shop
+    response: trader-wanderer-response-shop
+    action: OpenShop
+  - prompt: trader-wanderer-prompt-who
+    response: trader-wanderer-response-who
+    action: None
+
+- type: entity
+  id: WGTraderWanderer
+  parent: WGBaseTrader
+  name: wandering trader
+  description: Sells tools, air and spare gear out of the hold, cheap, until it runs out.
+  suffix: Trader, Wandering
+  components:
+  - type: RandomHumanoidAppearance
+  - type: Loadout
+    prototypes: [ WGTraderWandererGear ]
+  # No weapon and no fighting: the brain only stands about, and runs when TraderFleeSystem names somewhere to run to.
+  - type: HTN
+    rootTask:
+      task: WGTraderCompound
+    blackboard:
+      NavInteract: !type:Bool
+        true
+  - type: Trader
+    dialogue: WGTraderWandererDialogue
+    killable: true
+  - type: WGCowardice
+  - type: TraderShop
+    vendors:
+    - WGTraderStockGeneral
+    priceMultiplier: 0.6
+    randomStock: 14
+    stockMin: 1
+    stockMax: 3
+    lootItems: 4
+
+# Every trader sells out of its own stock list, mirrored the way a vending machine is, and never out of a station
+# machine: those hold junk, and some of them give it away. The stock entities exist only to carry the lists and are
+# never placed. Each states its own MarketModifier and charges cash, so a line costs its appraised value times the
+# modifier, times the trader's priceMultiplier. Lists leave out faction, event and uplink gear and anything that
+# resells above what it costs here; the pack counts cap how many of a line a trader may roll.
+- type: vendingMachineInventory
+  id: WGTraderGeneralInventory
+  startingInventory:
+    Multitool: 3
+    WelderIndustrial: 2
+    PowerDrill: 1
+    Pickaxe: 2
+    WeaponProtoKineticAccelerator: 1
+    EmergencyOxygenTankFilled: 4
+    ExtendedEmergencyOxygenTankFilled: 3
+    ClothingMaskGas: 3
+    ClothingMaskBreath: 3
+    ClothingShoesBootsMag: 2
+    JetpackMiniFilled: 2
+    ClothingOuterEVASuitSalvage: 2
+    ClothingOuterEVASuitEngineer: 2
+    ClothingOuterHardsuitSpatio: 1
+    RadioHandheldNF: 3
+    HandHeldMassScanner: 1
+    GasAnalyzer: 1
+    HolofanProjector: 1
+    FireExtinguisher: 2
+    ClothingEyesGlassesMeson: 1
+    RCD: 1
+    RCDAmmo: 2
+    EmergencyMedipen: 4
+    Crowbar: 3
+    Wrench: 3
+    Screwdriver: 3
+    Wirecutter: 3
+    Welder: 3
+    WelderExperimental: 1
+    ClothingBeltUtilityFilled: 2
+    ClothingBeltUtility: 2
+    FlashlightSeclite: 2
+    Binoculars: 1
+    CableApcStack: 3
+    CableMVStack: 2
+    CableHVStack: 2
+    SheetSteel: 3
+    SheetGlass: 3
+    SheetPlasteel: 2
+    PartRodMetal: 3
+    DoubleEmergencyOxygenTankFilled: 2
+    OxygenTankFilled: 3
+    NitrogenTankFilled: 2
+    ClothingHandsGlovesColorYellow: 2
+    ClothingHeadHatWelding: 2
+    trayScanner: 2
+    NetworkConfigurator: 1
+    SprayPainter: 1
+    LightReplacer: 1
+    HandLabeler: 2
+    BoxMRE: 3
+    WeaponFlareGun: 2
+    BoxFlare: 2
+    ClothingOuterEVASuitPilot: 1
+    ClothingOuterEVASuitCargo: 1
+    ClothingOuterEVASuitMailman: 1
+    # WG-PORT(MissingProto): ClothingOuterHardsuitBasic: 1
+    JetpackBlueFilled: 1
+    HandheldGPSBasic: 2
+    ClothingBackpackDuffelEngineering: 2
+    ClothingBackpackDuffelSalvage: 2
+    ClothingHeadHelmetEVA: 2
+    ClothingHeadHelmetEVALarge: 1
+    ClothingEyesGlassesSunglasses: 1
+    Lighter: 3
+    BoxLightMixed: 2
+    AirAlarmElectronics: 2
+    DoorElectronics: 3
+    APCElectronics: 2
+    CrowbarRed: 2
+    Shovel: 2
+    SheetPlastic: 3
+    MaterialCloth: 2
+
+- type: vendingMachineInventory
+  id: WGTraderSurplusInventory
+  startingInventory:
+    NFWeaponPistolViper: 3 # WG-PORT(IgnoredPrototypes): StarHorizon makes the vanilla one abstract; Frontier's replacement
+    NFWeaponPistolMk58: 2 # WG-PORT(IgnoredPrototypes): StarHorizon makes the vanilla one abstract; Frontier's replacement
+    NFWeaponSubMachineGunWt550: 2 # WG-PORT(IgnoredPrototypes): StarHorizon makes the vanilla one abstract; Frontier's replacement
+    # WG-PORT(MissingProto): WeaponRifleGestio: 2
+    # WG-PORT(MissingProto): WeaponRifleNovaliteC1: 2
+    NFWeaponShotgunKammerer: 2 # WG-PORT(IgnoredPrototypes): StarHorizon makes the vanilla one abstract; Frontier's replacement
+    NFWeaponShotgunEnforcer: 1 # WG-PORT(IgnoredPrototypes): StarHorizon makes the vanilla one abstract; Frontier's replacement
+    NFWeaponRifleBarlowsBolt: 1 # WG-PORT(IgnoredPrototypes): StarHorizon makes the vanilla one abstract; Frontier's replacement
+    # WG-PORT(MissingProto): Magazine9x19mmPistolFMJ: 6
+    # WG-PORT(MissingProto): Magazine9x19mmPistolHighCapacityEmpty: 3
+    # WG-PORT(MissingProto): Magazine45_ACPPistolFMJ: 4
+    # WG-PORT(MissingProto): Magazine46x30mmSubMachineGunTopMountedFMJ: 3
+    # WG-PORT(MissingProto): Magazine762x39mmFMJ: 4
+    # WG-PORT(MissingProto): MagazineNovaliteC1: 4
+    # WG-PORT(MissingProto): SpeedLoader762x54mmRFMJ: 3
+    # WG-PORT(MissingProto): AmmoBox12_gaugeBuckshot: 3
+    # WG-PORT(MissingProto): AmmoBox12_gaugeSlug: 3
+    # WG-PORT(MissingProto): ClothingHeadBPHelmetLight: 1
+    ClothingMaskGasSwat: 2
+    ClothingHandsGlovesCombat: 3
+    ClothingBeltMilitaryWebbing: 2
+    # WG-PORT(MissingProto): ClothingEyesNightVisionGoggles: 1
+    GrenadeFlashBang: 4
+    NFWeaponRevolverInspector: 2 # WG-PORT(IgnoredPrototypes): StarHorizon makes the vanilla one abstract; Frontier's replacement
+    NFWeaponRevolverRitland45: 1 # WG-PORT(IgnoredPrototypes): StarHorizon makes the vanilla one abstract; Frontier's replacement
+    # WG-PORT(MissingProto): WeaponRevolverArgenti: 1
+    # WG-PORT(MissingProto): WeaponRifleSVS: 1
+    # WG-PORT(MissingProto): WeaponRifleIroh: 1
+    # WG-PORT(MissingProto): WeaponRiflePrometheus: 1
+    # WG-PORT(MissingProto): WeaponSniperRepeater: 1
+    NFWeaponShotgunDoubleBarreled: 2 # WG-PORT(IgnoredPrototypes): StarHorizon makes the vanilla one abstract; Frontier's replacement
+    # WG-PORT(MissingProto): WeaponShotgunJack: 1
+    NFWeaponEnergyRifleCarbine: 1 # WG-PORT(IgnoredPrototypes): StarHorizon makes the vanilla one abstract; Frontier's replacement
+    # WG-PORT(MissingProto): WeaponLaserPistolNF: 2
+    NFWeaponEnergyPistolDisabler: 2 # WG-PORT(IgnoredPrototypes): StarHorizon makes the vanilla one abstract; Frontier's replacement
+    ClothingOuterArmorBasic: 2
+    ClothingOuterArmorBasicSlim: 2
+    ClothingOuterArmorBulletproof: 1
+    # WG-PORT(MissingProto): ClothingOuterArmorBPVestLight: 2
+    # WG-PORT(MissingProto): ClothingOuterArmorBPVestMedium: 1
+    ClothingHeadHelmetBasic: 3
+    # WG-PORT(MissingProto): ClothingEyesBallisticGlassesGreen: 2
+    # WG-PORT(MissingProto): ClothingEyesBallisticGogglesGreen: 1
+    # WG-PORT(MissingProto): AmmoBox9x19mmFMJ: 3
+    # WG-PORT(MissingProto): AmmoBox45_ACPFMJ: 3
+    # WG-PORT(MissingProto): AmmoBox762x39mmFMJ: 2
+    # WG-PORT(MissingProto): AmmoBox556x45mmFMJ: 2
+    # WG-PORT(MissingProto): AmmoBox357_magnumFMJ: 2
+    # WG-PORT(MissingProto): AmmoBox762x54mmRFMJ: 2
+    # WG-PORT(MissingProto): Magazine556x45mmFMJ: 4
+    # WG-PORT(MissingProto): SpeedLoader357_magnumFMJ: 3
+    # WG-PORT(MissingProto): SpeedLoader556x45mmFMJ: 2
+    # WG-PORT(MissingProto): Magazine9x19mmSubMachineGunFMJ: 3
+    # WG-PORT(MissingProto): Magazine45_ACPSubMachineGunFMJ: 3
+    # WG-PORT(MissingProto): Magazine12_gaugeBuckshot: 2
+    # WG-PORT(MissingProto): Magazine4_gaugeBuckshot: 2
+    Binoculars: 2
+    ClothingBeltHolster: 2
+    ClothingBeltBandolier: 2
+    ClothingBackpackDuffelSecurity: 2
+    ClothingShoesBootsCombat: 3
+    ClothingHandsGlovesFingerless: 3
+    ClothingMaskGasMercenary: 1
+    ClothingUniformJumpsuitMercenary: 2
+    Zipties: 4
+    Handcuffs: 3
+    Flash: 2
+    Stunbaton: 1
+    RiotShield: 1
+    ClothingOuterVestWeb: 2
+    FlashlightSeclite: 3
+
+- type: vendingMachineInventory
+  id: WGTraderCuriosInventory
+  startingInventory:
+    Katana: 1
+    Claymore: 1
+    NFWeaponRifleMusket: 1 # WG-PORT(IgnoredPrototypes): StarHorizon makes the vanilla one abstract; Frontier's replacement
+    NFWeaponPistolFlintlock: 1 # WG-PORT(IgnoredPrototypes): StarHorizon makes the vanilla one abstract; Frontier's replacement
+    # WG-PORT(MissingProto): WeaponSniperCeremonial: 1
+    # WG-PORT(MissingProto): WeaponRifleLeeEnfield: 1
+    # WG-PORT(MissingProto): Magazine762x51mmFMJ: 1
+    ClothingHeadHatTophat: 1
+    ClothingNeckCloakHerald: 1
+    ViolinInstrument: 1
+    TrumpetInstrument: 1
+    ElectricGuitarInstrument: 1
+    CelloInstrument: 1
+    SaxophoneInstrument: 1
+    AccordionInstrument: 1
+    BanjoInstrument: 1
+    DrinkGoldenCup: 1
+    CigarGoldCase: 1
+    ClothingOuterHardsuitLuxury: 1
+    ClothingOuterHardsuitMaximPrototype: 1
+    PianoInstrumentFlatpack: 1
+    HarpInstrumentFlatpack: 1
+    NFWeaponEnergyPistolLaser: 1 # WG-PORT(IgnoredPrototypes): StarHorizon makes the vanilla one abstract; Frontier's replacement
+    ClothingOuterArmorGladiator: 1
+    ClothingOuterArmorKendoBogu: 1
+    ClothingOuterArmorBone: 1
+    ClothingHeadHelmetBone: 1
+    ClothingHeadHatPirate: 1
+    ClothingHeadHatFez: 1
+    ClothingHeadHatBowlerHat: 1
+    ClothingHeadHatWitch: 1
+    ClothingNeckCloakGoliathCloak: 1
+    ClothingNeckCloakMoth: 1
+    ClothingNeckCloakVoid: 1
+    ClothingEyesEyepatch: 1
+    ClothingEyesGlassesGar: 1
+    ClothingEyesGlassesGarGiga: 1
+    ClothingEyesGlassesGarOrange: 1
+    BagpipeInstrument: 1
+    OcarinaInstrument: 1
+    MusicBoxInstrument: 1
+    KalimbaInstrument: 1
+    FluteInstrument: 1
+    HarmonicaInstrument: 1
+    ClarinetInstrument: 1
+    EuphoniumInstrument: 1
+    FrenchHornInstrument: 1
+    PanFluteInstrument: 1
+    RecorderInstrument: 1
+    Rickenbacker4001Instrument: 1
+    ChurchOrganInstrumentFlatpack: 1
+    ContrabassInstrumentFlatpack: 1
+    DrinkChampagneBottleFull: 1
+    DrinkCognacBottleFull: 1
+    DrinkPremiumWhiskeyBottleFull: 1
+    DrinkPremiumRumBottleFull: 1
+    DrinkPremiumAbsintheBottleFull: 1
+    SmokingPipeFilledTobacco: 1
+    IngotGold1: 2
+    IngotSilver1: 2
+    MaterialDiamond1: 1
+    PlushieLizard: 1
+    PlushieCarp: 1
+    PlushieNar: 1
+    PlushieRatvar: 1
+    PlushieGhost: 1
+    PlushieMoth: 1
+    PlushieRouny: 1
+    PlushieSharkBlue: 1
+    PlushiePenguin: 1
+    PlushieHampter: 1
+    ToyNuke: 1
+    CrayonBox: 1
+    BookRandom: 2
+    ClothingNeckGoldmedal: 1
+    ClothingHandsGlovesColorWhite: 1
+    ClothingShoesBootsLaceup: 1
+    ClothingOuterCoatTrench: 1
+    ClothingOuterCoatBomber: 1
+    ClothingHeadHatBeret: 1
+
+- type: vendingMachineInventory
+  id: WGTraderMedicInventory
+  startingInventory:
+    MedicatedSuture: 3
+    RegenerativeMesh: 3
+    Brutepack: 4
+    Gauze: 4
+    Ointment: 4
+    Bloodpack: 3
+    Tourniquet: 4
+    # WG-PORT(MissingProto): WGWolfmedSplint: 3
+    # WG-PORT(MissingProto): WGWolfmedSuture: 4
+    # WG-PORT(MissingProto): WGWolfmedSkinGraft: 2
+    # WG-PORT(MissingProto): WGWolfmedAnalgesicPen: 3
+    # WG-PORT(MissingProto): WGWolfmedOpiatePen: 2
+    # WG-PORT(MissingProto): WGWolfmedStimPen: 2
+    # WG-PORT(MissingProto): WGWolfmedNaloxonePen: 2
+    # WG-PORT(MissingProto): WGWolfmedAnalgesicPillCanister: 2
+    # WG-PORT(MissingProto): WGWolfmedOsteogenPillCanister: 2
+    PillCanisterTricordrazine: 2
+    # WG-PORT(MissingProto): WGMedkitSyntheticFilled: 2
+    Cautery: 2
+    Hemostat: 2
+    # WG-PORT(MissingProto): Bonesetter: 2
+    BodyBagFolded: 2
+    Scalpel: 2
+    Retractor: 2
+    Saw: 1
+    Drill: 1
+    ClothingMaskSterile: 4
+    ClothingHandsGlovesLatex: 4
+    ClothingHandsGlovesNitrile: 2
+    BoxSterileMask: 1
+    BoxLatexGloves: 1
+    BoxSyringe: 1
+    BoxBodyBag: 1
+    BoxPillCanister: 1
+    BoxBottle: 1
+    RollerBedSpawnFolded: 1
+    CheapRollerBedSpawnFolded: 2
+    ClothingBeltMedicalFilled: 1
+    ClothingBeltMedical: 2
+    ClothingBackpackDuffelMedical: 2
+    EmergencyMedipen: 4
+    AntiPoisonMedipen: 2
+    BruteAutoInjector: 2
+    BurnAutoInjector: 2
+    RadAutoInjector: 1
+    PyraAutoInjector: 1
+    AirlossAutoInjector: 2
+    SpaceMedipen: 2
+    ClothingOuterEVASuitMedic: 1
+    ClothingUniformJumpsuitParamedic: 1
+
+# The medic's powered gear and flatpacks sit on a dearer entity than its consumables, so they stay above what the
+# station sells them for.
+- type: vendingMachineInventory
+  id: WGTraderMedicEquipmentInventory
+  startingInventory:
+    HandheldHealthAnalyzer: 2
+    Defibrillator: 1
+    ClothingEyesHudMedical: 1
+    HandheldCrewMonitor: 1
+    HypoMini: 1
+    # WG-PORT(MissingProto): WGWolfmedIvDripFlatpack: 1
+    # WG-PORT(MissingProto): WGWolfmedVentilatorFlatpack: 1
+    # WG-PORT(MissingProto): WGMachineAutodocFlatpack: 1
+    # WG-PORT(MissingProto): WGAutodocProgramDiskTransplant: 1
+    DefibrillatorCompact: 1
+    CryoPodFlatpack: 1
+    ChemMasterFlatpack: 1
+    ClothingOuterHardsuitMedical: 1
+    HandheldGPSBasic: 1
+    MedicalTechFabFlatpack: 1
+
+- type: vendingMachineInventory
+  id: WGTraderShipwrightInventory
+  startingInventory:
+    ThrusterFlatpack: 4
+    SmallThrusterFlatpack: 4
+    GyroscopeFlatpack: 2
+    SmallGyroscopeFlatpack: 2
+    ThrusterMachineCircuitboard: 3
+    SmallThrusterMachineCircuitboard: 3
+    GyroscopeMachineCircuitboard: 2
+    ShuttleConsoleCircuitboard: 2
+    RadarConsoleCircuitboard: 2
+    ComputerIFFFlatpack: 1
+    # WG-PORT(MissingProto): FTLDriveFlatpack: 1
+    PortableGeneratorPacmanFlatpack: 2
+    PortableGeneratorJrPacmanFlatpack: 2
+    PortableGeneratorSuperPacmanFlatpack: 1
+    SolarAssemblyFlatpack: 3
+    AirlockShuttleFlatpack: 3
+    AirlockGlassShuttleFlatpack: 2
+    # WG-PORT(MissingProto): GaslockFlatpack: 2
+    NFHolopadShipFlatpack: 1
+    SpaceHeaterFlatpack: 2
+    # WG-PORT(MissingProto): PowerCellRechargerFlatpack: 2
+    # WG-PORT(MissingProto): ShipRepairDevice: 1
+    # WG-PORT(MissingProto): ShipRepairDeviceAmmo: 2
+    # WG-PORT(MissingProto): FTLDrive25SFlatpack: 1
+    # WG-PORT(MissingProto): FTLDrive50Flatpack: 1
+    GasThermoMachineFreezerFlatpack: 1
+    # WG-PORT(MissingProto): GasThermoMachineHeaterFlatpack: 1
+    AutolatheFlatpack: 1
+    EngineeringTechFabFlatpack: 1
+    AirlockFlatpack: 3
+    AirlockGlassFlatpack: 2
+    # WG-PORT(MissingProto): AtmosDeviceFanDirectionalFlatpack: 3
+    CableApcStack: 4
+    CableMVStack: 3
+    CableHVStack: 3
+    SheetSteel: 5
+    SheetPlasteel: 3
+    SheetGlass: 4
+    SheetRGlass: 3
+    PartRodMetal: 4
+    SubstationMachineCircuitboard: 2
+    SMESMachineCircuitboard: 1
+    PortableGeneratorPacmanMachineCircuitboard: 2
+    PortableGeneratorSuperPacmanMachineCircuitboard: 1
+    ThermomachineFreezerMachineCircuitBoard: 1
+    CellRechargerCircuitboard: 2
+    AirAlarmElectronics: 3
+    DoorElectronics: 4
+    APCElectronics: 3
+    FireAlarmElectronics: 2
+    IntercomElectronics: 2
+    SolarControlComputerCircuitboard: 1
+    SolarTrackerElectronics: 2
+    ComputerIFFCircuitboard: 1
+    CrewMonitoringComputerCircuitboard: 1
+    PowerComputerCircuitboard: 1
+    WelderIndustrialAdvanced: 1
+    RCD: 1
+    RCDAmmo: 3
+    ClothingBeltUtilityEngineering: 1
+    Multitool: 3
+    NetworkConfigurator: 2
+    trayScanner: 2
+    SheetPlasma: 3
+    SheetUranium: 2
+    ClothingOuterHardsuitEngineering: 1
+    ClothingOuterEVASuitEngineer: 2
+    ClothingShoesBootsMag: 2
+    # WG-PORT(MissingProto): GeneratorRTGDamagedFlatpack: 1
+
+- type: vendingMachineInventory
+  id: WGTraderFenceInventory
+  startingInventory:
+    NFWeaponShotgunSawn: 2 # WG-PORT(IgnoredPrototypes): StarHorizon makes the vanilla one abstract; Frontier's replacement
+    NFWeaponShotgunDoubleBarreled: 2 # WG-PORT(IgnoredPrototypes): StarHorizon makes the vanilla one abstract; Frontier's replacement
+    # WG-PORT(MissingProto): WeaponPistolMk32: 2
+    # WG-PORT(MissingProto): WeaponPistolPollock: 2
+    # WG-PORT(MissingProto): WeaponSubMachineGunMalandro: 1
+    NFWeaponSubMachineGunC20r: 1 # WG-PORT(IgnoredPrototypes): StarHorizon makes the vanilla one abstract; Frontier's replacement
+    NFWeaponRifleAssaultSm: 1 # WG-PORT(IgnoredPrototypes): StarHorizon makes the vanilla one abstract; Frontier's replacement
+    # WG-PORT(MissingProto): WeaponRifleM90: 1
+    # WG-PORT(MissingProto): Magazine9x19mmPistolFMJ: 4
+    # WG-PORT(MissingProto): Magazine9x19mmSubMachineGunFMJ: 3
+    # WG-PORT(MissingProto): Magazine762x39mmFMJ: 3
+    # WG-PORT(MissingProto): Magazine762x51mmFMJ: 3
+    # WG-PORT(MissingProto): AmmoBox12_gaugeBuckshot: 3
+    # WG-PORT(MissingProto): AmmoBox12_gaugeSlug: 3
+    ClothingOuterCoatPirate: 2
+    ClothingHeadHatPirateTricord: 2
+    ClothingOuterHardsuitPirateEVA: 1
+    Cutlass: 2
+    ClothingBeltBandolier: 2
+    ClothingMaskNeckGaiter: 3
+    Zipties: 5
+    Handcuffs: 4
+    ClothingEyesGlassesThermal: 2
+    # WG-PORT(MissingProto): HoverbikePirateFlatpack: 1
+    DrinkRumBottleFull: 4
+    NFWeaponPistolCobra: 1 # WG-PORT(IgnoredPrototypes): StarHorizon makes the vanilla one abstract; Frontier's replacement
+    NFWeaponShotgunBulldog: 1 # WG-PORT(IgnoredPrototypes): StarHorizon makes the vanilla one abstract; Frontier's replacement
+    NFWeaponShotgunImprovised: 2 # WG-PORT(IgnoredPrototypes): StarHorizon makes the vanilla one abstract; Frontier's replacement
+    # WG-PORT(MissingProto): WeaponSubMachineGunAK220: 1
+    # WG-PORT(MissingProto): WeaponRifleAK410: 1
+    NFWeaponRevolverRitland45: 1 # WG-PORT(IgnoredPrototypes): StarHorizon makes the vanilla one abstract; Frontier's replacement
+    # WG-PORT(MissingProto): WeaponRifleJackdaw: 1
+    # WG-PORT(MissingProto): WeaponBrassKnuckles: 2
+    Stunprod: 1
+    # WG-PORT(MissingProto): ClothingOuterArmorMakeshiftVestLight: 2
+    # WG-PORT(MissingProto): ClothingOuterArmorMakeshiftVestHeavy: 1
+    ClothingOuterArmorPunkRandomized: 1
+    ClothingBeltPunkRandomizedFilled: 1
+    ClothingMaskBandBlack: 3
+    ClothingMaskBandSkull: 2
+    ClothingEyesEyepatch: 2
+    ClothingEyesGlassesCheapSunglasses: 2
+    ClothingHeadBandSkull: 2
+    Crowbar: 3
+    Multitool: 2
+    Wirecutter: 3
+    Screwdriver: 3
+    DrinkVodkaBottleFull: 3
+    DrinkWhiskeyBottleFull: 3
+    DrinkBeerBottleFull: 4
+    # WG-PORT(MissingProto): AmmoBox9x19mmFMJ: 3
+    # WG-PORT(MissingProto): AmmoBox45_ACPFMJ: 2
+    # WG-PORT(MissingProto): AmmoBox762x39mmFMJ: 2
+    # WG-PORT(MissingProto): AmmoBox357_magnumFMJ: 2
+    # WG-PORT(MissingProto): AmmoBox12_gaugeOOBuckshot: 2
+    # WG-PORT(MissingProto): Magazine12_gaugeBuckshot: 2
+    # WG-PORT(MissingProto): SpeedLoader357_magnumFMJ: 2
+    # WG-PORT(MissingProto): Magazine762x54mmRFMJ: 2
+    IngotGold1: 2
+    IngotSilver1: 2
+    MaterialDiamond1: 1
+    ClothingHandsGlovesColorBlack: 3
+    ClothingHandsGlovesFingerless: 3
+    ClothingShoesBootsJack: 2
+    ClothingOuterCoatJensen: 1
+    ClothingUniformJumpsuitPirate: 2
+    ClothingHeadBandRed: 2
+    FlashlightSeclite: 2
+    Binoculars: 1
+    Lighter: 3
+
+- type: entity
+  id: WGTraderStockGeneral
+  parent: VendingMachineAmmo
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: VendingMachine
+    pack: WGTraderGeneralInventory
+    # WG-PORT(CreditReceiver): requiresCash: true (Mono cash-only vending; StarHorizon vends from the bank)
+  - type: MarketModifier
+    mod: 10
+
+- type: entity
+  id: WGTraderStockSurplus
+  parent: VendingMachineAmmo
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: VendingMachine
+    pack: WGTraderSurplusInventory
+    # WG-PORT(CreditReceiver): requiresCash: true (Mono cash-only vending; StarHorizon vends from the bank)
+  - type: MarketModifier
+    mod: 10
+
+# Half the station's markup: the antiques are priced to sell, and still above what a pallet pays for them.
+- type: entity
+  id: WGTraderStockCurios
+  parent: VendingMachineAmmo
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: VendingMachine
+    pack: WGTraderCuriosInventory
+    # WG-PORT(CreditReceiver): requiresCash: true (Mono cash-only vending; StarHorizon vends from the bank)
+  - type: MarketModifier
+    mod: 5
+
+- type: entity
+  id: WGTraderStockMedic
+  parent: VendingMachineAmmo
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: VendingMachine
+    pack: WGTraderMedicInventory
+    # WG-PORT(CreditReceiver): requiresCash: true (Mono cash-only vending; StarHorizon vends from the bank)
+  - type: MarketModifier
+    mod: 3
+
+- type: entity
+  id: WGTraderStockMedicEquipment
+  parent: VendingMachineAmmo
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: VendingMachine
+    pack: WGTraderMedicEquipmentInventory
+    # WG-PORT(CreditReceiver): requiresCash: true (Mono cash-only vending; StarHorizon vends from the bank)
+  - type: MarketModifier
+    mod: 10
+
+- type: entity
+  id: WGTraderStockShipwright
+  parent: VendingMachineAmmo
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: VendingMachine
+    pack: WGTraderShipwrightInventory
+    # WG-PORT(CreditReceiver): requiresCash: true (Mono cash-only vending; StarHorizon vends from the bank)
+  - type: MarketModifier
+    mod: 15
+
+- type: entity
+  id: WGTraderStockFence
+  parent: VendingMachineAmmo
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: VendingMachine
+    pack: WGTraderFenceInventory
+    # WG-PORT(CreditReceiver): requiresCash: true (Mono cash-only vending; StarHorizon vends from the bank)
+  - type: MarketModifier
+    mod: 10
+
+- type: traderDialogue
+  id: WGTraderSurplusDialogue
+  greeting: trader-surplus-greeting
+  farewell: trader-surplus-farewell
+  options:
+  - prompt: trader-wanderer-prompt-shop
+    response: trader-surplus-response-shop
+    action: OpenShop
+  - prompt: trader-wanderer-prompt-who
+    response: trader-surplus-response-who
+    action: None
+
+- type: traderDialogue
+  id: WGTraderCuriosDialogue
+  greeting: trader-curios-greeting
+  farewell: trader-curios-farewell
+  options:
+  - prompt: trader-wanderer-prompt-shop
+    response: trader-curios-response-shop
+    action: OpenShop
+  - prompt: trader-wanderer-prompt-who
+    response: trader-curios-response-who
+    action: None
+
+- type: traderDialogue
+  id: WGTraderMedicDialogue
+  greeting: trader-medic-greeting
+  farewell: trader-medic-farewell
+  options:
+  - prompt: trader-wanderer-prompt-shop
+    response: trader-medic-response-shop
+    action: OpenShop
+  - prompt: trader-wanderer-prompt-who
+    response: trader-medic-response-who
+    action: None
+
+- type: traderDialogue
+  id: WGTraderShipwrightDialogue
+  greeting: trader-shipwright-greeting
+  farewell: trader-shipwright-farewell
+  options:
+  - prompt: trader-wanderer-prompt-shop
+    response: trader-shipwright-response-shop
+    action: OpenShop
+  - prompt: trader-wanderer-prompt-who
+    response: trader-shipwright-response-who
+    action: None
+
+- type: traderDialogue
+  id: WGTraderFenceDialogue
+  greeting: trader-fence-greeting
+  farewell: trader-fence-farewell
+  options:
+  - prompt: trader-wanderer-prompt-shop
+    response: trader-fence-response-shop
+    action: OpenShop
+  - prompt: trader-wanderer-prompt-who
+    response: trader-fence-response-who
+    action: None
+
+- type: entity
+  id: WGTraderSurplus
+  parent: WGTraderWanderer
+  name: surplus dealer
+  description: Sells what armies no longer want, to anyone who does.
+  suffix: Trader, Military Surplus
+  components:
+  - type: Trader
+    dialogue: WGTraderSurplusDialogue
+    killable: true
+  - type: TraderShop
+    vendors:
+    - WGTraderStockSurplus
+    priceMultiplier: 0.85
+    randomStock: 16
+    stockMin: 1
+    stockMax: 3
+    lootItems: 5
+
+- type: entity
+  id: WGTraderCurios
+  parent: WGTraderWanderer
+  name: curio dealer
+  description: Antiques, heirlooms and oddities, each with a story attached.
+  suffix: Trader, Curios
+  components:
+  - type: Trader
+    dialogue: WGTraderCuriosDialogue
+    killable: true
+  - type: TraderShop
+    vendors:
+    - WGTraderStockCurios
+    priceMultiplier: 1
+    randomStock: 16
+    stockMin: 1
+    stockMax: 1
+    lootItems: 3
+
+- type: entity
+  id: WGTraderMedic
+  parent: WGTraderWanderer
+  name: medical supplier
+  description: Clinic overstock, sold out of a hold.
+  suffix: Trader, Medical
+  components:
+  - type: Trader
+    dialogue: WGTraderMedicDialogue
+    killable: true
+  - type: TraderShop
+    vendors:
+    - WGTraderStockMedic
+    - WGTraderStockMedicEquipment
+    priceMultiplier: 0.9
+    randomStock: 16
+    stockMin: 1
+    stockMax: 3
+    lootItems: 4
+
+- type: entity
+  id: WGTraderShipwright
+  parent: WGTraderWanderer
+  name: shipwright
+  description: Thrusters, drives and hull fittings, hauled out to wherever the ships are.
+  suffix: Trader, Shipwright
+  components:
+  - type: Trader
+    dialogue: WGTraderShipwrightDialogue
+    killable: true
+  - type: TraderShop
+    vendors:
+    - WGTraderStockShipwright
+    priceMultiplier: 0.8
+    randomStock: 14
+    stockMin: 1
+    stockMax: 2
+    lootItems: 4
+
+- type: entity
+  id: WGTraderFence
+  parent: WGTraderWanderer
+  name: pirate fence
+  description: Moves goods nobody asks about, at prices nobody argues with.
+  suffix: Trader, Fence
+  components:
+  - type: Trader
+    dialogue: WGTraderFenceDialogue
+    killable: true
+  - type: TraderShop
+    vendors:
+    - WGTraderStockFence
+    priceMultiplier: 0.55
+    randomStock: 16
+    stockMin: 1
+    stockMax: 3
+    lootItems: 5
+
+# The exotic dealers travel together on one military hull under a mercenary escort. The armourer sells ship guns that
+# are otherwise only found fitted, the hardpoints they mount on and their ammunition; the systems broker sells shields, drives and the fittings a
+# shipyard won't. Both pick a few lines from a big pool each run, one of each gun or system.
+- type: vendingMachineInventory
+  id: WGTraderArmourerInventory
+  startingInventory:
+    WGFlatpackTurretDravon: 1
+    # WG-PORT(MonoShipGuns): WGFlatpackTurretFang: 1
+    # WG-PORT(MonoShipGuns): WGFlatpackTurretRAC30: 1
+    # WG-PORT(MonoShipGuns): WGFlatpackTurretLongbow: 1
+    # WG-PORT(MonoShipGuns): WGFlatpackTurretAk820: 1
+    WGFlatpackTurretBofors: 1
+    # WG-PORT(MonoShipGuns): WGFlatpackTurretHydra: 1
+    # WG-PORT(MonoShipGuns): WGFlatpackTurretEquinox: 1
+    WGFlatpackTurretTarnyx: 1
+    WGFlatpackTurretRubicon: 1
+    # WG-PORT(MonoShipGuns): WGFlatpackTurretAdder: 1
+    WGFlatpackTurretType54: 1
+    # WG-PORT(MonoShipGuns): WGFlatpackTurretCerberus: 1
+    # WG-PORT(MonoShipGuns): WGFlatpackTurretScylla: 1
+    WGFlatpackTurretDymere: 1
+    # WG-PORT(MonoShipGuns): WGFlatpackTurretPhalanx: 1
+    # WG-PORT(MonoShipGuns): WGFlatpackTurretApollo: 1
+    # WG-PORT(MonoShipGuns): WGFlatpackTurretPrometheus: 1
+    # WG-PORT(MonoShipGuns): WGFlatpackTurretFlare: 1
+    WGFlatpackTurretVespera: 1
+    WGFlatpackTurretVanyk: 1
+    WGFlatpackTurretTovek: 1
+    # WG-PORT(MonoShipGuns): WGFlatpackTurretPaladin: 1
+    WGShipHarpoonTurretFlatpack: 1
+    # WG-PORT(MissingProto): WeaponTurretPinholeFlatpack: 1
+    # WG-PORT(MissingProto): WeaponTurretShardFlatpack: 1
+    # WG-PORT(MissingProto): M381Flatpack: 1
+    # WG-PORT(MissingProto): Type35Flatpack: 1
+    # WG-PORT(MissingProto): AK570Flatpack: 1
+    # WG-PORT(MissingProto): L58Flatpack: 1
+    # WG-PORT(MonoShipGuns): WGFlatpackHardpointBallisticSuperlight: 2
+    # WG-PORT(MonoShipGuns): WGFlatpackHardpointBallisticLight: 2
+    # WG-PORT(MonoShipGuns): WGFlatpackHardpointBallisticMedium: 2
+    # WG-PORT(MonoShipGuns): WGFlatpackHardpointBallisticHeavy: 2
+    # WG-PORT(MonoShipGuns): WGFlatpackHardpointBallisticSuperheavy: 2
+    # WG-PORT(MonoShipGuns): WGFlatpackHardpointEnergySuperlight: 2
+    # WG-PORT(MonoShipGuns): WGFlatpackHardpointEnergyLight: 2
+    # WG-PORT(MonoShipGuns): WGFlatpackHardpointEnergyMedium: 2
+    # WG-PORT(MonoShipGuns): WGFlatpackHardpointEnergyHeavy: 2
+    # WG-PORT(MonoShipGuns): WGFlatpackHardpointEnergySuperheavy: 2
+    # WG-PORT(MonoShipGuns): WGFlatpackHardpointMissileSuperlight: 2
+    # WG-PORT(MonoShipGuns): WGFlatpackHardpointMissileLight: 2
+    # WG-PORT(MonoShipGuns): WGFlatpackHardpointMissileMedium: 2
+    # WG-PORT(MonoShipGuns): WGFlatpackHardpointMissileHeavy: 2
+    # WG-PORT(MonoShipGuns): WGFlatpackHardpointMissileSuperheavy: 2
+    # WG-PORT(MissingProto): Magazine20mm: 2
+    # WG-PORT(MissingProto): Magazine20mmAS: 2
+    # WG-PORT(MissingProto): Magazine30mm: 2
+    # WG-PORT(MissingProto): Magazine30mmHE: 2
+    # WG-PORT(MissingProto): Magazine35mm: 2
+    # WG-PORT(MissingProto): Magazine35mmHE: 2
+    # WG-PORT(MissingProto): Magazine57mmHE: 2
+    # WG-PORT(MissingProto): Magazine57mmSmart: 2
+    # WG-PORT(MissingProto): Magazine57mmSACLOS: 2
+    # WG-PORT(MissingProto): 90mmMagazineHE: 2
+    # WG-PORT(MissingProto): 90mmMagazineAP: 2
+    # WG-PORT(MissingProto): 90mmMagazineFlak: 2
+    # WG-PORT(MissingProto): 90mmMagazineMinelayer: 2
+    # WG-PORT(MissingProto): Magazine140mm: 2
+    # WG-PORT(MissingProto): Magazine140mmSACLOS: 2
+    # WG-PORT(MissingProto): Box220mmAPHE: 2
+    # WG-PORT(MissingProto): Box220mmHECluster: 2
+    # WG-PORT(MissingProto): Box220mmSmartCluster: 2
+    # WG-PORT(MissingProto): Box255mmAPHE: 2
+    # WG-PORT(MissingProto): Box255mmEMP: 2
+    # WG-PORT(MissingProto): Box255mmMine: 2
+    # WG-PORT(MissingProto): VanykMagazine: 2
+    # WG-PORT(MissingProto): MissileMagazine50mmHE: 2
+    # WG-PORT(MissingProto): TovekCartridge: 2
+    # WG-PORT(MissingProto): PaladinMagazine: 2
+    # WG-PORT(MissingProto): PaladinMagazineEMPHE: 2
+    # WG-PORT(MissingProto): PaladinMagazineHV: 2
+    Asm220TorpedoHE: 2
+    # WG-PORT(MissingProto): Asm220TorpedoHESACLOS: 2
+    CharonSlugAmmo: 2
+    # WG-PORT(MissingProto): CharonApheSlugAmmo: 2
+    # WG-PORT(MissingProto): CharonEmpSlugAmmo: 2
+    # WG-PORT(MissingProto): R300ShellHE: 2
+
+- type: vendingMachineInventory
+  id: WGTraderSystemsBrokerInventory
+  startingInventory:
+    # WG-PORT(MissingProto): WGFlatpackShieldDeflectorBroker: 1
+    WGFlatpackShieldSentinel: 1
+    WGFlatpackShieldAegis: 1
+    # WG-PORT(MonoShipGuns): WGFlatpackShieldTitan: 1
+    WGFlatpackGravityGeneratorMini: 1
+    WGFlatpackThrusterLarge: 1
+    # WG-PORT(MonoShipGuns): WGFlatpackThrusterLargeT2: 1
+    # WG-PORT(MonoShipGuns): WGFlatpackThrusterT2: 1
+    # WG-PORT(MonoShipGuns): WGFlatpackThrusterStealth: 1
+    # WG-PORT(MonoShipGuns): WGFlatpackThrusterNavy: 1
+    WGFlatpackGyroscopeNavy: 1
+    WGFlatpackSalvageMagnet: 1
+    WGFlatpackTractorBeam: 1
+    WGFlatpackTractorBeamSmall: 1
+    # WG-PORT(MissingProto): FTLDrive50Flatpack: 1
+    # WG-PORT(MissingProto): FTLDrive25SFlatpack: 1
+    AmeControllerUnanchoredFlatpack: 1
+    GeneratorRTGFlatpack: 1
+    # WG-PORT(MissingProto): TegCenterFlatpack: 1
+    # WG-PORT(MissingProto): TegCirculatorFlatpack: 2
+    # WG-PORT(MissingProto): SalvageRadarFlatpack: 1
+    # WG-PORT(MissingProto): MachineShieldMS100Circuitboard: 1
+    # WG-PORT(MissingProto): MachineShieldMS250Circuitboard: 1
+    # WG-PORT(MissingProto): MachineShieldMS500Circuitboard: 1
+    MiniGravityGeneratorCircuitboard: 1
+    SalvageMagnetMachineCircuitboard: 1
+    ThrusterSecurityMachineCircuitboard: 2
+    GyroscopeSecurityMachineCircuitboard: 2
+    WGTractorBeamComputerCircuitboard: 1
+    ComputerIFFFlatpack: 1
+    # WG-PORT(MissingProto): ShipRepairDevice: 1
+    # WG-PORT(MissingProto): ShipRepairDeviceAmmo: 3
+
+- type: entity
+  id: WGTraderStockArmourer
+  parent: VendingMachineAmmo
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: VendingMachine
+    pack: WGTraderArmourerInventory
+    # WG-PORT(CreditReceiver): requiresCash: true (Mono cash-only vending; StarHorizon vends from the bank)
+  - type: MarketModifier
+    mod: 1.5
+
+- type: entity
+  id: WGTraderStockSystemsBroker
+  parent: VendingMachineAmmo
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: VendingMachine
+    pack: WGTraderSystemsBrokerInventory
+    # WG-PORT(CreditReceiver): requiresCash: true (Mono cash-only vending; StarHorizon vends from the bank)
+  - type: MarketModifier
+    mod: 1.5
+
+- type: traderDialogue
+  id: WGTraderArmourerDialogue
+  greeting: trader-armourer-greeting
+  farewell: trader-armourer-farewell
+  options:
+  - prompt: trader-wanderer-prompt-shop
+    response: trader-armourer-response-shop
+    action: OpenShop
+  - prompt: trader-wanderer-prompt-who
+    response: trader-armourer-response-who
+    action: None
+
+- type: traderDialogue
+  id: WGTraderSystemsBrokerDialogue
+  greeting: trader-systems-greeting
+  farewell: trader-systems-farewell
+  options:
+  - prompt: trader-wanderer-prompt-shop
+    response: trader-systems-response-shop
+    action: OpenShop
+  - prompt: trader-wanderer-prompt-who
+    response: trader-systems-response-who
+    action: None
+
+- type: entity
+  id: WGTraderArmourer
+  parent: WGTraderWanderer
+  name: armourer
+  description: Ship guns that never reach a shipyard catalogue, the hardpoints to mount them on and the rounds to feed them.
+  suffix: Trader, Armourer
+  components:
+  - type: Trader
+    dialogue: WGTraderArmourerDialogue
+    killable: true
+  - type: TraderShop
+    vendors:
+    - WGTraderStockArmourer
+    priceMultiplier: 1.0
+    randomStock: 14
+    stockMin: 1
+    stockMax: 2
+    lootItems: 3
+
+- type: entity
+  id: WGTraderSystemsBroker
+  parent: WGTraderWanderer
+  name: systems broker
+  description: Shield generators, drives and fittings from yards that don't sell to the public.
+  suffix: Trader, Systems broker
+  components:
+  - type: Trader
+    dialogue: WGTraderSystemsBrokerDialogue
+    killable: true
+  - type: TraderShop
+    vendors:
+    - WGTraderStockSystemsBroker
+    priceMultiplier: 1.0
+    randomStock: 10
+    stockMin: 1
+    stockMax: 1
+    lootItems: 3

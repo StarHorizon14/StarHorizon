@@ -262,6 +262,13 @@ namespace Content.Shared.VendingMachines
         [DataField]
         public uint Amount;
 
+        // WOLFGATE(Shipyard) START: a parameterless constructor, so a live machine's stock can be read back with its grid
+        public VendingMachineInventoryEntry()
+        {
+            ID = string.Empty;
+        }
+        // WOLFGATE END
+
         public VendingMachineInventoryEntry(InventoryType type, string id, uint amount)
         {
             Type = type;

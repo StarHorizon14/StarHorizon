@@ -3,6 +3,9 @@
   name: reinforced uranium window
   parent: WindowRCDResistant
   components:
+  - type: ShipRepairable # WOLFGATE(ShipRepair): repairable by crew and the Mono repair tool
+    repairTime: 6
+    repairCost: 6
   - type: Sprite
     drawdepth: WallTops
     sprite: _NF/Structures/Windows/reinforced_uranium_window.rsi # Frontier
@@ -68,6 +71,9 @@
     snap:
     - Window
   components:
+  - type: ShipRepairable # WOLFGATE(ShipRepair): repairable by crew and the Mono repair tool
+    repairTime: 4
+    repairCost: 4
   - type: Sprite
     sprite: Structures/Windows/directional.rsi
     state: uranium_reinforced_window

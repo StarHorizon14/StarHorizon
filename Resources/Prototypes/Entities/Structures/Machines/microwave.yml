@@ -4,6 +4,9 @@
   name: microwave
   description: It's magic.
   components:
+  - type: ShipRepairable # WOLFGATE(ShipRepair): repairable by crew and the Mono repair tool
+    repairTime: 2
+    repairCost: 3
   - type: Microwave
     capacity: 10
     canMicrowaveIdsSafely: false # Frontier: true<false

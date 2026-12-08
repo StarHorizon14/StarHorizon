@@ -1,0 +1,37 @@
+# WG-PORT(ShipMaps): Wolfgate ship maps are not ported; these vessels would point to missing maps.
+# The whole file is commented out; remove the leading "# " to restore it.
+# # Supercapital hulls for the encounter system and the admin vessel spawner; never sold at a shipyard.
+# - type: vessel
+#   id: WGChengdu
+#   parent: BaseVesselIFFDisabled
+#   name: TSFN Chengdu
+#   description: The Federation's heaviest hull, with enough main batteries to crack a planet. Not for sale; admins and encounters only.
+#   price: 3000000
+#   purchasable: false
+#   category: Large
+#   group: Security
+#   access: Tsfmc
+#   shuttlePath: /SharedMaps/_WG/Encounters/chengdu.yml
+#   guidebookPage: null
+#   class:
+#   - Capital
+#   - Brawler
+#   engine:
+#   - AME
+
+# - type: vessel
+#   id: WGJupiter
+#   parent: BaseVesselIFFDisabled
+#   name: PDV Jupiter
+#   description: The Dynasty's crewed Hyperwar carrier-flagship, the largest hull the Vanguard fields. Not for sale; admins and encounters only.
+#   price: 3500000
+#   purchasable: false
+#   category: Large
+#   group: BlackMarket
+#   shuttlePath: /SharedMaps/_WG/Encounters/jupiter.yml
+#   guidebookPage: null
+#   class:
+#   - Capital
+#   - Carrier
+#   engine:
+#   - AME

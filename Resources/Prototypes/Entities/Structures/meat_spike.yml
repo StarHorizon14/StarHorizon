@@ -4,6 +4,9 @@
   name: meat spike
   description: A spike for collecting meat from animals.
   components:
+  - type: ShipRepairable # WOLFGATE(ShipRepair): repairable by crew and the Mono repair tool
+    repairTime: 5
+    repairCost: 8
   - type: InteractionOutline
   - type: Sprite
     # temp to make clickmask work

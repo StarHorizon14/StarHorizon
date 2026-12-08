@@ -704,6 +704,15 @@ namespace Content.Shared.Interaction
                 return ev.InRange;
             }
 
+            // WOLFGATE(Traders) START: let the target extend the reach range (e.g. traders trading across a table)
+            if (range > 0f)
+            {
+                var bonusEv = new Content.Shared._WG.Traders.InteractionRangeBonusEvent(origin, other);
+                RaiseLocalEvent(other.Owner, ref bonusEv);
+                range += bonusEv.Bonus;
+            }
+            // WOLFGATE END
+
             return InRangeUnobstructed(origin,
                 other,
                 other.Comp.Coordinates,

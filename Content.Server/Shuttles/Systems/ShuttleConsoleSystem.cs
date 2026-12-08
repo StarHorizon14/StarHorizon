@@ -189,6 +189,10 @@ public sealed partial class ShuttleConsoleSystem : SharedShuttleConsoleSystem
 
     private bool TryPilot(EntityUid user, EntityUid uid)
     {
+        // WOLFGATE(ShipCommand): a helm kept for officers refuses anyone else.
+        if (!WgOfficersAllowPilot(user, uid))
+            return false;
+
         if (!_tags.HasTag(user, CanPilotTag) ||
             !TryComp<ShuttleConsoleComponent>(uid, out var component) ||
             !this.IsPowered(uid, EntityManager) ||
@@ -267,7 +271,8 @@ public sealed partial class ShuttleConsoleSystem : SharedShuttleConsoleSystem
                 Color = comp.RadarColor,
                 HighlightedColor = comp.HighlightedRadarColor,
                 RadarColor = comp.RadarColor,
-                HighlightedRadarColor = comp.HighlightedRadarColor
+                HighlightedRadarColor = comp.HighlightedRadarColor,
+                WgClampedBy = WgClampedBy((uid, comp)), // WOLFGATE(Encounters): docking screens show clamped ports.
             };
 
             gridDocks.Add(state);
@@ -331,6 +336,7 @@ public sealed partial class ShuttleConsoleSystem : SharedShuttleConsoleSystem
             _ui.SetUiState(consoleUid, ShuttleConsoleUiKey.Key, new ShuttleBoundUserInterfaceState(navState, mapState, dockState, consoleComp.Broken, fcConnected, fcControllables)
             {
                 TractorSources = GetTractorCaptureSources(shuttleGridUid), // WOLFGATE(TractorBeam)
+                Boarding = GetWgBoardingState(shuttleGridUid), // WOLFGATE(BoardingAction): hacks and disruption, for the helm banner.
             }); // Horizon + Lua
         }
     }

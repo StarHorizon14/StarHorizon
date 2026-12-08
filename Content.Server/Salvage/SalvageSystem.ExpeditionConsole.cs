@@ -104,6 +104,16 @@ public sealed partial class SalvageSystem
             return;
         }
 
+        // WOLFGATE(BoardingAction) START: a held ship can't leave on an expedition, and must hear so before one is generated.
+        if (HasComp<Content.Server._WG.BoardingAction.Components.WGFtlDisruptedComponent>(ourGrid))
+        {
+            PlayDenySound((uid, component));
+            _popupSystem.PopupEntity(Loc.GetString("wg-boarding-ftl-disrupted"), uid, PopupType.MediumCaution);
+            UpdateConsoles((station.Value, data));
+            return;
+        }
+        // WOLFGATE END
+
         // Run a proximity check (unless using a debug console)
         if (_salvage.ProximityCheck && !component.Debug)
         {

@@ -4,6 +4,9 @@
   description: "UH?! Sorry, all I can hear is WEE-OOO-WEE-OOO!"
   suffix: Always powered
   components:
+  - type: ShipRepairable # WOLFGATE(ShipRepair): repairable by crew and the Mono repair tool
+    repairTime: 1
+    repairCost: 2
   - type: AmbientSound
     volume: -15
     range: 2

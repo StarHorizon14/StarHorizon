@@ -38,6 +38,7 @@ public sealed partial class ShuttleConsoleWindow : FancyWindow,
         NavModeButton.OnPressed += NavPressed;
         MapModeButton.OnPressed += MapPressed;
         DockModeButton.OnPressed += DockPressed;
+        AccessModeButton.OnPressed += AccessPressed; // WOLFGATE(ShipAccess)
 
         // Modes are exclusive
         var group = new ButtonGroup();
@@ -45,6 +46,7 @@ public sealed partial class ShuttleConsoleWindow : FancyWindow,
         NavModeButton.Group = group;
         MapModeButton.Group = group;
         DockModeButton.Group = group;
+        AccessModeButton.Group = group; // WOLFGATE(ShipAccess)
 
         NavModeButton.Pressed = true;
         SetupMode(_mode);
@@ -107,6 +109,8 @@ public sealed partial class ShuttleConsoleWindow : FancyWindow,
         // End Lua
 
         NfInitialize(); // Frontier Initialization for the ShuttleConsoleWindow
+        WgAccessInitialize(); // WOLFGATE(ShipAccess)
+        WgHailInitialize(); // WOLFGATE(Hailing): hail button and banner
     }
 
     private void ClearModes(ShuttleConsoleMode mode)
@@ -115,6 +119,13 @@ public sealed partial class ShuttleConsoleWindow : FancyWindow,
         {
             NavContainer.Visible = false;
         }
+
+        // WOLFGATE(ShipAccess) START: access tab
+        if (mode != ShuttleConsoleMode.Access)
+        {
+            WgSetAccessMode(false);
+        }
+        // WOLFGATE END
 
         if (mode != ShuttleConsoleMode.Map)
         {
@@ -133,6 +144,13 @@ public sealed partial class ShuttleConsoleWindow : FancyWindow,
         SwitchMode(ShuttleConsoleMode.Nav);
     }
 
+    // WOLFGATE(ShipAccess) START: access tab
+    private void AccessPressed(BaseButton.ButtonEventArgs obj)
+    {
+        SwitchMode(ShuttleConsoleMode.Access);
+    }
+    // WOLFGATE END
+
     private void MapPressed(BaseButton.ButtonEventArgs obj)
     {
         SwitchMode(ShuttleConsoleMode.Map);
@@ -150,6 +168,11 @@ public sealed partial class ShuttleConsoleWindow : FancyWindow,
             case ShuttleConsoleMode.Nav:
                 NavContainer.Visible = true;
                 break;
+            // WOLFGATE(ShipAccess) START: access tab
+            case ShuttleConsoleMode.Access:
+                WgSetAccessMode(true);
+                break;
+            // WOLFGATE END
             case ShuttleConsoleMode.Map:
                 MapContainer.Visible = true;
                 MapContainer.Startup();
@@ -175,6 +198,7 @@ public sealed partial class ShuttleConsoleWindow : FancyWindow,
     public enum ShuttleConsoleMode : byte
     {
         Nav,
+        Access, // WOLFGATE(ShipAccess)
         Map,
         Dock,
     }
@@ -190,6 +214,9 @@ public sealed partial class ShuttleConsoleWindow : FancyWindow,
         MapContainer.SetConsole(owner);
 
         WgUpdateTractorCapture(cState.TractorSources); // WOLFGATE(TractorBeam)
+        WgUpdateBoarding(cState.Boarding); // WOLFGATE(BoardingAction): hacks and disruption
+        WgAccessUpdateState(coordinates?.EntityId, owner); // WOLFGATE(ShipAccess)
+        WgHailUpdateState(owner); // WOLFGATE(Hailing): point the banner and window at this console
         NavContainer.UpdateState(cState.NavState);
         NavContainer.UpdateWeapons(cState.FireControlConnected, cState.FireControllables); // Lua
         MapContainer.UpdateState(cState.MapState);

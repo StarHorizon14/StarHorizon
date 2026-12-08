@@ -1,0 +1,39 @@
+# WG-PORT(ShipMaps): Wolfgate ship maps are not ported; these vessels would point to missing maps.
+# The whole file is commented out; remove the leading "# " to restore it.
+# # Author info
+# # punishedbrungus (discord) Balls2zawall (github)
+# - type: vessel
+#   id: WGKetch
+#   parent: BaseVessel
+#   name: 'RVR Ketch'
+#   description: 'A traveling pharmacy now giving out doses of high explosives.'
+#   price: 92906 # appraised at 77422, 20% markup
+#   category: Medium # 352 tiles
+#   purchasable: false
+#   group: Custom
+#   shuttlePath: /SharedMaps/_WG/Shipyard/Shuttles/Reaver/ketch.yml
+#   guidebookPage: null
+#   class:
+#   - Fighter
+#   - Brawler
+#   engine:
+#   - APU
+#   - Uranium
+
+# - type: gameMap
+#   id: WGKetch
+#   mapName: 'RVR - Ketch'
+#   mapPath: /SharedMaps/_WG/Shipyard/Shuttles/Reaver/ketch.yml
+#   minPlayers: 0
+#   stations:
+#     WGKetch:
+#       stationProto: StandardFrontierVessel
+#       components:
+#       - type: StationNameSetup
+#         mapNameTemplate: 'Ketch RVR{1}'
+#         nameGenerator:
+#           !type:NanotrasenNameGenerator
+#           prefixCreator: '14'
+#       - type: StationJobs
+#         availableJobs:
+#           Contractor: [ 0, 0 ]

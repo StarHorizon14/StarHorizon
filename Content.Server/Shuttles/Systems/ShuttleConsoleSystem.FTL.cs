@@ -81,7 +81,7 @@ public sealed partial class ShuttleConsoleSystem
         var angle = args.Angle.Reduced();
         var targetCoordinates = new EntityCoordinates(targetXform.MapUid!.Value, _transform.GetWorldPosition(targetXform));
 
-        ConsoleFTL(ent, targetCoordinates, angle, targetXform.MapID);
+        ConsoleFTL(ent, targetCoordinates, angle, targetXform.MapID, args.Actor); // WOLFGATE(BoardingAction): the refusal goes to the sender
     }
 
     private void OnPositionFTLMessage(Entity<ShuttleConsoleComponent> entity, ref ShuttleConsoleFTLPositionMessage args)
@@ -96,7 +96,7 @@ public sealed partial class ShuttleConsoleSystem
 
         var targetCoordinates = new EntityCoordinates(mapUid, args.Coordinates.Position);
         var angle = args.Angle.Reduced();
-        ConsoleFTL(entity, targetCoordinates, angle, args.Coordinates.MapId);
+        ConsoleFTL(entity, targetCoordinates, angle, args.Coordinates.MapId, args.Actor); // WOLFGATE(BoardingAction): the refusal goes to the sender
     }
 
     private void GetBeacons(ref List<ShuttleBeaconObject>? beacons)
@@ -208,7 +208,7 @@ public sealed partial class ShuttleConsoleSystem
     /// <summary>
     /// Handles shuttle console FTLs.
     /// </summary>
-    private void ConsoleFTL(Entity<ShuttleConsoleComponent> ent, EntityCoordinates targetCoordinates, Angle targetAngle, MapId targetMap)
+    private void ConsoleFTL(Entity<ShuttleConsoleComponent> ent, EntityCoordinates targetCoordinates, Angle targetAngle, MapId targetMap, EntityUid wgActor) // WOLFGATE(BoardingAction): the refusal goes to the sender
     {
         var consoleUid = GetDroneConsole(ent.Owner);
 
@@ -221,6 +221,9 @@ public sealed partial class ShuttleConsoleSystem
             return;
 
         if (shuttleComp.Enabled == false)
+            return;
+
+        if (WgRefuseDisruptedFtl(shuttleUid.Value, ent.Owner, wgActor)) // WOLFGATE(BoardingAction): CanFTL's reason never reaches the pilot, so a held ship says why here.
             return;
 
         // Check shuttle can even FTL
@@ -246,7 +249,8 @@ public sealed partial class ShuttleConsoleSystem
             return;
 
         // Horizon: a normal FTL jump is refused while another big grid is right next to the shuttle.
-        if (_ftlCfg.GetCVar(NFCCVars.SalvageExpeditionProximityCheck) && HasMassiveGridNearby(shuttleUid.Value))
+        if (_ftlCfg.GetCVar(NFCCVars.SalvageExpeditionProximityCheck) && HasMassiveGridNearby(shuttleUid.Value)
+            && !_shuttle.WgIgnoresFtlProximity(shuttleUid.Value)) // WOLFGATE(ShipCommand): an unrestricted grid jumps with other ships close by
         {
             _popup.PopupEntity(Loc.GetString("shuttle-ftl-proximity"), ent, PopupType.MediumCaution);
             _audio.PlayPvs(FtlErrorSound, ent); // Horizon: same error sound the expedition console used

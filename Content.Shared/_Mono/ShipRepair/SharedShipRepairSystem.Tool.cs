@@ -1,0 +1,299 @@
+using Content.Shared._Mono.ShipRepair.Components;
+using Content.Shared._WG.ShipRepair; // WOLFGATE(ShipRepair)
+using Content.Shared.DoAfter;
+using Content.Shared.Interaction;
+using Content.Shared.Popups;
+using Robust.Shared.Map;
+using Robust.Shared.Map.Components;
+using System.Numerics;
+
+namespace Content.Shared._Mono.ShipRepair;
+
+public abstract partial class SharedShipRepairSystem : EntitySystem
+{
+    private List<DoAfterId> _toRemoveIds = new();
+
+    [Dependency] private WGHullSectionSystem _wgSections = default!; // WOLFGATE(ShipRepair): sections, rebuild guard, target pick.
+
+    private void InitTool()
+    {
+        SubscribeLocalEvent<ShipRepairToolComponent, AfterInteractEvent>(OnAfterInteract);
+        SubscribeLocalEvent<ShipRepairToolComponent, ShipRepairDoAfterEvent>(OnRepairDoAfter);
+    }
+
+    private void OnAfterInteract(Entity<ShipRepairToolComponent> ent, ref AfterInteractEvent args)
+    {
+        if (!args.CanReach)
+            return;
+
+        var ourXform = Transform(ent);
+        var clickPos = args.ClickLocation;
+        var clickWorld = _transform.ToWorldPosition(clickPos);
+        // WOLFGATE(ShipRepair) START: target the hull or section under the click, not planet ground; a section is reattached.
+        // The user's own grid came first, and on a planet that is the ground map.
+        /*
+        var grids = new List<Entity<MapGridComponent>>();
+        _map.FindGridsIntersecting(ourXform.MapID, Box2.CenteredAround(clickWorld, new Vector2(1.5f, 1.5f)), ref grids, false, false);
+        if (grids.Count == 0 && ourXform.GridUid == null)
+            return;
+
+        var targetGrid = ourXform.GridUid == null ? grids[0] : (ourXform.GridUid.Value, Comp<MapGridComponent>(ourXform.GridUid.Value));
+        */
+        if (_wgSections.PickTarget(ourXform, clickWorld) is not { } targetGrid)
+            return;
+
+        if (_wgSections.IsSection(targetGrid))
+        {
+            _wgSections.TryStartReattach(ent, args.User, targetGrid);
+            return;
+        }
+
+        // Entity search below compares grid-local positions.
+        clickPos = _transform.WithEntityId(clickPos, targetGrid);
+        // WOLFGATE END
+
+        if (TryComp<ShipRepairRestrictComponent>(targetGrid, out var restrict)
+            && _whitelist.IsWhitelistFail(restrict.ToolWhitelist, ent))
+        {
+            _popup.PopupClient(Loc.GetString("ship-repair-tool-fail-whitelist"), ent, args.User, PopupType.MediumCaution);
+            return;
+        }
+
+        if (!TryComp<ShipRepairDataComponent>(targetGrid, out var repairData))
+        {
+            _popup.PopupClient(Loc.GetString("ship-repair-tool-no-data"), ent, args.User, PopupType.MediumCaution);
+            return;
+        }
+
+        var gridIndices = _map.CoordinatesToTile(targetGrid, targetGrid.Comp, clickPos);
+
+        if (!TryGetChunk(repairData, gridIndices, out var chunk))
+            return;
+
+        // first try repair tile if we can
+        if (ent.Comp.EnableTileRepair)
+        {
+            var relativeIndices = GetRelativeIndices(gridIndices, repairData.ChunkSize);
+            var index = relativeIndices.X + relativeIndices.Y * repairData.ChunkSize;
+
+            var storedTile = chunk.Tiles[index];
+            var currentTile = _map.GetTileRef(targetGrid, targetGrid.Comp, gridIndices).Tile;
+
+            if (storedTile != currentTile.TypeId)
+            {
+                // WOLFGATE(ShipRepair): never rebuild under another grid, where a detached section belongs, or apart from the hull.
+                if (!_wgSections.CanRebuildTileAt(ent, args.User, targetGrid, gridIndices))
+                    return;
+
+                StartRepair(ent, args.User, targetGrid, gridIndices, ent.Comp.TileRepairTime * ent.Comp.RepairTimeMultiplier, ent.Comp.TileRepairCost);
+                return; // do not attempt anything else
+            }
+        }
+
+        var alreadyExists = false;
+        var notEnoughCharges = false;
+        var mostCharges = 0;
+        // try entity repair if we haven't done tile repair
+        if (ent.Comp.EnableEntityRepair)
+        {
+            foreach (var (id, spec) in chunk.Entities)
+            {
+                // just fail the repair if it doesn't have the comp
+                if (!_proto.TryIndex(repairData.EntityPalette[spec.ProtoIndex], out var entProto)
+                    || !entProto.TryGetComponent<ShipRepairableComponent>(out var repairable, Factory)
+                    || entProto.TryGetComponent<ShipRepairableRestrictComponent>(out var entRestrict, Factory)
+                        && _whitelist.IsWhitelistFail(entRestrict.ToolWhitelist, ent)
+                )
+                    continue;
+
+                var delay = repairable.RepairTime * ent.Comp.RepairTimeMultiplier;
+                var cost = repairable.RepairCost;
+
+                // only consider it if it's close enough
+                if ((spec.LocalPosition - clickPos.Position).Length() > ent.Comp.EntitySearchRadius)
+                    continue;
+
+                var needsRepair = true;
+                var origUid = spec.OriginalEntity == null ? (EntityUid?)null : GetEntity(spec.OriginalEntity.Value);
+                if (origUid != null && !TerminatingOrDeleted(origUid))
+                {
+                    var ev = new ShipRepairReinstateQueryEvent(true);
+                    RaiseLocalEvent(origUid.Value, ref ev);
+
+                    if (!ev.Handled)
+                    {
+                        // if it's still on a grid, don't repair, else delete it
+                        // WOLFGATE(ShipRepair) START: an original that is debris of this hull does not stop the rebuild.
+                        // A hull that broke up left its walls on the severed sections, or on the planet it struck. It
+                        // is taken away when its replacement is built, in OnRepairDoAfter. On any other grid the
+                        // original still exists, as upstream has it: carried off to another ship, it is not built again.
+                        var origXform = Transform(origUid.Value);
+                        if (origXform.GridUid != null && !_wgSections.IsDebrisOf(origXform.GridUid, targetGrid.Owner))
+                        {
+                            alreadyExists = true;
+                            continue;
+                        }
+                        else if (origXform.GridUid == null && _net.IsServer)
+                        {
+                            QueueDel(origUid); // Big PVS does not want us to predict this
+                        }
+                        // WOLFGATE END
+                    }
+                    needsRepair = ev.Repairable;
+                }
+
+                // try repair another if we're already trying to repair this entity
+                if (TryComp<DoAfterComponent>(args.User, out var doAfterComp))
+                {
+                    var hasIdentical = false;
+                    _toRemoveIds.Clear();
+                    foreach (var doAfterId in ent.Comp.DoAfters)
+                    {
+                        if (!doAfterComp.DoAfters.TryGetValue(doAfterId.Index, out var doAfter)
+                            || doAfter.Args.Event is not ShipRepairDoAfterEvent repairEv)
+                        {
+                            _toRemoveIds.Add(doAfterId);
+                            continue;
+                        }
+
+                        if (repairEv.TargetGridIndices == gridIndices && repairEv.RepairId == id)
+                        {
+                            hasIdentical = true;
+                            break;
+                        }
+                    }
+                    foreach (var remove in _toRemoveIds)
+                        ent.Comp.DoAfters.Remove(remove);
+
+                    if (hasIdentical)
+                        continue;
+                }
+
+                var enough = !_charges.HasInsufficientCharges(ent, cost);
+                notEnoughCharges |= !enough;
+                if (needsRepair && enough)
+                {
+                    // WOLFGATE(ShipRepair): never rebuild under another grid, where a detached section belongs, or onto something anchored there since.
+                    if (!_wgSections.CanRebuildEntityAt(ent, args.User, targetGrid, repairData.EntityPalette[spec.ProtoIndex], _wgSections.TileOf(targetGrid, spec.LocalPosition), repairData, chunk))
+                        return;
+
+                    StartRepair(ent, args.User, targetGrid, gridIndices, delay, cost, id);
+                    return;
+                }
+
+                if (cost > mostCharges)
+                    mostCharges = cost;
+            }
+        }
+        if (notEnoughCharges)
+            _popup.PopupClient(Loc.GetString("ship-repair-tool-insufficient-ammo", ("cost", mostCharges)), ent, args.User);
+        else if (alreadyExists && _net.IsServer && ent.Comp.CheckPreExistingEntities) // else we show it once or twice depending on whether it's in PVS
+            _popup.PopupEntity(Loc.GetString("ship-repair-tool-entity-exists"), ent, args.User, PopupType.SmallCaution);
+    }
+
+    private void StartRepair(Entity<ShipRepairToolComponent> tool, EntityUid user, Entity<MapGridComponent> grid, Vector2i tileIndices, float delay, int cost, int? repairId = null)
+    {
+        var ev = new ShipRepairDoAfterEvent
+        {
+            TargetGridIndices = tileIndices,
+            RepairId = repairId,
+            Cost = cost,
+            TargetGrid = grid
+        };
+
+        var args = new DoAfterArgs(EntityManager, user, delay, ev, tool)
+        {
+            BreakOnMove = true,
+            BreakOnDamage = true,
+            MovementThreshold = 0.5f,
+            // only block if we're trying the exact same
+            DuplicateCondition = DuplicateConditions.SameEvent
+        };
+
+        if (_doAfter.TryStartDoAfter(args, out var id))
+        {
+            tool.Comp.DoAfters.Add(id.Value);
+            _audio.PlayPredicted(tool.Comp.RepairSound, tool, user);
+            // we don't need to spawn it on server, however this makes serverside failures make the effect anyway
+            if (_net.IsClient && _timing.IsFirstTimePredicted)
+            {
+                // needed so it doesn't fall off if in space
+                var effect = Spawn(tool.Comp.ConstructEffect, new EntityCoordinates(grid, Vector2.Zero));
+                _parent.SetForceParent(effect, new EntityCoordinates(grid, _map.TileCenterToVector(grid, tileIndices)));
+            }
+        }
+    }
+
+    private void OnRepairDoAfter(Entity<ShipRepairToolComponent> ent, ref ShipRepairDoAfterEvent args)
+    {
+        ent.Comp.DoAfters.Remove(args.DoAfter.Id);
+
+        if (args.Cancelled || args.Handled)
+            return;
+
+        if (args.TargetGrid is not { } targetGrid || !TryComp<ShipRepairDataComponent>(targetGrid, out var repairData))
+            return;
+
+        if (!TryGetChunk(repairData, args.TargetGridIndices, out var chunk))
+            return;
+
+        if (_charges.HasInsufficientCharges(ent, args.Cost))
+        {
+            _popup.PopupEntity(Loc.GetString("ship-repair-tool-insufficient-ammo", ("cost", args.Cost)), ent, args.User);
+            return;
+        }
+
+        if (args.RepairId != null)
+        {
+            if (_net.IsClient || !chunk.Entities.TryGetValue(args.RepairId.Value, out var spec))
+                return;
+
+            // WOLFGATE(ShipRepair): a grid, or something anchored, may have moved into the spot while the repair ran.
+            if (!_wgSections.CanRebuildEntityAt(ent, args.User, targetGrid, repairData.EntityPalette[spec.ProtoIndex], _wgSections.TileOf(targetGrid, spec.LocalPosition), repairData, chunk))
+                return;
+
+            // this is technically copypaste code but it's different each time
+            var origUid = spec.OriginalEntity == null ? (EntityUid?)null : GetEntity(spec.OriginalEntity.Value);
+            if (origUid != null && !TerminatingOrDeleted(origUid.Value) && ent.Comp.CheckPreExistingEntities)
+            {
+                var ev = new ShipRepairReinstateQueryEvent(true);
+                RaiseLocalEvent(origUid.Value, ref ev);
+                // abort if we can't repair now
+                // WOLFGATE(ShipRepair) START: an unhandled query blocks unless the original is debris of this hull.
+                if (ev.Handled ? !ev.Repairable : !_wgSections.IsDebrisOf(Transform(origUid.Value).GridUid, targetGrid))
+                    return;
+
+                // Block or consume, as upstream has it for an original off every grid: left standing, the debris
+                // would be a second working copy beside the one built here.
+                if (!ev.Handled)
+                    QueueDel(origUid.Value);
+                // WOLFGATE END
+            }
+
+            var protoId = repairData.EntityPalette[spec.ProtoIndex];
+            var coords = new EntityCoordinates(targetGrid, spec.LocalPosition);
+
+            var spawned = Spawn(protoId, coords);
+            _transform.SetLocalRotation(spawned, spec.Rotation);
+            // WOLFGATE(ShipRepair): the snapshot only holds anchored entities, but some prototypes spawn loose.
+            if (!Transform(spawned).Anchored)
+                _transform.AnchorEntity(spawned);
+
+            spec.OriginalEntity = GetNetEntity(spawned);
+
+            var dirtMsg = new RepairEntityMessage(GetNetEntity(targetGrid), args.TargetGridIndices, args.RepairId.Value, spec);
+            RaiseNetworkEvent(dirtMsg);
+        }
+        else
+        {
+            // WOLFGATE(ShipRepair): a grid may have moved into the spot, or the hull beside it gone, while the repair ran.
+            if (!_wgSections.CanRebuildTileAt(ent, args.User, targetGrid, args.TargetGridIndices))
+                return;
+
+            TryRepairTileTile((targetGrid, repairData), args.TargetGridIndices);
+        }
+
+        _charges.UseCharges(ent, args.Cost);
+        args.Handled = true;
+    }
+}

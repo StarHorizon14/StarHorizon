@@ -3,6 +3,9 @@
   name: reinforced plasma window
   parent: WindowRCDResistant
   components:
+  - type: ShipRepairable # WOLFGATE(ShipRepair): repairable by crew and the Mono repair tool
+    repairTime: 6
+    repairCost: 6
   - type: Fixtures
     fixtures:
       fix1:
@@ -80,6 +83,9 @@
     snap:
     - Window
   components:
+  - type: ShipRepairable # WOLFGATE(ShipRepair): repairable by crew and the Mono repair tool
+    repairTime: 4
+    repairCost: 4
   - type: Sprite
     sprite: Structures/Windows/directional.rsi
     state: plasma_reinforced_window

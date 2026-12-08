@@ -17,6 +17,7 @@ public sealed class TargetGuidedSystem : EntitySystem
     [Dependency] private readonly RotateToFaceSystem _rotateToFace = null!;
     [Dependency] private readonly PhysicsSystem _physics = null!;
     [Dependency] private readonly FireControlSystem _fireControl = null!;
+    [Dependency] private readonly Content.Server._WG.BoardingAction.WGHackHarpoonSystem _wgHack = default!; // WOLFGATE(BoardingAction)
 
     public override void Initialize()
     {
@@ -115,6 +116,9 @@ public sealed class TargetGuidedSystem : EntitySystem
 
         // If control has been permanently lost, ignore new targeting commands
         if (component.ControlPermanentlyLost)
+            return;
+
+        if (_wgHack.RefusesGuidance(uid, coordinates)) // WOLFGATE(BoardingAction): a locked-down ship can't steer a missile onto the hacker.
             return;
 
         // Store the previous position to check if it's changed

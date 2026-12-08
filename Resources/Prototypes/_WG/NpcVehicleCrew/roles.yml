@@ -2,17 +2,17 @@
 # troopers ride in the cabin and fight on foot once the crew bails.
 # StarHorizon: a role names a stock NPC mob, used when the crew's profile has none for it (see profiles.yml).
 
-- type: wgCrewRole
+- type: wgVehicleCrewRole
   id: WGVehicleDriver
   mob: MobCivilian
   title: wg-vehicle-crew-role-driver
 
-- type: wgCrewRole
+- type: wgVehicleCrewRole
   id: WGVehicleGunner
   mob: MobCivilian
   title: wg-vehicle-crew-role-gunner
 
-- type: wgCrewRole
+- type: wgVehicleCrewRole
   id: WGVehicleTrooper
   mob: MobCivilian
   title: wg-vehicle-crew-role-trooper

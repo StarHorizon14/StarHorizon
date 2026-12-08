@@ -69,8 +69,65 @@ public sealed partial class MoverController : SharedMoverController
     /// </summary>
     public float GetAngularAcceleration(ShuttleComponent shuttle, PhysicsComponent body)
     {
-        return shuttle.AngularThrust * body.InvI;
+        return GetTorque(shuttle) * body.InvI; // WOLFGATE(Mono): shuttle.AngularThrust, now with the pilot's multiplier
     }
+
+    // WOLFGATE(Mono) START: Mono's thrust queries, as AI pilots and steering plan with them.
+    /// <summary>
+    /// Get a shuttle's torque, with its current turning multiplier.
+    /// </summary>
+    public float GetTorque(ShuttleComponent shuttle)
+    {
+        return shuttle.AngularThrust * shuttle.AngularMultiplier;
+    }
+
+    /// <summary>
+    /// Get shuttle thrust force in a given local direction, as the shuttle would get it now: with its current
+    /// thrust multiplier, and with nothing along its velocity once it is at the most speed that direction allows.
+    /// StarHorizon: Mono scales thrust down with speed; this fork caps speed instead (<see cref="ObtainMaxVel"/>),
+    /// so the answer follows this fork's movement, the one the shuttle actually gets.
+    /// </summary>
+    public Vector2 GetDirectionThrust(Vector2 dir, ShuttleComponent shuttle, PhysicsComponent body, TransformComponent xform)
+    {
+        var thrust = GetDirectionThrust(dir, shuttle) * shuttle.AccelerationMultiplier;
+        if (thrust.LengthSquared() == 0f)
+            return Vector2.Zero;
+
+        var localVel = (-xform.LocalRotation).RotateVec(body.LinearVelocity);
+        if (localVel.LengthSquared() > 0f && Vector2.Dot(thrust, localVel) > 0f
+            && localVel.Length() >= ObtainMaxVel(localVel, shuttle, body).Length())
+        {
+            var along = localVel.Normalized();
+            thrust -= Vector2.Dot(thrust, along) * along;
+        }
+
+        return thrust;
+    }
+
+    /// <summary>
+    /// Get shuttle acceleration in a given local direction.
+    /// </summary>
+    public Vector2 GetDirectionAccel(Vector2 dir, ShuttleComponent shuttle, PhysicsComponent body, TransformComponent xform)
+    {
+        return GetDirectionThrust(dir, shuttle, body, xform) * body.InvMass;
+    }
+
+    /// <summary>
+    /// Get shuttle thrust force in a given world direction.
+    /// </summary>
+    public Vector2 GetWorldDirectionThrust(Vector2 dir, ShuttleComponent shuttle, PhysicsComponent body, TransformComponent xform)
+    {
+        return xform.LocalRotation.RotateVec(GetDirectionThrust((-xform.LocalRotation).RotateVec(dir), shuttle, body, xform));
+    }
+
+    /// <summary>
+    /// Get shuttle acceleration in a given world direction.
+    /// </summary>
+    public Vector2 GetWorldDirectionAccel(Vector2 dir, ShuttleComponent shuttle, PhysicsComponent body, TransformComponent xform)
+    {
+        return GetWorldDirectionThrust(dir, shuttle, body, xform) * body.InvMass;
+    }
+    // WOLFGATE END
 
     /// <summary>
     /// Mono: shuttle thrust force in a given local direction.
@@ -295,7 +352,7 @@ public sealed partial class MoverController : SharedMoverController
     /// <summary>
     /// Helper function to extrapolate max velocity for a given Vector2 (really, its angle) and shuttle.
     /// </summary>
-    private Vector2 ObtainMaxVel(Vector2 vel, ShuttleComponent shuttle, PhysicsComponent body) // mono
+    private Vector2 ObtainMaxVel(Vector2 vel, ShuttleComponent shuttle, PhysicsComponent body, float? pilotCap = null) // mono. WOLFGATE(Mono): pilotCap
     {
         if (vel.Length() == 0f)
             return Vector2.Zero;
@@ -326,7 +383,7 @@ public sealed partial class MoverController : SharedMoverController
         var vertComp = vel.Y == 0 ? 0 : vel.Y * shuttle.BaseLinearThrust[vertIndex] / vertThrust; // Frontier: LinearThrust<BaseLinearThrust
 
         // Mono
-        return vel * MathF.Min(shuttle.BaseMaxLinearVelocity * twrMult / MathF.Sqrt(horizComp * horizComp + vertComp * vertComp), MathF.Min(shuttle.UpperMaxVelocity, shuttle.SetMaxVelocity));
+        return vel * MathF.Min(shuttle.BaseMaxLinearVelocity * twrMult / MathF.Sqrt(horizComp * horizComp + vertComp * vertComp), MathF.Min(shuttle.UpperMaxVelocity, MathF.Min(shuttle.SetMaxVelocity, pilotCap ?? float.MaxValue))); // WOLFGATE(Mono): an input source's speed cap
     }
 
     private void HandleShuttleMovement(float frameTime)
@@ -420,12 +477,27 @@ public sealed partial class MoverController : SharedMoverController
             var angularCount = 0;
             var activeSources = 0; // Mono
 
+            // WOLFGATE(Mono) START: the input sources' multipliers and speed cap, averaged; a player sets none
+            var angularMul = 0f;
+            var accelMul = 0f;
+            var mulCount = 0;
+            var setMaxVel = (float?) 0f;
+            shuttle.LastThrust = Vector2.Zero;
+            // WOLFGATE END
+
             foreach (var (pilotUid, pilot, _, consoleXform) in pilots)
             {
                 var (strafe, rotation, brakes) = GetPilotVelocityInput(pilot);
 
                 if (brakes > 0f || strafe.Length() > 0f || rotation != 0f) // Mono
+                {
                     activeSources++;
+                    // WOLFGATE(Mono): a player at the console turns and thrusts at the shuttle's own rate, uncapped
+                    angularMul += 1f;
+                    accelMul += 1f;
+                    mulCount++;
+                    setMaxVel = null;
+                }
 
                 if (brakes > 0f)
                 {
@@ -467,6 +539,16 @@ public sealed partial class MoverController : SharedMoverController
 
                     activeSources++;
 
+                    // WOLFGATE(Mono) START
+                    angularMul += inputsEv.AngularMul;
+                    accelMul += inputsEv.AccelMul;
+                    mulCount++;
+                    if (setMaxVel != null && inputsEv.SetMaxVelocity != null)
+                        setMaxVel += inputsEv.SetMaxVelocity;
+                    else
+                        setMaxVel = null;
+                    // WOLFGATE END
+
                     // AI input is already in the shuttle's local frame.
                     var strafe = input.Strafe.LengthSquared() > 1f ? input.Strafe.Normalized() : input.Strafe;
                     var brakes = MathF.Min(input.Brakes, 1f);
@@ -506,6 +588,21 @@ public sealed partial class MoverController : SharedMoverController
                 brakeInput += 1f;
                 brakeCount++;
             }
+
+            // WOLFGATE(Mono) START
+            if (mulCount == 0)
+            {
+                shuttle.AngularMultiplier = shuttle.AccelerationMultiplier = 1f;
+                setMaxVel = null;
+            }
+            else
+            {
+                shuttle.AngularMultiplier = angularMul / mulCount;
+                shuttle.AccelerationMultiplier = accelMul / mulCount;
+                if (setMaxVel != null)
+                    setMaxVel /= mulCount;
+            }
+            // WOLFGATE END
 
             // Don't slow down the shuttle if there's someone just looking at the console
             linearInput /= Math.Max(1, linearCount);
@@ -566,7 +663,7 @@ public sealed partial class MoverController : SharedMoverController
                         force.Y -= shuttle.LinearThrust[index];
                     }
 
-                    var impulse = force * brakeInput * ShuttleComponent.BrakeCoefficient;
+                    var impulse = force * brakeInput * ShuttleComponent.BrakeCoefficient * shuttle.AccelerationMultiplier; // WOLFGATE(Mono): AccelerationMultiplier
                     impulse = shuttleNorthAngle.RotateVec(impulse);
                     var forceMul = frameTime * body.InvMass;
                     var maxVelocity = (-body.LinearVelocity).Length() / forceMul;
@@ -575,6 +672,7 @@ public sealed partial class MoverController : SharedMoverController
                     if (impulse.Length() > maxVelocity)
                         impulse = impulse.Normalized() * maxVelocity;
 
+                    shuttle.LastThrust += impulse / body.FixturesMass; // WOLFGATE(Mono)
                     PhysicsSystem.ApplyForce(shuttleUid, impulse, body: body);
                 }
                 else
@@ -584,7 +682,7 @@ public sealed partial class MoverController : SharedMoverController
 
                 if (body.AngularVelocity != 0f)
                 {
-                    var torque = shuttle.AngularThrust * brakeInput * (body.AngularVelocity > 0f ? -1f : 1f) * ShuttleComponent.BrakeCoefficient;
+                    var torque = GetTorque(shuttle) * brakeInput * (body.AngularVelocity > 0f ? -1f : 1f) * ShuttleComponent.BrakeCoefficient; // WOLFGATE(Mono): GetTorque
                     var torqueMul = body.InvI * frameTime;
 
                     if (body.AngularVelocity > 0f)
@@ -667,7 +765,7 @@ public sealed partial class MoverController : SharedMoverController
                     }
 
                     _thruster.EnableLinearThrustDirection(shuttle, dir);
-                    var impulse = force * linearInput.Length();
+                    var impulse = force * linearInput.Length() * shuttle.AccelerationMultiplier; // WOLFGATE(Mono): AccelerationMultiplier
                     totalForce += impulse;
                 }
 
@@ -675,8 +773,8 @@ public sealed partial class MoverController : SharedMoverController
 
                 var localVel = (-shuttleNorthAngle).RotateVec(body.LinearVelocity);
                 // Mono - ObtainMaxVel takes body
-                var maxVelocity = ObtainMaxVel(localVel, shuttle, body); // max for current travel dir
-                var maxWishVelocity = ObtainMaxVel(totalForce, shuttle, body);
+                var maxVelocity = ObtainMaxVel(localVel, shuttle, body, setMaxVel); // max for current travel dir. WOLFGATE(Mono): setMaxVel
+                var maxWishVelocity = ObtainMaxVel(totalForce, shuttle, body, setMaxVel); // WOLFGATE(Mono): setMaxVel
                 var properAccel = (maxWishVelocity - localVel) / forceMul;
 
                 var finalForce = Vector2Dot(totalForce, properAccel.Normalized()) * properAccel.Normalized();
@@ -691,6 +789,7 @@ public sealed partial class MoverController : SharedMoverController
 
                 finalForce = shuttleNorthAngle.RotateVec(finalForce);
 
+                shuttle.LastThrust += finalForce / body.FixturesMass; // WOLFGATE(Mono)
                 if (finalForce.Length() > 0f)
                     PhysicsSystem.ApplyForce(shuttleUid, finalForce, body: body);
             }
@@ -705,7 +804,7 @@ public sealed partial class MoverController : SharedMoverController
             else
             {
                 PhysicsSystem.SetSleepingAllowed(shuttleUid, body, false);
-                var torque = shuttle.AngularThrust * -angularInput;
+                var torque = GetTorque(shuttle) * -angularInput; // WOLFGATE(Mono): GetTorque
 
                 // Need to cap the velocity if 1 tick of input brings us over cap so we don't continuously
                 // edge onto the cap over and over.

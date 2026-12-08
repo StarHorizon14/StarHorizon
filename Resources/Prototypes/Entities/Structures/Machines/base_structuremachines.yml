@@ -60,6 +60,9 @@
   abstract: true
   id: ConstructibleMachine
   components:
+  - type: ShipRepairable # WOLFGATE(ShipRepair): repairable by crew and the Mono repair tool
+    repairTime: 15
+    repairCost: 100
   - type: Animateable
   - type: Machine
   - type: ContainerContainer

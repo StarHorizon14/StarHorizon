@@ -4,6 +4,8 @@
                       xmlns:ui="clr-namespace:Content.Client.Shuttles.UI"
                       xmlns:distortion="clr-namespace:Content.Client._Horizon.Distortion.UI"
                       xmlns:tractor="clr-namespace:Content.Client._WG.TractorBeam.UI"
+                      xmlns:access="clr-namespace:Content.Client._WG.ShipAccess"
+                      xmlns:hail="clr-namespace:Content.Client._WG.Hailing"
                       Title="{Loc 'shuttle-console-window-title'}"
                       SetSize="1260 850"
                       MinSize="1260 850">
@@ -21,6 +23,14 @@
                     VerticalExpand="True"
                     Text="NAV"
                     Margin="5"/>
+            <!-- WOLFGATE(ShipAccess) START: access tab button -->
+            <Button Name="AccessModeButton"
+                    ToggleMode="True"
+                    HorizontalExpand="True"
+                    VerticalExpand="True"
+                    Text="{Loc 'ship-access-mode-button'}"
+                    Margin="5"/>
+            <!-- WOLFGATE END -->
             <Button Name="MapModeButton"
                     ToggleMode="True"
                     HorizontalExpand="True"
@@ -33,6 +43,14 @@
                     VerticalExpand="True"
                     Text="DOCK"
                     Margin="5"/>
+            <!-- WOLFGATE(Hailing) START: opens the hail window and lights up with the console's hail -->
+            <hail:HailKey Name="HailButton"
+                    HorizontalExpand="True"
+                    VerticalExpand="True"
+                    Text="{Loc 'hail-console-button'}"
+                    ToolTip="{Loc 'hail-console-button-tooltip'}"
+                    Margin="5"/>
+            <!-- WOLFGATE END -->
         </BoxContainer>
         <!-- Contents box, with the distortion static overlay layered on top -->
         <LayoutContainer Name="ContentsLayout" HorizontalExpand="True" VerticalExpand="True">
@@ -41,6 +59,7 @@
                           VerticalExpand="True"
                           Margin="5">
                 <ui:NavScreen Name="NavContainer" Access="Public" Visible="False"/>
+                <access:ShipAccessScreen Name="AccessContainer" Visible="False"/> <!-- WOLFGATE(ShipAccess) -->
                 <ui:MapScreen Name="MapContainer" Visible="False"/>
                 <ui:DockingScreen Name="DockContainer" Visible="False"/>
             </BoxContainer>

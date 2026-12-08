@@ -1,0 +1,34 @@
+shuttle-console-ship-alarms-label = ОПОВЕЩЕНИЕ И ТРЕВОГИ
+shuttle-console-ship-condition = Состояние:
+shuttle-console-ship-general-quarters-sound = ОБЪЯВИТЬ БОЕВУЮ ТРЕВОГУ
+shuttle-console-ship-general-quarters-secure = ОТБОЙ БОЕВОЙ ТРЕВОГИ
+shuttle-console-ship-speakers = Динамики
+shuttle-console-ship-speakers-fallback = Воздушные тревоги (оповещение)
+shuttle-console-ship-speakers-count = {$online}/{$total} в сети
+shuttle-console-ship-speakers-none = НЕТ ДИНАМИКОВ В СЕТИ
+shuttle-console-ship-volume = Громкость
+shuttle-console-ship-volume-value = {$percent}%
+shuttle-console-ship-announce-placeholder = Введите объявление...
+shuttle-console-ship-announce = Объявить
+
+shuttle-console-ship-sound = Играть
+shuttle-console-ship-sound-tooltip = Включает ссылку сразу или ставит её в очередь, если что-то уже играет.
+shuttle-console-ship-sound-stop = Стоп
+shuttle-console-ship-sound-stop-tooltip = Останавливает трек и очищает очередь.
+shuttle-console-ship-sound-placeholder = Ссылка для воспроизведения через динамики...
+shuttle-console-ship-playlist-now = Сейчас играет: {$title}
+shuttle-console-ship-playlist-waiting = Ожидание динамиков...
+shuttle-console-ship-playlist-skip = Пропустить
+shuttle-console-ship-playlist-skip-tooltip = Завершает этот трек и включает следующий.
+shuttle-console-ship-playlist-queue = Далее {$count}/{$max}
+shuttle-console-ship-playlist-clear = Очистить
+shuttle-console-ship-playlist-clear-tooltip = Очищает очередь, текущий трек продолжает играть.
+shuttle-console-ship-playlist-row = {$position}. {$title}
+shuttle-console-ship-playlist-remove = X
+shuttle-console-ship-playlist-remove-tooltip = Убрать из очереди.
+shuttle-console-ship-collision-alert-on = Столкновения: вкл
+shuttle-console-ship-collision-alert-off = Столкновения: ВЫКЛ
+
+shuttle-console-ship-distress-send = ПОСЛАТЬ SOS
+shuttle-console-ship-distress-cancel = ОТМЕНИТЬ SOS
+shuttle-console-ship-distress-tooltip = Позвать на помощь по общему радио и отметить корабль на всех радарах и карте сектора.

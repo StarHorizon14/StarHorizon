@@ -53,6 +53,7 @@ public sealed partial class ShipyardConsoleMenu : FancyWindow
     private List<string> _lastAvailableProtos = new();
     private List<string> _lastUnavailableProtos = new();
     private bool _freeListings = false;
+    private float _wgPriceMultiplier = 1f; // WOLFGATE(ShipCommand)
     private bool _validId = false;
     private ConfirmButton? _currentlyConfirmingButton = null;
 
@@ -389,6 +390,8 @@ public sealed partial class ShipyardConsoleMenu : FancyWindow
                 if (discountPercent > 0)
                     cost = (int)(cost * (1 - discountPercent / 100f));
 
+                cost = (int) MathF.Round(cost * _wgPriceMultiplier); // WOLFGATE(ShipCommand): a commanded ship's price rules
+
                 priceText = BankSystemExtensions.ToSpesoString(cost);
 
                 var diff = cost - prototype.Price;
@@ -624,6 +627,7 @@ public sealed partial class ShipyardConsoleMenu : FancyWindow
             DeedTitle.Text = Loc.GetString("shipyard-console-deed-label-none");
         }
         _freeListings = state.FreeListings;
+        _wgPriceMultiplier = state.PriceMultiplier; // WOLFGATE(ShipCommand)
         _validId = state.IsTargetIdPresent;
         PopulateProducts(_lastAvailableProtos, _lastUnavailableProtos, _freeListings, _validId);
     }

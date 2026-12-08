@@ -38,12 +38,16 @@ public sealed partial class ShuttleSystem
         SubscribeLocalEvent<ShuttleConsoleComponent, SetMaxShuttleSpeedRequest>(OnSetMaxShuttleSpeed);
     }
 
-    private bool SetInertiaDampening(EntityUid uid, PhysicsComponent physicsComponent, ShuttleComponent shuttleComponent, TransformComponent transform, InertiaDampeningMode mode)
+    public bool SetInertiaDampening(EntityUid uid, PhysicsComponent physicsComponent, ShuttleComponent shuttleComponent, TransformComponent transform, InertiaDampeningMode mode) // WOLFGATE(NpcCrew): public, so crew pilots can set the dampening
     {
         if (!transform.GridUid.HasValue)
         {
             return false;
         }
+
+        // WOLFGATE(BoardingAction): a lockdown holds the dampening, which steering otherwise sets every update
+        if (WgLockedDown(transform.GridUid.Value))
+            return false;
 
         if (mode == InertiaDampeningMode.Query)
         {
@@ -87,6 +91,8 @@ public sealed partial class ShuttleSystem
             component.DampeningMode = args.Mode;
             _ftlConcentration.OnInertiaModeChosen(transform.GridUid.Value, args.Mode); // Horizon: another inertia mode ends FTL concentration
         }
+        else if (WgLockedDown(transform.GridUid.Value)) // WOLFGATE(BoardingAction): the helm has to show the refused mode didn't take
+            _console.RefreshShuttleConsoles(transform.GridUid.Value);
     }
 
     public InertiaDampeningMode NfGetInertiaDampeningMode(EntityUid entity)

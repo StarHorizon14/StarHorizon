@@ -251,6 +251,9 @@
   name: cyborg recharging station
   description: A stationary charger for various robotic and cyborg entities. Surprisingly spacious.
   components:
+  - type: ShipRepairable # WOLFGATE(ShipRepair): repairable by crew and the Mono repair tool
+    repairTime: 8
+    repairCost: 20
   - type: Sprite
     sprite: Structures/Power/borg_charger.rsi
     layers:

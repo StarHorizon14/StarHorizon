@@ -1,8 +1,0 @@
-# StarHorizon: the neutral crew faction of Wolfgate's NpcCrew, for mercenaries and civilians. It fights only monsters;
-# a WhenAttacked crew (crews.yml) still answers whoever shoots it.
-- type: npcFaction
-  id: WGCrew
-  hostile:
-  - SimpleHostile
-  - Zombie
-  - Xeno

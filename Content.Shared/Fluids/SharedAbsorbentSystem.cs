@@ -9,6 +9,7 @@ using Content.Shared.Popups;
 using Content.Shared.Timing;
 using Content.Shared.Weapons.Melee;
 using Robust.Shared.Audio.Systems;
+using Robust.Shared.Map; // WOLFGATE(Cleaning)
 using Robust.Shared.Map.Components;
 using Robust.Shared.Prototypes;
 
@@ -50,11 +51,25 @@ public abstract partial class SharedAbsorbentSystem : EntitySystem
 
     private void OnAfterInteract(Entity<AbsorbentComponent> ent, ref AfterInteractEvent args)
     {
+        // WOLFGATE(Cleaning) START: a mop used on bare floor scrubs the tile's cleanable decals
+        if (args.CanReach && !args.Handled && args.Target == null)
+        {
+            args.Handled = WgTryMopFloor(ent, args.User, args.ClickLocation);
+            return;
+        }
+        // WOLFGATE END
+
         if (!args.CanReach || args.Handled || args.Target is not { } target)
             return;
 
         Mop(ent, args.User, target);
         args.Handled = true;
+    }
+
+    // WOLFGATE(Cleaning): the server scrubs the floor; see Content.Server/_WG/Cleaning/AbsorbentSystem.Cleaning.cs
+    protected virtual bool WgTryMopFloor(Entity<AbsorbentComponent> ent, EntityUid user, EntityCoordinates location)
+    {
+        return false;
     }
 
     private void OnAbsorbentSolutionChange(Entity<AbsorbentComponent> ent, ref SolutionContainerChangedEvent args)

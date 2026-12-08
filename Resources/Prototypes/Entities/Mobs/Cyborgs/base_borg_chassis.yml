@@ -107,6 +107,14 @@
     - Binary
     - Common
     - Science
+  # WOLFGATE(Cyborgs) START: encryption key slots behind the chassis lock and panel, adding to the built-in channels
+  - type: EncryptionKeyHolder
+    keySlots: 8
+    examineWhileLocked: false
+    keysExtractionMethod: Cutting
+    keysUnlocked: false
+  - type: WGBorgRadioKeys
+  # WOLFGATE END
   - type: ZombieImmune
   - type: Repairable
     doAfterDelay: 10
@@ -209,6 +217,7 @@
         - borg_module
         - cell_slot
         - borg_id_chip # DeltaV
+        - key_slots # WOLFGATE(Cyborgs): installed keys drop when the chassis is destroyed
       - !type:DoActsBehavior
         acts: [ "Destruction" ]
   - type: HandheldLight

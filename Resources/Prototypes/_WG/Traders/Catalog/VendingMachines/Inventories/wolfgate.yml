@@ -1,0 +1,95 @@
+# WG-PORT(MissingProto): removed ids StarHorizon lacks: Bonesetter, ClothingBackpackXenoBioTankFilled, MobSlimeXenobioBabyGrey, SlimeScannerXenobio, WGAutodocAutofixModule, WGAutodocDefibModule, WGAutodocProgramDiskCavity, WGAutodocProgramDiskLimb, WGAutodocProgramDiskNeuro, WGAutodocProgramDiskTransplant, WGBoombox, WGCanvas11x11, WGCanvas19x19, WGCanvas23x19, WGCanvas23x23, WGCanvas24x24, WGCanvas36x24, WGCanvas45x27, WGChemicalSiloFlatpack, WGDoomArcadeFlatpack, WGEaselFlatpack, WGEnergyShieldCivilian, WGFreedoom2ArcadeFlatpack, WGJetpackAtmospheric, WGLandingThrusterKit, WGLuggageTrolley, WGLuggageTug, WGMachineAutodocFlatpack, WGMameArcadeFlatpack, WGMedkitSyntheticFilled, WGPaintPalette, WGPaintingFrameKit, WGPaintingFrameLargeKit, WGParachute, WGPartsSiloFlatpack, WGPlanetTimepiece, WGPoolCue, WGPoolTableFlatpack, WGSettlersBoard, WGSlimeGrinderFlatpack, WGSpaceacillinChemistryBottle, WGVehicleBayTerminalFlatpack, WGVehicleDeliveryPadFlatpack, WGWolfmedAnalgesicPen, WGWolfmedAnalgesicPill, WGWolfmedAnalgesicPillCanister, WGWolfmedAntisepticSpray, WGWolfmedHydraulicFluidPack, WGWolfmedIbuprofenPillCanister, WGWolfmedIvDripFlatpack, WGWolfmedKetorolacPillCanister, WGWolfmedNaloxonePen, WGWolfmedOpiateChemistryBottle, WGWolfmedOpiatePen, WGWolfmedOsteogenChemistryBottle, WGWolfmedOsteogenPillCanister, WGWolfmedOxycodoneChemistryBottle, WGWolfmedSkinGraft, WGWolfmedSplint, WGWolfmedStimPen, WGWolfmedSuture, WGWolfmedTramadolChemistryBottle, WGWolfmedVentilatorFlatpack, WGXenobiologyBountyConsoleFlatpack
+# Everything added through Wolfgate is stocked here; John Wolfgate sells the same list.
+- type: vendingMachineInventory
+  id: WGWolfgateVendInventory
+  startingInventory:
+    # WG-PORT(MissingProto): WGPlanetTimepiece: 5
+    # WG-PORT(MissingProto): WGParachute: 10
+    # WG-PORT(MissingProto): WGJetpackAtmospheric: 3
+    # WG-PORT(MissingProto): WGLandingThrusterKit: 4
+    WGRopeHempCoil: 6
+    WGRopeSyntheticCoil: 6
+    WGRopeBungeeCoil: 4
+    WGRopeSteelCableCoil: 4
+    WGRopeTowCableCoil: 2
+    WGTetherInstaller: 3
+    # WG-PORT(MissingProto): WGEnergyShieldCivilian: 6
+    WGPowerCordCoilLV: 4
+    WGPowerCordCoilMV: 4
+    WGPowerCordCoilHV: 4
+    WGShipHarpoonTurretFlatpack: 2
+    WGShipHarpoon: 8
+    # WG-PORT(MissingProto): WGPartsSiloFlatpack: 2
+    # WG-PORT(MissingProto): WGChemicalSiloFlatpack: 2
+    # WG-PORT(MissingProto): WGDoomArcadeFlatpack: 3
+    # WG-PORT(MissingProto): WGVehicleBayTerminalFlatpack: 4
+    # WG-PORT(MissingProto): WGVehicleDeliveryPadFlatpack: 4
+    # WG-PORT(MissingProto): WGFreedoom2ArcadeFlatpack: 3
+    # WG-PORT(MissingProto): WGMameArcadeFlatpack: 3
+    # WG-PORT(MissingProto): WGBoombox: 4
+    # WG-PORT(MissingProto): WGPoolCue: 6
+    # WG-PORT(MissingProto): WGPoolTableFlatpack: 2
+    # WG-PORT(MissingProto): WGSettlersBoard: 4
+    # Wolfmed field medicine.
+    # WG-PORT(MissingProto): WGWolfmedSplint: 6
+    # WG-PORT(MissingProto): WGWolfmedAntisepticSpray: 6
+    # WG-PORT(MissingProto): WGWolfmedSkinGraft: 4
+    # WG-PORT(MissingProto): WGWolfmedAnalgesicPill: 10
+    # WG-PORT(MissingProto): WGWolfmedOpiateChemistryBottle: 3
+    # WG-PORT(MissingProto): WGWolfmedStimPen: 4
+    # WG-PORT(MissingProto): WGWolfmedAnalgesicPen: 10
+    # WG-PORT(MissingProto): WGWolfmedOpiatePen: 6
+    # WG-PORT(MissingProto): WGWolfmedNaloxonePen: 4 # M2 (OD14): reverses an overdose.
+    # WG-PORT(MissingProto): WGWolfmedHydraulicFluidPack: 4 # Playtest 3 IPC 2: refills a chassis.
+    # WG-PORT(MissingProto): WGSpaceacillinChemistryBottle: 3
+    # Playtest 5 (ITEMS): the rest of the field kit, the pill forms and the surgical basics.
+    Tourniquet: 6
+    MedicatedSuture: 2
+    # WG-PORT(MissingProto): WGWolfmedSuture: 4 # Playtest 5: the plain suture.
+    RegenerativeMesh: 2
+    # WG-PORT(MissingProto): WGWolfmedAnalgesicPillCanister: 4
+    # WG-PORT(MissingProto): WGWolfmedIbuprofenPillCanister: 3
+    # WG-PORT(MissingProto): WGWolfmedKetorolacPillCanister: 3
+    # WG-PORT(MissingProto): WGWolfmedTramadolChemistryBottle: 3
+    # WG-PORT(MissingProto): WGWolfmedOxycodoneChemistryBottle: 2
+    # WG-PORT(MissingProto): WGWolfmedOsteogenPillCanister: 4
+    # WG-PORT(MissingProto): WGWolfmedOsteogenChemistryBottle: 3
+    Cautery: 2
+    Hemostat: 2
+    # WG-PORT(MissingProto): Bonesetter: 2
+    BoneGel: 2
+    # WG-PORT(MissingProto): WGMedkitSyntheticFilled: 3
+    # WG-PORT(MissingProto): WGWolfmedIvDripFlatpack: 3
+    # WG-PORT(MissingProto): WGWolfmedVentilatorFlatpack: 3
+    # The autodoc as a flatpack, for a ship without a medical lathe (its board is printed there), and its consumables.
+    # WG-PORT(MissingProto): WGMachineAutodocFlatpack: 1
+    # WG-PORT(MissingProto): WGAutodocProgramDiskTransplant: 1
+    # WG-PORT(MissingProto): WGAutodocProgramDiskLimb: 1
+    # WG-PORT(MissingProto): WGAutodocProgramDiskNeuro: 1
+    # WG-PORT(MissingProto): WGAutodocProgramDiskCavity: 1
+    # WG-PORT(MissingProto): WGAutodocDefibModule: 1
+    # WG-PORT(MissingProto): WGAutodocAutofixModule: 1
+    # Xenobiology gear and starter slimes.
+    # WG-PORT(MissingProto): MobSlimeXenobioBabyGrey: 4
+    # WG-PORT(MissingProto): SlimeScannerXenobio: 4
+    # WG-PORT(MissingProto): ClothingBackpackXenoBioTankFilled: 3
+    # WG-PORT(MissingProto): WGSlimeGrinderFlatpack: 2
+    # WG-PORT(MissingProto): WGXenobiologyBountyConsoleFlatpack: 1
+    # MODsuit cores.
+    ModsuitCoreStandard: 4
+    ModsuitCorePlasma: 3
+    # Paintings: canvases, the palette, frame kits and the easel.
+    # WG-PORT(MissingProto): WGCanvas11x11: 6
+    # WG-PORT(MissingProto): WGCanvas19x19: 6
+    # WG-PORT(MissingProto): WGCanvas23x19: 6
+    # WG-PORT(MissingProto): WGCanvas23x23: 6
+    # WG-PORT(MissingProto): WGCanvas24x24: 6
+    # WG-PORT(MissingProto): WGCanvas36x24: 4
+    # WG-PORT(MissingProto): WGCanvas45x27: 4
+    # WG-PORT(MissingProto): WGPaintPalette: 4
+    # WG-PORT(MissingProto): WGPaintingFrameKit: 6
+    # WG-PORT(MissingProto): WGPaintingFrameLargeKit: 4
+    # WG-PORT(MissingProto): WGEaselFlatpack: 2
+    # Luggage tugs: the sit-on tug and the trolleys it tows, up to five per tug.
+    # WG-PORT(MissingProto): WGLuggageTug: 2
+    # WG-PORT(MissingProto): WGLuggageTrolley: 10

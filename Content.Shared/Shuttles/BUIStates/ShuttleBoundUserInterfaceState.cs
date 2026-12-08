@@ -17,6 +17,7 @@ public sealed class ShuttleBoundUserInterfaceState : BoundUserInterfaceState
     /// <summary>Names of the distinct ships currently applying an active tractor beam to this shuttle.</summary>
     public string[] TractorSources = Array.Empty<string>();
     // WOLFGATE END
+    public Content.Shared._WG.BoardingAction.WGBoardingHelmState? Boarding; // WOLFGATE(BoardingAction): hacks and disruption, for the helm banner.
 
     public ShuttleBoundUserInterfaceState(NavInterfaceState navState, ShuttleMapInterfaceState mapState, DockingInterfaceState dockState, bool broken, bool fireControlConnected = false, FireControllableEntry[]? fireControllables = null)   // Horizon - broken bool
     {

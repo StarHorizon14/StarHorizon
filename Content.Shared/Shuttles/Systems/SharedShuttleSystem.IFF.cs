@@ -44,7 +44,13 @@ public abstract partial class SharedShuttleSystem
         // Frontier
         var suffix = component != null ? GetServiceFlagsSuffix(component.ServiceFlags) : string.Empty;
 
-        return string.IsNullOrEmpty(entName) ? Loc.GetString("shuttle-console-unknown") : entName + suffix;
+        // WOLFGATE(Encounters) START: a ship holding someone says so on the scanner
+        // return string.IsNullOrEmpty(entName) ? Loc.GetString("shuttle-console-unknown") : entName + suffix;
+        var labelText = string.IsNullOrEmpty(entName) ? Loc.GetString("shuttle-console-unknown") : entName + suffix;
+        if (HasComp<Content.Shared._WG.Encounters.WGHostageShipComponent>(gridUid))
+            labelText = Loc.GetString("wg-encounter-abduct-iff-label", ("name", labelText));
+        return labelText;
+        // WOLFGATE END
     }
 
     /// <summary>

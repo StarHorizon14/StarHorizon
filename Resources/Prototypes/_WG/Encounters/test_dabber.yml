@@ -1,0 +1,93 @@
+# StarHorizon: a test AI ship built from a StarHorizon hull, to check the NPC crew and encounter port end to end.
+# Spawn it as an admin with: wg_encounter spawn WGEncounterTestDabber
+#
+# The hull is AnCo's Dabber: a helm, a gunnery console and one fire-controlled turret, so the planner posts a pilot at
+# the helm and a gunner at the gunnery console with no crew markers on the map. It has no docking port, so it cannot
+# hunt (hunting docks with the target); it wanders instead and fights what comes into range.
+
+- type: vessel
+  id: WGTestDabber
+  name: Dabber (AI test)
+  description: Test hull for NPC crew. Not for sale; admins and encounters only.
+  price: 30000
+  category: Small
+  # Custom: shipyards using it list nothing of their own, so this hull is never sold.
+  group: Custom
+  shuttlePath: /Maps/_Horizon/_Fraction/AnCo/Shuttle/Dabber.yml
+  class:
+  - Pirate
+  engine:
+  - APU
+
+# Gear from this fork only: pirate slops on the hand, the captain's coat on the officer, a sidearm each.
+- type: startingGear
+  id: WGCrewTestHand
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitPirateSlops
+    shoes: ClothingShoesBootsPirate
+    head: ClothingHeadBandRed
+    gloves: ClothingHandsGlovesFingerless
+    belt: ClothingBeltSecurityWebbing
+    pocket1: NFWeaponPistolMk58 # WG-PORT(IgnoredPrototypes): StarHorizon makes the vanilla one abstract; Frontier's replacement
+    ears: WGCrewHeadset
+    id: PirateIDCard
+
+- type: startingGear
+  id: WGCrewTestOfficer
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitPirate
+    outerClothing: ClothingOuterCoatPirateCaptain
+    head: ClothingHeadHatPirateTricord
+    shoes: ClothingShoesBootsPirate
+    belt: ClothingBeltSecurityWebbing
+    pocket1: NFWeaponPistolMk58 # WG-PORT(IgnoredPrototypes): StarHorizon makes the vanilla one abstract; Frontier's replacement
+    ears: WGCrewHeadset
+    id: PirateIDCard
+
+# The pirate profile without what this fork lacks: Shitmed's BreathingImmunity, the Reaver gear and the rodent body.
+- type: wgCrewProfile
+  id: WGCrewProfileTest
+  firstNames: WGNamesPirateFirst
+  lastNames: WGNamesPirateLast
+  components:
+  - type: PirateAccent
+  - type: WGCrewSuitUp
+  - type: PressureImmunity
+  bodies:
+  - WGMobCrewBodyHuman
+  skills: [ Regular ]
+  loadouts:
+    WGCrewDeckhand: [ WGCrewTestHand ]
+    WGCrewEngineer: [ WGCrewTestHand ]
+    WGCrewMarine: [ WGCrewTestHand ]
+    WGCrewPilot: [ WGCrewTestOfficer ]
+    WGCrewRadioOperator: [ WGCrewTestOfficer ]
+    WGCrewCaptain: [ WGCrewTestOfficer ]
+    WGCrewGunner: [ WGCrewTestOfficer ]
+
+# Admin-only: never scheduled. A lone pirate gunship that wanders near where it was spawned and fights what it meets.
+- type: wgEncounter
+  id: WGEncounterTestDabber
+  name: wg-encounter-name-test-dabber
+  start: Manual
+  category: Traffic
+  hidden: true
+  duration: 1800
+  leash: 2500
+  ships:
+  - key: test
+    vessel: WGTestDabber
+    navigation: WGCrewNavigationRaider
+    profile: WGCrewProfileTest
+    faction: NFPirate
+    side: pirates
+    deckhands: 0
+    captain: false
+    engineer: false
+    roles: [ WGCrewPilot, WGCrewGunner ]
+    wander: 6
+    wanderRadius: 1500
+    wanderPause: 30
+    warnRange: 1000
+    attackRange: 600
+    distress: false

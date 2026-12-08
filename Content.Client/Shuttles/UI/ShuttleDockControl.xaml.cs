@@ -328,6 +328,7 @@ public sealed partial class ShuttleDockControl : BaseShuttleControl
         // Draw the dock itself
         handle.DrawRect(ourDock, dockColor.WithAlpha(0.2f));
         handle.DrawRect(ourDock, dockColor, filled: false);
+        WgDrawClampBanner(handle); // WOLFGATE(Encounters): flag a ship held by docking clamps on the plot.
     }
 
     private void HideDocks()
@@ -420,6 +421,7 @@ public sealed partial class ShuttleDockControl : BaseShuttleControl
                             _nextDockChange = _timing.CurTime + DockChangeCooldown;
                             UndockRequest?.Invoke(dock.Entity);
                         };
+                        WgMarkClamped(dock, button); // WOLFGATE(Encounters): a clamped port's undock says so.
                     }
                     else
                     {

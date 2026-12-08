@@ -1,0 +1,20 @@
+# StarHorizon: prototypes Wolfgate's NPC crew bodies inherit that this fork does not have.
+
+# Frontier's prying base for hostile mobs (Wolfgate keeps it in _NF/Entities/Mobs/NPCs/mob_hostile_base.yml): every
+# crew body parents it, so NPC crew can pry doors open on their way.
+- type: entity
+  save: false
+  id: MobPrying
+  abstract: true
+  components:
+  - type: Tool
+    speedModifier: 3 # 1.5->3 Mono
+    qualities:
+      - Prying
+    hideQualities: true
+  - type: Prying
+    pryPowered: true
+    force: true
+    speedModifier: 3 # 1.5->3 Mono
+    useSound:
+      path: /Audio/Items/crowbar.ogg

@@ -1,0 +1,45 @@
+# The treatment module's stacks, restocked from the cyborg's cell like the construction ones, at twice the charge.
+- type: entity
+  id: WGBrutepackBorg
+  parent: Brutepack # WOLFGATE(Cyborgs): Brutepack10Lingering in Wolfgate (Mono's lingering medpacks)
+  suffix: Borg, Refilling
+  components:
+  - type: WGBorgStackRefill
+    target: 10
+    chargePerUnit: 40
+
+- type: entity
+  id: WGOintmentBorg
+  parent: Ointment # WOLFGATE(Cyborgs): Ointment10Lingering in Wolfgate (Mono's lingering medpacks)
+  suffix: Borg, Refilling
+  components:
+  - type: WGBorgStackRefill
+    target: 10
+    chargePerUnit: 40
+
+- type: entity
+  id: WGGauzeBorg
+  parent: Gauze # WOLFGATE(Cyborgs): Gauze10Lingering in Wolfgate (Mono's lingering medpacks)
+  suffix: Borg, Refilling
+  components:
+  - type: WGBorgStackRefill
+    target: 10
+    chargePerUnit: 40
+
+- type: entity
+  id: WGBloodpackBorg
+  parent: Bloodpack # WOLFGATE(Cyborgs): Bloodpack10Lingering in Wolfgate (Mono's lingering medpacks)
+  suffix: Borg, Refilling
+  components:
+  - type: WGBorgStackRefill
+    target: 10
+    chargePerUnit: 40
+
+- type: entity
+  id: WGSutureBorg
+  parent: MedicatedSuture # WOLFGATE(Cyborgs): Suture10Lingering in Wolfgate
+  suffix: Borg, Refilling
+  components:
+  - type: WGBorgStackRefill
+    target: 10
+    chargePerUnit: 40

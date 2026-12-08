@@ -4,6 +4,9 @@
   name: grille
   description: A flimsy framework of iron rods.
   components:
+    - type: ShipRepairable # WOLFGATE(ShipRepair): repairable by crew and the Mono repair tool
+      repairTime: 2
+      repairCost: 2
     - type: MeleeSound
       soundGroups:
         Brute:

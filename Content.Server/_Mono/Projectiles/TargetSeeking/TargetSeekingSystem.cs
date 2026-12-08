@@ -24,6 +24,7 @@ public sealed class TargetSeekingSystem : EntitySystem
     [Dependency] private readonly RotateToFaceSystem _rotateToFace = null!;
     [Dependency] private readonly PhysicsSystem _physics = null!;
     [Dependency] private readonly IGameTiming _gameTiming = default!; // Mono
+    [Dependency] private readonly Content.Server._WG.BoardingAction.WGHackHarpoonSystem _wgHack = default!; // WOLFGATE(BoardingAction)
 
     public override void Initialize()
     {
@@ -182,6 +183,9 @@ public sealed class TargetSeekingSystem : EntitySystem
                 {
                     continue;
                 }
+
+                if (_wgHack.IsLockedOut(shooterGridUid, actualTarget)) // WOLFGATE(BoardingAction): a locked-down ship's seekers can't take the hacker.
+                    continue;
             }
 
             // If this is closer than our previous best target, update

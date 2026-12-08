@@ -54,6 +54,10 @@ public sealed partial class DockingScreen : BoxContainer
 
     private void OnUndockAllPressed()
     {
+        // WG-PORT(Encounters): SH docks through NFShuttleDockControl, which has no clamp banner; the server still refuses the undock with a popup.
+        // if (DockingControl.WgClampsHoldUs()) // WOLFGATE(Encounters): flash the clamp refusal on the plot.
+        //     DockingControl.WgClampFlash(); // WOLFGATE(Encounters)
+
         if (UndockAllRequest == null)
             return;
 

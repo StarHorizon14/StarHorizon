@@ -10,6 +10,9 @@
   description: "An always powered light."
   suffix: Always powered
   components:
+  - type: ShipRepairable # WOLFGATE(ShipRepair): repairable by crew and the Mono repair tool
+    repairTime: 1
+    repairCost: 2
   - type: BloomLightMask # Bluedge
     lightMasks:
     - sprite: "_Bluedge/BloomLight/Masks/lightmask_lamp.png"
@@ -264,7 +267,10 @@
   suffix: Always Powered
   parent: AlwaysPoweredWallLight
   components:
-    # Bluedge start
+    - type: ShipRepairable # WOLFGATE(ShipRepair): repairable by crew and the Mono repair tool
+      repairTime: 0.5
+      repairCost: 1
+      # Bluedge start
     - type: BloomLightMask
       lightMasks:
       - sprite: "_Bluedge/BloomLight/Masks/lightmask_lamp.png"

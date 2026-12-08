@@ -4,6 +4,9 @@
   parent: Thruster
   name: small thruster
   components:
+  - type: ShipRepairable # WOLFGATE(ShipRepair): repairable by crew and the Mono repair tool
+    repairTime: 3
+    repairCost: 4
   - type: Thruster
     baseThrust: 33
     thrust: 33
@@ -48,6 +51,9 @@
   parent: Gyroscope
   name: small gyroscope
   components:
+  - type: ShipRepairable # WOLFGATE(ShipRepair): repairable by crew and the Mono repair tool
+    repairTime: 3
+    repairCost: 4
   - type: Thruster
     thrusterType: Angular
     requireSpace: false

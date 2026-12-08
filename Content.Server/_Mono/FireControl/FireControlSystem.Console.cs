@@ -122,6 +122,8 @@ public sealed partial class FireControlSystem : EntitySystem
             || !server.Consoles.Contains(uid))
             return;
 
+        _wgHack.WarnGunner(uid, args.Actor, args.Selected, args.Coordinates); // WOLFGATE(BoardingAction): tell the gunner why locked guns stay silent.
+
         // Fire the actual weapons
         FireWeapons((EntityUid)component.ConnectedServer, args.Selected, args.Coordinates, server);
 

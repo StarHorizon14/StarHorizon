@@ -295,6 +295,9 @@ public sealed partial class CargoSystem
             return;
         }
 
+        if (WgShipRefuses(uid, args.Actor)) // WOLFGATE(ShipCommand): a commanded ship's sale pallets don't buy from the barred
+            return; // WOLFGATE(ShipCommand)
+
         if (!SellPallets(gridUid, station, out var goods, args.Actor))  // Horizon - добавил поле actor
             return;
 
