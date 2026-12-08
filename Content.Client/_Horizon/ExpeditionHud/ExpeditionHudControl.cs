@@ -62,11 +62,6 @@ public sealed class ExpeditionHudControl : Control
         _timer = new VectorFont(bold, (int) MathF.Round(18 * scale));
     }
 
-    protected override void FrameUpdate(FrameEventArgs args)
-    {
-        Visible = _system.TryGetView(out _);
-    }
-
     protected override void Draw(DrawingHandleScreen h)
     {
         if (!_system.TryGetView(out var view))
