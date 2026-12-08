@@ -17,7 +17,7 @@ public sealed partial class MeleeParryComponent : Component
     /// Сколько секунд после взмаха действует окно парирования.
     /// </summary>
     [DataField]
-    public float Window = 0.2f;
+    public float Window = 0.1f;
 
     /// <summary>
     /// Парировать можно только широким взмахом (ПКМ).
@@ -59,13 +59,20 @@ public sealed partial class MeleeParryComponent : Component
     /// Сколько секунд снаряд висит в воздухе, прежде чем полететь обратно (хитстоп).
     /// </summary>
     [DataField]
-    public float FreezeTime = 0.15f;
+    public float FreezeTime = 0.2f;
 
     /// <summary>
     /// Можно ли отражать лазеры (хитскан).
     /// </summary>
     [DataField]
     public bool ParryHitscan = true;
+
+    /// <summary>
+    /// Во сколько раз одно отражение изнашивает оружие сильнее обычного удара
+    /// (в единицах <c>WeaponWear.WearPerUse</c>).
+    /// </summary>
+    [DataField]
+    public float WearMultiplier = 2f;
 
     [DataField]
     public SoundSpecifier ParrySound = new SoundPathSpecifier("/Audio/_Horizon/Effects/parry.ogg", AudioParams.Default.WithVolume(3f).WithMaxDistance(12f));

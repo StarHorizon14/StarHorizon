@@ -5,6 +5,11 @@
   description: Шоковая дубинка, разработанная с использованием утекшей технологии NanoTrasen. Имеет улучшенную систему энергопотребления.
   suffix: StarHorizon, AnCo, Weapon
   components:
+  # Horizon Durability start
+  - type: WeaponWear
+    maxDurability: 300
+    wearChance: 0.3
+  # Horizon Durability end
   - type: Sprite
     sprite: _Horizon/_Fractions/AnCo/Objects/Weapons/Melee/stunbaton.rsi
     layers:

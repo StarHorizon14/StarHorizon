@@ -113,6 +113,9 @@
   description: Модификация тяжелого револьвера, само наличие данного актива, наделяет вас властью над судьбами.
   suffix: StarHorizon, AnCo, Weapon
   components:
+  # Horizon Durability start
+  - type: WeaponWear
+  # Horizon Durability end
   - type: Sprite # janky here, but mag is optional and tied with chamber
     sprite: _Horizon/_Fractions/AnCo/Objects/Weapons/Guns/Ballistic/order-pistol.rsi
     layers:
