@@ -153,8 +153,6 @@ public sealed partial class MarketplaceSystem
 
         state.DeliveryCost = ent.Comp.DeliveryCost;
         state.Crystals = GetCrystalCount(loader);
-        if (viewer.Valid)
-            state.DeliveryPoints = GetDeliveryPoints(viewer);
 
         _cartridgeLoader.UpdateCartridgeUiState(loader, state, loader: loaderComp);
     }

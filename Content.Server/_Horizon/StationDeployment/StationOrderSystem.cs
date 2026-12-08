@@ -436,11 +436,7 @@ public sealed class StationOrderSystem : EntitySystem
         return true;
     }
 
-    /// <summary>
-    /// Internal (not private) so StationControlConsoleSystem can find the docked capsule to deliver
-    /// purchased upgrade equipment to.
-    /// </summary>
-    internal Entity<CargoCapsuleComponent>? FindActiveCapsule(EntityUid station)
+    private Entity<CargoCapsuleComponent>? FindActiveCapsule(EntityUid station)
     {
         var query = EntityQueryEnumerator<CargoCapsuleComponent>();
         while (query.MoveNext(out var uid, out var comp))

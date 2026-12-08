@@ -25,6 +25,7 @@ public sealed partial class StationControlConsoleWindow : FancyWindow
     public Action<int>? OnDeposit;
     public Action<string>? OnIffColorChange;
     public Action<ProtoId<StationUpgradePurchasePrototype>>? OnPurchaseUpgrade;
+    public Action<ProtoId<StationUpgradePurchasePrototype>, bool>? OnStartPlacement;
 
     [Dependency] private readonly IPrototypeManager _prototype = default!;
     [Dependency] private readonly IEntityManager _entity = default!;
@@ -115,6 +116,32 @@ public sealed partial class StationControlConsoleWindow : FancyWindow
             };
             buyButton.OnPressed += _ => OnPurchaseUpgrade?.Invoke(upgrade.Id);
 
+            var placeButtons = new BoxContainer
+            {
+                Orientation = BoxContainer.LayoutOrientation.Vertical,
+            };
+
+            if (upgrade.Pending > 0)
+            {
+                var placeButton = new Button
+                {
+                    Text = Loc.GetString("station-control-console-upgrade-place-button", ("count", upgrade.Pending)),
+                };
+                placeButton.OnPressed += _ => OnStartPlacement?.Invoke(upgrade.Id, false);
+                placeButtons.AddChild(placeButton);
+            }
+
+            // Only installed, non-permanent equipment can be moved (handheld rewards can't).
+            if (!proto.Permanent &&
+                upgrade.Purchased > upgrade.Pending &&
+                _prototype.TryIndex(proto.Entity, out var entityProto) &&
+                entityProto.Components.ContainsKey("StationUpgradeEquipment"))
+            {
+                var moveButton = new Button { Text = Loc.GetString("station-control-console-upgrade-move-button") };
+                moveButton.OnPressed += _ => OnStartPlacement?.Invoke(upgrade.Id, true);
+                placeButtons.AddChild(moveButton);
+            }
+
             var priceLabel = new RichTextLabel();
             priceLabel.SetMarkup(Loc.GetString("station-control-console-upgrade-price", ("price", upgrade.Price)));
 
@@ -163,7 +190,7 @@ public sealed partial class StationControlConsoleWindow : FancyWindow
                                             {
                                                 Orientation = BoxContainer.LayoutOrientation.Vertical,
                                                 VerticalAlignment = VAlignment.Center,
-                                                Children = { priceLabel, limitLabel, buyButton },
+                                                Children = { priceLabel, limitLabel, buyButton, placeButtons },
                                             },
                                         },
                                     },

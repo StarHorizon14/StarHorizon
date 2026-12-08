@@ -1,6 +1,3 @@
-using Content.Server._Horizon.StationDeployment.Components;
-using Content.Server._NF.BindToStation;
-using Content.Server.Cargo.Components;
 using Content.Server.Cargo.Systems;
 using Content.Server.Hands.Systems;
 using Content.Server.Shuttles.Systems;
@@ -45,8 +42,6 @@ public sealed class StationControlConsoleSystem : EntitySystem
     [Dependency] private readonly SharedContainerSystem _container = default!;
     [Dependency] private readonly SharedAudioSystem _audio = default!;
     [Dependency] private readonly ShuttleSystem _shuttle = default!;
-    [Dependency] private readonly StationOrderSystem _orderSystem = default!;
-    [Dependency] private readonly BindToStationSystem _bindToStation = default!;
 
     private int _maxNameLength;
 
@@ -238,54 +233,14 @@ public sealed class StationControlConsoleSystem : EntitySystem
             return;
         }
 
-        // Purchases arrive via the same cargo capsule ("tradedrop") used for order deliveries, not
-        // directly on the station - the capsule has to already be summoned and docked.
-        if (_orderSystem.FindActiveCapsule(station) is not { } capsule || !capsule.Comp.Docked)
-        {
-            _popup.PopupEntity(Loc.GetString("station-control-console-upgrade-no-capsule"), ent, player, PopupType.MediumCaution);
-            return;
-        }
-
-        if (FindPurchasePallet(capsule.Owner) is not { } pallet)
-        {
-            _popup.PopupEntity(Loc.GetString("station-control-console-upgrade-no-pallet"), ent, player, PopupType.MediumCaution);
-            return;
-        }
-
         _cargo.UpdateBankAccount((station, bank), -purchase.Price, bank.PrimaryAccount);
         devel.Purchases[args.PurchaseId] = purchasedCount + 1;
-
-        // Purchases are delivered flatpacked - the crew has to carry it to the station and unpack it
-        // there with a tool. Binding the flatpack to the station carries over to the unpacked
-        // equipment automatically (see SharedFlatpackSystem), which is what StationUpgradeEquipment
-        // checks to confirm it's on the grid it was bought for.
-        var spawned = EntityManager.SpawnEntity(purchase.Entity, Transform(pallet).Coordinates);
-        _bindToStation.BindToStation(spawned, station);
+        // Nothing is spawned yet - the owner installs it with the placement camera (StationPlacementSystem).
+        devel.Pending[args.PurchaseId] = devel.Pending.GetValueOrDefault(args.PurchaseId) + 1;
 
         _popup.PopupEntity(Loc.GetString("station-control-console-upgrade-purchased", ("name", Loc.GetString(purchase.Name))), ent, player, PopupType.Medium);
 
         UpdateUi(ent);
-    }
-
-    /// <summary>
-    /// Finds an anchored CargoPalletBuy-type pallet on the given grid (the docked capsule) to
-    /// deliver a purchase to.
-    /// </summary>
-    private EntityUid? FindPurchasePallet(EntityUid grid)
-    {
-        var query = AllEntityQuery<CargoPalletComponent, TransformComponent>();
-        while (query.MoveNext(out var uid, out var pallet, out var xform))
-        {
-            if (xform.GridUid != grid || !xform.Anchored)
-                continue;
-
-            if ((pallet.PalletType & BuySellType.Buy) == 0)
-                continue;
-
-            return uid;
-        }
-
-        return null;
     }
 
     private void OnCashSlotChanged(Entity<StationControlConsoleComponent> ent, ref EntInsertedIntoContainerMessage args)
@@ -298,7 +253,7 @@ public sealed class StationControlConsoleSystem : EntitySystem
         UpdateUi(ent);
     }
 
-    private void UpdateUi(Entity<StationControlConsoleComponent> ent)
+    internal void UpdateUi(Entity<StationControlConsoleComponent> ent)
     {
         var station = _station.GetOwningStation(ent.Owner);
         var name = station is { Valid: true } stationUid
@@ -343,7 +298,8 @@ public sealed class StationControlConsoleSystem : EntitySystem
                     currentLevel >= purchase.RequiredLevel,
                     purchase.Price <= balance && !limitReached,
                     purchase.Limit,
-                    purchased));
+                    purchased,
+                    devel.Pending.GetValueOrDefault(purchase.ID)));
             }
         }
 

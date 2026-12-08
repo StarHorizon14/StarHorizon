@@ -188,7 +188,7 @@
   entityIcon: MechGunMedigunRed
   discipline: NFMedical
   tier: 2
-  cost: 5000
+  cost: 10000
   recipeUnlocks:
     - MechGunMedigunRed
     - MechGunMedigunYellow

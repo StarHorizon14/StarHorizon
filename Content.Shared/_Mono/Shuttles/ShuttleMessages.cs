@@ -11,4 +11,12 @@ public sealed class ShuttleConsoleAutopilotPositionMessage : BoundUserInterfaceM
 {
     public MapCoordinates Coordinates;
     public Angle Angle;
+
+    /// <summary>
+    /// Horizon: multiplier of the distance the autopilot keeps from obstacles. The server clamps it.
+    /// </summary>
+    public float Safety = 1f;
+
+    public const float MinSafety = 0.1f;
+    public const float MaxSafety = 2f;
 }

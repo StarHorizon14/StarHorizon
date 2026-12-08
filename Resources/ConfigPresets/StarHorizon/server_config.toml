@@ -82,7 +82,8 @@ space_wind = true
 monstermos_rip_tiles = true
 monstermos_rip_strength = 0.5
 wind_damage_threshold = 150.0
-wind_damage_scale = 0.05
+wind_damage_scale = 0.025
+wind_damage_min_pressure = 50.0
 mmos_spacing_speed = 0.95
 mmos_max_wind = 1000.0
 

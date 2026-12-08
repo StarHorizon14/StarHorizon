@@ -20,6 +20,8 @@
     interfaces:
       enum.StationControlConsoleUiKey.Key:
         type: StationControlConsoleBoundUserInterface
+      enum.StationPlacementUiKey.Key:
+        type: StationPlacementBoundUserInterface
   - type: ItemSlots
   - type: ContainerContainer
     containers:

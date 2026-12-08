@@ -1,0 +1,32 @@
+// _Horizon: хитстоп парирования — застывший кадр с радиальным рывком, выцветанием и белой вспышкой.
+uniform highp float progress;
+const highp int SampleCount = 8;
+
+void fragment() {
+    highp vec2 dir = UV - vec2(0.5, 0.5);
+    highp float punch = 0.05 * (1.0 - progress);
+
+    // Радиальное "размытие удара" к центру экрана, затухает к концу заморозки.
+    highp vec3 col = vec3(0.0);
+    for (int i = 0; i < SampleCount; i++)
+    {
+        col += zTexture(UV - dir * punch * float(i) / float(SampleCount)).rgb;
+    }
+    col /= float(SampleCount);
+
+    // Высококонтрастное выцветание с тёплым оттенком.
+    highp float gray = dot(col, vec3(0.299, 0.587, 0.114));
+    highp vec3 mono = clamp((vec3(gray) - 0.5) * 1.8 + 0.5, 0.0, 1.0);
+    mono *= vec3(1.0, 0.97, 0.88);
+    highp vec3 result = mix(col, mono, 0.7);
+
+    // Виньетка, чтобы взгляд держался на точке удара.
+    highp float vignette = 1.0 - smoothstep(0.3, 0.85, length(dir) * 1.4);
+    result *= mix(0.55, 1.0, vignette);
+
+    // Белая вспышка в самом начале.
+    highp float flash = pow(1.0 - progress, 4.0) * 0.9;
+    result = mix(result, vec3(1.0), flash);
+
+    COLOR = vec4(result, 1.0);
+}

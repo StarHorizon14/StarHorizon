@@ -24,11 +24,12 @@
     sprite: _NF/Objects/Devices/communication.rsi
     heldPrefix: walkietalkie
   # Nuclear-14-Start
+  # Horizon
   - type: ActivatableUI
-    key: enum.HandheldRadioUiKey.Key
+    key: enum.Content.Shared._NF.Radio.HandheldRadioUiKey.Key
   - type: UserInterface
     interfaces:
-      enum.HandheldRadioUiKey.Key:
+      enum.Content.Shared._NF.Radio.HandheldRadioUiKey.Key:
         type: NFHandheldRadioBoundUserInterface
   # Nuclear-14-End
   - type: Appearance

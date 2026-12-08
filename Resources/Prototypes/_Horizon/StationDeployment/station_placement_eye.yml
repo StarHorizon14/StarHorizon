@@ -1,0 +1,12 @@
+# The remote camera of the station control console's placement mode. Has no sprite layers, so
+# nobody sees it. Kept on the console's grid by StationPlacementRulesSystem.
+- type: entity
+  parent:
+  - Incorporeal
+  - BaseMob
+  id: StationPlacementEye
+  name: placement camera
+  categories: [ HideSpawnMenu, DoNotMap ]
+  components:
+  - type: NoFTL
+  - type: StationPlacementEye

@@ -40,7 +40,6 @@
   - type: UseDelay
     delay: 4
   - type: PNV
-  - type: ShowSyndicateIcons
   - type: FlashImmunity
 
 - type: entity

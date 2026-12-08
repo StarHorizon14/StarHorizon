@@ -27,3 +27,108 @@
   id: ShiftStartBackground
   kind: source
   path: "/Textures/_Horizon/Shaders/shift_start_bg.swsl"
+
+
+- type: shader
+  id: HorizonParryFreeze
+  kind: source
+  path: "/Textures/_Horizon/Shaders/parry_freeze.swsl"
+  
+- type: shader
+  id: WeaponWrap
+  kind: source
+  path: "/Textures/_Horizon/Shaders/weapon_wrap.swsl"
+  params:
+    primary: 1, 1, 1
+    secondary: 1, 1, 1
+    tertiary: 1, 1, 1
+    pattern: 0
+    metallic: 0
+    strength: 0.92
+    accent: 1, 1, 1
+    accentMode: 0
+    brightness: 1
+    alpha: 1
+    patternScale: 1
+    detail: 1
+    flatten: 0
+    trim: 1, 1, 1
+    trimMode: 0
+    parts: 1, 1, 1
+    parts2: 1, 1, 1
+    parts3: 1, 1, 1
+    partsMode: 0
+    partsAreas: 7
+    partsThreshold: 0.22
+    fade: 0, 0, 0
+    fadeMode: 0
+    fadeDetails: 1
+    fadeAxis: 0
+    cellShade: 0
+    remapGray: 1, 1, 1, 0
+    remapWhite: 1, 1, 1, 0
+    remapRed: 1, 1, 1, 0
+    remapYellow: 1, 1, 1, 0
+    remapGreen: 1, 1, 1, 0
+    remapBlue: 1, 1, 1, 0
+    paletteMode: 0
+    paletteBody0: 0, 0, 0
+    paletteBody1: 0, 0, 0
+    paletteBody2: 0, 0, 0
+    paletteBody3: 0, 0, 0
+    paletteAccent0: 0, 0, 0
+    paletteAccent1: 0, 0, 0
+    paletteAccent2: 0, 0, 0
+    paletteAccent3: 0, 0, 0
+
+- type: shader
+  id: WeaponWrapUnshaded
+  kind: source
+  path: "/Textures/_Horizon/Shaders/weapon_wrap_unshaded.swsl"
+  params:
+    primary: 1, 1, 1
+    secondary: 1, 1, 1
+    tertiary: 1, 1, 1
+    pattern: 0
+    metallic: 0
+    strength: 0
+    accent: 1, 1, 1
+    accentMode: 0
+    brightness: 1
+    alpha: 1
+    patternScale: 1
+    detail: 1
+    flatten: 0
+    trim: 1, 1, 1
+    trimMode: 0
+    parts: 1, 1, 1
+    parts2: 1, 1, 1
+    parts3: 1, 1, 1
+    partsMode: 0
+    partsAreas: 7
+    partsThreshold: 0.22
+    fade: 0, 0, 0
+    fadeMode: 0
+    fadeDetails: 1
+    fadeAxis: 0
+    cellShade: 0
+    remapGray: 1, 1, 1, 0
+    remapWhite: 1, 1, 1, 0
+    remapRed: 1, 1, 1, 0
+    remapYellow: 1, 1, 1, 0
+    remapGreen: 1, 1, 1, 0
+    remapBlue: 1, 1, 1, 0
+    paletteMode: 0
+    paletteBody0: 0, 0, 0
+    paletteBody1: 0, 0, 0
+    paletteBody2: 0, 0, 0
+    paletteBody3: 0, 0, 0
+    paletteAccent0: 0, 0, 0
+    paletteAccent1: 0, 0, 0
+    paletteAccent2: 0, 0, 0
+    paletteAccent3: 0, 0, 0
+
+- type: shader
+  id: WeaponWrapGlitchHit
+  kind: source
+  path: "/Textures/_Horizon/Shaders/weapon_wrap_glitch_hit.swsl"

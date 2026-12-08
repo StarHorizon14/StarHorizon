@@ -1,0 +1,4 @@
+- files: ["theme.ogg", "shot.ogg"]
+  license: "CC-BY-SA-3.0"
+  copyright: "Original chiptune loop and shot sound for the Confetti weapon wrap, synthesized for StarHorizon (Tools/_Horizon/cosmic_wrap_assets.py)."
+  source: "https://github.com/lAstronautl/StarHorizon"

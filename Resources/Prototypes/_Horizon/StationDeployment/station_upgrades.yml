@@ -1,11 +1,10 @@
 # Station upgrade equipment - purchasable via the station control console once a development
-# category reaches the required level. Delivered flatpacked to the docked cargo capsule
-# ("tradedrop"); the crew has to carry it to the station and unpack it with a tool there. The
-# unpacked machine stays inert until activated with the station owner's ID card
-# (StationUpgradeEquipmentSystem), which also anchors it in place.
+# category reaches the required level. The station owner installs it on the station grid with the
+# console's placement camera (StationPlacementSystem), which spawns it anchored where they choose.
 #
-# These are the vanilla/NF bank ATM computers, just wrapped with StationUpgradeEquipment so
-# they have to be installed and activated by the station owner like any other purchase.
+# "permanent: true" on a purchase means it can't be moved or unanchored once installed.
+#
+# The entities are the vanilla/NF machines, just wrapped with StationUpgradeEquipment.
 
 - type: entity
   parent: ComputerWithdrawBankATM
@@ -28,33 +27,6 @@
   components:
   - type: StationUpgradeEquipment
 
-- type: entity
-  parent: BaseNFFlatpack
-  id: StationUpgradeWithdrawAtmFlatpack
-  name: station bank terminal flatpack (withdraw-only)
-  description: A flatpack used for installing a withdraw-only bank terminal on a deployed station.
-  components:
-  - type: Flatpack
-    entity: StationUpgradeWithdrawAtm
-
-- type: entity
-  parent: BaseNFFlatpack
-  id: StationUpgradeBlackMarketAtmFlatpack
-  name: station black market terminal flatpack
-  description: A flatpack used for installing a black market bank terminal on a deployed station.
-  components:
-  - type: Flatpack
-    entity: StationUpgradeBlackMarketAtm
-
-- type: entity
-  parent: BaseNFFlatpack
-  id: StationUpgradeFullAtmFlatpack
-  name: station bank terminal flatpack
-  description: A flatpack used for installing a full-service bank terminal on a deployed station.
-  components:
-  - type: Flatpack
-    entity: StationUpgradeFullAtm
-
 - type: stationUpgradePurchase
   id: StationUpgradeWithdrawAtmPurchase
   name: station-upgrade-withdraw-atm-name
@@ -62,7 +34,7 @@
   category: NFService
   requiredLevel: 3
   price: 50000
-  entity: StationUpgradeWithdrawAtmFlatpack
+  entity: StationUpgradeWithdrawAtm
   limit: 5
 
 - type: stationUpgradePurchase
@@ -72,7 +44,7 @@
   category: NFService
   requiredLevel: 5
   price: 80000
-  entity: StationUpgradeBlackMarketAtmFlatpack
+  entity: StationUpgradeBlackMarketAtm
   limit: 5
 
 - type: stationUpgradePurchase
@@ -80,9 +52,9 @@
   name: station-upgrade-full-atm-name
   description: station-upgrade-full-atm-description
   category: NFService
-  requiredLevel: 10
+  requiredLevel: 8
   price: 150000
-  entity: StationUpgradeFullAtmFlatpack
+  entity: StationUpgradeFullAtm
   limit: 5
 
 # Heavier equipment upgrades - same delivery/activation flow as the ATMs above. Machines wired
@@ -195,132 +167,7 @@
   components:
   - type: StationUpgradeEquipment
 
-- type: entity
-  parent: BaseNFFlatpack
-  id: StationUpgradeSalvageMagnetFlatpack
-  name: station salvage magnet flatpack
-  description: A flatpack used for installing a salvage magnet on a deployed station.
-  components:
-  - type: Flatpack
-    entity: StationUpgradeSalvageMagnet
-
 # Disabled - see StationUpgradeGateway above.
-# - type: entity
-#   parent: BaseNFFlatpack
-#   id: StationUpgradeGatewayFlatpack
-#   name: station gateway flatpack
-#   description: A flatpack used for installing a gateway on a deployed station.
-#   components:
-#   - type: Flatpack
-#     entity: StationUpgradeGateway
-
-- type: entity
-  parent: BaseNFFlatpack
-  id: StationUpgradeEnergyAirConverterFlatpack
-  name: station energy-to-air converter flatpack
-  description: A flatpack used for installing an energy-to-air converter on a deployed station.
-  components:
-  - type: Flatpack
-    entity: StationUpgradeEnergyAirConverter
-
-- type: entity
-  parent: BaseNFFlatpack
-  id: StationUpgradeAntiMatterFabricatorFlatpack
-  name: station anti-matter fabricator flatpack
-  description: A flatpack used for installing an anti-matter fabricator on a deployed station.
-  components:
-  - type: Flatpack
-    entity: StationUpgradeAntiMatterFabricator
-
-- type: entity
-  parent: BaseNFFlatpack
-  id: StationUpgradePowerTransmissionPointFlatpack
-  name: station power transmission point flatpack
-  description: A flatpack used for installing a power transmission point on a deployed station.
-  components:
-  - type: Flatpack
-    entity: StationUpgradePowerTransmissionPoint
-
-- type: entity
-  parent: BaseNFFlatpack
-  id: StationUpgradeSMESBigFlatpack
-  name: station BLES flatpack
-  description: A flatpack used for installing a bluespace-leveraged energy storage unit on a deployed station.
-  components:
-  - type: Flatpack
-    entity: StationUpgradeSMESBig
-
-- type: entity
-  parent: BaseNFFlatpack
-  id: StationUpgradeCryoPodFlatpack
-  name: station cryo pod flatpack
-  description: A flatpack used for installing a cryo sleep pod on a deployed station.
-  components:
-  - type: Flatpack
-    entity: StationUpgradeCryoPod
-
-- type: entity
-  parent: BaseNFFlatpack
-  id: StationUpgradeFlatpackVendFlatpack
-  name: station FlatpackVend flatpack
-  description: A flatpack used for installing a FlatpackVend vending machine on a deployed station.
-  components:
-  - type: Flatpack
-    entity: StationUpgradeFlatpackVend
-
-- type: entity
-  parent: BaseNFFlatpack
-  id: StationUpgradeGasSalePointFlatpack
-  name: station gas sale point flatpack
-  description: A flatpack used for installing a gas sale point on a deployed station.
-  components:
-  - type: Flatpack
-    entity: StationUpgradeGasSalePoint
-
-- type: entity
-  parent: BaseNFFlatpack
-  id: StationUpgradeGasSalePortFlatpack
-  name: station gas sale port flatpack
-  description: A flatpack used for installing a dockable gas sale port on a deployed station.
-  components:
-  - type: Flatpack
-    entity: StationUpgradeGasSalePort
-
-- type: entity
-  parent: BaseNFFlatpack
-  id: StationUpgradeAmmoVendFlatpack
-  name: station ammo vendor flatpack
-  description: A flatpack used for installing an ammunition vending machine on a deployed station.
-  components:
-  - type: Flatpack
-    entity: StationUpgradeAmmoVend
-
-- type: entity
-  parent: BaseNFFlatpack
-  id: StationUpgradePickNPackVendFlatpack
-  name: station Pick n' Pack flatpack
-  description: A flatpack used for installing a Pick n' Pack vending machine on a deployed station.
-  components:
-  - type: Flatpack
-    entity: StationUpgradePickNPackVend
-
-- type: entity
-  parent: BaseNFFlatpack
-  id: StationUpgradePalletConsoleLowMarketFlatpack
-  name: station cargo sale computer flatpack (low market)
-  description: A flatpack used for installing a low-market cargo sale computer on a deployed station.
-  components:
-  - type: Flatpack
-    entity: StationUpgradePalletConsoleLowMarket
-
-- type: entity
-  parent: BaseNFFlatpack
-  id: StationUpgradePalletConsoleNormalMarketFlatpack
-  name: station cargo sale computer flatpack
-  description: A flatpack used for installing a cargo sale computer on a deployed station.
-  components:
-  - type: Flatpack
-    entity: StationUpgradePalletConsoleNormalMarket
 
 - type: stationUpgradePurchase
   id: StationUpgradeSalvageMagnetPurchase
@@ -329,7 +176,7 @@
   category: NFEngineering
   requiredLevel: 4
   price: 120000
-  entity: StationUpgradeSalvageMagnetFlatpack
+  entity: StationUpgradeSalvageMagnet
   limit: 1
 
 # Disabled - see StationUpgradeGateway above.
@@ -340,7 +187,7 @@
 #   category: NFScience
 #   requiredLevel: 8
 #   price: 50000
-#   entity: StationUpgradeGatewayFlatpack
+#   entity: StationUpgradeGateway
 #   limit: 1
 
 - type: stationUpgradePurchase
@@ -350,7 +197,8 @@
   category: NFEngineering
   requiredLevel: 5
   price: 200000
-  entity: StationUpgradeEnergyAirConverterFlatpack
+  entity: StationUpgradeEnergyAirConverter
+  permanent: true
   limit: 1
 
 - type: stationUpgradePurchase
@@ -360,7 +208,8 @@
   category: NFEngineering
   requiredLevel: 8
   price: 400000
-  entity: StationUpgradeAntiMatterFabricatorFlatpack
+  entity: StationUpgradeAntiMatterFabricator
+  permanent: true
   limit: 1
 
 - type: stationUpgradePurchase
@@ -370,7 +219,8 @@
   category: NFEngineering
   requiredLevel: 3
   price: 150000
-  entity: StationUpgradePowerTransmissionPointFlatpack
+  entity: StationUpgradePowerTransmissionPoint
+  permanent: true
   limit: 2
 
 - type: stationUpgradePurchase
@@ -380,7 +230,7 @@
   category: NFEngineering
   requiredLevel: 2
   price: 80000
-  entity: StationUpgradeSMESBigFlatpack
+  entity: StationUpgradeSMESBig
   limit: 4
 
 - type: stationUpgradePurchase
@@ -390,7 +240,8 @@
   category: NFService
   requiredLevel: 2
   price: 60000
-  entity: StationUpgradeCryoPodFlatpack
+  entity: StationUpgradeCryoPod
+  permanent: true
   limit: 2
 
 - type: stationUpgradePurchase
@@ -400,7 +251,7 @@
   category: NFService
   requiredLevel: 1
   price: 30000
-  entity: StationUpgradeFlatpackVendFlatpack
+  entity: StationUpgradeFlatpackVend
   limit: 4
 
 - type: stationUpgradePurchase
@@ -410,7 +261,7 @@
   category: NFEngineering
   requiredLevel: 3
   price: 50000
-  entity: StationUpgradeGasSalePointFlatpack
+  entity: StationUpgradeGasSalePoint
   limit: 1
 
 - type: stationUpgradePurchase
@@ -420,7 +271,7 @@
   category: NFEngineering
   requiredLevel: 3
   price: 5000
-  entity: StationUpgradeGasSalePortFlatpack
+  entity: StationUpgradeGasSalePort
   limit: 1
 
 - type: stationUpgradePurchase
@@ -430,7 +281,7 @@
   category: NFArsenalMercenary
   requiredLevel: 3
   price: 70000
-  entity: StationUpgradeAmmoVendFlatpack
+  entity: StationUpgradeAmmoVend
   limit: 1
 
 - type: stationUpgradePurchase
@@ -440,7 +291,7 @@
   category: NFService
   requiredLevel: 2
   price: 50000
-  entity: StationUpgradePickNPackVendFlatpack
+  entity: StationUpgradePickNPackVend
   limit: 1
 
 - type: stationUpgradePurchase
@@ -450,7 +301,7 @@
   category: NFService
   requiredLevel: 1
   price: 40000
-  entity: StationUpgradePalletConsoleLowMarketFlatpack
+  entity: StationUpgradePalletConsoleLowMarket
   limit: 1
 
 - type: stationUpgradePurchase
@@ -460,7 +311,7 @@
   category: NFService
   requiredLevel: 4
   price: 100000
-  entity: StationUpgradePalletConsoleNormalMarketFlatpack
+  entity: StationUpgradePalletConsoleNormalMarket
   limit: 1
 
 # Station-bound tools - not StationUpgradeEquipment (those anchor into place; these stay handheld
@@ -489,24 +340,6 @@
   - type: AdvancedRCD
     allowBoardInsertion: false
 
-- type: entity
-  parent: BaseNFFlatpack
-  id: StationRCDFlatpack
-  name: station RCD flatpack
-  description: A flatpack used for delivering a station-bound RCD.
-  components:
-  - type: Flatpack
-    entity: StationRCD
-
-- type: entity
-  parent: BaseNFFlatpack
-  id: StationAdvancedRCDFlatpack
-  name: station construction pistol flatpack
-  description: A flatpack used for delivering a station-bound construction pistol.
-  components:
-  - type: Flatpack
-    entity: StationAdvancedRCD
-
 - type: stationUpgradePurchase
   id: StationRCDPurchase
   name: station-upgrade-rcd-name
@@ -514,7 +347,7 @@
   category: NFEngineering
   requiredLevel: 2
   price: 60000
-  entity: StationRCDFlatpack
+  entity: StationRCD
   limit: 4
 
 - type: stationUpgradePurchase
@@ -524,5 +357,126 @@
   category: NFEngineering
   requiredLevel: 5
   price: 150000
-  entity: StationAdvancedRCDFlatpack
+  entity: StationAdvancedRCD
+  limit: 1
+
+# Reputation rewards: science, mercenary and service additions.
+
+- type: entity
+  parent: CargoPalletSell
+  id: StationUpgradeCargoPalletSell
+  suffix: Station Upgrade
+  components:
+  - type: StationUpgradeEquipment
+
+- type: stationUpgradePurchase
+  id: StationUpgradeCargoPalletSellPurchase
+  name: station-upgrade-cargo-pallet-sell-name
+  description: station-upgrade-cargo-pallet-sell-description
+  category: NFScience
+  requiredLevel: 1
+  price: 5000
+  entity: StationUpgradeCargoPalletSell
+  limit: 9
+
+- type: entity
+  parent: VendingMachineVendomatPOI
+  id: StationUpgradeVendomatVend
+  suffix: Station Upgrade
+  components:
+  - type: StationUpgradeEquipment
+
+- type: stationUpgradePurchase
+  id: StationUpgradeVendomatVendPurchase
+  name: station-upgrade-vendomat-vend-name
+  description: station-upgrade-vendomat-vend-description
+  category: NFScience
+  requiredLevel: 1
+  price: 40000
+  entity: StationUpgradeVendomatVend
+  limit: 1
+
+- type: entity
+  parent: VendingMachineRobotics
+  id: StationUpgradeRoboticsVend
+  suffix: Station Upgrade
+  components:
+  - type: StationUpgradeEquipment
+
+- type: stationUpgradePurchase
+  id: StationUpgradeRoboticsVendPurchase
+  name: station-upgrade-robotics-vend-name
+  description: station-upgrade-robotics-vend-description
+  category: NFScience
+  requiredLevel: 2
+  price: 50000
+  entity: StationUpgradeRoboticsVend
+  limit: 1
+
+- type: entity
+  parent: MachineAnomalyGenerator
+  id: StationUpgradeAnomalyGenerator
+  suffix: Station Upgrade
+  components:
+  - type: StationUpgradeEquipment
+
+- type: stationUpgradePurchase
+  id: StationUpgradeAnomalyGeneratorPurchase
+  name: station-upgrade-anomaly-generator-name
+  description: station-upgrade-anomaly-generator-description
+  category: NFScience
+  requiredLevel: 6
+  price: 200000
+  entity: StationUpgradeAnomalyGenerator
+  limit: 1
+
+- type: entity
+  parent: NonLethalVendingMachinePOI
+  id: StationUpgradeNonLethalVend
+  suffix: Station Upgrade
+  components:
+  - type: StationUpgradeEquipment
+
+- type: stationUpgradePurchase
+  id: StationUpgradeNonLethalVendPurchase
+  name: station-upgrade-nonlethal-vend-name
+  description: station-upgrade-nonlethal-vend-description
+  category: NFArsenalMercenary
+  requiredLevel: 1
+  price: 30000
+  entity: StationUpgradeNonLethalVend
+  limit: 1
+
+- type: entity
+  parent: VendingMachineExpeditionaryFlatpackVend
+  id: StationUpgradeExpeditionaryFlatpackVend
+  suffix: Station Upgrade
+  components:
+  - type: StationUpgradeEquipment
+
+- type: stationUpgradePurchase
+  id: StationUpgradeExpeditionaryFlatpackVendPurchase
+  name: station-upgrade-expeditionary-flatpack-vend-name
+  description: station-upgrade-expeditionary-flatpack-vend-description
+  category: NFArsenalMercenary
+  requiredLevel: 5
+  price: 150000
+  entity: StationUpgradeExpeditionaryFlatpackVend
+  limit: 1
+
+- type: entity
+  parent: ComputerMarketplace
+  id: StationUpgradeMarketplace
+  suffix: Station Upgrade
+  components:
+  - type: StationUpgradeEquipment
+
+- type: stationUpgradePurchase
+  id: StationUpgradeMarketplacePurchase
+  name: station-upgrade-marketplace-name
+  description: station-upgrade-marketplace-description
+  category: NFService
+  requiredLevel: 6
+  price: 50000
+  entity: StationUpgradeMarketplace
   limit: 1

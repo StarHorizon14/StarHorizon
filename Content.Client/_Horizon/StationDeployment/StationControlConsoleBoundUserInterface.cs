@@ -23,6 +23,7 @@ public sealed class StationControlConsoleBoundUserInterface : BoundUserInterface
         _window.OnDeposit += amount => SendMessage(new StationBankDepositMessage(amount, null, null));
         _window.OnIffColorChange += colorHex => SendMessage(new StationControlConsoleSetIffColorMessage(colorHex));
         _window.OnPurchaseUpgrade += purchaseId => SendMessage(new StationControlConsolePurchaseUpgradeMessage(purchaseId));
+        _window.OnStartPlacement += (purchaseId, move) => SendMessage(new StationControlConsoleStartPlacementMessage(purchaseId, move));
     }
 
     protected override void UpdateState(BoundUserInterfaceState state)

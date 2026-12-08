@@ -1,4 +1,5 @@
 using Content.Shared._Horizon.Shuttles;
+using Content.Shared._Mono.Shuttles;
 using Content.Shared._Horizon.Shuttles.Components;
 using Content.Client._Horizon.Shuttles;
 using Content.Client.Shuttles.Systems;
@@ -75,7 +76,10 @@ public sealed partial class MapScreen : BoxContainer
     private TimeSpan _concentrationStateIgnoredUntil;
     private bool _concentrationShown;
     private int _concentrationRangeShown = -1;
-    public event Action<MapCoordinates, Angle>? RequestAutopilot; // Mono
+    public event Action<MapCoordinates, Angle, float>? RequestAutopilot; // Mono; Horizon: + safety
+
+    // Horizon: remembered so reopening a console keeps the pilot's choice
+    private static float _autopilotSafety = 1f;
 
     private readonly Dictionary<MapId, BoxContainer> _mapHeadings = new();
     private readonly Dictionary<MapId, List<IMapObject>> _mapObjects = new();
@@ -108,6 +112,17 @@ public sealed partial class MapScreen : BoxContainer
         MapFTLButton.OnToggled += FtlPreviewToggled;
         MapAutopilotButton.OnToggled += AutopilotPreviewToggled; // Mono
         MapMarkButton.OnToggled += obj => MapRadar.MarkMode = obj.Pressed; // Lua
+        // Horizon start: autopilot obstacle distance, shown in percent
+        AutopilotSafetySlider.MinValue = ShuttleConsoleAutopilotPositionMessage.MinSafety * 100f;
+        AutopilotSafetySlider.MaxValue = ShuttleConsoleAutopilotPositionMessage.MaxSafety * 100f;
+        AutopilotSafetySlider.Value = _autopilotSafety * 100f;
+        AutopilotSafetySlider.OnValueChanged += range =>
+        {
+            _autopilotSafety = MathF.Round(range.Value) / 100f;
+            UpdateAutopilotSafetyLabel();
+        };
+        UpdateAutopilotSafetyLabel();
+        // Horizon end
         MapFtlConcentrateButton.OnToggled += obj =>
         {
             // Keep the pressed state the player chose until the server's answer has had time to arrive.
@@ -141,7 +156,7 @@ public sealed partial class MapScreen : BoxContainer
             // Mono: in autopilot mode the clicked point is an autopilot destination
             if (_autopilotTargeting)
             {
-                RequestAutopilot?.Invoke(coords, angle);
+                RequestAutopilot?.Invoke(coords, angle, _autopilotSafety);
                 SetTargeting(false, true);
                 return;
             }
@@ -260,6 +275,13 @@ public sealed partial class MapScreen : BoxContainer
             MapRadar.MarkMode = false;
             MapMarkButton.Disabled = true;
         }
+    }
+
+    // Horizon
+    private void UpdateAutopilotSafetyLabel()
+    {
+        AutopilotSafetyLabel.Text = Loc.GetString("shuttle-console-autopilot-safety",
+            ("percent", (int) MathF.Round(_autopilotSafety * 100f)));
     }
 
     private void FtlPreviewToggled(BaseButton.ButtonToggledEventArgs obj)

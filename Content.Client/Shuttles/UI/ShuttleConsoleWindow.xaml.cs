@@ -20,7 +20,7 @@ public sealed partial class ShuttleConsoleWindow : FancyWindow,
     public event Action<MapCoordinates, Angle>? RequestFTL;
     public event Action<NetEntity, Angle>? RequestBeaconFTL;
     public event Action<NetEntity?, NetEntity>? RequestTrackEntity; // Frontier
-    public event Action<MapCoordinates, Angle>? RequestAutopilot; // Mono
+    public event Action<MapCoordinates, Angle, float>? RequestAutopilot; // Mono; Horizon: + safety
     public event Action<bool>? RequestFtlConcentration; // Horizon
 
     public event Action<NetEntity, NetEntity>? DockRequest;
@@ -63,9 +63,9 @@ public sealed partial class ShuttleConsoleWindow : FancyWindow,
         };
 
         // Mono
-        MapContainer.RequestAutopilot += (coords, angle) =>
+        MapContainer.RequestAutopilot += (coords, angle, safety) =>
         {
-            RequestAutopilot?.Invoke(coords, angle);
+            RequestAutopilot?.Invoke(coords, angle, safety);
         };
 
         // Frontier: entity tracking

@@ -23,7 +23,8 @@ public readonly record struct StationUpgradePurchaseUiEntry(
     bool Unlocked,
     bool Affordable,
     int? Limit,
-    int Purchased);
+    int Purchased,
+    int Pending);
 
 [Serializable, NetSerializable]
 public sealed class StationControlConsoleBuiState : BoundUserInterfaceState

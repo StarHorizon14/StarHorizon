@@ -1,0 +1,2511 @@
+# _Horizon: рулоны плёнки для обёртки оружия. Клик рулоном по огнестрельному оружию наносит обёртку.
+# Узор рулона рисуется тем же шейдером WeaponWrap, что и на оружии (слой "film").
+
+- type: entity
+  abstract: true
+  parent: BaseItem
+  id: BaseWeaponWrapRoll
+  name: рулон плёнки для оружия
+  description: Виниловая плёнка, чтобы обернуть оружие. Кликните рулоном по оружию, чтобы нанести.
+  components:
+  - type: Sprite
+    sprite: _Horizon/Objects/Tools/weapon_wrap.rsi
+    layers:
+    - state: roll
+    - state: film
+      map: [ "film" ]
+    - state: shine
+  - type: Item
+    size: Small
+  - type: StaticPrice
+    price: 250
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollArctic
+  name: "рулон плёнки «Арктика»"
+  components:
+  - type: WeaponWrapItem
+    wrap: Arctic
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollDesert
+  name: "рулон плёнки «Пустынный камуфляж»"
+  components:
+  - type: WeaponWrapItem
+    wrap: Desert
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollWoodland
+  name: "рулон плёнки «Лесной камуфляж»"
+  components:
+  - type: WeaponWrapItem
+    wrap: Woodland
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollUrban
+  name: "рулон плёнки «Городской камуфляж»"
+  components:
+  - type: WeaponWrapItem
+    wrap: Urban
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollCobalt
+  name: "рулон плёнки «Кобальт»"
+  components:
+  - type: WeaponWrapItem
+    wrap: Cobalt
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollCrimson
+  name: "рулон плёнки «Багровый»"
+  components:
+  - type: WeaponWrapItem
+    wrap: Crimson
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollGold
+  name: "рулон плёнки «Золото»"
+  components:
+  - type: WeaponWrapItem
+    wrap: Gold
+  - type: StaticPrice
+    price: 600
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollTiger
+  name: "рулон плёнки «Тигр»"
+  components:
+  - type: WeaponWrapItem
+    wrap: Tiger
+  - type: StaticPrice
+    price: 350
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollCarbon
+  name: "рулон плёнки «Карбон»"
+  components:
+  - type: WeaponWrapItem
+    wrap: Carbon
+  - type: StaticPrice
+    price: 400
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollSynthwave
+  name: "рулон плёнки «Синтвейв»"
+  components:
+  - type: WeaponWrapItem
+    wrap: Synthwave
+  - type: StaticPrice
+    price: 400
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollHologram
+  name: "рулон плёнки «Голограмма»"
+  components:
+  - type: WeaponWrapItem
+    wrap: Hologram
+  - type: StaticPrice
+    price: 900
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollNightCamo
+  name: "рулон плёнки «Ночной камуфляж»"
+  components:
+  - type: WeaponWrapItem
+    wrap: NightCamo
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollSunset
+  name: "рулон плёнки «Закат»"
+  components:
+  - type: WeaponWrapItem
+    wrap: Sunset
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollChrome
+  name: "рулон плёнки «Хром»"
+  components:
+  - type: WeaponWrapItem
+    wrap: Chrome
+  - type: StaticPrice
+    price: 500
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollRoseGold
+  name: "рулон плёнки «Розовое золото»"
+  components:
+  - type: WeaponWrapItem
+    wrap: RoseGold
+  - type: StaticPrice
+    price: 500
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollDigitalTundra
+  name: "рулон плёнки «Цифра: тундра»"
+  components:
+  - type: WeaponWrapItem
+    wrap: DigitalTundra
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollDigitalJungle
+  name: "рулон плёнки «Цифра: джунгли»"
+  components:
+  - type: WeaponWrapItem
+    wrap: DigitalJungle
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollDigitalDesert
+  name: "рулон плёнки «Цифра: пустыня»"
+  components:
+  - type: WeaponWrapItem
+    wrap: DigitalDesert
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollZebra
+  name: "рулон плёнки «Зебра»"
+  components:
+  - type: WeaponWrapItem
+    wrap: Zebra
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollOcean
+  name: "рулон плёнки «Океан»"
+  components:
+  - type: WeaponWrapItem
+    wrap: Ocean
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollFlames
+  name: "рулон плёнки «Пламя»"
+  components:
+  - type: WeaponWrapItem
+    wrap: Flames
+  - type: StaticPrice
+    price: 600
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollBlueFlames
+  name: "рулон плёнки «Синее пламя»"
+  components:
+  - type: WeaponWrapItem
+    wrap: BlueFlames
+  - type: StaticPrice
+    price: 600
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollMarble
+  name: "рулон плёнки «Мрамор»"
+  components:
+  - type: WeaponWrapItem
+    wrap: Marble
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollMalachite
+  name: "рулон плёнки «Малахит»"
+  components:
+  - type: WeaponWrapItem
+    wrap: Malachite
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollObsidian
+  name: "рулон плёнки «Обсидиан»"
+  components:
+  - type: WeaponWrapItem
+    wrap: Obsidian
+  - type: StaticPrice
+    price: 600
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollLeopard
+  name: "рулон плёнки «Леопард»"
+  components:
+  - type: WeaponWrapItem
+    wrap: Leopard
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollSnowLeopard
+  name: "рулон плёнки «Снежный барс»"
+  components:
+  - type: WeaponWrapItem
+    wrap: SnowLeopard
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollGraffiti
+  name: "рулон плёнки «Граффити»"
+  components:
+  - type: WeaponWrapItem
+    wrap: Graffiti
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollBloodSplatter
+  name: "рулон плёнки «Кровавые брызги»"
+  components:
+  - type: WeaponWrapItem
+    wrap: BloodSplatter
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollHazard
+  name: "рулон плёнки «Опасность»"
+  components:
+  - type: WeaponWrapItem
+    wrap: Hazard
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollConstruction
+  name: "рулон плёнки «Стройка»"
+  components:
+  - type: WeaponWrapItem
+    wrap: Construction
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollDamascus
+  name: "рулон плёнки «Дамаск»"
+  components:
+  - type: WeaponWrapItem
+    wrap: Damascus
+  - type: StaticPrice
+    price: 700
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollGalaxy
+  name: "рулон плёнки «Галактика»"
+  components:
+  - type: WeaponWrapItem
+    wrap: Galaxy
+  - type: StaticPrice
+    price: 700
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollNebula
+  name: "рулон плёнки «Туманность»"
+  components:
+  - type: WeaponWrapItem
+    wrap: Nebula
+  - type: StaticPrice
+    price: 700
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollCircuit
+  name: "рулон плёнки «Микросхема»"
+  components:
+  - type: WeaponWrapItem
+    wrap: Circuit
+  - type: StaticPrice
+    price: 500
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollCyberpunk
+  name: "рулон плёнки «Киберпанк»"
+  components:
+  - type: WeaponWrapItem
+    wrap: Cyberpunk
+  - type: StaticPrice
+    price: 500
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollChecker
+  name: "рулон плёнки «Шахматы»"
+  components:
+  - type: WeaponWrapItem
+    wrap: Checker
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollLava
+  name: "рулон плёнки «Лава»"
+  components:
+  - type: WeaponWrapItem
+    wrap: Lava
+  - type: StaticPrice
+    price: 900
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollTartan
+  name: "рулон плёнки «Шотландка»"
+  components:
+  - type: WeaponWrapItem
+    wrap: Tartan
+  - type: StaticPrice
+    price: 900
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollStarfield
+  name: "рулон плёнки «Звёздное небо»"
+  components:
+  - type: WeaponWrapItem
+    wrap: Starfield
+  - type: StaticPrice
+    price: 900
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollZigzag
+  name: "рулон плёнки «Зигзаг»"
+  components:
+  - type: WeaponWrapItem
+    wrap: Zigzag
+  - type: StaticPrice
+    price: 900
+
+# Линейка АнКо
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollAnCoWhite
+  name: "рулон плёнки «АнКо: Белый отдел»"
+  components:
+  - type: WeaponWrapItem
+    wrap: AnCoWhite
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollAnCoCobalt
+  name: "рулон плёнки «АнКо: Кобальтовый реактор»"
+  components:
+  - type: WeaponWrapItem
+    wrap: AnCoCobalt
+  - type: StaticPrice
+    price: 600
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollAnCoCouncil
+  name: "рулон плёнки «АнКо: Золото совета»"
+  components:
+  - type: WeaponWrapItem
+    wrap: AnCoCouncil
+  - type: StaticPrice
+    price: 700
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollAnCoToxic
+  name: "рулон плёнки «АнКо: Токсин»"
+  components:
+  - type: WeaponWrapItem
+    wrap: AnCoToxic
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollAnCoNightOps
+  name: "рулон плёнки «АнКо: Ночная операция»"
+  components:
+  - type: WeaponWrapItem
+    wrap: AnCoNightOps
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollAnCoAsh
+  name: "рулон плёнки «АнКо: Пепел»"
+  components:
+  - type: WeaponWrapItem
+    wrap: AnCoAsh
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollAnCoWasteland
+  name: "рулон плёнки «АнКо: Кровавая пустошь»"
+  components:
+  - type: WeaponWrapItem
+    wrap: AnCoWasteland
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollAnCoTactical
+  name: "рулон плёнки «АнКо: Тактическая сетка»"
+  components:
+  - type: WeaponWrapItem
+    wrap: AnCoTactical
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollAnCoWarning
+  name: "рулон плёнки «АнКо: Предупреждение»"
+  components:
+  - type: WeaponWrapItem
+    wrap: AnCoWarning
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollAnCoBlackMarble
+  name: "рулон плёнки «АнКо: Чёрный мрамор»"
+  components:
+  - type: WeaponWrapItem
+    wrap: AnCoBlackMarble
+  - type: StaticPrice
+    price: 600
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollAnCoIce
+  name: "рулон плёнки «АнКо: Лёд»"
+  components:
+  - type: WeaponWrapItem
+    wrap: AnCoIce
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollAnCoInfrared
+  name: "рулон плёнки «АнКо: Инфракрасный»"
+  components:
+  - type: WeaponWrapItem
+    wrap: AnCoInfrared
+  - type: StaticPrice
+    price: 800
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollAnCoMagma
+  name: "рулон плёнки «АнКо: Магма»"
+  components:
+  - type: WeaponWrapItem
+    wrap: AnCoMagma
+  - type: StaticPrice
+    price: 900
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollAnCoSupernova
+  name: "рулон плёнки «АнКо: Сверхновая»"
+  components:
+  - type: WeaponWrapItem
+    wrap: AnCoSupernova
+  - type: StaticPrice
+    price: 900
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollAnCoHologram
+  name: "рулон плёнки «АнКо: Голограмма»"
+  components:
+  - type: WeaponWrapItem
+    wrap: AnCoHologram
+  - type: StaticPrice
+    price: 900
+
+# Стиль АнКо для обычного оружия
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollAnCoStyleClassic
+  name: "рулон плёнки «Стиль АнКо: Классика»"
+  components:
+  - type: WeaponWrapItem
+    wrap: AnCoStyleClassic
+  - type: StaticPrice
+    price: 400
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollAnCoStyleWhite
+  name: "рулон плёнки «Стиль АнКо: Белый отдел»"
+  components:
+  - type: WeaponWrapItem
+    wrap: AnCoStyleWhite
+  - type: StaticPrice
+    price: 400
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollAnCoStyleSplit
+  name: "рулон плёнки «Стиль АнКо: Раскол»"
+  components:
+  - type: WeaponWrapItem
+    wrap: AnCoStyleSplit
+  - type: StaticPrice
+    price: 450
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollAnCoStyleHex
+  name: "рулон плёнки «Стиль АнКо: Соты»"
+  components:
+  - type: WeaponWrapItem
+    wrap: AnCoStyleHex
+  - type: StaticPrice
+    price: 500
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollAnCoStyleRift
+  name: "рулон плёнки «Стиль АнКо: Разлом»"
+  components:
+  - type: WeaponWrapItem
+    wrap: AnCoStyleRift
+  - type: StaticPrice
+    price: 600
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollAnCoStyleDiamond
+  name: "рулон плёнки «Стиль АнКо: Ромбы»"
+  components:
+  - type: WeaponWrapItem
+    wrap: AnCoStyleDiamond
+  - type: StaticPrice
+    price: 500
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollAnCoStyleSmoke
+  name: "рулон плёнки «Стиль АнКо: Дым»"
+  components:
+  - type: WeaponWrapItem
+    wrap: AnCoStyleSmoke
+  - type: StaticPrice
+    price: 450
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollAnCoStyleHazard
+  name: "рулон плёнки «Стиль АнКо: Тревога»"
+  components:
+  - type: WeaponWrapItem
+    wrap: AnCoStyleHazard
+  - type: StaticPrice
+    price: 450
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollAnCoStyleCircuit
+  name: "рулон плёнки «Стиль АнКо: Сеть»"
+  components:
+  - type: WeaponWrapItem
+    wrap: AnCoStyleCircuit
+  - type: StaticPrice
+    price: 800
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollAnCoStyleScanner
+  name: "рулон плёнки «Стиль АнКо: Сканер»"
+  components:
+  - type: WeaponWrapItem
+    wrap: AnCoStyleScanner
+  - type: StaticPrice
+    price: 800
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollAnCoStylePulse
+  name: "рулон плёнки «Стиль АнКо: Пульс»"
+  components:
+  - type: WeaponWrapItem
+    wrap: AnCoStylePulse
+  - type: StaticPrice
+    price: 800
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollAnCoStyleGlitch
+  name: "рулон плёнки «Стиль АнКо: Глитч»"
+  components:
+  - type: WeaponWrapItem
+    wrap: AnCoStyleGlitch
+  - type: StaticPrice
+    price: 900
+
+- type: entity
+  parent: CratePlastic
+  id: CrateWeaponWrapsAnCo
+  name: ящик плёнок АнКо
+  description: Набор обёрток линейки АнКо и оружие АнКо, чтобы их примерить.
+  suffix: Обёртки, тест
+  components:
+  - type: StorageFill
+    contents:
+      - id: WeaponWrapRollAnCoWhite
+      - id: WeaponWrapRollAnCoCobalt
+      - id: WeaponWrapRollAnCoCouncil
+      - id: WeaponWrapRollAnCoToxic
+      - id: WeaponWrapRollAnCoNightOps
+      - id: WeaponWrapRollAnCoAsh
+      - id: WeaponWrapRollAnCoWasteland
+      - id: WeaponWrapRollAnCoTactical
+      - id: WeaponWrapRollAnCoWarning
+      - id: WeaponWrapRollAnCoBlackMarble
+      - id: WeaponWrapRollAnCoIce
+      - id: WeaponWrapRollAnCoInfrared
+      - id: WeaponWrapRollAnCoMagma
+      - id: WeaponWrapRollAnCoSupernova
+      - id: WeaponWrapRollAnCoHologram
+      - id: WeaponPistolAnCo
+      - id: LaserAnCoGun
+      - id: AnCoCounselorGun
+      - id: WeaponLaserMinigunAnCo
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollAnCoStyleChevron
+  name: "рулон плёнки «Стиль АнКо: Шевроны»"
+  components:
+  - type: WeaponWrapItem
+    wrap: AnCoStyleChevron
+  - type: StaticPrice
+    price: 900
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollAnCoStyleRain
+  name: "рулон плёнки «Стиль АнКо: Цифровой дождь»"
+  components:
+  - type: WeaponWrapItem
+    wrap: AnCoStyleRain
+  - type: StaticPrice
+    price: 900
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollAnCoStyleRipple
+  name: "рулон плёнки «Стиль АнКо: Рябь»"
+  components:
+  - type: WeaponWrapItem
+    wrap: AnCoStyleRipple
+  - type: StaticPrice
+    price: 900
+
+# Пиксельные тематические скины
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollPixelNanotrasen
+  name: "рулон плёнки «Нанотрейзен»"
+  components:
+  - type: WeaponWrapItem
+    wrap: PixelNanotrasen
+  - type: StaticPrice
+    price: 600
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollPixelCybersun
+  name: "рулон плёнки «Киберсан»"
+  components:
+  - type: WeaponWrapItem
+    wrap: PixelCybersun
+  - type: StaticPrice
+    price: 900
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollPixelToxic
+  name: "рулон плёнки «Токсин»"
+  components:
+  - type: WeaponWrapItem
+    wrap: PixelToxic
+  - type: StaticPrice
+    price: 600
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollPixelGlacier
+  name: "рулон плёнки «Ледник»"
+  components:
+  - type: WeaponWrapItem
+    wrap: PixelGlacier
+  - type: StaticPrice
+    price: 700
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollPixelRaider
+  name: "рулон плёнки «Рейдер пустоши»"
+  components:
+  - type: WeaponWrapItem
+    wrap: PixelRaider
+  - type: StaticPrice
+    price: 600
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollPixelNeon
+  name: "рулон плёнки «Неон»"
+  components:
+  - type: WeaponWrapItem
+    wrap: PixelNeon
+  - type: StaticPrice
+    price: 900
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollPixelPlasma
+  name: "рулон плёнки «Плазма»"
+  components:
+  - type: WeaponWrapItem
+    wrap: PixelPlasma
+  - type: StaticPrice
+    price: 900
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollPixelHive
+  name: "рулон плёнки «Улей»"
+  components:
+  - type: WeaponWrapItem
+    wrap: PixelHive
+  - type: StaticPrice
+    price: 700
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollPixelMagma
+  name: "рулон плёнки «Магма»"
+  components:
+  - type: WeaponWrapItem
+    wrap: PixelMagma
+  - type: StaticPrice
+    price: 900
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollPixelRoyal
+  name: "рулон плёнки «Королевский»"
+  components:
+  - type: WeaponWrapItem
+    wrap: PixelRoyal
+  - type: StaticPrice
+    price: 800
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollPixelSerpent
+  name: "рулон плёнки «Змей»"
+  components:
+  - type: WeaponWrapItem
+    wrap: PixelSerpent
+  - type: StaticPrice
+    price: 800
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollPixelPolar
+  name: "рулон плёнки «Полярник»"
+  components:
+  - type: WeaponWrapItem
+    wrap: PixelPolar
+  - type: StaticPrice
+    price: 600
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollPixelSakura
+  name: "рулон плёнки «Сакура»"
+  components:
+  - type: WeaponWrapItem
+    wrap: PixelSakura
+  - type: StaticPrice
+    price: 600
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollPixelJungle
+  name: "рулон плёнки «Джунгли»"
+  components:
+  - type: WeaponWrapItem
+    wrap: PixelJungle
+  - type: StaticPrice
+    price: 600
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollPixelSunset
+  name: "рулон плёнки «Закат»"
+  components:
+  - type: WeaponWrapItem
+    wrap: PixelSunset
+  - type: StaticPrice
+    price: 600
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollPixelAbyss
+  name: "рулон плёнки «Бездна»"
+  components:
+  - type: WeaponWrapItem
+    wrap: PixelAbyss
+  - type: StaticPrice
+    price: 600
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollPixelHighland
+  name: "рулон плёнки «Горец»"
+  components:
+  - type: WeaponWrapItem
+    wrap: PixelHighland
+  - type: StaticPrice
+    price: 600
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollPixelBone
+  name: "рулон плёнки «Кость»"
+  components:
+  - type: WeaponWrapItem
+    wrap: PixelBone
+  - type: StaticPrice
+    price: 600
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollPixelCopper
+  name: "рулон плёнки «Медь»"
+  components:
+  - type: WeaponWrapItem
+    wrap: PixelCopper
+  - type: StaticPrice
+    price: 600
+
+# Новогодние скины и особый «Звездопад»
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollStarfall
+  name: "рулон плёнки «Звездопад»"
+  components:
+  - type: WeaponWrapItem
+    wrap: Starfall
+  - type: StaticPrice
+    price: 1500
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollAnCoStyleStarfall
+  name: "рулон плёнки «Стиль АнКо: Звездопад»"
+  components:
+  - type: WeaponWrapItem
+    wrap: AnCoStyleStarfall
+  - type: StaticPrice
+    price: 1500
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollPixelStarfall
+  name: "рулон плёнки «Звёздная ночь»"
+  components:
+  - type: WeaponWrapItem
+    wrap: PixelStarfall
+  - type: StaticPrice
+    price: 1000
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollNewYearCandyCane
+  name: "рулон плёнки «Новый год: Леденец»"
+  components:
+  - type: WeaponWrapItem
+    wrap: NewYearCandyCane
+  - type: StaticPrice
+    price: 900
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollNewYearGarland
+  name: "рулон плёнки «Новый год: Гирлянда»"
+  components:
+  - type: WeaponWrapItem
+    wrap: NewYearGarland
+  - type: StaticPrice
+    price: 900
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollNewYearGift
+  name: "рулон плёнки «Новый год: Подарок»"
+  components:
+  - type: WeaponWrapItem
+    wrap: NewYearGift
+  - type: StaticPrice
+    price: 900
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollNewYearSnowfall
+  name: "рулон плёнки «Новый год: Снегопад»"
+  components:
+  - type: WeaponWrapItem
+    wrap: NewYearSnowfall
+  - type: StaticPrice
+    price: 900
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollNewYearSpruce
+  name: "рулон плёнки «Новый год: Ёлка»"
+  components:
+  - type: WeaponWrapItem
+    wrap: NewYearSpruce
+  - type: StaticPrice
+    price: 900
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollNewYearFrost
+  name: "рулон плёнки «Новый год: Мороз»"
+  components:
+  - type: WeaponWrapItem
+    wrap: NewYearFrost
+  - type: StaticPrice
+    price: 900
+
+# Особые обёртки — только админ-спавн (и тестовый ящик)
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollCosmicRays
+  name: "рулон плёнки «Космос»"
+  description: Космос с разноцветными лучами и звёздами. Оружие стреляет звёздочками с радужным следом, а в двух руках играет музыка.
+  components:
+  - type: WeaponWrapItem
+    wrap: CosmicRays
+  - type: StaticPrice
+    price: 5000
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollBlackHole
+  name: "рулон плёнки «Чёрная дыра»"
+  description: "Воронка чёрной дыры на корпусе. Оружие стреляет тёмными сферами с фиолетовым следом, а в двух руках играет музыка."
+  components:
+  - type: WeaponWrapItem
+    wrap: BlackHole
+  - type: StaticPrice
+    price: 5000
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollConfetti
+  name: "рулон плёнки «Конфетти»"
+  description: "Праздничное конфетти на корпусе. Оружие стреляет конфетами, за ними сыплется конфетти, а в двух руках играет музыка."
+  components:
+  - type: WeaponWrapItem
+    wrap: Confetti
+  - type: StaticPrice
+    price: 5000
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollNeon
+  name: "рулон плёнки «Неон»"
+  description: "Синтвейв-сетка на корпусе. Оружие стреляет неоновыми ромбами с переливающимся следом, каждый пятый выстрел — закатное солнце, а в двух руках играет музыка."
+  components:
+  - type: WeaponWrapItem
+    wrap: Neon
+  - type: StaticPrice
+    price: 5000
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollHellfire
+  name: "рулон плёнки «Адское пламя»"
+  description: "Языки пламени на корпусе. Оружие стреляет огненными шарами с дымным следом, а в двух руках играет музыка."
+  components:
+  - type: WeaponWrapItem
+    wrap: Hellfire
+  - type: StaticPrice
+    price: 5000
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollFrost
+  name: "рулон плёнки «Ледяной»"
+  description: "Иней на корпусе нарастает и подтаивает. Оружие стреляет снежинками с ледяным следом, а в двух руках играет музыка."
+  components:
+  - type: WeaponWrapItem
+    wrap: Frost
+  - type: StaticPrice
+    price: 5000
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollGlitchVirus
+  name: "рулон плёнки «Глитч-вирус»"
+  description: "Цифровые помехи на корпусе. Оружие стреляет битыми пикселями, цель после попадания рябит помехами, а в двух руках играет музыка."
+  components:
+  - type: WeaponWrapItem
+    wrap: GlitchVirus
+  - type: StaticPrice
+    price: 5000
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollHoloGun
+  name: "рулон плёнки «Голо-пушка»"
+  description: "Полупрозрачный голографический корпус. Оружие стреляет голо-зарядами, в двух руках вокруг стрелка появляется голографический прицел и играет музыка."
+  components:
+  - type: WeaponWrapItem
+    wrap: HoloGun
+  - type: StaticPrice
+    price: 5000
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollGhost
+  name: "рулон плёнки «Призрак»"
+  description: "Бледный полупрозрачный корпус. Пока оружие в руках, за владельцем тянутся призрачные копии; оно стреляет блуждающими огоньками, а в двух руках играет музыка."
+  components:
+  - type: WeaponWrapItem
+    wrap: Ghost
+  - type: StaticPrice
+    price: 5000
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollTrophy
+  name: "рулон плёнки «Трофей»"
+  description: "Золотая плёнка считает убийства и растёт: на 5 золото начищается до блеска, на 15 появляется золотой кант, на 30 оружие стреляет золотыми звёздами."
+  components:
+  - type: WeaponWrapItem
+    wrap: Trophy
+  - type: StaticPrice
+    price: 5000
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollChampion
+  name: "рулон плёнки «Чемпион»"
+  description: "Золотая плёнка с россыпью кубков."
+  components:
+  - type: WeaponWrapItem
+    wrap: Champion
+  - type: StaticPrice
+    price: 800
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollTealNebula
+  name: "рулон плёнки «Бирюзовая туманность»"
+  description: "Тёмный космос с бирюзовыми облаками."
+  components:
+  - type: WeaponWrapItem
+    wrap: TealNebula
+  - type: StaticPrice
+    price: 700
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollSkyGold
+  name: "рулон плёнки «Небесное золото»"
+  description: "Голубое небо в звёздочках с золотым кантом."
+  components:
+  - type: WeaponWrapItem
+    wrap: SkyGold
+  - type: StaticPrice
+    price: 800
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollSnowdrift
+  name: "рулон плёнки «Позёмка»"
+  description: "Серо-голубой корпус, засыпанный снежной крупой."
+  components:
+  - type: WeaponWrapItem
+    wrap: Snowdrift
+  - type: StaticPrice
+    price: 500
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollVioletHaze
+  name: "рулон плёнки «Фиолетовая мгла»"
+  description: "Клубы фиолетовой мглы на тёмном корпусе."
+  components:
+  - type: WeaponWrapItem
+    wrap: VioletHaze
+  - type: StaticPrice
+    price: 600
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollPearlTiles
+  name: "рулон плёнки «Перламутровая плитка»"
+  description: "Тёмная плитка, швы переливаются жёлтым и фиолетовым."
+  components:
+  - type: WeaponWrapItem
+    wrap: PearlTiles
+  - type: StaticPrice
+    price: 800
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollEqualizer
+  name: "рулон плёнки «Эквалайзер»"
+  description: "Неоновые столбики эквалайзера прыгают по корпусу."
+  components:
+  - type: WeaponWrapItem
+    wrap: Equalizer
+  - type: StaticPrice
+    price: 800
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollPolarNight
+  name: "рулон плёнки «Полярная ночь»"
+  description: "Синее ночное небо с лавандовыми переливами и звёздами."
+  components:
+  - type: WeaponWrapItem
+    wrap: PolarNight
+  - type: StaticPrice
+    price: 700
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollTestPattern
+  name: "рулон плёнки «Настроечная таблица»"
+  description: "Цветные полосы настроечной таблицы, как на сломанном телевизоре."
+  components:
+  - type: WeaponWrapItem
+    wrap: TestPattern
+  - type: StaticPrice
+    price: 600
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollAquamarine
+  name: "рулон плёнки «Аквамарин»"
+  description: "Кристаллические грани от мятного до бирюзового."
+  components:
+  - type: WeaponWrapItem
+    wrap: Aquamarine
+  - type: StaticPrice
+    price: 600
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollWhiteTile
+  name: "рулон плёнки «Белый кафель»"
+  description: "Светло-серая плитка с крестиками на стыках."
+  components:
+  - type: WeaponWrapItem
+    wrap: WhiteTile
+  - type: StaticPrice
+    price: 400
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollBluedDamascus
+  name: "рулон плёнки «Воронёный дамаск»"
+  description: "Чёрная дамасская сталь с тёмным узором."
+  components:
+  - type: WeaponWrapItem
+    wrap: BluedDamascus
+  - type: StaticPrice
+    price: 600
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollOpal
+  name: "рулон плёнки «Опал»"
+  description: "Чёрный камень с зелёными и синими переливами."
+  components:
+  - type: WeaponWrapItem
+    wrap: Opal
+  - type: StaticPrice
+    price: 800
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollWildfire
+  name: "рулон плёнки «Пожар»"
+  description: "Оранжево-красное пламя по всему корпусу."
+  components:
+  - type: WeaponWrapItem
+    wrap: Wildfire
+  - type: StaticPrice
+    price: 700
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollMagma
+  name: "рулон плёнки «Магма»"
+  description: "Раскалённые оранжевые плиты с тёмными трещинами."
+  components:
+  - type: WeaponWrapItem
+    wrap: Magma
+  - type: StaticPrice
+    price: 700
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollFoam
+  name: "рулон плёнки «Мыльная пена»"
+  description: "Полупрозрачный корпус в переливающихся пузырях."
+  components:
+  - type: WeaponWrapItem
+    wrap: Foam
+  - type: StaticPrice
+    price: 700
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollWax
+  name: "рулон плёнки «Восковая свеча»"
+  description: "Тёплый белый воск с золотым кантом."
+  components:
+  - type: WeaponWrapItem
+    wrap: Wax
+  - type: StaticPrice
+    price: 600
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollCarbonBlack
+  name: "рулон плёнки «Чёрный карбон»"
+  description: "Тёмное углеволокно с косым плетением."
+  components:
+  - type: WeaponWrapItem
+    wrap: CarbonBlack
+  - type: StaticPrice
+    price: 500
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollClash
+  name: "рулон плёнки «Столкновение»"
+  description: "Красные и синие извилистые линии сталкиваются на тёмном корпусе."
+  components:
+  - type: WeaponWrapItem
+    wrap: Clash
+  - type: StaticPrice
+    price: 700
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollIceShard
+  name: "рулон плёнки «Ледяной осколок»"
+  description: "Полупрозрачный лёд, исчерченный светящимися трещинами."
+  components:
+  - type: WeaponWrapItem
+    wrap: IceShard
+  - type: StaticPrice
+    price: 800
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollSilverDamascus
+  name: "рулон плёнки «Серебряный дамаск»"
+  description: "Светлая дамасская сталь с серебристым узором."
+  components:
+  - type: WeaponWrapItem
+    wrap: SilverDamascus
+  - type: StaticPrice
+    price: 600
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollDarkTile
+  name: "рулон плёнки «Тёмный кафель»"
+  description: "Чёрная плитка со светлыми крестиками на стыках."
+  components:
+  - type: WeaponWrapItem
+    wrap: DarkTile
+  - type: StaticPrice
+    price: 400
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollGlass
+  name: "рулон плёнки «Стекло»"
+  description: "Прозрачное стекло, по граням светлые блики."
+  components:
+  - type: WeaponWrapItem
+    wrap: Glass
+  - type: StaticPrice
+    price: 700
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollLimeFacets
+  name: "рулон плёнки «Лаймовые грани»"
+  description: "Кислотно-зелёные треугольные грани."
+  components:
+  - type: WeaponWrapItem
+    wrap: LimeFacets
+  - type: StaticPrice
+    price: 600
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollPsychedelic
+  name: "рулон плёнки «Психоделия»"
+  description: "Текучие радужные разводы."
+  components:
+  - type: WeaponWrapItem
+    wrap: Psychedelic
+  - type: StaticPrice
+    price: 800
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollPumpkin
+  name: "рулон плёнки «Тыква»"
+  description: "Чёрный корпус с оранжевым кантом."
+  components:
+  - type: WeaponWrapItem
+    wrap: Pumpkin
+  - type: StaticPrice
+    price: 400
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollHoloGrid
+  name: "рулон плёнки «Голо-сетка»"
+  description: "Полупрозрачные голографические плитки со светящимися узлами."
+  components:
+  - type: WeaponWrapItem
+    wrap: HoloGrid
+  - type: StaticPrice
+    price: 800
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollProjection
+  name: "рулон плёнки «Проекция»"
+  description: "Полупрозрачная голубая проекция оружия."
+  components:
+  - type: WeaponWrapItem
+    wrap: Projection
+  - type: StaticPrice
+    price: 700
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollIndigoFacets
+  name: "рулон плёнки «Индиго-грани»"
+  description: "Тёмные и фиолетовые грани, некоторые вспыхивают."
+  components:
+  - type: WeaponWrapItem
+    wrap: IndigoFacets
+  - type: StaticPrice
+    price: 700
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollBlackMesh
+  name: "рулон плёнки «Чёрная сетка»"
+  description: "Мелкое чёрное плетение."
+  components:
+  - type: WeaponWrapItem
+    wrap: BlackMesh
+  - type: StaticPrice
+    price: 400
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollToxicScales
+  name: "рулон плёнки «Ядовитая чешуя»"
+  description: "Ярко-зелёная чешуя на чёрном с красными искрами."
+  components:
+  - type: WeaponWrapItem
+    wrap: ToxicScales
+  - type: StaticPrice
+    price: 600
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollVioletFlame
+  name: "рулон плёнки «Фиолетовое пламя»"
+  description: "Фиолетовые языки пламени."
+  components:
+  - type: WeaponWrapItem
+    wrap: VioletFlame
+  - type: StaticPrice
+    price: 700
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollMagentaRift
+  name: "рулон плёнки «Пурпурный разлом»"
+  description: "Чёрный корпус, сквозь который прорывается пурпурное сияние."
+  components:
+  - type: WeaponWrapItem
+    wrap: MagentaRift
+  - type: StaticPrice
+    price: 700
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollPopHalftone
+  name: "рулон плёнки «Поп-арт полутон»"
+  description: "Розовый полутон из чёрных точек с бирюзовым переливом снизу."
+  components:
+  - type: WeaponWrapItem
+    wrap: PopHalftone
+  - type: StaticPrice
+    price: 600
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollNightInk
+  name: "рулон плёнки «Ночные чернила»"
+  description: "Пурпурные, синие и багровые кляксы на чёрном."
+  components:
+  - type: WeaponWrapItem
+    wrap: NightInk
+  - type: StaticPrice
+    price: 600
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollCrimsonGrid
+  name: "рулон плёнки «Багровая клетка»"
+  description: "Тёмно-красная плитка со светящимися алыми крестиками на стыках."
+  components:
+  - type: WeaponWrapItem
+    wrap: CrimsonGrid
+  - type: StaticPrice
+    price: 500
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollDuskGlow
+  name: "рулон плёнки «Вечернее зарево»"
+  description: "Раскалённое оранжевое сияние, уходящее в фиолетовую синеву."
+  components:
+  - type: WeaponWrapItem
+    wrap: DuskGlow
+  - type: StaticPrice
+    price: 700
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollSunsetCrystal
+  name: "рулон плёнки «Кристальный закат»"
+  description: "Россыпь кристаллических граней от персикового к фиолетовому."
+  components:
+  - type: WeaponWrapItem
+    wrap: SunsetCrystal
+  - type: StaticPrice
+    price: 700
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollRetrowave
+  name: "рулон плёнки «Ретроволна»"
+  description: "Неоновая сетка и закатные полосы в стиле восьмидесятых."
+  components:
+  - type: WeaponWrapItem
+    wrap: Retrowave
+  - type: StaticPrice
+    price: 700
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollEmeraldSwirl
+  name: "рулон плёнки «Изумрудный вихрь»"
+  description: "Зелёные языки, закрученные по чёрному корпусу."
+  components:
+  - type: WeaponWrapItem
+    wrap: EmeraldSwirl
+  - type: StaticPrice
+    price: 600
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollArcadeCarpet
+  name: "рулон плёнки «Ковролин»"
+  description: "Пёстрый узор ковра из игрового зала."
+  components:
+  - type: WeaponWrapItem
+    wrap: ArcadeCarpet
+  - type: StaticPrice
+    price: 500
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollGoldKnot
+  name: "рулон плёнки «Золотой узел»"
+  description: "Золотое кельтское плетение."
+  components:
+  - type: WeaponWrapItem
+    wrap: GoldKnot
+  - type: StaticPrice
+    price: 700
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollSpiderCracks
+  name: "рулон плёнки «Паутинка»"
+  description: "Чёрный корпус в тонкой сети серебристых трещин."
+  components:
+  - type: WeaponWrapItem
+    wrap: SpiderCracks
+  - type: StaticPrice
+    price: 500
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollDaybreak
+  name: "рулон плёнки «Рассвет»"
+  description: "Пастельный переход от персикового к лавандовому с золотым кантом."
+  components:
+  - type: WeaponWrapItem
+    wrap: Daybreak
+  - type: StaticPrice
+    price: 600
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollEnergyShield
+  name: "рулон плёнки «Энергощит»"
+  description: "Полупрозрачные голубые соты защитного поля."
+  components:
+  - type: WeaponWrapItem
+    wrap: EnergyShield
+  - type: StaticPrice
+    price: 700
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollFlameStamp
+  name: "рулон плёнки «Огненный штамп»"
+  description: "Ряды маленьких огоньков на оранжевом."
+  components:
+  - type: WeaponWrapItem
+    wrap: FlameStamp
+  - type: StaticPrice
+    price: 600
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollHoneyCells
+  name: "рулон плёнки «Медовые соты»"
+  description: "Мелкие янтарные соты."
+  components:
+  - type: WeaponWrapItem
+    wrap: HoneyCells
+  - type: StaticPrice
+    price: 500
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollPerforated
+  name: "рулон плёнки «Перфорация»"
+  description: "Оранжевая плёнка с ровными квадратными углублениями."
+  components:
+  - type: WeaponWrapItem
+    wrap: Perforated
+  - type: StaticPrice
+    price: 500
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollGiftWrap
+  name: "рулон плёнки «Подарочная обёртка»"
+  description: "Чёрная бумага с тусклыми золотыми звёздами и кремовым кантом."
+  components:
+  - type: WeaponWrapItem
+    wrap: GiftWrap
+  - type: StaticPrice
+    price: 700
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollPinkSparkleDust
+  name: "рулон плёнки «Розовая пыльца»"
+  description: "Нежно-розовая плёнка в россыпи блёсток."
+  components:
+  - type: WeaponWrapItem
+    wrap: PinkSparkleDust
+  - type: StaticPrice
+    price: 500
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollMagentaPortal
+  name: "рулон плёнки «Пурпурный портал»"
+  description: "Светящийся пурпур, словно из открытого портала."
+  components:
+  - type: WeaponWrapItem
+    wrap: MagentaPortal
+  - type: StaticPrice
+    price: 700
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollOrangeKnit
+  name: "рулон плёнки «Рыжая вязка»"
+  description: "Плотное оранжевое плетение."
+  components:
+  - type: WeaponWrapItem
+    wrap: OrangeKnit
+  - type: StaticPrice
+    price: 400
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollTealSlash
+  name: "рулон плёнки «Бирюзовые росчерки»"
+  description: "Светящиеся бирюзовые косые полосы на чёрном."
+  components:
+  - type: WeaponWrapItem
+    wrap: TealSlash
+  - type: StaticPrice
+    price: 600
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollWhiteTribal
+  name: "рулон плёнки «Белый трайбл»"
+  description: "Чёрные завитки трайбла на белом."
+  components:
+  - type: WeaponWrapItem
+    wrap: WhiteTribal
+  - type: StaticPrice
+    price: 500
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollBlackTribal
+  name: "рулон плёнки «Чёрный трайбл»"
+  description: "Белые завитки трайбла на чёрном."
+  components:
+  - type: WeaponWrapItem
+    wrap: BlackTribal
+  - type: StaticPrice
+    price: 500
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollLavenderQuartz
+  name: "рулон плёнки «Лавандовый кварц»"
+  description: "Лавандовые и серебристые пятна, как скол кварца."
+  components:
+  - type: WeaponWrapItem
+    wrap: LavenderQuartz
+  - type: StaticPrice
+    price: 600
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollNoirFade
+  name: "рулон плёнки «Нуар»"
+  description: "Плавный переход от белого к чёрному."
+  components:
+  - type: WeaponWrapItem
+    wrap: NoirFade
+  - type: StaticPrice
+    price: 400
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollNeonPop
+  name: "рулон плёнки «Неон-поп»"
+  description: "Кислотная пурпурно-голубая плёнка с зелёным кантом."
+  components:
+  - type: WeaponWrapItem
+    wrap: NeonPop
+  - type: StaticPrice
+    price: 500
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollVioletSpiral
+  name: "рулон плёнки «Фиолетовая спираль»"
+  description: "Фиолетовые завихрения со светлыми прожилками."
+  components:
+  - type: WeaponWrapItem
+    wrap: VioletSpiral
+  - type: StaticPrice
+    price: 600
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollGraniteOre
+  name: "рулон плёнки «Гранитная руда»"
+  description: "Серый камень с тёмными впадинами."
+  components:
+  - type: WeaponWrapItem
+    wrap: GraniteOre
+  - type: StaticPrice
+    price: 600
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollMalachiteOre
+  name: "рулон плёнки «Малахитовая руда»"
+  description: "Ярко-зелёный камень с чёрными прожилками."
+  components:
+  - type: WeaponWrapItem
+    wrap: MalachiteOre
+  - type: StaticPrice
+    price: 600
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollCobaltOre
+  name: "рулон плёнки «Кобальтовая руда»"
+  description: "Тёмно-синий камень с голубыми гребнями."
+  components:
+  - type: WeaponWrapItem
+    wrap: CobaltOre
+  - type: StaticPrice
+    price: 600
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollAmethystOre
+  name: "рулон плёнки «Аметистовая руда»"
+  description: "Фиолетовый камень с чёрными впадинами."
+  components:
+  - type: WeaponWrapItem
+    wrap: AmethystOre
+  - type: StaticPrice
+    price: 600
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollRubyOre
+  name: "рулон плёнки «Рубиновая руда»"
+  description: "Тёмно-красный камень с рубиновыми гребнями."
+  components:
+  - type: WeaponWrapItem
+    wrap: RubyOre
+  - type: StaticPrice
+    price: 600
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollAmberOre
+  name: "рулон плёнки «Янтарная руда»"
+  description: "Янтарный камень с чёрными впадинами."
+  components:
+  - type: WeaponWrapItem
+    wrap: AmberOre
+  - type: StaticPrice
+    price: 600
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollBrimstone
+  name: "рулон плёнки «Пекло»"
+  description: "Алая плёнка с чёрным дымом по корпусу."
+  components:
+  - type: WeaponWrapItem
+    wrap: Brimstone
+  - type: StaticPrice
+    price: 600
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollAurora
+  name: "рулон плёнки «Северное сияние»"
+  description: "Зелёно-фиолетовые сполохи переливаются по тёмному небу."
+  components:
+  - type: WeaponWrapItem
+    wrap: Aurora
+  - type: StaticPrice
+    price: 700
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollDeepSea
+  name: "рулон плёнки «Глубина»"
+  description: "Бирюзовая рябь бежит по тёмно-синей толще воды."
+  components:
+  - type: WeaponWrapItem
+    wrap: DeepSea
+  - type: StaticPrice
+    price: 650
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollAcidRain
+  name: "рулон плёнки «Кислотный дождь»"
+  description: "Ядовито-зелёные капли стекают по чёрному корпусу."
+  components:
+  - type: WeaponWrapItem
+    wrap: AcidRain
+  - type: StaticPrice
+    price: 650
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollOverload
+  name: "рулон плёнки «Перегрузка»"
+  description: "По фиолетовому корпусу бегут белые импульсы."
+  components:
+  - type: WeaponWrapItem
+    wrap: Overload
+  - type: StaticPrice
+    price: 700
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollArcade
+  name: "рулон плёнки «Аркада»"
+  description: "Розово-голубой эквалайзер прыгает в такт."
+  components:
+  - type: WeaponWrapItem
+    wrap: Arcade
+  - type: StaticPrice
+    price: 650
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollPlasma
+  name: "рулон плёнки «Плазма»"
+  description: "Медленно текущая сине-пурпурная плазма."
+  components:
+  - type: WeaponWrapItem
+    wrap: Plasma
+  - type: StaticPrice
+    price: 700
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollFirefly
+  name: "рулон плёнки «Светлячки»"
+  description: "Жёлтые огоньки мерцают на тёмно-зелёном."
+  components:
+  - type: WeaponWrapItem
+    wrap: Firefly
+  - type: StaticPrice
+    price: 600
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollCopperKnots
+  name: "рулон плёнки «Медные узлы»"
+  description: "Медная плетёнка по тёмному металлу."
+  components:
+  - type: WeaponWrapItem
+    wrap: CopperKnots
+  - type: StaticPrice
+    price: 550
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollBone
+  name: "рулон плёнки «Кость»"
+  description: "Слоновая кость с тёмными рёбрами."
+  components:
+  - type: WeaponWrapItem
+    wrap: Bone
+  - type: StaticPrice
+    price: 500
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollJade
+  name: "рулон плёнки «Нефрит»"
+  description: "Глубокий зелёный нефрит со светлыми прожилками."
+  components:
+  - type: WeaponWrapItem
+    wrap: Jade
+  - type: StaticPrice
+    price: 600
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollRust
+  name: "рулон плёнки «Ржавчина»"
+  description: "Рыжие пятна коррозии на сером металле."
+  components:
+  - type: WeaponWrapItem
+    wrap: Rust
+  - type: StaticPrice
+    price: 450
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollSandstorm
+  name: "рулон плёнки «Песчаная буря»"
+  description: "Клубы песка поверх охры."
+  components:
+  - type: WeaponWrapItem
+    wrap: Sandstorm
+  - type: StaticPrice
+    price: 500
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollCoral
+  name: "рулон плёнки «Коралл»"
+  description: "Коралловые пузыри на розовом рифе."
+  components:
+  - type: WeaponWrapItem
+    wrap: Coral
+  - type: StaticPrice
+    price: 550
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollMoss
+  name: "рулон плёнки «Мох»"
+  description: "Мшистые ячейки, тёмный ствол."
+  components:
+  - type: WeaponWrapItem
+    wrap: Moss
+  - type: StaticPrice
+    price: 500
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollNavy
+  name: "рулон плёнки «Флот»"
+  description: "Синие шевроны с белой окантовкой."
+  components:
+  - type: WeaponWrapItem
+    wrap: Navy
+  - type: StaticPrice
+    price: 500
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollBlueprint
+  name: "рулон плёнки «Чертёж»"
+  description: "Белая сетка чертежа на синем листе."
+  components:
+  - type: WeaponWrapItem
+    wrap: Blueprint
+  - type: StaticPrice
+    price: 500
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollSapphire
+  name: "рулон плёнки «Сапфир»"
+  description: "Гранёный синий сапфир."
+  components:
+  - type: WeaponWrapItem
+    wrap: Sapphire
+  - type: StaticPrice
+    price: 700
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollBlackGold
+  name: "рулон плёнки «Чёрное золото»"
+  description: "Чёрный корпус с золотыми ромбами."
+  components:
+  - type: WeaponWrapItem
+    wrap: BlackGold
+  - type: StaticPrice
+    price: 700
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollTerracotta
+  name: "рулон плёнки «Терракота»"
+  description: "Глиняная плитка с тёмными швами."
+  components:
+  - type: WeaponWrapItem
+    wrap: Terracotta
+  - type: StaticPrice
+    price: 450
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollWasp
+  name: "рулон плёнки «Оса»"
+  description: "Жёлто-чёрные полосы, как у осы."
+  components:
+  - type: WeaponWrapItem
+    wrap: Wasp
+  - type: StaticPrice
+    price: 500
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollLilac
+  name: "рулон плёнки «Сирень»"
+  description: "Нежный сиреневый, темнеющий книзу."
+  components:
+  - type: WeaponWrapItem
+    wrap: Lilac
+  - type: StaticPrice
+    price: 500
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollAsh
+  name: "рулон плёнки «Пепел»"
+  description: "Серый пепел с тлеющими угольками."
+  components:
+  - type: WeaponWrapItem
+    wrap: Ash
+  - type: StaticPrice
+    price: 550
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollCyberPanel
+  name: "рулон плёнки «Кибер-панель»"
+  description: "Чёрные и стальные панели с красными огоньками."
+  components:
+  - type: WeaponWrapItem
+    wrap: CyberPanel
+  - type: StaticPrice
+    price: 700
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollPaintSmear
+  name: "рулон плёнки «Размазанная краска»"
+  description: "Розовые, синие и красные мазки, будто краску размазали рукой."
+  components:
+  - type: WeaponWrapItem
+    wrap: PaintSmear
+  - type: StaticPrice
+    price: 650
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollSpectralFlame
+  name: "рулон плёнки «Призрачное пламя»"
+  description: "Голубое и сиреневое пламя на тёмно-фиолетовом."
+  components:
+  - type: WeaponWrapItem
+    wrap: SpectralFlame
+  - type: StaticPrice
+    price: 750
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollEmeraldSerpent
+  name: "рулон плёнки «Изумрудный змей»"
+  description: "Зелёно-бирюзовая чешуя на тёмно-синем."
+  components:
+  - type: WeaponWrapItem
+    wrap: EmeraldSerpent
+  - type: StaticPrice
+    price: 750
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollInkGold
+  name: "рулон плёнки «Тушь и золото»"
+  description: "Белый корпус с серыми разводами туши и золотой ствол."
+  components:
+  - type: WeaponWrapItem
+    wrap: InkGold
+  - type: StaticPrice
+    price: 700
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollRedProtocol
+  name: "рулон плёнки «Красный протокол»"
+  description: "Чёрный корпус с красными косыми вставками."
+  components:
+  - type: WeaponWrapItem
+    wrap: RedProtocol
+  - type: StaticPrice
+    price: 650
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollAbyssDread
+  name: "рулон плёнки «Глубинный ужас»"
+  description: "Лососево-розовые пятна и бирюзовые сполохи на тёмной бирюзе."
+  components:
+  - type: WeaponWrapItem
+    wrap: AbyssDread
+  - type: StaticPrice
+    price: 700
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollSeaBeast
+  name: "рулон плёнки «Морское чудище»"
+  description: "Кислотно-зелёные пятна в тёмно-синей пучине."
+  components:
+  - type: WeaponWrapItem
+    wrap: SeaBeast
+  - type: StaticPrice
+    price: 700
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollGraphiteBrass
+  name: "рулон плёнки «Графит и латунь»"
+  description: "Тёмный графит с латунными полосками."
+  components:
+  - type: WeaponWrapItem
+    wrap: GraphiteBrass
+  - type: StaticPrice
+    price: 600
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollSerialBuild
+  name: "рулон плёнки «Серийный образец»"
+  description: "Тёмно-серый корпус с белой косой полосой."
+  components:
+  - type: WeaponWrapItem
+    wrap: SerialBuild
+  - type: StaticPrice
+    price: 500
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollVioletRush
+  name: "рулон плёнки «Фиолетовый угар»"
+  description: "Фиолетово-синий камуфляж, тёмная рукоять."
+  components:
+  - type: WeaponWrapItem
+    wrap: VioletRush
+  - type: StaticPrice
+    price: 600
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollTestUnit
+  name: "рулон плёнки «Испытательный образец»"
+  description: "Серый корпус с белыми панелями и красными метками."
+  components:
+  - type: WeaponWrapItem
+    wrap: TestUnit
+  - type: StaticPrice
+    price: 550
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollBubblegumDrip
+  name: "рулон плёнки «Жвачные подтёки»"
+  description: "Розовые пятна жвачки на сине-фиолетовом."
+  components:
+  - type: WeaponWrapItem
+    wrap: BubblegumDrip
+  - type: StaticPrice
+    price: 550
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollDustyRide
+  name: "рулон плёнки «Пыльный рейд»"
+  description: "Охра в бурых разводах пыли, тёмно-синий ствол."
+  components:
+  - type: WeaponWrapItem
+    wrap: DustyRide
+  - type: StaticPrice
+    price: 500
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollGoldShards
+  name: "рулон плёнки «Золотые осколки»"
+  description: "Чёрный корпус, покрытый золотыми гранями."
+  components:
+  - type: WeaponWrapItem
+    wrap: GoldShards
+  - type: StaticPrice
+    price: 750
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollDesertAmber
+  name: "рулон плёнки «Пустынный янтарь»"
+  description: "Песочный корпус с оранжевой рукоятью и прикладом."
+  components:
+  - type: WeaponWrapItem
+    wrap: DesertAmber
+  - type: StaticPrice
+    price: 450
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollPixelFrost
+  name: "рулон плёнки «Пиксельный иней»"
+  description: "Бледно-голубой с чёрными пикселями, чёрный ствол."
+  components:
+  - type: WeaponWrapItem
+    wrap: PixelFrost
+  - type: StaticPrice
+    price: 600
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollDraftPaper
+  name: "рулон плёнки «Калька»"
+  description: "Белая бумага с серыми линиями чертежа."
+  components:
+  - type: WeaponWrapItem
+    wrap: DraftPaper
+  - type: StaticPrice
+    price: 500
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollPlatingGray
+  name: "рулон плёнки «Серая обшивка»"
+  description: "Серые панели обшивки и белое цевьё."
+  components:
+  - type: WeaponWrapItem
+    wrap: PlatingGray
+  - type: StaticPrice
+    price: 550
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollCobaltWear
+  name: "рулон плёнки «Потёртый кобальт»"
+  description: "Ярко-синий кобальт с потёртостями, тёмная рукоять."
+  components:
+  - type: WeaponWrapItem
+    wrap: CobaltWear
+  - type: StaticPrice
+    price: 550
+
+- type: entity
+  parent: BaseWeaponWrapRoll
+  id: WeaponWrapRollYellowStrike
+  name: "рулон плёнки «Жёлтый удар»"
+  description: "Тёмно-серые панели с жёлтыми полосками."
+  components:
+  - type: WeaponWrapItem
+    wrap: YellowStrike
+  - type: StaticPrice
+    price: 600
+
+# Ящик со всеми обёртками — тестовый стенд для проверки в игре.
+- type: entity
+  parent: CratePlastic
+  id: CrateWeaponWraps
+  name: ящик плёнок для оружия
+  description: "Полный набор виниловых обёрток для оружия."
+  suffix: Обёртки, тест
+  components:
+  - type: StorageFill
+    contents:
+      - id: WeaponWrapRollArctic
+      - id: WeaponWrapRollDesert
+      - id: WeaponWrapRollWoodland
+      - id: WeaponWrapRollUrban
+      - id: WeaponWrapRollCobalt
+      - id: WeaponWrapRollCrimson
+      - id: WeaponWrapRollGold
+      - id: WeaponWrapRollTiger
+      - id: WeaponWrapRollCarbon
+      - id: WeaponWrapRollSynthwave
+      - id: WeaponWrapRollHologram
+      - id: WeaponWrapRollNightCamo
+      - id: WeaponWrapRollSunset
+      - id: WeaponWrapRollChrome
+      - id: WeaponWrapRollRoseGold
+      - id: WeaponWrapRollDigitalTundra
+      - id: WeaponWrapRollDigitalJungle
+      - id: WeaponWrapRollDigitalDesert
+      - id: WeaponWrapRollZebra
+      - id: WeaponWrapRollOcean
+      - id: WeaponWrapRollFlames
+      - id: WeaponWrapRollBlueFlames
+      - id: WeaponWrapRollMarble
+      - id: WeaponWrapRollMalachite
+      - id: WeaponWrapRollObsidian
+      - id: WeaponWrapRollLeopard
+      - id: WeaponWrapRollSnowLeopard
+      - id: WeaponWrapRollGraffiti
+      - id: WeaponWrapRollBloodSplatter
+      - id: WeaponWrapRollHazard
+      - id: WeaponWrapRollConstruction
+      - id: WeaponWrapRollDamascus
+      - id: WeaponWrapRollGalaxy
+      - id: WeaponWrapRollNebula
+      - id: WeaponWrapRollCircuit
+      - id: WeaponWrapRollCyberpunk
+      - id: WeaponWrapRollChecker
+      - id: WeaponWrapRollLava
+      - id: WeaponWrapRollTartan
+      - id: WeaponWrapRollStarfield
+      - id: WeaponWrapRollZigzag
+      - id: WeaponWrapRollChampion
+      - id: WeaponWrapRollTealNebula
+      - id: WeaponWrapRollSkyGold
+      - id: WeaponWrapRollSnowdrift
+      - id: WeaponWrapRollVioletHaze
+      - id: WeaponWrapRollPearlTiles
+      - id: WeaponWrapRollEqualizer
+      - id: WeaponWrapRollPolarNight
+      - id: WeaponWrapRollTestPattern
+      - id: WeaponWrapRollAquamarine
+      - id: WeaponWrapRollWhiteTile
+      - id: WeaponWrapRollBluedDamascus
+      - id: WeaponWrapRollOpal
+      - id: WeaponWrapRollWildfire
+      - id: WeaponWrapRollMagma
+      - id: WeaponWrapRollFoam
+      - id: WeaponWrapRollWax
+      - id: WeaponWrapRollCarbonBlack
+      - id: WeaponWrapRollClash
+      - id: WeaponWrapRollIceShard
+      - id: WeaponWrapRollSilverDamascus
+      - id: WeaponWrapRollDarkTile
+      - id: WeaponWrapRollGlass
+      - id: WeaponWrapRollLimeFacets
+      - id: WeaponWrapRollPsychedelic
+      - id: WeaponWrapRollPumpkin
+      - id: WeaponWrapRollHoloGrid
+      - id: WeaponWrapRollProjection
+      - id: WeaponWrapRollIndigoFacets
+      - id: WeaponWrapRollBlackMesh
+      - id: WeaponWrapRollToxicScales
+      - id: WeaponWrapRollVioletFlame
+      - id: WeaponWrapRollMagentaRift
+      - id: WeaponWrapRollPopHalftone
+      - id: WeaponWrapRollNightInk
+      - id: WeaponWrapRollCrimsonGrid
+      - id: WeaponWrapRollDuskGlow
+      - id: WeaponWrapRollSunsetCrystal
+      - id: WeaponWrapRollRetrowave
+      - id: WeaponWrapRollEmeraldSwirl
+      - id: WeaponWrapRollArcadeCarpet
+      - id: WeaponWrapRollGoldKnot
+      - id: WeaponWrapRollSpiderCracks
+      - id: WeaponWrapRollDaybreak
+      - id: WeaponWrapRollEnergyShield
+      - id: WeaponWrapRollFlameStamp
+      - id: WeaponWrapRollHoneyCells
+      - id: WeaponWrapRollPerforated
+      - id: WeaponWrapRollGiftWrap
+      - id: WeaponWrapRollPinkSparkleDust
+      - id: WeaponWrapRollMagentaPortal
+      - id: WeaponWrapRollOrangeKnit
+      - id: WeaponWrapRollTealSlash
+      - id: WeaponWrapRollWhiteTribal
+      - id: WeaponWrapRollBlackTribal
+      - id: WeaponWrapRollLavenderQuartz
+      - id: WeaponWrapRollNoirFade
+      - id: WeaponWrapRollNeonPop
+      - id: WeaponWrapRollVioletSpiral
+      - id: WeaponWrapRollGraniteOre
+      - id: WeaponWrapRollMalachiteOre
+      - id: WeaponWrapRollCobaltOre
+      - id: WeaponWrapRollAmethystOre
+      - id: WeaponWrapRollRubyOre
+      - id: WeaponWrapRollAmberOre
+      - id: WeaponWrapRollBrimstone
+      - id: WeaponWrapRollAnCoStyleClassic
+      - id: WeaponWrapRollAnCoStyleWhite
+      - id: WeaponWrapRollAnCoStyleSplit
+      - id: WeaponWrapRollAnCoStyleHex
+      - id: WeaponWrapRollAnCoStyleRift
+      - id: WeaponWrapRollAnCoStyleDiamond
+      - id: WeaponWrapRollAnCoStyleSmoke
+      - id: WeaponWrapRollAnCoStyleHazard
+      - id: WeaponWrapRollAnCoStyleCircuit
+      - id: WeaponWrapRollAnCoStyleScanner
+      - id: WeaponWrapRollAnCoStylePulse
+      - id: WeaponWrapRollAnCoStyleGlitch
+      - id: WeaponWrapRollAnCoStyleChevron
+      - id: WeaponWrapRollAnCoStyleRain
+      - id: WeaponWrapRollAnCoStyleRipple
+      - id: WeaponWrapRollPixelNanotrasen
+      - id: WeaponWrapRollPixelCybersun
+      - id: WeaponWrapRollPixelToxic
+      - id: WeaponWrapRollPixelGlacier
+      - id: WeaponWrapRollPixelRaider
+      - id: WeaponWrapRollPixelNeon
+      - id: WeaponWrapRollPixelPlasma
+      - id: WeaponWrapRollPixelHive
+      - id: WeaponWrapRollPixelMagma
+      - id: WeaponWrapRollPixelRoyal
+      - id: WeaponWrapRollPixelSerpent
+      - id: WeaponWrapRollPixelPolar
+      - id: WeaponWrapRollPixelSakura
+      - id: WeaponWrapRollPixelJungle
+      - id: WeaponWrapRollPixelSunset
+      - id: WeaponWrapRollPixelAbyss
+      - id: WeaponWrapRollPixelHighland
+      - id: WeaponWrapRollPixelBone
+      - id: WeaponWrapRollPixelCopper
+      - id: WeaponWrapRollStarfall
+      - id: WeaponWrapRollAnCoStyleStarfall
+      - id: WeaponWrapRollPixelStarfall
+      - id: WeaponWrapRollNewYearCandyCane
+      - id: WeaponWrapRollNewYearGarland
+      - id: WeaponWrapRollNewYearGift
+      - id: WeaponWrapRollNewYearSnowfall
+      - id: WeaponWrapRollNewYearSpruce
+      - id: WeaponWrapRollNewYearFrost
+      - id: WeaponWrapRollCosmicRays
+      - id: WeaponWrapRollBlackHole
+      - id: WeaponWrapRollConfetti
+      - id: WeaponWrapRollNeon
+      - id: WeaponWrapRollHellfire
+      - id: WeaponWrapRollFrost
+      - id: WeaponWrapRollGlitchVirus
+      - id: WeaponWrapRollHoloGun
+      - id: WeaponWrapRollGhost
+      - id: WeaponWrapRollTrophy
+      - id: WeaponWrapRollAurora
+      - id: WeaponWrapRollDeepSea
+      - id: WeaponWrapRollAcidRain
+      - id: WeaponWrapRollOverload
+      - id: WeaponWrapRollArcade
+      - id: WeaponWrapRollPlasma
+      - id: WeaponWrapRollFirefly
+      - id: WeaponWrapRollCopperKnots
+      - id: WeaponWrapRollBone
+      - id: WeaponWrapRollJade
+      - id: WeaponWrapRollRust
+      - id: WeaponWrapRollSandstorm
+      - id: WeaponWrapRollCoral
+      - id: WeaponWrapRollMoss
+      - id: WeaponWrapRollNavy
+      - id: WeaponWrapRollBlueprint
+      - id: WeaponWrapRollSapphire
+      - id: WeaponWrapRollBlackGold
+      - id: WeaponWrapRollTerracotta
+      - id: WeaponWrapRollWasp
+      - id: WeaponWrapRollLilac
+      - id: WeaponWrapRollAsh
+      - id: WeaponWrapRollCyberPanel
+      - id: WeaponWrapRollPaintSmear
+      - id: WeaponWrapRollSpectralFlame
+      - id: WeaponWrapRollEmeraldSerpent
+      - id: WeaponWrapRollInkGold
+      - id: WeaponWrapRollRedProtocol
+      - id: WeaponWrapRollAbyssDread
+      - id: WeaponWrapRollSeaBeast
+      - id: WeaponWrapRollGraphiteBrass
+      - id: WeaponWrapRollSerialBuild
+      - id: WeaponWrapRollVioletRush
+      - id: WeaponWrapRollTestUnit
+      - id: WeaponWrapRollBubblegumDrip
+      - id: WeaponWrapRollDustyRide
+      - id: WeaponWrapRollGoldShards
+      - id: WeaponWrapRollDesertAmber
+      - id: WeaponWrapRollPixelFrost
+      - id: WeaponWrapRollDraftPaper
+      - id: WeaponWrapRollPlatingGray
+      - id: WeaponWrapRollCobaltWear
+      - id: WeaponWrapRollYellowStrike
+      - id: NFWeaponRifleAssaultSm
+      - id: NFWeaponPistolMk58
+      - id: NFWeaponSubMachineGunC20r

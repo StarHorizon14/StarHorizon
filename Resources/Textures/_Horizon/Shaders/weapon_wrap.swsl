@@ -1,0 +1,1276 @@
+uniform highp vec3 primary;
+uniform highp vec3 secondary;
+uniform highp vec3 tertiary;
+uniform highp float pattern;
+uniform highp float metallic;
+uniform highp float strength;
+// Высветление тёмных корпусов перед наложением цвета (1 = как есть).
+uniform highp float brightness;
+// Прозрачность всей обёрнутой части (голограмма, призрак).
+uniform highp float alpha;
+// Размер рисунка (0.5 — вдвое мельче) и пикселизация (ячеек узора на пиксель спрайта: 1 — по пикселям, 2–3 — тоньше).
+uniform highp float patternScale;
+uniform highp float detail;
+// Ровность покраски: 0 — цвет ложится поверх объёма спрайта (тёмные детали остаются тёмными),
+// 1 — плёнка почти одного тона по всему корпусу, от спрайта остаётся только лёгкая светотень.
+uniform highp float flatten;
+// Цвет диодов/стекла (ярко-насыщенные пиксели). accentMode = 0 — диоды красятся как корпус.
+uniform highp vec3 accent;
+uniform highp float accentMode;
+// Светящийся кант по светлым граням корпуса (стиль АнКо). trimMode = 0 — нет канта.
+uniform highp vec3 trim;
+uniform highp float trimMode;
+// Детали другого цвета: ствол, рукоять с магазином и тонкие полоски на корпусе. partsMode = 0 — выключено.
+uniform highp vec3 parts;
+// Второй и третий цвета деталей: детали переливаются parts → parts2 → parts3 по корпусу.
+uniform highp vec3 parts2;
+uniform highp vec3 parts3;
+uniform highp float partsMode;
+// Битовая маска зон: 1 — ствол, 2 — рукоять, 4 — полоски на корпусе (между прикладом и стволом), 8 — торец приклада,
+// 16 — тёмные детали самого спрайта (яркость ниже partsThreshold).
+uniform highp float partsAreas;
+uniform highp float partsThreshold;
+// Переход корпуса в цвет fade к стволу. fadeMode = 0 — выключено.
+// fadeDetails — насколько переходят светящиеся детали узора (швы, блики).
+uniform highp vec3 fade;
+uniform highp float fadeMode;
+uniform highp float fadeDetails;
+// Направление перехода: 0 — к стволу (вправо), 1 — к рукояти (вниз).
+uniform highp float fadeAxis;
+// Разброс яркости ячеек узора Hex (0 — ячейки одного цвета).
+uniform highp float cellShade;
+// Замена цветов исходного спрайта: rgb — новый цвет, a > 0.5 — правило включено.
+uniform highp vec4 remapGray;
+uniform highp vec4 remapWhite;
+uniform highp vec4 remapRed;
+uniform highp vec4 remapYellow;
+uniform highp vec4 remapGreen;
+uniform highp vec4 remapBlue;
+// Палитровый режим (стиль АнКо): результат — ровно один из 8 цветов палитры, как в ручной перекраске.
+// paletteBody0..3 — тоны корпуса от тёмного к светлому, paletteAccent0..3 — тоны диодов, стекла и узора.
+uniform highp float paletteMode;
+uniform highp vec3 paletteBody0;
+uniform highp vec3 paletteBody1;
+uniform highp vec3 paletteBody2;
+uniform highp vec3 paletteBody3;
+uniform highp vec3 paletteAccent0;
+uniform highp vec3 paletteAccent1;
+uniform highp vec3 paletteAccent2;
+uniform highp vec3 paletteAccent3;
+
+highp float wrapHash(highp vec2 p)
+{
+    return fract(sin(p.x * 127.1 + p.y * 311.7) * 43758.5453);
+}
+
+highp float wrapNoise(highp vec2 p)
+{
+    highp vec2 i = floor(p);
+    highp vec2 f = p - i;
+    highp float a = wrapHash(i);
+    highp float b = wrapHash(i + vec2(1.0, 0.0));
+    highp float c = wrapHash(i + vec2(0.0, 1.0));
+    highp float d = wrapHash(i + vec2(1.0, 1.0));
+    highp vec2 u = f * f * (3.0 - 2.0 * f);
+    return (a + (b - a) * u.x) + (c - a) * u.y * (1.0 - u.x) + (d - b) * u.x * u.y;
+}
+
+highp float wrapFbm(highp vec2 p)
+{
+    return wrapNoise(p) * 0.6 + wrapNoise(p * 2.0 + vec2(11.0, 5.0)) * 0.4;
+}
+
+highp vec3 wrapHsv2Rgb(highp float h, highp float s, highp float v)
+{
+    highp vec3 p = abs(fract(vec3(h) + vec3(1.0, 2.0 / 3.0, 1.0 / 3.0)) * 6.0 - 3.0);
+    return v * mix(vec3(1.0), clamp(p - 1.0, 0.0, 1.0), s);
+}
+
+highp float wrapHue(highp vec3 c, highp float mx, highp float d)
+{
+    if (d < 0.0001)
+        return 0.0;
+    if (mx == c.r)
+        return fract((c.g - c.b) / d / 6.0);
+    if (mx == c.g)
+        return ((c.b - c.r) / d + 2.0) / 6.0;
+    return ((c.r - c.g) / d + 4.0) / 6.0;
+}
+
+// Вес попадания оттенка h в окно center ± width (с мягким краем).
+highp float wrapHueWeight(highp float h, highp float center, highp float width)
+{
+    highp float dh = abs(fract(h - center + 0.5) - 0.5);
+    return 1.0 - smoothstep(width, width + 0.04, dh);
+}
+
+// Цвет правила замены с сохранением объёма исходного пикселя (v — его яркость).
+highp vec3 wrapRemapShade(highp vec3 t, highp float v)
+{
+    return clamp(t * (0.35 + 1.1 * v) + vec3(0.3 * v * v), 0.0, 1.0);
+}
+
+highp float wrapStep3(highp float v, highp float a, highp float b, highp float c)
+{
+    return (v >= a ? 1.0 : 0.0) + (v >= b ? 1.0 : 0.0) + (v >= c ? 1.0 : 0.0);
+}
+
+highp vec3 wrapPaletteBody(highp float i)
+{
+    return i < 0.5 ? paletteBody0 : (i < 1.5 ? paletteBody1 : (i < 2.5 ? paletteBody2 : paletteBody3));
+}
+
+highp vec3 wrapPaletteAccent(highp float i)
+{
+    return i < 0.5 ? paletteAccent0 : (i < 1.5 ? paletteAccent1 : (i < 2.5 ? paletteAccent2 : paletteAccent3));
+}
+
+// Пиктограмма пламени 7×9 (строки сверху вниз, бит 0 — левый столбец).
+highp float wrapFlameRow(highp float y)
+{
+    return y < 0.5 ? 4.0 : (y < 1.5 ? 76.0 : (y < 2.5 ? 110.0 : (y < 3.5 ? 126.0 :
+        (y < 6.5 ? 127.0 : (y < 7.5 ? 62.0 : 28.0)))));
+}
+
+bool wrapFlameOn(highp float x, highp float y)
+{
+    if (x < 0.0 || x > 6.0 || y < 0.0 || y > 8.0)
+        return false;
+    return mod(floor(wrapFlameRow(y) / exp2(x)), 2.0) > 0.5;
+}
+
+void fragment()
+{
+    // zTexture отдаёт цвет в линейном пространстве, а вся математика обёртки (пороги яркости, цвета
+    // из прототипов) рассчитана на sRGB, как в превью. Переводим в sRGB, в конце — обратно.
+    highp vec4 base = zToSrgb(zTexture(UV));
+
+    // Пиксельные координаты (в атласе), чтобы узор лежал ровно по пикселям спрайта.
+    // detail дробит пиксель на ячейки, patternScale сжимает или растягивает весь рисунок.
+    highp float wrapDetail = max(detail, 0.25);
+    highp float wrapScale = max(patternScale, 0.05);
+    highp vec2 pix = floor(UV / TEXTURE_PIXEL_SIZE * wrapDetail) / wrapDetail / wrapScale;
+    // UV2 в движке: y = 0 внизу спрайта. Переворачиваем, чтобы 0 был сверху (как в превью и в узорах).
+    highp vec2 local = vec2(UV2.x, 1.0 - UV2.y);
+
+    highp float lum = dot(base.rgb, vec3(0.299, 0.587, 0.114));
+    highp float l = clamp((lum - 0.06) * 1.55 * brightness, 0.0, 1.0);
+
+    highp vec3 c = primary;
+    // Доля "светящегося" цвета, почти не зависящего от яркости спрайта.
+    highp float glow = 0.0;
+    // Сетка «камня» на тёмных деталях (узор магмы): 1 — у шва ячейки.
+    highp float stone = 0.0;
+    if (pattern > 0.5 && pattern < 1.5)
+    {
+        highp float n = wrapNoise(pix / 4.0) * 0.65 + wrapNoise(pix / 2.0 + vec2(17.0, 3.0)) * 0.35;
+        c = n < 0.40 ? secondary : (n < 0.64 ? primary : tertiary);
+    }
+    else if (pattern < 2.5 && pattern > 1.5)
+    {
+        highp float s = fract((pix.x + pix.y * 0.7 + wrapNoise(pix / 3.0) * 3.0) / 6.0);
+        c = s < 0.30 ? secondary : primary;
+    }
+    else if (pattern < 3.5 && pattern > 2.5)
+    {
+        highp float cell = mod(floor(pix.x / 2.0) + floor(pix.y / 2.0), 2.0);
+        highp float weave = mod(pix.x + pix.y, 2.0) * 0.35;
+        c = mix(primary, secondary, clamp(cell * 0.75 + weave, 0.0, 1.0));
+    }
+    else if (pattern < 4.5 && pattern > 3.5)
+    {
+        c = mix(primary, secondary, smoothstep(0.1, 0.9, local.x));
+    }
+    else if (pattern < 5.5 && pattern > 4.5)
+    {
+        c = wrapHsv2Rgb(fract(local.x * 0.9 + local.y * 0.35 + TIME * 0.25), 0.55, 1.0);
+    }
+    else if (pattern < 6.5 && pattern > 5.5)
+    {
+        highp vec2 q = floor(pix / 2.0);
+        highp float n = wrapHash(q) * 0.45 + wrapNoise(q / 2.5) * 0.55;
+        c = n < 0.42 ? secondary : (n < 0.66 ? primary : tertiary);
+    }
+    else if (pattern < 7.5 && pattern > 6.5)
+    {
+        highp float sw = sin(pix.y * 1.1 + pix.x * 0.45 + wrapNoise(pix / 4.0) * 5.0);
+        c = sw > 0.25 ? secondary : primary;
+    }
+    else if (pattern < 8.5 && pattern > 7.5)
+    {
+        highp float n = wrapNoise(vec2(pix.x / 3.0 - TIME * 2.0, pix.y / 2.5 + TIME * 1.5));
+        highp float f = (1.0 - local.x) * 1.3 + (n - 0.5) * 0.9 - 0.15;
+        c = f > 0.72 ? tertiary : (f > 0.45 ? primary : secondary);
+        glow = f > 0.72 ? 0.6 : (f > 0.45 ? 0.35 : 0.0);
+    }
+    else if (pattern < 9.5 && pattern > 8.5)
+    {
+        highp float v = abs(sin(pix.x * 0.35 + pix.y * 0.15 + wrapFbm(pix / 5.0) * 6.0));
+        highp float v2 = abs(sin(pix.y * 0.5 - pix.x * 0.1 + wrapFbm(pix / 4.0 + vec2(9.0, 0.0)) * 4.0));
+        c = v < 0.16 ? secondary : (v < 0.3 ? mix(primary, secondary, 0.35) : (v2 < 0.1 ? tertiary : primary));
+    }
+    else if (pattern < 10.5 && pattern > 9.5)
+    {
+        highp vec2 cell = floor(pix / 5.0);
+        highp vec2 o = vec2(wrapHash(cell), wrapHash(cell + vec2(7.3, 1.7))) * 2.0 + 1.5;
+        highp float d = length(pix - cell * 5.0 - o) + (wrapNoise(pix / 2.0) - 0.5) * 0.8;
+        c = d < 1.0 ? tertiary : (d < 1.9 ? secondary : primary);
+    }
+    else if (pattern < 11.5 && pattern > 10.5)
+    {
+        highp float n1 = wrapNoise(pix / 2.5);
+        highp float n2 = wrapNoise(pix / 2.0 + vec2(40.0, 13.0));
+        bool speck = wrapHash(pix + vec2(0.5)) > 0.94;
+        c = (n1 > 0.7 || speck) ? secondary : (n2 > 0.72 ? tertiary : primary);
+    }
+    else if (pattern < 12.5 && pattern > 11.5)
+    {
+        c = fract((pix.x + pix.y) / 6.0) < 0.5 ? primary : secondary;
+    }
+    else if (pattern < 13.5 && pattern > 12.5)
+    {
+        highp float sd = fract(pix.y * 0.45 + pix.x * 0.08 + wrapFbm(pix / 4.0) * 2.5);
+        c = mix(primary, secondary, smoothstep(0.35, 0.5, sd) * (1.0 - smoothstep(0.75, 0.9, sd)));
+    }
+    else if (pattern < 14.5 && pattern > 13.5)
+    {
+        c = mix(primary, secondary, smoothstep(0.35, 0.75, wrapFbm(pix / 5.0)));
+        highp float hs = wrapHash(pix + vec2(3.1, 7.7));
+        highp float tw = 0.5 + 0.5 * sin(TIME * 3.0 + hs * 40.0);
+        if (hs > 0.93)
+        {
+            c = mix(c, tertiary, tw);
+            glow = 0.85 * tw;
+        }
+        if (hs > 0.985)
+        {
+            c = vec3(1.0);
+            glow = 0.85;
+        }
+    }
+    else if (pattern < 15.5 && pattern > 14.5)
+    {
+        highp vec2 cell = floor(pix / 4.0);
+        highp vec2 f = mod(pix, 4.0);
+        highp float hc = wrapHash(cell);
+        bool line = (f.y == 1.0 && hc < 0.6) || (f.x == 1.0 && hc > 0.35);
+        bool node = f.x == 1.0 && f.y == 1.0 && hc > 0.75;
+        bool pulse = fract(TIME * 0.5 - (pix.x + pix.y) / 24.0) < 0.15;
+        if (line || node)
+        {
+            c = (pulse || node) ? tertiary : secondary;
+            glow = (pulse || node) ? 0.9 : 0.55;
+        }
+    }
+    else if (pattern < 16.5 && pattern > 15.5)
+    {
+        c = mod(floor(pix.x / 3.0) + floor(pix.y / 3.0), 2.0) < 0.5 ? primary : secondary;
+    }
+    else if (pattern < 17.5 && pattern > 16.5)
+    {
+        highp float n = wrapFbm(vec2(pix.x / 4.0 + TIME * 0.3, pix.y / 4.0 - TIME * 0.5));
+        highp float v = abs(n - 0.5);
+        c = v < 0.05 ? tertiary : (v < 0.12 ? secondary : primary);
+        glow = v < 0.05 ? 0.9 : (v < 0.12 ? 0.6 : 0.0);
+    }
+
+    else if (pattern < 18.5 && pattern > 17.5)
+    {
+        highp float t = local.x * 0.8 + local.y * 0.4;
+        c = t < 0.62 ? primary : secondary;
+        if (abs(t - 0.62) < 0.03)
+        {
+            c = tertiary;
+            glow = 0.85;
+        }
+    }
+    else if (pattern < 19.5 && pattern > 18.5)
+    {
+        highp vec2 q = pix / 3.5;
+        highp vec2 a = mod(q, vec2(1.0, 1.732)) - vec2(0.5, 0.866);
+        highp vec2 b = mod(q - vec2(0.5, 0.866), vec2(1.0, 1.732)) - vec2(0.5, 0.866);
+        highp vec2 g = dot(a, a) < dot(b, b) ? a : b;
+        highp float hd = max(abs(g.x) * 0.5 + abs(g.y) * 0.866, abs(g.x));
+        if (hd > 0.4)
+        {
+            c = secondary;
+            glow = 0.75;
+        }
+        else
+        {
+            // Случайная яркость ячейки по её центру.
+            c = primary * (1.0 + (wrapHash(floor((q - g) * 2.0 + 0.5) + vec2(3.7, 8.1)) * 2.0 - 1.0) * cellShade);
+        }
+    }
+    else if (pattern < 20.5 && pattern > 19.5)
+    {
+        highp vec2 q = pix / 5.0;
+        highp vec2 iq = floor(q);
+        highp vec2 fq = q - iq;
+        highp float d1 = 9.0;
+        highp float d2 = 9.0;
+        highp float hn = 0.0;
+        for (int oy = -1; oy <= 1; oy++)
+        {
+            for (int ox = -1; ox <= 1; ox++)
+            {
+                highp vec2 o = vec2(float(ox), float(oy));
+                highp vec2 cc = iq + o;
+                highp vec2 pt = o + vec2(wrapHash(cc), wrapHash(cc + vec2(7.3, 1.7))) * 0.8 + 0.1;
+                highp float d = length(fq - pt);
+                if (d < d1)
+                {
+                    d2 = d1;
+                    d1 = d;
+                    hn = wrapHash(cc + vec2(3.7, 9.2));
+                }
+                else
+                {
+                    d2 = min(d2, d);
+                }
+            }
+        }
+        c = mix(primary, tertiary, hn * 0.6);
+        if (d2 - d1 < 0.1)
+        {
+            c = secondary;
+            glow = 0.85;
+        }
+    }
+    else if (pattern < 21.5 && pattern > 20.5)
+    {
+        if (mod(pix.x, 5.0) < 1.0)
+        {
+            c = secondary;
+            glow = 0.8;
+        }
+    }
+    else if (pattern < 22.5 && pattern > 21.5)
+    {
+        highp float q = (pix.x + pix.y) / 4.0;
+        highp float r = (pix.x - pix.y) / 4.0;
+        c = mod(floor(q) + floor(r), 2.0) < 0.5 ? primary : tertiary;
+        if (fract(q) < 0.13 || fract(r) < 0.13)
+        {
+            c = secondary;
+            glow = 0.6;
+        }
+    }
+    else if (pattern < 23.5 && pattern > 22.5)
+    {
+        highp float n = wrapFbm(pix / 6.0);
+        c = mix(mix(primary, secondary, smoothstep(0.35, 0.6, n)), tertiary, smoothstep(0.65, 0.85, n));
+    }
+    else if (pattern < 24.5 && pattern > 23.5)
+    {
+        highp float d = local.x - (fract(TIME * 0.35 + 0.45) * 1.6 - 0.3);
+        highp float band = 1.0 - smoothstep(0.0, 0.07, abs(d));
+        highp float trail = d < 0.0 ? exp(d * 8.0) * 0.35 : 0.0;
+        c = mix(primary, secondary, max(band, trail));
+        glow = band * 0.9 + trail * 0.5;
+    }
+    else if (pattern < 25.5 && pattern > 24.5)
+    {
+        highp float beat = pow(0.5 + 0.5 * sin(TIME * 3.0 + 1.2), 3.0);
+        c = mix(primary, secondary, beat * 0.7 * smoothstep(0.3, 0.7, l));
+        glow = beat * 0.6 * smoothstep(0.4, 0.8, l);
+    }
+    else if (pattern < 26.5 && pattern > 25.5)
+    {
+        highp float tick = floor(TIME * 6.0);
+        bool rowon = wrapHash(vec2(pix.y, tick + 3.0)) > 0.55;
+        highp float segw = 2.0 + floor(wrapHash(vec2(pix.y, 7.0)) * 5.0);
+        highp float seg = floor((pix.x + floor(wrapHash(vec2(pix.y, tick)) * 8.0)) / segw);
+        highp float h = wrapHash(vec2(seg + pix.y * 13.0, tick));
+        if (rowon && h > 0.72)
+        {
+            c = h > 0.8 ? secondary : tertiary;
+            glow = 0.85;
+        }
+    }
+    else if (pattern < 27.5 && pattern > 26.5)
+    {
+        // Чешуя: ряды полукруглых пластин со сдвигом через ряд.
+        highp float row = floor(pix.y / 3.0);
+        highp vec2 f = vec2(fract((pix.x + mod(row, 2.0) * 2.0) / 4.0) - 0.5, fract(pix.y / 3.0));
+        highp float d = length(vec2(f.x, f.y * 0.75));
+        if (abs(d - 0.5) < 0.12)
+        {
+            c = secondary;
+            glow = 0.5;
+        }
+        else if (d < 0.25 && f.y < 0.5)
+        {
+            c = tertiary;
+        }
+    }
+    else if (pattern < 28.5 && pattern > 27.5)
+    {
+        // Шевроны вдоль оружия.
+        highp float t = pix.x + abs(mod(pix.y, 8.0) - 4.0);
+        if (fract(t / 8.0) < 0.25)
+        {
+            c = secondary;
+            glow = 0.6;
+        }
+    }
+    else if (pattern < 29.5 && pattern > 28.5)
+    {
+        // Цифровой дождь: светящиеся капли стекают по случайным столбцам.
+        if (wrapHash(vec2(pix.x, 7.0)) > 0.5)
+        {
+            highp float speed = 0.35 + wrapHash(vec2(pix.x, 3.0)) * 0.45;
+            highp float yy = fract(wrapHash(vec2(pix.x, 11.0)) - pix.y / 14.0 + TIME * speed);
+            if (yy < 0.04)
+            {
+                c = tertiary;
+                glow = 0.95;
+            }
+            else if (yy < 0.3)
+            {
+                c = secondary;
+                glow = 0.8 * (1.0 - yy / 0.3);
+            }
+        }
+    }
+    else if (pattern < 30.5 && pattern > 29.5)
+    {
+        // Зигзаг: диагональные ломаные полосы с тонкой яркой кромкой.
+        highp float zt = fract((pix.y + abs(mod(pix.x, 8.0) - 4.0)) / 6.0);
+        if (zt < 0.12)
+        {
+            c = tertiary;
+            glow = 0.6;
+        }
+        else if (zt < 0.45)
+        {
+            c = secondary;
+        }
+    }
+    else if (pattern < 31.5 && pattern > 30.5)
+    {
+        // Рябь: кольца расходятся от центра оружия.
+        highp float rd = length((local - vec2(0.5)) * 32.0);
+        highp float rr = fract(rd / 7.0 - TIME * 0.4);
+        if (rr < 0.18)
+        {
+            c = tertiary;
+            glow = 0.9;
+        }
+        else if (rr < 0.4)
+        {
+            c = secondary;
+            glow = 0.4;
+        }
+    }
+    else if (pattern < 32.5 && pattern > 31.5)
+    {
+        // Шотландка: широкие полосы крест-накрест и тонкие нити, на пересечениях — третий цвет.
+        highp vec2 tf = mod(pix, 10.0);
+        bool th = tf.y < 3.0;
+        bool tv = tf.x < 3.0;
+        bool thin = tf.x == 6.0 || tf.y == 6.0;
+        if ((th && tv) || thin)
+            c = tertiary;
+        else if (th || tv)
+            c = secondary;
+    }
+    else if (pattern < 33.5 && pattern > 32.5)
+    {
+        // Искры: мягкие разводы и редкие мерцающие звёзды.
+        c = mix(primary, secondary, smoothstep(0.4, 0.7, wrapNoise(pix / 5.0)));
+        highp vec2 sc = floor(pix / 3.0);
+        highp float sh = wrapHash(sc + vec2(5.3, 1.1));
+        highp float tw = 0.5 + 0.5 * sin(TIME * 4.0 + sh * 60.0);
+        highp vec2 so = pix - sc * 3.0;
+        if (sh > 0.45)
+        {
+            if (so.x == 1.0 && so.y == 1.0 && tw > 0.3)
+            {
+                c = tertiary;
+                glow = 0.9;
+            }
+            else if (abs(so.x - 1.0) + abs(so.y - 1.0) == 1.0 && tw > 0.85)
+            {
+                c = tertiary;
+                glow = 0.6;
+            }
+        }
+    }
+    else if (pattern < 34.5 && pattern > 33.5)
+    {
+        // Звездопад: по диагоналям падают звёзды с хвостами, на фоне мерцают неподвижные звёзды.
+        highp float sa = pix.x + pix.y;
+        highp float lane = floor(sa / 6.0);
+        highp float lh = wrapHash(vec2(lane, 19.0));
+        if (mod(sa, 6.0) == 0.0 && lh > 0.35)
+        {
+            highp float sp = fract((pix.x - pix.y) / 40.0 + TIME * (0.25 + lh * 0.3) + lh * 7.0);
+            if (sp < 0.04)
+            {
+                c = tertiary;
+                glow = 0.95;
+            }
+            else if (sp < 0.3)
+            {
+                c = secondary;
+                glow = 0.85 * (1.0 - sp / 0.3);
+            }
+        }
+        highp float bh = wrapHash(pix + vec2(2.7, 8.1));
+        if (bh > 0.965 && glow < 0.1)
+        {
+            highp float btw = 0.5 + 0.5 * sin(TIME * 3.0 + bh * 50.0);
+            if (btw > 0.5)
+            {
+                c = tertiary;
+                glow = 0.55;
+            }
+        }
+    }
+    else if (pattern < 35.5 && pattern > 34.5)
+    {
+        // Гирлянда: провисающий провод и мигающие разноцветные лампочки.
+        highp float gy = mod(pix.y, 10.0);
+        highp float sag = floor(3.0 + 2.0 * abs(sin(pix.x * 0.3927)));
+        if (gy == sag)
+            c = secondary;
+        if (gy == sag + 1.0 && mod(pix.x, 4.0) == 2.0)
+        {
+            highp float gh = wrapHash(vec2(floor(pix.x / 4.0), floor(pix.y / 10.0)));
+            highp float step4 = floor(TIME * 2.0 + gh * 4.0);
+            c = wrapHsv2Rgb(fract(gh + step4 * 0.25), 0.85, 1.0);
+            glow = 0.95;
+        }
+    }
+    else if (pattern < 36.5 && pattern > 35.5)
+    {
+        // Космос: туманность, разноцветные лучи вращаются вокруг центра оружия, мерцают звёзды.
+        c = mix(primary, secondary, smoothstep(0.35, 0.75, wrapFbm(pix / 5.0 + vec2(TIME * 0.05, 0.0))));
+        highp vec2 cd = (local - vec2(0.5)) * 32.0;
+        highp float ca = (atan(cd.y, cd.x) / 6.2831853 + 0.5) * 8.0 + TIME * 0.15;
+        highp float ray = fract(ca);
+        if (ray < 0.3)
+        {
+            highp float fade = clamp(1.2 - length(cd) / 24.0, 0.5, 1.0);
+            c = mix(c, wrapHsv2Rgb(fract(floor(ca) / 8.0 + TIME * 0.05), 0.8, 1.0), fade);
+            glow = 0.85 * fade;
+        }
+        highp float ch = wrapHash(pix + vec2(4.1, 9.3));
+        if (ch > 0.93)
+        {
+            highp float ctw = 0.5 + 0.5 * sin(TIME * 3.5 + ch * 70.0);
+            if (ctw > 0.35)
+            {
+                c = tertiary;
+                glow = 0.9;
+            }
+        }
+    }
+    else if (pattern < 37.5 && pattern > 36.5)
+    {
+        // Чёрная дыра: спиральные рукава закручиваются к центру оружия, вокруг ядра горит кольцо.
+        highp vec2 bd = (local - vec2(0.5)) * 32.0 / wrapScale;
+        highp float br = length(bd);
+        highp float barm = fract((atan(bd.y, bd.x) / 6.2831853) * 3.0 + log(br + 1.0) * 1.3 - TIME * 0.35);
+        if (barm < 0.28)
+        {
+            c = secondary;
+            glow = 0.6 * clamp(1.0 - br / 20.0, 0.2, 1.0);
+        }
+        if (br < 3.0)
+        {
+            c = vec3(0.0);
+            glow = 0.0;
+        }
+        else if (br < 4.5)
+        {
+            c = tertiary;
+            glow = 0.9;
+        }
+        else if (wrapHash(pix + vec2(6.1, 2.3)) > 0.96 && 0.5 + 0.5 * sin(TIME * 3.0 + br) > 0.4)
+        {
+            c = tertiary;
+            glow = 0.7;
+        }
+    }
+    else if (pattern < 38.5 && pattern > 37.5)
+    {
+        // Конфетти: разноцветные кусочки падают по столбцам.
+        highp float fh = wrapHash(vec2(floor(pix.x / 2.0), 3.7));
+        highp float fy = pix.y - floor(TIME * (3.0 + fh * 3.0) + fh * 20.0);
+        highp vec2 fcell = vec2(floor(pix.x / 2.0), floor(fy / 3.0));
+        highp float fp = wrapHash(fcell + vec2(1.3, 7.9));
+        if (fp > 0.42 && mod(fy, 3.0) < 2.0)
+        {
+            c = wrapHsv2Rgb(fract(fp * 7.0), 0.75, 1.0);
+            glow = 0.55;
+        }
+    }
+    else if (pattern < 39.5 && pattern > 38.5)
+    {
+        // Иней: ледяные кристаллы нарастают от краёв к центру и подтаивают, по льду пробегают искры.
+        highp float fd = min(min(local.x, 1.0 - local.x), min(local.y, 1.0 - local.y));
+        highp float fn = wrapFbm(pix / 3.0 + vec2(2.7, 8.1));
+        highp float grow = 0.18 + 0.14 * sin(TIME * 0.6);
+        highp float frost = grow - fd + (fn - 0.5) * 0.25;
+        if (frost > 0.0)
+        {
+            c = mix(secondary, tertiary, step(0.72, fn));
+            glow = 0.35 + 0.3 * step(0.72, fn);
+        }
+        highp float fs = wrapHash(pix + vec2(8.3, 1.9));
+        if (fs > 0.95 && 0.5 + 0.5 * sin(TIME * 4.0 + fs * 90.0) > 0.7)
+        {
+            c = tertiary;
+            glow = 0.9;
+        }
+    }
+    else if (pattern < 40.5 && pattern > 39.5)
+    {
+        // Неон-сетка: синтвейв-сетка едет вдоль оружия, линии светятся, по горизонту переливается закат.
+        highp float gx = mod(pix.x + floor(TIME * 6.0), 6.0);
+        highp float gy = mod(pix.y, 5.0);
+        c = mix(primary, secondary * 0.6, clamp(local.y * 1.4 - 0.2, 0.0, 1.0));
+        if (gx < 1.0 || gy < 1.0)
+        {
+            c = mix(secondary, tertiary, 0.5 + 0.5 * sin(TIME * 2.0 + pix.x * 0.15));
+            glow = 0.85;
+        }
+    }
+    else if (pattern < 41.5 && pattern > 40.5)
+    {
+        // Развёртка: голографические строки, бегущая вниз полоса сканирования и редкие помехи.
+        c = primary;
+        if (mod(pix.y, 2.0) < 1.0)
+        {
+            c = secondary;
+            glow = 0.45;
+        }
+        highp float band = mod(pix.y - TIME * 10.0, 24.0);
+        if (band < 2.0)
+        {
+            c = tertiary;
+            glow = 0.9;
+        }
+        if (wrapHash(vec2(floor(pix.y / 2.0), floor(TIME * 8.0))) > 0.97)
+        {
+            c = tertiary;
+            glow = 0.7;
+        }
+    }
+    else if (pattern < 42.5 && pattern > 41.5)
+    {
+        // Кубки вразброс: ячейка 8×8, часть пустая, каждый кубок сдвинут и повёрнут на случайный угол.
+        highp vec2 kc = floor(pix / 8.0);
+        highp vec2 kl = mod(pix, 8.0) - 4.0 - vec2(wrapHash(kc + vec2(4.4, 1.3)), wrapHash(kc + vec2(6.6, 8.8))) + 0.5;
+        highp float ka = wrapHash(kc + vec2(9.1, 3.4)) * 6.2832;
+        highp float cx = floor(cos(ka) * kl.x + sin(ka) * kl.y + 2.5);
+        highp float cy = floor(-sin(ka) * kl.x + cos(ka) * kl.y + 2.5);
+        bool cup = wrapHash(kc + vec2(2.1, 5.7)) > 0.15 && cx >= 0.0 && cx <= 4.0 && cy >= 0.0 && cy <= 4.0 &&
+            (cy < 1.5 || (cy > 2.5 && cy < 3.5 ? (cx > 1.5 && cx < 2.5) : (cx > 0.5 && cx < 3.5)));
+        if (cup)
+            c = secondary;
+    }
+    else if (pattern < 43.5 && pattern > 42.5)
+    {
+        // Крапинки: мелкий снег или иней по всему корпусу.
+        c = mix(primary, primary * 0.82, wrapNoise(pix / 3.0));
+        highp float sh = wrapHash(pix + vec2(2.9, 7.7));
+        if (sh > 0.95)
+        {
+            c = tertiary;
+            glow = 0.6;
+        }
+        else if (sh > 0.8)
+        {
+            c = secondary;
+            glow = 0.3;
+        }
+    }
+    else if (pattern < 44.5 && pattern > 43.5)
+    {
+        // Плитка 4×4: тонкие полупрозрачные швы переливаются от второго цвета к третьему,
+        // на стыках чуть ярче.
+        highp float tx = mod(pix.x, 4.0);
+        highp float ty = mod(pix.y, 4.0);
+        if (tx < 1.0 && ty < 1.0)
+        {
+            c = mix(primary, tertiary, 0.6);
+            glow = 0.2;
+        }
+        else if (tx < 1.0 || ty < 1.0)
+        {
+            c = mix(primary, mix(secondary, tertiary, 0.5 + 0.5 * sin(pix.x * 0.18 + pix.y * 0.09)), 0.4);
+            glow = 0.1;
+        }
+    }
+    else if (pattern < 45.5 && pattern > 44.5)
+    {
+        // Эквалайзер: пунктирные столбики прыгают под музыку.
+        highp float col = floor(pix.x / 2.0);
+        highp float level = 0.25 + 0.75 * abs(sin(TIME * (1.5 + wrapHash(vec2(col, 1.3)) * 2.0) + wrapHash(vec2(col, 8.1)) * 6.28));
+        if (mod(pix.x, 2.0) < 1.0 && mod(pix.y, 2.0) < 1.0 && 1.0 - local.y < level)
+        {
+            c = mix(tertiary, secondary, local.y);
+            glow = 0.85;
+        }
+    }
+    else if (pattern < 46.5 && pattern > 45.5)
+    {
+        // Настроечная таблица: вертикальные полосы семи цветов с зерном.
+        highp float bar = mod(floor(pix.x / 3.0), 7.0);
+        c = bar < 0.5 ? vec3(0.86) : bar < 1.5 ? vec3(0.9, 0.86, 0.1) : bar < 2.5 ? vec3(0.1, 0.84, 0.86) :
+            bar < 3.5 ? vec3(0.1, 0.8, 0.2) : bar < 4.5 ? vec3(0.86, 0.1, 0.84) : bar < 5.5 ? vec3(0.86, 0.1, 0.1) :
+            vec3(0.1, 0.12, 0.86);
+        c *= 0.9 + 0.1 * wrapHash(pix);
+        glow = 0.6;
+        // Ствол и магазин — серый шум, как у сломанного телевизора.
+        if (local.x > 0.7 || local.y > 0.64)
+        {
+            highp float tvt = floor(TIME * 12.0);
+            c = vec3(0.12 + 0.55 * wrapHash(pix + vec2(tvt * 3.1, tvt * 1.7)));
+            glow = 0.3;
+        }
+    }
+    else if (pattern < 47.5 && pattern > 46.5)
+    {
+        // Опал: переливы двух цветов с тёмными включениями.
+        highp float on = wrapFbm(pix / 4.0 + vec2(3.1, 9.4));
+        c = mix(secondary, tertiary, smoothstep(0.3, 0.7, wrapFbm(pix / 3.0 + vec2(7.0, 1.0))));
+        glow = 0.5 * smoothstep(0.5, 0.75, on);
+        if (on < 0.45)
+        {
+            c = primary;
+            glow = 0.0;
+        }
+    }
+    else if (pattern < 48.5 && pattern > 47.5)
+    {
+        // Пузыри: кольца по сетке 6×6 со сдвигом рядов, у каждого блик.
+        highp float brow = floor(pix.y / 6.0);
+        highp vec2 bc = vec2(mod(pix.x + mod(brow, 2.0) * 3.0, 6.0), mod(pix.y, 6.0)) - vec2(2.5);
+        highp float br = 2.0 + 0.6 * wrapHash(vec2(floor((pix.x + mod(brow, 2.0) * 3.0) / 6.0), brow));
+        if (length(bc - vec2(-0.9, -0.9)) < 0.8)
+        {
+            c = tertiary;
+            glow = 0.8;
+        }
+        else if (abs(length(bc) - br) < 0.7)
+        {
+            c = secondary;
+            glow = 0.5;
+        }
+    }
+    else if (pattern < 49.5 && pattern > 48.5)
+    {
+        // Завихрения: извилистые линии двух цветов на тёмном фоне.
+        highp float sw = wrapFbm(pix / 6.0 + vec2(4.2, 1.7));
+        highp float sb = fract((pix.x * 0.07 + pix.y * 0.05 + sw * 3.0) * 1.5);
+        if (sb < 0.16)
+        {
+            c = secondary;
+            glow = 0.7;
+        }
+        else if (sb > 0.5 && sb < 0.62)
+        {
+            c = tertiary;
+            glow = 0.7;
+        }
+    }
+    else if (pattern < 50.5 && pattern > 49.5)
+    {
+        // Психоделия: радужные разводы медленно текут, между полосами тёмные прожилки.
+        highp float ph = fract(pix.x * 0.03 + wrapFbm(pix / 5.0 + vec2(2.0, 6.0)) * 1.2 + TIME * 0.03);
+        c = wrapHsv2Rgb(fract(ph * 3.0), 0.9, 1.0);
+        glow = 0.6;
+        if (fract(ph * 9.0) < 0.12)
+        {
+            c = primary;
+            glow = 0.0;
+        }
+    }
+    else if (pattern < 51.5 && pattern > 50.5)
+    {
+        // Грани: треугольные фасетки 4×4 разных оттенков, редкие вспыхивают.
+        highp vec2 fcell = floor(pix / 4.0);
+        highp vec2 ff = fract(pix / 4.0);
+        highp float tri = wrapHash(fcell + vec2(5.5, 2.2)) > 0.5 ? (ff.x > ff.y ? 1.0 : 0.0) : (ff.x + ff.y > 1.0 ? 1.0 : 0.0);
+        highp float fs = wrapHash(fcell * 2.0 + vec2(tri, tri * 3.0));
+        // Тёмные грани отдельно, цветные — от второго цвета к третьему.
+        if (fs < 0.38)
+        {
+            c = primary;
+        }
+        else
+        {
+            c = mix(secondary, tertiary, smoothstep(0.38, 1.0, fs));
+            glow = fs > 0.9 ? 0.8 : 0.5;
+        }
+    }
+    else if (pattern < 52.5 && pattern > 51.5)
+    {
+        // Сетка: мелкое плетение через пиксель.
+        if (mod(pix.x + pix.y, 2.0) < 1.0)
+            c = secondary;
+    }
+    else if (pattern < 53.5 && pattern > 52.5)
+    {
+        // Полутон: основа от второго цвета к третьему (вниз), сверху уходит в фиолетовый, в мелкую светлую шашку.
+        // Пятнами — зоны первого цвета, в которых точки основы по сетке 3×3 тают к нулю.
+        highp float z = smoothstep(0.45, 0.7, wrapFbm(pix / 10.0 + vec2(2.3, 8.1)));
+        highp vec3 base = mix(secondary, tertiary, smoothstep(0.38, 0.78, local.y + (wrapNoise(pix / 5.0) - 0.5) * 0.4));
+        base = mix(base, vec3(0.45, 0.25, 0.95), smoothstep(0.38, 0.12, local.y) * 0.6);
+        if (z < 0.1 && mod(floor(pix.x) + floor(pix.y), 2.0) < 1.0)
+            base *= 1.15;
+        highp float hd = length(mod(pix, 3.0) - vec2(1.0));
+        if (hd < (1.0 - z) * 1.7)
+        {
+            c = base;
+            glow = 0.8;
+        }
+    }
+    else if (pattern < 54.5 && pattern > 53.5)
+    {
+        // Чернила: рваные кляксы второго и третьего цвета и тёмно-красные потёки на чёрном.
+        highp float inkA = wrapFbm(pix / 3.0 + vec2(6.1, 2.7));
+        highp float inkB = wrapNoise(pix / 7.0 + vec2(31.0, 4.0));
+        if (inkA > 0.5)
+        {
+            highp vec3 inkRed = vec3(secondary.r, secondary.g * 0.4, secondary.b * 0.3) * 0.75;
+            c = inkB < 0.4 ? secondary : (inkB < 0.72 ? tertiary : inkRed);
+            glow = 0.55;
+        }
+    }
+    else if (pattern < 55.5 && pattern > 54.5)
+    {
+        // Кристаллы: треугольные грани 3×3, вдоль оружия перелив от второго цвета к третьему.
+        highp vec2 kc = floor(pix / 3.0);
+        highp vec2 kf = fract(pix / 3.0);
+        highp float ktri = wrapHash(kc + vec2(1.7, 9.3)) > 0.5 ? (kf.x > kf.y ? 1.0 : 0.0) : (kf.x + kf.y > 1.0 ? 1.0 : 0.0);
+        highp float ks = wrapHash(kc * 2.0 + vec2(ktri * 5.0, ktri));
+        c = mix(secondary, tertiary, smoothstep(0.25, 0.85, local.x + (ks - 0.5) * 0.25)) * (0.8 + 0.35 * ks);
+        glow = 0.45;
+    }
+    else if (pattern < 56.5 && pattern > 55.5)
+    {
+        // Ретроволна: со стороны ствола тёмная неоновая сетка, к прикладу — закатный градиент с полосами.
+        highp vec2 rq = floor(pix);
+        if (local.x + (wrapNoise(pix / 6.0) - 0.5) * 0.3 > 0.55)
+        {
+            if (mod(rq.x, 4.0) < 1.0 || mod(rq.y, 4.0) < 1.0)
+            {
+                c = clamp(primary * 3.5, 0.0, 1.0);
+                glow = 0.7;
+            }
+        }
+        else
+        {
+            // Пушка занимает середину кадра по высоте — растягиваем закат на эту полосу.
+            c = mix(secondary, tertiary, smoothstep(0.35, 0.7, local.y));
+            glow = 0.5;
+            if (local.y > 0.5 && mod(rq.y, 3.0) < 1.0)
+            {
+                c = primary;
+                glow = 0.0;
+            }
+        }
+    }
+    else if (pattern < 57.5 && pattern > 56.5)
+    {
+        // Ковролин: диагональные цветные полоски (/ или \\ в каждой ячейке) на тёмном фоне — складываются в зигзаги.
+        highp vec2 cq = floor(pix / 4.0);
+        highp vec2 cf = floor(mod(pix, 4.0));
+        highp float ch = wrapHash(cq + vec2(3.3, 1.1));
+        bool chor = wrapHash(cq + vec2(7.7, 9.9)) > 0.5;
+        highp float cdg = chor ? cf.x - cf.y : cf.x + cf.y - 3.0;
+        highp float cpick = floor(wrapHash(cq + vec2(8.8, 4.4)) * 5.0);
+        if (ch > 0.15 && (cdg == 0.0 || cdg == 1.0))
+        {
+            highp float chue = cpick < 0.5 ? 0.15 : (cpick < 1.5 ? 0.64 : (cpick < 2.5 ? 0.33 : (cpick < 3.5 ? 0.85 : 0.55)));
+            c = wrapHsv2Rgb(chue, 0.8, 0.95);
+            glow = 0.5;
+        }
+    }
+    else if (pattern < 58.5 && pattern > 57.5)
+    {
+        // Кельтский узел: плетёные диагонали в плитке 6×6 с тёмной обводкой.
+        highp vec2 nq = mod(floor(pix), 6.0);
+        highp float nd = min(abs(nq.x - nq.y), abs(nq.x + nq.y - 5.0));
+        if (nd < 0.5)
+        {
+            c = secondary;
+            glow = 0.6;
+        }
+        else if (nd < 1.5)
+        {
+            c = tertiary;
+        }
+    }
+    else if (pattern < 59.5 && pattern > 58.5)
+    {
+        // Огоньки вразброс: ячейка 9×9, часть пустая, каждое пламя сдвинуто и повёрнуто на случайный угол.
+        // Оранжевая кромка, жёлтое пламя и вырез внутри (цвет фона, чуть светлее).
+        highp vec2 fc = floor(pix / 9.0);
+        highp vec2 fl = mod(pix, 9.0) - 4.5 - vec2(wrapHash(fc + vec2(4.4, 1.3)), wrapHash(fc + vec2(6.6, 8.8))) + 0.5;
+        highp float fa = wrapHash(fc + vec2(9.1, 3.4)) * 6.2832;
+        highp float fx = floor(cos(fa) * fl.x + sin(fa) * fl.y + 3.5);
+        highp float fy = floor(-sin(fa) * fl.x + cos(fa) * fl.y + 4.5);
+        if (wrapHash(fc + vec2(2.1, 5.7)) > 0.08 && wrapFlameOn(fx, fy))
+        {
+            bool rim = !wrapFlameOn(fx - 1.0, fy) || !wrapFlameOn(fx + 1.0, fy) || !wrapFlameOn(fx, fy - 1.0) || !wrapFlameOn(fx, fy + 1.0);
+            bool core = (fy > 3.5 && fy < 7.5 && fx > 2.5 && fx < 3.5) || (fy > 4.5 && fy < 6.5 && fx > 1.5 && fx < 4.5);
+            c = rim ? secondary : (core ? mix(primary, secondary, 0.35) : tertiary);
+            glow = rim ? 0.3 : 0.6;
+        }
+    }
+    else if (pattern < 60.5 && pattern > 59.5)
+    {
+        // Перфорация: ровные квадратные углубления через 3 пикселя.
+        highp vec2 sq = mod(floor(pix), 3.0);
+        if (sq.x > 0.5 && sq.x < 1.5 && sq.y > 0.5 && sq.y < 1.5)
+            c = secondary;
+        else if (sq.y < 0.5 && sq.x > 0.5 && sq.x < 1.5)
+            c = mix(primary, secondary, 0.4);
+    }
+    else if (pattern < 61.5 && pattern > 60.5)
+    {
+        // Звёзды: четырёхлучевые звёзды разного размера, разбросанные по плитке 8×8.
+        highp vec2 tq = floor(pix);
+        highp vec2 tc = floor(tq / 8.0);
+        highp float th = wrapHash(tc + vec2(5.1, 2.6));
+        highp vec2 tcen = tc * 8.0 + vec2(2.0, 2.0) + floor(vec2(wrapHash(tc + vec2(1.4, 7.2)), wrapHash(tc + vec2(9.9, 3.3))) * 4.0);
+        highp vec2 td = abs(tq - tcen);
+        highp float tr = th > 0.5 ? 2.0 : 1.0;
+        bool star = (td.x < 0.5 && td.y <= tr) || (td.y < 0.5 && td.x <= tr) || (th > 0.5 && td.x < 1.5 && td.y < 1.5 && td.x + td.y < 1.5);
+        if (th > 0.15 && star)
+        {
+            c = td.x + td.y < 0.5 ? tertiary : secondary;
+            glow = 0.4;
+        }
+        else if (wrapHash(tq + vec2(4.4, 0.7)) > 0.97)
+        {
+            c = tertiary;
+            glow = 0.5;
+        }
+    }
+    else if (pattern > 67.5)
+    {
+        // Магма: швы ячеек светятся третьим цветом, ячейка от первого цвета у края к второму в середине.
+        highp vec2 q = pix / 4.0;
+        highp vec2 iq = floor(q);
+        highp vec2 fq = q - iq;
+        highp float d1 = 9.0;
+        highp float d2 = 9.0;
+        highp float hn = 0.0;
+        for (int oy = -1; oy <= 1; oy++)
+        {
+            for (int ox = -1; ox <= 1; ox++)
+            {
+                highp vec2 o = vec2(float(ox), float(oy));
+                highp vec2 cc = iq + o;
+                highp vec2 pt = o + vec2(wrapHash(cc), wrapHash(cc + vec2(7.3, 1.7))) * 0.8 + 0.1;
+                highp float d = length(fq - pt);
+                if (d < d1)
+                {
+                    d2 = d1;
+                    d1 = d;
+                    hn = wrapHash(cc + vec2(3.7, 9.2));
+                }
+                else if (d < d2)
+                {
+                    d2 = d;
+                }
+            }
+        }
+        highp float ed = d2 - d1;
+        highp float crack = 1.0 - smoothstep(0.02, 0.1, ed);
+        c = mix(mix(primary, secondary, smoothstep(0.15, 0.5, ed) * (0.5 + 0.5 * hn)), tertiary, crack);
+        glow = 0.6 + 0.4 * crack;
+        stone = 1.0 - smoothstep(0.03, 0.08, ed);
+    }
+    else if (pattern > 66.5)
+    {
+        // Пламя-языки: искривлённый шум нарезан на полосы — светлые и тёмные языки на ярком фоне, всё светится.
+        // Искажение плывёт, а полосы сдвигаются по фазе — языки извиваются и переливаются друг в друга.
+        highp float ft = TIME * 0.5;
+        highp vec2 w = vec2(wrapFbm(pix / 7.0 + vec2(1.3, 8.1) + vec2(ft * 0.15, ft * 0.35)),
+            wrapFbm(pix / 7.0 + vec2(5.2, 2.4) - vec2(ft * 0.1, ft * 0.3)));
+        highp vec2 q = pix + (w - 0.5) * 8.0;
+        highp float s = fract(wrapFbm(q / 4.0) * 3.0 - ft * 0.4);
+        if (s < 0.22)
+        {
+            c = tertiary;
+            glow = 1.0;
+        }
+        else if (s > 0.5 && s < 0.7)
+        {
+            c = secondary;
+            glow = 0.7;
+        }
+        else
+        {
+            glow = 0.85;
+        }
+        glow *= 0.9 + 0.1 * sin(ft * 6.0 + pix.x * 0.3);
+    }
+    else if (pattern > 65.5)
+    {
+        // Разлом: вытянутые вдоль оружия пятна шума, край рваный (пиксельный шум), по кромке яркая полоса, внутри искры.
+        highp vec2 rq = floor(pix);
+        highp float rn = wrapFbm(vec2(pix.x / 10.0, pix.y / 3.2) + vec2(4.1, 1.3)) + (wrapHash(rq + vec2(6.3, 2.9)) - 0.5) * 0.14;
+        if (rn > 0.6)
+        {
+            c = wrapHash(rq + vec2(1.9, 7.4)) > 0.9 ? tertiary : secondary;
+            glow = 0.6;
+        }
+        else if (rn > 0.56)
+        {
+            c = tertiary;
+            glow = 0.9;
+        }
+        else if (rn > 0.5 && wrapHash(rq + vec2(8.2, 3.6)) > 0.93)
+        {
+            c = secondary;
+            glow = 0.5;
+        }
+    }
+    else if (pattern > 64.5)
+    {
+        // Осколки: ячейки Вороного, каждая разбита на 4 грани разных оттенков, между ними светящиеся трещины.
+        highp vec2 q = pix / 4.0;
+        highp vec2 iq = floor(q);
+        highp vec2 fq = q - iq;
+        highp float d1 = 9.0;
+        highp float d2 = 9.0;
+        highp vec2 ncell = vec2(0.0);
+        highp vec2 ndir = vec2(0.0);
+        for (int oy = -1; oy <= 1; oy++)
+        {
+            for (int ox = -1; ox <= 1; ox++)
+            {
+                highp vec2 o = vec2(float(ox), float(oy));
+                highp vec2 cc = iq + o;
+                highp vec2 pt = o + vec2(wrapHash(cc), wrapHash(cc + vec2(7.3, 1.7))) * 0.8 + 0.1;
+                highp float d = length(fq - pt);
+                if (d < d1)
+                {
+                    d2 = d1;
+                    d1 = d;
+                    ncell = cc;
+                    ndir = fq - pt;
+                }
+                else
+                {
+                    d2 = min(d2, d);
+                }
+            }
+        }
+        highp float side = (ndir.x > 0.0 ? 1.0 : 0.0) + (ndir.y > 0.0 ? 2.0 : 0.0);
+        c = mix(primary, tertiary, wrapHash(ncell + vec2(side * 1.3 + 3.7, side * 2.9 + 9.2)));
+        glow = 0.35;
+        if (d2 - d1 < 0.1)
+        {
+            c = secondary;
+            glow = 0.85;
+        }
+    }
+    else if (pattern > 63.5)
+    {
+        // Перелив: два цвета волной перетекают вдоль оружия, поверх зерно и мерцающие искры.
+        highp float wv = 0.5 + 0.5 * sin((local.x * 1.3 - local.y * 0.9) * 6.2832 - TIME * 1.2);
+        c = mix(primary, secondary, smoothstep(0.15, 0.85, wv)) * (0.9 + 0.2 * wrapHash(pix + vec2(4.1, 8.3)));
+        glow = 0.4;
+        highp float sh = wrapHash(pix + vec2(1.7, 6.6));
+        if (sh > 0.9 && 0.5 + 0.5 * sin(TIME * 3.0 + sh * 40.0) > 0.6)
+        {
+            c = tertiary;
+            glow = 0.85;
+        }
+    }
+    else if (pattern > 62.5)
+    {
+        // Панели: низ и приклад залиты вторым цветом с блеском, верх тёмный с полосками третьего цвета.
+        bool pfill = local.y > 0.56 || local.x < 0.2;
+        if (pfill)
+        {
+            highp float fh = wrapHash(pix + vec2(2.2, 7.7));
+            c = fh > 0.93 ? clamp(secondary * 1.4, 0.0, 1.0) : secondary * (0.88 + 0.24 * fh);
+            glow = 0.35;
+        }
+        else if (mod(floor(pix.y), 4.0) == 1.0 && wrapHash(vec2(floor(pix.x / 5.0) + 1.9, floor(pix.y / 4.0) + 3.3)) > 0.4)
+        {
+            c = tertiary;
+            glow = 0.5;
+        }
+    }
+    else if (pattern > 61.5)
+    {
+        // Руда: пятнистый камень — тёмные впадины, цветные пласты и светлые прожилки на гребнях.
+        highp float on = wrapFbm(pix / 3.0 + vec2(2.7, 5.3)) * 0.7 + wrapNoise(pix / 1.5 + vec2(9.1, 1.4)) * 0.3;
+        c = mix(primary, secondary, smoothstep(0.32, 0.6, on));
+        glow = 0.25 * smoothstep(0.45, 0.7, on);
+        if (on > 0.66)
+        {
+            c = tertiary;
+            glow = 0.45;
+        }
+    }
+
+    // Корпус плавно уходит в цвет fade к стволу; светящиеся детали — на долю fadeDetails.
+    if (fadeMode > 0.5)
+    {
+        highp float ft = fadeAxis > 0.5 ? smoothstep(0.3, 0.65, local.y) : smoothstep(0.3, 0.8, local.x);
+        c = mix(c, fade, ft * (glow < 0.05 ? 1.0 : fadeDetails));
+        glow *= 1.0 - ft * fadeDetails;
+    }
+
+    bool darkPart = false;
+    if (partsMode > 0.5)
+    {
+        // Зоны по месту в кадре: ствол (справа), рукоять (низ), полоски, торец приклада (слева).
+        highp float texelY = floor(UV.y / TEXTURE_PIXEL_SIZE.y);
+        bool inPart = (mod(partsAreas, 2.0) > 0.5 && local.x > 0.72) ||
+            (mod(floor(partsAreas / 2.0), 2.0) > 0.5 && local.y > 0.6) ||
+            (mod(floor(partsAreas / 4.0), 2.0) > 0.5 && mod(texelY, 6.0) < 1.0 && local.x > 0.25 && local.x <= 0.72) ||
+            (mod(floor(partsAreas / 8.0), 2.0) > 0.5 && local.x < 0.07);
+        // Тёмные детали спрайта (прорези, углубления, тёмные части), кроме чёрного контура силуэта.
+        darkPart = mod(floor(partsAreas / 16.0), 2.0) > 0.5 && lum < partsThreshold && lum > 0.015;
+        inPart = inPart || darkPart;
+        if (inPart)
+        {
+            // Лёгкая зернистость, чтобы деталь не была плоской.
+            highp float pt = fract(local.x * 1.2 + local.y * 0.8) * 3.0;
+            highp vec3 pc = pt < 1.0 ? mix(parts, parts2, pt) : (pt < 2.0 ? mix(parts2, parts3, pt - 1.0) : mix(parts3, parts, pt - 2.0));
+            c = pc * (0.75 + 0.5 * wrapHash(floor(pix / 2.0) + vec2(5.3, 2.9)));
+            // У магмы тёмные детали — камень с серой сеткой тех же ячеек.
+            c = mix(c, vec3(0.3, 0.28, 0.27), stone * 0.7);
+            glow = 0.3;
+        }
+    }
+
+    // overlay
+    highp vec3 lo = 2.0 * l * c;
+    highp vec3 hi = vec3(1.0) - 2.0 * (1.0 - l) * (vec3(1.0) - c);
+    highp vec3 res = l < 0.5 ? lo : hi;
+
+    if (metallic > 0.5)
+    {
+        highp float spec = pow(l, 3.0) * 0.75;
+        res = res * (0.75 + 0.35 * l) + spec * mix(vec3(1.0), c, 0.35);
+    }
+
+    res = mix(res, c * (0.6 + 0.55 * l), flatten);
+    res = mix(res, c * (0.75 + 0.45 * l), glow);
+
+    highp float edge = 0.0;
+    if (trimMode > 0.5)
+    {
+        // Кант: пиксели заметно ярче соседей (грани и блики), а не весь светлый корпус.
+        highp vec2 ps = TEXTURE_PIXEL_SIZE;
+        highp vec4 n0 = zToSrgb(zTexture(UV + vec2(ps.x, 0.0)));
+        highp vec4 n1 = zToSrgb(zTexture(UV - vec2(ps.x, 0.0)));
+        highp vec4 n2 = zToSrgb(zTexture(UV + vec2(0.0, ps.y)));
+        highp vec4 n3 = zToSrgb(zTexture(UV - vec2(0.0, ps.y)));
+        highp vec3 w = vec3(0.299, 0.587, 0.114);
+        highp float nsum = dot(n0.rgb, w) * n0.a + dot(n1.rgb, w) * n1.a + dot(n2.rgb, w) * n2.a + dot(n3.rgb, w) * n3.a;
+        highp float ncnt = n0.a + n1.a + n2.a + n3.a;
+        edge = smoothstep(0.1, 0.2, lum - nsum / max(ncnt, 1.0)) * smoothstep(0.45, 0.65, l);
+        highp vec3 glowTrim = clamp(trim * (0.85 + 0.4 * l) + vec3(max(l - 0.85, 0.0)), 0.0, 1.0);
+        res = mix(res, glowTrim, edge * 0.9);
+    }
+
+    // Очень тёмные пиксели (контур) не трогаем.
+    highp float k = smoothstep(0.05, 0.13, lum) * strength;
+    if (darkPart)
+    {
+        // Тёмные детали красятся целиком, ровным цветом, даже почти чёрные пиксели.
+        k = strength;
+        res = c * (0.7 + 0.6 * l);
+    }
+    highp vec3 body = mix(base.rgb, clamp(res, 0.0, 1.0), k);
+
+    if (remapGray.a + remapWhite.a + remapRed.a + remapYellow.a + remapGreen.a + remapBlue.a > 0.5)
+    {
+        // Замена цветов: серые, белые и цветные (по оттенку) пиксели исходного спрайта.
+        highp float rmx = max(base.r, max(base.g, base.b));
+        highp float rmn = min(base.r, min(base.g, base.b));
+        highp float rsat = (rmx - rmn) / max(rmx, 0.001);
+        highp float hue = wrapHue(base.rgb, rmx, rmx - rmn);
+        highp float visible = smoothstep(0.08, 0.14, rmx);
+        highp float neutral = 1.0 - smoothstep(0.15, 0.28, rsat);
+        highp float white = neutral * smoothstep(0.62, 0.78, rmx);
+        highp float gray = neutral * visible * (1.0 - white);
+        highp float chroma = smoothstep(0.25, 0.4, rsat) * visible;
+        if (remapGray.a > 0.5)
+            body = mix(body, wrapRemapShade(remapGray.rgb, rmx), gray);
+        if (remapWhite.a > 0.5)
+            body = mix(body, wrapRemapShade(remapWhite.rgb, rmx), white);
+        if (remapRed.a > 0.5)
+            body = mix(body, wrapRemapShade(remapRed.rgb, rmx), chroma * wrapHueWeight(hue, 0.0, 0.05));
+        if (remapYellow.a > 0.5)
+            body = mix(body, wrapRemapShade(remapYellow.rgb, rmx), chroma * wrapHueWeight(hue, 0.14, 0.05));
+        if (remapGreen.a > 0.5)
+            body = mix(body, wrapRemapShade(remapGreen.rgb, rmx), chroma * wrapHueWeight(hue, 0.33, 0.12));
+        if (remapBlue.a > 0.5)
+            body = mix(body, wrapRemapShade(remapBlue.rgb, rmx), chroma * wrapHueWeight(hue, 0.6, 0.12));
+    }
+
+    if (accentMode > 0.5)
+    {
+        // Диоды и стекло: яркие насыщенные пиксели получают свой цвет, сохраняя яркость и блик.
+        highp float mx = max(base.r, max(base.g, base.b));
+        highp float mn = min(base.r, min(base.g, base.b));
+        highp float sat = (mx - mn) / max(mx, 0.001);
+        highp float dmask = smoothstep(0.5, 0.65, sat) * smoothstep(0.25, 0.35, mx);
+        highp vec3 diode = clamp(accent * mx * 1.35 + vec3(mn) * 0.9, 0.0, 1.0);
+        body = mix(body, diode, dmask);
+    }
+
+    if (paletteMode > 0.5)
+    {
+        highp float pmx = max(base.r, max(base.g, base.b));
+        highp float pmn = min(base.r, min(base.g, base.b));
+        highp float psat = (pmx - pmn) / max(pmx, 0.001);
+        highp float phue = wrapHue(base.rgb, pmx, pmx - pmn);
+        bool lens = psat < 0.2 && lum > 0.8 && base.b > base.r;
+        bool greenHue = psat > 0.35 && phue > 0.18 && phue < 0.5;
+        bool redHue = psat > 0.35 && (phue < 0.06 || phue > 0.94);
+        // Контур (самые тёмные пиксели) остаётся как есть.
+        if (pmx >= 0.075)
+        {
+            if (greenHue || lens)
+            {
+                body = wrapPaletteAccent(wrapStep3(lum, 0.42, 0.53, 0.75));
+            }
+            else if (redHue && pmx >= 0.66)
+            {
+                body = wrapPaletteAccent(pmx < 0.8 ? 2.0 : 3.0);
+            }
+            else if (strength > 0.0)
+            {
+                // Корпус и красные части корпуса — тёмная шкала; узор и кант — красная шкала того же тона.
+                highp float idx = redHue ? wrapStep3(pmx, 0.3, 0.47, 0.62) : wrapStep3(lum, 0.135, 0.24, 0.375);
+                // Узор уходит в акцентную шкалу, если его цвет ближе к второму цвету, чем к основному.
+                highp float spread = length(secondary - primary);
+                // Узор не трогает самые тёмные тона: тени и объём основы (классики) остаются как есть.
+                bool red = spread > 0.05 && length(c - primary) > 0.5 * spread && idx > 0.5;
+                // Яркое свечение узора (импульсы, узлы) — самый яркий тон, чтобы анимация читалась; слабое — +1 тон.
+                if (red && glow > 0.8)
+                    idx = 3.0;
+                else if (red && pattern > 14.5 && pattern < 15.5)
+                    idx = 0.0; // Сеть: дорожки — самый тёмный красный, по ним бежит яркий импульс.
+                else if (red && glow > 0.5)
+                    idx = min(idx + 1.0, 2.0);
+                if (edge > 0.5)
+                {
+                    red = true;
+                    idx = max(idx, 2.0);
+                }
+                body = red ? wrapPaletteAccent(idx) : wrapPaletteBody(idx);
+            }
+        }
+    }
+
+    COLOR = zFromSrgb(vec4(body, base.a * alpha));
+}

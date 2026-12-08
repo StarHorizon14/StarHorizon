@@ -1,0 +1,28 @@
+// _Horizon: глитч на цели, в которую попал снаряд обёртки «Глитч-вирус».
+// Спрайт режется на горизонтальные полосы, которые дёргаются в стороны, каналы цвета расходятся.
+
+highp float glitchHash(highp vec2 p)
+{
+    return fract(sin(p.x * 127.1 + p.y * 311.7) * 43758.5453);
+}
+
+void fragment()
+{
+    highp float px = TEXTURE_PIXEL_SIZE.x;
+    highp float tick = floor(TIME * 18.0);
+    highp float row = floor(UV.y / TEXTURE_PIXEL_SIZE.y / 3.0);
+    highp float r = glitchHash(vec2(row, tick));
+    highp float shift = r > 0.7 ? (glitchHash(vec2(tick, row + 3.0)) - 0.5) * 8.0 * px : 0.0;
+    highp vec2 uv = UV + vec2(shift, 0.0);
+
+    highp vec4 mid = zTexture(uv);
+    highp vec4 left = zTexture(uv - vec2(px * 1.5, 0.0));
+    highp vec4 right = zTexture(uv + vec2(px * 1.5, 0.0));
+    highp vec4 col = vec4(left.r, mid.g, right.b, max(mid.a, max(left.a * 0.8, right.a * 0.8)));
+
+    // Редкие «битые» строки заливаются кислотным цветом.
+    if (glitchHash(vec2(row * 1.7, tick + 9.0)) > 0.93 && col.a > 0.1)
+        col.rgb = mix(col.rgb, vec3(0.1, 1.0, 0.45), 0.7);
+
+    COLOR = col;
+}

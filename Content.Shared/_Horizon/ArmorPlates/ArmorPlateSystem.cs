@@ -155,10 +155,19 @@ public sealed partial class ArmorPlateSystem : EntitySystem
     }
 
     /// <summary>
-    /// Защищает ли пластина носителя прямо сейчас: целая, лежит в одежде,
-    /// одежда надета в подходящий слот и пластина входит в число активных.
+    /// Защищает ли пластина носителя прямо сейчас. Значение считает сервер и передаёт клиенту
+    /// (<see cref="ArmorPlateComponent.Active"/>), поэтому интерфейс всегда совпадает с реальной защитой.
     /// </summary>
     public bool IsPlateActive(EntityUid plate)
+    {
+        return TryComp<ArmorPlateComponent>(plate, out var comp) && comp.Active && !comp.Broken;
+    }
+
+    /// <summary>
+    /// Пересчитывает, защищает ли пластина: целая, лежит в одежде,
+    /// одежда надета в подходящий слот и пластина входит в число активных.
+    /// </summary>
+    private bool ComputeIsPlateActive(EntityUid plate)
     {
         if (!TryComp<ArmorPlateComponent>(plate, out var comp) || comp.Broken)
             return false;
@@ -318,8 +327,13 @@ public sealed partial class ArmorPlateSystem : EntitySystem
             return;
 
         plate.Comp.Broken = true;
+        plate.Comp.Active = false;
         plate.Comp.Damage = plate.Comp.MaxDurability;
         Dirty(plate);
+
+        // Значок сразу переходит на запасную пластину в той же вещи.
+        if (_container.TryGetContainingContainer(plate.Owner, out var container))
+            RefreshActivePlates(container.Owner);
 
         _appearance.SetData(plate, ArmorPlateVisuals.Broken, true);
         _nameModifier.RefreshNameModifiers(plate.Owner);
@@ -348,6 +362,9 @@ public sealed partial class ArmorPlateSystem : EntitySystem
         }
 
         Dirty(plate);
+
+        if (_container.TryGetContainingContainer(plate.Owner, out var container))
+            RefreshActivePlates(container.Owner);
     }
 
     private void OnExamined(Entity<ArmorPlateComponent> ent, ref ExaminedEvent args)

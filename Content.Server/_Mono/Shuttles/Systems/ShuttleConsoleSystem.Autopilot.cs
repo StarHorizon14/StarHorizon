@@ -90,6 +90,12 @@ public sealed partial class ShuttleConsoleAutopilotSystem : EntitySystem
         blackboard.SetValue(ent.Comp.AutopilotTargetKey, _transform.ToCoordinates(args.Coordinates));
         blackboard.SetValue(ent.Comp.AutopilotRotationKey, args.Angle + MathF.PI);
 
+        // Horizon: the value comes from the client, so don't trust it
+        var safety = float.IsFinite(args.Safety)
+            ? Math.Clamp(args.Safety, ShuttleConsoleAutopilotPositionMessage.MinSafety, ShuttleConsoleAutopilotPositionMessage.MaxSafety)
+            : 1f;
+        blackboard.SetValue(ent.Comp.AutopilotSafetyKey, safety);
+
         _npc.WakeNPC(ent, htn);
         _awakeConsoles.Add(ent);
 

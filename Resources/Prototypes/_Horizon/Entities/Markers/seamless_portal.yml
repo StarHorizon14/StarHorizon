@@ -1,0 +1,45 @@
+# Seamless portals: walking through an opening continues from the linked opening, without any flash or jump.
+# The other side can be seen through the opening and its light shines through it.
+#
+# Mapping: put a SeamlessPortalMarkerStart and a SeamlessPortalMarkerEnd with the same id at the two ends
+# of the opening (at most 10 tiles apart, best on the walls framing a doorway), and set link to the id of
+# the other opening. Mark both openings in the same direction (start -> end) so the camera doesn't turn.
+# Keep at least one free tile on both sides of an opening.
+
+- type: entity
+  parent: MarkerBase
+  id: SeamlessPortalMarkerStart
+  name: seamless portal start
+  description: Start of a seamless portal opening. Place an end with the same id at most 10 tiles away.
+  suffix: Seamless portal
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+  - type: SeamlessPortalMarker
+    id: A
+    link: B
+    end: Start
+
+- type: entity
+  parent: SeamlessPortalMarkerStart
+  id: SeamlessPortalMarkerEnd
+  name: seamless portal end
+  description: End of a seamless portal opening.
+  components:
+  - type: Sprite
+    layers:
+    - state: red
+  - type: SeamlessPortalMarker
+    id: A
+    link: B
+    end: End
+
+- type: entity
+  id: SeamlessPortal
+  name: seamless portal opening
+  description: Space here is connected to another place.
+  categories: [ HideSpawnMenu ]
+  save: false
+  components:
+  - type: SeamlessPortal

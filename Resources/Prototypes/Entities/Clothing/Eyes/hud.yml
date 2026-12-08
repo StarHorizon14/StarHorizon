@@ -191,7 +191,6 @@
     damageContainers:
     - Biological
     - Inorganic
-  - type: ShowSyndicateIcons
 
 - type: entity
   parent: [ClothingEyesBase, ShowSecurityIcons, ShowMedicalIcons]
@@ -209,7 +208,6 @@
     - Inorganic
   - type: ShowHungerIcons
   - type: ShowThirstIcons
-  - type: ShowSyndicateIcons
 
 - type: entity
   parent: [ClothingEyesBase, ShowSecurityIcons, BaseC3SyndicateContraband, ContrabandClothing] # Frontier: BaseSyndicateContraband<BaseC3SyndicateContraband, added ContrabandClothing as parent
@@ -221,7 +219,6 @@
     sprite: Clothing/Eyes/Hud/synd.rsi
   - type: Clothing
     sprite: Clothing/Eyes/Hud/synd.rsi
-  - type: ShowSyndicateIcons
   - type: Tag
     tags:
     - PetWearable
@@ -237,7 +234,6 @@
     sprite: Clothing/Eyes/Hud/syndagent.rsi
   - type: Clothing
     sprite: Clothing/Eyes/Hud/syndagent.rsi
-  - type: ShowSyndicateIcons
   - type: ShowHealthBars
   - type: Tag
     tags:

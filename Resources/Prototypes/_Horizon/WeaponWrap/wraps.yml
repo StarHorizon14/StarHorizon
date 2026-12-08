@@ -1,0 +1,2665 @@
+- type: weaponWrap
+  id: Arctic
+  name: weapon-wrap-arctic
+  pattern: Solid
+  primary: "#DCE9F0"
+  inhandColor: "#E4EEF4"
+
+- type: weaponWrap
+  id: Desert
+  name: weapon-wrap-desert
+  pattern: Camo
+  primary: "#C9A66B"
+  secondary: "#6E4F28"
+  tertiary: "#EEDDB0"
+  inhandColor: "#D2B47E"
+
+- type: weaponWrap
+  id: Woodland
+  name: weapon-wrap-woodland
+  pattern: Camo
+  primary: "#5C7236"
+  secondary: "#232D14"
+  tertiary: "#9A8550"
+  inhandColor: "#6F8248"
+
+- type: weaponWrap
+  id: Urban
+  name: weapon-wrap-urban
+  pattern: Camo
+  primary: "#8E9BA6"
+  secondary: "#343A42"
+  tertiary: "#E2E7EB"
+  inhandColor: "#9AA2A8"
+
+- type: weaponWrap
+  id: Cobalt
+  name: weapon-wrap-cobalt
+  pattern: Solid
+  primary: "#2F67E0"
+  metallic: true
+  inhandColor: "#5A85E6"
+
+- type: weaponWrap
+  id: Crimson
+  name: weapon-wrap-crimson
+  pattern: Solid
+  primary: "#C01F35"
+  inhandColor: "#C84556"
+
+- type: weaponWrap
+  id: Gold
+  name: weapon-wrap-gold
+  pattern: Solid
+  primary: "#E8B93C"
+  metallic: true
+  inhandColor: "#E8C35E"
+
+- type: weaponWrap
+  id: Tiger
+  name: weapon-wrap-tiger
+  pattern: Stripes
+  primary: "#E8821E"
+  secondary: "#1B1B1B"
+  inhandColor: "#D98A3C"
+
+- type: weaponWrap
+  id: Carbon
+  name: weapon-wrap-carbon
+  pattern: Carbon
+  primary: "#555863"
+  secondary: "#111214"
+  metallic: true
+  inhandColor: "#6A6B70"
+
+- type: weaponWrap
+  id: Synthwave
+  name: weapon-wrap-synthwave
+  pattern: Gradient
+  primary: "#B23CFF"
+  secondary: "#24D8FF"
+  inhandColor: "#9A7CFF"
+
+- type: weaponWrap
+  id: Hologram
+  name: weapon-wrap-hologram
+  pattern: Hologram
+  primary: "#FFFFFF"
+  metallic: true
+  inhandColor: "#B8E8FF"
+
+- type: weaponWrap
+  id: NightCamo
+  name: weapon-wrap-night-camo
+  pattern: Camo
+  primary: "#3A4560"
+  secondary: "#1B2030"
+  tertiary: "#5E6A85"
+  inhandColor: "#4A5570"
+
+- type: weaponWrap
+  id: Sunset
+  name: weapon-wrap-sunset
+  pattern: Gradient
+  primary: "#FF8A2B"
+  secondary: "#E0357A"
+  inhandColor: "#F26A55"
+
+- type: weaponWrap
+  id: Chrome
+  name: weapon-wrap-chrome
+  pattern: Solid
+  primary: "#C9D1D9"
+  metallic: true
+  inhandColor: "#D5DCE2"
+
+- type: weaponWrap
+  id: RoseGold
+  name: weapon-wrap-rose-gold
+  pattern: Solid
+  primary: "#E8A08A"
+  metallic: true
+  inhandColor: "#E8B0A0"
+
+- type: weaponWrap
+  id: DigitalTundra
+  name: weapon-wrap-digital-tundra
+  pattern: Digital
+  primary: "#B8C4CC"
+  secondary: "#6F7E8A"
+  tertiary: "#EEF3F6"
+  inhandColor: "#C0CBD2"
+
+- type: weaponWrap
+  id: DigitalJungle
+  name: weapon-wrap-digital-jungle
+  pattern: Digital
+  primary: "#4F6B32"
+  secondary: "#24321A"
+  tertiary: "#8BA35A"
+  inhandColor: "#5E7A40"
+
+- type: weaponWrap
+  id: DigitalDesert
+  name: weapon-wrap-digital-desert
+  pattern: Digital
+  primary: "#C4A06A"
+  secondary: "#7A5A32"
+  tertiary: "#E8D5A8"
+  inhandColor: "#CDAA75"
+
+- type: weaponWrap
+  id: Zebra
+  name: weapon-wrap-zebra
+  pattern: Waves
+  primary: "#E8E8E8"
+  secondary: "#161616"
+  inhandColor: "#9A9A9A"
+
+- type: weaponWrap
+  id: Ocean
+  name: weapon-wrap-ocean
+  pattern: Waves
+  primary: "#1E5FA8"
+  secondary: "#3FD0D8"
+  inhandColor: "#2F8FC0"
+
+- type: weaponWrap
+  id: Flames
+  name: weapon-wrap-flames
+  pattern: Flames
+  primary: "#FF7A1A"
+  secondary: "#2A0A06"
+  tertiary: "#FFE14A"
+  inhandColor: "#E86A2A"
+
+- type: weaponWrap
+  id: BlueFlames
+  name: weapon-wrap-blue-flames
+  pattern: Flames
+  primary: "#2E8BFF"
+  secondary: "#0A1030"
+  tertiary: "#BFF4FF"
+  inhandColor: "#4A8EE0"
+
+- type: weaponWrap
+  id: Marble
+  name: weapon-wrap-marble
+  pattern: Marble
+  primary: "#E6E6E2"
+  secondary: "#55585E"
+  tertiary: "#A8ABB0"
+  inhandColor: "#D8D8D4"
+
+- type: weaponWrap
+  id: Malachite
+  name: weapon-wrap-malachite
+  pattern: Marble
+  primary: "#1E9A62"
+  secondary: "#0B3D28"
+  tertiary: "#6BD9A2"
+  inhandColor: "#2E9A6A"
+
+- type: weaponWrap
+  id: Obsidian
+  name: weapon-wrap-obsidian
+  pattern: Marble
+  primary: "#1A1820"
+  secondary: "#8A3CFF"
+  tertiary: "#3A3448"
+  metallic: true
+  inhandColor: "#4A4058"
+
+- type: weaponWrap
+  id: Leopard
+  name: weapon-wrap-leopard
+  pattern: Leopard
+  primary: "#D9A24E"
+  secondary: "#1E140A"
+  tertiary: "#8A5A26"
+  inhandColor: "#C8964E"
+
+- type: weaponWrap
+  id: SnowLeopard
+  name: weapon-wrap-snow-leopard
+  pattern: Leopard
+  primary: "#DDE2E6"
+  secondary: "#2A2D33"
+  tertiary: "#9AA1A8"
+  inhandColor: "#C8CDD2"
+
+- type: weaponWrap
+  id: Graffiti
+  name: weapon-wrap-graffiti
+  pattern: Splatter
+  primary: "#2A2A35"
+  secondary: "#FF3FA4"
+  tertiary: "#3FF0FF"
+  inhandColor: "#8A5AA0"
+
+- type: weaponWrap
+  id: BloodSplatter
+  name: weapon-wrap-blood-splatter
+  pattern: Splatter
+  primary: "#C9CDD1"
+  secondary: "#8A0F16"
+  tertiary: "#4A060A"
+  inhandColor: "#B88A8C"
+
+- type: weaponWrap
+  id: Hazard
+  name: weapon-wrap-hazard
+  pattern: Hazard
+  primary: "#F2C21A"
+  secondary: "#161616"
+  inhandColor: "#C8A428"
+
+- type: weaponWrap
+  id: Construction
+  name: weapon-wrap-construction
+  pattern: Hazard
+  primary: "#FF7A12"
+  secondary: "#F2F2F2"
+  inhandColor: "#F2A060"
+
+- type: weaponWrap
+  id: Damascus
+  name: weapon-wrap-damascus
+  pattern: Damascus
+  primary: "#9AA3AC"
+  secondary: "#3C4148"
+  metallic: true
+  inhandColor: "#8A9198"
+
+- type: weaponWrap
+  id: Galaxy
+  name: weapon-wrap-galaxy
+  pattern: Galaxy
+  primary: "#1A1040"
+  secondary: "#5A2AA8"
+  tertiary: "#9AD8FF"
+  inhandColor: "#4A3080"
+
+- type: weaponWrap
+  id: Nebula
+  name: weapon-wrap-nebula
+  pattern: Galaxy
+  primary: "#12304A"
+  secondary: "#D04A9A"
+  tertiary: "#FFE6A0"
+  inhandColor: "#6A4A80"
+
+- type: weaponWrap
+  id: Circuit
+  name: weapon-wrap-circuit
+  pattern: Circuit
+  primary: "#14281C"
+  secondary: "#2E9A4A"
+  tertiary: "#7BFF9A"
+  inhandColor: "#2E6A40"
+
+- type: weaponWrap
+  id: Cyberpunk
+  name: weapon-wrap-cyberpunk
+  pattern: Circuit
+  primary: "#141A38"
+  secondary: "#C02A8A"
+  tertiary: "#FF7AE0"
+  inhandColor: "#5A2A70"
+
+- type: weaponWrap
+  id: Checker
+  name: weapon-wrap-checker
+  pattern: Checker
+  primary: "#E6E6E6"
+  secondary: "#1A1A1A"
+  inhandColor: "#808080"
+
+- type: weaponWrap
+  id: Lava
+  name: weapon-wrap-lava
+  pattern: Lava
+  primary: "#2A1210"
+  secondary: "#E04A10"
+  tertiary: "#FFD040"
+  inhandColor: "#A0402A"
+
+- type: weaponWrap
+  id: Tartan
+  name: weapon-wrap-tartan
+  pattern: Tartan
+  primary: "#7A1018"
+  secondary: "#141414"
+  tertiary: "#D8B048"
+  inhandColor: "#6A1A1E"
+
+- type: weaponWrap
+  id: Starfield
+  name: weapon-wrap-starfield
+  pattern: Sparkle
+  primary: "#0E1638"
+  secondary: "#2A1E5A"
+  tertiary: "#FFF6D8"
+  inhandColor: "#1E2450"
+
+- type: weaponWrap
+  id: Zigzag
+  name: weapon-wrap-zigzag
+  pattern: Zigzag
+  primary: "#151515"
+  secondary: "#E8C21A"
+  tertiary: "#FFF1A0"
+  inhandColor: "#6A5A18"
+
+- type: weaponWrap
+  id: Champion
+  name: weapon-wrap-champion
+  pattern: Cups
+  primary: "#F2DC30"
+  secondary: "#7A4A00"
+  strength: 0.95
+  brightness: 1.5
+  patternScale: 0.6667
+  detail: 3
+  flatten: 1.0
+  trim: "#FFF6B0"
+  inhandColor: "#D4A420"
+
+- type: weaponWrap
+  id: TealNebula
+  name: weapon-wrap-teal-nebula
+  pattern: Galaxy
+  primary: "#06161A"
+  secondary: "#14A8A0"
+  tertiary: "#B0FFF0"
+  patternScale: 0.6
+  detail: 2
+  flatten: 0.6
+  inhandColor: "#0E5A58"
+
+- type: weaponWrap
+  id: SkyGold
+  name: weapon-wrap-sky-gold
+  pattern: Sparkle
+  primary: "#78BCEC"
+  secondary: "#A0D8FF"
+  tertiary: "#FFFFFF"
+  trim: "#F0B020"
+  parts: "#F0B020"
+  patternScale: 0.5
+  detail: 2
+  flatten: 1.0
+  brightness: 1.5
+  inhandColor: "#9AC4E8"
+
+- type: weaponWrap
+  id: Snowdrift
+  name: weapon-wrap-snowdrift
+  pattern: Speckle
+  primary: "#B8C8DC"
+  secondary: "#D8E2EE"
+  tertiary: "#FFFFFF"
+  patternScale: 0.6
+  detail: 2
+  flatten: 0.85
+  brightness: 1.3
+  inhandColor: "#B8C4D0"
+
+- type: weaponWrap
+  id: VioletHaze
+  name: weapon-wrap-violet-haze
+  pattern: Smoke
+  primary: "#1A0838"
+  secondary: "#7A28FF"
+  tertiary: "#9A50FF"
+  strength: 0.95
+  brightness: 1.2
+  patternScale: 0.6
+  detail: 2
+  flatten: 0.75
+  inhandColor: "#4A1A90"
+
+- type: weaponWrap
+  id: PearlTiles
+  name: weapon-wrap-pearl-tiles
+  pattern: Tiles
+  primary: "#141428"
+  secondary: "#F0E060"
+  tertiary: "#B070FF"
+  strength: 0.95
+  patternScale: 0.3333
+  detail: 3
+  flatten: 0.6
+  parts: "#FFF040"
+  parts2: "#FF50E8"
+  parts3: "#40D0FF"
+  partsAreas: [Dark]
+  partsThreshold: 0.1
+  inhandColor: "#3A3060"
+
+- type: weaponWrap
+  id: Equalizer
+  name: weapon-wrap-equalizer
+  pattern: Equalizer
+  primary: "#0A0A2A"
+  secondary: "#7A2AFF"
+  tertiary: "#B060FF"
+  strength: 0.95
+  brightness: 1.2
+  patternScale: 0.3333
+  detail: 3
+  flatten: 0.5
+  inhandColor: "#2A1A70"
+
+- type: weaponWrap
+  id: PolarNight
+  name: weapon-wrap-polar-night
+  pattern: Galaxy
+  primary: "#3A6AF0"
+  secondary: "#B0C8FF"
+  tertiary: "#FFFFFF"
+  patternScale: 0.6
+  detail: 2
+  flatten: 0.85
+  brightness: 1.3
+  inhandColor: "#3A50A8"
+
+- type: weaponWrap
+  id: TestPattern
+  name: weapon-wrap-test-pattern
+  pattern: ColorBars
+  primary: "#202020"
+  strength: 0.95
+  brightness: 1.3
+  flatten: 0.6
+  inhandColor: "#A0A0A0"
+
+- type: weaponWrap
+  id: Aquamarine
+  name: weapon-wrap-aquamarine
+  pattern: Shimmer
+  primary: "#3CE0A0"
+  secondary: "#30B8F8"
+  tertiary: "#E0FFFF"
+  patternScale: 0.5
+  detail: 2
+  flatten: 0.9
+  brightness: 1.4
+  inhandColor: "#30C0C0"
+
+- type: weaponWrap
+  id: WhiteTile
+  name: weapon-wrap-white-tile
+  pattern: Tiles
+  primary: "#D8DADE"
+  secondary: "#A8AAB0"
+  tertiary: "#7A7C84"
+  patternScale: 0.3333
+  detail: 3
+  flatten: 0.85
+  brightness: 1.3
+  inhandColor: "#B8BAC0"
+
+- type: weaponWrap
+  id: BluedDamascus
+  name: weapon-wrap-blued-damascus
+  pattern: Damascus
+  primary: "#2A2C30"
+  secondary: "#0A0A0C"
+  metallic: true
+  patternScale: 0.6
+  detail: 2
+  flatten: 0.6
+  inhandColor: "#2A2C30"
+
+- type: weaponWrap
+  id: Opal
+  name: weapon-wrap-opal
+  pattern: Opal
+  primary: "#0A0C14"
+  secondary: "#30F070"
+  tertiary: "#3060FF"
+  strength: 0.95
+  brightness: 1.2
+  patternScale: 0.4
+  detail: 3
+  flatten: 0.7
+  inhandColor: "#2A8070"
+
+- type: weaponWrap
+  id: Wildfire
+  name: weapon-wrap-wildfire
+  pattern: Fire
+  primary: "#FF6A0C"
+  secondary: "#E03C10"
+  tertiary: "#FFC040"
+  strength: 0.95
+  brightness: 2.2
+  patternScale: 1.0
+  detail: 3
+  flatten: 1.0
+  inhandColor: "#F06010"
+
+- type: weaponWrap
+  id: Magma
+  name: weapon-wrap-magma
+  pattern: Magma
+  primary: "#F05010"
+  secondary: "#C02008"
+  tertiary: "#FFC830"
+  strength: 0.95
+  brightness: 1.6
+  patternScale: 0.5
+  detail: 3
+  flatten: 1.0
+  parts: "#161414"
+  partsAreas: [Barrel, Dark]
+  partsThreshold: 0.12
+  inhandColor: "#E06010"
+
+- type: weaponWrap
+  id: Foam
+  name: weapon-wrap-foam
+  pattern: Bubbles
+  primary: "#7068C0"
+  secondary: "#A060F0"
+  tertiary: "#90B0FF"
+  alpha: 0.7
+  patternScale: 0.6667
+  detail: 3
+  flatten: 0.4
+  inhandColor: "#B0A0E0"
+
+- type: weaponWrap
+  id: Wax
+  name: weapon-wrap-wax
+  pattern: Solid
+  primary: "#FFF6E8"
+  brightness: 2.2
+  flatten: 1.0
+  parts: "#D88A30"
+  partsAreas: [Barrel, Butt]
+  inhandColor: "#FFF0D0"
+
+- type: weaponWrap
+  id: CarbonBlack
+  name: weapon-wrap-carbon-black
+  pattern: Carbon
+  primary: "#1E1E20"
+  secondary: "#0A0A0C"
+  metallic: true
+  patternScale: 0.6
+  detail: 2
+  flatten: 0.6
+  inhandColor: "#1A1A1C"
+
+- type: weaponWrap
+  id: Clash
+  name: weapon-wrap-clash
+  pattern: Swirl
+  primary: "#2A1030"
+  secondary: "#FF2850"
+  tertiary: "#3050FF"
+  strength: 0.95
+  brightness: 1.2
+  patternScale: 1.3
+  detail: 2
+  flatten: 0.7
+  inhandColor: "#5A1A50"
+
+- type: weaponWrap
+  id: IceShard
+  name: weapon-wrap-ice-shard
+  pattern: Shards
+  primary: "#6CACE4"
+  secondary: "#40FFF0"
+  tertiary: "#F0FFFF"
+  patternScale: 1.0
+  detail: 3
+  flatten: 1.0
+  brightness: 1.5
+  inhandColor: "#A0D0E8"
+
+- type: weaponWrap
+  id: SilverDamascus
+  name: weapon-wrap-silver-damascus
+  pattern: Damascus
+  primary: "#E8E8EC"
+  secondary: "#8A8C94"
+  metallic: true
+  patternScale: 0.6
+  detail: 2
+  flatten: 0.8
+  brightness: 1.25
+  inhandColor: "#D0D0D8"
+
+- type: weaponWrap
+  id: DarkTile
+  name: weapon-wrap-dark-tile
+  pattern: Tiles
+  primary: "#1A1A1C"
+  secondary: "#2A2A2E"
+  tertiary: "#8A8A90"
+  patternScale: 0.3333
+  detail: 3
+  flatten: 0.6
+  inhandColor: "#202024"
+
+- type: weaponWrap
+  id: Glass
+  name: weapon-wrap-glass
+  pattern: Solid
+  primary: "#C8D0E0"
+  alpha: 0.3
+  trim: "#FFFFFF"
+  flatten: 0.4
+  inhandColor: "#C8D0E0"
+
+- type: weaponWrap
+  id: LimeFacets
+  name: weapon-wrap-lime-facets
+  pattern: Facets
+  primary: "#145A04"
+  secondary: "#3CC010"
+  tertiary: "#E8FF50"
+  brightness: 1.6
+  patternScale: 0.4
+  detail: 3
+  flatten: 1.0
+  parts: "#1C201C"
+  partsAreas: [Dark]
+  partsThreshold: 0.12
+  inhandColor: "#70C018"
+
+- type: weaponWrap
+  id: Psychedelic
+  name: weapon-wrap-psychedelic
+  pattern: Psychedelic
+  primary: "#100818"
+  strength: 0.95
+  patternScale: 1.6
+  detail: 2
+  flatten: 0.9
+  inhandColor: "#A04080"
+
+- type: weaponWrap
+  id: Pumpkin
+  name: weapon-wrap-pumpkin
+  pattern: Solid
+  primary: "#101216"
+  brightness: 1.3
+  flatten: 1.0
+  parts: "#FF8A24"
+  partsAreas: [Barrel, Stripes]
+  inhandColor: "#3A2A20"
+
+- type: weaponWrap
+  id: HoloGrid
+  name: weapon-wrap-holo-grid
+  pattern: Tiles
+  primary: "#1E80A8"
+  secondary: "#C8F8FF"
+  tertiary: "#FFFFFF"
+  alpha: 0.75
+  strength: 0.95
+  patternScale: 0.3333
+  detail: 3
+  flatten: 1.0
+  fade: "#04080C"
+  fadeDetails: 1.0
+  inhandColor: "#2A80B0"
+
+- type: weaponWrap
+  id: Projection
+  name: weapon-wrap-projection
+  pattern: Solid
+  primary: "#48B0FF"
+  alpha: 0.7
+  brightness: 1.5
+  flatten: 0.85
+  inhandColor: "#3A90FF"
+
+- type: weaponWrap
+  id: IndigoFacets
+  name: weapon-wrap-indigo-facets
+  pattern: Facets
+  primary: "#200860"
+  secondary: "#6A18FF"
+  tertiary: "#D8A8FF"
+  brightness: 1.6
+  patternScale: 0.4
+  detail: 3
+  flatten: 1.0
+  parts: "#1C1C20"
+  partsAreas: [Dark]
+  partsThreshold: 0.12
+  inhandColor: "#3A1A90"
+
+- type: weaponWrap
+  id: BlackMesh
+  name: weapon-wrap-black-mesh
+  pattern: Mesh
+  primary: "#141414"
+  secondary: "#2C2C2C"
+  patternScale: 0.3333
+  detail: 3
+  flatten: 0.5
+  alpha: 0.8
+  inhandColor: "#1C1C1C"
+
+- type: weaponWrap
+  id: ToxicScales
+  name: weapon-wrap-toxic-scales
+  pattern: Speckle
+  primary: "#060806"
+  secondary: "#38FF4A"
+  tertiary: "#8A1010"
+  brightness: 1.4
+  patternScale: 0.3333
+  detail: 3
+  flatten: 0.85
+  parts: "#0A0A0A"
+  partsAreas: [Barrel]
+  inhandColor: "#105A20"
+
+- type: weaponWrap
+  id: VioletFlame
+  name: weapon-wrap-violet-flame
+  pattern: Swirl
+  primary: "#7A40E0"
+  secondary: "#B890FF"
+  tertiary: "#4A1CA0"
+  brightness: 1.2
+  patternScale: 1.3
+  detail: 2
+  flatten: 0.8
+  inhandColor: "#5A30B0"
+
+- type: weaponWrap
+  id: MagentaRift
+  name: weapon-wrap-magenta-rift
+  pattern: Rift
+  primary: "#030203"
+  secondary: "#F020C8"
+  tertiary: "#FF90F0"
+  strength: 0.95
+  brightness: 1.3
+  patternScale: 0.6667
+  detail: 3
+  flatten: 1.0
+  inhandColor: "#801060"
+
+- type: weaponWrap
+  id: PopHalftone
+  name: weapon-wrap-pop-halftone
+  pattern: Halftone
+  primary: "#08040A"
+  secondary: "#F868F0"
+  tertiary: "#50F0C8"
+  strength: 0.95
+  brightness: 1.3
+  patternScale: 0.3333
+  detail: 3
+  flatten: 1.0
+  parts: "#8050F0"
+  partsAreas: [Barrel]
+  inhandColor: "#C040D0"
+
+- type: weaponWrap
+  id: NightInk
+  name: weapon-wrap-night-ink
+  pattern: Ink
+  primary: "#08060C"
+  secondary: "#E030F0"
+  tertiary: "#3040FF"
+  strength: 0.95
+  brightness: 1.3
+  patternScale: 0.5
+  detail: 3
+  flatten: 1.0
+  inhandColor: "#301040"
+
+- type: weaponWrap
+  id: CrimsonGrid
+  name: weapon-wrap-crimson-grid
+  pattern: Tiles
+  primary: "#C01010"
+  secondary: "#300202"
+  tertiary: "#FF2020"
+  strength: 0.95
+  metallic: true
+  patternScale: 0.3333
+  detail: 3
+  flatten: 1.0
+  fade: "#0A0000"
+  fadeDetails: 0.2
+  fadeAxis: Down
+  inhandColor: "#900A0A"
+
+- type: weaponWrap
+  id: DuskGlow
+  name: weapon-wrap-dusk-glow
+  pattern: Solid
+  primary: "#0C0A12"
+  strength: 0.95
+  brightness: 1.4
+  flatten: 1.0
+  parts: "#FF9A30"
+  parts2: "#FF4A90"
+  parts3: "#6A40FF"
+  partsAreas: [Barrel, Stripes, Butt]
+  inhandColor: "#C06030"
+
+- type: weaponWrap
+  id: SunsetCrystal
+  name: weapon-wrap-sunset-crystal
+  pattern: Crystal
+  primary: "#000000"
+  secondary: "#FFA060"
+  tertiary: "#9A30E0"
+  strength: 0.95
+  patternScale: 0.6667
+  detail: 3
+  flatten: 0.85
+  brightness: 1.3
+  inhandColor: "#D07090"
+
+- type: weaponWrap
+  id: Retrowave
+  name: weapon-wrap-retrowave
+  pattern: Synthwave
+  primary: "#0A0838"
+  secondary: "#FF50D0"
+  tertiary: "#FFD020"
+  strength: 0.95
+  patternScale: 0.5
+  detail: 2
+  flatten: 0.85
+  inhandColor: "#C03090"
+
+- type: weaponWrap
+  id: EmeraldSwirl
+  name: weapon-wrap-emerald-swirl
+  pattern: Damascus
+  primary: "#040604"
+  secondary: "#20F020"
+  tertiary: "#0C9A0C"
+  strength: 0.95
+  brightness: 1.3
+  patternScale: 0.6667
+  detail: 3
+  flatten: 1.0
+  inhandColor: "#108010"
+
+- type: weaponWrap
+  id: ArcadeCarpet
+  name: weapon-wrap-arcade-carpet
+  pattern: Carpet
+  primary: "#0A0610"
+  secondary: "#0A0610"
+  tertiary: "#0A0610"
+  strength: 0.95
+  patternScale: 1.0
+  detail: 1
+  flatten: 0.6
+  inhandColor: "#603080"
+
+- type: weaponWrap
+  id: GoldKnot
+  name: weapon-wrap-gold-knot
+  pattern: Panels
+  primary: "#0C100C"
+  secondary: "#F0C020"
+  tertiary: "#F0C020"
+  strength: 0.95
+  trim: "#FFD84A"
+  brightness: 1.3
+  flatten: 0.9
+  inhandColor: "#E0A810"
+
+- type: weaponWrap
+  id: SpiderCracks
+  name: weapon-wrap-spider-cracks
+  pattern: Voronoi
+  primary: "#141414"
+  secondary: "#6A6A6A"
+  tertiary: "#202020"
+  strength: 0.95
+  patternScale: 0.5
+  detail: 3
+  flatten: 0.5
+  inhandColor: "#202020"
+
+- type: weaponWrap
+  id: Daybreak
+  name: weapon-wrap-daybreak
+  pattern: Solid
+  primary: "#DCDCF8"
+  strength: 0.95
+  brightness: 1.5
+  flatten: 1.0
+  fade: "#3040F0"
+  fadeDetails: 0.0
+  parts: "#F4C890"
+  partsAreas: [Stripes, Butt]
+  inhandColor: "#C0B0E0"
+
+- type: weaponWrap
+  id: EnergyShield
+  name: weapon-wrap-energy-shield
+  pattern: Hex
+  primary: "#A0F0FF"
+  secondary: "#1A7080"
+  strength: 0.95
+  patternScale: 1.0
+  detail: 2
+  flatten: 0.6
+  alpha: 0.8
+  inhandColor: "#60C0D0"
+
+- type: weaponWrap
+  id: FlameStamp
+  name: weapon-wrap-flame-stamp
+  pattern: FlameIcons
+  primary: "#A84808"
+  secondary: "#FF8A10"
+  tertiary: "#FFD040"
+  strength: 0.95
+  patternScale: 0.6
+  detail: 3
+  flatten: 1.0
+  brightness: 1.3
+  inhandColor: "#D06010"
+
+- type: weaponWrap
+  id: HoneyCells
+  name: weapon-wrap-honey-cells
+  pattern: Hex
+  primary: "#F0A020"
+  secondary: "#5A2E05"
+  strength: 0.95
+  patternScale: 0.45
+  detail: 3
+  flatten: 0.8
+  brightness: 1.25
+  cellShade: 0.3
+  inhandColor: "#D08010"
+
+- type: weaponWrap
+  id: Perforated
+  name: weapon-wrap-perforated
+  pattern: Studs
+  primary: "#F89838"
+  secondary: "#3A1804"
+  strength: 0.95
+  brightness: 1.3
+  patternScale: 0.3333
+  detail: 3
+  flatten: 1.0
+  parts: "#141210"
+  partsAreas: [Barrel, Dark]
+  partsThreshold: 0.12
+  inhandColor: "#E07A20"
+
+- type: weaponWrap
+  id: GiftWrap
+  name: weapon-wrap-gift-wrap
+  pattern: Stars
+  primary: "#121210"
+  secondary: "#9A9060"
+  tertiary: "#E0D4A0"
+  strength: 0.95
+  patternScale: 0.3333
+  detail: 3
+  flatten: 0.8
+  parts: "#ECDFB8"
+  partsAreas: [Barrel, Stripes, Butt]
+  inhandColor: "#1A1A14"
+
+- type: weaponWrap
+  id: PinkSparkleDust
+  name: weapon-wrap-pink-sparkle-dust
+  pattern: Speckle
+  primary: "#F0C0E8"
+  secondary: "#A85898"
+  tertiary: "#FFE0F8"
+  strength: 0.95
+  patternScale: 0.5
+  detail: 3
+  flatten: 0.9
+  brightness: 1.35
+  inhandColor: "#E0A8D8"
+
+- type: weaponWrap
+  id: MagentaPortal
+  name: weapon-wrap-magenta-portal
+  pattern: Shimmer
+  primary: "#E030F0"
+  secondary: "#FFE0FF"
+  tertiary: "#FFFFFF"
+  strength: 0.95
+  patternScale: 0.5
+  detail: 2
+  flatten: 1.0
+  brightness: 1.7
+  trim: "#FFB0FF"
+  inhandColor: "#D040F0"
+
+- type: weaponWrap
+  id: OrangeKnit
+  name: weapon-wrap-orange-knit
+  pattern: Mesh
+  primary: "#F08A20"
+  secondary: "#B85A10"
+  strength: 0.95
+  patternScale: 0.5
+  detail: 2
+  flatten: 0.85
+  brightness: 1.3
+  inhandColor: "#E07A18"
+
+- type: weaponWrap
+  id: TealSlash
+  name: weapon-wrap-teal-slash
+  pattern: Stripes
+  primary: "#080A0A"
+  secondary: "#40FFE8"
+  strength: 0.95
+  patternScale: 0.8
+  detail: 2
+  flatten: 0.6
+  inhandColor: "#105850"
+
+- type: weaponWrap
+  id: WhiteTribal
+  name: weapon-wrap-white-tribal
+  pattern: Swirl
+  primary: "#E8E8EC"
+  secondary: "#101012"
+  tertiary: "#101012"
+  strength: 0.95
+  patternScale: 1.4
+  detail: 2
+  flatten: 0.85
+  brightness: 1.35
+  inhandColor: "#D0D0D8"
+
+- type: weaponWrap
+  id: BlackTribal
+  name: weapon-wrap-black-tribal
+  pattern: Swirl
+  primary: "#101012"
+  secondary: "#F0F0F4"
+  tertiary: "#B8B8C0"
+  strength: 0.95
+  patternScale: 1.4
+  detail: 2
+  flatten: 0.7
+  inhandColor: "#202024"
+
+- type: weaponWrap
+  id: LavenderQuartz
+  name: weapon-wrap-lavender-quartz
+  pattern: Camo
+  primary: "#9C80E0"
+  secondary: "#E0D8F0"
+  tertiary: "#7458C8"
+  strength: 0.95
+  patternScale: 0.6
+  detail: 2
+  flatten: 0.85
+  metallic: true
+  brightness: 1.3
+  inhandColor: "#A090E0"
+
+- type: weaponWrap
+  id: NoirFade
+  name: weapon-wrap-noir-fade
+  pattern: Gradient
+  primary: "#F0F0F0"
+  secondary: "#080808"
+  strength: 0.95
+  flatten: 0.85
+  brightness: 1.3
+  inhandColor: "#808080"
+
+- type: weaponWrap
+  id: NeonPop
+  name: weapon-wrap-neon-pop
+  pattern: Gradient
+  primary: "#FF20E0"
+  secondary: "#90B0FF"
+  strength: 0.95
+  flatten: 1.0
+  brightness: 1.55
+  parts: "#20E070"
+  partsAreas: [Butt, Grip]
+  inhandColor: "#D040F0"
+
+- type: weaponWrap
+  id: VioletSpiral
+  name: weapon-wrap-violet-spiral
+  pattern: Marble
+  primary: "#7A28E8"
+  secondary: "#C090FF"
+  tertiary: "#3A0890"
+  strength: 0.95
+  patternScale: 0.6
+  detail: 2
+  flatten: 0.75
+  inhandColor: "#6A20D0"
+
+- type: weaponWrap
+  id: GraniteOre
+  name: weapon-wrap-granite-ore
+  pattern: Ore
+  primary: "#0E0E10"
+  secondary: "#8A8A90"
+  tertiary: "#D8D8DC"
+  strength: 0.95
+  patternScale: 0.6
+  detail: 2
+  flatten: 0.7
+  brightness: 1.2
+  inhandColor: "#606064"
+
+- type: weaponWrap
+  id: MalachiteOre
+  name: weapon-wrap-malachite-ore
+  pattern: Ore
+  primary: "#040C04"
+  secondary: "#18B020"
+  tertiary: "#60F060"
+  strength: 0.95
+  patternScale: 0.6
+  detail: 2
+  flatten: 0.6
+  inhandColor: "#18A020"
+
+- type: weaponWrap
+  id: CobaltOre
+  name: weapon-wrap-cobalt-ore
+  pattern: Ore
+  primary: "#04060C"
+  secondary: "#1A4AA0"
+  tertiary: "#70A8F0"
+  strength: 0.95
+  patternScale: 0.6
+  detail: 2
+  flatten: 0.6
+  inhandColor: "#1A3A80"
+
+- type: weaponWrap
+  id: AmethystOre
+  name: weapon-wrap-amethyst-ore
+  pattern: Ore
+  primary: "#08040E"
+  secondary: "#5A28B0"
+  tertiary: "#A070F0"
+  strength: 0.95
+  patternScale: 0.6
+  detail: 2
+  flatten: 0.6
+  inhandColor: "#4A2090"
+
+- type: weaponWrap
+  id: RubyOre
+  name: weapon-wrap-ruby-ore
+  pattern: Ore
+  primary: "#0C0404"
+  secondary: "#A01818"
+  tertiary: "#F04040"
+  strength: 0.95
+  patternScale: 0.6
+  detail: 2
+  flatten: 0.6
+  inhandColor: "#801010"
+
+- type: weaponWrap
+  id: AmberOre
+  name: weapon-wrap-amber-ore
+  pattern: Ore
+  primary: "#0C0804"
+  secondary: "#C07A10"
+  tertiary: "#F0B840"
+  strength: 0.95
+  patternScale: 0.6
+  detail: 2
+  flatten: 0.6
+  inhandColor: "#A06010"
+
+- type: weaponWrap
+  id: Brimstone
+  name: weapon-wrap-brimstone
+  pattern: Smoke
+  primary: "#FF2030"
+  secondary: "#3A0004"
+  tertiary: "#100000"
+  strength: 0.95
+  patternScale: 1.2
+  detail: 2
+  flatten: 0.85
+  brightness: 1.3
+  inhandColor: "#D01020"
+
+# Линейка АнКо
+
+- type: weaponWrap
+  id: AnCoWhite
+  name: weapon-wrap-anco-white
+  pattern: Solid
+  primary: "#E2E5EA"
+  brightness: 2.6
+  accent: "#FF2A2A"
+  inhandColor: "#D8DCE2"
+
+- type: weaponWrap
+  id: AnCoCobalt
+  name: weapon-wrap-anco-cobalt
+  pattern: Solid
+  primary: "#26407A"
+  metallic: true
+  brightness: 2.0
+  accent: "#3FE8FF"
+  inhandColor: "#3A5A9A"
+
+- type: weaponWrap
+  id: AnCoCouncil
+  name: weapon-wrap-anco-council
+  pattern: Solid
+  primary: "#D9A830"
+  metallic: true
+  brightness: 2.2
+  accent: "#FF2A2A"
+  inhandColor: "#D8B050"
+
+- type: weaponWrap
+  id: AnCoToxic
+  name: weapon-wrap-anco-toxic
+  pattern: Gradient
+  primary: "#1E2A1E"
+  secondary: "#3D6B2A"
+  brightness: 1.8
+  accent: "#7CFF3A"
+  inhandColor: "#3A5A30"
+
+- type: weaponWrap
+  id: AnCoNightOps
+  name: weapon-wrap-anco-night-ops
+  pattern: Digital
+  primary: "#3A3F47"
+  secondary: "#1A1D22"
+  tertiary: "#5A616B"
+  brightness: 2.0
+  accent: "#4AFF6A"
+  inhandColor: "#40454D"
+
+- type: weaponWrap
+  id: AnCoAsh
+  name: weapon-wrap-anco-ash
+  pattern: Camo
+  primary: "#6E6E70"
+  secondary: "#2A2A2C"
+  tertiary: "#A8A6A2"
+  brightness: 2.2
+  accent: "#FF8A1E"
+  inhandColor: "#707072"
+
+- type: weaponWrap
+  id: AnCoWasteland
+  name: weapon-wrap-anco-wasteland
+  pattern: Camo
+  primary: "#9A6A44"
+  secondary: "#4A2A1A"
+  tertiary: "#C89A6A"
+  brightness: 2.2
+  accent: "#FF2A2A"
+  inhandColor: "#9A6A48"
+
+- type: weaponWrap
+  id: AnCoTactical
+  name: weapon-wrap-anco-tactical
+  pattern: Carbon
+  primary: "#3A3D44"
+  secondary: "#14151A"
+  metallic: true
+  brightness: 1.8
+  accent: "#FF2A2A"
+  inhandColor: "#3A3D44"
+
+- type: weaponWrap
+  id: AnCoWarning
+  name: weapon-wrap-anco-warning
+  pattern: Hazard
+  primary: "#B0141E"
+  secondary: "#1A1A1C"
+  brightness: 2.0
+  accent: "#FFD21E"
+  inhandColor: "#7A2A2E"
+
+- type: weaponWrap
+  id: AnCoBlackMarble
+  name: weapon-wrap-anco-black-marble
+  pattern: Marble
+  primary: "#24242A"
+  secondary: "#B01822"
+  tertiary: "#5A5A62"
+  metallic: true
+  brightness: 1.8
+  accent: "#FF2A2A"
+  inhandColor: "#38383E"
+
+- type: weaponWrap
+  id: AnCoIce
+  name: weapon-wrap-anco-ice
+  pattern: Waves
+  primary: "#9ACCE8"
+  secondary: "#E8F6FF"
+  brightness: 2.6
+  accent: "#3FA8FF"
+  inhandColor: "#B8DCF0"
+
+- type: weaponWrap
+  id: AnCoInfrared
+  name: weapon-wrap-anco-infrared
+  pattern: Circuit
+  primary: "#1A1214"
+  secondary: "#8A1018"
+  tertiary: "#FF3A3A"
+  brightness: 1.6
+  accent: "#FF2A2A"
+  inhandColor: "#3A1A1E"
+
+- type: weaponWrap
+  id: AnCoMagma
+  name: weapon-wrap-anco-magma
+  pattern: Lava
+  primary: "#1C1414"
+  secondary: "#C8300C"
+  tertiary: "#FFB030"
+  brightness: 1.6
+  accent: "#FF8A1E"
+  inhandColor: "#5A2A1E"
+
+- type: weaponWrap
+  id: AnCoSupernova
+  name: weapon-wrap-anco-supernova
+  pattern: Galaxy
+  primary: "#14101C"
+  secondary: "#6A1020"
+  tertiary: "#FFE6E6"
+  brightness: 1.6
+  accent: "#FFFFFF"
+  inhandColor: "#3A1A2A"
+
+- type: weaponWrap
+  id: AnCoHologram
+  name: weapon-wrap-anco-hologram
+  pattern: Hologram
+  primary: "#FFFFFF"
+  metallic: true
+  brightness: 2.2
+  accent: "#3FE8FF"
+  inhandColor: "#B8E8FF"
+
+- type: weaponWrap
+  id: AnCoStyleClassic
+  name: weapon-wrap-anco-style-classic
+  primary: "#1E2124"
+  paletteBody: ["#0D0D0D", "#1E2124", "#2B2F35", "#42464B"]
+  paletteAccent: ["#B00000", "#C80000", "#DD0000", "#F01010"]
+  inhandColor: "#3A2A2C"
+
+- type: weaponWrap
+  id: AnCoStyleWhite
+  parent: AnCoStyleClassic
+  name: weapon-wrap-anco-style-white
+  primary: "#A9AEB5"
+  paletteBody: ["#0D0D0D", "#5E646C", "#A9AEB5", "#E4E6EA"]
+  inhandColor: "#C8C9CC"
+
+- type: weaponWrap
+  id: AnCoStyleSplit
+  parent: AnCoStyleClassic
+  name: weapon-wrap-anco-style-split
+  pattern: Split
+  secondary: "#9A1018"
+  tertiary: "#FF5A5A"
+  inhandColor: "#5A2228"
+
+- type: weaponWrap
+  id: AnCoStyleHex
+  parent: AnCoStyleClassic
+  name: weapon-wrap-anco-style-hex
+  pattern: Hex
+  secondary: "#D0141C"
+  inhandColor: "#3E2A2E"
+
+- type: weaponWrap
+  id: AnCoStyleRift
+  parent: AnCoStyleClassic
+  name: weapon-wrap-anco-style-rift
+  pattern: Voronoi
+  secondary: "#FF2A1E"
+  tertiary: "#3A3D46"
+  inhandColor: "#3A2224"
+
+- type: weaponWrap
+  id: AnCoStyleDiamond
+  parent: AnCoStyleClassic
+  name: weapon-wrap-anco-style-diamond
+  pattern: Diamond
+  secondary: "#C8141C"
+  tertiary: "#46484F"
+  inhandColor: "#3E3034"
+
+- type: weaponWrap
+  id: AnCoStyleSmoke
+  parent: AnCoStyleClassic
+  name: weapon-wrap-anco-style-smoke
+  pattern: Smoke
+  secondary: "#5A0C12"
+  tertiary: "#C8161E"
+  inhandColor: "#3A1A1E"
+
+- type: weaponWrap
+  id: AnCoStyleHazard
+  parent: AnCoStyleClassic
+  name: weapon-wrap-anco-style-hazard
+  pattern: Hazard
+  secondary: "#A8141C"
+  inhandColor: "#5A1E22"
+
+- type: weaponWrap
+  id: AnCoStyleCircuit
+  parent: AnCoStyleClassic
+  name: weapon-wrap-anco-style-circuit
+  pattern: Circuit
+  secondary: "#8A1018"
+  tertiary: "#FF3A3A"
+  inhandColor: "#3A1E22"
+
+- type: weaponWrap
+  id: AnCoStyleScanner
+  parent: AnCoStyleClassic
+  name: weapon-wrap-anco-style-scanner
+  pattern: Scanner
+  secondary: "#FF2A2A"
+  inhandColor: "#4A2A2E"
+
+- type: weaponWrap
+  id: AnCoStylePulse
+  parent: AnCoStyleClassic
+  name: weapon-wrap-anco-style-pulse
+  pattern: Pulse
+  secondary: "#E8161E"
+  inhandColor: "#4A2A2E"
+
+- type: weaponWrap
+  id: AnCoStyleGlitch
+  parent: AnCoStyleClassic
+  name: weapon-wrap-anco-style-glitch
+  pattern: Glitch
+  secondary: "#E8161E"
+  tertiary: "#FF5A5A"
+  inhandColor: "#3E2A2E"
+
+- type: weaponWrap
+  id: AnCoStyleChevron
+  parent: AnCoStyleClassic
+  name: weapon-wrap-anco-style-chevron
+  pattern: Chevron
+  secondary: "#D0141C"
+  inhandColor: "#4A2A2E"
+
+- type: weaponWrap
+  id: AnCoStyleRain
+  parent: AnCoStyleClassic
+  name: weapon-wrap-anco-style-rain
+  pattern: Rain
+  secondary: "#B0101A"
+  tertiary: "#FF4A4A"
+  inhandColor: "#3A1E22"
+
+- type: weaponWrap
+  id: AnCoStyleRipple
+  parent: AnCoStyleClassic
+  name: weapon-wrap-anco-style-ripple
+  pattern: Ripple
+  secondary: "#9A1018"
+  tertiary: "#FF4A4A"
+  inhandColor: "#3A2226"
+
+- type: weaponWrap
+  id: PixelNanotrasen
+  name: weapon-wrap-pixel-nanotrasen
+  pattern: Solid
+  primary: "#1F3461"
+  trim: "#C8E1FF"
+  paletteBody: ["#14213D", "#1F3461", "#2E4C8A", "#4A6FB5"]
+  paletteAccent: ["#5C8FD6", "#8DB8F0", "#C8E1FF", "#FFFFFF"]
+  inhandColor: "#8DB8F0"
+
+- type: weaponWrap
+  id: PixelCybersun
+  name: weapon-wrap-pixel-cybersun
+  pattern: Circuit
+  primary: "#3F3D48"
+  secondary: "#E0A830"
+  tertiary: "#FFE08A"
+  paletteBody: ["#2C2B33", "#3F3D48", "#55525F", "#706C7D"]
+  paletteAccent: ["#6B4A12", "#A8741C", "#E0A830", "#FFE08A"]
+  inhandColor: "#A8741C"
+
+- type: weaponWrap
+  id: PixelToxic
+  name: weapon-wrap-pixel-toxic
+  pattern: Waves
+  primary: "#1C2E16"
+  secondary: "#7BC41A"
+  tertiary: "#B4F03A"
+  paletteBody: ["#0F1A0C", "#1C2E16", "#2B4421", "#3E5E2E"]
+  paletteAccent: ["#4F8A10", "#7BC41A", "#B4F03A", "#E6FF9A"]
+  inhandColor: "#7BC41A"
+
+- type: weaponWrap
+  id: PixelGlacier
+  name: weapon-wrap-pixel-glacier
+  pattern: Voronoi
+  primary: "#9DB8C6"
+  secondary: "#2FA4D8"
+  tertiary: "#D6E8F0"
+  paletteBody: ["#3D5566", "#6A8798", "#9DB8C6", "#D6E8F0"]
+  paletteAccent: ["#1B6F9A", "#2FA4D8", "#7FDBFF", "#E8FBFF"]
+  inhandColor: "#2FA4D8"
+
+- type: weaponWrap
+  id: PixelRaider
+  name: weapon-wrap-pixel-raider
+  pattern: Chevron
+  primary: "#4A3A22"
+  secondary: "#E07A2A"
+  paletteBody: ["#2E2416", "#4A3A22", "#6E5834", "#9A7E4E"]
+  paletteAccent: ["#7A3A0E", "#B5561A", "#E07A2A", "#FFB061"]
+  inhandColor: "#B5561A"
+
+- type: weaponWrap
+  id: PixelNeon
+  name: weapon-wrap-pixel-neon
+  pattern: Glitch
+  primary: "#1F1236"
+  secondary: "#FF6BEA"
+  tertiary: "#FFC4F7"
+  paletteBody: ["#120A1F", "#1F1236", "#2E1B52", "#42286F"]
+  paletteAccent: ["#8A1A8C", "#D12FC8", "#FF6BEA", "#FFC4F7"]
+  inhandColor: "#D12FC8"
+
+- type: weaponWrap
+  id: PixelPlasma
+  name: weapon-wrap-pixel-plasma
+  pattern: Rain
+  primary: "#0F2236"
+  secondary: "#19B8C8"
+  tertiary: "#D8FDFF"
+  paletteBody: ["#081420", "#0F2236", "#18334F", "#24496E"]
+  paletteAccent: ["#0E7C8C", "#19B8C8", "#5CF2FF", "#D8FDFF"]
+  inhandColor: "#19B8C8"
+
+- type: weaponWrap
+  id: PixelHive
+  name: weapon-wrap-pixel-hive
+  pattern: Hex
+  primary: "#2A2210"
+  secondary: "#F5B800"
+  paletteBody: ["#16120A", "#2A2210", "#3E3216", "#56461E"]
+  paletteAccent: ["#8A5A00", "#C98A00", "#F5B800", "#FFE36B"]
+  inhandColor: "#C98A00"
+
+- type: weaponWrap
+  id: PixelMagma
+  name: weapon-wrap-pixel-magma
+  pattern: Lava
+  primary: "#24120C"
+  secondary: "#D14600"
+  tertiary: "#FFD36B"
+  paletteBody: ["#140A08", "#24120C", "#361A12", "#4C2618"]
+  paletteAccent: ["#8A1E00", "#D14600", "#FF8A1E", "#FFD36B"]
+  inhandColor: "#D14600"
+
+- type: weaponWrap
+  id: PixelRoyal
+  name: weapon-wrap-pixel-royal
+  pattern: Marble
+  primary: "#2B1840"
+  secondary: "#E8BE4A"
+  tertiary: "#3F2459"
+  paletteBody: ["#1A0E26", "#2B1840", "#3F2459", "#573479"]
+  paletteAccent: ["#7A5A14", "#B88A24", "#E8BE4A", "#FFF0A6"]
+  inhandColor: "#B88A24"
+
+- type: weaponWrap
+  id: PixelSerpent
+  name: weapon-wrap-pixel-serpent
+  pattern: Scales
+  primary: "#143024"
+  secondary: "#4FB04F"
+  tertiary: "#9BE36A"
+  paletteBody: ["#0C1A14", "#143024", "#1E4636", "#2C624C"]
+  paletteAccent: ["#2F7A3A", "#4FB04F", "#9BE36A", "#E4FFB8"]
+  inhandColor: "#4FB04F"
+
+- type: weaponWrap
+  id: PixelPolar
+  name: weapon-wrap-pixel-polar
+  pattern: Camo
+  primary: "#D3DAE0"
+  secondary: "#545F69"
+  tertiary: "#A9B4BC"
+  paletteBody: ["#7E8A94", "#A9B4BC", "#D3DAE0", "#F4F7F9"]
+  paletteAccent: ["#3A434C", "#545F69", "#6E7A85", "#8C98A2"]
+  inhandColor: "#545F69"
+
+- type: weaponWrap
+  id: PixelSakura
+  name: weapon-wrap-pixel-sakura
+  pattern: Sparkle
+  primary: "#D86A9A"
+  secondary: "#F0A0C0"
+  tertiary: "#FFFFFF"
+  paletteBody: ["#5A1E3A", "#9A3A66", "#D86A9A", "#F4A6C6"]
+  paletteAccent: ["#E8C8D6", "#F4DCE6", "#FFF0F6", "#FFFFFF"]
+  inhandColor: "#D86A9A"
+
+- type: weaponWrap
+  id: PixelJungle
+  name: weapon-wrap-pixel-jungle
+  pattern: Digital
+  primary: "#3A5A22"
+  secondary: "#5A3E1E"
+  tertiary: "#7C9A3A"
+  paletteBody: ["#16200E", "#2A3E18", "#3E5A22", "#58782E"]
+  paletteAccent: ["#3A2814", "#5A3E1E", "#7C5A2E", "#A07A42"]
+  inhandColor: "#3E5A22"
+
+- type: weaponWrap
+  id: PixelSunset
+  name: weapon-wrap-pixel-sunset
+  pattern: Gradient
+  primary: "#3A1A5A"
+  secondary: "#FF8A2A"
+  paletteBody: ["#1A0E2E", "#2E1648", "#46226A", "#62328E"]
+  paletteAccent: ["#C2401E", "#E8642A", "#FF8A2A", "#FFC060"]
+  inhandColor: "#B0502E"
+
+- type: weaponWrap
+  id: PixelAbyss
+  name: weapon-wrap-pixel-abyss
+  pattern: Ripple
+  primary: "#0C1A2E"
+  secondary: "#1A6A7A"
+  tertiary: "#5AF0E0"
+  paletteBody: ["#060C16", "#0C1A2E", "#122840", "#1A3A56"]
+  paletteAccent: ["#126070", "#1A8A96", "#3AC8C8", "#8AFFF0"]
+  inhandColor: "#1A4A5A"
+
+- type: weaponWrap
+  id: PixelHighland
+  name: weapon-wrap-pixel-highland
+  pattern: Tartan
+  primary: "#1E3A22"
+  secondary: "#9A1A1E"
+  tertiary: "#E0C060"
+  paletteBody: ["#0E1A10", "#1E3A22", "#2C5030", "#3E6A42"]
+  paletteAccent: ["#7A1418", "#A82024", "#D8A040", "#F0D070"]
+  inhandColor: "#5A2A22"
+
+- type: weaponWrap
+  id: PixelBone
+  name: weapon-wrap-pixel-bone
+  pattern: Zigzag
+  primary: "#D8CCAE"
+  secondary: "#6A4A2E"
+  tertiary: "#3A2614"
+  paletteBody: ["#8A7E62", "#B0A482", "#D2C6A6", "#ECE4CC"]
+  paletteAccent: ["#3A2614", "#5A3E24", "#7A5634", "#9A7046"]
+  inhandColor: "#C8BC9C"
+
+- type: weaponWrap
+  id: PixelCopper
+  name: weapon-wrap-pixel-copper
+  pattern: Marble
+  primary: "#9A5A2E"
+  secondary: "#3AA890"
+  tertiary: "#C8844A"
+  paletteBody: ["#3A1E0E", "#6A3A1C", "#9A5A2E", "#C8844A"]
+  paletteAccent: ["#1E6A5A", "#2E8A74", "#3AA890", "#7AD8C0"]
+  inhandColor: "#9A5A2E"
+
+# Новогодние скины и особый «Звездопад» (анимированные звёзды с хвостами).
+
+- type: weaponWrap
+  id: Starfall
+  name: weapon-wrap-starfall
+  pattern: Starfall
+  primary: "#141A3E"
+  secondary: "#E8B84A"
+  tertiary: "#FFF8D8"
+  trim: "#FFD870"
+  metallic: true
+  inhandColor: "#2A2A5A"
+
+- type: weaponWrap
+  id: AnCoStyleStarfall
+  parent: AnCoStyleClassic
+  name: weapon-wrap-anco-style-starfall
+  pattern: Starfall
+  secondary: "#C8141C"
+  tertiary: "#FF4A4A"
+  inhandColor: "#3A2226"
+
+- type: weaponWrap
+  id: PixelStarfall
+  name: weapon-wrap-pixel-starfall
+  pattern: Starfall
+  primary: "#141A3E"
+  secondary: "#E8B84A"
+  tertiary: "#FFF8D8"
+  paletteBody: ["#080A1E", "#141A3E", "#222A5A", "#343E7A"]
+  paletteAccent: ["#A87A2A", "#E8B84A", "#FFE08A", "#FFFFFF"]
+  inhandColor: "#222A5A"
+
+- type: weaponWrap
+  id: NewYearCandyCane
+  name: weapon-wrap-newyear-candycane
+  pattern: Hazard
+  primary: "#F2F2F2"
+  secondary: "#D41A24"
+  inhandColor: "#E8A0A4"
+
+- type: weaponWrap
+  id: NewYearGarland
+  name: weapon-wrap-newyear-garland
+  pattern: Garland
+  primary: "#1E4A2A"
+  secondary: "#0C1A10"
+  inhandColor: "#2A5A34"
+
+- type: weaponWrap
+  id: NewYearGift
+  name: weapon-wrap-newyear-gift
+  pattern: Tartan
+  primary: "#B0141C"
+  secondary: "#E8C048"
+  tertiary: "#FFF0B0"
+  inhandColor: "#B0302A"
+
+- type: weaponWrap
+  id: NewYearSnowfall
+  name: weapon-wrap-newyear-snowfall
+  pattern: Starfall
+  primary: "#2A4A7A"
+  secondary: "#B8D8F0"
+  tertiary: "#FFFFFF"
+  inhandColor: "#4A6A9A"
+
+- type: weaponWrap
+  id: NewYearSpruce
+  name: weapon-wrap-newyear-spruce
+  pattern: Sparkle
+  primary: "#1E4A2A"
+  secondary: "#2A5A30"
+  tertiary: "#FFD040"
+  inhandColor: "#28562E"
+
+- type: weaponWrap
+  id: NewYearFrost
+  name: weapon-wrap-newyear-frost
+  pattern: Sparkle
+  primary: "#CFE4F4"
+  secondary: "#8AB8E0"
+  tertiary: "#FFFFFF"
+  metallic: true
+  inhandColor: "#B8D4EC"
+
+- type: weaponWrap
+  id: CosmicRays
+  name: weapon-wrap-cosmic-rays
+  pattern: Cosmos
+  primary: "#1A2458"
+  secondary: "#6A34B0"
+  tertiary: "#FFFFFF"
+  strength: 0.95
+  brightness: 1.4
+  inhandColor: "#2A2060"
+  shotSound:
+    path: /Audio/_Horizon/Weapons/Cosmic/shot.ogg
+  wieldMusic:
+    path: /Audio/_Horizon/Weapons/Cosmic/theme.ogg
+    params:
+      volume: -4
+      maxDistance: 12
+  projectileSprite: _Horizon/Effects/rainbow_star.rsi
+  projectileState: star
+  rainbowTrail: true
+  randomPick: false
+
+- type: weaponWrap
+  id: BlackHole
+  name: weapon-wrap-black-hole
+  pattern: BlackHole
+  primary: "#0E0818"
+  secondary: "#7A34D0"
+  tertiary: "#FFB040"
+  strength: 0.95
+  brightness: 1.4
+  inhandColor: "#3A2060"
+  shotSound:
+    path: /Audio/_Horizon/Weapons/BlackHole/shot.ogg
+  wieldMusic:
+    path: /Audio/_Horizon/Weapons/BlackHole/theme.ogg
+    params:
+      volume: -4
+      maxDistance: 12
+  projectileSprite: _Horizon/Effects/black_hole.rsi
+  projectileState: orb
+  rainbowTrail: true
+  trailSprite: _Horizon/Effects/black_hole.rsi
+  trailState: trail
+  randomPick: false
+
+- type: weaponWrap
+  id: Confetti
+  name: weapon-wrap-confetti
+  pattern: Confetti
+  primary: "#F4F0F8"
+  secondary: "#FF6AB0"
+  inhandColor: "#F0C8E0"
+  shotSound:
+    path: /Audio/_Horizon/Weapons/Confetti/shot.ogg
+  wieldMusic:
+    path: /Audio/_Horizon/Weapons/Confetti/theme.ogg
+    params:
+      volume: -4
+      maxDistance: 12
+  projectileSprite: _Horizon/Effects/confetti.rsi
+  projectileStates: [ candy-0, candy-1, candy-2, candy-3 ]
+  rainbowTrail: true
+  trailSprite: _Horizon/Effects/confetti.rsi
+  trailState: trail
+  randomPick: false
+
+- type: weaponWrap
+  id: Neon
+  name: weapon-wrap-neon
+  pattern: NeonGrid
+  primary: "#12061E"
+  secondary: "#FF3CC8"
+  tertiary: "#28F0FF"
+  strength: 0.95
+  brightness: 1.3
+  inhandColor: "#5A1A6A"
+  shotSound:
+    path: /Audio/_Horizon/Weapons/Neon/shot.ogg
+  wieldMusic:
+    path: /Audio/_Horizon/Weapons/Neon/theme.ogg
+    params:
+      volume: -4
+      maxDistance: 12
+  projectileSprite: _Horizon/Effects/neon.rsi
+  projectileState: bolt
+  rainbowTrail: true
+  trailSprite: _Horizon/Effects/neon.rsi
+  trailState: trail
+  trailColors: [ "#FF3CC8", "#28F0FF", "#9646FF" ]
+  specialEvery: 5
+  specialState: sun
+  randomPick: false
+
+- type: weaponWrap
+  id: Hellfire
+  name: weapon-wrap-hellfire
+  pattern: Flames
+  primary: "#2A0600"
+  secondary: "#E04000"
+  tertiary: "#FFC040"
+  strength: 0.95
+  brightness: 1.3
+  inhandColor: "#6A1A08"
+  shotSound:
+    path: /Audio/_Horizon/Weapons/Hellfire/shot.ogg
+  wieldMusic:
+    path: /Audio/_Horizon/Weapons/Hellfire/theme.ogg
+    params:
+      volume: -4
+      maxDistance: 12
+  projectileSprite: _Horizon/Effects/hellfire.rsi
+  projectileState: fireball
+  rainbowTrail: true
+  trailSprite: _Horizon/Effects/hellfire.rsi
+  trailState: trail
+  randomPick: false
+
+- type: weaponWrap
+  id: Frost
+  name: weapon-wrap-frost
+  pattern: Frost
+  primary: "#5A7CA0"
+  secondary: "#CFEFFF"
+  tertiary: "#FFFFFF"
+  strength: 0.92
+  brightness: 1.2
+  inhandColor: "#9CC4E4"
+  shotSound:
+    path: /Audio/_Horizon/Weapons/Frost/shot.ogg
+  wieldMusic:
+    path: /Audio/_Horizon/Weapons/Frost/theme.ogg
+    params:
+      volume: -4
+      maxDistance: 12
+  projectileSprite: _Horizon/Effects/frost.rsi
+  projectileState: snowflake
+  rainbowTrail: true
+  trailSprite: _Horizon/Effects/frost.rsi
+  trailState: trail
+  randomPick: false
+
+- type: weaponWrap
+  id: GlitchVirus
+  name: weapon-wrap-glitch-virus
+  pattern: Glitch
+  primary: "#101810"
+  secondary: "#30FF78"
+  tertiary: "#FF28C8"
+  strength: 0.95
+  brightness: 1.3
+  inhandColor: "#1A5A2A"
+  shotSound:
+    path: /Audio/_Horizon/Weapons/Glitch/shot.ogg
+  wieldMusic:
+    path: /Audio/_Horizon/Weapons/Glitch/theme.ogg
+    params:
+      volume: -4
+      maxDistance: 12
+  projectileSprite: _Horizon/Effects/glitch.rsi
+  projectileState: bit
+  rainbowTrail: true
+  trailSprite: _Horizon/Effects/glitch.rsi
+  trailState: trail
+  hitGlitch: true
+  randomPick: false
+
+- type: weaponWrap
+  id: HoloGun
+  name: weapon-wrap-holo-gun
+  pattern: Scanlines
+  primary: "#1050B0"
+  secondary: "#40C8FF"
+  tertiary: "#E0FFFF"
+  strength: 0.95
+  brightness: 1.3
+  alpha: 0.6
+  inhandColor: "#60C0FFA0"
+  shotSound:
+    path: /Audio/_Horizon/Weapons/Hologram/shot.ogg
+  wieldMusic:
+    path: /Audio/_Horizon/Weapons/Hologram/theme.ogg
+    params:
+      volume: -4
+      maxDistance: 12
+  projectileSprite: _Horizon/Effects/hologram.rsi
+  projectileState: bolt
+  rainbowTrail: true
+  trailSprite: _Horizon/Effects/hologram.rsi
+  trailState: trail
+  wieldEffect: WeaponWrapHoloReticle
+  randomPick: false
+
+- type: weaponWrap
+  id: Ghost
+  name: weapon-wrap-ghost
+  pattern: Smoke
+  primary: "#B8C8E8"
+  secondary: "#F0F6FF"
+  tertiary: "#8090C0"
+  strength: 0.92
+  alpha: 0.55
+  inhandColor: "#C8D8FF90"
+  shotSound:
+    path: /Audio/_Horizon/Weapons/Ghost/shot.ogg
+  wieldMusic:
+    path: /Audio/_Horizon/Weapons/Ghost/theme.ogg
+    params:
+      volume: -4
+      maxDistance: 12
+  projectileSprite: _Horizon/Effects/ghost.rsi
+  projectileState: wisp
+  rainbowTrail: true
+  trailSprite: _Horizon/Effects/ghost.rsi
+  trailState: trail
+  ghostTrail: true
+  ghostTrailColor: "#A0C0FF"
+  randomPick: false
+
+- type: weaponWrap
+  id: Trophy
+  name: weapon-wrap-trophy
+  pattern: Damascus
+  primary: "#8A6418"
+  secondary: "#C89A30"
+  tertiary: "#E8C060"
+  strength: 0.95
+  metallic: true
+  paletteBody: [ "#3A2606", "#6E4A10", "#9C7020", "#C49A38" ]
+  paletteAccent: [ "#7A5814", "#A88228", "#D0A840", "#EED070" ]
+  inhandColor: "#B08828"
+  randomPick: false
+  trophyTiers:
+  - kills: 0
+    wrap: Trophy
+  - kills: 5
+    wrap: TrophyVeteran
+  - kills: 15
+    wrap: TrophyElite
+  - kills: 30
+    wrap: TrophyLegend
+
+- type: weaponWrap
+  parent: Trophy
+  id: TrophyVeteran
+  name: weapon-wrap-trophy-veteran
+  paletteBody: [ "#4A3008", "#8A5E14", "#C08A24", "#E8B840" ]
+  paletteAccent: [ "#A87818", "#D8A830", "#F4D050", "#FFF0A0" ]
+  inhandColor: "#D4A42A"
+
+- type: weaponWrap
+  parent: TrophyVeteran
+  id: TrophyElite
+  name: weapon-wrap-trophy-elite
+  trim: "#FFF0A0"
+
+- type: weaponWrap
+  parent: TrophyElite
+  id: TrophyLegend
+  name: weapon-wrap-trophy-legend
+  paletteBody: [ "#5A3A08", "#A87418", "#E0A828", "#FFD050" ]
+  paletteAccent: [ "#C89020", "#F0C030", "#FFE070", "#FFFAD0" ]
+  inhandColor: "#F0C030"
+  projectileSprite: _Horizon/Effects/trophy.rsi
+  projectileState: star
+  rainbowTrail: true
+  trailSprite: _Horizon/Effects/trophy.rsi
+  trailState: trail
+
+- type: weaponWrap
+  id: Aurora
+  name: weapon-wrap-aurora
+  pattern: Shimmer
+  primary: "#081430"
+  secondary: "#30F0A0"
+  tertiary: "#A050F0"
+  strength: 0.95
+  brightness: 1.4
+  detail: 3
+  flatten: 1.0
+  inhandColor: "#1A6060"
+
+- type: weaponWrap
+  id: DeepSea
+  name: weapon-wrap-deep-sea
+  pattern: Ripple
+  primary: "#04183A"
+  secondary: "#10A0B0"
+  tertiary: "#80F0F0"
+  strength: 0.95
+  brightness: 1.3
+  detail: 3
+  flatten: 1.0
+  inhandColor: "#0A4A6A"
+
+- type: weaponWrap
+  id: AcidRain
+  name: weapon-wrap-acid-rain
+  pattern: Rain
+  primary: "#0A0C0A"
+  secondary: "#60FF20"
+  tertiary: "#D0FF60"
+  strength: 0.95
+  brightness: 1.3
+  detail: 3
+  flatten: 1.0
+  inhandColor: "#2A5A10"
+
+- type: weaponWrap
+  id: Overload
+  name: weapon-wrap-overload
+  pattern: Scanner
+  primary: "#2A0850"
+  secondary: "#F0D8FF"
+  strength: 0.95
+  brightness: 1.6
+  detail: 3
+  flatten: 1.0
+  inhandColor: "#6A20A0"
+
+- type: weaponWrap
+  id: Arcade
+  name: weapon-wrap-arcade
+  pattern: Equalizer
+  primary: "#100820"
+  secondary: "#FF40A0"
+  tertiary: "#40D0FF"
+  strength: 0.95
+  brightness: 1.8
+  detail: 3
+  flatten: 1.0
+  inhandColor: "#80307A"
+
+- type: weaponWrap
+  id: Plasma
+  name: weapon-wrap-plasma
+  pattern: Lava
+  primary: "#1020A0"
+  secondary: "#C030E0"
+  tertiary: "#80E0FF"
+  strength: 0.95
+  brightness: 1.2
+  detail: 3
+  flatten: 1.0
+  inhandColor: "#5030B0"
+
+- type: weaponWrap
+  id: Firefly
+  name: weapon-wrap-firefly
+  pattern: Sparkle
+  primary: "#0C2010"
+  secondary: "#183018"
+  tertiary: "#FFE040"
+  strength: 0.95
+  brightness: 1.3
+  detail: 3
+  flatten: 1.0
+  inhandColor: "#2A4A18"
+
+- type: weaponWrap
+  id: CopperKnots
+  name: weapon-wrap-copper-knots
+  pattern: Knots
+  primary: "#1A1210"
+  secondary: "#C87038"
+  tertiary: "#F0B070"
+  strength: 0.95
+  patternScale: 0.5
+  detail: 3
+  flatten: 0.8
+  metallic: true
+  inhandColor: "#7A4020"
+
+- type: weaponWrap
+  id: Bone
+  name: weapon-wrap-bone
+  pattern: Ribs
+  primary: "#E8DCC0"
+  secondary: "#6A5A44"
+  tertiary: "#FFF6E0"
+  strength: 0.95
+  patternScale: 0.5
+  detail: 3
+  flatten: 0.8
+  inhandColor: "#C8B898"
+
+- type: weaponWrap
+  id: Jade
+  name: weapon-wrap-jade
+  pattern: Marble
+  primary: "#0E5A3A"
+  secondary: "#7AD0A0"
+  tertiary: "#E0FFF0"
+  strength: 0.95
+  patternScale: 0.5
+  detail: 3
+  flatten: 0.8
+  inhandColor: "#2A7A50"
+
+- type: weaponWrap
+  id: Rust
+  name: weapon-wrap-rust
+  pattern: Splatter
+  primary: "#5A5C60"
+  secondary: "#A04A18"
+  tertiary: "#D07A30"
+  strength: 0.95
+  patternScale: 0.5
+  detail: 3
+  flatten: 0.8
+  inhandColor: "#7A5040"
+
+- type: weaponWrap
+  id: Sandstorm
+  name: weapon-wrap-sandstorm
+  pattern: Smoke
+  primary: "#B08850"
+  secondary: "#E8C890"
+  tertiary: "#6A4A28"
+  strength: 0.95
+  patternScale: 0.5
+  detail: 3
+  flatten: 0.8
+  inhandColor: "#B89060"
+
+- type: weaponWrap
+  id: Coral
+  name: weapon-wrap-coral
+  pattern: Bubbles
+  primary: "#F07060"
+  secondary: "#FFC0A8"
+  tertiary: "#FFF0E8"
+  strength: 0.95
+  patternScale: 0.5
+  detail: 3
+  flatten: 0.8
+  inhandColor: "#E07868"
+
+- type: weaponWrap
+  id: Moss
+  name: weapon-wrap-moss
+  pattern: Voronoi
+  primary: "#3A5A20"
+  secondary: "#1A2A10"
+  tertiary: "#80A040"
+  strength: 0.95
+  patternScale: 0.5
+  detail: 3
+  flatten: 0.8
+  parts: "#16180F"
+  partsAreas: [Barrel]
+  inhandColor: "#3A5A20"
+
+- type: weaponWrap
+  id: Navy
+  name: weapon-wrap-navy
+  pattern: Chevron
+  primary: "#102850"
+  secondary: "#F0F4FF"
+  tertiary: "#2A5AA0"
+  strength: 0.95
+  patternScale: 0.5
+  detail: 3
+  flatten: 0.8
+  inhandColor: "#1A3A70"
+
+- type: weaponWrap
+  id: Blueprint
+  name: weapon-wrap-blueprint
+  pattern: Mesh
+  primary: "#1A4AA0"
+  secondary: "#E8F0FF"
+  strength: 0.95
+  patternScale: 0.3333
+  detail: 3
+  flatten: 1.0
+  inhandColor: "#2A5AB0"
+
+- type: weaponWrap
+  id: Sapphire
+  name: weapon-wrap-sapphire
+  pattern: Crystal
+  primary: "#0A1A70"
+  secondary: "#3060F0"
+  tertiary: "#A0C8FF"
+  strength: 0.95
+  brightness: 1.3
+  patternScale: 0.5
+  detail: 3
+  flatten: 1.0
+  inhandColor: "#2040B0"
+
+- type: weaponWrap
+  id: BlackGold
+  name: weapon-wrap-black-gold
+  pattern: Diamond
+  primary: "#0C0C0E"
+  secondary: "#D0A030"
+  tertiary: "#FFE080"
+  strength: 0.95
+  patternScale: 0.5
+  detail: 3
+  flatten: 0.8
+  metallic: true
+  inhandColor: "#3A3020"
+
+- type: weaponWrap
+  id: Terracotta
+  name: weapon-wrap-terracotta
+  pattern: Tiles
+  primary: "#B85A30"
+  secondary: "#5A2A18"
+  tertiary: "#D88050"
+  strength: 0.95
+  patternScale: 0.5
+  detail: 3
+  flatten: 0.8
+  inhandColor: "#A85A38"
+
+- type: weaponWrap
+  id: Wasp
+  name: weapon-wrap-wasp
+  pattern: Stripes
+  primary: "#F0C010"
+  secondary: "#141210"
+  strength: 0.95
+  patternScale: 0.5
+  detail: 3
+  flatten: 0.9
+  inhandColor: "#C09010"
+
+- type: weaponWrap
+  id: Lilac
+  name: weapon-wrap-lilac
+  pattern: Solid
+  primary: "#D8C0F0"
+  strength: 0.95
+  flatten: 0.8
+  fade: "#6A40A0"
+  fadeAxis: Down
+  inhandColor: "#B098D0"
+
+- type: weaponWrap
+  id: Ash
+  name: weapon-wrap-ash
+  pattern: Speckle
+  primary: "#4A4844"
+  secondary: "#8A8680"
+  tertiary: "#FF6A18"
+  strength: 0.95
+  patternScale: 0.5
+  detail: 3
+  flatten: 0.9
+  inhandColor: "#4A4642"
+
+- type: weaponWrap
+  id: CyberPanel
+  name: weapon-wrap-cyber-panel
+  pattern: Panels
+  primary: "#1A1B20"
+  secondary: "#A8AEB8"
+  tertiary: "#FF2030"
+  strength: 0.95
+  patternScale: 0.5
+  detail: 3
+  flatten: 0.9
+  parts: "#0C0C0E"
+  partsAreas: [Grip]
+  inhandColor: "#3A3C42"
+
+- type: weaponWrap
+  id: PaintSmear
+  name: weapon-wrap-paint-smear
+  pattern: Smoke
+  primary: "#D02868"
+  secondary: "#3858F0"
+  tertiary: "#F0A0D0"
+  strength: 0.95
+  brightness: 1.2
+  patternScale: 0.5
+  detail: 3
+  flatten: 1.0
+  inhandColor: "#B04090"
+
+- type: weaponWrap
+  id: SpectralFlame
+  name: weapon-wrap-spectral-flame
+  pattern: Flames
+  primary: "#2A1850"
+  secondary: "#40B0FF"
+  tertiary: "#C8A0FF"
+  strength: 0.95
+  brightness: 1.4
+  detail: 3
+  flatten: 1.0
+  inhandColor: "#4A3080"
+
+- type: weaponWrap
+  id: EmeraldSerpent
+  name: weapon-wrap-emerald-serpent
+  pattern: Scales
+  primary: "#0A1428"
+  secondary: "#20C060"
+  tertiary: "#30A0E0"
+  strength: 0.95
+  brightness: 1.3
+  patternScale: 1.0
+  detail: 3
+  flatten: 1.0
+  parts: "#0A0C14"
+  partsAreas: [Barrel]
+  inhandColor: "#106050"
+
+- type: weaponWrap
+  id: InkGold
+  name: weapon-wrap-ink-gold
+  pattern: Marble
+  primary: "#E8ECF0"
+  secondary: "#70747C"
+  tertiary: "#FFFFFF"
+  strength: 0.95
+  patternScale: 0.5
+  detail: 3
+  flatten: 0.8
+  parts: "#D09030"
+  partsAreas: [Barrel]
+  inhandColor: "#C8CCD0"
+
+- type: weaponWrap
+  id: RedProtocol
+  name: weapon-wrap-red-protocol
+  pattern: Split
+  primary: "#141416"
+  secondary: "#D02030"
+  tertiary: "#F0F0F0"
+  strength: 0.95
+  patternScale: 0.5
+  detail: 3
+  flatten: 0.9
+  inhandColor: "#5A1A20"
+
+- type: weaponWrap
+  id: AbyssDread
+  name: weapon-wrap-abyss-dread
+  pattern: Smoke
+  primary: "#14404A"
+  secondary: "#D86A60"
+  tertiary: "#50E8E0"
+  patternScale: 0.5
+  flatten: 0.9
+  strength: 0.95
+  detail: 3
+  inhandColor: "#2A5A5A"
+
+- type: weaponWrap
+  id: SeaBeast
+  name: weapon-wrap-sea-beast
+  pattern: Lava
+  primary: "#101C50"
+  secondary: "#2A8A90"
+  tertiary: "#90F040"
+  flatten: 1.0
+  strength: 0.95
+  detail: 3
+  inhandColor: "#1A3A60"
+
+- type: weaponWrap
+  id: GraphiteBrass
+  name: weapon-wrap-graphite-brass
+  pattern: Carbon
+  primary: "#2A3234"
+  secondary: "#3E4A4C"
+  patternScale: 0.5
+  flatten: 0.9
+  parts: "#D0A030"
+  partsAreas: [Stripes]
+  strength: 0.95
+  detail: 3
+  inhandColor: "#2E3638"
+
+- type: weaponWrap
+  id: SerialBuild
+  name: weapon-wrap-serial-build
+  pattern: Split
+  primary: "#3A3E46"
+  secondary: "#2A2E34"
+  tertiary: "#E8ECF0"
+  flatten: 0.9
+  strength: 0.95
+  detail: 3
+  inhandColor: "#3A3E46"
+
+- type: weaponWrap
+  id: VioletRush
+  name: weapon-wrap-violet-rush
+  pattern: Camo
+  primary: "#4020A0"
+  secondary: "#8040E0"
+  tertiary: "#3070F0"
+  patternScale: 0.5
+  flatten: 1.0
+  parts: "#2A302C"
+  partsAreas: [Grip]
+  strength: 0.95
+  detail: 3
+  inhandColor: "#5030B0"
+
+- type: weaponWrap
+  id: TestUnit
+  name: weapon-wrap-test-unit
+  pattern: Panels
+  primary: "#4A4E54"
+  secondary: "#E8E8E4"
+  tertiary: "#D02020"
+  flatten: 0.9
+  strength: 0.95
+  detail: 3
+  inhandColor: "#5A5E64"
+
+- type: weaponWrap
+  id: BubblegumDrip
+  name: weapon-wrap-bubblegum-drip
+  pattern: Camo
+  primary: "#2A2470"
+  secondary: "#E05088"
+  tertiary: "#3A3090"
+  patternScale: 0.5
+  flatten: 1.0
+  strength: 0.95
+  detail: 3
+  inhandColor: "#4A3080"
+
+- type: weaponWrap
+  id: DustyRide
+  name: weapon-wrap-dusty-ride
+  pattern: Smoke
+  primary: "#C08838"
+  secondary: "#8A5A28"
+  tertiary: "#E0B060"
+  patternScale: 0.5
+  flatten: 0.9
+  parts: "#14205A"
+  partsAreas: [Barrel]
+  strength: 0.95
+  detail: 3
+  inhandColor: "#A87838"
+
+- type: weaponWrap
+  id: GoldShards
+  name: weapon-wrap-gold-shards
+  pattern: Facets
+  primary: "#121010"
+  secondary: "#2A2418"
+  tertiary: "#E0B048"
+  patternScale: 0.5
+  flatten: 0.9
+  metallic: true
+  strength: 0.95
+  detail: 3
+  inhandColor: "#3A3020"
+
+- type: weaponWrap
+  id: DesertAmber
+  name: weapon-wrap-desert-amber
+  pattern: Solid
+  primary: "#C8A878"
+  flatten: 0.9
+  parts: "#E08A18"
+  partsAreas: [Grip, Butt]
+  strength: 0.95
+  inhandColor: "#C8A878"
+
+- type: weaponWrap
+  id: PixelFrost
+  name: weapon-wrap-pixel-frost
+  pattern: Digital
+  primary: "#D0E0F0"
+  secondary: "#B8CCE0"
+  tertiary: "#1A1C20"
+  patternScale: 0.5
+  flatten: 0.9
+  parts: "#141618"
+  partsAreas: [Barrel]
+  strength: 0.95
+  detail: 3
+  inhandColor: "#B8CCE0"
+
+- type: weaponWrap
+  id: DraftPaper
+  name: weapon-wrap-draft-paper
+  pattern: Marble
+  primary: "#E4E4E0"
+  secondary: "#8A8C90"
+  tertiary: "#FFFFFF"
+  patternScale: 0.5
+  flatten: 0.9
+  parts: "#3A3030"
+  partsAreas: [Grip]
+  strength: 0.95
+  detail: 3
+  inhandColor: "#D8D8D4"
+
+- type: weaponWrap
+  id: PlatingGray
+  name: weapon-wrap-plating-gray
+  pattern: Panels
+  primary: "#4A4C50"
+  secondary: "#6A6C70"
+  tertiary: "#2A2C30"
+  flatten: 0.9
+  parts: "#E8ECF0"
+  partsAreas: [Barrel]
+  strength: 0.95
+  detail: 3
+  inhandColor: "#4A4C50"
+
+- type: weaponWrap
+  id: CobaltWear
+  name: weapon-wrap-cobalt-wear
+  pattern: Smoke
+  primary: "#2A3AC0"
+  secondary: "#4A60E0"
+  tertiary: "#1A2070"
+  patternScale: 0.5
+  flatten: 1.0
+  parts: "#141838"
+  partsAreas: [Grip]
+  strength: 0.95
+  detail: 3
+  inhandColor: "#2A3AC0"
+
+- type: weaponWrap
+  id: YellowStrike
+  name: weapon-wrap-yellow-strike
+  pattern: Panels
+  primary: "#30363A"
+  secondary: "#5A6266"
+  tertiary: "#F0C020"
+  flatten: 0.9
+  strength: 0.95
+  detail: 3
+  inhandColor: "#3A4044"
