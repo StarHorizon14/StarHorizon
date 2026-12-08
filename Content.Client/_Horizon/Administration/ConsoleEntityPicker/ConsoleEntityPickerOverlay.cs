@@ -17,6 +17,7 @@ public sealed class ConsoleEntityPickerOverlay : Overlay
     [Dependency] private readonly IInputManager _input = default!;
 
     private static readonly Color HighlightColor = Color.Lime;
+    private const int MaxListLines = 9;
 
     private readonly ConsoleEntityPickerSystem _system;
     private readonly SharedTransformSystem _xform;
@@ -72,6 +73,10 @@ public sealed class ConsoleEntityPickerOverlay : Overlay
             return;
         }
 
+        // Спрайт уже обведён шейдером.
+        if (_system.HoveredOutlined)
+            return;
+
         var (worldPos, worldRot) = _xform.GetWorldPositionRotation(xform);
         Box2Rotated box;
         if (_entManager.TryGetComponent(uid, out SpriteComponent? sprite))
@@ -92,16 +97,48 @@ public sealed class ConsoleEntityPickerOverlay : Overlay
         if (!mouse.IsValid)
             return;
 
-        var netId = _entManager.GetNetEntity(uid);
-        var name = _entManager.GetComponentOrNull<MetaDataComponent>(uid)?.EntityName ?? string.Empty;
+        var handle = args.ScreenHandle;
+        var pos = mouse.Position + new Vector2(16, 16);
+        var lineHeight = _font.GetLineHeight(1f) + 2;
+
         var kind = _entManager.HasComponent<MapGridComponent>(uid)
             ? Loc.GetString("console-entity-picker-grid")
             : Loc.GetString("console-entity-picker-entity");
+        var label = Loc.GetString("console-entity-picker-label",
+            ("kind", kind), ("id", _entManager.GetNetEntity(uid).ToString()), ("name", Name(uid)));
 
-        var text = Loc.GetString("console-entity-picker-label", ("kind", kind), ("id", netId.ToString()), ("name", name));
-        var pos = mouse.Position + new Vector2(16, 16);
+        DrawLine(handle, pos, label, HighlightColor);
+        pos.Y += lineHeight;
 
-        args.ScreenHandle.DrawString(_font, pos + Vector2.One, text, Color.Black);
-        args.ScreenHandle.DrawString(_font, pos, text, HighlightColor);
+        // Список объектов под курсором, если их несколько.
+        var candidates = _system.Candidates;
+        var selected = _system.HoveredIndex;
+        if (candidates.Count < 2 || selected < 0)
+            return;
+
+        DrawLine(handle, pos, Loc.GetString("console-entity-picker-scroll",
+            ("index", selected + 1), ("count", candidates.Count)), Color.LightGray);
+        pos.Y += lineHeight;
+
+        var first = Math.Clamp(selected - MaxListLines / 2, 0, Math.Max(0, candidates.Count - MaxListLines));
+        var last = Math.Min(candidates.Count, first + MaxListLines);
+        for (var i = first; i < last; i++)
+        {
+            var ent = candidates[i];
+            var text = $"{(i == selected ? "> " : "   ")}{_entManager.GetNetEntity(ent)}  {Name(ent)}";
+            DrawLine(handle, pos, text, i == selected ? HighlightColor : Color.LightGray);
+            pos.Y += lineHeight;
+        }
+    }
+
+    private string Name(EntityUid uid)
+    {
+        return _entManager.GetComponentOrNull<MetaDataComponent>(uid)?.EntityName ?? string.Empty;
+    }
+
+    private void DrawLine(DrawingHandleScreen handle, Vector2 pos, string text, Color color)
+    {
+        handle.DrawString(_font, pos + Vector2.One, text, Color.Black);
+        handle.DrawString(_font, pos, text, color);
     }
 }
