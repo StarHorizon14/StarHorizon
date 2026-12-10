@@ -104,7 +104,7 @@
 
 - type: entity
   id: CyberWeaponShotgunAdvanced
-  parent: WeaponShotgunEnforcer
+  parent: NFWeaponShotgunEnforcer
   name: cybernetic advanced shotgun
   description: For some nefarious purposes.
 

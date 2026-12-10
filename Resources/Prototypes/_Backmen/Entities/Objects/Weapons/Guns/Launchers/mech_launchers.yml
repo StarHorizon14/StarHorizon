@@ -93,7 +93,7 @@
       tags:
         - Grenade
     capacity: 8
-    proto: GrenadeFlash
+    proto: NFGrenadeFlash
     soundInsert:
       path: /Audio/Weapons/Guns/MagIn/batrifle_magin.ogg
 
@@ -124,6 +124,6 @@
       tags:
         - Grenade
     capacity: 6
-    proto: GrenadeFrag
+    proto: NFGrenadeFrag
     soundInsert:
       path: /Audio/Weapons/Guns/MagIn/batrifle_magin.ogg

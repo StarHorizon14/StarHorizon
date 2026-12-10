@@ -164,6 +164,6 @@
     whitelist:
       tags:
       - CannonBall
-    proto: CannonBall
+    proto: NFCannonBall
     soundInsert:
       path: /Audio/Weapons/Guns/Gunshots/grenade_launcher.ogg

@@ -436,7 +436,7 @@
     whitelist:
       tags:
         - CartridgeRocket
-    proto: MeteorMedium
+    proto: HorizonMeteorMedium # Horizon
 
 - type: entity
   name: immovable rod launcher

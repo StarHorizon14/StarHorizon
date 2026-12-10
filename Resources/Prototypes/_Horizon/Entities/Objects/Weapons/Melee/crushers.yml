@@ -22,7 +22,7 @@
     rechargeSound:
       path: /Audio/Weapons/Guns/MagIn/kinetic_reload.ogg
   - type: BasicEntityAmmoProvider
-    proto: BulletCharge
+    proto: NFBulletCharge
     capacity: 1
     count: 1
   - type: DisarmMalus
@@ -52,7 +52,7 @@
       path: /Audio/Weapons/Guns/MagIn/kinetic_reload.ogg
     rechargeCooldown: 0.5
   - type: BasicEntityAmmoProvider
-    proto: BulletCharge
+    proto: NFBulletCharge
     capacity: 1
     count: 1
   - type: MeleeWeapon

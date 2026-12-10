@@ -32,7 +32,7 @@
   suffix: Backman, Дробовик [Non Lethal]
   components:
   - type: BallisticAmmoProvider
-    proto: ShellShotgunBeanbag
+    proto: NFShellShotgunBeanbag
 
 - type: entity
   name: Zauer
