@@ -97,6 +97,7 @@ namespace Content.Client.Lobby.UI
                     character,
                     slot == selectedSlot);
 
+                characterPickerButton.ShowCompany(slot); // WOLFGATE(Companies)
                 Characters.AddChild(characterPickerButton);
 
                 characterPickerButton.OnPressed += args =>

@@ -418,6 +418,8 @@ public sealed partial class ShuttleConsoleSystem : SharedShuttleConsoleSystem
         ActionBlockerSystem.UpdateCanMove(entity);
         pilotComponent.Position = Comp<TransformComponent>(entity).Coordinates;
         Dirty(entity, pilotComponent);
+
+        EntityManager.System<Content.Server._WG.Shuttles.Systems.ShipStatusSystem>().ObserveHull(uid); // WOLFGATE(Shuttles): capture hull condition before piloting can damage it
     }
 
     public void RemovePilot(EntityUid pilotUid, PilotComponent pilotComponent)

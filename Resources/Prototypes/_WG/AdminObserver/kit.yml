@@ -1,0 +1,116 @@
+# What an admin observer carries when its admin has no saved layout.
+- type: startingGear
+  id: WGAdminObserverGear
+  equipment:
+    back: ClothingBackpackSatchelHolding
+    id: NFAdminPDA
+  storage:
+    back:
+    - Omnitool
+    - ToolDebug
+    - JawsOfLife
+    - WelderExperimental
+    - Multitool
+    - GasAnalyzer
+    - trayScanner
+    - FireExtinguisherBluespace
+    - HolofanProjector
+    - RPED
+    - AdminHypo
+    - HandheldHealthAnalyzer
+    - BluespaceBeaker
+    - SyringeBluespace
+    - UniversalIDCard
+    - AccessConfiguratorUniversal
+    - DoorRemoteAll
+    - EmagUnlimited
+    - DemagUnlimited
+    - AccessBreakerUnlimited
+    - PinpointerUniversalDebug
+    - ImplanterAdmeme
+    - RCDExperimental
+    - LightReplacer
+    - HoloprojectorField
+    - HandTeleporterAdmin
+    # WG-PORT(AdminObserver): the tether and force guns are too big for the bag here; the kit window still gives them
+
+# The kit catalogue: what the Kit window offers, adminkit give hands out, and a layout keeps for an admin without
+# the Spawn flag. Everything in WGAdminObserverGear is listed.
+- type: wgAdminKitCategory
+  id: WGAdminKitEngineering
+  name: wg-observer-kit-category-engineering
+  order: 1
+  entries:
+  - ClothingBackpackSatchelHolding
+  - Omnitool
+  - ToolDebug
+  - JawsOfLife
+  - WelderExperimental
+  - Multitool
+  - GasAnalyzer
+  - trayScanner
+  - FireExtinguisherBluespace
+  - HolofanProjector
+  - RPED
+
+- type: wgAdminKitCategory
+  id: WGAdminKitMedical
+  name: wg-observer-kit-category-medical
+  order: 2
+  entries:
+  - AdminHypo
+  - HandheldHealthAnalyzer
+  - BluespaceBeaker
+  - SyringeBluespace
+  - WeaponStaffHealing
+
+- type: wgAdminKitCategory
+  id: WGAdminKitAccess
+  name: wg-observer-kit-category-access
+  order: 3
+  entries:
+  - NFAdminPDA
+  - UniversalIDCard
+  - AccessConfiguratorUniversal
+  - DoorRemoteAll
+  - EmagUnlimited
+  - DemagUnlimited
+  - AccessBreakerUnlimited
+  - PinpointerUniversalDebug
+  - ImplanterAdmeme
+
+- type: wgAdminKitCategory
+  id: WGAdminKitBuilding
+  name: wg-observer-kit-category-building
+  order: 4
+  entries:
+  - RCDExperimental
+  - LightReplacer
+  - HoloprojectorField
+
+- type: wgAdminKitCategory
+  id: WGAdminKitMovement
+  name: wg-observer-kit-category-movement
+  order: 5
+  entries:
+  - HandTeleporterAdmin
+  - WeaponTetherGunAdmin
+  - WeaponForceGunAdmin
+
+- type: wgAdminKitCategory
+  id: WGAdminKitWeapons
+  name: wg-observer-kit-category-weapons
+  order: 6
+  entries:
+  - NFWeaponEnergyRiflePulse # WG-PORT(AdminObserver): the pulse rifle as this game has it
+  - WeaponWandDeath
+  - WeaponImprovisedPneumaticCannonAdmeme
+
+- type: wgAdminKitCategory
+  id: WGAdminKitFun
+  name: wg-observer-kit-category-fun
+  order: 7
+  entries:
+  - SoapOmega
+  - AdvMopItem
+  - SpaceCash20000

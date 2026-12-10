@@ -1,5 +1,5 @@
 using Content.Server._NF.SectorServices;
-// using Content.Server._WG.Companies; // WG-PORT(Companies)
+using Content.Server._WG.Companies;
 using Content.Server._WG.Traders;
 using Content.Server.Silicons.Borgs;
 using Content.Server.StationRecords;
@@ -47,7 +47,7 @@ public sealed partial class WGBorgIdCardServerSystem : EntitySystem
         SubscribeLocalEvent<BorgChassisComponent, PlayerAttachedEvent>(OnPlayerAttached);
         SubscribeLocalEvent<WGBorgIdCardComponent, GotEquippedHandEvent>(OnCardEquipped);
         // Before the company marks the spawned member's card.
-        SubscribeLocalEvent<PlayerSpawnCompleteEvent>(OnSpawnComplete /* WG-PORT(Companies): , before: new[] { typeof(WGCompanySystem) } */);
+        SubscribeLocalEvent<PlayerSpawnCompleteEvent>(OnSpawnComplete, before: new[] { typeof(WGCompanySystem) });
         // Before the borg system selects the module and puts its items in hand.
         SubscribeLocalEvent<ItemBorgModuleComponent, BorgModuleInstalledEvent>(OnModuleInstalled, before: new[] { typeof(BorgSystem) });
     }

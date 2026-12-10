@@ -47,7 +47,7 @@ public sealed partial class WGEncounterRewardSystem : EntitySystem
     [Dependency] private WGCrewShipStatusSystem _status = default!;
     [Dependency] private WGCrewAlertSystem _alerts = default!;
     [Dependency] private BankSystem _bank = default!;
-    // [Dependency] private Content.Server._WG.Companies.WGCompanySystem _companies = default!; // WG-PORT(Companies)
+    [Dependency] private Content.Server._WG.Companies.WGCompanySystem _companies = default!;
     [Dependency] private StackSystem _stack = default!;
     [Dependency] private SharedHandsSystem _hands = default!;
     [Dependency] private MobStateSystem _mobs = default!;
@@ -181,13 +181,13 @@ public sealed partial class WGEncounterRewardSystem : EntitySystem
             return;
 
         // A deposit that fails, with no bank account or deposits off, pays nothing and keeps the allowance.
-        var cut = 0; // WG-PORT(Companies): _companies.CutFor(session, paid);
+        var cut = _companies.CutFor(session, paid);
         if (!_bank.TryBankDeposit(mob, paid - cut, false))
         {
             Refund(session.UserId, paid);
             return;
         }
-        // _companies.PayCut(session, cut, "bounty"); // WG-PORT(Companies)
+        _companies.PayCut(session, cut, "bounty");
 
         _chat.DispatchServerMessage(session, Loc.GetString("wg-encounter-kill-bounty-paid", ("amount", paid), ("company", company)));
         _adminLog.Add(LogType.Action, LogImpact.Medium,
@@ -680,15 +680,15 @@ public sealed partial class WGEncounterRewardSystem : EntitySystem
             }
 
             // A deposit that fails, with no bank account or deposits off, pays nothing and keeps the allowance.
-            var cut = 0; // WG-PORT(Companies): _companies.CutFor(session, paid);
+            var cut = _companies.CutFor(session, paid);
             if (paid > 0 && !_bank.TryBankDeposit(mob, paid - cut, false))
             {
                 if (!uncapped)
                     Refund(session.UserId, paid);
                 paid = 0;
             }
-            // WG-PORT(Companies): else
-            // WG-PORT(Companies):     _companies.PayCut(session, cut, "reward");
+            else
+                _companies.PayCut(session, cut, "reward");
 
             var credits = GiveCredits(reward, mob);
             if (extraCredits != null)

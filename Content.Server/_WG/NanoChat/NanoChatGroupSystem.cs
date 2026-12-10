@@ -1,5 +1,5 @@
 using System.Linq;
-// using Content.Server._WG.Companies; // WG-PORT(Companies)
+using Content.Server._WG.Companies;
 using Content.Shared._WG.NanoChat;
 using Content.Shared.GameTicking;
 using Robust.Shared.Timing;
@@ -35,7 +35,7 @@ public sealed class NanoChatGroupSystem : EntitySystem
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private NanoChatCartridgeSystem _cartridge = default!;
     [Dependency] private NanoChatSystem _nanoChat = default!;
-    // [Dependency] private WGCompanySystem _companies = default!; // WG-PORT(Companies)
+    [Dependency] private WGCompanySystem _companies = default!;
 
     public const int MaxMembers = 20;
     public const int MaxNameLength = 32;
@@ -73,13 +73,12 @@ public sealed class NanoChatGroupSystem : EntitySystem
             return;
 
         _nextCompanySync = _timing.CurTime + CompanySyncInterval;
-        // WG-PORT(Companies): no company system here, so nobody is put in a company group by themselves
-        // foreach (var (number, profile) in _profiles)
-        // {
-        //     SetCompany(number, _companies.GetCompanyOf(profile) is { } id && _companies.CompanyIdentity(id) is { } identity
-        //         ? (id, identity.Name)
-        //         : null);
-        // }
+        foreach (var (number, profile) in _profiles)
+        {
+            SetCompany(number, _companies.GetCompanyOf(profile) is { } id && _companies.CompanyIdentity(id) is { } identity
+                ? (id, identity.Name)
+                : null);
+        }
     }
 
     public NanoChatGroup? Get(uint id) => _groups.GetValueOrDefault(id);

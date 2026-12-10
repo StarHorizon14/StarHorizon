@@ -47,7 +47,16 @@ namespace Content.Server.Database
         public DbSet<BanTemplate> BanTemplate { get; set; } = null!;
         public DbSet<IPIntelCache> IPIntelCache { get; set; } = null!;
         public DbSet<HorizonAdminLoadout> HorizonAdminLoadout { get; set; } = null!;
+        public DbSet<WolfgateAdminObserver> WolfgateAdminObserver { get; set; } = null!; // WOLFGATE(AdminObserver): admins' observer settings
         public DbSet<WolfgateNanoChatNumber> WolfgateNanoChatNumber { get; set; } = null!; // WOLFGATE(NanoChat): each character's number
+        // WOLFGATE(Companies) START: player-run companies, their ranks, members and ledger
+        public DbSet<WolfgateCompany> WolfgateCompany { get; set; } = null!;
+        public DbSet<WolfgateCompanyRank> WolfgateCompanyRank { get; set; } = null!;
+        public DbSet<WolfgateCompanyMember> WolfgateCompanyMember { get; set; } = null!;
+        public DbSet<WolfgateCompanyLedger> WolfgateCompanyLedger { get; set; } = null!;
+        public DbSet<WolfgateCompanyLicence> WolfgateCompanyLicence { get; set; } = null!;
+        public DbSet<WolfgateCompanyApplication> WolfgateCompanyApplication { get; set; } = null!;
+        // WOLFGATE END
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -60,6 +69,70 @@ namespace Content.Server.Database
 
             modelBuilder.Entity<WolfgateNanoChatNumber>()
                 .HasIndex(n => n.Number)
+                .IsUnique();
+
+            // WOLFGATE(Companies) START: names and tags are unique; a character's membership goes with the character
+            modelBuilder.Entity<WolfgateCompany>()
+                .HasIndex(c => c.Name)
+                .IsUnique();
+
+            modelBuilder.Entity<WolfgateCompany>()
+                .HasIndex(c => c.Tag)
+                .IsUnique();
+
+            modelBuilder.Entity<WolfgateCompanyRank>()
+                .HasOne(r => r.Company)
+                .WithMany(c => c.Ranks)
+                .HasForeignKey(r => r.CompanyId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            modelBuilder.Entity<WolfgateCompanyMember>()
+                .HasOne(m => m.Company)
+                .WithMany(c => c.Members)
+                .HasForeignKey(m => m.CompanyId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            modelBuilder.Entity<WolfgateCompanyMember>()
+                .HasOne(m => m.Profile)
+                .WithOne()
+                .HasForeignKey<WolfgateCompanyMember>(m => m.ProfileId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            modelBuilder.Entity<WolfgateCompanyLedger>()
+                .HasOne(l => l.Company)
+                .WithMany()
+                .HasForeignKey(l => l.CompanyId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            modelBuilder.Entity<WolfgateCompanyLedger>()
+                .HasIndex(l => new { l.CompanyId, l.Time });
+
+            modelBuilder.Entity<WolfgateCompanyLicence>()
+                .HasOne(l => l.Company)
+                .WithMany()
+                .HasForeignKey(l => l.CompanyId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            modelBuilder.Entity<WolfgateCompanyApplication>()
+                .HasOne(a => a.Company)
+                .WithMany()
+                .HasForeignKey(a => a.CompanyId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            modelBuilder.Entity<WolfgateCompanyApplication>()
+                .HasOne(a => a.Profile)
+                .WithMany()
+                .HasForeignKey(a => a.ProfileId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            modelBuilder.Entity<WolfgateCompanyApplication>()
+                .HasIndex(a => new { a.CompanyId, a.ProfileId })
+                .IsUnique();
+            // WOLFGATE END
+
+            // WOLFGATE(AdminObserver): one observer document per admin
+            modelBuilder.Entity<WolfgateAdminObserver>()
+                .HasIndex(o => o.PlayerUserId)
                 .IsUnique();
             // WOLFGATE END
 
@@ -413,6 +486,228 @@ namespace Content.Server.Database
         public List<string> ConstructionFavorites { get; set; } = new();
         public List<Profile> Profiles { get; } = new();
     }
+
+    // WOLFGATE(Companies) START: player-run companies, their ranks, members and ledger
+    /// <summary>A player-run company. Its owner is a member character with no rank.</summary>
+    public class WolfgateCompany
+    {
+        [Key]
+        public int Id { get; set; }
+
+        [Required, MaxLength(32)]
+        public string Name { get; set; } = null!;
+
+        [Required, MaxLength(5)]
+        public string Tag { get; set; } = null!;
+
+        [Required, MaxLength(1024)]
+        public string Description { get; set; } = "";
+
+        /// <summary>The company colour as #RRGGBB.</summary>
+        [Required, MaxLength(9)]
+        public string Colour { get; set; } = "#FFFFFF";
+
+        /// <summary>Profile id of the owning character.</summary>
+        public int OwnerProfileId { get; set; }
+
+        public long Balance { get; set; }
+
+        /// <summary>Percent of members' earnings paid into the account.</summary>
+        public int Cut { get; set; }
+
+        public bool Recruiting { get; set; }
+
+        /// <summary>Set by an admin: no credits move in or out.</summary>
+        public bool Frozen { get; set; }
+
+        /// <summary>The 32x32 logo as raw RGBA bytes; null for none.</summary>
+        public byte[]? Logo { get; set; }
+
+        /// <summary>Counts logo changes, so clients know when to fetch it again.</summary>
+        public int LogoVersion { get; set; }
+
+        /// <summary>Set by an admin: the company can't change its art.</summary>
+        public bool ArtLocked { get; set; }
+
+        /// <summary>What a member pays into the account to launch a company ship.</summary>
+        public int LaunchFee { get; set; }
+
+        /// <summary>The owner's own rank title; empty for the default.</summary>
+        [Required, MaxLength(32)]
+        public string OwnerTitle { get; set; } = "";
+
+        /// <summary>The owner's base job; empty for the default.</summary>
+        [Required, MaxLength(64)]
+        public string OwnerJob { get; set; } = "";
+
+        /// <summary>The owner's 8x8 job icon as raw RGBA bytes; null for none.</summary>
+        public byte[]? OwnerIcon { get; set; }
+
+        public int OwnerIconVersion { get; set; }
+
+        /// <summary>The rank anyone may join at without applying; null when joining needs an invitation or application.</summary>
+        public int? OpenRankId { get; set; }
+
+        /// <summary>Set by the owner: only members see who is in the company.</summary>
+        public bool Private { get; set; }
+
+        /// <summary>Loadout prototype ids issued to the owner, comma-separated.</summary>
+        [Required, MaxLength(2048)]
+        public string OwnerLoadout { get; set; } = "";
+
+        public DateTime CreatedAt { get; set; }
+
+        public List<WolfgateCompanyRank> Ranks { get; set; } = null!;
+        public List<WolfgateCompanyMember> Members { get; set; } = null!;
+    }
+
+    /// <summary>A rank in a company; lower order is higher rank.</summary>
+    public class WolfgateCompanyRank
+    {
+        [Key]
+        public int Id { get; set; }
+
+        public int CompanyId { get; set; }
+        public WolfgateCompany Company { get; set; } = null!;
+
+        public int Order { get; set; }
+
+        [Required, MaxLength(32)]
+        public string Title { get; set; } = null!;
+
+        /// <summary>WGCompanyPermissions flags.</summary>
+        public int Permissions { get; set; }
+
+        public int Wage { get; set; }
+
+        public int WithdrawCap { get; set; }
+
+        [Required, MaxLength(64)]
+        public string BaseJob { get; set; } = null!;
+
+        /// <summary>The 8x8 job icon as raw RGBA bytes; null for the base job's own.</summary>
+        public byte[]? Icon { get; set; }
+
+        public int IconVersion { get; set; }
+
+        /// <summary>Loadout prototype ids issued at each spawn, comma-separated.</summary>
+        [Required, MaxLength(2048)]
+        public string Loadout { get; set; } = "";
+    }
+
+    /// <summary>A character's membership; one company per character.</summary>
+    public class WolfgateCompanyMember
+    {
+        [Key]
+        public int ProfileId { get; set; }
+        public Profile Profile { get; set; } = null!;
+
+        public int CompanyId { get; set; }
+        public WolfgateCompany Company { get; set; } = null!;
+
+        /// <summary>Null for the owner.</summary>
+        public int? RankId { get; set; }
+
+        public DateTime JoinedAt { get; set; }
+
+        /// <summary>Played seconds not yet paid a wage.</summary>
+        public int UnpaidSeconds { get; set; }
+
+        public int WithdrawnToday { get; set; }
+
+        /// <summary>The UTC day WithdrawnToday counts.</summary>
+        public DateTime WithdrawDay { get; set; }
+    }
+
+    /// <summary>One movement of credits in or out of a company's account.</summary>
+    public class WolfgateCompanyLedger
+    {
+        [Key]
+        public int Id { get; set; }
+
+        public int CompanyId { get; set; }
+        public WolfgateCompany Company { get; set; } = null!;
+
+        public DateTime Time { get; set; }
+
+        /// <summary>WGCompanyLedgerKind.</summary>
+        public int Kind { get; set; }
+
+        public long Amount { get; set; }
+
+        public long BalanceAfter { get; set; }
+
+        public int? ActorProfileId { get; set; }
+
+        [Required, MaxLength(64)]
+        public string ActorName { get; set; } = "";
+
+        [Required, MaxLength(128)]
+        public string Note { get; set; } = "";
+    }
+
+    // WOLFGATE END
+
+    // WOLFGATE(Companies) START: a company's ship licences
+    /// <summary>A company's permanent right to launch one copy of a ship design each round.</summary>
+    public class WolfgateCompanyLicence
+    {
+        [Key]
+        public int Id { get; set; }
+
+        public int CompanyId { get; set; }
+        public WolfgateCompany Company { get; set; } = null!;
+
+        [Required, MaxLength(64)]
+        public string Vessel { get; set; } = null!;
+
+        public long PricePaid { get; set; }
+
+        public DateTime BoughtAt { get; set; }
+
+        /// <summary>The name this ship launches under, kept between rounds.</summary>
+        [Required, MaxLength(64)]
+        public string ShipName { get; set; } = string.Empty;
+    }
+
+    /// <summary>A character's request to join a company, with the rank they want and why.</summary>
+    public class WolfgateCompanyApplication
+    {
+        [Key]
+        public int Id { get; set; }
+
+        public int CompanyId { get; set; }
+        public WolfgateCompany Company { get; set; } = null!;
+
+        public int ProfileId { get; set; }
+        public Profile Profile { get; set; } = null!;
+
+        /// <summary>The rank asked for; null for any.</summary>
+        public int? RankId { get; set; }
+
+        [Required, MaxLength(500)]
+        public string Message { get; set; } = "";
+
+        public DateTime CreatedAt { get; set; }
+    }
+    // WOLFGATE END
+
+    // WOLFGATE(AdminObserver) START: an admin's saved observer presets, staff marker and kit
+    /// <summary>An admin's observer settings.</summary>
+    public class WolfgateAdminObserver
+    {
+        [Key]
+        public int Id { get; set; }
+
+        public Guid PlayerUserId { get; set; }
+
+        /// <summary>The settings as JSON (WGAdminObserverData).</summary>
+        [Required]
+        public string Data { get; set; } = "";
+
+        public DateTime Saved { get; set; }
+    }
+    // WOLFGATE END
 
     // WOLFGATE(NanoChat) START: the NanoChat number a character keeps from round to round
     /// <summary>A character's NanoChat number.</summary>

@@ -1,0 +1,8 @@
+- type: radioChannel
+  id: WGCompany
+  name: wg-company-radio
+  keycode: '4'
+  frequency: 1498
+  color: "#E3B65C"
+  wgIcon: /Textures/_WG/ChatInput/Icons/briefcase.svg.192dpi.png
+  longRange: true

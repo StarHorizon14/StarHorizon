@@ -28,6 +28,8 @@
             <cc:UICommandButton Command="wg_vehiclecrew" Text="{Loc wg-vehiclecrew-panel-title}" WindowType="{x:Type vehiclecrew:WGVehicleCrewPanel}" /> <!-- WOLFGATE(NpcVehicleCrew) -->
             <cc:UICommandButton Command="wg_shiftend" Text="{Loc wg-shift-end-admin-button}" WindowType="{x:Type shiftend:WGShiftEndAdminWindow}" /> <!-- WOLFGATE(ShiftEnd) -->
             <cc:CommandButton Command="testdummies" Text="{Loc wg-test-dummy-button}" /> <!-- WOLFGATE(TestDummies) -->
+            <cc:CommandButton Command="nukedesigner" Text="{Loc wg-nuke-designer-button}" /> <!-- WOLFGATE(Warheads) -->
+            <cc:CommandButton Command="observerpanel" Text="{Loc wg-admin-tab-observer-panel}" /> <!-- WOLFGATE(AdminObserver) -->
         </GridContainer>
     </BoxContainer>
 </Control>

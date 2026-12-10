@@ -47,7 +47,7 @@ public sealed partial class WGEncounterBountySystem : EntitySystem
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private BountyContractSystem _board = default!;
     [Dependency] private BankSystem _bank = default!;
-    // [Dependency] private Content.Server._WG.Companies.WGCompanySystem _companies = default!; // WG-PORT(Companies)
+    [Dependency] private Content.Server._WG.Companies.WGCompanySystem _companies = default!;
     [Dependency] private WGEncounterSystem _encounters = default!;
     [Dependency] private WGCrewSystem _crew = default!;
     [Dependency] private MobStateSystem _mobs = default!;
@@ -381,10 +381,10 @@ public sealed partial class WGEncounterBountySystem : EntitySystem
     public bool Deposit(ICommonSession session, int amount)
     {
         // A member's company takes its cut of the bounty once the rest is paid.
-        var cut = 0; // WG-PORT(Companies): _companies.CutFor(session, amount);
+        var cut = _companies.CutFor(session, amount);
         if (!DepositAll(session, amount - cut))
             return false;
-        // _companies.PayCut(session, cut, "bounty"); // WG-PORT(Companies)
+        _companies.PayCut(session, cut, "bounty");
         return true;
     }
 

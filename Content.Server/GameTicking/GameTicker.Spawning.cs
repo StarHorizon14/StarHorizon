@@ -309,6 +309,7 @@ namespace Content.Server.GameTicking
 
             _roles.MindAddJobRole(newMind, silent: silent, jobPrototype: jobId);
             var jobName = _jobs.MindTryGetJobName(newMind);
+            jobName = EntityManager.System<Content.Server._WG.Companies.WGCompanySystem>().RankTitleFor(player, character, jobId) ?? jobName; // WOLFGATE(Companies): arrival announcement uses the rank
             _admin.UpdatePlayerList(player);
 
             if (lateJoin && !silent)

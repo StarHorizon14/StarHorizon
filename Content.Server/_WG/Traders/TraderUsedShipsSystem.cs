@@ -401,8 +401,7 @@ public sealed partial class TraderUsedShipsSystem : EntitySystem
     {
         if (!_shipyard.TryAssignDeed(shuttle, idCard, buyer, _market.GetDesign(listing), listing.ShipName))
             return false;
-        // WG-PORT(Companies): no company to mark the ship bought for.
-        // EntityManager.System<Content.Server._WG.Companies.WGCompanySystem>().MarkBoughtShip(shuttle, idCard);
+        EntityManager.System<Content.Server._WG.Companies.WGCompanySystem>().MarkBoughtShip(shuttle, idCard);
         return true;
     }
 

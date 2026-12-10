@@ -42,6 +42,8 @@ public static partial class PoolManager
         (CCVars.InteractionRateLimitPeriod.Name, "0.1"),
         (CCVars.MovementMobPushing.Name, "false"),
         (CCVars.GameLobbyDefaultPreset.Name, "nftest"), // Frontier: Adventure takes ages, default to nftest (no need to test events we will not run, e.g. meteor swarm)
+        ("wg.companies.create_hours", "0"), // WOLFGATE(Companies): test players have no playtime
+        ("wg.companies.create_fee", "0"), // WOLFGATE(Companies): tests check balances without the creation fee
         (CCVars.StorageLimit.Name, "1"),// Frontier: test failures with multiple storage enabled
         (CVars.NetLogLateMsg.Name, "false"), // WOLFGATE(Tests): the client's guidebook request lands a tick late while the pair connects; the warning failed every pair
     };

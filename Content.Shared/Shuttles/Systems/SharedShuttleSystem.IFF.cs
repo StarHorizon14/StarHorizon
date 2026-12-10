@@ -47,6 +47,9 @@ public abstract partial class SharedShuttleSystem
         // WOLFGATE(Encounters) START: a ship holding someone says so on the scanner
         // return string.IsNullOrEmpty(entName) ? Loc.GetString("shuttle-console-unknown") : entName + suffix;
         var labelText = string.IsNullOrEmpty(entName) ? Loc.GetString("shuttle-console-unknown") : entName + suffix;
+        // WOLFGATE(Companies): a player company's ship shows its tag
+        if (TryComp<Content.Shared._WG.Companies.WGCompanyShipComponent>(gridUid, out var playerCompany))
+            labelText = $"[{playerCompany.Tag}] {labelText}";
         if (HasComp<Content.Shared._WG.Encounters.WGHostageShipComponent>(gridUid))
             labelText = Loc.GetString("wg-encounter-abduct-iff-label", ("name", labelText));
         return labelText;

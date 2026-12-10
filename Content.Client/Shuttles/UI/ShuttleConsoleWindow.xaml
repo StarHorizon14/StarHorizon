@@ -6,6 +6,7 @@
                       xmlns:tractor="clr-namespace:Content.Client._WG.TractorBeam.UI"
                       xmlns:access="clr-namespace:Content.Client._WG.ShipAccess"
                       xmlns:hail="clr-namespace:Content.Client._WG.Hailing"
+                      xmlns:ship="clr-namespace:Content.Client._WG.Shuttles.UI"
                       Title="{Loc 'shuttle-console-window-title'}"
                       SetSize="1260 850"
                       MinSize="1260 850">
@@ -23,6 +24,14 @@
                     VerticalExpand="True"
                     Text="NAV"
                     Margin="5"/>
+            <!-- WOLFGATE(Shuttles) START: ship tab button -->
+            <Button Name="ShipModeButton"
+                    ToggleMode="True"
+                    HorizontalExpand="True"
+                    VerticalExpand="True"
+                    Text="{Loc 'shuttle-console-ship-mode'}"
+                    Margin="5"/>
+            <!-- WOLFGATE END -->
             <!-- WOLFGATE(ShipAccess) START: access tab button -->
             <Button Name="AccessModeButton"
                     ToggleMode="True"
@@ -59,6 +68,7 @@
                           VerticalExpand="True"
                           Margin="5">
                 <ui:NavScreen Name="NavContainer" Access="Public" Visible="False"/>
+                <ship:ShipScreen Name="ShipContainer" Visible="False"/> <!-- WOLFGATE(Shuttles) -->
                 <access:ShipAccessScreen Name="AccessContainer" Visible="False"/> <!-- WOLFGATE(ShipAccess) -->
                 <ui:MapScreen Name="MapContainer" Visible="False"/>
                 <ui:DockingScreen Name="DockContainer" Visible="False"/>

@@ -176,7 +176,7 @@ public sealed partial class ChatSystem : SharedChatSystem
         LanguagePrototype? language = null, // Horizon
         bool ignoreSpamProtection = false)
     {
-        if (HasComp<GhostComponent>(source))
+        if (HasComp<GhostComponent>(source) && !HasComp<Content.Shared._WG.AdminObserver.WGManifestedComponent>(source)) // WOLFGATE(AdminObserver): a manifested admin observer speaks in character
         {
             // Ghosts can only send dead chat messages, so we'll forward it to InGame OOC.
             TrySendInGameOOCMessage(source, message, InGameOOCChatType.Dead, range == ChatTransmitRange.HideChat, shell, player);

@@ -1,0 +1,221 @@
+using System.Linq;
+using System.Threading.Tasks;
+using Content.Client._WG.Companies;
+using Content.Server._WG.Companies;
+using Content.Server.GameTicking;
+using Content.Server.Preferences.Managers;
+using Content.Server.Station.Components;
+using Content.Server.Station.Systems;
+using Content.Server.Voting.Managers;
+using Content.Shared._WG.Companies;
+using Content.Shared.Access.Components;
+using Content.Shared.Access.Systems;
+using Content.Shared.CCVar;
+using Content.Shared.Preferences;
+using Content.Server.Chat.Systems;
+using Content.Shared.Chat;
+using Content.Shared.Radio;
+using Content.Server.Radio.Components;
+using Content.Shared.StatusIcon;
+using Content.Shared.StatusIcon.Components;
+using Robust.Shared.GameObjects;
+using Robust.Shared.Prototypes;
+
+namespace Content.IntegrationTests.Tests._WG.Companies;
+
+public sealed partial class WGCompanyTest
+{
+    private static readonly ProtoId<Content.Shared.Preferences.Loadouts.RoleLoadoutPrototype> JobContractorProto = "JobContractor";
+    private static readonly ProtoId<JobIconPrototype> JobIconContractorProto = "JobIconContractor";
+
+    /// <summary>Joining as a rank spawns the base job with the rank title, marks the ID and grants the company channel.</summary>
+    [Test]
+    public async Task MembersJoinAsTheirRank()
+    {
+        await using var pair = await PoolManager.GetServerClient(new PoolSettings { InLobby = true });
+        var server = pair.Server;
+        var em = server.EntMan;
+        var companies = server.System<WGCompanySystem>();
+        var shuttles = server.System<Content.Shared.Shuttles.Systems.SharedShuttleSystem>();
+        var client = pair.Client.System<WGCompanyClientSystem>();
+        var ticker = server.System<GameTicker>();
+        var preferences = server.ResolveDependency<IServerPreferencesManager>();
+        var owner = pair.Player!;
+        var preset = ticker.Preset;
+        var timers = server.CfgMan.GetCVar(CCVars.GameRoleTimers);
+        var original = (HumanoidCharacterProfile) preferences.GetPreferences(owner.UserId).SelectedCharacter;
+        var slot = preferences.GetPreferences(owner.UserId).SelectedCharacterIndex;
+        int? id = null;
+        var paidLoadouts = 0;
+        var boughtShip = EntityUid.Invalid;
+        try
+        {
+            await server.WaitPost(() =>
+            {
+                server.CfgMan.SetCVar(CCVars.GameRoleTimers, false);
+                foreach (var vote in server.ResolveDependency<IVoteManager>().ActiveVotes.ToArray())
+                    vote.Cancel();
+                // A bought loadout replaces the stored profile mid-spawn, which must not lose the character's company.
+                var prototypes = server.ResolveDependency<Robust.Shared.Prototypes.IPrototypeManager>();
+                var role = prototypes.Index<Content.Shared.Preferences.Loadouts.RoleLoadoutPrototype>(JobContractorProto);
+                var loadout = new Content.Shared.Preferences.Loadouts.RoleLoadout(role.ID);
+                var named = original.WithName("Ada Owner").WithBankBalance(100000);
+                loadout.SetDefault(named, owner, prototypes);
+                foreach (var group in role.Groups)
+                {
+                    var paid = prototypes.Index(group).Loadouts.Select(entry => prototypes.Index(entry)).FirstOrDefault(entry => entry.Price > 0);
+                    if (paid != null && loadout.AddLoadout(group, paid.ID, prototypes))
+                        break;
+                }
+                paidLoadouts = loadout.SelectedLoadouts.Values.SelectMany(picked => picked)
+                    .Sum(picked => prototypes.Index(picked.Prototype).Price);
+                preferences.SetProfile(owner.UserId, slot, named.WithLoadout(loadout), validateFields: false).Wait();
+            });
+            for (var i = 0; i < 300 && !companies.Loaded; i++)
+                await pair.RunTicksSync(1);
+            var state = await Send(new(WGCompanyAction.Create) { Name = "Rankline", Tag = "RANK" });
+            id = state.Own!.Id;
+            Assert.That(state.CanJoinRound, Is.False, "Joining as a rank needs a running round.");
+
+            // Starting a round reads the database off the main thread, which the synchronous test database refuses mid-request.
+            await FlushCompanies();
+            await server.WaitPost(() =>
+            {
+                ticker.SetGamePreset("Sandbox");
+                ticker.StartRound(force: true);
+                var jobs = server.System<StationJobsSystem>();
+                var query = em.EntityQueryEnumerator<StationJobsComponent, StationSpawningComponent>();
+                while (query.MoveNext(out var station, out _, out _))
+                {
+                    // WG-PORT(RoundSetup): every station takes the job
+                    jobs.TrySetJobSlot(station, "Contractor", 4, createSlot: true);
+                }
+            });
+            // A custom icon on the top rank, which the owner shows.
+            var icon = new byte[WGCompanyPolicy.IconBytes];
+            icon[0] = 200;
+            icon[3] = 255;
+            // The owner sets up their own rank: title, base job and icon.
+            var topRank = state.Own!.OwnerRank!.Id;
+            Assert.That(state.Own.OwnerRank.Title, Is.EqualTo("Owner"));
+            state = await Send(new(WGCompanyAction.UpsertRank) { CompanyId = id.Value, RankId = topRank, Name = "Captain", BaseJob = "Contractor" });
+            Assert.That(state.Own!.OwnerRank!.Title, Is.EqualTo("Captain"), state.Message);
+            state = await Send(new(WGCompanyAction.SetRankIcon) { CompanyId = id.Value, RankId = topRank, Logo = icon });
+            Assert.That(state.Own!.OwnerRank!.IconVersion, Is.GreaterThan(0), state.Message);
+            state = await Send(new(WGCompanyAction.Refresh));
+            Assert.That(state.Characters.Single().RankId, Is.EqualTo(topRank), "The character creator shows the owner rank's icon.");
+            Assert.That(state.Characters.Single().IconVersion, Is.GreaterThan(0));
+            Assert.That(state.CanJoinRound, Is.True);
+            await Send(new(WGCompanyAction.JoinAsRank) { CompanyId = id.Value });
+            await pair.RunTicksSync(pair.SecondsToTicks(1.5f));
+            await server.WaitAssertion(() =>
+            {
+                Assert.That(ticker.UserHasJoinedGame(owner), Is.True);
+                Assert.That(paidLoadouts, Is.GreaterThan(0), "The character spawns with a paid loadout.");
+                Assert.That(((HumanoidCharacterProfile) preferences.GetPreferences(owner.UserId).SelectedCharacter).BankBalance, Is.LessThan(100000),
+                    "The paid loadout was bought.");
+                var body = owner.AttachedEntity!.Value;
+                Assert.That(server.System<SharedIdCardSystem>().TryFindIdCard(body, out var card), Is.True);
+                Assert.That(card.Comp.LocalizedJobTitle, Is.EqualTo("Captain"), "The rank title replaces the job title on the ID.");
+                var marker = em.GetComponent<WGCompanyIdComponent>(card);
+                Assert.That(marker.Tag, Is.EqualTo("RANK"));
+                Assert.That(marker.Rank, Is.EqualTo("Captain"));
+                Assert.That(em.GetComponent<WGCompanyRankIconComponent>(card).RankId, Is.EqualTo(topRank));
+                // WG-PORT(ExamineCard): no personal record card here.
+                Assert.That(em.HasComponent<WGCompanyRankHudComponent>(body), Is.True);
+            });
+            // The HUD swaps the ID's job icon for the rank icon once the client has fetched it.
+            await pair.Client.WaitPost(() => client.GetRankIconPath(topRank));
+            await pair.RunTicksSync(pair.SecondsToTicks(1f));
+            await pair.Client.WaitAssertion(() =>
+            {
+                var clientEm = pair.Client.EntMan;
+                var clientBody = clientEm.GetEntity(em.GetNetEntity(owner.AttachedEntity!.Value));
+                var job = pair.Client.ResolveDependency<Robust.Shared.Prototypes.IPrototypeManager>().Index<JobIconPrototype>(JobIconContractorProto);
+                var icons = new GetStatusIconsEvent(new System.Collections.Generic.List<StatusIconData> { job });
+                clientEm.EventBus.RaiseLocalEvent(clientBody, ref icons);
+                Assert.That(client.GetRankIconPath(topRank), Is.Not.Null);
+                Assert.That(icons.StatusIcons.OfType<JobIconPrototype>(), Is.Empty, "The rank icon replaces the job icon.");
+                Assert.That(icons.StatusIcons[0].Icon, Is.EqualTo(new Robust.Shared.Utility.SpriteSpecifier.Texture(client.GetRankIconPath(topRank)!.Value)));
+            });
+            await pair.RunTicksSync(pair.SecondsToTicks(1.5f));
+            await server.WaitAssertion(() =>
+            {
+                var body = owner.AttachedEntity!.Value;
+                Assert.That(em.GetComponent<ActiveRadioComponent>(body).Channels, Does.Contain(WGCompanySystem.CompanyChannel));
+                Assert.That(companies.CompanyRadioName(body), Is.EqualTo("Company · RANK"));
+                // The channel's key has to reach it; `:h` is taken by the headset default and never would.
+                var radio = server.ProtoMan.Index<RadioChannelPrototype>(WGCompanySystem.CompanyChannel);
+                server.System<ChatSystem>().TryProccessRadioMessage(body, $"{SharedChatSystem.RadioChannelPrefix}{radio.KeyCode} hello", out _, out var typed, quiet: true);
+                Assert.That(typed?.ID, Is.EqualTo(WGCompanySystem.CompanyChannel));
+            });
+            // The station record carries the rank, so the crew manifest and records show its icon.
+            await pair.RunTicksSync(pair.SecondsToTicks(2.5f));
+            await server.WaitAssertion(() =>
+            {
+                Assert.That(server.System<SharedIdCardSystem>().TryFindIdCard(owner.AttachedEntity!.Value, out var card), Is.True);
+                var key = em.GetComponent<Content.Shared.StationRecords.StationRecordKeyStorageComponent>(card).Key;
+                Assert.That(key, Is.Not.Null);
+                Assert.That(server.System<Content.Server.StationRecords.Systems.StationRecordsSystem>()
+                    .TryGetRecord<Content.Shared.StationRecords.GeneralStationRecord>(key!.Value, out var record), Is.True);
+                Assert.That(record!.WGCompanyRank, Is.EqualTo(topRank));
+
+                // A ship bought with the member's ID flies under the company, name and colour included.
+                var bought = em.SpawnEntity(null, Robust.Shared.Map.MapCoordinates.Nullspace);
+                em.AddComponent<Content.Shared.Shuttles.Components.IFFComponent>(bought);
+                companies.MarkBoughtShip(bought, card);
+                boughtShip = bought;
+                Assert.That(em.GetComponent<Content.Shared._WG.Companies.WGCompanyShipComponent>(bought).Tag, Is.EqualTo("RANK"));
+
+                // WG-PORT(MonoCompany): there are no faction hulls here.
+                Assert.That(record.JobTitle, Is.EqualTo("Captain"), "The manifest shows the rank, not the job.");
+            });
+            await pair.RunTicksSync(pair.SecondsToTicks(2.5f));
+            await server.WaitAssertion(() =>
+            {
+                Assert.That(em.GetComponent<Content.Shared.Shuttles.Components.IFFComponent>(boughtShip).Color,
+                    Is.EqualTo(Content.Shared._WG.Companies.WGCompanyPolicy.RadarColour(
+                        em.GetComponent<Content.Shared._WG.Companies.WGCompanyShipComponent>(boughtShip).Colour)));
+                Assert.That(shuttles.GetIFFLabel(boughtShip), Does.Contain("[RANK]"));
+            });
+            await pair.Client.WaitAssertion(() => Assert.That(Content.Client._WG.Companies.WGCompanyRankIcons.Get(topRank), Is.Not.Null,
+                "Screens that draw job icons get the rank icon."));
+        }
+        finally
+        {
+            if (id is { } left)
+                await server.WaitPost(() => companies.AdminDisband(left));
+            // The synchronous test database takes one request at a time: let company writes land, save the profile, then restart.
+            await FlushCompanies();
+            await server.WaitPost(() => preferences.SetProfile(owner.UserId, slot, original, validateFields: false).Wait());
+            await server.WaitPost(() =>
+            {
+                ticker.RestartRound();
+                ticker.SetGamePreset(preset);
+                server.CfgMan.SetCVar(CCVars.GameRoleTimers, timers);
+            });
+            await FlushCompanies();
+        }
+        await pair.RunTicksSync(2);
+        await pair.CleanReturnAsync();
+
+        async Task FlushCompanies()
+        {
+            Task task = null;
+            await server.WaitPost(() => task = companies.Flush());
+            for (var i = 0; i < 600 && !task.IsCompleted; i++)
+                await pair.RunTicksSync(1);
+            await task;
+        }
+
+        async Task<WGCompanyState> Send(WGCompanyRequest request)
+        {
+            await pair.RunTicksSync(pair.SecondsToTicks(0.25f));
+            await pair.Client.WaitPost(() => client.Send(request));
+            await pair.RunTicksSync(pair.SecondsToTicks(0.75f));
+            WGCompanyState result = null;
+            await pair.Client.WaitPost(() => result = client.State);
+            return result;
+        }
+    }
+}
