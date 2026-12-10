@@ -1,6 +1,6 @@
 using System.Linq;
 using System.Numerics;
-// using Content.Server._Mono.AlertLevel; // WG-PORT(WarLevel)
+using Content.Server._Mono.AlertLevel;
 using Content.Server._WG.Encounters.Components;
 using Content.Server._WG.NpcCrew.Components;
 using Content.Server._WG.NpcCrew.Systems;
@@ -38,7 +38,7 @@ public sealed partial class WGEncounterZoneSystem : EntitySystem
     [Dependency] private WGCrewShipStatusSystem _status = default!;
     [Dependency] private MobStateSystem _mobs = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
-    // [Dependency] private WarLevelSystem _warLevel = default!; // WG-PORT(WarLevel): never at war
+    [Dependency] private WarLevelSystem _warLevel = default!;
     [Dependency] private WGCrewStealthSystem _stealth = default!;
     [Dependency] private WGCrewSparedSystem _spared = default!;
     [Dependency] private WGNpcDialogueSystem _dialogue = default!;
@@ -508,13 +508,13 @@ public sealed partial class WGEncounterZoneSystem : EntitySystem
     /// </summary>
     public bool AtWar(string first, string second)
     {
-        return Opposed(first, second, false); // WG-PORT(WarLevel): _warLevel.GetWarLevel(EntityUid.Invalid)
+        return Opposed(first, second, _warLevel.GetWarLevel(EntityUid.Invalid));
     }
 
     /// <summary>Whether only the ceasefire keeps two companies from war: they are at war once it is declared.</summary>
     public bool UnderCeasefire(string first, string second)
     {
-        return /* WG-PORT(WarLevel): !_warLevel.GetWarLevel(EntityUid.Invalid) && */ !Opposed(first, second, false) && Opposed(first, second, true);
+        return !_warLevel.GetWarLevel(EntityUid.Invalid) && !Opposed(first, second, false) && Opposed(first, second, true);
     }
 
     private bool UnderCeasefire(string company, List<string> flags)

@@ -96,7 +96,9 @@
     # WG-PORT(UnknownField): recoil: 0
     minAngle: 0
     maxAngle: 0
-    projectileSpeed: 150
+    # WOLFGATE(BoardingAction): was 150. This fork has no fast-projectile raycast, so a faster dart passes through
+    # a one-tile wall between two physics steps.
+    projectileSpeed: 60
     selectedMode: SemiAuto
     availableModes:
     - SemiAuto

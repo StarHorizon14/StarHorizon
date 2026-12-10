@@ -1,4 +1,3 @@
-// using Content.Shared._NF.Silicons.Borgs; // WG-PORT(NF DroppableBorgModule): not in StarHorizon
 using Content.Shared.Access.Components;
 using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Silicons.Borgs.Components;
@@ -40,19 +39,19 @@ public sealed partial class WGBorgIdCardSystem : EntitySystem
             return true;
         }
 
-        // WG-PORT(NF DroppableBorgModule) START: a card stowed in a tool module that isn't selected.
-        // // Startup creates the container, so a chassis the client has just received may not have it yet.
-        // if (chassis.ModuleContainer != null)
-        // {
-        //     foreach (var module in chassis.ModuleContainer.ContainedEntities)
-        //     {
-        //         if (TryComp<DroppableBorgModuleComponent>(module, out var droppable)
-        //             && _container.TryGetContainer(module, droppable.ContainerId, out var stowed)
-        //             && TryFindCard(stowed, out card))
-        //             return true;
-        //     }
-        // }
-        // WG-PORT END
+        // StarHorizon: an item module that isn't selected keeps its hands' items in its holding container.
+        // Startup creates the container, so a chassis the client has just received may not have it yet.
+        if (chassis.ModuleContainer != null)
+        {
+            foreach (var module in chassis.ModuleContainer.ContainedEntities)
+            {
+                if (TryComp<ItemBorgModuleComponent>(module, out var items)
+                    && _container.TryGetContainer(module, items.HoldingContainer, out var stowed)
+                    && TryFindCard(stowed, out card))
+                    return true;
+            }
+        }
+
 
         return _container.TryGetContainer(borg, ContainerId, out var own) && TryFindCard(own, out card);
     }
@@ -63,17 +62,15 @@ public sealed partial class WGBorgIdCardSystem : EntitySystem
         if (!TryComp<BorgChassisComponent>(borg, out var chassis) || chassis.ModuleContainer == null)
             yield break;
 
-        // WG-PORT(NF DroppableBorgModule) START: what tool modules have put away.
-        // foreach (var module in chassis.ModuleContainer.ContainedEntities)
-        // {
-        //     if (!TryComp<DroppableBorgModuleComponent>(module, out var droppable)
-        //         || !_container.TryGetContainer(module, droppable.ContainerId, out var stowed))
-        //         continue;
-        //
-        //     foreach (var item in stowed.ContainedEntities)
-        //         yield return item;
-        // }
-        // WG-PORT END
+        foreach (var module in chassis.ModuleContainer.ContainedEntities)
+        {
+            if (!TryComp<ItemBorgModuleComponent>(module, out var items)
+                || !_container.TryGetContainer(module, items.HoldingContainer, out var stowed))
+                continue;
+
+            foreach (var item in stowed.ContainedEntities)
+                yield return item;
+        }
     }
 
     private bool TryFindCard(BaseContainer container, out EntityUid card)

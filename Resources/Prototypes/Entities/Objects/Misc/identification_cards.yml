@@ -5,6 +5,7 @@
   description: A card necessary to access various areas aboard the station.
   abstract: true
   components:
+  - type: NanoChatCard # WOLFGATE(NanoChat): the card holds its NanoChat number and messages
   - type: WorldItem
   - type: Sprite
     sprite: Objects/Misc/id_cards.rsi

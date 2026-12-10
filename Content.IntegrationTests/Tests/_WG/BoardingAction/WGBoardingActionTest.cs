@@ -18,6 +18,7 @@ using Content.Server._WG.Tether;
 using Content.Server.Power.Components;
 using Content.Server.Shuttles.Components;
 using Content.Server.Shuttles.Systems;
+using Content.Shared._NF.Shipyard.Components; // WOLFGATE(Tests)
 using Content.Shared._NF.Shuttles.Events;
 using Content.Shared._WG.BoardingAction;
 using Content.Shared._WG.Tether;
@@ -163,7 +164,7 @@ public sealed class WGBoardingActionTest
         await pair.CleanReturnAsync();
     }
 
-    [TestCase("Thruster")]
+    // WOLFGATE(Tests): no "Thruster" case, StarHorizon's thrusters have no hitbox and shots pass over them
     [TestCase(ShipGun)]
     public async Task DartSinksIntoAMachineAndGoesWithIt(string machine)
     {
@@ -181,7 +182,7 @@ public sealed class WGBoardingActionTest
             theirs = MakeShip(entities, maps, map.MapId, new Vector2(30f, 0f));
             var at = new EntityCoordinates(theirs, new Vector2(0.5f, 1.5f));
             if (machine == ShipGun)
-                entities.SpawnEntity("HardpointBallisticLight", at);
+                { } // WG-PORT(Hardpoints): entities.SpawnEntity("HardpointBallisticLight", at);
 
             target = entities.SpawnEntity(machine, at);
             harpoon = entities.SpawnEntity("WGTestHackGun", new EntityCoordinates(ours, new Vector2(2.5f, 1.5f)));
@@ -189,7 +190,7 @@ public sealed class WGBoardingActionTest
 
         await server.WaitRunTicks(5);
         await server.WaitPost(() => Fire(entities, harpoon, new MapCoordinates(new Vector2(30.5f, 1.5f), map.MapId)));
-        await server.WaitRunTicks(15);
+        await server.WaitRunTicks(35); // WOLFGATE(Tests): the dart flies slower here
 
         await server.WaitAssertion(() =>
         {
@@ -232,11 +233,13 @@ public sealed class WGBoardingActionTest
             harpoon = entities.SpawnEntity("WGTestHackGun", new EntityCoordinates(ours, new Vector2(2.5f, 1.5f)));
             ourGun = entities.SpawnEntity("WGTestShipGun", new EntityCoordinates(ours, new Vector2(0.5f, 0.5f)));
             theirGun = entities.SpawnEntity("WGTestShipGun", new EntityCoordinates(theirs, new Vector2(2.5f, 0.5f)));
+            // WOLFGATE(Tests): StarHorizon reports station dampening for a grid nobody holds a deed to
+            entities.EnsureComponent<ShuttleDeedComponent>(theirs);
         });
 
         await server.WaitRunTicks(5);
         await server.WaitPost(() => Fire(entities, harpoon, new MapCoordinates(new Vector2(30.5f, 1.5f), map.MapId)));
-        await server.WaitRunTicks(15);
+        await WaitForLatch(server, harpoon); // WOLFGATE(Tests): the lockdown must not have landed yet
 
         var atThem = new MapCoordinates(new Vector2(31f, 1f), map.MapId);
         var atUs = new MapCoordinates(new Vector2(1.5f, 1.5f), map.MapId);
@@ -373,7 +376,7 @@ public sealed class WGBoardingActionTest
 
         await server.WaitRunTicks(5);
         await server.WaitPost(() => Fire(entities, harpoon, new MapCoordinates(new Vector2(30.5f, 1.5f), map.MapId)));
-        await server.WaitRunTicks(15);
+        await server.WaitRunTicks(35); // WOLFGATE(Tests): the dart flies slower here
 
         // Eased out rather than teleported, so the cable sees the same steps a flying ship would give it.
         for (var distance = 35f; distance <= 240f; distance += 5f)
@@ -429,7 +432,7 @@ public sealed class WGBoardingActionTest
             dart = entities.GetEntity(entities.GetComponent<ShipHarpoonTurretComponent>(harpoon).Harpoon!.Value);
         });
 
-        await server.WaitRunTicks(30);
+        await server.WaitRunTicks(60); // WOLFGATE(Tests): the dart flies slower here
         await server.WaitAssertion(() =>
         {
             Assert.That(!entities.EntityExists(dart) || entities.IsQueuedForDeletion(dart), Is.True, "The dart is lost on the field.");
@@ -469,7 +472,7 @@ public sealed class WGBoardingActionTest
             Fire(entities, harpoon, new MapCoordinates(new Vector2(30.5f, 1.5f), map.MapId));
         });
 
-        await server.WaitRunTicks(30);
+        await server.WaitRunTicks(60); // WOLFGATE(Tests): the dart flies slower here
         await server.WaitAssertion(() =>
             Assert.That(entities.GetComponent<WGHackHarpoonGunComponent>(harpoon).Target, Is.EqualTo(theirs),
                 "The firing ship's own shield lets its dart out."));
@@ -513,7 +516,7 @@ public sealed class WGBoardingActionTest
             Fire(entities, harpoon, new MapCoordinates(new Vector2(30.5f, 1.5f), map.MapId));
         });
 
-        await server.WaitRunTicks(30);
+        await server.WaitRunTicks(60); // WOLFGATE(Tests): the dart flies slower here
         await server.WaitAssertion(() =>
             Assert.That(entities.GetComponent<WGHackHarpoonGunComponent>(harpoon).Target, Is.EqualTo(theirs),
                 "A shield that is off stops nothing."));
@@ -545,7 +548,7 @@ public sealed class WGBoardingActionTest
 
         await server.WaitRunTicks(5);
         await server.WaitPost(() => Fire(entities, harpoon, new MapCoordinates(new Vector2(30.5f, 1.5f), map.MapId)));
-        await server.WaitRunTicks(20);
+        await server.WaitRunTicks(45); // WOLFGATE(Tests): the dart flies slower here
         await server.WaitAssertion(() =>
         {
             Assert.That(entities.GetComponent<WGHackHarpoonGunComponent>(harpoon).Cable, Is.Null, "The cable comes straight off.");
@@ -608,6 +611,8 @@ public sealed class WGBoardingActionTest
     }
 #endif
 
+// WG-PORT(FtlGroup): a jump undocks everything in StarHorizon, so there is no docked group to hold
+#if WG_PORT_FTLGROUP
     [Test]
     public async Task HeldShipHoldsItsDockedGroup()
     {
@@ -655,6 +660,7 @@ public sealed class WGBoardingActionTest
 
         await pair.CleanReturnAsync();
     }
+#endif
 
     [TestCase(true)]
     [TestCase(false)]
@@ -685,7 +691,7 @@ public sealed class WGBoardingActionTest
 
         await server.WaitRunTicks(5);
         await server.WaitPost(() => Fire(entities, harpoon, new MapCoordinates(new Vector2(30.5f, 1.5f), map.MapId)));
-        await server.WaitRunTicks(15);
+        await server.WaitRunTicks(35); // WOLFGATE(Tests): the dart flies slower here
 
         if (!dockedFirst)
         {
@@ -738,7 +744,7 @@ public sealed class WGBoardingActionTest
             Assert.That(Refused(entities, carrierGun, atThem), Is.False, "Nothing locks the carrier's guns yet."));
 
         await server.WaitPost(() => Fire(entities, harpoon, new MapCoordinates(new Vector2(30.5f, 1.5f), map.MapId)));
-        await server.WaitRunTicks(15);
+        await server.WaitRunTicks(35); // WOLFGATE(Tests): the dart flies slower here
 
         await server.WaitAssertion(() =>
         {
@@ -795,7 +801,7 @@ public sealed class WGBoardingActionTest
 
         await server.WaitRunTicks(5);
         await server.WaitPost(() => Fire(entities, harpoon, new MapCoordinates(new Vector2(30.5f, 1.5f), map.MapId)));
-        await server.WaitRunTicks(15);
+        await server.WaitRunTicks(35); // WOLFGATE(Tests): the dart flies slower here
 
         await server.WaitAssertion(() =>
         {
@@ -847,7 +853,7 @@ public sealed class WGBoardingActionTest
 
         await server.WaitRunTicks(5);
         await server.WaitPost(() => Fire(entities, harpoon, new MapCoordinates(new Vector2(30.5f, 1.5f), map.MapId)));
-        await server.WaitRunTicks(15);
+        await server.WaitRunTicks(35); // WOLFGATE(Tests): the dart flies slower here
 
         var transform = entities.System<SharedTransformSystem>();
         var atUs = new MapCoordinates(new Vector2(1.5f, 1.5f), map.MapId);
@@ -907,11 +913,13 @@ public sealed class WGBoardingActionTest
             harpoon = entities.SpawnEntity("WGTestHackGun", new EntityCoordinates(ours, new Vector2(2.5f, 1.5f)));
             theirGun = entities.SpawnEntity("WGTestLoadedShipGun", new EntityCoordinates(theirs, new Vector2(2.5f, 0.5f)));
             pilot = entities.SpawnEntity(null, new EntityCoordinates(theirs, new Vector2(1.5f, 0.5f)));
+            // WOLFGATE(Tests): StarHorizon only fires a ship gun that a gunnery server controls
+            entities.GetComponent<FireControllableComponent>(theirGun).ControllingServer = pilot;
         });
 
         await server.WaitRunTicks(5);
         await server.WaitPost(() => Fire(entities, harpoon, new MapCoordinates(new Vector2(30.5f, 1.5f), map.MapId)));
-        await server.WaitRunTicks(15);
+        await WaitForLatch(server, harpoon); // WOLFGATE(Tests): the lockdown must not have landed yet
 
         var ahead = new MapCoordinates(new Vector2(1.5f, 17f), map.MapId);
         void Drive()
@@ -923,7 +931,7 @@ public sealed class WGBoardingActionTest
         {
             entities.System<SharedPhysicsSystem>().SetLinearVelocity(ours, Vector2.Zero);
             entities.System<SharedPhysicsSystem>().SetLinearVelocity(theirs, Vector2.Zero);
-            entities.RemoveComponent<AutoShootGunComponent>(theirGun);
+            DeleteTestBullets(entities); // WOLFGATE(Tests): StarHorizon fires single shots, so count what flies
         }
 
         await server.WaitAssertion(() =>
@@ -933,7 +941,7 @@ public sealed class WGBoardingActionTest
         await server.WaitRunTicks(4);
         await server.WaitAssertion(() =>
         {
-            Assert.That(entities.HasComponent<AutoShootGunComponent>(theirGun), Is.True, "The NPC must be firing for this to prove anything.");
+            Assert.That(CountTestBullets(entities), Is.GreaterThan(0), "The NPC must be firing for this to prove anything.");
             entities.System<ShipTargetingSystem>().Stop(pilot);
         });
 
@@ -952,10 +960,48 @@ public sealed class WGBoardingActionTest
         await server.WaitRunTicks(6);
         await server.WaitAssertion(() =>
         {
-            Assert.That(entities.HasComponent<AutoShootGunComponent>(theirGun), Is.False, "A locked-out NPC keeps firing.");
+            Assert.That(CountTestBullets(entities), Is.Zero, "A locked-out NPC keeps firing.");
         });
 
         await pair.CleanReturnAsync();
+    }
+
+    /// <summary>WOLFGATE(Tests): the rounds the loaded test gun has in flight.</summary>
+    private static List<EntityUid> TestBullets(IEntityManager entities)
+    {
+        var bullets = new List<EntityUid>();
+        var query = entities.EntityQueryEnumerator<MetaDataComponent>();
+        while (query.MoveNext(out var uid, out var meta))
+        {
+            if (meta.EntityPrototype?.ID == "WGTestSlowBullet" && !entities.IsQueuedForDeletion(uid))
+                bullets.Add(uid);
+        }
+
+        return bullets;
+    }
+
+    private static int CountTestBullets(IEntityManager entities) => TestBullets(entities).Count;
+
+    private static void DeleteTestBullets(IEntityManager entities)
+    {
+        foreach (var bullet in TestBullets(entities))
+        {
+            entities.DeleteEntity(bullet);
+        }
+    }
+
+    /// <summary>WOLFGATE(Tests): runs ticks until the dart has latched.</summary>
+    private static async Task WaitForLatch(RobustIntegrationTest.ServerIntegrationInstance server, EntityUid harpoon)
+    {
+        for (var i = 0; i < 60; i++)
+        {
+            var latched = false;
+            await server.WaitPost(() => latched = server.EntMan.GetComponent<WGHackHarpoonGunComponent>(harpoon).Target != null);
+            if (latched)
+                return;
+
+            await server.WaitRunTicks(1);
+        }
     }
 
     /// <summary>How many arc effects are running on an engine.</summary>

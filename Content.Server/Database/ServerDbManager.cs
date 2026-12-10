@@ -27,7 +27,7 @@ using MSLogLevel = Microsoft.Extensions.Logging.LogLevel;
 
 namespace Content.Server.Database
 {
-    public interface IServerDbManager
+    public partial interface IServerDbManager // WOLFGATE(NanoChat): partial
     {
         void Init();
 

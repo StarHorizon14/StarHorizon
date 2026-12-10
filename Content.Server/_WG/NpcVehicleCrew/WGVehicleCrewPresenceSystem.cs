@@ -1,10 +1,11 @@
+using Content.Shared.Parallax.Biomes;
 using Robust.Server.Player;
 
 namespace Content.Server._WG.NpcVehicleCrew;
 
 /// <summary>
-/// StarHorizon: stands in for Wolfgate's Dormancy, which is not ported. A crewed vehicle drives and fights only while a
-/// player is near it on its map; otherwise it parks where it is, so no crew drives round unseen.
+/// StarHorizon: stands in for Wolfgate's Dormancy, which is not ported. As there, only planet ground sleeps: a crewed
+/// vehicle on a planet drives and fights only while a player is near it, and one anywhere else always runs.
 /// </summary>
 public sealed class WGVehicleCrewPresenceSystem : EntitySystem
 {
@@ -17,8 +18,8 @@ public sealed class WGVehicleCrewPresenceSystem : EntitySystem
     public bool IsActive(EntityUid uid)
     {
         var xform = Transform(uid);
-        if (xform.MapUid is not { } map)
-            return false;
+        if (xform.MapUid is not { } map || !HasComp<BiomeComponent>(map))
+            return true;
 
         var position = _transform.GetWorldPosition(xform);
         foreach (var session in _player.Sessions)

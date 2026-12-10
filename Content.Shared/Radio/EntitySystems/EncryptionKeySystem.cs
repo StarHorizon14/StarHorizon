@@ -175,6 +175,12 @@ public sealed partial class EncryptionKeySystem : EntitySystem
         if (!args.IsInDetailsRange)
             return;
 
+        // WOLFGATE(Cyborgs) START: a cyborg's keys stay unseen behind its lock and closed panel
+        if (!component.ExamineWhileLocked && (!component.KeysUnlocked
+                || TryComp<Content.Shared.Wires.WiresPanelComponent>(uid, out var panel) && !panel.Open))
+            return;
+        // WOLFGATE END
+
         if (component.KeyContainer.ContainedEntities.Count == 0)
         {
             args.PushMarkup(Loc.GetString("encryption-keys-no-keys"));

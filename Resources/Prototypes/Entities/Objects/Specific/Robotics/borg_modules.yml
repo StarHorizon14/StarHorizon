@@ -522,6 +522,33 @@
     - item: WelderIndustrial
     - item: Multitool
     - item: MaintenanceJack # Frontier
+    # WOLFGATE(Cyborgs) START: gripper hands for cells, tanks, fuel, flatpacks and materials, and one holding an ID card
+    - item: PowerCellSmallPrinted
+      forceRemovable: true # StarHorizon: only such a hand takes things back after it is emptied
+      hand:
+        emptyRepresentative: PowerCellSmallPrinted
+        whitelist:
+          components:
+          - PowerCell
+          - GasTank
+          - AmeFuelContainer
+          - Flatpack
+          - ReagentTank # jerry cans
+    - item: SheetSteel1
+      forceRemovable: true # StarHorizon: only such a hand takes things back after it is emptied
+      hand:
+        emptyRepresentative: SheetSteel1
+        whitelist:
+          components:
+          - Stack
+    - item: WGBorgIdCard # buys a ship and unlocks its consoles
+      forceRemovable: true # StarHorizon: only such a hand takes things back after it is emptied
+      hand:
+        emptyRepresentative: WGBorgIdCard
+        whitelist:
+          components:
+          - IdCard
+    # WOLFGATE END
   - type: BorgModuleIcon
     icon: { sprite: Interface/Actions/actions_borg.rsi, state: tool-module }
 

@@ -1,6 +1,6 @@
 using System.Linq;
 using System.Numerics;
-// using Content.Server._Mono.AlertLevel; // WG-PORT(WarLevel)
+using Content.Server._Mono.AlertLevel;
 // using Content.Server._WG.Lattice; // WG-PORT(Lattice)
 using Content.Server._NF.GameTicking.Events;
 using Content.Server.GameTicking;
@@ -41,7 +41,7 @@ public sealed partial class WGEncounterSchedulerSystem : EntitySystem
     [Dependency] private WGEncounterSystem _encounters = default!;
     [Dependency] private MobStateSystem _mobs = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
-    // [Dependency] private WarLevelSystem _warLevel = default!; // WG-PORT(WarLevel): never at war
+    [Dependency] private WarLevelSystem _warLevel = default!;
 
     /// <summary>Space that has to be free of other grids around an open-space origin.</summary>
     private const float Clearance = 600f;
@@ -320,7 +320,7 @@ public sealed partial class WGEncounterSchedulerSystem : EntitySystem
         var players = _playerManager.PlayerCount;
         var preset = Preset;
         var room = Budget() - _encounters.ActiveCost();
-        var atWar = false; // WG-PORT(WarLevel): _warLevel.GetWarLevel(EntityUid.Invalid);
+        var atWar = _warLevel.GetWarLevel(EntityUid.Invalid);
         var candidates = new List<(WGEncounterPrototype Prototype, float Weight)>();
         var total = 0f;
         foreach (var prototype in _prototypes.EnumeratePrototypes<WGEncounterPrototype>())

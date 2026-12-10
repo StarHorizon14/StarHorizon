@@ -4,11 +4,13 @@
   name: Open PDA
   description: Use the PDA built into your chassis.
   components:
+  # StarHorizon: this engine keeps the icon and checks on the Action component.
+  - type: Action
+    checkCanInteract: false
+    itemIconStyle: NoItem
+    icon:
+      sprite: Objects/Devices/pda.rsi
+      state: pda
+    useDelay: 0.5
   - type: InstantAction
-    # WG-PORT(UnknownField): checkCanInteract: false
-    # WG-PORT(UnknownField): itemIconStyle: NoItem
-    # WG-PORT(UnknownField): icon:
-      # sprite: Objects/Devices/pda.rsi
-      # state: pda
     event: !type:ToggleIntrinsicUIEvent { key: enum.PdaUiKey.Key }
-    # WG-PORT(UnknownField): useDelay: 0.5

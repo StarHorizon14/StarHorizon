@@ -1,10 +1,7 @@
-// WG-PORT(BatteryDrinker): StarHorizon has no GetDrinkerBatteryEvent. Define WG_PORT_BATTERYDRINKER once it is ported.
-#if WG_PORT_BATTERYDRINKER
 #nullable enable
-using Content.Server.Power.Components; // WG-PORT(Cyborgs): BatteryDrinker lives in vanilla power in StarHorizon
+using Content.Server.Power; // WG-PORT(Cyborgs): BatteryDrinker lives in vanilla power in StarHorizon
 using Content.Server._WG.Cyborgs;
 using Content.Shared._NF.Bank.Components;
-using Content.Server._WG.Cyborgs; // WG-PORT(Cyborgs): the borg power system lives here in StarHorizon
 using Robust.Shared.Containers;
 using Robust.Shared.GameObjects;
 
@@ -35,6 +32,7 @@ public sealed class BorgPowerTest
             Assert.That(entMan.HasComponent<BatteryDrinkerComponent>(borg), "The cyborg cannot drain batteries.");
             Assert.That(entMan.HasComponent<BankAccountComponent>(borg), "The cyborg has no bank account.");
 
+            WGBorgTestCells.EmptyCellSlot(entMan, borg); // WOLFGATE(Tests): StarHorizon's chassis come with a cell
             var ev = new GetDrinkerBatteryEvent();
             entMan.EventBus.RaiseLocalEvent(borg, ref ev);
             Assert.That(ev.Battery, Is.Null, "A cyborg with no cell answered with a battery.");
@@ -51,4 +49,3 @@ public sealed class BorgPowerTest
         await pair.CleanReturnAsync();
     }
 }
-#endif

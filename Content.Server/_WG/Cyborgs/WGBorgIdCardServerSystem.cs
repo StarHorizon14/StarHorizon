@@ -4,9 +4,6 @@ using Content.Server._WG.Traders;
 using Content.Server.Silicons.Borgs;
 using Content.Server.StationRecords;
 using Content.Server.StationRecords.Systems;
-using Content.Shared._NF.Interaction.Components;
-using Content.Shared._NF.Interaction.Systems;
-// using Content.Shared._NF.Silicons.Borgs; // WG-PORT(NF DroppableBorgModule)
 using Content.Shared._WG.Cyborgs;
 using Content.Shared.Access.Systems;
 using Content.Shared.Hands;
@@ -32,9 +29,9 @@ public sealed partial class WGBorgIdCardServerSystem : EntitySystem
     /// <summary>The card a crew cyborg is issued.</summary>
     private static readonly EntProtoId IssuedCard = "WGBorgIdCard";
 
+    [Dependency] private BorgSystem _borg = default!;
     [Dependency] private IPrototypeManager _proto = default!;
     [Dependency] private SharedAccessSystem _access = default!;
-    [Dependency] private HandPlaceholderSystem _placeholder = default!;
     [Dependency] private IdCardOwnerSystem _idOwner = default!;
     [Dependency] private SectorServiceSystem _sectorService = default!;
     [Dependency] private SharedContainerSystem _container = default!;
@@ -52,7 +49,7 @@ public sealed partial class WGBorgIdCardServerSystem : EntitySystem
         // Before the company marks the spawned member's card.
         SubscribeLocalEvent<PlayerSpawnCompleteEvent>(OnSpawnComplete /* WG-PORT(Companies): , before: new[] { typeof(WGCompanySystem) } */);
         // Before the borg system selects the module and puts its items in hand.
-        // SubscribeLocalEvent<DroppableBorgModuleComponent, BorgModuleInstalledEvent>(OnModuleInstalled, before: new[] { typeof(BorgSystem) }); // WG-PORT(NF DroppableBorgModule)
+        SubscribeLocalEvent<ItemBorgModuleComponent, BorgModuleInstalledEvent>(OnModuleInstalled, before: new[] { typeof(BorgSystem) });
     }
 
     private void OnPlayerAttached(Entity<BorgChassisComponent> ent, ref PlayerAttachedEvent args)
@@ -85,29 +82,14 @@ public sealed partial class WGBorgIdCardServerSystem : EntitySystem
         _idOwner.Stamp(card.Value, args.Mob);
     }
 
-    // WG-PORT(NF DroppableBorgModule) START
-    // /// <summary>A tool module carries the card the chassis was already issued, in place of its own blank one.</summary>
-    // private void OnModuleInstalled(Entity<DroppableBorgModuleComponent> ent, ref BorgModuleInstalledEvent args)
-    // {
-    //     if (!_container.TryGetContainer(args.ChassisEnt, WGBorgIdCardSystem.ContainerId, out var own) || own.ContainedEntities.Count == 0
-    //         || !_container.TryGetContainer(ent, ent.Comp.ContainerId, out var stowed))
-    //         return;
-    //
-    //     var issued = own.ContainedEntities[0];
-    //     foreach (var blank in stowed.ContainedEntities)
-    //     {
-    //         if (!HasComp<WGBorgIdCardComponent>(blank) || !TryComp<HandPlaceholderRemoveableComponent>(blank, out var removeable))
-    //             continue;
-    //
-    //         _placeholder.SetPlaceholder(issued, removeable.Placeholder);
-    //         _placeholder.SetEnabled(issued, false);
-    //         _container.Insert(issued, stowed, force: true);
-    //         // Deleted now: selecting the module hands out one stowed item per hand.
-    //         Del(blank);
-    //         return;
-    //     }
-    // }
-    // WG-PORT END
+    /// <summary>A tool module carries the card the chassis was already issued, in place of a blank one of its own.</summary>
+    private void OnModuleInstalled(Entity<ItemBorgModuleComponent> ent, ref BorgModuleInstalledEvent args)
+    {
+        if (!_container.TryGetContainer(args.ChassisEnt, WGBorgIdCardSystem.ContainerId, out var own) || own.ContainedEntities.Count == 0)
+            return;
+
+        _borg.WgStockModule(ent, args.ChassisEnt, IssuedCard, own.ContainedEntities[0]);
+    }
 
     // Covers a tool module fitted after the player took the chassis.
     private void OnCardEquipped(Entity<WGBorgIdCardComponent> ent, ref GotEquippedHandEvent args)

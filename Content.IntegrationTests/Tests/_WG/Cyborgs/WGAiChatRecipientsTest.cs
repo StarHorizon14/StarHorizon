@@ -130,7 +130,12 @@ public sealed class WGAiChatRecipientsTest
         EntityUid? brain = default; // WG-PORT(Tests): v268 TryGetHeld gives a nullable uid
         await server.WaitPost(() =>
         {
-            core = entMan.SpawnEntity("PlayerStationAiTSFMC", coords);
+            // WOLFGATE(Tests) START: no TSFMC AI core in StarHorizon, so an empty core gets a brain with a ghost role
+            core = entMan.SpawnEntity("PlayerStationAiEmpty", coords);
+            Assert.That(entMan.TrySpawnInContainer("StationAiBrain", core, "station_ai_mind_slot", out var spawned));
+            entMan.EnsureComponent<Content.Server.Ghost.Roles.Components.GhostRoleComponent>(spawned!.Value);
+            entMan.EnsureComponent<Content.Server.Ghost.Roles.Components.GhostTakeoverAvailableComponent>(spawned.Value);
+            // WOLFGATE END
             Assert.That(entMan.System<SharedStationAiSystem>().TryGetHeld(new Entity<StationAiCoreComponent?>(core, null), out brain));
         });
         await pair.RunTicksSync(5);

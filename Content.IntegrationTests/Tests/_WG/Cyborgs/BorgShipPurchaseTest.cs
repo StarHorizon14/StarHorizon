@@ -41,7 +41,7 @@ public sealed class BorgShipPurchaseTest
     private const string Tool = "BorgModuleTool";
     private const string Card = "WGBorgIdCard";
     private const string Console = "ComputerShipyard";
-    private const string Vessel = "Guppy";
+    private const string Vessel = "Pioneer"; // WOLFGATE(Tests): StarHorizon has no Guppy
     private const string Dealer = "WGTraderShipyard";
     private const string Table = "Table";
 
@@ -134,15 +134,16 @@ public sealed class BorgShipPurchaseTest
             Assert.That(itemSlots.TryEject(console, ShipyardConsoleComponent.TargetIdCardSlotId, null, out _),
                 "The console kept the card.");
 
-            // An emptied gripper hand holds a placeholder, and clicking an item with it picks the item up.
-            var interaction = entMan.System<SharedInteractionSystem>();
-            var coords = entMan.GetComponent<TransformComponent>(card).Coordinates;
-            foreach (var placeholder in hands.EnumerateHeld(borg).Where(entMan.HasComponent<HandPlaceholderComponent>).ToArray())
+            // WOLFGATE(Tests): this fork's emptied gripper is a free hand with a whitelist, not a placeholder item
+            foreach (var hand in hands.EnumerateHands(borg).ToArray())
             {
-                interaction.RangedInteractDoBefore(borg, placeholder, card, coords, canReach: true);
+                if (hands.TryPickup(borg, card, hand))
+                    break;
             }
 
-            Assert.That(hands.IsHolding(borg, card), "The cyborg could not take its deeded card back.");
+            Assert.That(hands.IsHolding(borg, card), "The cyborg could not take its deeded card back. Hands: " +
+                string.Join("; ", hands.EnumerateHands(borg).Select(h => $"{h}={(hands.TryGetHeldItem(borg, h, out var x) ? Proto(x.Value) : "-")} can={hands.CanPickupToHand(borg, card, h)}")) +
+                $" | card in {(containers.TryGetContainingContainer((card, null, null), out var c) ? $"{Proto(c.Owner)}/{c.ID}" : "world")}");
         });
 
         // A client still attached to a cyborg throws while the pair's cleanup deletes it.

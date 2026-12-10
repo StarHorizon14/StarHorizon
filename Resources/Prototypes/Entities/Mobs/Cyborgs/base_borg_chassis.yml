@@ -79,6 +79,12 @@
       # Only used for NT borgs that can switch type, defined here to avoid copy-pasting the rest of this component.
       enum.BorgSwitchableTypeUiKey.SelectBorgType:
         type: BorgSelectTypeUserInterface
+      # WOLFGATE(Cyborgs) START: the built-in PDA's window and ringtone picker
+      enum.PdaUiKey.Key:
+        type: PdaBoundUserInterface
+      enum.RingerUiKey.Key:
+        type: RingerBoundUserInterface
+      # WOLFGATE END
   - type: ActivatableUI
     key: enum.BorgUiKey.Key
   - type: SiliconLawBound
@@ -137,9 +143,59 @@
       borg_id_chip: !type:ContainerSlot # DeltaV - borg id chips
       borg_module: !type:Container { }
       part-container: !type:Container
+      program-container: !type:Container # WOLFGATE(Cyborgs): the built-in PDA's installed apps
   - type: PowerCellSlot
     cellSlotId: cell_slot
     fitsInCharger: true
+  # WOLFGATE(Cyborgs) START: recharge from APCs and loose cells, and a bank account for ATMs and pay
+  - type: BatteryDrinker
+    drinkSpeed: 2
+  - type: BankAccount
+  # WOLFGATE END
+  # WOLFGATE(Cyborgs) START: buckle into seats, carry patients, and climb onto tables
+  - type: Buckle
+  - type: Strap
+    position: Stand
+    buckleOffset: "0, 0.25"
+    buckleOnInteractHand: false
+    maintainSpriteLayers: true
+  - type: Climbing
+  # WOLFGATE END
+  # WOLFGATE(Cyborgs) START: a built-in PDA, opened from an action
+  # Its slots stay locked: the apps read the cyborg's issued ID card wherever it carries it.
+  # WG-PORT(Minigames): - type: WGGameHubInstaller
+  # WG-PORT(PdaStorage): - type: PdaAppStoreInstaller
+  - type: Pda
+    idSlot:
+      locked: true
+    penSlot:
+      locked: true
+    paiSlot:
+      locked: true
+    bookSlot:
+      locked: true
+  - type: WGBorgPda
+  - type: Ringer
+  - type: CartridgeLoader
+    uiKey: enum.PdaUiKey.Key
+    preinstalled:
+    - CrewManifestCartridge
+    - NotekeeperCartridge
+    - NewsReaderCartridge
+    - BountyContractsCartridge
+    - AstroNavCartridge
+    cartridgeSlot:
+      locked: true
+      priority: -1
+      name: device-pda-slot-component-slot-name-cartridge
+      whitelist:
+        components:
+        - Cartridge
+  - type: IntrinsicUI
+    uis:
+      enum.PdaUiKey.Key:
+        toggleAction: WGActionBorgOpenPda
+  # WOLFGATE END
   - type: ItemToggle
     onActivate: false # You should not be able to turn off a borg temporarily.
     activated: false # gets activated when a mind is added

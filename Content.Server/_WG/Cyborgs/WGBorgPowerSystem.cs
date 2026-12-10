@@ -1,5 +1,4 @@
 using Content.Server.PowerCell;
-// using Content.Shared._WG.Silicons; // WG-PORT(BatteryDrinker)
 using Content.Shared.Examine;
 using Content.Shared.Silicons.Borgs.Components;
 
@@ -16,20 +15,18 @@ public sealed partial class WGBorgPowerSystem : EntitySystem
     {
         base.Initialize();
 
-        // SubscribeLocalEvent<BorgChassisComponent, GetDrinkerBatteryEvent>(OnGetDrinkerBattery); // WG-PORT(BatteryDrinker): Einstein Engines' battery drinking
+        SubscribeLocalEvent<BorgChassisComponent, GetDrinkerBatteryEvent>(OnGetDrinkerBattery);
         SubscribeLocalEvent<BorgChassisComponent, ExaminedEvent>(OnExamined);
     }
 
-    // WG-PORT(BatteryDrinker) START
-    // private void OnGetDrinkerBattery(Entity<BorgChassisComponent> ent, ref GetDrinkerBatteryEvent args)
-    // {
-    //     if (args.Battery != null)
-    //         return;
-    //
-    //     if (_powerCell.TryGetBatteryFromSlot(ent.Owner, out var cell, out var battery))
-    //         args.Battery = (cell.Value, battery);
-    // }
-    // WG-PORT END
+    private void OnGetDrinkerBattery(Entity<BorgChassisComponent> ent, ref GetDrinkerBatteryEvent args)
+    {
+        if (args.Battery != null)
+            return;
+
+        if (_powerCell.TryGetBatteryFromSlot(ent.Owner, out var cell, out var battery))
+            args.Battery = (cell.Value, battery);
+    }
 
     private void OnExamined(Entity<BorgChassisComponent> ent, ref ExaminedEvent args)
     {

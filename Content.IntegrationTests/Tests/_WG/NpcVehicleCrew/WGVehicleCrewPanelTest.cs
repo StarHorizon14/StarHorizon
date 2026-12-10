@@ -27,6 +27,9 @@ public sealed class WGVehicleCrewPanelTest
         var entMan = server.EntMan;
         var crews = server.System<WGVehicleCrewSystem>();
         var map = await pair.CreateTestMap();
+        // WOLFGATE(Tests): the test interior has no weapons seat, and this fork's pool fails on the warning that says so
+        var failureLevel = pair.ServerLogHandler.FailureLevel;
+        pair.ServerLogHandler.FailureLevel = Robust.Shared.Log.LogLevel.Error;
         await server.WaitPost(() =>
         {
             var maps = server.System<SharedMapSystem>();
@@ -102,6 +105,7 @@ public sealed class WGVehicleCrewPanelTest
             panel.Received -= Record;
         }
 
+        pair.ServerLogHandler.FailureLevel = failureLevel;
         await pair.CleanReturnAsync();
     }
 

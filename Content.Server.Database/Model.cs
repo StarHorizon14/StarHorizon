@@ -47,9 +47,22 @@ namespace Content.Server.Database
         public DbSet<BanTemplate> BanTemplate { get; set; } = null!;
         public DbSet<IPIntelCache> IPIntelCache { get; set; } = null!;
         public DbSet<HorizonAdminLoadout> HorizonAdminLoadout { get; set; } = null!;
+        public DbSet<WolfgateNanoChatNumber> WolfgateNanoChatNumber { get; set; } = null!; // WOLFGATE(NanoChat): each character's number
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
+            // WOLFGATE(NanoChat) START: a number belongs to one character, gone with it
+            modelBuilder.Entity<WolfgateNanoChatNumber>()
+                .HasOne(n => n.Profile)
+                .WithMany()
+                .HasForeignKey(n => n.ProfileId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            modelBuilder.Entity<WolfgateNanoChatNumber>()
+                .HasIndex(n => n.Number)
+                .IsUnique();
+            // WOLFGATE END
+
             modelBuilder.Entity<Preference>()
                 .HasIndex(p => p.UserId)
                 .IsUnique();
@@ -400,6 +413,18 @@ namespace Content.Server.Database
         public List<string> ConstructionFavorites { get; set; } = new();
         public List<Profile> Profiles { get; } = new();
     }
+
+    // WOLFGATE(NanoChat) START: the NanoChat number a character keeps from round to round
+    /// <summary>A character's NanoChat number.</summary>
+    public class WolfgateNanoChatNumber
+    {
+        [Key, DatabaseGenerated(DatabaseGeneratedOption.None)]
+        public int ProfileId { get; set; }
+        public Profile Profile { get; set; } = null!;
+
+        public int Number { get; set; }
+    }
+    // WOLFGATE END
 
     public class Profile
     {

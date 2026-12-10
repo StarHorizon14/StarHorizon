@@ -1,9 +1,9 @@
 # StarHorizon: a test AI ship built from a StarHorizon hull, to check the NPC crew and encounter port end to end.
 # Spawn it as an admin with: wg_encounter spawn WGEncounterTestDabber
 #
-# The hull is AnCo's Dabber: a helm, a gunnery console and one fire-controlled turret, so the planner posts a pilot at
-# the helm and a gunner at the gunnery console with no crew markers on the map. It has no docking port, so it cannot
-# hunt (hunting docks with the target); it wanders instead and fights what comes into range.
+# The hull is AnCo's Dabber: a helm, a gunnery console, one fire-controlled turret and three docking ports, so the
+# planner posts a pilot at the helm and a gunner at the gunnery console with no crew markers on the map. This encounter
+# only wanders and fights what comes into range; WGEncounterTestBoarder below hunts and boards.
 
 - type: vessel
   id: WGTestDabber
@@ -90,4 +90,32 @@
     wanderPause: 30
     warnRange: 1000
     attackRange: 600
+    distress: false
+
+# The same hull with a full crew, hunting: it flies at the nearest ship with a player on it, fires, docks at one of its
+# three ports and sends its guards aboard. Spawn it with: wg_encounter spawn WGEncounterTestBoarder
+- type: wgEncounter
+  id: WGEncounterTestBoarder
+  name: wg-encounter-name-test-boarder
+  start: Manual
+  category: Traffic
+  hidden: true
+  duration: 3600
+  leash: 3000
+  ships:
+  - key: boarder
+    vessel: WGTestDabber
+    navigation: WGCrewNavigationHunter
+    profile: WGCrewProfileTest
+    faction: NFPirate
+    side: pirates
+    # No roles list: it would keep only the roles it names, and drop the captain and guards.
+    captain: true
+    engineer: true
+    deckhands: 1
+    guards: 2
+    hunt: true
+    evades: false
+    warnRange: 800
+    attackRange: 500
     distress: false

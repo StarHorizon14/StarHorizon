@@ -29,6 +29,7 @@ namespace Content.Client._Horizon.Sponsors.UI
         public override void Initialize()
         {
             base.Initialize();
+            _sawmill = Logger.GetSawmill("sponsor.shop");
             SubscribeNetworkEvent<SponsorCheckResponseEvent>(OnSponsorReceived);
             SubscribeNetworkEvent<SponsorBuyItemResponseEvent>(OnSponsorBuyItemReceived);
             _disconnectInfoManager.LastNetDisconnectedArgsChanged += OnReconnect;
@@ -156,7 +157,7 @@ namespace Content.Client._Horizon.Sponsors.UI
             }
             catch (Exception ex)
             {
-                _sawmill.Error("SponsorShop", $"Error during re-subscription: {ex}");
+                _sawmill.Info($"Could not re-subscribe: {ex}");
             }
 
             CheckSponsorStatus();

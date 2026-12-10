@@ -425,6 +425,10 @@ public sealed partial class FireControlSystem : EntitySystem
                     if (TryComp<FireControlRotateComponent>(localWeapon, out var rotateEnabled))
                     if (diff.LengthSquared() > 0.01f)
                     {
+                        // WOLFGATE(ShipCombat): a gun with a turn rate turns toward the target and holds fire until laid on it.
+                        if (!_wgTraverse.TryLay(localWeapon, targetCoords, diff))
+                            continue;
+
                         // Only rotate the gun if it has line of sight to the target
                         if (HasLineOfSight(localWeapon, currentMapCoords.Position, destinationMapCoords.Position, currentMapCoords.MapId))
                         {
@@ -539,6 +543,10 @@ public sealed partial class FireControlSystem : EntitySystem
         if (!CanFireInDirection(weapon, weaponPos, direction, targetPos, weaponXform.MapID))
             return false;
 
+        // WOLFGATE(ShipCombat): a gun with a turn rate turns toward the target and holds fire until laid on it.
+        if (HasComp<FireControlRotateComponent>(weapon) && !_wgTraverse.TryLay(weapon, coords, direction))
+            return false;
+
         // Set the cooldown for next firing
         comp.NextFire = _timing.CurTime + TimeSpan.FromSeconds(comp.FireCooldown);
 
@@ -546,7 +554,7 @@ public sealed partial class FireControlSystem : EntitySystem
         if (TryComp<GunComponent>(weapon, out var gun))
         {
             TrackCrewWeaponFire(weapon, user); // WOLFGATE(NpcCrew): distinguish NPC bursts from later manual fire.
-            _gun.AttemptShoot(weapon, user, gun, coords);
+            _gun.AttemptShoot(user, weapon, gun, coords); // WOLFGATE(NpcCrew): the shooter goes first, then the gun
             return true;
         }
 

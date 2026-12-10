@@ -2,6 +2,7 @@
 // All rights reserved. Relicensed under AGPL with permission
 
 using Content.Shared._Mono.FireControl;
+using Content.Shared._WG.ShipCombat; // WOLFGATE(ShipCombat)
 using JetBrains.Annotations;
 using Robust.Client.UserInterface;
 using Robust.Shared.Map;
@@ -88,6 +89,21 @@ public sealed class FireControlConsoleBoundUserInterface : BoundUserInterface
     {
         // Send an empty weapon list to indicate this is just a cursor update, not a firing action
         SendMessage(new FireControlConsoleFireMessage(new List<NetEntity>(), coordinates));
+
+        // WOLFGATE(ShipCombat) START: selected guns with a turn rate follow the cursor before firing.
+        if (_window == null)
+            return;
+
+        var selected = new List<NetEntity>();
+        foreach (var (weapon, button) in _window.WeaponsList)
+        {
+            if (button.Pressed)
+                selected.Add(weapon);
+        }
+
+        if (selected.Count > 0)
+            SendMessage(new WGTurretAimMessage(selected, coordinates));
+        // WOLFGATE END
     }
 
     protected override void UpdateState(BoundUserInterfaceState state)

@@ -1,3 +1,5 @@
+using System.Diagnostics.CodeAnalysis;
+using Content.Server._WG.Cyborgs; // WOLFGATE(Cyborgs)
 using Content.Server.Power.Components;
 using Content.Shared.Containers.ItemSlots;
 using Content.Shared.DoAfter;
@@ -38,7 +40,7 @@ public sealed class BatteryDrinkerSystem : EntitySystem
         if (!args.CanAccess || !args.CanInteract
             || !TryComp<BatteryDrinkerComponent>(args.User, out var drinkerComp)
             || !TestDrinkableBattery(uid, drinkerComp)
-            || !_silicon.TryGetSiliconBattery(args.User, out var _))
+            || !TryGetDrinkerBattery(args.User, out _)) // WOLFGATE(Cyborgs): cyborgs aren't silicons but can drink
             return;
 
         AlternativeVerb verb = new()
@@ -50,6 +52,30 @@ public sealed class BatteryDrinkerSystem : EntitySystem
 
         args.Verbs.Add(verb);
     }
+
+    // WOLFGATE(Cyborgs) START: the drinker's own system may name its battery; silicons fall back to their cell
+    private bool TryGetDrinkerBattery(EntityUid drinker, [NotNullWhen(true)] out Entity<BatteryComponent>? battery)
+    {
+        battery = null;
+
+        var ev = new GetDrinkerBatteryEvent();
+        RaiseLocalEvent(drinker, ref ev);
+        if (ev.Battery is { } answered)
+        {
+            battery = answered;
+            return true;
+        }
+
+        if (!_silicon.TryGetSiliconBattery(drinker, out var silicon)
+            || !TryComp(drinker, out PowerCellSlotComponent? slot)
+            || !_container.TryGetContainer(drinker, slot.CellSlotId, out var container)
+            || container.ContainedEntities.Count == 0)
+            return false;
+
+        battery = (container.ContainedEntities[0], silicon);
+        return true;
+    }
+    // WOLFGATE END
 
     private bool TestDrinkableBattery(EntityUid target, BatteryDrinkerComponent drinkerComp)
     {
@@ -85,21 +111,17 @@ public sealed class BatteryDrinkerSystem : EntitySystem
     {
         if (args.Cancelled || args.Target == null
             || !TryComp<BatteryComponent>(args.Target.Value, out var sourceBattery)
-            || !_silicon.TryGetSiliconBattery(uid, out var drinkerBatteryComponent)
-            || !TryComp(uid, out PowerCellSlotComponent? batterySlot)
-            || !TryComp<BatteryDrinkerSourceComponent>(args.Target.Value, out var sourceComp)
-            || !_container.TryGetContainer(uid, batterySlot.CellSlotId, out var container)
-            || container.ContainedEntities is null)
+            || !TryGetDrinkerBattery(uid, out var found) // WOLFGATE(Cyborgs)
+            || !TryComp<BatteryDrinkerSourceComponent>(args.Target.Value, out var sourceComp))
             return;
 
         var source = args.Target.Value;
-        if (container.ContainedEntities.Count == 0)
-            return;
-        var drinkerBattery = container.ContainedEntities[0];
+        var drinkerBattery = found.Value.Owner; // WOLFGATE(Cyborgs)
+        var drinkerBatteryComponent = found.Value.Comp; // WOLFGATE(Cyborgs)
         var amountToDrink = drinkerComp.DrinkMultiplier * 1000;
 
         amountToDrink = MathF.Min(amountToDrink, sourceBattery.CurrentCharge);
-        amountToDrink = MathF.Min(amountToDrink, drinkerBatteryComponent!.MaxCharge - drinkerBatteryComponent.CurrentCharge);
+        amountToDrink = MathF.Min(amountToDrink, drinkerBatteryComponent.MaxCharge - drinkerBatteryComponent.CurrentCharge);
 
         if (sourceComp.MaxAmount > 0)
             amountToDrink = MathF.Min(amountToDrink, (float) sourceComp.MaxAmount);
