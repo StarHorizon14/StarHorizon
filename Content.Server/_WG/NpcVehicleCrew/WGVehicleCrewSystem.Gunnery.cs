@@ -1,4 +1,5 @@
 using Content.Server._WG.Vehicles.Npc;
+using Content.Shared._WG.NpcCrew;
 using Content.Shared._WG.NpcVehicleCrew;
 using Content.Shared._WG.Vehicles.Base;
 using Content.Shared._WG.Vehicles.Core;

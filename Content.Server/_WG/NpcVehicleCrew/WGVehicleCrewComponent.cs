@@ -12,7 +12,7 @@ public sealed partial class WGVehicleCrewComponent : Component
     [ViewVariables]
     public ProtoId<WGVehicleCrewPrototype> Prototype;
 
-    /// <summary>The crew group label shared with the crewmen's <c>WGVehicleCrewmanComponent.Group</c>.</summary>
+    /// <summary>The crew group label shared with the crewmen's <c>WGCrewComponent.Group</c>.</summary>
     [ViewVariables]
     public string Group = string.Empty;
 
@@ -187,6 +187,9 @@ public sealed partial class WGVehicleCrewMemberComponent : Component
     [ViewVariables]
     public WGVehicleCrewRole Role;
 
+    /// <summary>The HTN's player-distance wake range before he was mounted, put back when he dismounts.</summary>
+    [ViewVariables]
+    public float? SleepRange;
 }
 
 /// <summary>A crewman's place in an NPC vehicle.</summary>
@@ -211,15 +214,4 @@ public sealed partial class WGVehicleCrewSpawnerComponent : Component
     /// <summary>Crew group label; left out, a new one is made.</summary>
     [DataField]
     public string? Group;
-}
-
-/// <summary>
-/// StarHorizon: marks a crewman of a crewed vehicle, mounted or on foot, so the crew's cleanup finds him after he got out.
-/// Wolfgate keeps the group on its NpcCrew component.
-/// </summary>
-[RegisterComponent]
-public sealed partial class WGVehicleCrewmanComponent : Component
-{
-    [ViewVariables]
-    public string Group = string.Empty;
 }

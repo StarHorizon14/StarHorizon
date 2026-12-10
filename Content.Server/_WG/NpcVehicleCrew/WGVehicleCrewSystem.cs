@@ -1,7 +1,10 @@
+using Content.Server._WG.NpcCrew.Components;
+using Content.Server._WG.NpcCrew.Systems;
 using Content.Server._WG.Vehicles.Core;
 using Content.Server.NPC.HTN;
 using Content.Server.NPC.Pathfinding;
 using Content.Server.NPC.Systems;
+using Content.Shared._WG.NpcCrew;
 using Content.Shared._WG.NpcVehicleCrew;
 using Content.Shared._WG.Vehicles.Core;
 using Content.Shared._WG.Vehicles.Hardpoint;
@@ -43,6 +46,7 @@ public sealed partial class WGVehicleCrewSystem : EntitySystem
     [Dependency] private VehicleTopologySystem _topology = default!;
     [Dependency] private WGVehicleHornSystem _horn = default!;
     [Dependency] private WGVehicleEngineSystem _engine = default!;
+    [Dependency] private WGCrewSystem _crew = default!;
     [Dependency] private NPCSystem _npc = default!;
     [Dependency] private NpcFactionSystem _factions = default!;
     [Dependency] private SharedBuckleSystem _buckle = default!;
@@ -308,41 +312,36 @@ public sealed partial class WGVehicleCrewSystem : EntitySystem
         return driver != null;
     }
 
-    /// <summary>
-    /// Spawns one crewman at his place, straps him in and puts his own brain to sleep.
-    /// StarHorizon: a crewman is a stock NPC mob of the profile or the role, with its own gear and HTN; Wolfgate builds
-    /// him from its NpcCrew bodies, kits and names.
-    /// </summary>
+    /// <summary>Spawns one crewman from the profile at his place, straps him in and puts his own brain to sleep.</summary>
     private EntityUid? SpawnMember(EntityUid vehicle, WGVehicleCrewComponent crew, WGVehicleCrewPrototype proto,
         WGCrewProfilePrototype? profile, ProtoId<WGCrewRolePrototype> role, EntityCoordinates at, EntityUid? seat,
         WGVehicleCrewRole kind)
     {
-        if (!_prototypes.TryIndex(role, out var roleProto))
-        {
-            Log.Error($"Vehicle crew {proto.ID}: unknown crew role {role}");
+        ProtoId<StartingGearPrototype>? loadout = null;
+        if (profile != null && profile.Loadouts.TryGetValue(role, out var pool) && pool.Count > 0)
+            loadout = _random.Pick(pool);
+
+        // A role the profile has no loadout for keeps its own mob and gear, as NpcCrew's setup does.
+        var body = loadout != null && profile != null && profile.Bodies.Count > 0 ? _random.Pick(profile.Bodies) : (EntProtoId?) null;
+        var name = profile != null ? FlavourName(profile) : null;
+        if (_crew.SpawnCrewman(role, at, crew.Group, loadout, body, name) is not { } mob)
             return null;
-        }
 
-        var mobId = roleProto.Mob;
-        if (profile != null && profile.Mobs.TryGetValue(role, out var pool) && pool.Count > 0)
-            mobId = _random.Pick(pool);
-
-        if (!_prototypes.HasIndex<EntityPrototype>(mobId))
-        {
-            Log.Error($"Vehicle crew {proto.ID}: unknown crew mob {mobId}");
-            return null;
-        }
-
-        var mob = Spawn(mobId, at);
-        EntityManager.AddComponents(mob, roleProto.Components);
         if (profile != null && profile.Components.Count > 0)
             EntityManager.AddComponents(mob, profile.Components);
 
-        // StarHorizon: NF expedition mobs tie themselves to the grid they spawn on, here the cabin, and are gibbed when it
-        // goes; a crew that got out would die with its wreck. Their own HTN and gear stay.
-        RemComp<Content.Server._NF.Salvage.NFSalvageMobRestrictionsComponent>(mob);
-
-        EnsureComp<WGVehicleCrewmanComponent>(mob).Group = crew.Group;
+        if (TryComp<WGCrewComponent>(mob, out var crewman))
+        {
+            crewman.Skill = proto.Skill;
+            crewman.Pursues = false;
+            // Mounted, the vehicle's brain acts for him; KeepActive would let the NPC pause check wake his own.
+            crewman.KeepActive = false;
+            if (profile != null && profile.Engagement.TryGetValue(role, out var manner))
+                crewman.Engagement = manner;
+            if (profile != null && profile.Cowards.TryGetValue(role, out var chance) && _random.Prob(Math.Clamp(chance, 0f, 1f)))
+                crewman.Engagement = WGCrewEngagement.Never;
+            _crew.Apply((mob, crewman));
+        }
 
         EnsureComp<NpcFactionMemberComponent>(mob);
         _factions.ClearFactions(mob, false);
@@ -358,9 +357,24 @@ public sealed partial class WGVehicleCrewSystem : EntitySystem
             Log.Warning($"Vehicle crewman {ToPrettyString(mob)} could not be strapped into {ToPrettyString(strap)}");
 
         if (TryComp<HTNComponent>(mob, out var htn))
+        {
+            member.SleepRange = htn.SleepPlayerCheckRangeOverride;
+            htn.SleepPlayerCheckRangeOverride = -1f;
             _npc.SleepNPC(mob, htn);
+        }
 
         return mob;
+    }
+
+    /// <summary>A name rolled from a profile's datasets, or null for a profile that leaves crews their bodies' names.</summary>
+    private string? FlavourName(WGCrewProfilePrototype profile)
+    {
+        if (profile.FirstNames is not { } firstId || profile.LastNames is not { } lastId
+            || !_prototypes.TryIndex(firstId, out var first) || !_prototypes.TryIndex(lastId, out var last)
+            || first.Values.Count == 0 || last.Values.Count == 0)
+            return null;
+
+        return $"{_random.Pick(first.Values)} {_random.Pick(last.Values)}";
     }
 
     /// <summary>One brain tick: crew upkeep, bail and retreat checks, guard, gunnery, orders and driving.</summary>
@@ -572,10 +586,23 @@ public sealed partial class WGVehicleCrewSystem : EntitySystem
         }
     }
 
-    /// <summary>Hands a crewman back to his own brain, awake. StarHorizon: his own HTN decides what he does on foot.</summary>
+    /// <summary>Hands a crewman back to his own brain: guard where he stands, no pursuit, awake.</summary>
     private void Dismount(EntityUid mob, WGVehicleCrewMemberComponent member)
     {
-        if (TryComp<HTNComponent>(mob, out var htn) && !_mobState.IsDead(mob))
+        TryComp<HTNComponent>(mob, out var htn);
+        if (htn != null)
+            htn.SleepPlayerCheckRangeOverride = member.SleepRange;
+
+        if (TryComp<WGCrewComponent>(mob, out var crewman))
+        {
+            crewman.KeepActive = true;
+            crewman.Pursues = false;
+            crewman.Duty = WGCrewDuties.Guard;
+            crewman.Post = Transform(mob).Coordinates;
+            _crew.Apply((mob, crewman));
+        }
+
+        if (htn != null && !_mobState.IsDead(mob))
             _npc.WakeNPC(mob, htn);
 
         RemComp<WGVehicleCrewMemberComponent>(mob);
@@ -639,7 +666,7 @@ public sealed partial class WGVehicleCrewSystem : EntitySystem
     /// <summary>The one to answer for a hit: the hand behind a gun, or the vehicle a gunner or mounted gun belongs to.</summary>
     private EntityUid ResolveAttacker(EntityUid origin)
     {
-        var attacker = Wielder(origin);
+        var attacker = _crew.Wielder(origin);
         if (TryComp<VehicleInteriorOccupantComponent>(attacker, out var occupant))
         {
             var inside = occupant.Vehicle;
@@ -763,26 +790,10 @@ public sealed partial class WGVehicleCrewSystem : EntitySystem
             count++;
         }
 
-        // Crewmen who got out are no longer listed by their vehicle; their group still names them.
-        var crewmen = EntityQueryEnumerator<WGVehicleCrewmanComponent>();
-        while (crewmen.MoveNext(out var mob, out var crewman))
-        {
-            if (groups.Contains(crewman.Group))
-                QueueDel(mob);
-        }
+        foreach (var label in groups)
+            _crew.ClearGroup(label);
 
         return count;
-    }
-
-    /// <summary>The hand behind a gun that did the damage; anything else answers for itself.</summary>
-    private EntityUid Wielder(EntityUid origin)
-    {
-        if (TerminatingOrDeleted(origin) || HasComp<Content.Shared.Mobs.Components.MobStateComponent>(origin)
-            || !HasComp<Content.Shared.Weapons.Ranged.Components.GunComponent>(origin))
-            return origin;
-
-        var holder = Transform(origin).ParentUid;
-        return HasComp<Content.Shared.Mobs.Components.MobStateComponent>(holder) ? holder : origin;
     }
 
     private static float Distance(MapCoordinates a, MapCoordinates b)

@@ -1,53 +1,142 @@
-# Who sits in a crewed vehicle. StarHorizon: Wolfgate builds its crews from NpcCrew bodies, kits and names; here each
-# role draws a stock StarHorizon NPC mob, with that mob's own gear and HTN for when the crew bails out on foot.
-# The crew's faction (crews.yml) replaces the mob's own.
+# Crew profiles for vehicle crews. NpcCrew profiles cannot be extended from another file, so each copies the matching
+# one (bodies, names, components, skills) and keys its loadouts by the vehicle roles, reusing the NpcCrew gear.
 
-- type: wgVehicleCrewProfile
+- type: wgCrewProfile
   id: WGVehicleCrewProfilePirate
+  firstNames: WGNamesPirateFirst
+  lastNames: WGNamesPirateLast
+  # Pirates never fly durasteel, as with NpcCrew's own pirate profile.
+  # WG-PORT(MissingProto): hullSwaps: Wolfgate's durasteel walls (WGWallDurasteel*) are not in StarHorizon
   components:
   - type: PirateAccent
-  mobs:
-    WGVehicleDriver: [ MobPirateMatrosA, MobPirateMatrosB, MobPirateMatrosC ]
-    WGVehicleGunner: [ MobPirateMatrosA, MobPirateMatrosB, MobPirateMatrosC ]
-    WGVehicleTrooper:
-    - MobPirateMatrosA
-    - MobPirateMatrosB
-    - MobPirateMatrosC
-    - MobPirateMatrosD
-    - MobPirateAbordajA
-    - MobPirateAbordajB
-    - MobPirateAbordajC
+  - type: WGCrewSuitUp
+  - type: PressureImmunity
+  # WG-PORT(Shitmed): - type: BreathingImmunity
+  bodies:
+  - WGMobCrewBodyHuman
+  - WGMobCrewBodyHuman
+  - WGMobCrewBodyReptilian
+  - WGMobCrewBodyReptilian
+  - WGMobCrewBodyDwarf
+  - WGMobCrewBodyVulpkanin
+  - WGMobCrewBodyTajaran
+  # WG-PORT(Rodentia): - WGMobCrewBodyRodentia
+  - WGMobCrewBodyArachnid
+  - WGMobCrewBodyMoth
+  skills: [ Green, Regular, Regular, Veteran ]
+  loadouts:
+    # Every profile must kit a deckhand: NpcCrew's own posts may draw on it.
+    WGCrewDeckhand: [ WGCrewPirateHand ]
+    WGVehicleDriver: [ WGCrewPirateOfficer, WGCrewPirateHand ]
+    WGVehicleGunner: [ WGCrewPirateOfficer, WGCrewPirateHand ]
+    WGVehicleTrooper: [ WGCrewPirateRifle, WGCrewPirateBruiser, WGCrewPirateHand ]
 
-- type: wgVehicleCrewProfile
+- type: wgCrewProfile
   id: WGVehicleCrewProfileMercenary
-  mobs:
-    WGVehicleDriver: [ MobMercenarySoldierPistol, MobMercenarySoldierRevolver ]
-    WGVehicleGunner: [ MobMercenarySoldierPistol, MobMercenarySoldierRevolver ]
-    WGVehicleTrooper:
-    - MobMercenarySoldierKnife
-    - MobMercenarySoldierPistol
-    - MobMercenarySoldierNovalite
-    - MobMercenaryBreacherMachete
-    - MobMercenaryBreacherShotgun
-    - MobMercenarySpecialistAssault
+  bodies:
+  - WGMobCrewBodyHuman
+  - WGMobCrewBodyHuman
+  - WGMobCrewBodyHuman
+  - WGMobCrewBodyReptilian
+  - WGMobCrewBodyDwarf
+  - WGMobCrewBodyVulpkanin
+  - WGMobCrewBodyTajaran
+  skills: [ Regular, Veteran, Veteran ]
+  loadouts:
+    # Every profile must kit a deckhand: NpcCrew's own posts may draw on it.
+    WGCrewDeckhand: [ WGCrewMercGuard ]
+    WGVehicleDriver: [ WGCrewMercOfficer ]
+    WGVehicleGunner: [ WGCrewMercOfficer ]
+    WGVehicleTrooper: [ WGCrewMercGuard ]
 
-# Stands in for Wolfgate's TSF and USSP crews, whose factions this fork does not have.
-- type: wgVehicleCrewProfile
-  id: WGVehicleCrewProfileSyndicate
-  mobs:
-    WGVehicleDriver: [ MobSyndicateNavalDeckhandA, MobSyndicateNavalDeckhandB, MobSyndicateNavalDeckhandC, MobSyndicateNavalDeckhandD ]
-    WGVehicleGunner: [ MobSyndicateNavalDeckhandA, MobSyndicateNavalDeckhandB, MobSyndicateNavalDeckhandC, MobSyndicateNavalDeckhandD ]
-    WGVehicleTrooper:
-    - MobSyndicateNavalOperatorA
-    - MobSyndicateNavalOperatorB
-    - MobSyndicateNavalOperatorC
-    - MobSyndicateNavalOperatorD
-    - MobSyndicateNavalGrenadierA
-    - MobSyndicateNavalGrenadierB
+- type: wgCrewProfile
+  id: WGVehicleCrewProfileTsf
+  firstNames: WGNamesTsfFirst
+  lastNames: WGNamesTsfLast
+  bodies:
+  - WGMobCrewBodyHuman
+  - WGMobCrewBodyHuman
+  - WGMobCrewBodyHuman
+  - WGMobCrewBodyHuman
+  - WGMobCrewBodyReptilian
+  - WGMobCrewBodyDwarf
+  - WGMobCrewBodyVulpkanin
+  - WGMobCrewBodyTajaran
+  skills: [ Green, Regular, Regular ]
+  loadouts:
+    # Every profile must kit a deckhand: NpcCrew's own posts may draw on it.
+    WGCrewDeckhand: [ WGCrewTsfGuard ]
+    WGVehicleDriver: [ WGCrewTsfOfficer ]
+    WGVehicleGunner: [ WGCrewTsfOfficer ]
+    WGVehicleTrooper: [ WGCrewTsfGuard ]
 
-- type: wgVehicleCrewProfile
+- type: wgCrewProfile
+  id: WGVehicleCrewProfilePdv
+  firstNames: WGNamesPdvFirst
+  lastNames: WGNamesPdvLast
+  bodies:
+  - WGMobCrewBodyHuman
+  - WGMobCrewBodyHuman
+  - WGMobCrewBodyHuman
+  - WGMobCrewBodyHuman
+  - WGMobCrewBodyReptilian
+  - WGMobCrewBodyDwarf
+  - WGMobCrewBodyVulpkanin
+  - WGMobCrewBodyTajaran
+  skills: [ Green, Regular, Regular ]
+  loadouts:
+    # Every profile must kit a deckhand: NpcCrew's own posts may draw on it.
+    WGCrewDeckhand: [ WGCrewPdvGuard ]
+    WGVehicleDriver: [ WGCrewPdvOfficer ]
+    WGVehicleGunner: [ WGCrewPdvOfficer ]
+    WGVehicleTrooper: [ WGCrewPdvGuard ]
+
+- type: wgCrewProfile
+  id: WGVehicleCrewProfileUssp
+  firstNames: WGNamesUsspFirst
+  lastNames: WGNamesUsspLast
+  components:
+  - type: RussianAccent
+  bodies:
+  - WGMobCrewBodyHuman
+  - WGMobCrewBodyHuman
+  - WGMobCrewBodyHuman
+  - WGMobCrewBodyDwarf
+  - WGMobCrewBodyReptilian
+  skills: [ Regular, Regular, Veteran ]
+  loadouts:
+    # Every profile must kit a deckhand: NpcCrew's own posts may draw on it.
+    WGCrewDeckhand: [ WGCrewUsspGuard ]
+    WGVehicleDriver: [ WGCrewUsspOfficer ]
+    WGVehicleGunner: [ WGCrewUsspOfficer ]
+    WGVehicleTrooper: [ WGCrewUsspGuard ]
+
+# Haulers: hands drive; civilian crews carry no troopers, so that role's armed kit is only a fallback.
+- type: wgCrewProfile
   id: WGVehicleCrewProfileCivilian
-  mobs:
-    WGVehicleDriver: [ MobCivilian ]
-    WGVehicleGunner: [ MobCivilian ]
-    WGVehicleTrooper: [ MobCivilian ]
+  bodies:
+  - WGMobCrewBodyHuman
+  - WGMobCrewBodyHuman
+  - WGMobCrewBodyHuman
+  - WGMobCrewBodyReptilian
+  - WGMobCrewBodyReptilian
+  - WGMobCrewBodyDwarf
+  - WGMobCrewBodyMoth
+  - WGMobCrewBodyVulpkanin
+  - WGMobCrewBodyVulpkanin
+  - WGMobCrewBodyTajaran
+  - WGMobCrewBodyTajaran
+  # WG-PORT(Rodentia): - WGMobCrewBodyRodentia
+  - WGMobCrewBodyArachnid
+  skills: [ Green, Green, Regular ]
+  loadouts:
+    # Every profile must kit a deckhand: NpcCrew's own posts may draw on it.
+    WGCrewDeckhand: [ WGCrewHaulerHandOveralls ]
+    WGVehicleDriver:
+    - WGCrewHaulerHandCargo
+    - WGCrewHaulerHandHazard
+    - WGCrewHaulerHandOveralls
+    - WGCrewHaulerHandWinter
+    - WGCrewHaulerHandWrench
+    WGVehicleGunner: [ WGCrewHaulerHandOveralls ]
+    WGVehicleTrooper: [ WGCrewHaulerGuardSidearm ]

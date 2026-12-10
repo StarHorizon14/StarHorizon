@@ -66,9 +66,41 @@
 
 - type: entity
   parent: MarkerBase
-  id: WGVehicleCrewSpawnerSyndicateApc
-  name: Syndicate APC crew spawner
-  description: A Syndicate APC with its crew and troopers aboard.
+  id: WGVehicleCrewSpawnerTsfTank
+  name: TSF tank crew spawner
+  description: A TSF tank with its crew aboard, holding its post.
+  categories: [ WGVehicles ]
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - sprite: _WG/Vehicles/tank.rsi
+      state: tank_base
+      scale: 0.25, 0.25
+  - type: WGVehicleCrewSpawner
+    crew: WGVehicleCrewTsfTank
+
+- type: entity
+  parent: MarkerBase
+  id: WGVehicleCrewSpawnerTsfApc
+  name: TSF APC crew spawner
+  description: A TSF APC with its crew and troopers aboard.
+  categories: [ WGVehicles ]
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - sprite: _WG/Vehicles/apc.rsi
+      state: apc_base
+      scale: 0.25, 0.25
+  - type: WGVehicleCrewSpawner
+    crew: WGVehicleCrewTsfApc
+
+- type: entity
+  parent: MarkerBase
+  id: WGVehicleCrewSpawnerUsspApc
+  name: USSP APC crew spawner
+  description: A USSP APC with its crew and troopers aboard.
   categories: [ WGVehicles ]
   components:
   - type: Sprite
@@ -78,13 +110,13 @@
       state: sppapc_base
       scale: 0.25, 0.25
   - type: WGVehicleCrewSpawner
-    crew: WGVehicleCrewSyndicateApc
+    crew: WGVehicleCrewUsspApc
 
 - type: entity
   parent: MarkerBase
-  id: WGVehicleCrewSpawnerSyndicateTank
-  name: Syndicate tank crew spawner
-  description: A Syndicate tank with its crew aboard, holding its post.
+  id: WGVehicleCrewSpawnerUsspTank
+  name: USSP tank crew spawner
+  description: A USSP tank with its crew aboard, holding its post.
   categories: [ WGVehicles ]
   components:
   - type: Sprite
@@ -94,7 +126,7 @@
       state: tank_base
       scale: 0.25, 0.25
   - type: WGVehicleCrewSpawner
-    crew: WGVehicleCrewSyndicateTank
+    crew: WGVehicleCrewUsspTank
 
 - type: entity
   parent: MarkerBase

@@ -139,6 +139,10 @@ public sealed partial class NPCSystem
     {
         var map = xform.MapID;
         var pos = _horizonTransform.GetWorldPosition(xform);
+        // WOLFGATE(NpcCrew): a negative range means no player wakes this NPC, as for a crewman mounted in a vehicle
+        if (distance < 0f)
+            return false;
+
         var rangeSq = distance * distance; // WOLFGATE(NpcCrew): was _horizonPauseDistance
 
         foreach (var (playerMap, playerPos) in _horizonPlayerPositions)

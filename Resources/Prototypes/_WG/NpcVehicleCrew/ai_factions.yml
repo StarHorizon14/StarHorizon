@@ -1,0 +1,19 @@
+# StarHorizon: the factions of Wolfgate's TSF and USSP vehicle crews, from Mono's ai_factions.yml. Both attack anyone
+# not listed here, players included. TSFMCTurret, CC and MD do not exist in this fork.
+
+- type: npcFaction
+  id: TSFMC
+  neutral:
+  - Cat
+  - PetsNT
+  - Mouse
+  - SimpleNeutral
+  defaultHostile: true
+
+- type: npcFaction
+  id: USSP
+  neutral:
+  - NanoTrasen
+  - SimpleNeutral
+  - Mouse
+  defaultHostile: true

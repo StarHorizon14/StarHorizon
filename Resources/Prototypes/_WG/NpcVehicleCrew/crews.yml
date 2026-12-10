@@ -49,7 +49,7 @@
   fireOnTheMove: true
   skill: Green
 
-# MercenariesExpeditionNF is hostile to everyone, so mercenaries use the neutral crew faction (ai_factions.yml).
+# MercenariesExpeditionNF is hostile to everyone, so mercenaries use the neutral crew faction.
 - type: wgVehicleCrew
   id: WGVehicleCrewMercenaryTank
   name: wg-vehicle-crew-name-mercenary-tank
@@ -67,14 +67,46 @@
   skill: Veteran
 
 - type: wgVehicleCrew
-  id: WGVehicleCrewSyndicateApc
-  name: wg-vehicle-crew-name-syndicate-apc
+  id: WGVehicleCrewTsfTank
+  name: wg-vehicle-crew-name-tsf-tank
+  vehicle: WGVehicleTankTWEArmed
+  driver: WGVehicleDriver
+  gunner: WGVehicleGunner
+  profile: WGVehicleCrewProfileTsf
+  faction: TSFMC
+  behaviour: Hold
+  engagement: OnSight
+  engageRange: 18
+  standoff: 10
+  fireOnTheMove: false
+  guardRadius: 12
+  skill: Veteran
+
+- type: wgVehicleCrew
+  id: WGVehicleCrewTsfApc
+  name: wg-vehicle-crew-name-tsf-apc
+  vehicle: WGVehicleAPCArmed
+  driver: WGVehicleDriver
+  gunner: WGVehicleGunner
+  troopers: [ WGVehicleTrooper, WGVehicleTrooper, WGVehicleTrooper, WGVehicleTrooper ]
+  profile: WGVehicleCrewProfileTsf
+  faction: TSFMC
+  behaviour: Patrol
+  engagement: OnSight
+  engageRange: 16
+  standoff: 8
+  fireOnTheMove: true
+  skill: Veteran
+
+- type: wgVehicleCrew
+  id: WGVehicleCrewUsspApc
+  name: wg-vehicle-crew-name-ussp-apc
   vehicle: VehicleSPPAPC
   driver: WGVehicleDriver
   gunner: WGVehicleGunner
   troopers: [ WGVehicleTrooper, WGVehicleTrooper, WGVehicleTrooper, WGVehicleTrooper ]
-  profile: WGVehicleCrewProfileSyndicate
-  faction: NFSyndicate
+  profile: WGVehicleCrewProfileUssp
+  faction: USSP
   behaviour: Patrol
   engagement: OnSight
   engageRange: 16
@@ -83,13 +115,13 @@
   skill: Regular
 
 - type: wgVehicleCrew
-  id: WGVehicleCrewSyndicateTank
-  name: wg-vehicle-crew-name-syndicate-tank
+  id: WGVehicleCrewUsspTank
+  name: wg-vehicle-crew-name-ussp-tank
   vehicle: VehicleSPPTank
   driver: WGVehicleDriver
   gunner: WGVehicleGunner
-  profile: WGVehicleCrewProfileSyndicate
-  faction: NFSyndicate
+  profile: WGVehicleCrewProfileUssp
+  faction: USSP
   behaviour: Hold
   engagement: OnSight
   engageRange: 18
@@ -119,3 +151,22 @@
   engagement: WhenAttacked
   skill: Green
 
+# Ashfall Reavers driving the roads of every world in an old APC (a POI table's `roadPatrols`): they leave people be
+# unless shot at, and barely stop on their way up and down the road.
+- type: wgVehicleCrew
+  id: WGVehicleCrewReaverRoadPatrol
+  name: wg-vehicle-crew-name-reaver-road-patrol
+  vehicle: WGVehicleAPCArmed
+  driver: WGVehicleDriver
+  gunner: WGVehicleGunner
+  troopers: [ WGVehicleTrooper, WGVehicleTrooper ]
+  profile: WGVehicleCrewProfilePirate
+  faction: NFPirate
+  behaviour: Patrol
+  engagement: WhenAttacked
+  engageRange: 16
+  standoff: 8
+  fireOnTheMove: true
+  skill: Green
+  patrolPauseMin: 0
+  patrolPauseMax: 2

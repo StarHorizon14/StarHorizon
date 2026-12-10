@@ -1,3 +1,4 @@
+using Content.Shared._WG.NpcCrew;
 using Content.Shared.NPC.Prototypes;
 using Robust.Shared.Prototypes;
 
