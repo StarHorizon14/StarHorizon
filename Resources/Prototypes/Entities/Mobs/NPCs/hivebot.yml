@@ -87,7 +87,7 @@
   - type: RechargeBasicEntityAmmo
     rechargeCooldown: 0.50
   - type: BasicEntityAmmoProvider
-    proto: BulletHivebot
+    proto: HorizonBulletHivebot # Horizon
     capacity: 1
     count: 1
   - type: Gun
