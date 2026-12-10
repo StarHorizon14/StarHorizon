@@ -22,9 +22,14 @@ public sealed partial class WolfgateSpawnWindow : FancyWindow
     /// <summary>Raised with the placement mode index picked in the override dropdown.</summary>
     public event Action<int>? OnOverrideSelected;
 
+    /// <summary>StarHorizon: raised when the collapse button is pressed.</summary>
+    public event Action? OnCollapse;
+
     public WolfgateSpawnWindow()
     {
         RobustXamlLoader.Load(this);
+
+        CollapseButton.OnPressed += _ => OnCollapse?.Invoke(); // StarHorizon
 
         Panel.OnEntrySelected += entry => OnEntrySelected?.Invoke(entry);
         Panel.OnReplaceToggled += pressed => OnReplaceToggled?.Invoke(pressed);
@@ -49,6 +54,9 @@ public sealed partial class WolfgateSpawnWindow : FancyWindow
 
     /// <summary>Drops the highlight without telling the controller, for when placement was cleared elsewhere.</summary>
     public void ClearSelection() => Panel.ClearSelection();
+
+    /// <summary>StarHorizon: shows or hides the collapse button.</summary>
+    public void SetCollapsible(bool collapsible) => CollapseButton.Visible = collapsible;
 
     /// <summary>Gives the search bar keyboard focus.</summary>
     public void FocusSearch() => Panel.FocusSearch();

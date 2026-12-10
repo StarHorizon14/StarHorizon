@@ -120,3 +120,6 @@ wg-spawn-category-debug = Debug
 wg-spawn-category-items-other = Other Items
 wg-spawn-category-structures-other = Other Structures
 wg-spawn-category-uncategorised = Uncategorised
+
+wg-spawn-expand = Expand
+wg-spawn-collapse = Collapse

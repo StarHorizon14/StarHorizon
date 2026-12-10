@@ -4,5 +4,9 @@
                       Title="{Loc 'wg-spawn-title'}"
                       MinSize="640 420"
                       SetSize="960 660">
-    <spawning:WolfgateSpawnPanel Name="Panel" Access="Public" />
+    <BoxContainer Orientation="Vertical">
+        <spawning:WolfgateSpawnPanel Name="Panel" Access="Public" VerticalExpand="True" />
+        <!-- StarHorizon: back to the engine's spawn panel -->
+        <Button Name="CollapseButton" Text="{Loc 'wg-spawn-collapse'}" Visible="False" />
+    </BoxContainer>
 </controls:FancyWindow>

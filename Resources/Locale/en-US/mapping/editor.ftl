@@ -7,5 +7,3 @@ mapping-erase-entity = Erase Entity
 mapping-erase-decal = Erase Decal
 
 # WOLFGATE(Spawning)
-mapping-categories = Categories
-mapping-categories-tooltip = Open the categorised spawn menu

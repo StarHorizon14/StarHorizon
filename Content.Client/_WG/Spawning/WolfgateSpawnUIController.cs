@@ -33,10 +33,28 @@ public sealed partial class WolfgateSpawnUIController : UIController
         _proto.PrototypesReloaded += _ => _window?.Reload();
     }
 
+    // StarHorizon: set while the menu was opened from the engine panel, which it can collapse back into
+    private Action? _collapse;
+
+    /// <summary>StarHorizon: whether the spawn window is on screen.</summary>
+    public bool IsOpen => _window is { Disposed: false, IsOpen: true };
+
+    /// <summary>StarHorizon: opens the menu with a collapse button that runs <paramref name="collapse"/>.</summary>
+    public void OpenCollapsible(Action collapse)
+    {
+        if (IsOpen)
+            CloseWindow();
+
+        ToggleWindow();
+        _collapse = collapse;
+        _window?.SetCollapsible(true);
+    }
+
     /// <summary>Opens the spawn window with the search focused, or closes it if open.</summary>
     public void ToggleWindow()
     {
         EnsureWindow();
+        _window!.SetCollapsible(false); // StarHorizon: only OpenCollapsible shows the button
 
         if (_window!.IsOpen)
         {
@@ -73,6 +91,7 @@ public sealed partial class WolfgateSpawnUIController : UIController
         _window.OnEraseToggled += OnEraseToggled;
         _window.OnOverrideSelected += OnOverrideSelected;
         _window.OnClose += OnWindowClosed;
+        _window.OnCollapse += () => _collapse?.Invoke(); // StarHorizon
     }
 
     private void OnEntrySelected(WolfgateSpawnEntry? entry)

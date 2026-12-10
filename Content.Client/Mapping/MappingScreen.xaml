@@ -12,10 +12,6 @@
                                      VerticalExpand="True" SplitWidth="0"
                                      StretchDirection="TopLeft">
         <BoxContainer Orientation="Vertical" VerticalExpand="True" Name="SpawnContainer" MinWidth="200" SetWidth="600">
-            <!-- WOLFGATE(Spawning): opens the categorised spawn menu -->
-            <Button Name="CategoriesButton" Access="Public" SetHeight="36"
-                    StyleClasses="ButtonSquare" Text="{Loc 'mapping-categories'}"
-                    ToolTip="{Loc 'mapping-categories-tooltip'}" TooltipDelay="0" />
             <mapping:MappingPrototypeList Name="Prototypes" Access="Public" VerticalExpand="True" />
             <BoxContainer Name="DecalContainer" Access="Public" Orientation="Horizontal"
                           Visible="False">

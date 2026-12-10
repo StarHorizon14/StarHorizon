@@ -120,3 +120,6 @@ wg-spawn-category-debug = Отладка
 wg-spawn-category-items-other = Прочие предметы
 wg-spawn-category-structures-other = Прочие структуры
 wg-spawn-category-uncategorised = Без категории
+
+wg-spawn-expand = Раскрыть
+wg-spawn-collapse = Свернуть
