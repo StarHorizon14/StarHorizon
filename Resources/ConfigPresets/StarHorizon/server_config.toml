@@ -151,6 +151,7 @@ round_update_webhook = "%webhook_round_update%"
 leaderboard_webhook = "%webhook_leaderboard%"
 guild_id = 1348258341658562560
 token = "%bot_token%"
+rich_main_icon_id = "starhorizon"
 
 ################################################################################
 ##### Relpay ###################################################################
