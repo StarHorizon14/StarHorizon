@@ -4,6 +4,7 @@ using Content.Server.Physics.Controllers;
 using Content.Server.Power.Components;
 using Content.Server.Shuttles.Components;
 using Content.Shared._WG.TractorBeam;
+using Content.Shared.Movement.Components;
 using Content.Shared.Movement.Systems;
 using Content.Shared.Shuttles.Components;
 using Robust.Shared.GameObjects;
@@ -169,6 +170,8 @@ public sealed class TractorBeamStationKeepingTest
 
             var pilotUid = entities.SpawnEntity(null, new EntityCoordinates(source, Vector2.One));
             var pilot = entities.AddComponent<PilotComponent>(pilotUid);
+            // WG-PORT(Tests): MoverController only steers pilots that also have an InputMoverComponent, as a seated player does.
+            entities.EnsureComponent<InputMoverComponent>(pilotUid);
             pilot.Console = console;
             pilot.HeldButtons = translate ? ShuttleButtons.StrafeRight : ShuttleButtons.RotateLeft;
             mover.AddPilot(source, pilotUid);
@@ -228,6 +231,8 @@ public sealed class TractorBeamStationKeepingTest
             var targetHelm = entities.SpawnEntity("ComputerShuttle", new EntityCoordinates(target, Vector2.One * 0.5f));
             var targetPilot = entities.SpawnEntity(null, new EntityCoordinates(target, Vector2.One));
             var pilot = entities.AddComponent<PilotComponent>(targetPilot);
+            // WG-PORT(Tests): MoverController only steers pilots that also have an InputMoverComponent, as a seated player does.
+            entities.EnsureComponent<InputMoverComponent>(targetPilot);
             pilot.Console = targetHelm;
             pilot.HeldButtons = ShuttleButtons.StrafeRight | ShuttleButtons.StrafeUp | ShuttleButtons.RotateLeft;
             entities.System<MoverController>().AddPilot(target, targetPilot);
@@ -334,6 +339,8 @@ public sealed class TractorBeamStationKeepingTest
             physics.SetLinearVelocity(source, new Vector2(10, 0));
             var pilotUid = entities.SpawnEntity(null, new EntityCoordinates(source, Vector2.One));
             var pilot = entities.AddComponent<PilotComponent>(pilotUid);
+            // WG-PORT(Tests): MoverController only steers pilots that also have an InputMoverComponent, as a seated player does.
+            entities.EnsureComponent<InputMoverComponent>(pilotUid);
             pilot.Console = console;
             pilot.HeldButtons = ShuttleButtons.Brake;
             mover.AddPilot(source, pilotUid);

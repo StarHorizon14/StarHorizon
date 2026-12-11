@@ -5,6 +5,8 @@ using System.Numerics;
 using Content.Server._NF.Shipyard.Systems;
 using Content.Server._WG.Shipyard;
 using Content.Shared.Mech.Components;
+using Content.Shared.Mech.EntitySystems;
+using Content.Shared.Storage.Components;
 using Robust.Shared.Containers;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Map;
@@ -16,8 +18,11 @@ namespace Content.IntegrationTests.Tests._WG.Shipyard;
 [TestFixture]
 public sealed class UsedShipContainedUnsavableTest
 {
-    private const string Crate = "CrateCybersunDarkGygaxBundle";
-    private const string Mech = "MechGygaxSyndieFilled";
+    // WG-PORT(Tests): Wolfgate's pre-filled Gygax bundle crate and "filled" Gygax aren't in StarHorizon, so the test builds
+    // the same thing from a plain crate, a Dark Gygax and a piece of mech equipment.
+    private const string Crate = "CrateGenericSteel";
+    private const string Mech = "MechDarkGygax";
+    private const string Equipment = "MechEquipmentGrabber";
 
     [Test]
     public async Task MechInACrateComesAlong()
@@ -30,7 +35,10 @@ public sealed class UsedShipContainedUnsavableTest
         await server.WaitAssertion(() =>
         {
             var grid = CreateGrid(entMan, map);
-            entMan.SpawnEntity(Crate, new EntityCoordinates(grid, new Vector2(0.5f, 0.5f)));
+            var coords = new EntityCoordinates(grid, new Vector2(0.5f, 0.5f));
+            var crate = entMan.SpawnEntity(Crate, coords);
+            var crateMech = SpawnFilledMech(entMan, coords);
+            Assert.That(entMan.System<SharedContainerSystem>().Insert(crateMech, entMan.GetComponent<EntityStorageComponent>(crate).Contents));
             var equipment = CountEquipment(entMan, MechsAboard(entMan, grid));
 
             var loaded = CopyAsSold(entMan, grid);
@@ -57,9 +65,9 @@ public sealed class UsedShipContainedUnsavableTest
         {
             var grid = CreateGrid(entMan, map);
             var coords = new EntityCoordinates(grid, new Vector2(0.5f, 0.5f));
-            var mech = entMan.SpawnEntity(Mech, coords);
+            var mech = SpawnFilledMech(entMan, coords);
             var container = containers.EnsureContainer<Container>(mech, "wg_test");
-            var inner = entMan.SpawnEntity(Mech, coords);
+            var inner = SpawnFilledMech(entMan, coords);
             Assert.That(containers.Insert(inner, container));
             // Both share a prototype, so the copy alone wouldn't show the inner mech was found.
             Assert.That(entMan.System<UsedShipMarketSystem>().GetUnsavableAboard(grid), Does.Contain(inner));
@@ -74,6 +82,13 @@ public sealed class UsedShipContainedUnsavableTest
         });
 
         await pair.CleanReturnAsync();
+    }
+
+    private static EntityUid SpawnFilledMech(IEntityManager entMan, EntityCoordinates coords)
+    {
+        var mech = entMan.SpawnEntity(Mech, coords);
+        entMan.System<SharedMechSystem>().InsertEquipment(mech, entMan.SpawnEntity(Equipment, coords));
+        return mech;
     }
 
     private static EntityUid CreateGrid(IEntityManager entMan, Content.IntegrationTests.Pair.TestMapData map) // WG-PORT(Tests): content TestMapData in v268

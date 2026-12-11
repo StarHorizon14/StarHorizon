@@ -73,6 +73,8 @@
     containers:
       board: !type:Container
   - type: Appearance
+  - type: ShipPaSpeaker # WOLFGATE(ShipPa): air alarms carry the ship PA until the ship gets a real speaker
+    fallback: true
   - type: WiresVisuals
   - type: Sprite
     sprite: Structures/Wallmounts/air_monitors.rsi

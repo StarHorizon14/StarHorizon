@@ -381,9 +381,11 @@ public sealed class ModsuitModuleTest
 
             foreach (var id in new[]
                      {
-                         "ClothingModsuitUSSPVaryagPowerCell",
-                         "ClothingModsuitVoltaPowerCell",
-                         "ADTClothingModsuitBackClownPowerCell",
+                         // WG-PORT(Tests): the Monolith/ADT suits (USSP Varyag, Volta, ADT clown) the Wolfgate test spawned aren't in
+                         // StarHorizon, so it spawns the ported suits instead.
+                         "ClothingModsuitStandardPowerCell",
+                         "ClothingModsuitCaptainPowerCell",
+                         "ClothingModsuitSecurityPowerCell",
                      })
             {
                 var suit = entMan.SpawnEntity(id, coords);
@@ -403,6 +405,7 @@ public sealed class ModsuitModuleTest
         await pair.CleanReturnAsync();
     }
 
+#if WG_PORT_MONOSUITS // WG-PORT(MonoSuits): the Monolith suits (USSP Varyag/Zastavnik, Rogue, Volta, Mercenary) are not in StarHorizon.
     /// <summary>The Monolith control units and parts only name sprite states that exist in their RSIs.</summary>
     [Test]
     public async Task MonoModSuitPartsHaveAllSpriteStates()
@@ -481,6 +484,7 @@ public sealed class ModsuitModuleTest
 
         await pair.CleanReturnAsync();
     }
+#endif
 
     [Test]
     public async Task EveryPortedModuleHasAComponent()
@@ -800,6 +804,7 @@ public sealed class ModsuitModuleTest
         await pair.CleanReturnAsync();
     }
 
+#if WG_PORT_MONOSUITS // WG-PORT(MonoSuits): the Monolith suits (Rogue, Volta, Mercenary) are not in StarHorizon.
     /// <summary>The Mono suits leave storage to their modules so a swapped module changes the space.</summary>
     [Test]
     public async Task MonoSuitsUseStorageModules()
@@ -826,6 +831,7 @@ public sealed class ModsuitModuleTest
 
         await pair.CleanReturnAsync();
     }
+#endif
 
     /// <summary>Examining a MOD shell names its build steps instead of showing raw loc keys.</summary>
     [Test]
@@ -1435,6 +1441,7 @@ public sealed class ModsuitModuleTest
                 Assert.That(comp.Complexity, Is.Zero, $"{id} should not cost complexity");
             }
 
+#if WG_PORT_FACTIONSUITS // WG-PORT(FactionSuits): the ASF faction suits (WGAsf*) and Monolith's Volta are not in StarHorizon, so only the module checks below run.
             HasModule("WGAsfClothingModsuitFieldPowerCell", "ModsuitModuleBuiltinInsulation");
             HasModule("WGAsfClothingModsuitFieldPowerCell", "ModsuitModuleVoidBoots");
             HasModule("WGAsfClothingModsuitAegisPowerCell", "ModsuitModuleBuiltinInsulation");
@@ -1448,8 +1455,11 @@ public sealed class ModsuitModuleTest
                 Assert.That(entMan.HasComponent<MagbootsComponent>(entMan.GetComponent<ModSuitComponent>(suit).PartEntities["shoes"]),
                     Is.False, $"{suitId} has permanent voidboots on its boots");
             }
+#endif
             IsBuiltIn("ModsuitModuleBuiltinInsulation");
+#if WG_PORT_FACTIONSUITS // WG-PORT(FactionSuits): ModsuitModuleBuiltinAegisShield belongs to the Wolfgate Aegis suit and is removed in StarHorizon.
             IsBuiltIn("ModsuitModuleBuiltinAegisShield");
+#endif
         });
 
         await pair.CleanReturnAsync();
@@ -1758,6 +1768,8 @@ public sealed class ModsuitModuleTest
             mob = entMan.SpawnEntity("MobHuman", map.GridCoords);
             gun = entMan.SpawnEntity("NFWeaponPistolMk58", map.GridCoords);
             entMan.EnsureComponent<ModMagneticHarnessComponent>(mob);
+            // WG-PORT(Tests): suit storage only exists on a body wearing outer clothing; the harness is always worn on a suit.
+            Assert.That(inventory.TryEquip(mob, entMan.SpawnEntity("ClothingOuterVest", map.GridCoords), "outerClothing", force: true), Is.True);
 
             Assert.That(hands.TryPickupAnyHand(mob, gun), Is.True);
             Assert.That(entMan.TryGetComponent<ModMagnetizedGunComponent>(gun, out var magnetized), Is.True);
@@ -1864,9 +1876,13 @@ public sealed class ModsuitModuleTest
         var prototypes = server.ResolveDependency<IPrototypeManager>();
         var factory = server.ResolveDependency<IComponentFactory>();
 
-        var proto = prototypes.Index<EntityPrototype>("ModsuitDeviceHealthAnalyzer");
-        Assert.That(proto.TryComp<HealthAnalyzerComponent>(out var analyzer, factory), Is.True);
-        Assert.That(analyzer!.MaxScanRange, Is.LessThanOrEqualTo(1.5f));
+        // WG-PORT(Tests): v268's EntityPrototype.TryGetComponent resolves IoC, so it has to run on the server's thread.
+        await server.WaitAssertion(() =>
+        {
+            var proto = prototypes.Index<EntityPrototype>("ModsuitDeviceHealthAnalyzer");
+            Assert.That(proto.TryComp<HealthAnalyzerComponent>(out var analyzer, factory), Is.True);
+            Assert.That(analyzer!.MaxScanRange, Is.LessThanOrEqualTo(1.5f));
+        });
 
         await pair.CleanReturnAsync();
     }

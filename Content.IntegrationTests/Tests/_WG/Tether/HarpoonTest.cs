@@ -549,7 +549,8 @@ public sealed class HarpoonTest
             entities.DeleteEntity(map.Grid);
             grid = MakeGrid(entities, maps, map.MapId, Vector2.Zero, 3);
             var center = new EntityCoordinates(grid, new Vector2(1.5f, 1.5f));
-            user = entities.SpawnEntity(Operator, center);
+            // WG-PORT(Tests): StarHorizon's flatpack refuses to unpack onto a tile with a mob on it, so the operator stands on the next tile.
+            user = entities.SpawnEntity(Operator, new EntityCoordinates(grid, new Vector2(0.5f, 1.5f)));
 
             // Unpack a flatpack turned to face east.
             var flatpack = entities.SpawnEntity("WGShipHarpoonTurretFlatpack", center);

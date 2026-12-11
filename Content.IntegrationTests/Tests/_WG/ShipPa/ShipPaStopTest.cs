@@ -18,6 +18,12 @@ public sealed class ShipPaStopTest : InteractionTest
     public async Task StopReleasesCooldownOnlyWhenTrackExists()
     {
         await SpawnTarget("ComputerShuttle");
+        // WG-PORT(Tests): StarHorizon's shuttle console only opens its UI when powered; the test grid has no power.
+        await Server.WaitPost(() =>
+        {
+            if (SEntMan.TryGetComponent(SEntMan.GetEntity(Target!.Value), out ApcPowerReceiverComponent? consolePower))
+                consolePower.NeedsPower = false;
+        });
         var console = SEntMan.GetEntity(Target!.Value);
 
         await Server.WaitPost(() =>

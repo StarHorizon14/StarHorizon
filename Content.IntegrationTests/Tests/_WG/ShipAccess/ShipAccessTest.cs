@@ -64,7 +64,7 @@ public sealed class ShipAccessTest
     private const string CompanyAccess = "PDV";
 
     /// <summary>Access a secure locker brought aboard might ask for.</summary>
-    private const string SecureAccess = "TsfmcArmory";
+    private const string SecureAccess = "Armory"; // WG-PORT(Tests): StarHorizon has no TsfmcArmory; its LockableButtonArmory is mapped with Armory
 
     [Test]
     public async Task OwnerAddsHeldCardWithoutItsHolder()
@@ -770,7 +770,7 @@ public sealed class ShipAccessTest
                 Assert.That(Find<OptionButton>(screen, "ShipModeButton").Visible, Is.True);
                 Assert.That(Find<OptionButton>(screen, "ShipModeButton").ItemCount, Is.EqualTo(3), "Civilian owners choose Private, Crew or Company.");
                 Assert.That(Find<OptionButton>(screen, "ShipModeButton").GetItemId(1), Is.EqualTo((int) WGShipAccessMode.Crew));
-                Assert.That(Find<OptionButton>(screen, "ShipModeButton").ToolTip, Does.Contain("Crew Setup"));
+                Assert.That(Find<OptionButton>(screen, "ShipModeButton").ToolTip, Does.Contain(Loc.GetString("ship-access-no-crew"))); // WG-PORT(Tests): StarHorizon runs the tests in ru-RU, so compare with the localized string
                 Assert.That(Find<BoxContainer>(screen, "AllDoorsBox").Visible, Is.True, "The deed holder gets the set-all control.");
                 Assert.That(Find<OptionButton>(screen, "AllDoorsRuleButton").ItemCount, Is.EqualTo(9), "Every rule is offered for all doors.");
             });

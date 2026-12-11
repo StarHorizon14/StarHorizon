@@ -52,7 +52,7 @@ public sealed class IronmanShipPurchaseTest
     /// <summary>
     /// Any stock hull on the civilian listing; these tests are about the money.
     /// </summary>
-    private const string VesselProto = "Guppy";
+    private const string VesselProto = "Sparrow"; // WG-PORT(Tests): Wolfgate's Guppy isn't in StarHorizon's shipyard
 
 #if WG_PORT_IRONMANTRAIT // WG-PORT(IronmanTrait): The Mono Ironman trait and Mono economy are not ported.
     /// <summary>

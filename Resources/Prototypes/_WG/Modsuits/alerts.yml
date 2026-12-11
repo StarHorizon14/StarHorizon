@@ -1,0 +1,21 @@
+# WG-PORT(Modsuits): the alert the ported ModSuitComponent.PowerAlert points at; Wolfgate's prototype wasn't carried over.
+# Reuses the stock battery icons, six levels to match ContentHelpers.RoundToLevels(charge, max, 6).
+- type: alert
+  id: ModsuitPower
+  icons:
+  - sprite: /Textures/Interface/Alerts/battery.rsi
+    state: battery0
+  - sprite: /Textures/Interface/Alerts/battery.rsi
+    state: battery1
+  - sprite: /Textures/Interface/Alerts/battery.rsi
+    state: battery2
+  - sprite: /Textures/Interface/Alerts/battery.rsi
+    state: battery3
+  - sprite: /Textures/Interface/Alerts/battery.rsi
+    state: battery4
+  - sprite: /Textures/Interface/Alerts/battery.rsi
+    state: battery5
+  name: alerts-modsuit-power-name
+  description: alerts-modsuit-power-desc
+  minSeverity: 0
+  maxSeverity: 5

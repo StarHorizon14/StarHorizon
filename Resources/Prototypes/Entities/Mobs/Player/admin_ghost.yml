@@ -46,6 +46,7 @@
     - SyndicateAgent
     - CentralCommand
     - Pirate # Frontier
+    - WGShipLocked # WOLFGATE(ShipAccess): the access a locked ship's doors ask for, so an admin ghost opens them like every other airlock
   - type: UserInterface
     interfaces:
       enum.SolarControlConsoleUiKey.Key:

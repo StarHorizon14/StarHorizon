@@ -1,3 +1,6 @@
+// WG-PORT(FactionBorgs): needs Wolfgate's faction cyborg chassis (PlayerBorgTSF/PlayerBorgPDV), their TsfBorg/PdvBorg jobs and the Shiv/Kynda
+// faction ships, none of which are in StarHorizon. Define WG_PORT_FACTIONBORGS once they are.
+#if WG_PORT_FACTIONBORGS
 #nullable enable
 using Content.Server._NF.Shipyard.Systems;
 using Content.Server._WG.Cyborgs;
@@ -58,3 +61,5 @@ public sealed class FactionBorgCardTest
         await pair.CleanReturnAsync();
     }
 }
+
+#endif

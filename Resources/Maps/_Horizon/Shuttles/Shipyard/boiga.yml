@@ -536,15 +536,12 @@ entities:
     - type: DeviceNetwork
       deviceLists:
       - 2
-      - invalid
   - uid: 347
     components:
     - type: Transform
       pos: -3.5,0.5
       parent: 1
     - type: DeviceNetwork
-      configurators:
-      - invalid
       deviceLists:
       - 2
   - uid: 349
@@ -553,8 +550,6 @@ entities:
       pos: 0.5,1.5
       parent: 1
     - type: DeviceNetwork
-      configurators:
-      - invalid
       deviceLists:
       - 2
   - uid: 350
@@ -563,8 +558,6 @@ entities:
       pos: -3.5,-4.5
       parent: 1
     - type: DeviceNetwork
-      configurators:
-      - invalid
       deviceLists:
       - 2
 - proto: APCBasic
@@ -1320,8 +1313,6 @@ entities:
       pos: 2.5,1.5
       parent: 1
     - type: DeviceNetwork
-      configurators:
-      - invalid
       deviceLists:
       - 2
   - uid: 111
@@ -1330,8 +1321,6 @@ entities:
       pos: -4.5,-0.5
       parent: 1
     - type: DeviceNetwork
-      configurators:
-      - invalid
       deviceLists:
       - 2
 - proto: FirelockGlass
@@ -2073,8 +2062,6 @@ entities:
       pos: 3.5,-4.5
       parent: 1
     - type: DeviceNetwork
-      configurators:
-      - invalid
       deviceLists:
       - 286
     - type: AtmosPipeLayers

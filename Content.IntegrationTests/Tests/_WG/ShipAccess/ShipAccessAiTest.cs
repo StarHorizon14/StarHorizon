@@ -50,7 +50,13 @@ public sealed class ShipAccessAiTest
     /// <summary>Spawns an anchored vessel AI core and returns the AI held in it.</summary>
     private static EntityUid SpawnAi(IEntityManager entMan, Robust.Shared.Map.EntityCoordinates coords)
     {
-        var core = entMan.SpawnEntity("PlayerStationAiVessel", coords);
+        // WG-PORT(Tests): Wolfgate's PlayerStationAiVessel (a core that comes with an AI) isn't in StarHorizon; the empty
+        // station AI core gets the stock AI brain put into its mind slot instead.
+        var core = entMan.SpawnEntity("PlayerStationAiEmpty", coords);
+        var containers = entMan.System<SharedContainerSystem>();
+        if (containers.GetContainer(core, StationAiCoreComponent.Container).ContainedEntities.Count == 0)
+            entMan.System<SharedContainerSystem>().Insert(entMan.SpawnEntity("StationAiBrain", coords), containers.GetContainer(core, StationAiCoreComponent.Container));
+
         var xform = entMan.GetComponent<TransformComponent>(core);
         if (!xform.Anchored)
             entMan.System<SharedTransformSystem>().AnchorEntity((core, xform));

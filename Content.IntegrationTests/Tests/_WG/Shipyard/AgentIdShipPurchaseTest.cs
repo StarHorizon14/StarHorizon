@@ -36,11 +36,11 @@ namespace Content.IntegrationTests.Tests._WG.Shipyard;
 [TestOf(typeof(ShipyardSystem))]
 public sealed class AgentIdShipPurchaseTest
 {
-    private const string VesselProto = "Guppy";
+    private const string VesselProto = "Sparrow"; // WG-PORT(Tests): Wolfgate's Guppy isn't in StarHorizon's shipyard
     private const string AgentCard = "AgentIDCard";
     private const string Alias = "Ophelia Visaros";
-    private const string VoucherProto = "ShipVoucherFrontierService";
-    private const string VoucherVessel = "Spessbite";
+    private const string VoucherProto = "ShipVoucherFrontierShipyard"; // WG-PORT(Tests): StarHorizon's equivalent of Wolfgate's service voucher
+    private const string VoucherVessel = "Sparrow";
 
     [Test]
     public async Task AgentIdBecomesOwnerKey()

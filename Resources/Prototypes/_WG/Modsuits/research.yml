@@ -20,7 +20,7 @@
   - ModsuitModuleFlashlight
   position: -4,-2
   technologyPrerequisites:
-  - MagnetsTech
+  - NFMagnetsTech # WG-PORT(Modsuits): Frontier ignores the upstream MagnetsTech (Research/experimental.yml); NFMagnetsTech is its magboots tech
 
 - type: technology
   id: ModsuitEquipmentTech
@@ -126,7 +126,7 @@
   - ModsuitModulePatientTransport
   - ModsuitModuleQuickCarryAdvanced
   - ModsuitModuleNightVisor
-  position: 3,6
+  position: 3,7 # WG-PORT(Modsuits): was 3,6 (taken by NFSuperParts)
   technologyPrerequisites:
   - ModsuitsTech
 
@@ -147,7 +147,7 @@
   - ModsuitModuleBalloonBlower
   - ModsuitModuleStamper
   - ModsuitModuleFishingGlove
-  position: 4,7
+  position: 4,8 # WG-PORT(Modsuits): was 4,7 (taken by NFHardsuitsExperimentalProtection)
   technologyPrerequisites:
   - ModsuitsTech
 
@@ -174,6 +174,6 @@
   - ModsuitModuleShootingAssistant
   - ModsuitPlatingSecurity
   - ModsuitPlatingBrigMed
-  position: 4,1
+  position: 4,2 # WG-PORT(Modsuits): was 4,1 (taken by NFMatterEnergyConversion)
   technologyPrerequisites:
   - ModsuitsTech
