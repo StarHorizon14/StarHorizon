@@ -16,6 +16,21 @@ public sealed partial class ShipPreviewSystem
 {
     [Dependency] private IDependencyCollection _dependencies = default!;
     [Dependency] private ISerializationManager _serialization = default!;
+    [Dependency] private SpriteSystem _sprite = default!;
+
+    /// <summary>
+    /// StarHorizon: layers built while deserializing name no entity as their owner on this engine, and the first
+    /// visualizer to touch one fails an assertion and takes the client down. Copying a sprite gives its layers the
+    /// target as owner, so the artwork goes out to a scratch entity and back.
+    /// </summary>
+    private void OwnLayers(Entity<SpriteComponent> sprite)
+    {
+        var scratch = Spawn(null, MapCoordinates.Nullspace);
+        var copy = AddComp<SpriteComponent>(scratch);
+        _sprite.CopySprite(sprite.AsNullable(), (scratch, copy));
+        _sprite.CopySprite((scratch, copy), sprite.AsNullable());
+        Del(scratch);
+    }
 
     /// <summary>Initializes deserialized sprite artwork before preview entities start their visualizers.</summary>
     private bool TryLoadGrid(ShipPreviewHandle handle, MappingDataNode data,
@@ -55,6 +70,7 @@ public sealed partial class ShipPreviewSystem
                 var replacement = _serialization.CreateCopy(sprite, notNullableOverride: true);
                 RemComp<SpriteComponent>(uid);
                 AddComp(uid, replacement);
+                OwnLayers((uid, replacement));
             }
 
             foreach (var uid in reader.Result.Orphans)

@@ -269,6 +269,55 @@ public sealed class WGVehicleCrewTest
         await Finish(pair);
     }
 
+    /// <summary>StarHorizon: a player who takes the wheel of a crewed vehicle drives it, even while the crew still lives.</summary>
+    [Test]
+    public async Task PlayerAtTheWheelDrivesOverTheCrewsAutopilot()
+    {
+        await using var pair = await PoolManager.GetServerClient(new PoolSettings { Connected = true, Dirty = true });
+        var server = pair.Server;
+        var entMan = server.EntMan;
+        var rig = await BuildRig(pair, Crew);
+        EntityUid player = default;
+        EntityUid seat = default;
+        var start = Vector2.Zero;
+
+        await server.WaitAssertion(() =>
+        {
+            var crew = entMan.GetComponent<Content.Server._WG.NpcVehicleCrew.WGVehicleCrewComponent>(rig.Vehicle);
+            var driver = crew.Driver!.Value;
+            seat = crew.DriverSeat!.Value;
+            var buckle = server.System<Content.Shared.Buckle.SharedBuckleSystem>();
+            // Dragged out of the seat, wounded but alive: the crew has not given the vehicle up.
+            buckle.Unbuckle(driver, null);
+            server.System<Content.Shared.Mobs.Systems.MobStateSystem>()
+                .ChangeMobState(driver, Content.Shared.Mobs.MobState.Critical);
+
+            player = entMan.SpawnEntity("MobHuman", entMan.GetComponent<TransformComponent>(seat).Coordinates);
+            server.PlayerMan.SetAttachedEntity(pair.Player!, player);
+            Assert.That(buckle.TryBuckle(player, null, seat, popup: false), Is.True, "Test setup: the player could not sit down.");
+        });
+        await pair.RunTicksSync(30);
+        await server.WaitPost(() => start = WorldPosition(entMan, rig.Vehicle));
+
+        var held = typeof(Content.Shared.Movement.Components.InputMoverComponent).GetField("HeldMoveButtons")!;
+        for (var i = 0; i < pair.SecondsToTicks(3); i++)
+        {
+            await server.WaitPost(() => held.SetValue(entMan.GetComponent<Content.Shared.Movement.Components.InputMoverComponent>(player),
+                Content.Shared.Movement.Systems.MoveButtons.Up));
+            await server.WaitRunTicks(1);
+        }
+
+        await server.WaitAssertion(() =>
+        {
+            Assert.That(entMan.GetComponent<Content.Shared._WG.Vehicles.Base.RMCVehicleComponent>(rig.Vehicle).Operator,
+                Is.EqualTo(player), "Test setup: the player is not the operator.");
+            Assert.That((WorldPosition(entMan, rig.Vehicle) - start).Length(), Is.GreaterThan(1f),
+                "The vehicle did not answer the player's keys.");
+        });
+
+        await Finish(pair);
+    }
+
     [Test]
     public async Task GunnerShootsAHostileAndHoldsFireOnFriends()
     {

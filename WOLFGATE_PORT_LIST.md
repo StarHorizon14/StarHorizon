@@ -43,6 +43,7 @@
 | Cockpit и CombatConsole | новая консоль шаттла и орудий, полёт и стрельба из кресла пилота. Без камер корпуса, щитов, предупреждения о столкновении и ложных целей | 2543b8d |
 | ShipPreview | картинка корабля по его id: `wg_shippreview`. На боевом сервере не работает, пока карты не в `SharedMaps` | 2543b8d |
 | NpcPry и NpcNav | NPC бросает дверь, которую не может взломать; обходит перила и баррикады | 2543b8d |
+| Boombox | переносной магнитофон: играет треки и плейлисты по ссылке. Нужны yt-dlp и ffmpeg на хосте | не закоммичено |
 
 ---
 
@@ -116,7 +117,6 @@
 | JudgePatrol | 4 | Encounters, NpcCrew | NPC-патрули охраняют станцию |
 | Mines | 5 | BodyRig, EngineCompat | мины |
 | EnergyShield | 23 | BodyRig, LimbTargeting, Wolfmed | персональный энергощит |
-| Boombox | 15 | Audio, ShipPa | магнитофон |
 | LimbTargeting | 14 | Screentips, Wolfmed | выбор части тела для удара |
 | Caverns | 311 | Administration, Planets | пещеры (сильно завязаны на планеты) |
 

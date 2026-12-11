@@ -1,4 +1,6 @@
 using System.Numerics;
+using Content.Client._WG.CombatConsole;
+using Content.Client._WG.Stylesheets;
 using Content.Client.Resources;
 using Robust.Client.Graphics;
 using Robust.Client.ResourceManagement;
@@ -50,7 +52,7 @@ public sealed class WGVehicleRoundButton : ContainerButton
 
     protected override void Draw(DrawingHandleScreen handle)
     {
-        var skin = WGVehicleTheme.Skin;
+        var skin = WGInstrumentTheme.Skin;
         var center = PixelSizeBox.Center;
         var radius = MathF.Min(PixelWidth, PixelHeight) / 2f - UIScale;
         var lit = LitColor ?? skin.Good;
@@ -159,7 +161,7 @@ public sealed class WGVehicleRoundButton : ContainerButton
         }
     }
 
-    private void DrawKey(DrawingHandleScreen handle, Vector2 center, float unit, Color ink, WGVehicleSkin skin)
+    private void DrawKey(DrawingHandleScreen handle, Vector2 center, float unit, Color ink, WolfgateSkin skin)
     {
         if (!KeyInserted)
         {
@@ -186,8 +188,8 @@ public sealed class WGVehicleRoundButton : ContainerButton
 
     private void Letter(DrawingHandleScreen handle, string text, Vector2 center, float radius, Color ink)
     {
-        var font = WGVehicleTheme.Font(13);
+        var font = IoCManager.Resolve<IResourceCache>().GetFont(WGInstrumentTheme.Skin.MenuFonts, 13);
         var box = UIBox2.FromDimensions(center - new Vector2(radius * 0.6f), new Vector2(radius * 1.2f));
-        WGVehicleTheme.DrawFitted(handle, font, text, box, UIScale, ink);
+        WGInstrumentText.DrawFitted(handle, font, text, box, UIScale, ink);
     }
 }

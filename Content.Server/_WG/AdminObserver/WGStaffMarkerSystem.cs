@@ -42,13 +42,6 @@ public sealed partial class WGStaffMarkerSystem : EntitySystem
         args.VoiceName = Loc.GetString("wg-staff-marker-name", ("label", ent.Comp.Label), ("name", args.VoiceName));
     }
 
-    /// <summary>The visuals drawn on the avatar itself. A nameplate and a sigil sit beside it.</summary>
-    public const WGMarkerVisuals OnAvatar = WGMarkerVisuals.Aura | WGMarkerVisuals.Shield | WGMarkerVisuals.Hologram
-                                            | WGMarkerVisuals.Glyph | WGMarkerVisuals.Ring;
-
-    /// <summary>What an object, mob or character avatar gets when the admin chose nothing drawn on the avatar itself.</summary>
-    public const WGMarkerVisuals ObjectDefault = WGMarkerVisuals.Hologram | WGMarkerVisuals.Ring;
-
     /// <summary>Marks an entity as this admin, by their saved choices, rank and flags.</summary>
     public WGStaffMarkerComponent Mark(
         EntityUid uid,
@@ -73,7 +66,7 @@ public sealed partial class WGStaffMarkerSystem : EntitySystem
     {
         var marker = EnsureComp<WGStaffMarkerComponent>(uid);
         marker.Label = Label(settings.Wording, rank, account);
-        marker.Visuals = VisualsFor(kind, settings.Visuals);
+        marker.Visuals = VisualsFor(settings.Visuals);
         marker.Host = host;
         marker.Color = MarkerColor(settings.Color, host);
         marker.Ring = Variant(WGMarkerVisuals.Ring, settings.Ring);
@@ -85,16 +78,12 @@ public sealed partial class WGStaffMarkerSystem : EntitySystem
     }
 
     /// <summary>
-    /// The visuals an avatar is marked with: the chosen ones, never none. An object, mob or character could pass for
-    /// the real thing with a plate or sigil beside it and nothing else, so it also gets <see cref="ObjectDefault"/>
-    /// unless the admin chose something drawn on the avatar.
+    /// The visuals an avatar is marked with: exactly the chosen ones, or the nameplate if none. StarHorizon: Wolfgate
+    /// also forces a hologram and a ring onto object, mob and character avatars; here the checkboxes are obeyed.
     /// </summary>
-    public static WGMarkerVisuals VisualsFor(WGAvatarKind kind, WGMarkerVisuals chosen)
+    public static WGMarkerVisuals VisualsFor(WGMarkerVisuals chosen)
     {
         var visuals = chosen & Supported;
-        if (kind is WGAvatarKind.Object or WGAvatarKind.Mob or WGAvatarKind.Character && (visuals & OnAvatar) == 0)
-            visuals |= ObjectDefault;
-
         return visuals == WGMarkerVisuals.None ? WGMarkerVisuals.Nameplate : visuals;
     }
 

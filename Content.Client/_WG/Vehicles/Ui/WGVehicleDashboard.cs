@@ -1,5 +1,6 @@
 using System.Numerics;
 using System.Linq;
+using Content.Client._WG.CombatConsole;
 using Robust.Client.Graphics;
 using Robust.Client.UserInterface;
 using Robust.Client.UserInterface.Controls;
@@ -27,9 +28,9 @@ public sealed class WGVehicleDashboard : LayoutContainer
     private const float Inner = 34;
     private const float Vertical = 12;
 
-    public BoxContainer LeftBank { get; } = WGVehicleTheme.Column();
-    public BoxContainer RightBank { get; } = WGVehicleTheme.Column();
-    public BoxContainer Details { get; } = WGVehicleTheme.Column();
+    public BoxContainer LeftBank { get; } = WGInstrumentTheme.Column();
+    public BoxContainer RightBank { get; } = WGInstrumentTheme.Column();
+    public BoxContainer Details { get; } = WGInstrumentTheme.Column();
     public UIBox2 LeftBounds { get; private set; }
     public UIBox2 RightBounds { get; private set; }
     public UIBox2 TrayBounds { get; private set; }
@@ -96,8 +97,8 @@ public sealed class WGVehicleDashboard : LayoutContainer
         if (Details.Children.Any(child => child.Visible))
         {
             var box = new UIBox2(TrayBounds.TopLeft * UIScale, TrayBounds.BottomRight * UIScale);
-            handle.DrawRect(box, WGVehicleTheme.Ink.WithAlpha(0.86f));
-            handle.DrawRect(box, WGVehicleTheme.Accent.WithAlpha(0.5f), false);
+            handle.DrawRect(box, WGInstrumentTheme.Ink.WithAlpha(0.86f));
+            handle.DrawRect(box, WGInstrumentTheme.Accent.WithAlpha(0.5f), false);
         }
     }
 
@@ -124,10 +125,10 @@ public sealed class WGVehicleDashboard : LayoutContainer
             triangles[(i - 1) * 3 + 2] = points[i + 1];
         }
 
-        handle.DrawPrimitives(DrawPrimitiveTopology.TriangleList, triangles, WGVehicleTheme.Ink.WithAlpha(0.6f));
+        handle.DrawPrimitives(DrawPrimitiveTopology.TriangleList, triangles, WGInstrumentTheme.Ink.WithAlpha(0.6f));
         for (var i = 0; i < points.Length; i++)
-            handle.DrawLine(points[i], points[(i + 1) % points.Length], WGVehicleTheme.Accent.WithAlpha(0.5f));
+            handle.DrawLine(points[i], points[(i + 1) % points.Length], WGInstrumentTheme.Accent.WithAlpha(0.5f));
         var start = (bounds.TopLeft + new Vector2(mirror ? 58 : 22, 6)) * UIScale;
-        handle.DrawLine(start, start + new Vector2((width - 80) * UIScale, 0), WGVehicleTheme.Skin.EdgeLight);
+        handle.DrawLine(start, start + new Vector2((width - 80) * UIScale, 0), WGInstrumentTheme.Skin.EdgeLight);
     }
 }

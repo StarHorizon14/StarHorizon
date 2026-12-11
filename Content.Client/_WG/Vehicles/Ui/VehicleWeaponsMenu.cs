@@ -1,3 +1,4 @@
+using Content.Client._WG.CombatConsole;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -133,7 +134,7 @@ public sealed partial class VehicleWeaponsMenu : FancyWindow
                 MouseFilter = Control.MouseFilterMode.Stop,
             };
 
-            button.StyleBoxOverride = WGVehicleTheme.Face(selected ? Content.Client.Stylesheets.StyleNano.ButtonColorPressed : Content.Client.Stylesheets.StyleNano.ButtonColorDefault, selected ? WGVehicleTheme.Accent : WGVehicleTheme.Skin.EdgeLight, 0); // StarHorizon: stock colours instead of the CombatConsole skin
+            button.StyleBoxOverride = new WGConsoleStyleBox(selected ? "button_down" : "button_up", false, selected);
 
             button.ToolTip = GetHardpointDisplayName(hardpoint);
             button.OnPressed += _ =>

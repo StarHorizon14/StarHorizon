@@ -78,9 +78,8 @@ A preset has a kind. Ghost is the observer's own sprite.
 Object and Mob show an entity prototype: the server takes any that exists and can be spawned, the client refuses
 one with no sprite (`WGAvatarVisualsSystem.CanShow`; the server reads no sprites). The client copies the
 prototype's default sprite onto the observer and puts the observer's own back when it hides. It is the look as
-written in the prototype and does not animate with state. An object, mob or character with only a plate or sigil
-beside it could pass for the real thing, so one whose marker has nothing drawn on the avatar itself also gets the
-hologram and the ring. `WGAvatarPickerWindow` picks the prototype: the spawn menu, with picking in place of placing.
+written in the prototype and does not animate with state. The marker shows only the visuals the admin ticked
+(Wolfgate adds a hologram and a ring when none is drawn on the avatar itself; StarHorizon does not). `WGAvatarPickerWindow` picks the prototype: the spawn menu, with picking in place of placing.
 
 The one change of state is a rest pose. A prototype with `WGAvatarRest` names an RSI state for one of its sprite's
 layers, and the rest key (`ToggleStanding`, R by default) pressed in an avatar made from it lies the avatar down and

@@ -50,9 +50,8 @@ public sealed class StaffMarkerFloorTest
                 Assert.That(WGStaffMarkerSystem.MarkerColor(null, true), Is.EqualTo(WGStaffMarkerComponent.HostColor));
                 Assert.That(WGStaffMarkerSystem.MarkerColor("#00ff0000", true), Is.EqualTo(WGStaffMarkerComponent.HostColor),
                     "A fully transparent colour would hide the marker.");
-                Assert.That(WGStaffMarkerSystem.VisualsFor(WGAvatarKind.Character, WGMarkerVisuals.Sigil),
-                    Is.EqualTo(WGMarkerVisuals.Sigil | WGStaffMarkerSystem.ObjectDefault),
-                    "A character with only a sigil beside it could pass for a player.");
+                Assert.That(WGStaffMarkerSystem.VisualsFor(WGMarkerVisuals.Sigil), Is.EqualTo(WGMarkerVisuals.Sigil),
+                    "Only the ticked visuals are shown."); // StarHorizon
             });
 
             marker.Mark(marked, settings, "Head Admin", "moon", host: false);

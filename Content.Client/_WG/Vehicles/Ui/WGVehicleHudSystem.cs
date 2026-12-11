@@ -1,4 +1,5 @@
 using System.Numerics;
+using Content.Client._WG.CombatConsole;
 using Content.Client.UserInterface.Systems.Hotbar.Widgets;
 using Content.Shared._WG.Vehicles.Audio;
 using Content.Shared._WG.Vehicles.Base;
@@ -29,7 +30,7 @@ public sealed partial class WGVehicleHudSystem : EntitySystem
 
     private readonly WGVehicleEngineComponent _unpowered = new();
     private WGVehicleDashboard _panel = default!;
-    private WGVehicleGauge[] _gauges = Array.Empty<WGVehicleGauge>();
+    private WGGlassGauge[] _gauges = Array.Empty<WGGlassGauge>();
     private BoxContainer _driverGauges = default!;
     private BoxContainer _supplies = default!;
     private BoxContainer _gunnery = default!;
@@ -56,17 +57,17 @@ public sealed partial class WGVehicleHudSystem : EntitySystem
     public override void Initialize()
     {
         _panel = new WGVehicleDashboard();
-        _role = WGVehicleTheme.Label("wg-vehicle-hud-driver");
+        _role = WGInstrumentTheme.Label("wg-vehicle-hud-driver");
         _engineState = new Label { ClipText = true, HorizontalExpand = true };
         _role.MouseFilter = _engineState.MouseFilter = Control.MouseFilterMode.Ignore;
         _weapon = new Label { ClipText = true, HorizontalExpand = true };
         _ammo = new Label();
 
-        var speed = new WGVehicleGauge("wg-vehicle-gauge-speed", () => ReadGauge(_speedValue, _speedLimit, "wg-vehicle-unit-speed"));
-        var rpm = new WGVehicleGauge("wg-vehicle-gauge-rpm", () => ReadGauge(_rpmValue, 3000, "wg-vehicle-unit-rpm"));
-        var fuel = new WGVehicleGauge("wg-vehicle-gauge-fuel", () => ReadGauge(_fuelValue, 100, "wg-vehicle-unit-percent"), strip: true)
+        var speed = new WGGlassGauge("wg-vehicle-gauge-speed", () => ReadGauge(_speedValue, _speedLimit, "wg-vehicle-unit-speed"));
+        var rpm = new WGGlassGauge("wg-vehicle-gauge-rpm", () => ReadGauge(_rpmValue, 3000, "wg-vehicle-unit-rpm"));
+        var fuel = new WGGlassGauge("wg-vehicle-gauge-fuel", () => ReadGauge(_fuelValue, 100, "wg-vehicle-unit-percent"), strip: true)
             { CompactStrip = true, SetHeight = 52, HorizontalExpand = true };
-        var battery = new WGVehicleGauge("wg-vehicle-gauge-battery", () => ReadGauge(_batteryValue, 100, "wg-vehicle-unit-percent"), strip: true)
+        var battery = new WGGlassGauge("wg-vehicle-gauge-battery", () => ReadGauge(_batteryValue, 100, "wg-vehicle-unit-percent"), strip: true)
             { CompactStrip = true, SetHeight = 52, HorizontalExpand = true };
         _gauges = new[] { rpm, speed, fuel, battery };
         foreach (var dial in new[] { speed, rpm })
@@ -76,27 +77,27 @@ public sealed partial class WGVehicleHudSystem : EntitySystem
             dial.HorizontalExpand = false;
         }
 
-        _driverGauges = WGVehicleTheme.Row(speed, rpm);
+        _driverGauges = WGInstrumentTheme.Row(speed, rpm);
         _driverGauges.HorizontalAlignment = Control.HAlignment.Center;
         _driverGauges.HorizontalExpand = false;
-        _supplies = WGVehicleTheme.Row(fuel, battery);
-        _gunnery = WGVehicleTheme.Column(_weapon, _ammo);
+        _supplies = WGInstrumentTheme.Row(fuel, battery);
+        _gunnery = WGInstrumentTheme.Column(_weapon, _ammo);
 
         _key = new WGVehicleRoundButton(WGVehicleGlyph.Key);
-        _startStop = new WGVehicleRoundButton(WGVehicleGlyph.Power) { LitColor = WGVehicleTheme.Green };
-        _brake = new WGVehicleRoundButton(WGVehicleGlyph.Brake, "wg-vehicle-hud-brake") { LitColor = WGVehicleTheme.Red };
+        _startStop = new WGVehicleRoundButton(WGVehicleGlyph.Power) { LitColor = WGInstrumentTheme.Green };
+        _brake = new WGVehicleRoundButton(WGVehicleGlyph.Brake, "wg-vehicle-hud-brake") { LitColor = WGInstrumentTheme.Red };
         _headlights = new WGVehicleRoundButton(WGVehicleGlyph.Headlights, "wg-vehicle-hud-headlights")
-            { LitColor = WGVehicleTheme.Skin.Caution };
+            { LitColor = WGInstrumentTheme.Skin.Caution };
         _horn = new WGVehicleRoundButton(WGVehicleGlyph.Horn, "wg-vehicle-hud-horn");
-        _turretLock = new WGVehicleRoundButton(WGVehicleGlyph.TurretLock) { LitColor = WGVehicleTheme.Skin.Caution };
+        _turretLock = new WGVehicleRoundButton(WGVehicleGlyph.TurretLock) { LitColor = WGInstrumentTheme.Skin.Caution };
 
         _frameHealth = new Label { MouseFilter = Control.MouseFilterMode.Ignore };
-        _panel.LeftBank.AddChild(WGVehicleTheme.Row(_role, _engineState, _frameHealth));
+        _panel.LeftBank.AddChild(WGInstrumentTheme.Row(_role, _engineState, _frameHealth));
         _panel.LeftBank.AddChild(_driverGauges);
         _panel.LeftBank.AddChild(_gunnery);
         _panel.RightBank.AddChild(_supplies);
         InitializeVehicleControls(_key, _startStop, _brake, _headlights, _horn, _turretLock);
-        WGVehicleTheme.Install(_panel);
+        WGInstrumentTheme.Install(_panel);
 
         _key.OnPressed += _ => Send(new WGVehicleControlRequest(Net(), false) { Ignition = true });
         _startStop.OnPressed += _ => Send(new WGVehicleControlRequest(Net(), false) { StartStop = true });
@@ -205,7 +206,7 @@ public sealed partial class WGVehicleHudSystem : EntitySystem
             : engine.Running ? "wg-vehicle-hud-running"
             : engine.Powered ? "wg-vehicle-hud-accessory-state"
             : "wg-vehicle-hud-stopped");
-        _engineState.FontColorOverride = fuelWarning ? WGVehicleTheme.Red : null;
+        _engineState.FontColorOverride = fuelWarning ? WGInstrumentTheme.Red : null;
 
         _driverGauges.Visible = _supplies.Visible = driver;
         _gunnery.Visible = !driver;
@@ -216,7 +217,7 @@ public sealed partial class WGVehicleHudSystem : EntitySystem
         _key.KeyInserted = inserted;
         _key.KeyOn = engine.Electrics;
         _key.Lit = engine.Electrics;
-        _key.LitColor = WGVehicleTheme.Skin.Caution;
+        _key.LitColor = WGInstrumentTheme.Skin.Caution;
         _key.ToolTip = Loc.GetString(inserted ? "wg-vehicle-key-remove" : "wg-vehicle-key-insert");
         _startStop.Disabled = !inserted;
         _startStop.Lit = engine.Running;
@@ -265,9 +266,9 @@ public sealed partial class WGVehicleHudSystem : EntitySystem
         _panel.Fit(root.Size, bounds);
     }
 
-    private WGVehicleGaugeReading ReadGauge(float actual, float maximum, string unit)
+    private WGGaugeReading ReadGauge(float actual, float maximum, string unit)
     {
-        return WGVehicleGaugeReading.Number(_powered ? WGVehicleInstrumentStartup.Reading(actual, maximum, _startup) : 0,
+        return WGGaugeReading.Number(_powered ? WGVehicleInstrumentStartup.Reading(actual, maximum, _startup) : 0,
             0, maximum, unit);
     }
 }

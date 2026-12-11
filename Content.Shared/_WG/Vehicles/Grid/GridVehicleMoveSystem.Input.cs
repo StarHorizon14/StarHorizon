@@ -6,6 +6,7 @@ using Content.Shared.Movement.Components;
 using Content.Shared.Stunnable;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Maths;
+using Robust.Shared.Player;
 using Content.Shared.Movement.Systems;
 
 namespace Content.Shared._WG.Vehicles.Grid;
@@ -51,7 +52,9 @@ public sealed partial class GridVehicleMoverSystem : EntitySystem
             return default;
 
         // An NPC crew's driver steers through the autopilot instead of held keys.
-        if (TryComp<WGVehicleAutopilotComponent>(uid, out var autopilot) && autopilot.Active)
+        // StarHorizon: never over a player. The crew keep the autopilot while any of them lives, so a player in the
+        // seat of a wounded or dragged-out driver could not move the vehicle.
+        if (!HasComp<ActorComponent>(op) && TryComp<WGVehicleAutopilotComponent>(uid, out var autopilot) && autopilot.Active)
             return new VehicleControlInput(autopilot.Direction, autopilot.Throttle, autopilot.Steering);
 
         if (!TryComp<InputMoverComponent>(op, out var inputComp))

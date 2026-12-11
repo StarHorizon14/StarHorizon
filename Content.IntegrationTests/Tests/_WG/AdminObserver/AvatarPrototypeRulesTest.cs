@@ -107,10 +107,10 @@ public sealed class AvatarPrototypeRulesTest
             {
                 Assert.That(meta.EntityName, Is.EqualTo(prototype.Name));
                 Assert.That(meta.EntityDescription, Is.EqualTo(prototype.Description));
-                Assert.That(marker.Visuals, Is.EqualTo(WGMarkerVisuals.Nameplate | WGStaffMarkerSystem.ObjectDefault));
-                Assert.That(WGStaffMarkerSystem.VisualsFor(WGAvatarKind.Mob, WGMarkerVisuals.Sigil | WGMarkerVisuals.Aura),
-                    Is.EqualTo(WGMarkerVisuals.Sigil | WGMarkerVisuals.Aura), "A visual on the avatar of the admin's own choosing stands.");
-                Assert.That(WGStaffMarkerSystem.VisualsFor(WGAvatarKind.Ghost, WGMarkerVisuals.Nameplate), Is.EqualTo(WGMarkerVisuals.Nameplate));
+                Assert.That(marker.Visuals, Is.EqualTo(WGMarkerVisuals.Nameplate), "Only the ticked visuals are shown."); // StarHorizon
+                Assert.That(WGStaffMarkerSystem.VisualsFor(WGMarkerVisuals.Sigil | WGMarkerVisuals.Aura),
+                    Is.EqualTo(WGMarkerVisuals.Sigil | WGMarkerVisuals.Aura));
+                Assert.That(WGStaffMarkerSystem.VisualsFor(WGMarkerVisuals.None), Is.EqualTo(WGMarkerVisuals.Nameplate));
             });
         });
         await pair.RunTicksSync(10);

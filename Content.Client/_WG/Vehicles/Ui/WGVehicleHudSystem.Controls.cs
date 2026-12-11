@@ -1,5 +1,6 @@
 using Content.Shared._WG.Modsuits.Support;
 using Content.Shared.Actions.Components;
+using Content.Client._WG.CombatConsole;
 using System.Linq;
 using System.Numerics;
 using Content.Client.Actions;
@@ -47,7 +48,7 @@ public sealed partial class WGVehicleHudSystem
             _controls.AddChild(control);
         }
 
-        _parts = WGVehicleTheme.Column();
+        _parts = WGInstrumentTheme.Column();
         _detailHost = _panel.Details;
         var scroll = new ScrollContainer { SetHeight = 220, HorizontalExpand = true, HScrollEnabled = false, Visible = false };
         scroll.AddChild(_parts);
@@ -118,14 +119,14 @@ public sealed partial class WGVehicleHudSystem
         tab.OnPressed += _ => ShowDetail(menu);
         _controls.AddChild(tab);
         menu.OnClose += () => { tab.Orphan(); tab.Dispose(); };
-        WGVehicleTheme.Install(content);
+        WGInstrumentTheme.Install(content);
         return true;
     }
 
     private static void FlattenPanels(Control control)
     {
         if (control is PanelContainer panel)
-            panel.PanelOverride = WGVehicleTheme.Face(Color.Transparent, Color.Transparent, 0);
+            panel.PanelOverride = WGInstrumentTheme.Face(Color.Transparent, Color.Transparent, 0);
         foreach (var child in control.Children)
         {
             FlattenPanels(child);
@@ -189,8 +190,8 @@ public sealed partial class WGVehicleHudSystem
                 ClipText = true, SetWidth = 180, ToolTip = part.InstalledName };
             var bar = new ProgressBar { MinValue = 0, MaxValue = 1, HorizontalExpand = true, SetHeight = 8,
                 Value = part.HasIntegrity ? Math.Clamp(part.Integrity / MathF.Max(1, part.MaxIntegrity), 0, 1) : 0 };
-            var row = WGVehicleTheme.Row(label, bar);
-            WGVehicleTheme.Apply(row);
+            var row = WGInstrumentTheme.Row(label, bar);
+            WGInstrumentTheme.Apply(row);
             _parts.AddChild(row);
         }
     }
