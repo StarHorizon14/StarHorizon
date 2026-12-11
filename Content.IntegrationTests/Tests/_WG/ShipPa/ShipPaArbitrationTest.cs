@@ -12,7 +12,7 @@ namespace Content.IntegrationTests.Tests._WG.ShipPa;
 [TestOf(typeof(ShipPaSystem))]
 public sealed class ShipPaArbitrationTest
 {
-    private const string Chime = "/Audio/Announcements/attention.ogg";
+    private const string Chime = "/Audio/_WG/ShipPa/attention_mono.ogg";
 
 #if WG_PORT_WGSHUTTLES // WG-PORT(WGShuttles): The WG collision warning is not ported.
     [Test]

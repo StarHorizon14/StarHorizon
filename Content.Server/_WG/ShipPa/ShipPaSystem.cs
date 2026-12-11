@@ -23,7 +23,7 @@ public sealed partial class ShipPaSystem : EntitySystem
     /// <summary>How often expired broadcasts and queued speaker counts are cleaned up.</summary>
     private static readonly TimeSpan UpdateInterval = TimeSpan.FromSeconds(0.25);
 
-    private static readonly SoundSpecifier DefaultChime = new SoundPathSpecifier("/Audio/Announcements/attention.ogg");
+    private static readonly SoundSpecifier DefaultChime = new SoundPathSpecifier("/Audio/_WG/ShipPa/attention_mono.ogg");
 
     /// <summary>Grids whose speaker counts changed this tick, refreshed in bulk so power flicker is cheap.</summary>
     private readonly HashSet<EntityUid> _pendingCounts = new();

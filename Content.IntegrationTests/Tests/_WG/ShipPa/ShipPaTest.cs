@@ -27,7 +27,7 @@ public sealed class ShipPaTest
     private static readonly ProtoId<DamageTypePrototype> BluntProto = "Blunt";
 
     private const string SpeakerProto = "WGWallmountShipPaSpeaker";
-    private const string Chime = "/Audio/Announcements/attention.ogg";
+    private const string Chime = "/Audio/_WG/ShipPa/attention_mono.ogg";
 
     [Test]
     public async Task ShipPaLifecycleTest()

@@ -1,4 +1,5 @@
 using Content.Client._NF.Shipyard.UI;
+using Content.Client._WG.ShipPreview.UI; // WOLFGATE(ShipPreview)
 using Content.Shared.Containers.ItemSlots;
 using Content.Shared._Lua.Shipyard.BUIStates;
 using Content.Shared._Lua.Shipyard.Events;
@@ -15,6 +16,7 @@ namespace Content.Client._NF.Shipyard.BUI;
 public sealed class ShipyardConsoleBoundUserInterface : BoundUserInterface
 {
     private ShipyardConsoleMenu? _menu;
+    private ShipPreviewWindow? _previewWindow; // WOLFGATE(ShipPreview): one window, reused between ships
     // private ShipyardRulesPopup? _rulesWindow; // Frontier
     public int Balance { get; private set; }
 
@@ -32,6 +34,7 @@ public sealed class ShipyardConsoleBoundUserInterface : BoundUserInterface
             _menu = this.CreateWindow<ShipyardConsoleMenu>();
             _menu.OnOrderApproved += ApproveOrder;
             _menu.OnSellShip += SellShip;
+            _menu.OnPreviewShip += PreviewShip; // WOLFGATE(ShipPreview)
             _menu.OnUnassignDeed += UnassignDeed;
             _menu.OnRenameShip += RenameShip;
             _menu.OnDockPortSelected += SelectDockPort;
@@ -122,6 +125,29 @@ public sealed class ShipyardConsoleBoundUserInterface : BoundUserInterface
     {
         SendMessage(new ShipyardConsoleRenameMessage(newName));
     }
+
+    // WOLFGATE(ShipPreview) START
+    private void PreviewShip(VesselPrototype vessel)
+    {
+        if (_previewWindow is not { IsOpen: true })
+        {
+            _previewWindow = ShipPreviewWindow.Open(vessel);
+            return;
+        }
+
+        _previewWindow.SetVessel(vessel);
+        _previewWindow.MoveToFront();
+    }
+
+    protected override void Dispose(bool disposing)
+    {
+        base.Dispose(disposing);
+
+        // Closing the window releases the preview map.
+        if (disposing)
+            _previewWindow?.Close();
+    }
+    // WOLFGATE END
 
     private void SelectDockPort(NetEntity? port)
     { SendMessage(new SelectDockPortMessage(port)); }

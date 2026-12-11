@@ -22,6 +22,10 @@
                    HorizontalExpand="True"
                    HorizontalAlignment="Right"
                    VerticalAlignment="Center" />
+            <Button Name="GuidebookButton"
+                    Text="{Loc 'shipyard-console-guidebook'}"
+                    StyleClasses="ButtonSquare"
+                    Margin="8 0 0 0" />
         </BoxContainer>
     </BoxContainer>
 </DefaultWindow>

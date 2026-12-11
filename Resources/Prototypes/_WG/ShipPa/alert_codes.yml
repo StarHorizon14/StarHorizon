@@ -7,7 +7,7 @@
   announcement: ship-alert-code-green-announcement
   color: "#3fe05a"
   order: 0
-  sound: /Audio/Announcements/attention.ogg
+  sound: /Audio/_WG/ShipPa/attention_mono.ogg
 
 - type: shipAlertCode
   id: WGShipCodeYellow
@@ -16,7 +16,7 @@
   announcement: ship-alert-code-yellow-announcement
   color: "#ffd23f"
   order: 1
-  sound: /Audio/Misc/bluealert.ogg
+  sound: /Audio/_WG/ShipPa/bluealert_mono.ogg
 
 - type: shipAlertCode
   id: WGShipCodeRed
@@ -25,7 +25,7 @@
   announcement: ship-alert-code-red-announcement
   color: "#ff3030"
   order: 2
-  sound: /Audio/Misc/redalert.ogg
+  sound: /Audio/_WG/ShipPa/redalert_mono.ogg
 
 - type: shipAlertCode
   id: WGShipCodeBlack
@@ -34,4 +34,4 @@
   announcement: ship-alert-code-black-announcement
   color: "#d0d0d0"
   order: 3
-  sound: /Audio/Announcements/war.ogg
+  sound: /Audio/_WG/ShipPa/war_mono.ogg

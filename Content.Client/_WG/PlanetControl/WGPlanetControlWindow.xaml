@@ -1,0 +1,51 @@
+<!-- StarHorizon: the planet control window; names avoid DefaultWindow's own: CloseButton, ContentsContainer, TitleLabel, WindowHeader. -->
+<DefaultWindow xmlns="https://spacestation14.io"
+               Title="{Loc 'wg-planet-control-title'}"
+               MinSize="620 340"
+               SetSize="680 400">
+    <BoxContainer Orientation="Horizontal" Margin="4" SeparationOverride="8">
+        <BoxContainer Orientation="Vertical" MinWidth="200" VerticalExpand="True">
+            <ItemList Name="PlanetList" VerticalExpand="True" SelectMode="Single" />
+            <Button Name="RefreshButton" Text="{Loc 'wg-planet-control-refresh'}" StyleClasses="ButtonSquare" Margin="0 4 0 0" />
+        </BoxContainer>
+
+        <BoxContainer Orientation="Vertical" HorizontalExpand="True" SeparationOverride="8">
+            <Label Name="PlanetLabel" StyleClasses="LabelHeading" />
+            <Label Name="StatusLabel" StyleClasses="LabelSubText" />
+
+            <!-- Light -->
+            <BoxContainer Orientation="Horizontal" SeparationOverride="4">
+                <Label Text="{Loc 'wg-planet-control-light'}" StyleClasses="LabelKeyText" MinWidth="80" VerticalAlignment="Center" />
+                <LineEdit Name="LightEdit" PlaceHolder="#RRGGBB" MinWidth="80" />
+                <Button Name="LightButton" Text="{Loc 'wg-planet-control-set'}" StyleClasses="ButtonSquare" />
+                <Button Name="DawnButton" Text="{Loc 'wg-planet-control-dawn'}" StyleClasses="ButtonSquare" />
+                <Button Name="NoonButton" Text="{Loc 'wg-planet-control-noon'}" StyleClasses="ButtonSquare" />
+                <Button Name="DuskButton" Text="{Loc 'wg-planet-control-dusk'}" StyleClasses="ButtonSquare" />
+                <Button Name="MidnightButton" Text="{Loc 'wg-planet-control-midnight'}" StyleClasses="ButtonSquare" />
+            </BoxContainer>
+
+            <!-- Weather -->
+            <BoxContainer Orientation="Horizontal" SeparationOverride="4">
+                <Label Text="{Loc 'wg-planet-control-weather'}" StyleClasses="LabelKeyText" MinWidth="80" VerticalAlignment="Center" />
+                <OptionButton Name="WeatherOption" HorizontalExpand="True" />
+                <LineEdit Name="WeatherSecondsEdit" Text="600" MinWidth="60" ToolTip="{Loc 'wg-planet-control-weather-seconds'}" />
+                <Button Name="WeatherButton" Text="{Loc 'wg-planet-control-set'}" StyleClasses="ButtonSquare" />
+            </BoxContainer>
+
+            <!-- Temperature -->
+            <BoxContainer Orientation="Horizontal" SeparationOverride="4">
+                <Label Text="{Loc 'wg-planet-control-temperature'}" StyleClasses="LabelKeyText" MinWidth="80" VerticalAlignment="Center" />
+                <LineEdit Name="TemperatureEdit" Text="293.15" MinWidth="70" />
+                <Label Text="K" VerticalAlignment="Center" />
+                <Button Name="TemperatureButton" Text="{Loc 'wg-planet-control-set'}" StyleClasses="ButtonSquare" />
+            </BoxContainer>
+
+            <!-- Gravity -->
+            <BoxContainer Orientation="Horizontal" SeparationOverride="4">
+                <Label Text="{Loc 'wg-planet-control-gravity'}" StyleClasses="LabelKeyText" MinWidth="80" VerticalAlignment="Center" />
+                <Button Name="GravityOnButton" Text="{Loc 'wg-planet-control-gravity-on'}" StyleClasses="ButtonSquare" />
+                <Button Name="GravityOffButton" Text="{Loc 'wg-planet-control-gravity-off'}" StyleClasses="ButtonSquare" />
+            </BoxContainer>
+        </BoxContainer>
+    </BoxContainer>
+</DefaultWindow>

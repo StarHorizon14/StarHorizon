@@ -30,7 +30,7 @@ public sealed partial class ShipAlertComponent : Component
     [DataField, AutoNetworkedField] public float Volume = 1f;
 
     /// <summary>Looped on every speaker while general quarters is sounded.</summary>
-    [DataField] public SoundSpecifier GeneralQuartersAlarm = new SoundPathSpecifier("/Audio/Misc/redalert.ogg");
+    [DataField] public SoundSpecifier GeneralQuartersAlarm = new SoundPathSpecifier("/Audio/_WG/ShipPa/redalert_mono.ogg");
 
     [DataField] public LocId GeneralQuartersAnnouncement = "ship-pa-general-quarters-announcement";
 
@@ -46,7 +46,7 @@ public sealed partial class ShipAlertComponent : Component
     [DataField] public SoundSpecifier? GeneralQuartersSecureSound;
 
     /// <summary>Played before free-text announcements.</summary>
-    [DataField] public SoundSpecifier AnnouncementChime = new SoundPathSpecifier("/Audio/Announcements/attention.ogg");
+    [DataField] public SoundSpecifier AnnouncementChime = new SoundPathSpecifier("/Audio/_WG/ShipPa/attention_mono.ogg");
 
     [DataField] public TimeSpan AnnouncementCooldown = TimeSpan.FromSeconds(5);
 

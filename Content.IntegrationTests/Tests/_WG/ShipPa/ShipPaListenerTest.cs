@@ -58,7 +58,7 @@ public sealed class ShipPaListenerTest
             var state = em.AddComponent<ShipPaBroadcastComponent>(grid);
             state.Broadcasts.Add(new ShipPaBroadcast
             {
-                Id = 1, Key = "music", Path = "/Audio/Announcements/attention.ogg",
+                Id = 1, Key = "music", Path = "/Audio/_WG/ShipPa/attention_mono.ogg",
                 Start = timing.CurTime - TimeSpan.FromSeconds(0.2), Length = 0.91f, Loop = true, Priority = 10,
                 Params = AudioParams.Default.WithLoop(true),
             });
@@ -103,7 +103,7 @@ public sealed class ShipPaListenerTest
             var state = em.GetComponent<ShipPaBroadcastComponent>(grid);
             state.Broadcasts.Add(new ShipPaBroadcast
             {
-                Id = 2, Key = "alarm", Path = "/Audio/Announcements/attention.ogg",
+                Id = 2, Key = "alarm", Path = "/Audio/_WG/ShipPa/attention_mono.ogg",
                 Start = timing.CurTime, Length = 0.91f, Loop = true, Priority = 20,
                 Params = AudioParams.Default.WithLoop(true),
             });
@@ -125,7 +125,7 @@ public sealed class ShipPaListenerTest
             Assert.That(Voices(em)[0].BroadcastId, Is.EqualTo(1), "Music resumes its existing timeline after the alarm.");
 
             // A release that overtakes replicated state must dispose and never recreate the source.
-            pa.ReleasePath("/Audio/Announcements/attention.ogg");
+            pa.ReleasePath("/Audio/_WG/ShipPa/attention_mono.ogg");
             pa.FrameUpdate(0.3f);
             Assert.That(Voices(em), Is.Empty);
             em.DeleteEntity(map);
@@ -152,7 +152,7 @@ public sealed class ShipPaListenerTest
         await server.WaitAssertion(() =>
         {
             var resources = server.ResolveDependency<IResourceManager>();
-            using var input = resources.ContentFileRead("/Audio/Announcements/attention.ogg");
+            using var input = resources.ContentFileRead("/Audio/_WG/ShipPa/attention_mono.ogg");
             using var output = new System.IO.MemoryStream();
             input.CopyTo(output);
             bytes = output.ToArray();
@@ -250,7 +250,7 @@ public sealed class ShipPaListenerTest
             };
             broadcast = new ShipPaBroadcast
             {
-                Id = 900, Key = "announcement", Path = "/Audio/Announcements/attention.ogg",
+                Id = 900, Key = "announcement", Path = "/Audio/_WG/ShipPa/attention_mono.ogg",
                 Start = timing.CurTime + TimeSpan.FromSeconds(ShipPaPlaybackPolicy.StartLeadSeconds),
                 Length = 0.91f, Priority = 30, Kind = ShipPaBroadcastKind.Announcement,
                 Params = AudioParams.Default,

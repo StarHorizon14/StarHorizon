@@ -16,7 +16,7 @@ namespace Content.IntegrationTests.Tests._WG.ShipPa;
 [TestOf(typeof(ShipPaSystem))]
 public sealed class ShipPaFallbackTest
 {
-    private static readonly SoundPathSpecifier Chime = new("/Audio/Announcements/attention.ogg");
+    private static readonly SoundPathSpecifier Chime = new("/Audio/_WG/ShipPa/attention_mono.ogg");
 
     [Test]
     public async Task AirAlarmsStandInUntilASpeakerIsPlaced()

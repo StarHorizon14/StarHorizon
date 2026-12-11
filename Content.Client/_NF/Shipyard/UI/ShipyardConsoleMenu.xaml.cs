@@ -37,6 +37,7 @@ public sealed partial class ShipyardConsoleMenu : FancyWindow
     [Dependency] private readonly IUserInterfaceManager _userInterfaceManager = default!;    // Horizon
 
     public event Action<ButtonEventArgs>? OnSellShip;
+    public event Action<VesselPrototype>? OnPreviewShip; // WOLFGATE(ShipPreview)
     public event Action<ButtonEventArgs>? OnOrderApproved;
     public event Action<ButtonEventArgs>? OnUnassignDeed;
     public event Action<string>? OnRenameShip;
@@ -427,9 +428,10 @@ public sealed partial class ShipyardConsoleMenu : FancyWindow
                 ClassIcon = { Texture = _sprite.GetState(classRsi).Frame0 },
                 EngineIcon = { Texture = _sprite.Frame0(_protoManager.Index(engineProtoId)) },
                 Purchase = { Disabled = !canPurchase },
-                Guidebook = { Disabled = prototype.GuidebookPage is null, TooltipDelay = 0.2f, ToolTip = prototype.Description },
+                Preview = { TooltipDelay = 0.2f, ToolTip = prototype.Description }, // WOLFGATE(ShipPreview)
                 Price = { Text = priceText },
             };
+            vesselEntry.Preview.OnPressed += _ => OnPreviewShip?.Invoke(prototype); // WOLFGATE(ShipPreview)
             vesselEntry.Purchase.OnConfirming += OnStartConfirmingPurchase;
             vesselEntry.Purchase.OnPressed += (args) => { _currentlyConfirmingButton = null; OnOrderApproved?.Invoke(args); };
             Vessels.AddChild(vesselEntry);
