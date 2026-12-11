@@ -106,6 +106,10 @@
   - type: ContainerContainer
     containers:
       fuelSlot: !type:ContainerSlot
+  # WOLFGATE(Drydock): build cost the drydock prices the controller's rebuild and salvage from
+  - type: Construction
+    graph: WGAmeController
+    node: controller
   - type: GuideHelp
     guides:
     - AME

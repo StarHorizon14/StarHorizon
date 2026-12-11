@@ -2,6 +2,7 @@ using System.Linq;
 using System.Numerics;
 using Content.Server.Atmos.EntitySystems;
 using Content.Server.Explosion.Components;
+using Content.Server._WG.AdminVessels; // WOLFGATE(AdminVessels)
 using Content.Shared.CCVar;
 using Content.Shared.Damage;
 using Content.Shared.Database;
@@ -509,6 +510,9 @@ public sealed partial class ExplosionSystem
     {
         if (_tileDefinitionManager[tileRef.Tile.TypeId] is not ContentTileDefinition tileDef
             || tileDef.Indestructible)
+            return;
+
+        if (HasComp<WGBlastproofFloorsComponent>(tileRef.GridUid)) // WOLFGATE(AdminVessels): a blast-proof grid loses no tile
             return;
 
         if (!CanCreateVacuum)
