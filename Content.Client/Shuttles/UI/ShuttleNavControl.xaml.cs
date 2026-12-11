@@ -285,7 +285,7 @@ public partial class ShuttleNavControl : BaseShuttleControl // Mono
         Reset
     }
 
-    public sealed class RadarModeButton : BaseButton
+    public sealed partial class RadarModeButton : BaseButton // WOLFGATE(CombatConsole): partial
     {
         private readonly RadarModeButtonIcon _icon;
 
@@ -304,6 +304,10 @@ public partial class ShuttleNavControl : BaseShuttleControl // Mono
 
         protected override void Draw(DrawingHandleScreen handle)
         {
+            // WOLFGATE(CombatConsole) START: instrument scopes draw these buttons with the console palette.
+            if (WgDrawInstrument(handle))
+                return;
+            // WOLFGATE END
             var alpha = DrawMode switch
             {
                 DrawModeEnum.Pressed => 0.62f,
@@ -421,6 +425,10 @@ public partial class ShuttleNavControl : BaseShuttleControl // Mono
     protected override void KeyBindUp(GUIBoundKeyEventArgs args)
     {
         base.KeyBindUp(args);
+
+        // WOLFGATE(Cockpit): a cockpit aim handler owns its consumed click through release.
+        if (args.Handled)
+            return;
 
         // Frontier: Clicking coordinates
         if (args.Function != EngineKeyFunctions.UIClick)

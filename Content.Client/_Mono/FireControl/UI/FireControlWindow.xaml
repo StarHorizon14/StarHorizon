@@ -5,6 +5,7 @@
             xmlns:gfx="clr-namespace:Robust.Client.Graphics;assembly=Robust.Client"
             xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
             xmlns:ui="clr-namespace:Content.Client._Mono.FireControl.UI"
+            xmlns:wg="clr-namespace:Content.Client._WG.CombatConsole"
             Title="{Loc 'gunnery-window-title'}"
             SetSize="1000 800"
             MinSize="1000 800">
@@ -78,8 +79,9 @@
                     <gfx:StyleBoxFlat BackgroundColor="#111111" />
                 </PanelContainer.PanelOverride>
                 <ScrollContainer VerticalExpand="True" HScrollEnabled="False">
-                    <BoxContainer Name="ControllablesBox" Orientation="Vertical"
-                                 HorizontalExpand="True" StyleClasses="transparentItemList"/>
+                    <!-- WOLFGATE(CombatConsole): fit weapon controls into an adaptive battery grid. -->
+                    <wg:WGWeaponGrid Name="ControllablesBox"
+                                     HorizontalExpand="True" VerticalExpand="True" StyleClasses="transparentItemList"/>
                 </ScrollContainer>
             </PanelContainer>
             </BoxContainer>

@@ -58,6 +58,7 @@ public sealed partial class ShuttleConsoleBoundUserInterface : BoundUserInterfac
         WgHailOpen(); // WOLFGATE(Hailing): the hail window and its requests
         WgShipOpen(); // WOLFGATE(Shuttles): the ship tab
         WgBoardingOpen(); // WOLFGATE(BoardingAction): the banner's release button
+        WgCockpitAutoEnter(); // WOLFGATE(Cockpit): enter the cockpit by itself when the helm opens while buckled.
         // Horizon: landing pads
         _window.NavContainer.OnLandingRequest += land =>
         {

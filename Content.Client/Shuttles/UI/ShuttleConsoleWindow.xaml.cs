@@ -112,6 +112,7 @@ public sealed partial class ShuttleConsoleWindow : FancyWindow,
         WgAccessInitialize(); // WOLFGATE(ShipAccess)
         WgHailInitialize(); // WOLFGATE(Hailing): hail button and banner
         WgShipInitialize(); // WOLFGATE(Shuttles): ship tab
+        WgInitializeInstruments(); // WOLFGATE(CombatConsole): the instrument skin; builds on the tabs above
     }
 
     private void ClearModes(ShuttleConsoleMode mode)

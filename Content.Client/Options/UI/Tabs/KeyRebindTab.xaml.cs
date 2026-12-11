@@ -276,6 +276,10 @@ namespace Content.Client.Options.UI.Tabs
             AddButton(ContentKeyFunctions.ShuttleRotateLeft);
             AddButton(ContentKeyFunctions.ShuttleRotateRight);
             AddButton(ContentKeyFunctions.ShuttleBrake);
+            // WOLFGATE(Cockpit) START: cockpit fire-group hotkeys
+            foreach (var key in Content.Shared._WG.Cockpit.WGCockpitKeys.WeaponGroups)
+                AddButton(key);
+            // WOLFGATE END
 
             AddHeader("ui-options-header-map-editor");
             AddButton(EngineKeyFunctions.EditorPlaceObject);

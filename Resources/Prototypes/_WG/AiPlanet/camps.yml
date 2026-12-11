@@ -1,0 +1,28 @@
+# StarHorizon: the NPC camps wg_aiplanet sets on a new planet, after Wolfgate's open planet camps.
+
+- type: wgAiCamp
+  id: WGAiCampOutpost
+  profile: WGCrewProfilePirate
+  faction: NFPirate
+  minGuards: 2
+  maxGuards: 3
+  cover: [ CMBarricadeSandbag, RMCBarricadeWood ]
+  coverCount: 5
+
+- type: wgAiCamp
+  id: WGAiCampPirates
+  profile: WGCrewProfilePirate
+  faction: NFPirate
+  minGuards: 4
+  maxGuards: 6
+  cover: [ CMBarricadeSandbag, CMBarricadeSandbag, CMBarricadeMetal ]
+
+- type: wgAiCamp
+  id: WGAiCampMotorised
+  profile: WGCrewProfilePirate
+  faction: NFPirate
+  skill: Veteran
+  minGuards: 3
+  maxGuards: 4
+  cover: [ CMBarricadeMetal, RMCBarricadePlasteel ]
+  vehicle: WGVehicleCrewSpawnerPirateHumvee

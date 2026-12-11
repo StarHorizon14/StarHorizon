@@ -695,8 +695,8 @@ public sealed partial class WGEncounterSchedulerSystem : EntitySystem
 
         return false;
 #else
-        // WG-PORT(Planets): the body above needs Planets
-        return false;
+        // StarHorizon: its planets are single biome maps.
+        return map is { } surface && HasComp<Content.Shared.Parallax.Biomes.BiomeComponent>(surface);
 #endif
     }
 

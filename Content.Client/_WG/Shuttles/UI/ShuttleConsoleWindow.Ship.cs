@@ -6,8 +6,8 @@ namespace Content.Client.Shuttles.UI;
 
 /// <summary>
 /// The SHIP tab: the whole hull with its damage, fires, pressure and dead power, and the ship's PA and alarms.
-/// StarHorizon's cut of Wolfgate's ShuttleConsoleWindow.Wolfgate.cs, without the cockpit and hull cameras
-/// (WG-PORT(Cockpit)).
+/// StarHorizon's cut of Wolfgate's ShuttleConsoleWindow.Wolfgate.cs, without the hull cameras
+/// (WG-PORT(ExternalCamera)).
 /// </summary>
 public sealed partial class ShuttleConsoleWindow
 {
@@ -75,7 +75,7 @@ public sealed partial class ShuttleConsoleWindow
     /// <summary>Feeds fresh hull telemetry to the tab; a reply arriving after it has gone is dropped.</summary>
     public void UpdateShipStatus(ShipStatusMessage message)
     {
-        if (_mode == ShuttleConsoleMode.Ship)
+        if (_mode == ShuttleConsoleMode.Ship || WgCockpitActive) // WOLFGATE(Cockpit)
             ShipContainer.UpdateStatus(message);
     }
 }

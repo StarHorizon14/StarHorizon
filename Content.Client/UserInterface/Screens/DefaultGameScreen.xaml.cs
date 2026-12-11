@@ -33,7 +33,7 @@ public sealed partial class DefaultGameScreen : InGameScreen
     private void ResizeActionContainer()
     {
         float indent = Inventory.Size.Y + TopBar.Size.Y + 40;
-        Actions.ActionsContainer.MaxGridHeight = MainViewport.Size.Y - indent;
+        Actions.ActionsContainer.MaxGridHeight = Math.Max(MainViewport.Size.Y - indent, 1); // WOLFGATE(Cockpit): small cockpit viewports keep a positive limit.
     }
 
     private void ChatOnResizeFinish(Vector2 _)

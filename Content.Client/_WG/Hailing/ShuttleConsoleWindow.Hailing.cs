@@ -1,4 +1,4 @@
-// WG-PORT(Cockpit): using Content.Client._WG.Cockpit;
+using Content.Client._WG.Cockpit;
 using Content.Client._WG.Hailing;
 using Content.Shared._WG.Hailing;
 using Robust.Client.UserInterface;
@@ -55,8 +55,6 @@ public sealed partial class ShuttleConsoleWindow
         window.OfferRequested += () => HailOfferRequested?.Invoke();
     }
 
-    // WG-PORT(Cockpit): WgHailJoinComms put the hail strip on the cockpit's comms housing; StarHorizon has no cockpit.
-#if WG_PORT_COCKPIT
     /// <summary>
     /// Puts the hail strip on the caption row of the cockpit's communications housing, and takes it back
     /// out when the cockpit's lease ends.
@@ -90,7 +88,6 @@ public sealed partial class ShuttleConsoleWindow
         row.SetPositionInParent(0);
         lease.Remember(strip.Orphan);
     }
-#endif
 
     private HailStrip WgHailCreateStrip()
     {

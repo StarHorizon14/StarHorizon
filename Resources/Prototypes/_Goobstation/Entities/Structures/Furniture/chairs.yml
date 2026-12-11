@@ -6,6 +6,7 @@
   parent: BaseVehicle
   abstract: true
   components:
+  - type: WGCockpitSeat # WOLFGATE(Cockpit): office chairs can host the buckled piloting HUD.
   - type: Anchorable
   - type: Rotatable
     rotateWhileAnchored: true

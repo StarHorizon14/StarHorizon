@@ -84,7 +84,7 @@ public sealed partial class ShipAlertSystem : EntitySystem
         // The helm only holds a state while it is open (NetTraffic), so the opening viewer needs a fresh one.
         // StarHorizon: the helm here keeps its state while closed (no WG NetTraffic), and there is no Cockpit status
         // EntityManager.System<Content.Server.Shuttles.Systems.ShuttleConsoleSystem>().WgRefreshConsole(ent);
-        // EntityManager.System<Content.Server.Shuttles.Systems.ShuttleConsoleSystem>().WgCockpitConsoleOpened(ent, args.Actor); // WG-PORT(Cockpit)
+        EntityManager.System<Content.Server.Shuttles.Systems.ShuttleConsoleSystem>().WgCockpitConsoleOpened(ent, args.Actor); // WOLFGATE(Cockpit)
         if (GetConsoleGrid(ent) is not { } grid)
             return;
 

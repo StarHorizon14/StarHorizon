@@ -11,7 +11,7 @@ public sealed partial class ShuttleConsoleBoundUserInterface
             return;
 
         _window.ShipStatusActiveChanged += (active, overlays) =>
-            SendMessage(new ShipStatusRequestMessage(active, overlays));
+            SendMessage(new ShipStatusRequestMessage(active, overlays, _window.WgHullOnly));
 
         _window.ShipCodeRequested += code => SendMessage(new ShipAlertCodeRequestMessage(code));
         _window.ShipGeneralQuartersRequested += active => SendMessage(new ShipGeneralQuartersRequestMessage(active));

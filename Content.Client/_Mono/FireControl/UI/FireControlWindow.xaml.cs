@@ -37,6 +37,7 @@ public sealed partial class FireControlWindow : FancyWindow
         SelectBallisticButton.OnPressed += SelectBallisticWeapons;
         SelectEnergyButton.OnPressed += SelectEnergyWeapons;
         SelectMissileButton.OnPressed += SelectMissileWeapons;
+        WgInitializeCombatConsole(); // WOLFGATE(CombatConsole): compose the instrument deck and fire-group controls.
     }
 
     private void SelectAllWeapons(BaseButton.ButtonEventArgs args)
@@ -128,8 +129,25 @@ public sealed partial class FireControlWindow : FancyWindow
         OnWeaponSelectionChanged?.Invoke();
     }
 
+    // WOLFGATE(CombatConsole) START: the weapon rows read their ammunition from the latest state.
+    private FireControlConsoleBoundInterfaceState? _currentState;
+
+    private void UpdateAllWeaponButtonTexts()
+    {
+        if (_currentState?.FireControllables is not { } controllables)
+            return;
+
+        foreach (var controllable in controllables)
+        {
+            if (WeaponsList.TryGetValue(controllable.NetEntity, out var button))
+                WgUpdateWeaponSupplyText(button, controllable);
+        }
+    }
+    // WOLFGATE END
+
     public void UpdateStatus(FireControlConsoleBoundInterfaceState state)
     {
+        _currentState = state; // WOLFGATE(CombatConsole)
         NavRadar.UpdateState(state.NavState);
 
         if (state.Connected)
@@ -169,6 +187,8 @@ public sealed partial class FireControlWindow : FancyWindow
         SelectBallisticButton.Disabled = !hasBallisticWeapons;
         SelectEnergyButton.Disabled = !hasEnergyWeapons;
         SelectMissileButton.Disabled = !hasMissileWeapons;
+        UpdateAllWeaponButtonTexts(); // WOLFGATE(CombatConsole)
+        WgUpdateCombatConsole(state); // WOLFGATE(CombatConsole): update groups and countermeasure telemetry.
     }
 
     private void UpdateWeaponsList(FireControlConsoleBoundInterfaceState state)

@@ -203,7 +203,7 @@ public sealed partial class FireControlSystem : EntitySystem
         if (!Resolve(uid, ref component))
             return;
 
-        NavInterfaceState navState = _shuttleConsoleSystem.GetNavState(uid, _shuttleConsoleSystem.GetAllDocks());
+        NavInterfaceState navState = _shuttleConsoleSystem.GetNavState(uid, WgGetDocks()); // WOLFGATE(CombatConsole): share docking discovery across same-tick snapshots
 
         List<FireControllableEntry> controllables = new();
         if (component.ConnectedServer != null && TryComp<FireControlServerComponent>(component.ConnectedServer, out var server))
@@ -217,6 +217,7 @@ public sealed partial class FireControlSystem : EntitySystem
                 controlled.NetEntity = EntityManager.GetNetEntity(controllable);
                 controlled.Coordinates = GetNetCoordinates(Transform(controllable).Coordinates);
                 controlled.Name = MetaData(controllable).EntityName;
+                (controlled.AmmoCount, controlled.HasManualReload) = GetWeaponAmmunitionInfo(controllable); // WOLFGATE(CombatConsole)
 
                 controllables.Add(controlled);
             }
@@ -225,6 +226,7 @@ public sealed partial class FireControlSystem : EntitySystem
         var array = controllables.ToArray();
 
         var state = new FireControlConsoleBoundInterfaceState(component.ConnectedServer != null, array, navState);
-        _ui.SetUiState(uid, FireControlConsoleUiKey.Key, state);
+        WgUpdateCombatState(uid, component, state); // WOLFGATE(CombatConsole): include group memory and countermeasure telemetry.
+        WgPublishState(uid, state); // WOLFGATE(CombatConsole): publish only changed gunnery snapshots.
     }
 }

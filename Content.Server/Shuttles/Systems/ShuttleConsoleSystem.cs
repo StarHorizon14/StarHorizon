@@ -337,6 +337,7 @@ public sealed partial class ShuttleConsoleSystem : SharedShuttleConsoleSystem
             {
                 TractorSources = GetTractorCaptureSources(shuttleGridUid), // WOLFGATE(TractorBeam)
                 Boarding = GetWgBoardingState(shuttleGridUid), // WOLFGATE(BoardingAction): hacks and disruption, for the helm banner.
+                CockpitAutopilotActive = GetWgCockpitAutopilotStatus(consoleUid), // WOLFGATE(Cockpit)
             }); // Horizon + Lua
         }
     }
@@ -368,6 +369,7 @@ public sealed partial class ShuttleConsoleSystem : SharedShuttleConsoleSystem
     {
         base.Update(frameTime);
         UpdateTractorCaptureWarnings(frameTime); // WOLFGATE(TractorBeam)
+        UpdateWgCockpitStatuses(frameTime); // WOLFGATE(Cockpit): keep autopilot lamps current while any helm page is open.
 
         var toRemove = new ValueList<(EntityUid, PilotComponent)>();
         var query = EntityQueryEnumerator<PilotComponent>();

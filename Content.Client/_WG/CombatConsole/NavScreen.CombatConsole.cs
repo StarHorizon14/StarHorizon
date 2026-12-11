@@ -1,0 +1,113 @@
+using Robust.Client.UserInterface.Controls;
+using Robust.Shared.Physics.Components;
+using Content.Client._WG.Cockpit;
+using Content.Client._WG.CombatConsole;
+using Content.Shared._WG.Shuttles;
+using static Content.Client._WG.CombatConsole.WGInstrumentTheme;
+
+namespace Content.Client.Shuttles.UI;
+
+public sealed partial class NavScreen
+{
+    /// <summary>Housing padding for the side banks, tight enough that each column fits the page without scrolling.</summary>
+    private const int WgPanelPadding = 8;
+
+    /// <summary>Space between a bank's title and its controls, and between the controls, in the side banks.</summary>
+    private const int WgPanelGap = 4;
+
+    /// <summary>The ship's latest fuel reserves, or null while the helm has no telemetry; the console window keeps it current.</summary>
+    public ShipFuelSummary? WgFuel { get; set; }
+
+    /// <summary>Arranges flight telemetry, radar and navigation switches in separate instrument banks; the cockpit key ends the left stack.</summary>
+    public void WgRefitInstruments(Button? cockpit = null)
+    {
+        ReadonlyDisplay.Margin = new Thickness(0);
+        NavDisplayLabel.MinHeight = 0;
+        NavDisplayLabel.VerticalExpand = false;
+        NavDisplayLabel.HorizontalExpand = true;
+        NavDisplayLabel.HorizontalAlignment = HAlignment.Stretch;
+        NavDisplayLabel.ClipText = true;
+        ReadonlyDisplay.Visible = false;
+        var speed = new WGGlassGauge("wg-gauge-speed", () => WgMotionReading(-1));
+        var yaw = new WGGlassGauge("wg-gauge-yaw", () => WgMotionReading(2));
+        var lateral = new WGGlassGauge("wg-gauge-lateral", () => WgMotionReading(0), true) { SetHeight = 44, CompactStrip = true };
+        var forward = new WGGlassGauge("wg-gauge-forward", () => WgMotionReading(1), true) { SetHeight = 44, CompactStrip = true };
+        ShuttleDesignation.ClipText = GridPosition.ClipText = true;
+        var identity = Column(NavDisplayLabel, ShuttleDesignation);
+        identity.SeparationOverride = 2;
+        var position = Label("wg-console-coordinates", Muted);
+        position.Margin = new Thickness(0);
+        var coordinateBody = Column(position, GridPosition);
+        coordinateBody.SeparationOverride = 0;
+        var coordinates = new WGGlassReadout(coordinateBody) { Name = "WgCoordinates" };
+        var fuel = new WGCockpitFuelBank(() => WgFuel, "Nav");
+        var instruments = Column(new WGGlassReadout(identity), Row(speed, yaw), forward, coordinates, lateral,
+            fuel, ReadonlyDisplay); // WG-PORT(ZLevels, CargoLoad, ShipModules): no altitude, cargo or module gauges
+        instruments.SeparationOverride = WgPanelGap;
+        var telemetry = Panel("wg-console-telemetry", instruments, padding: WgPanelPadding, gap: 2);
+        MaximumShuttleSpeedBox.Margin = IffSearchBox.Margin = MaximumIFFDistanceBox.Margin = new Thickness(0);
+        var motionControls = Column(DampenerModeButtons, MaximumShuttleSpeedBox, LandingToggle, TargetCoordsBox);
+        motionControls.SeparationOverride = WgPanelGap;
+        var motion = Panel("wg-console-motion", motionControls, padding: WgPanelPadding, gap: 2);
+        var gyro = Panel("wg-console-bearing", new WGHeadingInstrument(() =>
+            _entManager.TryGetComponent(_shuttleEntity, out TransformComponent? transform)
+                ? (-_xformSystem.GetWorldRotation(transform)).Reduced().FlipPositive().Degrees
+                : null) { MinHeight = 148 }, padding: WgPanelPadding, gap: 2);
+        var left = cockpit == null ? Column(gyro, telemetry) : Column(gyro, telemetry, cockpit);
+        left.Name = "WgNavLeftStack";
+        left.SeparationOverride = WgPanelGap;
+        left.MinWidth = left.MaxWidth = 280;
+
+        foreach (var control in ReadonlyDisplay.Children)
+        {
+            if (control is Label { HorizontalExpand: true } value)
+                value.ClipText = true;
+        }
+        var rangeInput = MaximumIFFDistanceValue.GetChild(0).GetChild(1);
+        rangeInput.MinWidth = 72;
+        rangeInput.HorizontalExpand = false;
+        var sensorControls = Column(IFFToggle, IFFShuttleToggle, DockToggle, IffSearchBox, MaximumIFFDistanceBox, ServiceFlagsBox);
+        sensorControls.SeparationOverride = WgPanelGap;
+        var sensors = Panel("wg-console-sensors", sensorControls, padding: WgPanelPadding, gap: 2);
+        NetworkPortsBox.Columns = 2;
+        NetworkPortsBox.Rows = 4;
+        NetworkPortsBox.HorizontalAlignment = HAlignment.Stretch;
+        NetworkPortsBox.Margin = new Thickness(0);
+        foreach (var control in NetworkPortsBox.Children)
+        {
+            control.SetWidth = 110;
+            control.HorizontalExpand = true;
+        }
+        var right = Column(motion, sensors, Panel("wg-console-auxiliary", NetworkPortsBox, padding: WgPanelPadding, gap: 2));
+        right.SeparationOverride = WgPanelGap;
+        right.MinWidth = right.MaxWidth = 260;
+        var radar = Scope("wg-console-navigation-scope", NavRadar);
+        var leftScroll = Scroll(left);
+        leftScroll.HorizontalExpand = false;
+        leftScroll.SetWidth = 280;
+        var rightScroll = Scroll(right);
+        rightScroll.HorizontalExpand = false;
+        rightScroll.SetWidth = 260;
+        RemoveAllChildren();
+        SeparationOverride = 8;
+        AddChild(WeaponsPanel); // StarHorizon: the helm's own weapon list stays; it hides itself without a fire server.
+        AddChild(leftScroll);
+        AddChild(radar);
+        AddChild(rightScroll);
+    }
+
+    private WGGaugeReading WgMotionReading(int axis)
+    {
+        double? value = null;
+        if (_entManager.TryGetComponent(_shuttleEntity, out PhysicsComponent? physics) &&
+            _entManager.TryGetComponent(_shuttleEntity, out TransformComponent? transform))
+        {
+            var velocity = (-_xformSystem.GetWorldRotation(transform)).RotateVec(physics.LinearVelocity);
+            value = axis switch { -1 => velocity.Length(), 0 => velocity.X, 1 => velocity.Y,
+                _ => -MathHelper.RadiansToDegrees(physics.AngularVelocity) };
+        }
+        var limit = WGGaugeScale.Ceiling(Math.Abs(value ?? 0), axis == 2 ? 90 : 100);
+        return WGGaugeReading.Number(value, axis == -1 ? 0 : -limit, limit,
+            axis == 2 ? "wg-gauge-unit-turn" : "wg-gauge-unit-speed", 1);
+    }
+}

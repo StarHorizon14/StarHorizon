@@ -1,4 +1,5 @@
-﻿using Content.Client.UserInterface.Systems.Info;
+﻿using Content.Client._WG.Cockpit; // WOLFGATE(Cockpit)
+using Content.Client.UserInterface.Systems.Info;
 using Content.Shared.Input;
 using JetBrains.Annotations;
 using Robust.Client.Input;
@@ -31,6 +32,7 @@ public sealed partial class EscapeContextUIController : UIController
         }
         else
         {
+            if (UIManager.GetUIController<WGCockpitUIController>().ExitOnEscape()) return; // WOLFGATE(Cockpit): Escape leaves the cockpit first.
             _escapeUIController.ToggleWindow();
         }
     }

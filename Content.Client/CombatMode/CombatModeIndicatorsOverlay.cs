@@ -56,6 +56,11 @@ public sealed class CombatModeIndicatorsOverlay : Overlay
 
     protected override bool BeforeDraw(in OverlayDrawArgs args)
     {
+        // WOLFGATE(Cockpit): character combat indicators must not cover the ship's aiming reticle.
+        if (Robust.Shared.IoC.IoCManager.Resolve<Robust.Client.UserInterface.IUserInterfaceManager>()
+            .GetUIController<Content.Client._WG.Cockpit.WGCockpitUIController>().Active)
+            return false;
+
         if (!_combat.IsInCombatMode())
             return false;
 
