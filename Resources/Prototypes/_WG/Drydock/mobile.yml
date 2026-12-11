@@ -45,9 +45,7 @@
     # 5%), 2% of walls, and 2 steel and 2 scrap chunks per tile lifted. Machines and computers also give up their boards
     # and parts. See the Drydock README.
     breakDefaultYield: 0.5
-    breakYield:
-      Plastitanium: 0.05
-      PdvComposite: 0.05
+    breakYield: {}
     breakTileYield:
       Steel: 2
     breakTileSalvage:
@@ -114,7 +112,7 @@
   # Pries only with the panel open, as on other machines.
   - type: WiresPanel
   - type: Construction
-    graph: Machine2x2
+    graph: Machine # WG-PORT: SH has no 2x2 machine graph
     node: machine
   - type: Sprite
     layers:
@@ -139,16 +137,7 @@
       - RawMaterial
       - Ingot
   - type: OreSiloClient
-  # Links a parts silo, whose machine parts stand in for refit materials, and a chemical silo the console lists. Parts
-  # silos then accept every machine part, board and salvaged hardware flatpack, so a break stores what it strips.
-  - type: FabricationSiloClient
-    parts:
-      components:
-      - MachinePart
-      - MachineBoard
-      - ComputerBoard
-      tags:
-      - WGSalvagedHardware
+  # WG-PORT(FabricationSilo): a parts and chemical silo link was here; the silos are not ported.
   # Medium-voltage draw, for a ship's MV network.
   - type: PowerConsumer
     voltage: Medium
@@ -200,11 +189,3 @@
       Steel: 20
       Plasteel: 10
       CableMV: 10
-    # Heavy industrial machine: motors for the arm and boom, plating for the frame.
-    tagRequirements:
-      MotorEconomy1:
-        amount: 4
-        defaultPrototype: MotorEconomy1
-      ArmorPlateEconomy1:
-        amount: 4
-        defaultPrototype: ArmorPlateEconomy1

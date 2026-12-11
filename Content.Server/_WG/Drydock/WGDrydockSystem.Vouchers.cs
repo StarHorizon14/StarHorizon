@@ -1,3 +1,4 @@
+using Content.Shared._Horizon.Shipyard.Components;
 using Content.Server.Chat.Managers;
 using Content.Shared._NF.Shipyard.Components;
 using Content.Shared.Chat;

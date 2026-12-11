@@ -29,8 +29,7 @@ public sealed partial class WGShipbreakerWarrantSystem : EntitySystem
     {
         base.Initialize();
         // Before the damage lands, while it still names who dealt it.
-        SubscribeLocalEvent<WGShipbreakerWarrantComponent, BeforeDamageChangedEvent>(OnDamaged,
-            before: [typeof(Content.Shared._Onyx.Wounds.WoundDamageRoutingSystem)]);
+        SubscribeLocalEvent<WGShipbreakerWarrantComponent, BeforeDamageChangedEvent>(OnDamaged); // StarHorizon: no Onyx wound routing to order before
         SubscribeLocalEvent<WGShipbreakerWarrantComponent, MobStateChangedEvent>(OnMobStateChanged);
         SubscribeLocalEvent<WGShipbreakerWarrantComponent, ComponentShutdown>(OnShutdown);
     }

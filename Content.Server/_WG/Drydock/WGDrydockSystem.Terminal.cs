@@ -66,7 +66,7 @@ public sealed partial class WGDrydockSystem
             return berths;
 
         var grid = Transform(terminal).GridUid;
-        foreach (var sink in _deviceLink.GetLinkedSinks((terminal, source), WGDrydockTerminalComponent.BerthPort))
+        foreach (var sink in source.Outputs.GetValueOrDefault(WGDrydockTerminalComponent.BerthPort) ?? new HashSet<EntityUid>()) // StarHorizon: engine v268 has no GetLinkedSinks
         {
             if (HasComp<WGDrydockConsoleComponent>(sink) && Transform(sink).GridUid == grid)
                 berths.Add(sink);

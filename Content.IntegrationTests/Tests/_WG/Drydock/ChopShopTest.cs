@@ -1,3 +1,4 @@
+#if WG_PORT_DRYDOCK_TESTS // WG-PORT(Drydock): needs Mono Company, hardpoints, planets, cargo load, grid settle or lathe silos; to be rewritten on what is ported
 using System.Linq;
 using System.Numerics;
 using Content.IntegrationTests.Pair;
@@ -398,3 +399,4 @@ public sealed class ChopShopTest
         await pair.CleanReturnAsync();
     }
 }
+#endif

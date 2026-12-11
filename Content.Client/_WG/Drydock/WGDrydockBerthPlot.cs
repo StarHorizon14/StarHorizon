@@ -308,10 +308,10 @@ public sealed partial class WGDrydockBerthPlot : Control
             return;
 
         _tiles.Clear();
-        var tiles = _map.GetAllTiles(ship.Value, grid);
-        while (tiles.MoveNext(out var tile))
+        // StarHorizon: engine v268 returns an IEnumerable here
+        foreach (var tile in _map.GetAllTiles(ship.Value, grid))
         {
-            _tiles.Add(tile!.Value.GridIndices);
+            _tiles.Add(tile.GridIndices);
         }
 
         Outline(_tiles, grid.TileSize, _shipFill, _shipEdges, p => p);

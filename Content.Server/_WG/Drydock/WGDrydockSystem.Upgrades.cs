@@ -1,3 +1,4 @@
+using Content.Shared.Construction.Components;
 using Content.Server.Construction;
 using Content.Server.Power.Components;
 using Content.Shared._WG.Drydock;
@@ -8,12 +9,12 @@ public sealed partial class WGDrydockSystem
 {
     private void InitializeUpgrades()
     {
-        SubscribeLocalEvent<WGDrydockCraneUpgradesComponent, RefreshPartsEvent>(OnCraneRefreshParts);
-        SubscribeLocalEvent<WGDrydockCraneUpgradesComponent, UpgradeExamineEvent>(OnCraneUpgradeExamine);
+        SubscribeLocalEvent<WGDrydockCraneUpgradesComponent, RefreshPartsEvent>((uid, comp, args) => OnCraneRefreshParts((uid, comp), args)); // StarHorizon: class event, not by ref
+        SubscribeLocalEvent<WGDrydockCraneUpgradesComponent, UpgradeExamineEvent>((uid, comp, args) => OnCraneUpgradeExamine((uid, comp), args));
     }
 
     /// <summary>Sets a crane's speed, reach and working draw from the tiers of its installed parts.</summary>
-    private void OnCraneRefreshParts(Entity<WGDrydockCraneUpgradesComponent> ent, ref RefreshPartsEvent args)
+    private void OnCraneRefreshParts(Entity<WGDrydockCraneUpgradesComponent> ent, RefreshPartsEvent args)
     {
         if (!TryComp<WGDrydockCraneComponent>(ent, out var crane))
             return;
@@ -45,7 +46,7 @@ public sealed partial class WGDrydockSystem
         Dirty(ent, crane);
     }
 
-    private void OnCraneUpgradeExamine(Entity<WGDrydockCraneUpgradesComponent> ent, ref UpgradeExamineEvent args)
+    private void OnCraneUpgradeExamine(Entity<WGDrydockCraneUpgradesComponent> ent, UpgradeExamineEvent args)
     {
         if (!TryComp<WGDrydockCraneComponent>(ent, out var crane))
             return;

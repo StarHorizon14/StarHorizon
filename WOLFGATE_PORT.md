@@ -798,3 +798,9 @@
 - Свет = ambient-свет карты (кнопки «Рассвет/Полдень/Закат/Ночь» задают цвет), погода = стандартная система погоды, температура = смесь газов карты (`MapAtmosphereComponent`), гравитация только вкл/выкл.
 - Не перенесено из оригинала: время суток, сезоны, плавная гравитация в g, флаг Sanctioned, температура в списке (нужны системы планет WG).
 - Файлы: `Content.Server/_WG/PlanetControl`, `Content.Client/_WG/PlanetControl`, тест `Tests/_WG/PlanetControl`, локаль `_WG/PlanetControl`.
+
+## Drydock (WG) — порт с урезанием
+- Скопирован модуль `_WG/Drydock` (server/shared/client, прототипы, карты, текстуры, en-локаль) + `_Mono/Grid` (GridModifier) + `WGBlastproofFloorsComponent`.
+- Вырезано (`WG-PORT(...)`): ShipModules, TradeGoods (цена работ = базовая), FabricationSilo, Lattice, Hardpoints, Mono Company, WG Planets (посадочные двигатели, APC-авария), refit Durasteel, тир-модификаторы корпуса Mono.
+- Хуки в общем коде помечены `WOLFGATE(Drydock)` (SharedFlatpackSystem, BluespaceErrorRule, MachineComponent.PartOverrides, ConstructionSystem.Machine, ame/science yml).
+- Интеграционные тесты Drydock отключены `#if WG_PORT_DRYDOCK_TESTS` (завязаны на вырезанные модули). YAMLLinter по Drydock/GridModifiers — чисто.

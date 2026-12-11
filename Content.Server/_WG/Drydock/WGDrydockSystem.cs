@@ -3,14 +3,11 @@ using Content.Shared._WG.ShipCommand;
 using System.Linq;
 using System.Numerics;
 using Content.Server._NF.Bank;
-using Content.Server._WG.Planets.Flight;
-using Content.Server._WG.TradeGoods.Systems;
 using Content.Server.Cargo.Systems;
 using Content.Server.Destructible;
 using Content.Server.Popups;
 using Content.Server.Preferences.Managers;
 using Content.Server.Shuttles.Components;
-using Content.Shared._Crescent.Hardpoints;
 using Content.Shared._Mono.ShipRepair.Components;
 using Content.Shared._Mono.Ships.Components;
 using Content.Shared._NF.Shipyard.Prototypes;
@@ -45,7 +42,6 @@ public sealed partial class WGDrydockSystem : EntitySystem
     [Dependency] private IPrototypeManager _prototype = default!;
     [Dependency] private SharedAudioSystem _audio = default!;
     [Dependency] private PopupSystem _popup = default!;
-    [Dependency] private Lattice.WGLatticeSystem _lattice = default!;
     [Dependency] private BankSystem _bank = default!;
     [Dependency] private UserInterfaceSystem _ui = default!;
     [Dependency] private SharedMapSystem _map = default!;
@@ -60,7 +56,6 @@ public sealed partial class WGDrydockSystem : EntitySystem
     [Dependency] private SharedPhysicsSystem _physics = default!;
     [Dependency] private SharedMaterialStorageSystem _materials = default!;
     [Dependency] private DestructibleSystem _destructible = default!;
-    [Dependency] private WGTradeMarketSystem _tradeMarket = default!;
     [Dependency] private WGShipServiceSystem _shipServices = default!;
     [Dependency] private ITileDefinitionManager _tileDefs = default!;
 
@@ -403,7 +398,7 @@ public sealed partial class WGDrydockSystem : EntitySystem
                     SpecId = specId,
                     Cost = comp != null ? RebuildPrice(comp, proto) : 0,
                     Prototype = proto.ID,
-                    Mounted = proto.TryComp<HardpointAnchorableOnlyComponent>(out _, Factory),
+                    Mounted = false, // WG-PORT(Hardpoints): a rebuilt gun mounts on its hardpoint; without hardpoints nothing is mounted
                     LocalPos = spec.LocalPosition,
                 });
             }
@@ -425,7 +420,7 @@ public sealed partial class WGDrydockSystem : EntitySystem
                 continue;
 
             var total = ent.Comp.TotalDamage;
-            var faulted = HasComp<WGCrashApcFaultComponent>(ent);
+            var faulted = false; // WG-PORT(Planets): an APC faulted by a crash landing
             if (total <= FixedPoint2.Zero && !faulted)
                 continue;
 
@@ -530,8 +525,7 @@ public sealed partial class WGDrydockSystem : EntitySystem
         if (!TryComp<DamageableComponent>(item.Target, out var damageable) || TerminatingOrDeleted(item.Target))
             return;
 
-        // A crash-faulted APC has no damage; the repair clears the fault the way a multitool would.
-        RemComp<WGCrashApcFaultComponent>(item.Target);
+        // WG-PORT(Planets): a crash-faulted APC was cleared here; there is no crash landing
         if (damageable.TotalDamage <= FixedPoint2.Zero)
             return;
 
@@ -724,9 +718,7 @@ public sealed partial class WGDrydockSystem : EntitySystem
                 }
             }
 
-            // Credit consoles also clean Drift soaked into a hull by the Coda.
-            if (job == null && chop == null && pay == null)
-                state.CleanDriftPrice = _lattice.CleanDriftQuote(berthed);
+            // WG-PORT(Lattice): credit consoles cleaned Drift soaked into a hull by the Coda; there is no Drift, so no price.
         }
 
         if (CanBreak(console, out var breaker))
@@ -874,7 +866,7 @@ public sealed partial class WGDrydockSystem : EntitySystem
             return;
         }
 
-        var price = _lattice.CleanDriftQuote(berthed);
+        var price = 0; // WG-PORT(Lattice): no Drift to clean
         if (price <= 0)
         {
             Deny(uid, comp, args.Actor, Loc.GetString("drydock-console-no-drift"));
@@ -886,7 +878,6 @@ public sealed partial class WGDrydockSystem : EntitySystem
         if (price > 0 && !TryCharge(uid, comp, args.Actor, price))
             return;
 
-        _lattice.CleanDrift(berthed);
         _shipServices.Record(uid, args.Actor, WGShipServiceKind.Drydock, Loc.GetString("wg-ship-service-drift"), basePrice, price, rule);
         _popup.PopupCursor(Loc.GetString("drydock-console-drift-cleaned", ("price", price.ToString("N0"))), args.Actor);
         UpdateUi(uid, comp, true);
@@ -1146,7 +1137,7 @@ public sealed partial class WGDrydockSystem : EntitySystem
         if (!TryComp<MapGridComponent>(ship, out var grid))
             return;
 
-        var tiles = _map.GetAllTiles(ship, grid);
+        var tiles = new WGTileCursor(_map.GetAllTiles(ship, grid)); // StarHorizon: engine v268 returns an IEnumerable
         while (job.SparkTiles.Count < MaxSparkTiles && tiles.MoveNext(out var tile))
         {
             var indices = tile!.Value.GridIndices;

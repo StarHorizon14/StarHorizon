@@ -1,4 +1,5 @@
 ﻿using Content.Shared.Construction.Components;
+using Content.Shared.Construction.Prototypes;
 using Robust.Shared.Containers;
 using Robust.Shared.Prototypes;
 
@@ -14,6 +15,13 @@ public sealed partial class MachineComponent : Component
     public Container BoardContainer = default!;
     [ViewVariables]
     public Container PartContainer = default!;
+
+    /// <summary>
+    /// WOLFGATE(Drydock): Mono's override of the parts a machine is first stocked with, which part refits use to
+    /// build machines with upgraded stock parts.
+    /// </summary>
+    [DataField]
+    public Dictionary<ProtoId<MachinePartPrototype>, EntProtoId> PartOverrides = new();
 }
 
 // Frontier: maintain upgradeable machine parts

@@ -21,8 +21,7 @@
       Plasma: 200
       Gold: 200
       Silver: 200
-      Uranium: 200
-      UraniumFissile: 12
+      Uranium: 212 # WG-PORT: no UraniumFissile in SH, folded into Uranium
   - price: 10000
     materials:
       Plastic: 400
@@ -52,8 +51,7 @@
       Plasma: 200
       Gold: 200
       Silver: 200
-      Uranium: 200
-      UraniumFissile: 12
+      Uranium: 212 # WG-PORT: no UraniumFissile in SH, folded into Uranium
   - price: 10000
     materials:
       Plastic: 400
@@ -83,8 +81,7 @@
       Plasma: 200
       Gold: 200
       Silver: 200
-      Uranium: 200
-      UraniumFissile: 12
+      Uranium: 212 # WG-PORT: no UraniumFissile in SH, folded into Uranium
   - price: 10000
     materials:
       Plastic: 400
@@ -94,38 +91,6 @@
       Uranium: 300
       Bluespace: 200
 
-# The landing thruster kit's conversion, done by the cranes on every linear thruster and kept through repairs. Priced
-# per thruster at twice the kit's value, in the kit's own materials. Combines with the thruster line.
-- type: wgShipRefit
-  id: WGRefitLandingThrusters
-  name: drydock-upgrade-landing-thrusters
-  mark: drydock-upgrade-landing-thrusters-mark
-  lamp: drydock-upgrade-landing-thrusters-lamp
-  effect: !type:WGLandingThrusterRefit
-  tiers:
-  - price: 800
-    materials:
-      Steel: 1500
-      Plastic: 500
-      Glass: 300
+# WG-PORT(Planets): the landing thruster refit (atmospheric flight) is not ported, it needs the planet flight systems.
 
-# Durasteel plating: every plastitanium wall replaced in place by its durasteel wall, five thirds as tough. At 1,000 cr a
-# wall, about three quarters of what a hull is worth per wall, plating a whole hull costs most of what the hull did. A
-# mobile drydock bills 15 plasteel and 5 plastitanium units per wall, so plating a Luda (398 walls) takes about 60
-# plasteel and 20 plastitanium sheets.
-- type: wgShipRefit
-  id: WGRefitDurasteel
-  name: drydock-upgrade-durasteel
-  mark: drydock-upgrade-durasteel-mark
-  lamp: drydock-upgrade-durasteel-lamp
-  effect: !type:WGHullPlatingRefit
-    plating:
-      WallPlastitanium: WGWallDurasteel
-      WallPlastitaniumDiagonal: WGWallDurasteelDiagonal
-      WallPlastitaniumCapital: WGWallDurasteelCapital
-      WallPlastitaniumDiagonalCapital: WGWallDurasteelDiagonalCapital
-  tiers:
-  - price: 1000
-    materials:
-      Plasteel: 15
-      Plastitanium: 5
+# WG-PORT(Walls): the durasteel plating refit is not ported, SH has no WGWallDurasteel / plastitanium capital walls.

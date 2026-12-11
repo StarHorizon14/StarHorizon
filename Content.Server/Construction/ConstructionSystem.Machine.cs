@@ -106,14 +106,20 @@ public sealed partial class ConstructionSystem
         foreach (var (part, amount) in machineBoard.Requirements)
         {
             var partProto = _prototypeManager.Index<MachinePartPrototype>(part);
+            // WOLFGATE(Drydock): Mono PartOverrides, a machine stocked with other than the stock part
+            var stockProto = component.PartOverrides.TryGetValue(part, out var overridden) ? overridden : partProto.StockPartPrototype;
             for (var i = 0; i < amount; i++)
             {
-                var p = EntityManager.SpawnEntity(partProto.StockPartPrototype, xform.Coordinates);
+                var p = EntityManager.SpawnEntity(stockProto, xform.Coordinates);
 
                 if (!_container.Insert(p, partContainer))
-                    throw new Exception($"Couldn't insert machine part of type {part} to machine with prototype {partProto.StockPartPrototype.ToString() ?? "N/A"}!");
+                    throw new Exception($"Couldn't insert machine part of type {part} to machine with prototype {stockProto.ToString() ?? "N/A"}!");
             }
         }
         // End Frontier: keep separate lists for upgradeable parts
+
+        // WOLFGATE(Drydock): Mono, overridden parts change the upgrade values
+        if (component.PartOverrides.Count > 0)
+            RefreshParts(uid, component);
     }
 }

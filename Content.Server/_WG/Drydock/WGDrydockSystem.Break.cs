@@ -1,3 +1,5 @@
+using Content.Shared._Horizon.Shipyard.Components;
+using Content.Shared.Cargo;
 using System.Linq;
 using System.Numerics;
 using Content.Server._NF.Shipyard.Systems;
@@ -9,8 +11,6 @@ using Content.Server.Construction;
 using Content.Server.Construction.Components;
 using Content.Server.Materials;
 using Content.Server.StationEvents.Components;
-using Content.Shared._Crescent.Hardpoints;
-using Content.Shared._Mono.Company;
 using Content.Shared._Mono.ShipRepair.Components;
 using Content.Shared._NF.Shipyard.Components;
 using Content.Shared._WG.Drydock;
@@ -50,8 +50,6 @@ public sealed partial class WGDrydockSystem
     /// <summary>Container a computer keeps its board in.</summary>
     private const string ComputerBoardContainer = "board";
 
-    /// <summary>Company of a player or ship with no faction.</summary>
-    private static readonly ProtoId<CompanyPrototype> NoFaction = "None";
 
     /// <summary>Damage type salvaged hardware unpacks with.</summary>
     private static readonly ProtoId<DamageTypePrototype> SalvageDamage = "Blunt";
@@ -209,9 +207,8 @@ public sealed partial class WGDrydockSystem
         if (IsOutpost(ship) || HasComp<WGDrydockUnbreakableComponent>(ship))
             return Loc.GetString("drydock-console-break-station");
 
-        // A company hangar ship is relaunched free each round, so breaking it would print money.
-        if (HasComp<Content.Server._WG.Companies.WGCompanyHangarShipComponent>(ship))
-            return Loc.GetString("wg-company-break-refused");
+        // WG-PORT(CompanyHangar): a company hangar ship is relaunched free each round, so breaking it would print money;
+        // the company hangar is not ported, so no ship is one
 
         if (HasIndestructibleBarrier(ship))
             return Loc.GetString("drydock-console-break-indestructible");
@@ -246,18 +243,8 @@ public sealed partial class WGDrydockSystem
     /// </summary>
     public string? FactionBreakRefusal(EntityUid ship, EntityUid breaker)
     {
-        if (ShipFaction(ship) is not { } shipFaction
-            || !TryComp<CompanyComponent>(breaker, out var faction) || faction.CompanyName != shipFaction)
-            return null;
-
-        return Loc.GetString("drydock-console-break-own-faction");
-    }
-
-    /// <summary>The faction a ship flies for, or null.</summary>
-    private string? ShipFaction(EntityUid ship)
-    {
-        var faction = CompOrNull<CompanyComponent>(ship)?.CompanyName.Id;
-        return string.IsNullOrEmpty(faction) || faction == NoFaction ? null : faction;
+        // WG-PORT(MonoCompany): ships and players have no Mono company here, so no faction can be breaking its own hull
+        return null;
     }
 
     /// <summary>
@@ -290,15 +277,15 @@ public sealed partial class WGDrydockSystem
         if (!TryComp<MapGridComponent>(ship, out var grid))
             return items;
 
-        var tiles = _map.GetAllTiles(ship, grid);
+        var tiles = new WGTileCursor(_map.GetAllTiles(ship, grid)); // StarHorizon: engine v268 returns an IEnumerable
         while (tiles.MoveNext(out var tile))
         {
             var index = tile.Value.GridIndices;
             var strip = 0;
-            var anchored = _map.GetAnchoredEntities(ship, grid, index);
+            var anchored = _map.GetAnchoredEntitiesEnumerator(ship, grid, index);
             while (anchored.MoveNext(out var uid))
             {
-                if (HasComp<ShipRepairableComponent>(uid))
+                if (HasComp<ShipRepairableComponent>(uid.Value))
                     strip++;
             }
 
@@ -564,7 +551,7 @@ public sealed partial class WGDrydockSystem
         if (!TryComp<MapGridComponent>(ship, out var grid))
             return total;
 
-        var tiles = _map.GetAllTiles(ship, grid);
+        var tiles = new WGTileCursor(_map.GetAllTiles(ship, grid)); // StarHorizon: engine v268 returns an IEnumerable
         while (tiles.MoveNext(out var tile))
         {
             AddTileYield(ship, grid, tile.Value.GridIndices, pay, total);
@@ -580,7 +567,7 @@ public sealed partial class WGDrydockSystem
     private void AddTileYield(EntityUid ship, MapGridComponent grid, Vector2i index, WGDrydockMaterialPaymentComponent pay,
         Dictionary<string, int> yield)
     {
-        var anchored = _map.GetAnchoredEntities(ship, grid, index);
+        var anchored = _map.GetAnchoredEntitiesEnumerator(ship, grid, index);
         while (anchored.MoveNext(out var uid))
         {
             if (!IsSalvagedWhole(uid.Value) && MetaData(uid.Value).EntityPrototype is { } proto)
@@ -620,7 +607,7 @@ public sealed partial class WGDrydockSystem
     /// <summary>Whether a stripped entity comes off whole as salvaged hardware: a gun on a hardpoint.</summary>
     private bool IsSalvagedWhole(EntityUid uid)
     {
-        return HasComp<HardpointAnchorableOnlyComponent>(uid);
+        return false; // WG-PORT(Hardpoints): salvaged whole were guns on a hardpoint
     }
 
     /// <summary>
@@ -701,7 +688,7 @@ public sealed partial class WGDrydockSystem
 
         LiftTiles(job);
         if (!TerminatingOrDeleted(ship))
-            EntityManager.System<Content.Server._WG.Performance.WGGridDeleteSystem>().QueueDel(ship);
+            QueueDel(ship); // WG-PORT(Performance): Wolfgate spread a grid's deletion over ticks (WGGridDeleteSystem)
     }
 
     /// <summary>Lifts a break's finished tiles in one change.</summary>
@@ -727,7 +714,7 @@ public sealed partial class WGDrydockSystem
     /// <summary>Whether a grid has one tile left, or none, not counting tiles waiting to lift.</summary>
     private bool IsLastTile(WGDrydockJobComponent job, MapGridComponent grid)
     {
-        var tiles = _map.GetAllTiles(job.Ship, grid);
+        var tiles = new WGTileCursor(_map.GetAllTiles(job.Ship, grid)); // StarHorizon: engine v268 returns an IEnumerable
         var count = 0;
         while (count < 2 && tiles.MoveNext(out var tile))
         {
@@ -776,9 +763,7 @@ public sealed partial class WGDrydockSystem
         _flatpack.SetupSalvagedFlatpack(pack, proto.ID,
             Loc.GetString("drydock-salvaged-flatpack-name", ("name", proto.Name)),
             Loc.GetString("drydock-salvaged-flatpack-description", ("name", proto.Name)));
-
-        if (crane.Valid)
-            _fabricationSilo.ReturnPart(crane, pack);
+        // WG-PORT(FabricationSilo): the flatpack stays where it was dropped; a parts silo would have taken it
     }
 
     /// <summary>
@@ -805,8 +790,7 @@ public sealed partial class WGDrydockSystem
                 if (HasComp<MaterialComponent>(part))
                     continue;
 
-                if (_container.Remove(part, container, destination: drop) && crane.Valid)
-                    _fabricationSilo.ReturnPart(crane, part);
+                _container.Remove(part, container, destination: drop); // WG-PORT(FabricationSilo): left where dropped
             }
         }
     }

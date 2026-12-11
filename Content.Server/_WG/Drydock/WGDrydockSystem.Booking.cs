@@ -8,8 +8,6 @@ using Content.Shared._NF.Bank.Components;
 using Content.Shared.Mobs.Components;
 using Content.Shared.Mobs.Systems;
 using Content.Shared._WG.Drydock;
-using Content.Shared._WG.ShipModules;
-using Content.Shared._WG.TradeGoods;
 using Robust.Shared.Map.Components;
 using Robust.Shared.Prototypes;
 
@@ -545,20 +543,20 @@ public sealed partial class WGDrydockSystem
             return items.Count == 0 ? Loc.GetString("drydock-console-nothing-to-repair") : null;
         }
 
-        if (WGShipModuleFitting.TryParse(upgrade, out var slot, out var module))
-            return BuildModuleWork(ship, comp, slot, module, out items);
+        // WG-PORT(ShipModules): a module fitting ("wg-module:<slot>:<module>") is not a refit; BuildModuleWork refuses it
+        if (upgrade.StartsWith("wg-module:", StringComparison.Ordinal))
+            return BuildModuleWork(ship, comp, 0, upgrade, out items);
 
         return BuildRefitWork(ship, comp, upgrade, out items);
     }
-
-    private static readonly ProtoId<WGTradeServicePrototype> DrydockService = "WGTradeServiceDrydock";
 
     /// <summary>Price of a repair (with its fee) or a refit, dearer while the yard is short of parts.</summary>
     private int WorkPrice(EntityUid console, EntityUid ship, WGDrydockConsoleComponent comp, string? upgrade, List<WGDrydockWorkItem> items)
     {
         var cost = items.Sum(i => i.Cost);
         var price = upgrade == null ? RepairFee(ship, comp) + cost : cost;
-        return Transform(console).GridUid is { } yard ? (int) MathF.Ceiling(price * _tradeMarket.ServicePrice(yard, DrydockService)) : price;
+        // WG-PORT(TradeGoods): the yard's price was scaled by the sector market's service price; here it is the base price
+        return price;
     }
 
     /// <summary>Orders two extents as (short, long).</summary>

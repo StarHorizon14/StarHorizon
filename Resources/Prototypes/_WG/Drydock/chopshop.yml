@@ -25,9 +25,7 @@
   - type: WGDrydockMaterialPayment
     structureYield: 0.02
     breakDefaultYield: 0.5
-    breakYield:
-      Plastitanium: 0.05
-      PdvComposite: 0.05
+    breakYield: {}
     breakTileYield:
       Steel: 2
     breakTileSalvage:
@@ -37,8 +35,6 @@
     warrantReward: 15000
     outlawFactions:
     - PirateNF
-    - WGAds
-    - WGAshfallReavers
 
 - type: humanoidProfile
   id: WGDrydockFenceProfile

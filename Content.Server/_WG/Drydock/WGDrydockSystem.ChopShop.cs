@@ -1,3 +1,4 @@
+using Content.Shared._Horizon.Shipyard.Components;
 using Content.Server._NF.Station.Components;
 using Content.Server._WG.Encounters.Components;
 using Content.Server.Stack;
@@ -107,7 +108,7 @@ public sealed partial class WGDrydockSystem
             return 0;
 
         var count = 0;
-        var tiles = _map.GetAllTiles(ship, grid);
+        var tiles = new WGTileCursor(_map.GetAllTiles(ship, grid)); // StarHorizon: engine v268 returns an IEnumerable
         while (tiles.MoveNext(out _))
         {
             count++;

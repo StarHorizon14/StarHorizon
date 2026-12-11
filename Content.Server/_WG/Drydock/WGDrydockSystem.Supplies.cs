@@ -1,7 +1,5 @@
 using System.Linq;
-using Content.Server._WG.Lathe;
 using Content.Shared._WG.Drydock;
-using Content.Shared._WG.Lathe;
 using Content.Shared.FixedPoint;
 using Content.Shared.Maps;
 using Content.Shared.Physics;
@@ -17,7 +15,6 @@ namespace Content.Server._WG.Drydock;
 /// </summary>
 public sealed partial class WGDrydockSystem
 {
-    [Dependency] private FabricationSiloSystem _fabricationSilo = default!;
     [Dependency] private WGPartRefitSystem _partRefits = default!;
     [Dependency] private TurfSystem _turf = default!;
 
@@ -86,81 +83,17 @@ public sealed partial class WGDrydockSystem
         return taken;
     }
 
+    // WG-PORT(FabricationSilo): the parts and chemical silos are not ported, so cranes have no parts or chemicals to
+    // draw on. Refits are paid in materials alone, and a broken ship's parts are left on the floor beside the crane.
+
     /// <summary>Everything in the cranes' parts silos, by prototype and name, for the console's supplies list.</summary>
-    private List<WGDrydockStoredPart> SiloContents(List<EntityUid> cranes)
-    {
-        var counts = new Dictionary<(string Prototype, string Name), int>();
-        foreach (var (silo, _) in PartsSilos(cranes))
-        {
-            foreach (var part in silo.Comp.Parts!.ContainedEntities)
-            {
-                var meta = MetaData(part);
-                if (meta.EntityPrototype?.ID is not { } id)
-                    continue;
+    private List<WGDrydockStoredPart> SiloContents(List<EntityUid> cranes) => new();
 
-                var key = (id, meta.EntityName);
-                counts[key] = counts.GetValueOrDefault(key) + _fabricationSilo.GetItemCount(part);
-            }
-        }
-
-        return counts.Select(c => new WGDrydockStoredPart(c.Key.Prototype, c.Key.Name, c.Value)).ToList();
-    }
-
-    /// <summary>
-    /// Parts refits install in the cranes' parts silos, by prototype. Other parts of the same type and rating, such as
-    /// trade goods, are left alone.
-    /// </summary>
-    private Dictionary<string, int> PartStock(List<EntityUid> cranes)
-    {
-        var stock = new Dictionary<string, int>();
-        foreach (var (silo, _) in PartsSilos(cranes))
-        {
-            foreach (var part in silo.Comp.Parts!.ContainedEntities)
-            {
-                if (MetaData(part).EntityPrototype?.ID is { } id && _partRefits.IsReplacement(id))
-                    stock[id] = stock.GetValueOrDefault(id) + _fabricationSilo.GetItemCount(part);
-            }
-        }
-
-        return stock;
-    }
+    /// <summary>Parts refits install in the cranes' parts silos, by prototype.</summary>
+    private Dictionary<string, int> PartStock(List<EntityUid> cranes) => new();
 
     /// <summary>Every reagent the cranes' chemical silos hold, by prototype.</summary>
-    private Dictionary<string, FixedPoint2> StoredChemicals(List<EntityUid> cranes)
-    {
-        var stored = new Dictionary<string, FixedPoint2>();
-        foreach (var (silo, _) in Silos(cranes, FabricationSiloKind.Chemicals))
-        {
-            if (!_fabricationSilo.TryGetSolution(silo, out _, out var solution))
-                continue;
-
-            foreach (var (reagent, quantity) in solution.Contents)
-            {
-                stored[reagent.Prototype] = stored.GetValueOrDefault(reagent.Prototype) + quantity;
-            }
-        }
-
-        return stored;
-    }
-
-    /// <summary>Each distinct parts silo linked to a crane that can reach it, with one such crane.</summary>
-    private List<(Entity<FabricationSiloComponent> Silo, EntityUid Crane)> PartsSilos(List<EntityUid> cranes)
-    {
-        return Silos(cranes, FabricationSiloKind.Parts).Where(s => s.Silo.Comp.Parts != null).ToList();
-    }
-
-    /// <summary>Each distinct silo of a kind linked to a crane that can reach it, with one such crane, in crane order.</summary>
-    private List<(Entity<FabricationSiloComponent> Silo, EntityUid Crane)> Silos(List<EntityUid> cranes, FabricationSiloKind kind)
-    {
-        var silos = new List<(Entity<FabricationSiloComponent>, EntityUid)>();
-        foreach (var crane in cranes)
-        {
-            if (_fabricationSilo.GetLinkedSilo(crane, kind) is { } silo && silos.All(s => s.Item1.Owner != silo.Owner))
-                silos.Add((silo, crane));
-        }
-
-        return silos;
-    }
+    private Dictionary<string, FixedPoint2> StoredChemicals(List<EntityUid> cranes) => new();
 
     /// <summary>Sums the parts work items take.</summary>
     private static Dictionary<string, int> SumParts(IEnumerable<WGDrydockWorkItem> items)
@@ -175,63 +108,25 @@ public sealed partial class WGDrydockSystem
         return parts;
     }
 
-    /// <summary>The parts of a bill the cranes' parts silos are short of.</summary>
-    private Dictionary<string, int> MissingParts(List<EntityUid> cranes, Dictionary<string, int> parts)
-    {
-        var silos = PartsSilos(cranes);
-        var missing = new Dictionary<string, int>();
-        foreach (var (id, amount) in parts)
-        {
-            var have = silos.Sum(s => _fabricationSilo.GetPartAmount(s.Crane, id));
-            if (have < amount)
-                missing[id] = amount - have;
-        }
+    /// <summary>The parts of a bill the cranes' parts silos are short of: all of it, there being no silos.</summary>
+    private Dictionary<string, int> MissingParts(List<EntityUid> cranes, Dictionary<string, int> parts) => new(parts);
 
-        return missing;
-    }
-
-    /// <summary>Takes a bill of parts from the cranes' parts silos; call after <see cref="MissingParts"/> finds none short.</summary>
+    /// <summary>Takes a bill of parts from the cranes' parts silos; no bill reaches here without silos.</summary>
     private void TakeParts(EntityUid console, List<EntityUid> cranes, Dictionary<string, int> parts)
     {
-        var silos = PartsSilos(cranes);
-        foreach (var (id, amount) in parts)
-        {
-            var left = amount;
-            foreach (var (_, crane) in silos)
-            {
-                if (left <= 0)
-                    break;
-
-                left -= _fabricationSilo.ConsumeParts(crane, id, left);
-            }
-
-            if (left > 0)
-                Log.Warning($"Drydock {ToPrettyString(console)} took {amount - left} of {amount} {id} it was paid.");
-        }
     }
 
-    /// <summary>
-    /// Returns parts to the first crane's parts silo that has room, or drops them at the first crane.
-    /// </summary>
+    /// <summary>Drops parts at the first crane, there being no parts silo to return them to.</summary>
     private void ReturnParts(List<EntityUid> cranes, Dictionary<string, int> parts)
     {
         if (parts.Count == 0 || cranes.FirstOrDefault(c => !TerminatingOrDeleted(c)) is not { Valid: true } drop)
             return;
 
-        var silos = PartsSilos(cranes);
         var coords = DropSpot(drop);
         foreach (var (id, amount) in parts)
         {
             for (var i = 0; i < amount; i++)
-            {
-                // Left at the crane when no silo takes it.
-                var part = Spawn(id, coords);
-                foreach (var (_, crane) in silos)
-                {
-                    if (_fabricationSilo.ReturnPart(crane, part))
-                        break;
-                }
-            }
+                Spawn(id, coords);
         }
     }
 

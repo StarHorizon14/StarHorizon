@@ -1,3 +1,4 @@
+#if WG_PORT_DRYDOCK_TESTS // WG-PORT(Drydock): the tests lean on Mono Company, hardpoints, planets, cargo load, grid settle and lathe silos; they are to be adapted to what is ported
 #nullable enable
 using System.Collections.Generic;
 using System.Linq;
@@ -183,3 +184,4 @@ public sealed class DrydockHailTest
         power.Powered = true;
     }
 }
+#endif
