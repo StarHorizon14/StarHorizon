@@ -2,9 +2,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Numerics;
 using Content.Client._WG.BoardingAction;
-#if WG_PORT_COCKPIT // WG-PORT(Cockpit)
 using Content.Client._WG.Cockpit;
-#endif
 using Content.IntegrationTests.Tests._WG.CargoLoad;
 using Content.Server._Mono.FireControl;
 using Content.Server._Mono.NPC.HTN;
@@ -581,7 +579,6 @@ public sealed class WGBoardingActionTest
         await pair.CleanReturnAsync();
     }
 
-#if WG_PORT_COCKPIT // WG-PORT(Cockpit): Rejected: the WG cockpit HUD.
     [Test]
     public async Task BannerShowsEachRowOnlyWhenItApplies()
     {
@@ -609,7 +606,6 @@ public sealed class WGBoardingActionTest
 
         await pair.CleanReturnAsync();
     }
-#endif
 
 // WG-PORT(FtlGroup): a jump undocks everything in StarHorizon, so there is no docked group to hold
 #if WG_PORT_FTLGROUP

@@ -41,11 +41,30 @@ public sealed partial class ShuttleConsoleWindow
         ShipContainer.VolumeRequested += volume => ShipVolumeRequested?.Invoke(volume);
 
         // Flipping an overlay changes what the server needs to send, so re-request with the new mask.
-        ShipContainer.OverlaysChanged += () =>
-        {
-            if (ShipContainer.Visible)
-                ShipStatusActiveChanged?.Invoke(true, ShipContainer.Overlays);
-        };
+        ShipContainer.OverlaysChanged += () => WgRequestShipStatus();
+    }
+
+    /// <summary>The navigation page's fuel gauge, the SHIP page and the cockpit all read the ship's status.</summary>
+    private bool WgStatusWanted => WgCockpitActive || _mode is ShuttleConsoleMode.Ship or ShuttleConsoleMode.Nav;
+
+    private (bool Active, ShipOverlays Overlays, bool HullOnly)? _wgStatusRequest;
+
+    /// <summary>
+    /// Tells the server whether this window wants hull telemetry and how much of it: everything for the ship page,
+    /// the summary alone for the navigation fuel gauge. Nothing is sent when the request has not changed, unless forced.
+    /// </summary>
+    public void WgRequestShipStatus(bool force = false)
+    {
+        var wanted = WgStatusWanted;
+        if (!wanted)
+            NavContainer.WgFuel = null;
+        if (ShipStatusActiveChanged is not { } changed)
+            return;
+        (bool Active, ShipOverlays Overlays, bool HullOnly) request = (wanted, ShipContainer.Overlays, wanted && WgHullOnly);
+        if (!force && _wgStatusRequest is { } last && last == request)
+            return;
+        _wgStatusRequest = request;
+        changed(wanted, ShipContainer.Overlays);
     }
 
     private void ShipPressed(BaseButton.ButtonEventArgs obj)
@@ -60,10 +79,8 @@ public sealed partial class ShuttleConsoleWindow
 
         ShipContainer.Visible = active;
 
-        if (!active)
+        if (!active && !WgCockpitActive)
             ShipContainer.ClearStatus();
-
-        ShipStatusActiveChanged?.Invoke(active, ShipContainer.Overlays);
     }
 
     private void WgShipUpdateState(EntityUid? shuttle, EntityUid console)
@@ -75,7 +92,10 @@ public sealed partial class ShuttleConsoleWindow
     /// <summary>Feeds fresh hull telemetry to the tab; a reply arriving after it has gone is dropped.</summary>
     public void UpdateShipStatus(ShipStatusMessage message)
     {
-        if (_mode == ShuttleConsoleMode.Ship || WgCockpitActive) // WOLFGATE(Cockpit)
+        if (!WgStatusWanted)
+            return;
+        NavContainer.WgFuel = message.Summary.Fuel;
+        if (WgCockpitActive || _mode == ShuttleConsoleMode.Ship) // WOLFGATE(Cockpit)
             ShipContainer.UpdateStatus(message);
     }
 }

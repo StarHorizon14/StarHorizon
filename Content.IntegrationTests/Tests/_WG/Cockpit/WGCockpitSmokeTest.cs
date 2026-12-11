@@ -82,6 +82,37 @@ public sealed class WGCockpitSmokeTest : InteractionTest
         await RunTicks(5);
     }
 
+    /// <summary>The way a player gets in: seated, the helm's interface opened by the server, nothing set by hand.</summary>
+    [Test]
+    public async Task OpeningTheHelmWhileSeatedEntersTheCockpit()
+    {
+        EntityUid console = default;
+        await Server.WaitAssertion(() =>
+        {
+            console = SEntMan.SpawnEntity("ComputerShuttle", MapData.GridCoords);
+            SEntMan.RemoveComponent<Content.Server.Power.Components.ApcPowerReceiverComponent>(console);
+            var chair = SEntMan.SpawnEntity("Chair", MapData.GridCoords);
+            Assert.That(SEntMan.System<SharedBuckleSystem>().TryBuckle(SPlayer, SPlayer, chair), Is.True);
+        });
+        await RunTicks(10);
+        await Server.WaitPost(() =>
+        {
+            SEntMan.EnsureComponent<PilotComponent>(SPlayer);
+            SEntMan.System<ShuttleConsoleSystem>().AddPilot(console, SPlayer, SEntMan.GetComponent<ShuttleConsoleComponent>(console));
+            SEntMan.System<SharedUserInterfaceSystem>().OpenUi(console, ShuttleConsoleUiKey.Key, SPlayer);
+        });
+        await RunTicks(60);
+        await Client.WaitAssertion(() =>
+        {
+            var ui = Client.ResolveDependency<IUserInterfaceManager>();
+            var controller = ui.GetUIController<WGCockpitUIController>();
+            Assert.That(controller.Active, Is.True, "Opening the helm from a seat must enter the cockpit.");
+        });
+        await Server.WaitPost(() =>
+            SEntMan.System<SharedUserInterfaceSystem>().CloseUi(console, ShuttleConsoleUiKey.Key, SPlayer));
+        await RunTicks(10);
+    }
+
     [Test]
     public async Task GunneryConsoleBuildsAndListsAWeapon()
     {

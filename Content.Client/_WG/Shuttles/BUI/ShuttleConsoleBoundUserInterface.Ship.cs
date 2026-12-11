@@ -10,8 +10,11 @@ public sealed partial class ShuttleConsoleBoundUserInterface
         if (_window == null)
             return;
 
+        _window.WgSetCockpitConsole(Owner); // WOLFGATE(Cockpit): bind fullscreen entry to this helm session.
+        WgCockpitGunneryOpen(); // WOLFGATE(Cockpit): route the optional weapon bank through the helm.
         _window.ShipStatusActiveChanged += (active, overlays) =>
             SendMessage(new ShipStatusRequestMessage(active, overlays, _window.WgHullOnly));
+        _window.WgRequestShipStatus(force: true); // The window opens on the navigation page, whose fuel gauge needs the summary.
 
         _window.ShipCodeRequested += code => SendMessage(new ShipAlertCodeRequestMessage(code));
         _window.ShipGeneralQuartersRequested += active => SendMessage(new ShipGeneralQuartersRequestMessage(active));
@@ -26,7 +29,12 @@ public sealed partial class ShuttleConsoleBoundUserInterface
     protected override void ReceiveMessage(BoundUserInterfaceMessage message)
     {
         base.ReceiveMessage(message);
+        WgCockpitGunneryReceive(message); // WOLFGATE(Cockpit): refresh the linked weapon bank independently.
         WgHailReceiveMessage(message); // WOLFGATE(Hailing): ships in range and why a hail stopped
+
+        // WOLFGATE(Cockpit): refresh the status lamp without changing the active MFD.
+        if (message is Content.Shared._WG.Cockpit.WGCockpitAutopilotUpdateMessage autopilot)
+            _window?.WgUpdateCockpitAutopilot(autopilot.Active);
 
         if (message is ShipStatusMessage status)
             _window?.UpdateShipStatus(status);

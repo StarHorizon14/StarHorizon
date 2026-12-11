@@ -337,7 +337,8 @@ public sealed partial class ShipAlarmPanel : BoxContainer
             row.AddChild(title);
             row.AddChild(remove);
 
-            // WG-PORT(CombatConsole): if (_wgInstrumentsRefitted) WgStyleQueueRow(row, remove);
+            if (_wgInstrumentsRefitted)
+                WgStyleQueueRow(row, remove);
 
             QueueList.AddChild(row);
         }

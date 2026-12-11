@@ -15,7 +15,7 @@
 - Wolfgate добавлен в `LEGAL.md` и `COPYRIGHT-AGPLv3.txt`. Эти правки входят в коммит 1.
 - Wolfgate работает на движке v295, StarHorizon на v268, поэтому вызовы нового API переписаны под старый.
 - Тестовый хелпер для создания гридов: `Content.IntegrationTests/Tests/_WG/WGEngineCompat.cs`. Входит в коммит 1.
-- Интеграционные тесты не запускались: тестовый харнесс падает на предупреждении SQLite о миграции, и это не связано с портом.
+- Интеграционные тесты `_WG` запускаются по модулям; что прошло и что нет — в конце файла.
 
 ---
 
@@ -713,7 +713,7 @@
 
 Отличия от Wolfgate:
 - В движке SH нет `ITransferManager`. Аудио идёт клиентам сетевыми событиями `InternetSoundChunkEvent` по 8 КБ (`InternetSoundChunkStream` на сервере, сборка в `InternetSoundSystem.OnChunk` на клиенте).
-- Нет проигрывания через громкую связь корабля (модуля ShipPa нет): команда `playinternetsoundpa` и галочка в окне убраны, вызовы ShipPa заменены заглушками `WGInternetSoundNoPa` / `WGInternetSoundNoPaMesh`.
+- **Не работает проигрывание через громкую связь корабля.** ShipPa перенесён позже, а звук из интернета всё ещё обращается к заглушкам `WGInternetSoundNoPa` / `WGInternetSoundNoPaMesh`, поэтому запрос по ссылке с консоли корабля отклоняется «нет динамиков» (из-за этого падают 17 тестов ShipPa). Команда `playinternetsoundpa` и галочка в окне админа убраны.
 - Нет бумбоксов (модуль Boombox не перенесён); система источников звука осталась, но громкость берёт из `wg.internet_sound.volume`.
 - Из модуля Audio не перенесены лимиты звуков при крушениях, доплер и прочие аудиофиксы.
 - В SH нет боевой музыки, поэтому `WgCombatMusicPlaying` всегда false.
@@ -729,6 +729,46 @@
 Перенесены: NpcCrew, Encounters, Traders, ShipCommand, ShipPa, ShipRepair, Shipyard, Hailing, BoardingAction, Cyborgs, ShipAccess, NpcIntents, NpcDialogue, CrewBarks, Cowardice, Cleaning, HullBond, BattleLoad. Хуки в общем коде помечены `WOLFGATE(Module)`, отсутствующие зависимости — `WG-PORT(Module)` и `#if WG_PORT_<MODULE>`. Локализация en-US и ru-RU.
 
 **Это меняет часть раздела 5.3 (Vehicles):**
-- NpcCrew теперь есть. Экипажи техники по-прежнему идут через прослойку `WGVehicleCrewRoles.cs`; перевод их на мобы NpcCrew не делался.
+- NpcCrew теперь есть, и экипажи техники построены на нём, как в Wolfgate; прослойка `WGVehicleCrewRoles.cs` удалена.
 - Строка «в StarHorizon нет сна NPC без игроков» неверна: у Horizon есть пауза NPC вдали от игроков (`npc.pause_when_no_players_in_range`, `NPCSystem.DistancePause.cs`). К ней подключён `WGCrewSleepSystem.StaysAwake`: занятой экипаж кораблей не засыпает.
 - Интеграционные тесты `_WG` модулей ИИ перенесены в `Content.IntegrationTests/Tests/_WG` и собираются; несовместимые с SH помечены `#if WG_PORT_<TAG>`.
+
+# Кабина и боевая консоль (Cockpit, CombatConsole)
+
+Консоль шаттла и консоль орудий получили новый вид. Чтобы войти в кабину: сесть на стул рядом с консолью шаттла и открыть консоль (кабина включится сама, настройка клиента `wg.cockpit_auto_enter`) или нажать «Enter Cockpit» на странице навигации. Выход — `Escape`, группы орудий — `Shift+1…4`. Интерфейс пока только на английском.
+
+Нет в SH: камеры корпуса, предупреждение о столкновении, щиты WG, модули корабля, добыча астероидов, пусковая ложных целей.
+
+# Компании игроков (Companies)
+
+Вкладка компании в редакторе персонажа: создание компании, ранги, зарплата, общий счёт, доля с продаж, корабли компании. Это не компании Mono: их правил «свой-чужой» для NPC в SH нет. Миграции БД `WolfgateCompanies` (SQLite и Postgres).
+
+# Админ-инструменты ИИ
+
+Все кнопки — в админ-панели, вкладка «Админ».
+
+| Кнопка / команда | Что делает |
+|---|---|
+| «Настройка экипажа» (`wg_crew`) | NPC-экипаж на любом корабле: посты, приказы, охрана |
+| «Энкаунтеры» (`wg_encounter`) | спавн NPC-корабля и управление им. Сейчас доступны только 2 тестовых: остальные летают на кораблях WG |
+| «Полигон ИИ» (`wg_testmap`) | новая карта с вооружённым кораблём и торговцами; `wg_testmap pirates\|boarders\|vehicle` спавнит противника |
+| «Планета с ИИ» (`wg_aiplanet [Grasslands\|Lavaland\|Snow]`) | новая планета с тремя лагерями пиратов и машиной с экипажем. Состав — `Resources/Prototypes/_WG/AiPlanet/camps.yml` |
+
+Игрок нанять экипаж не может: это только админская настройка.
+
+# Тесты
+
+Запуск по модулям: `dotnet test Content.IntegrationTests -c Debug --filter "FullyQualifiedName~Tests._WG.<Модуль>." -- NUnit.NumberOfTestWorkers=1` (на машине с 14 ГБ два теста параллельно не помещаются в память).
+
+Состояние на 2026-12-11:
+
+| Модули | Состояние |
+|---|---|
+| AiPlanet, NpcNav, CrewBarks, NpcDialogue, Cleaning, Cowardice, HullBond, BattleLoad, NpcFacing, NpcIntents, NpcVehicleCrew, Hailing, Traders, Cockpit | прошли |
+| ProfileSaves, Drones, TestRange, ShipCombat, ShipMissiles, Companies, NanoChat, Warheads, AdminObserver, Cyborgs, ShipAccess | прошли в прогоне второго помощника; после его правок и правок этого дня целиком не перезапускались |
+| ShipPa | 17 падают из-за заглушки звука из интернета |
+| Tether | 2 падают: не распаковывается гарпунная турель, гарпун не втыкается |
+| Shipyard | 2 падают: призрак удаляется вместе с проданным кораблём; переполненная коробка мешков |
+| Modsuits | ночное зрение падает, стартовые модули не перепроверены |
+| TractorBeam | перепроверен один тест |
+| BoardingAction, ShipCommand, Encounters, NpcCrew | целиком не запускались |

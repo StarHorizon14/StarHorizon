@@ -181,6 +181,7 @@
     preinstalled:
     - CrewManifestCartridge
     - NotekeeperCartridge
+    - NanoTaskCartridge # WOLFGATE(Cyborgs): the same apps as a crew PDA
     - NewsReaderCartridge
     - BountyContractsCartridge
     - AstroNavCartridge

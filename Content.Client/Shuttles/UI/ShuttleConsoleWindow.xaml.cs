@@ -203,6 +203,7 @@ public sealed partial class ShuttleConsoleWindow : FancyWindow,
         _mode = mode;
         ClearModes(mode);
         SetupMode(_mode);
+        WgRequestShipStatus(); // WOLFGATE(Shuttles): the pages differ in what telemetry they need
     }
 
     public enum ShuttleConsoleMode : byte

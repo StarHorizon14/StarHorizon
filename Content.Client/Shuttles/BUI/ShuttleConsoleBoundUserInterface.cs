@@ -136,5 +136,6 @@ public sealed partial class ShuttleConsoleBoundUserInterface : BoundUserInterfac
             return;
 
         _window?.UpdateState(Owner, cState);
+        _window?.WgUpdateCockpitAutopilot(cState.CockpitAutopilotActive); // WOLFGATE(Cockpit)
     }
 }

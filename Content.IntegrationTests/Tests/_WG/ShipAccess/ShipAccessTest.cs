@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Numerics;
 using Content.Client._WG.ShipAccess;
-// using Content.Client._WG.Stylesheets; // WG-PORT(Stylesheets)
+using Content.Client._WG.Stylesheets;
 using Content.Client.Shuttles.UI;
 using Content.IntegrationTests.Pair;
 using Content.Server._WG.ShipAccess;
@@ -802,7 +802,6 @@ public sealed class ShipAccessTest
     /// The notices on the access page, among them "only the owner can change who may board", wrap onto as many lines
     /// as their column needs instead of being clipped, at the helm's smallest and default sizes in both skins.
     /// </summary>
-#if WG_PORT_STYLESHEETS // WG-PORT(Stylesheets): Wolfgate UI skins are not ported.
     [Test]
     public async Task NoticesAreNotClippedAtTheHelmSizes()
     {
@@ -856,7 +855,6 @@ public sealed class ShipAccessTest
         });
         await pair.CleanReturnAsync();
     }
-#endif
 
     /// <summary>A wrapped label breaks at spaces to its width, keeps every word and splits a word wider than the line.</summary>
     [Test]

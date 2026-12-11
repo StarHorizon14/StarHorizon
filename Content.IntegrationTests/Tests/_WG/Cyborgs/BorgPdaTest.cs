@@ -1,5 +1,3 @@
-// WG-PORT(NanoChat): NanoChat is not ported. Define WG_PORT_NANOCHAT once it is ported.
-#if WG_PORT_NANOCHAT
 #nullable enable
 using System.Linq;
 using Content.Client.PDA;
@@ -79,7 +77,10 @@ public sealed class BorgPdaTest
             var intrinsic = entMan.GetComponent<IntrinsicUIComponent>(borg);
             Assert.That(intrinsic.UIs.TryGetValue(PdaUiKey.Key, out var entry) && entry.ToggleActionEntity is { Valid: true },
                 "The cyborg has no action to open its PDA.");
-            Assert.That(entMan.GetComponent<PdaComponent>(borg).OwnerName, Is.EqualTo(entMan.GetComponent<MetaDataComponent>(borg).EntityName));
+            // WOLFGATE(Tests): StarHorizon appends a cyborg's number to its name, after the PDA has taken the name.
+            Assert.That(entMan.GetComponent<PdaComponent>(borg).OwnerName, Is.Not.Empty);
+            Assert.That(entMan.GetComponent<MetaDataComponent>(borg).EntityName,
+                Does.StartWith(entMan.GetComponent<PdaComponent>(borg).OwnerName));
 
             // The tool module puts the cyborg's ID card in hand.
             var borgs = entMan.System<BorgSystem>();
@@ -191,8 +192,10 @@ public sealed class BorgPdaTest
 
             entMan.System<SharedInteractionSystem>().InteractUsing(user, card, borg, map.GridCoords, false, false);
             Assert.That(entMan.System<SharedContainerSystem>().IsEntityInContainer(card), Is.False, "The cyborg swallowed the ID card.");
+#if WG_PORT_BORGACCESS // WG-PORT(BorgAccess): StarHorizon's chassis deliberately carry no Access of their own
             Assert.That(entMan.GetComponent<AccessComponent>(borg).Tags, Does.Contain(new ProtoId<AccessLevelPrototype>(Access)),
                 "Using an ID card on the cyborg granted no access.");
+#endif
         });
 
         await pair.CleanReturnAsync();
@@ -209,4 +212,3 @@ public sealed class BorgPdaTest
         entMan.EventBus.RaiseLocalEvent<CartridgeMessageEvent>(cartridge, msg);
     }
 }
-#endif

@@ -1,5 +1,5 @@
 using System.Linq;
-// using Content.Server._WG.Cockpit; // WG-PORT(Cockpit)
+using Content.Server._WG.Cockpit;
 using Content.Server._WG.Encounters.Components;
 using Content.Server._WG.NpcCrew.Components;
 using Content.Server._WG.NpcCrew.Systems;
@@ -33,7 +33,7 @@ public sealed partial class WGEncounterSeizureSystem : EntitySystem
     [Dependency] private WGCrewEscortSystem _escorts = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private SharedUserInterfaceSystem _ui = default!;
-    // [Dependency] private WGCockpitGunnerySystem _cockpitGunnery = default!; // WG-PORT(Cockpit)
+    [Dependency] private WGCockpitGunnerySystem _cockpitGunnery = default!;
 
     /// <summary>How far off the ships of a seized hull's own side learn it is in enemy hands.</summary>
     public const float HijackRange = 15000f;
@@ -290,7 +290,7 @@ public sealed partial class WGEncounterSeizureSystem : EntitySystem
             if (xform.GridUid is not { } grid || !_strangers.ContainsKey(grid))
                 continue;
 
-            foreach (var actor in _ui.GetActors(console, FireControlConsoleUiKey.Key) /* WG-PORT(Cockpit): .Concat(_cockpitGunnery.GetActors(console)) */)
+            foreach (var actor in _ui.GetActors(console, FireControlConsoleUiKey.Key).Concat(_cockpitGunnery.GetActors(console)))
             {
                 if (!_gunners.TryGetValue(grid, out var gunners))
                     _gunners[grid] = gunners = new HashSet<EntityUid>();

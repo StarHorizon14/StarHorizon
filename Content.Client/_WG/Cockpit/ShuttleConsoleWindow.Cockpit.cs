@@ -65,10 +65,6 @@ public sealed partial class ShuttleConsoleWindow
         WgRequestShipStatus();
     }
 
-    /// <summary>Asks for hull telemetry while the cockpit or the SHIP tab shows it.</summary>
-    private void WgRequestShipStatus() =>
-        ShipStatusActiveChanged?.Invoke(WgCockpitActive || _mode == ShuttleConsoleMode.Ship, ShipContainer.Overlays);
-
     protected override void FrameUpdate(FrameEventArgs args)
     {
         base.FrameUpdate(args);
