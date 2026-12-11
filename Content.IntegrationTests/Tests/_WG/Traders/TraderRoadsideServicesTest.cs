@@ -17,6 +17,7 @@ using Robust.Shared.Prototypes;
 
 namespace Content.IntegrationTests.Tests._WG.Traders;
 
+#if WG_PORT_PLANETPOIS // WG-PORT(PlanetPois): the roadside innkeeper and mechanic are planet content
 /// <summary>
 /// The roadside traders' services: the mechanic repairs a damaged vehicle parked nearby and charges for it, and the
 /// innkeeper takes an organ as payment, sells organs, and eats a body left at his counter.
@@ -222,3 +223,4 @@ public sealed class TraderRoadsideServicesTest
         await pair.CleanReturnAsync();
     }
 }
+#endif

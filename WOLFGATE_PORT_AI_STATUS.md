@@ -640,3 +640,17 @@ SH (через Frontier) делает абстрактными целые пап
 - `wg_aiplanet [Grasslands|Lavaland|Snow]` (кнопка «Планета с ИИ», флаг Spawn): новая планета SH, три лагеря пиратов в 45–70 тайлах (прототип `wgAiCamp`, `Resources/Prototypes/_WG/AiPlanet/camps.yml`), у одного хамви с экипажем; игрок переносится в новое тело. Планеты раунда не затрагиваются.
 - Космические энкаунтеры больше не появляются на картах планет (`OnPlanet` = карта с биомом).
 - Тест `_WG.AiPlanet` проходит на Grasslands (игрок и охрана живы). Lavaland, Snow и поведение в бою не проверялись.
+
+## Прогон тестов ИИ по модулям (2026-12-11)
+
+Прошли полностью: AiPlanet 1, NpcNav 1, CrewBarks 3, NpcDialogue 5, Cleaning 3, Cowardice 2, HullBond 3, BattleLoad 2, NpcFacing 3, NpcIntents 9, NpcVehicleCrew 9, Hailing 9, Traders 15.
+**Не запускались:** BoardingAction, ShipCommand, Encounters, NpcCrew.
+
+Исправленные баги игры:
+- зомби-NPC не поворачивались по ходу движения (`ZombieSystem.Transform.cs`);
+- `WGCrew` и фракция `Dragon` (карпы, драконы) не были врагами;
+- покупка подержанного корабля падала: в запись экипажа уходило название должности вместо id `Captain`.
+
+Известное ограничение: у перепроданных кораблей не сохраняется урон (`WG-PORT(DamageSerializer)`).
+
+В тестах вместо отсутствующего контента WG стоят заглушки (`WGTestHulls.cs`: Dredger, компании, PirateNF; налётчики в NpcIntents; крепления в HullBond; `Pioneer` вместо Guppy) или тест отключён (Drydock, PlanetPois, Strangers).

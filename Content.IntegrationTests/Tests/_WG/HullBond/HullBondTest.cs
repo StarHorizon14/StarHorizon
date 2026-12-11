@@ -28,8 +28,31 @@ namespace Content.IntegrationTests.Tests._WG.HullBond;
 [TestOf(typeof(WGHullBondSystem))]
 public sealed class HullBondTest
 {
-    private const string Drive = "MachineFTLDrive";
-    private const string Crane = "WGMobileDrydockCrane";
+    // StarHorizon: nothing here carries a hull bond yet (Wolfgate's carriers are the FTL drive machine and the
+    // drydock), so stand-ins do: one spawns bolted down like the drive, one loose like the drydock crane.
+    private const string Drive = "WGTestBoltedFitting";
+    private const string Crane = "WGTestLooseFitting";
+
+    [TestPrototypes]
+    private const string Fittings = @"
+- type: entity
+  id: WGTestBoltedFitting
+  components:
+  - type: Transform
+    anchored: true
+  - type: Physics
+    bodyType: Static
+  - type: Anchorable
+  - type: WGHullBond
+
+- type: entity
+  id: WGTestLooseFitting
+  components:
+  - type: Physics
+    bodyType: Static
+  - type: Anchorable
+  - type: WGHullBond
+";
     private const string Console = "WGComputerMobileDrydock";
     private const string ConsoleBoard = "WGComputerMobileDrydockCircuitboard";
     private const string Flatpacker = "MachineFlatpacker";
@@ -231,6 +254,7 @@ public sealed class HullBondTest
         await pair.CleanReturnAsync();
     }
 
+#if WG_PORT_DRYDOCK // WG-PORT(Drydock): needs a buildable FTL drive, the drydock crane and its console
     [Test]
     public async Task RebuiltFittingKeepsItsBond()
     {
@@ -366,4 +390,5 @@ public sealed class HullBondTest
 
         await pair.CleanReturnAsync();
     }
+#endif
 }

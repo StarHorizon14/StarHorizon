@@ -158,8 +158,8 @@ public sealed class WGBargainTest
         await server.WaitAssertion(() =>
         {
             var ship = map.Grid.Owner;
-            em.AddComponent<VesselComponent>(ship).VesselId = "Guppy";
-            var list = server.ProtoMan.Index<VesselPrototype>("Guppy").Price;
+            em.AddComponent<VesselComponent>(ship).VesselId = "Pioneer"; // WOLFGATE(Tests): StarHorizon has no Guppy
+            var list = server.ProtoMan.Index<VesselPrototype>("Pioneer").Price;
             var chop = new WGDrydockChopShopComponent();
             Assert.That(drydock.ChopValue(ship), Is.EqualTo(list), "Bought at the list price, a ship breaks for its share of it.");
 

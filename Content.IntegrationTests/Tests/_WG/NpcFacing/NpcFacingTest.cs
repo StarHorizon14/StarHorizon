@@ -53,7 +53,7 @@ public sealed class NpcFacingTest
     }
 
     /// <summary>Strangers and crew, whose brains never touched combat mode before they existed, look the way a steering order sends them.</summary>
-    [TestCase("WGStrangerDealer")]
+    // WG-PORT(Strangers): [TestCase("WGStrangerDealer")]
     [TestCase("WGMobCrewDeckhand")]
     public async Task NpcLooksTheWayItIsSentWalking(string proto)
     {
@@ -107,7 +107,12 @@ public sealed class NpcFacingTest
         await server.WaitPost(() => server.System<SharedPhysicsSystem>().SetBodyType(player, BodyType.Static));
 
         EntityUid zombie = default;
-        await server.WaitPost(() => zombie = entMan.SpawnEntity("WGWreckZombieVerda", new EntityCoordinates(map.Grid.Owner, startX, 0.5f)));
+        // StarHorizon: Wolfgate's wreck zombie belongs to its planets (WG-PORT(PlanetPois)); a zombified human stands in.
+        await server.WaitPost(() =>
+        {
+            zombie = entMan.SpawnEntity("MobHuman", new EntityCoordinates(map.Grid.Owner, startX, 0.5f));
+            server.System<Content.Server.Zombies.ZombieSystem>().ZombifyEntity(zombie);
+        });
         await pair.RunSeconds(0.3f);
 
         var worstWalk = 0.0;

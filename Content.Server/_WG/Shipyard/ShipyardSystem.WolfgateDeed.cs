@@ -219,7 +219,7 @@ public sealed partial class ShipyardSystem
             && TryComp<StationRecordsComponent>(shuttleStation, out var stationRecords))
         {
             _records.CreateGeneralRecord(shuttleStation, idCard, profile.Name, profile.Age, profile.Species, profile.Gender,
-                Loc.GetString("job-name-captain"), fingerprint.Fingerprint, dna.DNA, profile, stationRecords);
+                "Captain" /* StarHorizon: a job id, not its title */, fingerprint.Fingerprint, dna.DNA, profile, stationRecords);
         }
 
         _records.Synchronize(shuttleStation);

@@ -52,7 +52,7 @@ public sealed class TraderIronmanTest
     /// <summary>
     /// Any stock hull on the civilian listing; these tests are about the money.
     /// </summary>
-    private const string VesselProto = "Guppy";
+    private const string VesselProto = "Pioneer"; // WOLFGATE(Tests): StarHorizon has no Guppy
 
     /// <summary>
     /// What the cash on the counter falls short by, and what a purchase it covers costs.

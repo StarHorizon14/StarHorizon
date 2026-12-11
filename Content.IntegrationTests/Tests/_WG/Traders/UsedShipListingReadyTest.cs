@@ -40,6 +40,8 @@ public sealed class UsedShipListingReadyTest
         var entMan = server.EntMan;
         var market = entMan.System<UsedShipMarketSystem>();
         var maps = entMan.System<SharedMapSystem>();
+        // The market warns about the listing it drops, which is the point of this test.
+        pair.ServerLogHandler.FailureLevel = Robust.Shared.Log.LogLevel.Error;
 
         await server.WaitAssertion(() =>
         {

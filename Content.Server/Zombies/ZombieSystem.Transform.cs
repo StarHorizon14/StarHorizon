@@ -256,6 +256,10 @@ public sealed partial class ZombieSystem
         else
         {
             _npc.WakeNPC(target, htn);
+            // WOLFGATE(NpcFacing) START: combat mode above ran before HTN existed, so it gave this mindless zombie a mouse rotator and pinned its facing.
+            RemComp<Content.Shared.MouseRotator.MouseRotatorComponent>(target);
+            RemComp<Content.Shared.Movement.Components.NoRotateOnMoveComponent>(target);
+            // WOLFGATE END
         }
 
         if (!HasComp<GhostRoleMobSpawnerComponent>(target) && !hasMind) //this specific component gives build test trouble so pop off, ig

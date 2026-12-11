@@ -43,6 +43,47 @@ public sealed class NpcIntentTest
 {
     private static readonly ProtoId<DamageTypePrototype> Blunt = "Blunt";
 
+    // StarHorizon: Wolfgate's tunnel raiders live in its caverns (WG-PORT(CavernEncounters)); a human with a shiv and
+    // the same intents stands in.
+    [TestPrototypes]
+    private const string Raiders = @"
+- type: startingGear
+  id: WGTestRaiderGear
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitColorBrown
+    shoes: ClothingShoesBootsWork
+  inhand:
+  - Shiv
+
+- type: entity
+  parent: BaseMobHuman
+  id: WGMobTunnelRaider
+  components:
+  - type: NpcFactionMember
+    factions:
+    - SimpleHostile
+  - type: HTN
+    rootTask:
+      task: SimpleHostileCompound
+  - type: NPCRetaliation
+    attackMemoryLength: 10
+  - type: InputMover
+  - type: MobMover
+  - type: WGNpcIntent
+    set: WGIntentsTunnelRaider
+    holds: true
+  - type: Loadout
+    prototypes: [ WGTestRaiderGear ]
+
+- type: entity
+  parent: WGMobTunnelRaider
+  id: WGMobTunnelRaiderGunner
+  components:
+  - type: WGNpcIntent
+    set: WGIntentsBandit
+    holds: true
+";
+
     /// <summary>Between the Downed line and the Unconscious line, so a body is down but still alive.</summary>
     private const float DownedPressure = 0.75f;
 
@@ -73,10 +114,19 @@ public sealed class NpcIntentTest
 
     private static void PutDown(ServerIntegrationInstance server, EntityUid body, float level = DownedPressure)
     {
-        // WG-PORT(Wolfmed): downed is crit on this fork
+        // WG-PORT(Wolfmed): downed is crit on this fork, and crit comes from damage: a state set by hand is undone by
+        // the next hit the body takes.
         // server.System<SharedWolfmedConsciousnessSystem>().SetExternalPressure(body, "test", level);
-        var mobState = server.System<Content.Shared.Mobs.Systems.MobStateSystem>();
-        mobState.ChangeMobState(body, level > 0f ? Content.Shared.Mobs.MobState.Critical : Content.Shared.Mobs.MobState.Alive);
+        var damageable = server.System<DamageableSystem>();
+        if (level <= 0f)
+        {
+            damageable.SetAllDamage(body, server.EntMan.GetComponent<Content.Shared.Damage.DamageableComponent>(body), 0);
+            return;
+        }
+
+        var crit = server.System<Content.Shared.Mobs.Systems.MobThresholdSystem>()
+            .GetThresholdForState(body, Content.Shared.Mobs.MobState.Critical);
+        damageable.TryChangeDamage(body, new DamageSpecifier(server.ProtoMan.Index(Blunt), crit + 5), ignoreResistances: true);
     }
 
     private static void Begin(ServerIntegrationInstance server, EntityUid npc, EntityUid target, WGNpcIntentKind kind)
