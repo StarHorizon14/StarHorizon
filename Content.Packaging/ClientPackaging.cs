@@ -79,7 +79,17 @@ public static class ClientPackaging
             new[] { "Content.Client", "Content.Shared", "Content.Shared.Database" },
             cancel: cancel);
 
-        await RobustClientPackaging.WriteClientResources(contentDir, inputPass, cancel);
+        // WOLFGATE(GameHub): game data under GameData reaches players through the in-game download
+        await RobustClientPackaging.WriteClientResources(contentDir, inputPass, new HashSet<string> { "GameData" }, cancel);
+
+        // WOLFGATE(DoomArcade) START: ship the licence notes in the client zip
+        foreach (var licenseFile in new[] { "LICENSE-AGPLv3.txt", "LEGAL-DoomArcade.md", "README.md" })
+        {
+            var fullPath = Path.Combine(contentDir, licenseFile);
+            if (File.Exists(fullPath))
+                inputPass.InjectFileFromDisk(licenseFile, fullPath);
+        }
+        // WOLFGATE END
 
         inputPass.InjectFinished();
     }

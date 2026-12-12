@@ -27,6 +27,7 @@
   - type: Icon
     sprite: _Horizon/Objects/Devices/pda.rsi # Horizon
     state: pda
+  - type: WGGameHubInstaller # WOLFGATE(GameHub): every PDA gets the Gamehub program
   - type: Pda
     paiSlot:
       priority: -3 # Frontier: -2<-3

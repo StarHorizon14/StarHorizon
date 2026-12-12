@@ -21,6 +21,7 @@ namespace Content.Server.Database
 
         public DbSet<Preference> Preference { get; set; } = null!;
         public DbSet<Profile> Profile { get; set; } = null!;
+        public DbSet<WolfgateGameScore> WolfgateGameScore { get; set; } = null!; // WOLFGATE(GameHub): best level scores
         public DbSet<AssignedUserId> AssignedUserId { get; set; } = null!;
         public DbSet<Player> Player { get; set; } = default!;
         public DbSet<Admin> Admin { get; set; } = null!;
@@ -70,6 +71,15 @@ namespace Content.Server.Database
             modelBuilder.Entity<WolfgateNanoChatNumber>()
                 .HasIndex(n => n.Number)
                 .IsUnique();
+
+            // WOLFGATE(GameHub) START: one best score per player, game and level
+            modelBuilder.Entity<WolfgateGameScore>()
+                .HasIndex(s => new { s.PlayerUserId, s.Game, s.Level })
+                .IsUnique();
+
+            modelBuilder.Entity<WolfgateGameScore>()
+                .HasIndex(s => s.Game);
+            // WOLFGATE END
 
             // WOLFGATE(Companies) START: names and tags are unique; a character's membership goes with the character
             modelBuilder.Entity<WolfgateCompany>()
@@ -718,6 +728,28 @@ namespace Content.Server.Database
         public Profile Profile { get; set; } = null!;
 
         public int Number { get; set; }
+    }
+    // WOLFGATE END
+
+    // WOLFGATE(GameHub) START: a player's best score on one level of a hub game
+    public class WolfgateGameScore
+    {
+        [Key]
+        public int Id { get; set; }
+
+        public Guid PlayerUserId { get; set; }
+
+        [Required, MaxLength(64)]
+        public string PlayerName { get; set; } = "";
+
+        [Required, MaxLength(64)]
+        public string Game { get; set; } = "";
+
+        public int Level { get; set; }
+
+        public int Score { get; set; }
+
+        public DateTime Time { get; set; }
     }
     // WOLFGATE END
 

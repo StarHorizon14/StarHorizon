@@ -21,10 +21,10 @@
     WGShipHarpoon: 8
     # WG-PORT(MissingProto): WGPartsSiloFlatpack: 2
     # WG-PORT(MissingProto): WGChemicalSiloFlatpack: 2
-    # WG-PORT(MissingProto): WGDoomArcadeFlatpack: 3
+    WGDoomArcadeFlatpack: 3
     # WG-PORT(MissingProto): WGVehicleBayTerminalFlatpack: 4
     # WG-PORT(MissingProto): WGVehicleDeliveryPadFlatpack: 4
-    # WG-PORT(MissingProto): WGFreedoom2ArcadeFlatpack: 3
+    WGFreedoom2ArcadeFlatpack: 3
     # WG-PORT(MissingProto): WGMameArcadeFlatpack: 3
     WGBoombox: 4
     # WG-PORT(MissingProto): WGPoolCue: 6

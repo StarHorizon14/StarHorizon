@@ -186,6 +186,7 @@ namespace Content.Client.Entry
             _clientPreferencesManager.Initialize();
             _euiManager.Initialize();
             _voteManager.Initialize();
+            IoCManager.Resolve<_WG.GameHub.WGGameDataManager>().Initialize(); // WOLFGATE(GameHub): register the game data transfer
             _userInterfaceManager.SetDefaultTheme("SS14DefaultTheme");
             _userInterfaceManager.SetActiveTheme(_configManager.GetCVar(CVars.InterfaceTheme));
             _documentParsingManager.Initialize();

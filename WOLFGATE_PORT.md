@@ -804,3 +804,11 @@
 - Вырезано (`WG-PORT(...)`): ShipModules, TradeGoods (цена работ = базовая), FabricationSilo, Lattice, Hardpoints, Mono Company, WG Planets (посадочные двигатели, APC-авария), refit Durasteel, тир-модификаторы корпуса Mono.
 - Хуки в общем коде помечены `WOLFGATE(Drydock)` (SharedFlatpackSystem, BluespaceErrorRule, MachineComponent.PartOverrides, ConstructionSystem.Machine, ame/science yml).
 - Интеграционные тесты Drydock отключены `#if WG_PORT_DRYDOCK_TESTS` (завязаны на вырезанные модули). YAMLLinter по Drydock/GridModifiers — чисто.
+
+## DoomArcade + GameHub (WG)
+- Автоматы `freedoom arcade` / `phase 2`, программа Gamehub в КПК, таблица лидеров (решение по умолчанию: переносим вместе с лидербордом). Флатпаки продаются в вендомате Wolfgate.
+- WG-PORT(EngineTransfer): в v268 нет `ITransferManager`, `.wad` передаётся нумерованными сообщениями `MsgWGGameChunk` по 8 КБ (`wg.gamehub.download_rate`, 512 КиБ/с).
+- БД: миграции `WolfgateGameScores` (SQLite и Postgres), таблица `wolfgate_game_score`.
+- `Resources/GameData` (55 МБ) не входит в клиентский пакет, докачивается в игре.
+- Лицензии: `LEGAL-DoomArcade.md` (движок GPL-2.0+, Freedoom BSD, MeltySynth MIT, TimGM6mb GPL-2); файл кладётся в клиентский zip.
+- Тесты: GameHub 10/10 (добавлен `DataDownloadsOverTheNetwork`), DoomArcade 8/8; песочница клиента пройдена. В игре не проверено.

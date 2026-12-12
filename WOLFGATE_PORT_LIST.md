@@ -99,7 +99,7 @@
 | Bonfires | 4 | — | костры |
 | Shrines | 12 | — | алтари |
 | MameArcade | 233 | — | аркадный автомат |
-| DoomArcade | 264 | GameHub | настоящий Doom в аркаде. ⚠ Свои лицензии: движок под GPL-2.0, игровые данные Freedoom под BSD |
+| DoomArcade | 264 | GameHub | настоящий Doom в аркаде. ⚠ Свои лицензии: движок под GPL-2.0, игровые данные Freedoom под BSD — **портирован вместе с GameHub** |
 | Minigames | 23 | Traders (вырезать) | азартные игры на ставку |
 | Paintings | 62 | TradeGoods (вырезать) | картины |
 | Leviathan | 8 | — | не изучено |
