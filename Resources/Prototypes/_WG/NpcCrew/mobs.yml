@@ -48,7 +48,7 @@
   - type: WGCrewRepair
   - type: Tool
     qualities:
-    # WG-PORT(MonoTools): - Applicating (Mono nanite applicator, not in StarHorizon)
+    - Welding # WG-PORT(MonoTools): Welding instead of Applicating, the Mono nanite applicator is not in StarHorizon
     - Prying
 
 # Remembers an attack for a minute so a fight is finished, not flickered, and can fly the ship.

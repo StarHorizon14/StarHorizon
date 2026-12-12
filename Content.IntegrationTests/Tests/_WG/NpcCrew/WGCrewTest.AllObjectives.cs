@@ -68,6 +68,10 @@ public sealed partial class WGCrewTest
                 case WGCrewObjectiveKind.GoTo:
                     Assert.That(Vector2.Distance(position, start + new Vector2(150, 0)), Is.LessThan(60), report);
                     break;
+                case WGCrewObjectiveKind.Attack:
+                    // An attack never circles closer than the profile's gun range, whatever the order asks for.
+                    Assert.That(away, Is.EqualTo(new WGCrewNavigationSettings().AttackRange).Within(60), report);
+                    break;
                 default:
                     Assert.That(away, Is.LessThan(was - 30), report);
                     Assert.That(away, Is.GreaterThan(8), report);
@@ -92,7 +96,7 @@ public sealed partial class WGCrewTest
 
     /// <summary>Fetching tasks: dock, walk across, pick the thing up, carry it home.</summary>
     [TestCase(WGCrewObjectiveKind.Salvage, "SheetSteel1")]
-    [TestCase(WGCrewObjectiveKind.Resupply, "Magazine45_ACPPistolFMJ")]
+    [TestCase(WGCrewObjectiveKind.Resupply, "NFMagazinePistol35")]
     [TestCase(WGCrewObjectiveKind.Loot, "WGTestLootValuable")]
     public async Task QueuedFetchObjectiveBringsItemHome(WGCrewObjectiveKind kind, string prototype)
     {
@@ -123,6 +127,8 @@ public sealed partial class WGCrewTest
         await Server.WaitPost(() =>
         {
             var wall = SEntMan.SpawnAtPosition("WallSolid", new EntityCoordinates(ship.Grid, at));
+            // The pilot's arrival already took the snapshot, before this wall stood.
+            Server.System<Content.Server._Mono.ShipRepair.ShipRepairSystem>().GenerateRepairData(ship.Grid);
             crew = Server.System<WGCrewSystem>().SpawnCrewman(WGCrewRoles.Deckhand,
                 new EntityCoordinates(ship.Grid, new Vector2(3.5f, 1.5f)), QueueGroup)!.Value;
             SEntMan.GetComponent<HTNComponent>(crew).SleepPlayerCheckRangeOverride = 1000;

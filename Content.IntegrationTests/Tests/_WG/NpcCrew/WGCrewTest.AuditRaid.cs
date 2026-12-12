@@ -28,6 +28,9 @@ public sealed partial class WGCrewTest
   id: WGTestLootValuable
   name: valuable test loot
   components:
+  - type: Sprite
+    sprite: Objects/Economy/cash.rsi
+    state: cash
   - type: Item
   - type: StaticPrice
     price: 500

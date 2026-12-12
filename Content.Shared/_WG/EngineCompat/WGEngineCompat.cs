@@ -52,13 +52,17 @@ public static class WGEngineCompat
     public static bool HasInsufficientCharges(this SharedChargesSystem system, EntityUid uid, int charges,
         LimitedChargesComponent? component = null)
     {
-        return !system.HasCharges((uid, component), charges);
+        // As in Wolfgate, a thing without limited charges never runs out; upstream counts it as -1 here.
+        var left = system.GetCurrentCharges((uid, component, null));
+        return left >= 0 && left < charges;
     }
 
     /// <summary>Wolfgate's charges call: spends charges, as many as there are if fewer are left.</summary>
     public static void UseCharges(this SharedChargesSystem system, EntityUid uid, int charges,
         LimitedChargesComponent? component = null)
     {
-        system.AddCharges(uid, -charges);
+        // Upstream would give the component to a thing without one and leave it empty.
+        if (system.GetCurrentCharges((uid, component, null)) >= 0)
+            system.AddCharges(uid, -charges);
     }
 }

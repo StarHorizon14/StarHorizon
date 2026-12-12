@@ -113,7 +113,7 @@ public sealed partial class WGCrewTest
                 Server.System<DamageableSystem>().TryChangeDamage(target, damage, ignoreResistances: true);
                 Assert.That(SEntMan.GetComponent<DamageableComponent>(target).TotalDamage > 0, Is.True);
                 Assert.That(SEntMan.HasComponent<ShipRepairToolComponent>(crew), Is.True);
-                Assert.That(Server.System<Content.Shared.Tools.Systems.SharedToolSystem>().HasQuality(crew, "Applicating"), Is.True,
+                Assert.That(Server.System<Content.Shared.Tools.Systems.SharedToolSystem>().HasQuality(crew, "Welding"), Is.True, // WG-PORT(MonoTools): no Applicating here
                     $"Built-in qualities: {SEntMan.GetComponent<ToolComponent>(crew).Qualities}; target: {SEntMan.GetComponent<RepairableComponent>(target).QualityNeeded}");
                 Assert.That(work.Advance(deck, "repair", WGCrewObjectiveKind.Repair, default), Is.EqualTo("working"));
             });
