@@ -8,61 +8,61 @@
     },
     "states": [
         {
-            "name": "stencilЙ"
+            "name": "stencil_ru_j"
         },
         {
-            "name": "stencilЦ"
+            "name": "stencil_ru_ts"
         },
         {
-            "name": "stencilГ"
+            "name": "stencil_ru_g"
         },
         {
-            "name": "stencilШ"
+            "name": "stencil_ru_sh"
         },
         {
-            "name": "stencilЩ"
+            "name": "stencil_ru_shch"
         },
         {
-            "name": "stencilЪ"
+            "name": "stencil_ru_hard"
         },
         {
-            "name": "stencilФ"
+            "name": "stencil_ru_f"
         },
         {
-            "name": "stencilЫ"
+            "name": "stencil_ru_y"
         },
         {
-            "name": "stencilП"
+            "name": "stencil_ru_p"
         },
         {
-            "name": "stencilЛ"
+            "name": "stencil_ru_l"
         },
         {
-            "name": "stencilД"
+            "name": "stencil_ru_d"
         },
         {
-            "name": "stencilЖ"
+            "name": "stencil_ru_zh"
         },
         {
-            "name": "stencilЭ"
+            "name": "stencil_ru_e"
         },
         {
-            "name": "stencilЯ"
+            "name": "stencil_ru_ya"
         },
         {
-            "name": "stencilЧ"
+            "name": "stencil_ru_ch"
         },
         {
-            "name": "stencilИ"
+            "name": "stencil_ru_i"
         },
         {
-            "name": "stencilЬ"
+            "name": "stencil_ru_soft"
         },
         {
-            "name": "stencilБ"
+            "name": "stencil_ru_b"
         },
         {
-            "name": "stencilЮ"
+            "name": "stencil_ru_yu"
         },
         {
             "name": "stencil_aza"

@@ -3,126 +3,126 @@
   tags: ["station", "markings"]
   sprite:
     sprite: _Horizon/Decals/stencil.rsi
-    state: stencilЙ
+    state: stencil_ru_j
 
 - type: decal
   id: stencilЦ
   tags: ["station", "markings"]
   sprite:
     sprite: _Horizon/Decals/stencil.rsi
-    state: stencilЦ
+    state: stencil_ru_ts
 
 - type: decal
   id: stencilГ
   tags: ["station", "markings"]
   sprite:
     sprite: _Horizon/Decals/stencil.rsi
-    state: stencilГ
+    state: stencil_ru_g
 
 - type: decal
   id: stencilШ
   tags: ["station", "markings"]
   sprite:
     sprite: _Horizon/Decals/stencil.rsi
-    state: stencilШ
+    state: stencil_ru_sh
 
 - type: decal
   id: stencilЩ
   tags: ["station", "markings"]
   sprite:
     sprite: _Horizon/Decals/stencil.rsi
-    state: stencilЩ
+    state: stencil_ru_shch
 
 - type: decal
   id: stencilЪ
   tags: ["station", "markings"]
   sprite:
     sprite: _Horizon/Decals/stencil.rsi
-    state: stencilЪ
+    state: stencil_ru_hard
 
 - type: decal
   id: stencilФ
   tags: ["station", "markings"]
   sprite:
     sprite: _Horizon/Decals/stencil.rsi
-    state: stencilФ
+    state: stencil_ru_f
 
 - type: decal
   id: stencilЫ
   tags: ["station", "markings"]
   sprite:
     sprite: _Horizon/Decals/stencil.rsi
-    state: stencilЫ
+    state: stencil_ru_y
 
 - type: decal
   id: stencilП
   tags: ["station", "markings"]
   sprite:
     sprite: _Horizon/Decals/stencil.rsi
-    state: stencilП
+    state: stencil_ru_p
 
 - type: decal
   id: stencilД
   tags: ["station", "markings"]
   sprite:
     sprite: _Horizon/Decals/stencil.rsi
-    state: stencilД
+    state: stencil_ru_d
 
 - type: decal
   id: stencilЖ
   tags: ["station", "markings"]
   sprite:
     sprite: _Horizon/Decals/stencil.rsi
-    state: stencilЖ
+    state: stencil_ru_zh
 
 - type: decal
   id: stencilЭ
   tags: ["station", "markings"]
   sprite:
     sprite: _Horizon/Decals/stencil.rsi
-    state: stencilЭ
+    state: stencil_ru_e
 
 - type: decal
   id: stencilЯ
   tags: ["station", "markings"]
   sprite:
     sprite: _Horizon/Decals/stencil.rsi
-    state: stencilЯ
+    state: stencil_ru_ya
 
 - type: decal
   id: stencilЧ
   tags: ["station", "markings"]
   sprite:
     sprite: _Horizon/Decals/stencil.rsi
-    state: stencilЧ
+    state: stencil_ru_ch
 
 - type: decal
   id: stencilИ
   tags: ["station", "markings"]
   sprite:
     sprite: _Horizon/Decals/stencil.rsi
-    state: stencilИ
+    state: stencil_ru_i
 
 - type: decal
   id: stencilЬ
   tags: ["station", "markings"]
   sprite:
     sprite: _Horizon/Decals/stencil.rsi
-    state: stencilЬ
+    state: stencil_ru_soft
 
 - type: decal
   id: stencilБ
   tags: ["station", "markings"]
   sprite:
     sprite: _Horizon/Decals/stencil.rsi
-    state: stencilБ
+    state: stencil_ru_b
 
 - type: decal
   id: stencilЮ
   tags: ["station", "markings"]
   sprite:
     sprite: _Horizon/Decals/stencil.rsi
-    state: stencilЮ
+    state: stencil_ru_yu
 
 - type: decal
   id: stencil_Аза
