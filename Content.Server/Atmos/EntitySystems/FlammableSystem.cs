@@ -411,9 +411,12 @@ namespace Content.Server.Atmos.EntitySystems
             _popup.PopupEntity(Loc.GetString("flammable-component-resist-message"), uid, uid);
             _stunSystem.TryUpdateParalyzeDuration(uid, TimeSpan.FromSeconds(2f));
 
-            // TODO FLAMMABLE: Make this not use TimerComponent...
-            uid.SpawnTimer(2000, () =>
+            // Horizon: TimerComponent was removed in engine 275, use a plain timer and check the entity still exists.
+            Robust.Shared.Timing.Timer.Spawn(2000, () =>
             {
+                if (TerminatingOrDeleted(uid))
+                    return;
+
                 flammable.Resisting = false;
                 flammable.FireStacks -= 1f;
                 UpdateAppearance(uid, flammable);

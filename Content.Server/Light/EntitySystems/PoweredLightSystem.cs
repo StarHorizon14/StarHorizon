@@ -39,8 +39,12 @@ public sealed partial class PoweredLightSystem : SharedPoweredLightSystem
         light.LastGhostBlink = time;
 
         ToggleBlinkingLight(uid, light, true);
-        uid.SpawnTimer(light.GhostBlinkingTime, () =>
+        // Horizon: TimerComponent was removed in engine 275, use a plain timer and check the entity still exists.
+        Robust.Shared.Timing.Timer.Spawn(light.GhostBlinkingTime, () =>
         {
+            if (TerminatingOrDeleted(uid))
+                return;
+
             ToggleBlinkingLight(uid, light, false);
         });
 
