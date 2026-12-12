@@ -6,9 +6,10 @@
   components:
   - type: Sprite
     sprite: _Horizon/Effects/rainbow_star.rsi
-    state: trail
     drawdepth: BelowMobs
-    shader: unshaded
+    layers:
+    - state: trail
+      shader: unshaded
     noRot: false
   - type: Tag
     tags:
@@ -22,9 +23,10 @@
   components:
   - type: Sprite
     sprite: _Horizon/Effects/holo_reticle.rsi
-    state: reticle
     drawdepth: BelowMobs
-    shader: unshaded
+    layers:
+    - state: reticle
+      shader: unshaded
     noRot: true
   - type: Tag
     tags:

@@ -1,7 +1,8 @@
 - type: latheRecipe
   id: ScalpelAdvanced
   result: ScalpelAdvanced
-  category: Surgery
+  categories:
+  - Surgery
   completetime: 3
   materials:
     Steel: 300
@@ -10,7 +11,8 @@
 - type: latheRecipe
   id: RetractorAdvanced
   result: RetractorAdvanced
-  category: Surgery
+  categories:
+  - Surgery
   completetime: 4
   materials:
     Steel: 300
@@ -19,7 +21,8 @@
 - type: latheRecipe
   id: SawAdvanced
   result: SawAdvanced
-  category: Surgery
+  categories:
+  - Surgery
   completetime: 5
   materials:
     Steel: 500
@@ -28,7 +31,8 @@
 - type: latheRecipe
   id: HemostatAdvanced
   result: HemostatAdvanced
-  category: Surgery
+  categories:
+  - Surgery
   completetime: 2
   materials:
     Steel: 300
@@ -37,7 +41,8 @@
 - type: latheRecipe
   id: BoneSetterAdvanced
   result: BoneSetterAdvanced
-  category: Surgery
+  categories:
+  - Surgery
   completetime: 2
   materials:
     Steel: 300
@@ -46,7 +51,8 @@
 - type: latheRecipe
   id: BoneGel
   result: BoneGel
-  category: Surgery
+  categories:
+  - Surgery
   completetime: 2
   materials:
     Plastic: 200
@@ -55,7 +61,8 @@
 - type: latheRecipe
   id: BoneSetter
   result: BoneSetter
-  category: Surgery
+  categories:
+  - Surgery
   completetime: 2
   materials:
     Steel: 200
@@ -65,7 +72,8 @@
 - type: latheRecipe
   id: LeftArmCyber
   result: LeftArmCyber
-  category: Cyberlimbs
+  categories:
+  - Cyberlimbs
   completetime: 3
   materials:
     Plastic: 200
@@ -74,7 +82,8 @@
 - type: latheRecipe
   id: RightArmCyber
   result: RightArmCyber
-  category: Cyberlimbs
+  categories:
+  - Cyberlimbs
   completetime: 3
   materials:
     Plastic: 200
@@ -83,7 +92,8 @@
 - type: latheRecipe
   id: LeftHandCyber
   result: LeftHandCyber
-  category: Cyberlimbs
+  categories:
+  - Cyberlimbs
   completetime: 2
   materials:
     Plastic: 100
@@ -92,7 +102,8 @@
 - type: latheRecipe
   id: RightHandCyber
   result: RightHandCyber
-  category: Cyberlimbs
+  categories:
+  - Cyberlimbs
   completetime: 2
   materials:
     Plastic: 100
@@ -101,7 +112,8 @@
 - type: latheRecipe
   id: LeftLegCyber
   result: LeftLegCyber
-  category: Cyberlimbs
+  categories:
+  - Cyberlimbs
   completetime: 3
   materials:
     Plastic: 200
@@ -110,7 +122,8 @@
 - type: latheRecipe
   id: RightLegCyber
   result: RightLegCyber
-  category: Cyberlimbs
+  categories:
+  - Cyberlimbs
   completetime: 3
   materials:
     Plastic: 200
@@ -119,7 +132,8 @@
 - type: latheRecipe
   id: LeftFootCyber
   result: LeftFootCyber
-  category: Cyberlimbs
+  categories:
+  - Cyberlimbs
   completetime: 2
   materials:
     Plastic: 100
@@ -128,7 +142,8 @@
 - type: latheRecipe
   id: RightFootCyber
   result: RightFootCyber
-  category: Cyberlimbs
+  categories:
+  - Cyberlimbs
   completetime: 2
   materials:
     Plastic: 100
@@ -137,7 +152,8 @@
 - type: latheRecipe
   id: LeftArmCyberReaper
   result: LeftArmCyberReaper
-  category: Cyberlimbs
+  categories:
+  - Cyberlimbs
   completetime: 10
   materials:
     Plastic: 550
@@ -148,7 +164,8 @@
 - type: latheRecipe
   id: RightArmCyberReaper
   result: RightArmCyberReaper
-  category: Cyberlimbs
+  categories:
+  - Cyberlimbs
   completetime: 10
   materials:
     Plastic: 550
@@ -159,7 +176,8 @@
 - type: latheRecipe
   id: LeftArmCyberMechwright
   result: LeftArmCyberMechwright
-  category: Cyberlimbs
+  categories:
+  - Cyberlimbs
   completetime: 10
   materials:
     Plastic: 450
@@ -170,7 +188,8 @@
 - type: latheRecipe
   id: RightArmCyberMechwright
   result: RightArmCyberMechwright
-  category: Cyberlimbs
+  categories:
+  - Cyberlimbs
   completetime: 10
   materials:
     Plastic: 450
@@ -181,7 +200,8 @@
 - type: latheRecipe
   id: LeftArmCyberAstro
   result: LeftArmCyberAstro
-  category: Cyberlimbs
+  categories:
+  - Cyberlimbs
   completetime: 10
   materials:
     Plastic: 450
@@ -192,7 +212,8 @@
 - type: latheRecipe
   id: RightArmCyberAstro
   result: RightArmCyberAstro
-  category: Cyberlimbs
+  categories:
+  - Cyberlimbs
   completetime: 10
   materials:
     Plastic: 450
@@ -203,7 +224,8 @@
 - type: latheRecipe
   id: LeftArmCyberGarden
   result: LeftArmCyberGarden
-  category: Cyberlimbs
+  categories:
+  - Cyberlimbs
   completetime: 10
   materials:
     Plastic: 450
@@ -214,7 +236,8 @@
 - type: latheRecipe
   id: RightArmCyberGarden
   result: RightArmCyberGarden
-  category: Cyberlimbs
+  categories:
+  - Cyberlimbs
   completetime: 10
   materials:
     Plastic: 450
@@ -225,7 +248,8 @@
 - type: latheRecipe
   id: LeftArmCyberEngi
   result: LeftArmCyberEngi
-  category: Cyberlimbs
+  categories:
+  - Cyberlimbs
   completetime: 10
   materials:
     Plastic: 450
@@ -236,7 +260,8 @@
 - type: latheRecipe
   id: RightArmCyberEngi
   result: RightArmCyberEngi
-  category: Cyberlimbs
+  categories:
+  - Cyberlimbs
   completetime: 10
   materials:
     Plastic: 450
@@ -247,7 +272,8 @@
 - type: latheRecipe
   id: LeftArmCyberAtmos
   result: LeftArmCyberAtmos
-  category: Cyberlimbs
+  categories:
+  - Cyberlimbs
   completetime: 10
   materials:
     Plastic: 450
@@ -258,7 +284,8 @@
 - type: latheRecipe
   id: RightArmCyberAtmos
   result: RightArmCyberAtmos
-  category: Cyberlimbs
+  categories:
+  - Cyberlimbs
   completetime: 10
   materials:
     Plastic: 450
@@ -271,7 +298,8 @@
 - type: latheRecipe
   id: LeftArmProtoCyberWeaponShotgunSawn
   result: LeftArmProtoCyberWeaponShotgunSawn
-  category: Cyberlimbs
+  categories:
+  - Cyberlimbs
   completetime: 10
   materials:
     Plastic: 450
@@ -282,7 +310,8 @@
 - type: latheRecipe
   id: RightArmProtoCyberWeaponShotgunSawn
   result: RightArmProtoCyberWeaponShotgunSawn
-  category: Cyberlimbs
+  categories:
+  - Cyberlimbs
   completetime: 10
   materials:
     Plastic: 450
@@ -293,7 +322,8 @@
 - type: latheRecipe
   id: LeftArmProtoCyberWeaponEnergyPistolLaser
   result: LeftArmProtoCyberWeaponEnergyPistolLaser
-  category: Cyberlimbs
+  categories:
+  - Cyberlimbs
   completetime: 10
   materials:
     Plastic: 450
@@ -304,7 +334,8 @@
 - type: latheRecipe
   id: RightArmProtoCyberWeaponEnergyPistolLaser
   result: RightArmProtoCyberWeaponEnergyPistolLaser
-  category: Cyberlimbs
+  categories:
+  - Cyberlimbs
   completetime: 10
   materials:
     Plastic: 450
@@ -315,7 +346,8 @@
 - type: latheRecipe
   id: LeftArmProtoCyberWeaponPkaSawn
   result: LeftArmProtoCyberWeaponPkaSawn
-  category: Cyberlimbs
+  categories:
+  - Cyberlimbs
   completetime: 10
   materials:
     Plastic: 450
@@ -326,7 +358,8 @@
 - type: latheRecipe
   id: RightArmProtoCyberWeaponPkaSawn
   result: RightArmProtoCyberWeaponPkaSawn
-  category: Cyberlimbs
+  categories:
+  - Cyberlimbs
   completetime: 10
   materials:
     Plastic: 450
@@ -337,7 +370,8 @@
 - type: latheRecipe
   id: LeftArmProtoCyberWeaponEnergyPistolDisabler
   result: LeftArmProtoCyberWeaponEnergyPistolDisabler
-  category: Cyberlimbs
+  categories:
+  - Cyberlimbs
   completetime: 10
   materials:
     Plastic: 450
@@ -348,7 +382,8 @@
 - type: latheRecipe
   id: RightArmProtoCyberWeaponEnergyPistolDisabler
   result: RightArmProtoCyberWeaponEnergyPistolDisabler
-  category: Cyberlimbs
+  categories:
+  - Cyberlimbs
   completetime: 10
   materials:
     Plastic: 450
@@ -359,7 +394,8 @@
 - type: latheRecipe
   id: LeftArmCyberWeaponProtoKineticAccelerator
   result: LeftArmCyberWeaponProtoKineticAccelerator
-  category: Cyberlimbs
+  categories:
+  - Cyberlimbs
   completetime: 10
   materials:
     Plastic: 450
@@ -370,7 +406,8 @@
 - type: latheRecipe
   id: RightArmCyberWeaponProtoKineticAccelerator
   result: RightArmCyberWeaponProtoKineticAccelerator
-  category: Cyberlimbs
+  categories:
+  - Cyberlimbs
   completetime: 10
   materials:
     Plastic: 450
@@ -381,7 +418,8 @@
 - type: latheRecipe
   id: LeftArmCyberWeaponEnergySubMachineGunDisabler
   result: LeftArmCyberWeaponEnergySubMachineGunDisabler
-  category: Cyberlimbs
+  categories:
+  - Cyberlimbs
   completetime: 10
   materials:
     Plastic: 450
@@ -392,7 +430,8 @@
 - type: latheRecipe
   id: RightArmCyberWeaponEnergySubMachineGunDisabler
   result: RightArmCyberWeaponEnergySubMachineGunDisabler
-  category: Cyberlimbs
+  categories:
+  - Cyberlimbs
   completetime: 10
   materials:
     Plastic: 450
@@ -403,7 +442,8 @@
 - type: latheRecipe
   id: LeftArmCyberWeaponEnergyPistolLaserAdvanced
   result: LeftArmCyberWeaponEnergyPistolLaserAdvanced
-  category: Cyberlimbs
+  categories:
+  - Cyberlimbs
   completetime: 10
   materials:
     Plastic: 450
@@ -414,7 +454,8 @@
 - type: latheRecipe
   id: RightArmCyberWeaponEnergyPistolLaserAdvanced
   result: RightArmCyberWeaponEnergyPistolLaserAdvanced
-  category: Cyberlimbs
+  categories:
+  - Cyberlimbs
   completetime: 10
   materials:
     Plastic: 450
@@ -425,7 +466,8 @@
 - type: latheRecipe
   id: LeftArmCyberWeaponShotgunAdvanced
   result: LeftArmCyberWeaponShotgunAdvanced
-  category: Cyberlimbs
+  categories:
+  - Cyberlimbs
   completetime: 10
   materials:
     Plastic: 450
@@ -436,7 +478,8 @@
 - type: latheRecipe
   id: RightArmCyberWeaponShotgunAdvanced
   result: RightArmCyberWeaponShotgunAdvanced
-  category: Cyberlimbs
+  categories:
+  - Cyberlimbs
   completetime: 10
   materials:
     Plastic: 450
@@ -447,7 +490,8 @@
 - type: latheRecipe
   id: LeftArmCyberClawRending
   result: LeftArmCyberClawRending
-  category: Cyberlimbs
+  categories:
+  - Cyberlimbs
   completetime: 10
   materials:
     Plastic: 450
@@ -458,7 +502,8 @@
 - type: latheRecipe
   id: RightArmCyberClawRending
   result: RightArmCyberClawRending
-  category: Cyberlimbs
+  categories:
+  - Cyberlimbs
   completetime: 10
   materials:
     Plastic: 450
@@ -469,7 +514,8 @@
 - type: latheRecipe
   id: LeftArmCyberClawPiercing
   result: LeftArmCyberClawPiercing
-  category: Cyberlimbs
+  categories:
+  - Cyberlimbs
   completetime: 10
   materials:
     Plastic: 450
@@ -480,7 +526,8 @@
 - type: latheRecipe
   id: RightArmCyberClawPiercing
   result: RightArmCyberClawPiercing
-  category: Cyberlimbs
+  categories:
+  - Cyberlimbs
   completetime: 10
   materials:
     Plastic: 450
@@ -491,7 +538,8 @@
 - type: latheRecipe
   id: LeftArmCyberClawPoison
   result: LeftArmCyberClawPoison
-  category: Cyberlimbs
+  categories:
+  - Cyberlimbs
   completetime: 10
   materials:
     Plastic: 450
@@ -502,7 +550,8 @@
 - type: latheRecipe
   id: RightArmCyberClawPoison
   result: RightArmCyberClawPoison
-  category: Cyberlimbs
+  categories:
+  - Cyberlimbs
   completetime: 10
   materials:
     Plastic: 450
@@ -513,7 +562,8 @@
 - type: latheRecipe
   id: LeftArmCyberLash
   result: LeftArmCyberLash
-  category: Cyberlimbs
+  categories:
+  - Cyberlimbs
   completetime: 10
   materials:
     Plastic: 450
@@ -524,7 +574,8 @@
 - type: latheRecipe
   id: RightArmCyberLash
   result: RightArmCyberLash
-  category: Cyberlimbs
+  categories:
+  - Cyberlimbs
   completetime: 10
   materials:
     Plastic: 450
@@ -538,7 +589,8 @@
 - type: latheRecipe
   id: EyeImplantWelding
   result: EyeImplantWelding
-  category: Implants
+  categories:
+  - Implants
   completetime: 3
   materials:
     Plastic: 100
@@ -549,7 +601,8 @@
 - type: latheRecipe
   id: EyeImplantMedical
   result: EyeImplantMedical
-  category: Implants
+  categories:
+  - Implants
   completetime: 4
   materials:
     Steel: 200
@@ -559,7 +612,8 @@
 - type: latheRecipe
   id: EyeImplantChemical
   result: EyeImplantChemical
-  category: Implants
+  categories:
+  - Implants
   completetime: 4
   materials:
     Steel: 200
@@ -569,7 +623,8 @@
 - type: latheRecipe
   id: EyeImplantSecurity
   result: EyeImplantSecurity
-  category: Implants
+  categories:
+  - Implants
   completetime: 4
   materials:
     Steel: 200
@@ -579,7 +634,8 @@
 - type: latheRecipe
   id: EyeImplantNight
   result: EyeImplantNight
-  category: Implants
+  categories:
+  - Implants
   completetime: 5
   materials:
     Steel: 600
@@ -589,7 +645,8 @@
 - type: latheRecipe
   id: GalacticCommonTranslatorImplanter
   result: GalacticCommonTranslatorImplanter
-  category: Implants
+  categories:
+  - Implants
   completetime: 3
   materials:
     Plastic: 100
@@ -600,7 +657,8 @@
 - type: latheRecipe
   id: ArachnidTranslatorImplanter
   result: ArachnidTranslatorImplanter
-  category: Implants
+  categories:
+  - Implants
   completetime: 3
   materials:
     Plastic: 100
@@ -611,7 +669,8 @@
 - type: latheRecipe
   id: NekomimeticTranslatorImplanter
   result: NekomimeticTranslatorImplanter
-  category: Implants
+  categories:
+  - Implants
   completetime: 3
   materials:
     Plastic: 100
@@ -622,7 +681,8 @@
 - type: latheRecipe
   id: DraconicTranslatorImplanter
   result: DraconicTranslatorImplanter
-  category: Implants
+  categories:
+  - Implants
   completetime: 3
   materials:
     Plastic: 100
@@ -633,7 +693,8 @@
 - type: latheRecipe
   id: CanilunztTranslatorImplanter
   result: CanilunztTranslatorImplanter
-  category: Implants
+  categories:
+  - Implants
   completetime: 3
   materials:
     Plastic: 100
@@ -644,7 +705,8 @@
 - type: latheRecipe
   id: SikTajTranslatorImplanter
   result: SikTajTranslatorImplanter
-  category: Implants
+  categories:
+  - Implants
   completetime: 3
   materials:
     Plastic: 100
@@ -655,7 +717,8 @@
 - type: latheRecipe
   id: NianTranslatorImplanter
   result: NianTranslatorImplanter
-  category: Implants
+  categories:
+  - Implants
   completetime: 3
   materials:
     Plastic: 100
@@ -666,7 +729,8 @@
 - type: latheRecipe
   id: SolCommonTranslatorImplanter
   result: SolCommonTranslatorImplanter
-  category: Implants
+  categories:
+  - Implants
   completetime: 3
   materials:
     Plastic: 100
@@ -677,7 +741,8 @@
 - type: latheRecipe
   id: DwarfTranslatorImplanter
   result: DwarfTranslatorImplanter
-  category: Implants
+  categories:
+  - Implants
   completetime: 3
   materials:
     Plastic: 100
@@ -688,7 +753,8 @@
 - type: latheRecipe
   id: NeoRusskiyaTranslatorImplanter
   result: NeoRusskiyaTranslatorImplanter
-  category: Implants
+  categories:
+  - Implants
   completetime: 3
   materials:
     Plastic: 100
@@ -699,7 +765,8 @@
 - type: latheRecipe
   id: ClownishTranslatorImplanter
   result: ClownishTranslatorImplanter
-  category: Implants
+  categories:
+  - Implants
   completetime: 3
   materials:
     Plastic: 100
@@ -710,7 +777,8 @@
 - type: latheRecipe
   id: GoblinSpeakTranslatorImplanter
   result: GoblinSpeakTranslatorImplanter
-  category: Implants
+  categories:
+  - Implants
   completetime: 3
   materials:
     Plastic: 100
@@ -721,7 +789,8 @@
 - type: latheRecipe
   id: HarpySpeakTranslatorImplanter
   result: HarpySpeakTranslatorImplanter
-  category: Implants
+  categories:
+  - Implants
   completetime: 3
   materials:
     Plastic: 100
@@ -735,7 +804,8 @@
 - type: latheRecipe
   id: BoneLightImplant
   result: BoneLightImplant
-  category: Implants
+  categories:
+  - Implants
   completetime: 5
   materials:
     Plastic: 2500
@@ -745,7 +815,8 @@
 - type: latheRecipe
   id: BoneHeavyImplant
   result: BoneHeavyImplant
-  category: Implants
+  categories:
+  - Implants
   completetime: 5
   materials:
     Plasteel: 3400
@@ -754,7 +825,8 @@
 - type: latheRecipe
   id: SubcutaneousArmor
   result: SubcutaneousArmor
-  category: Implants
+  categories:
+  - Implants
   completetime: 5
   materials:
     Steel: 2500
@@ -764,7 +836,8 @@
 - type: latheRecipe
   id: UpgradedSubcutaneousArmor
   result: UpgradedSubcutaneousArmor
-  category: Implants
+  categories:
+  - Implants
   completetime: 5
   materials:
     Plasteel: 2400
@@ -773,7 +846,8 @@
 - type: latheRecipe
   id: HeatSubcutaneousArmor
   result: HeatSubcutaneousArmor
-  category: Implants
+  categories:
+  - Implants
   completetime: 5
   materials:
     Steel: 2000
@@ -783,7 +857,8 @@
 - type: latheRecipe
   id: HeatUpgradeSubcutaneousArmor
   result: HeatUpgradeSubcutaneousArmor
-  category: Implants
+  categories:
+  - Implants
   completetime: 5
   materials:
     Plasteel: 200
@@ -793,7 +868,8 @@
 - type: latheRecipe
   id: RadiationSubcutaneousArmor
   result: RadiationSubcutaneousArmor
-  category: Implants
+  categories:
+  - Implants
   completetime: 5
   materials:
     Plasteel: 2400
@@ -803,7 +879,8 @@
 - type: latheRecipe
   id: BloodFilterImplant
   result: BloodFilterImplant
-  category: Implants
+  categories:
+  - Implants
   completetime: 5
   materials:
     Plastic: 1500
@@ -813,7 +890,8 @@
 - type: latheRecipe
   id: BloodPumpImplant
   result: BloodPumpImplant
-  category: Implants
+  categories:
+  - Implants
   completetime: 5
   materials:
     Plastic: 1500
@@ -823,7 +901,8 @@
 - type: latheRecipe
   id: IzolationHandImplant
   result: IzolationHandImplant
-  category: Implants
+  categories:
+  - Implants
   completetime: 5
   materials:
     Plastic: 1500
@@ -831,7 +910,8 @@
 - type: latheRecipe
   id: VesselsImplant
   result: VesselsImplant
-  category: Implants
+  categories:
+  - Implants
   completetime: 5
   materials:
     Plastic: 1500
@@ -843,7 +923,8 @@
 - type: latheRecipe
   id: ClothingHeadHatBunny
   result: ClothingHeadHatBunny
-  category: Cyberlimbs
+  categories:
+  - Cyberlimbs
   completetime: 5
   materials:
     Plastic: 500
@@ -851,7 +932,8 @@
 - type: latheRecipe
   id: ClothingHeadHatCatEars
   result: ClothingHeadHatCatEars
-  category: Cyberlimbs
+  categories:
+  - Cyberlimbs
   completetime: 5
   materials:
     Plastic: 500
@@ -859,7 +941,8 @@
 - type: latheRecipe
   id: ClothingHeadHatBunnyEars
   result: ClothingHeadHatBunnyEars
-  category: Cyberlimbs
+  categories:
+  - Cyberlimbs
   completetime: 5
   materials:
     Plastic: 500
@@ -867,7 +950,8 @@
 - type: latheRecipe
   id: ClothingHeadHatDogEars
   result: ClothingHeadHatDogEars
-  category: Cyberlimbs
+  categories:
+  - Cyberlimbs
   completetime: 5
   materials:
     Plastic: 500
@@ -875,7 +959,8 @@
 - type: latheRecipe
   id: ClothingHeadHatCatEarsRobot
   result: ClothingHeadHatCatEarsRobot
-  category: Cyberlimbs
+  categories:
+  - Cyberlimbs
   completetime: 5
   materials:
     Plastic: 500
@@ -885,7 +970,8 @@
 - type: latheRecipe
   id: CytologySwab
   result: CytologySwab
-  category: Surgery
+  categories:
+  - Surgery
   completetime: 2
   materials:
     Plastic: 50
@@ -893,7 +979,8 @@
 - type: latheRecipe
   id: CytologyInjector
   result: CytologyInjector
-  category: Surgery
+  categories:
+  - Surgery
   completetime: 3
   materials:
     Plastic: 100
@@ -902,7 +989,8 @@
 - type: latheRecipe
   id: CytologyPetriDish
   result: CytologyPetriDish
-  category: Surgery
+  categories:
+  - Surgery
   completetime: 2
   materials:
     Plastic: 100

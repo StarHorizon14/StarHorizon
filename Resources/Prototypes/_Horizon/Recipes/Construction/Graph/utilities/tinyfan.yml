@@ -11,7 +11,7 @@
         - material: MetalRod
           amount: 5
         - tag: FanTinyElectronics
-          name: "микросхема вентилятора"
+          name: construction-graph-fan-tiny-name
           icon:
             sprite: "Objects/Misc/module.rsi"
             state: "cell_con_micro"

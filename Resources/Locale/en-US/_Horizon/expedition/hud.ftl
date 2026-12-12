@@ -1,0 +1,14 @@
+expedition-hud-objectives = OBJECTIVES
+expedition-hud-objectives-done = OBJECTIVES COMPLETE
+expedition-hud-objective-destroy = Destroy: {$name}
+expedition-hud-objective-eliminate = Eliminate: {$name}
+expedition-hud-extraction-in = RETURN IN
+expedition-hud-return = RETURN TO THE SHUTTLE
+expedition-hud-aboard = ON BOARD
+expedition-hud-departed = SHUTTLE DEPARTED
+expedition-hud-compass-n = N
+expedition-hud-compass-e = E
+expedition-hud-compass-s = S
+expedition-hud-compass-w = W
+expedition-hud-compass-target-dungeon = Complex · {$meters} m
+expedition-hud-compass-target-shuttle = Shuttle · {$meters} m

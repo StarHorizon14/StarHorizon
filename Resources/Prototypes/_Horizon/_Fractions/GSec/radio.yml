@@ -1,6 +1,6 @@
 - type: radioChannel
   id: GSecRadio
-  name: Горлекс
+  name: radio-channel-g-sec-radio-name
   keycode: 'g'
   frequency: 6653
   color: "#35DB9E"

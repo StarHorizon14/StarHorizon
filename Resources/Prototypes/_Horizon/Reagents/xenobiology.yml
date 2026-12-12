@@ -64,104 +64,104 @@
 
 - type: reagent
   id: BlueSpaceExtract
-  name: блюспейс экстракт
-  desc: Вещество, полученное из экстракта блюспейс слайма.
+  name: reagent-blue-space-extract-name
+  desc: reagent-blue-space-extract-desc
   physicalDesc: reagent-physical-desc-acidic
   flavor: bitter
   color: "#FFFFFF"
 
 - type: reagent
   id: OilExtract
-  name: нефтяной экстракт
-  desc: Вещество, полученное из экстракта нефтяного слайма.
+  name: reagent-oil-extract-name
+  desc: reagent-oil-extract-desc
   physicalDesc: reagent-physical-desc-acidic
   flavor: bitter
   color: "#242234"
 
 - type: reagent
   id: DarkPurpleExtract
-  name: тёмно-фиолетовый экстракт
-  desc: Вещество, полученное из экстракта тёмно-фиолетового слайма.
+  name: reagent-dark-purple-extract-name
+  desc: reagent-dark-purple-extract-desc
   physicalDesc: reagent-physical-desc-acidic
   flavor: bitter
   color: "#793a80"
 
 - type: reagent
   id: AdamantiteExtract
-  name: адамантитовый экстракт
-  desc: Вещество, полученное из экстракта адамантитового слайма.
+  name: reagent-adamantite-extract-name
+  desc: reagent-adamantite-extract-desc
   physicalDesc: reagent-physical-desc-acidic
   flavor: bitter
   color: "#92dcba"
 
 - type: reagent
   id: SepiaExtract
-  name: сепиа экстракт
-  desc: Вещество, полученное из экстракта сепиевого слайма.
+  name: reagent-sepia-extract-name
+  desc: reagent-sepia-extract-desc
   physicalDesc: reagent-physical-desc-acidic
   flavor: bitter
   color: "#c7b08b"
 
 - type: reagent
   id: GoldExtract
-  name: золотой экстракт
-  desc: Вещество, полученное из экстракта золотого слайма.
+  name: reagent-gold-extract-name
+  desc: reagent-gold-extract-desc
   physicalDesc: reagent-physical-desc-acidic
   flavor: bitter
   color: "#bb7547"
 
 - type: reagent
   id: MetallExtract
-  name: металлический экстракт
-  desc: Вещество, полученное из экстракта металлического слайма.
+  name: reagent-metall-extract-name
+  desc: reagent-metall-extract-desc
   physicalDesc: reagent-physical-desc-acidic
   flavor: bitter
   color: "#6d758d"
 
 - type: reagent
   id: PyritExtract
-  name: пиритовый экстракт
-  desc: Вещество, полученное из экстракта пиритового слайма.
+  name: reagent-pyrit-extract-name
+  desc: reagent-pyrit-extract-desc
   physicalDesc: reagent-physical-desc-acidic
   flavor: bitter
   color: "#ffd541"
 
 - type: reagent
   id: SilverExtract
-  name: серебрянный экстракт
-  desc: Вещество, полученное из экстракта серебряного слайма.
+  name: reagent-silver-extract-name
+  desc: reagent-silver-extract-desc
   physicalDesc: reagent-physical-desc-acidic
   flavor: bitter
   color: "#8b93af"
 
 - type: reagent
   id: BlackExtract
-  name: чёрный экстракт
-  desc: Вещество, полученное из экстракта чёрного слайма.
+  name: reagent-black-extract-name
+  desc: reagent-black-extract-desc
   physicalDesc: reagent-physical-desc-acidic
   flavor: bitter
   color: "#333941"
 
 - type: reagent
   id: LightPinkExtract
-  name: светло-розовый экстракт
-  desc: Вещество, полученное из экстракта светло-розового слайма.
+  name: reagent-light-pink-extract-name
+  desc: reagent-light-pink-extract-desc
   physicalDesc: reagent-physical-desc-acidic
   flavor: bitter
   color: "#e9b5a3"
 
 - type: reagent
   id: PinkExtract
-  name: розовый экстракт
-  desc: Вещество, полученное из экстракта розового слайма.
+  name: reagent-pink-extract-name
+  desc: reagent-pink-extract-desc
   physicalDesc: reagent-physical-desc-acidic
   flavor: bitter
   color: "#f5a097"
 
 - type: reagent
   id: CeruleanExtract
-  name: лазурный экстракт
-  desc: Вещество, полученное из экстракта лазурного слайма.
+  name: reagent-cerulean-extract-name
+  desc: reagent-cerulean-extract-desc
   physicalDesc: reagent-physical-desc-acidic
   flavor: bitter
   color: "#285cc4"

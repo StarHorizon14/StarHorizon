@@ -10,7 +10,7 @@
         icon:
           sprite: Clothing/OuterClothing/Hardsuits/goliath.rsi
           state: icon
-        name: скафандр голиафа
+        name: construction-graph-hardsuit-maximize-name
         doAfter: 10
       - material: Durathread
         amount: 10

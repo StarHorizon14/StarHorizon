@@ -12,7 +12,7 @@
       weight: 1
     - id: NonLethalVendingMachine
       weight: 1
-    - id: PirateBountyVendingMachine
+    - id: VendingMachineBountyVendPunk
       weight: 1
     - id: VendingMachineAmmo
       weight: 1

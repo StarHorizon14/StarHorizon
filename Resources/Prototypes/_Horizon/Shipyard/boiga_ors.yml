@@ -26,8 +26,8 @@
 
 - type: gameMap
   id: Boiga
-  mapName: '[Имя корпорации] [Имя шаттла]'
-  mapPath: /Maps/_Horizon/Shuttles/Shipyard/[папка шаттла]/[имя шаттла с маленькой буквы].yml
+  mapName: 'ORS Boiga'
+  mapPath: /Maps/_Horizon/Shuttles/Shipyard/boiga.yml
   minPlayers: 0
   stations:
     Boiga:

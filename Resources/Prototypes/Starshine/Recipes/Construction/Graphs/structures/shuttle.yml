@@ -52,7 +52,7 @@
           steps:
             - tag: ThrusterLargeElectronics
               store: machine_board
-              name: "large thruster electronics"
+              name: construction-graph-thruster-large-graph-name
               icon:
                 sprite: "Objects/Misc/module.rsi"
                 state: "id_mod"
@@ -275,7 +275,7 @@
           steps:
             - tag: ThrusterHugeElectronics
               store: machine_board
-              name: "huge thruster electronics"
+              name: construction-graph-thruster-huge-graph-name
               icon:
                 sprite: "Objects/Misc/module.rsi"
                 state: "id_mod"

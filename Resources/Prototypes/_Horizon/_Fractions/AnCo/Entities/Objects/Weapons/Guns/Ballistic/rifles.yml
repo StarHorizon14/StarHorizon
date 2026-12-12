@@ -253,6 +253,9 @@
   description: Модификация привычного вектора, корпоративный дизайн побеждает.
   suffix: StarHorizon, AnCo, Weapon
   components:
+  # Horizon Durability start
+  - type: WeaponWear
+  # Horizon Durability end
   - type: Sprite
     sprite: _Horizon/_Fractions/AnCo/Objects/Weapons/Guns/Ballistic/vector.rsi
     layers:
@@ -303,6 +306,9 @@
   description: Модификация запрещенной модели вооружения C-20r. Смысл тот же, бумаги разные.
   suffix: StarHorizon, AnCo, Weapon
   components:
+  # Horizon Durability start
+  - type: WeaponWear
+  # Horizon Durability end
   - type: Sprite
     sprite: _Horizon/_Fractions/AnCo/Objects/Weapons/Guns/Ballistic/cr20.rsi
     layers:

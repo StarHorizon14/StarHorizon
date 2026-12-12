@@ -279,9 +279,6 @@
   - MercenariesExpeditionNF # Frontier
   - SiliconsExpeditionNF # Frontier
   - AberrantFleshExpeditionNF # Frontier
-  - OblivionMob
-  - OblivionShadowsMob
-  - OblivionCloverMob
 
 - type: entity 
   id: WeaponTurretAsmgtNtPackedIHP

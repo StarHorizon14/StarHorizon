@@ -171,7 +171,6 @@
         Piercing: 1
         Heat: 1
         Cold: 1
-        Energy: 1
         Radiation: 1
     activeBlockModifier:
       coefficients:
@@ -180,7 +179,6 @@
         Piercing: 1
         Heat: 1
         Cold: 1
-        Energy: 1
         Radiation: 1
       flatReductions:
         Blunt: 9999
@@ -188,5 +186,4 @@
         Piercing: 9999
         Heat: 9999
         Cold: 9999
-        Energy: 9999
         Radiation: 9999

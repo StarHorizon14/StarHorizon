@@ -58,7 +58,7 @@
 
 - type: loadoutGroup
   id: GSecOfficerJumpsuit
-  name: униформа
+  name: loadout-group-g-sec-officer-jumpsuit-name
   loadouts:
   - LoadoutSuitGSecOfficer
   - LoadoutSuitGSec
@@ -70,7 +70,7 @@
 
 - type: loadoutGroup
   id: GSecTechJumpsuit
-  name: униформа
+  name: loadout-group-g-sec-tech-jumpsuit-name
   loadouts:
   - LoadoutSuitGSecTech
   - LoadoutSuitGSec
@@ -82,7 +82,7 @@
 
 - type: loadoutGroup
   id: GSecMedicJumpsuit
-  name: униформа
+  name: loadout-group-g-sec-tech-jumpsuit-name
   loadouts:
   - LoadoutSuitGSecMedic
   - LoadoutSuitGSec
@@ -94,7 +94,7 @@
 
 - type: loadoutGroup
   id: GSecAgentJumpsuit
-  name: униформа
+  name: loadout-group-g-sec-tech-jumpsuit-name
   loadouts:
   - LoadoutSuitGSec
   - MercenaryClothingUniformJumpsuitMercenary
@@ -105,7 +105,7 @@
 
 - type: loadoutGroup
   id: GSecRecruitJumpsuit
-  name: униформа
+  name: loadout-group-g-sec-tech-jumpsuit-name
   loadouts:
   - LoadoutSuitGSecRecruit
   - MercenaryClothingUniformJumpsuitMercenary
@@ -118,7 +118,7 @@
 #=============================================================================================
 - type: loadoutGroup
   id: GSecBackpack
-  name: рюкзак
+  name: loadout-group-g-sec-backpack-name
   minLimit: 0
   maxLimit: 1
   loadouts:
@@ -133,7 +133,7 @@
 
 - type: loadoutGroup
   id: GSecShoes
-  name: обувь
+  name: loadout-group-g-sec-shoes-name
   minLimit: 0
   maxLimit: 1
   loadouts:
@@ -147,7 +147,7 @@
 #=============================================================================================
 - type: loadoutGroup
   id: GSecHead
-  name: головные уборы
+  name: loadout-group-g-sec-head-name
   minLimit: 0
   maxLimit: 1
   loadouts:
@@ -156,7 +156,7 @@
 
 - type: loadoutGroup
   id: GSecHeadTech
-  name: головные уборы
+  name: loadout-group-g-sec-head-tech-name
   minLimit: 0
   maxLimit: 1
   loadouts:
@@ -165,7 +165,7 @@
 
 - type: loadoutGroup
   id: GSecHeadOfficer
-  name: головные уборы
+  name: loadout-group-g-sec-head-tech-name
   minLimit: 0
   maxLimit: 1
   loadouts:
@@ -174,7 +174,7 @@
 
 - type: loadoutGroup
   id: GSecHeadMedic
-  name: головные уборы
+  name: loadout-group-g-sec-head-tech-name
   minLimit: 0
   maxLimit: 1
   loadouts:
@@ -186,7 +186,7 @@
 
 - type: loadoutGroup
   id: GSecEars
-  name: гарнитура
+  name: loadout-group-g-sec-ears-name
   minLimit: 1
   maxLimit: 1
   loadouts:
@@ -197,7 +197,7 @@
 
 - type: loadoutGroup
   id: GSecEarsMedic
-  name: гарнитура
+  name: loadout-group-g-sec-ears-medic-name
   minLimit: 1
   maxLimit: 1
   loadouts:
@@ -212,7 +212,7 @@
 
 - type: loadoutGroup
   id: GSecGloves
-  name: перчатки
+  name: loadout-group-g-sec-gloves-name
   minLimit: 0
   maxLimit: 1
   loadouts:
@@ -223,7 +223,7 @@
 
 - type: loadoutGroup
   id: GSecGlovesMedic
-  name: перчатки
+  name: loadout-group-g-sec-gloves-medic-name
   minLimit: 0
   maxLimit: 1
   loadouts:
@@ -238,7 +238,7 @@
 
 - type: loadoutGroup
   id: GSecPDAOfficer
-  name: КПК
+  name: loadout-group-g-sec-pda-officer-name
   loadouts:
   - LoadoutPDAGSecOfficer
   fallbacks:
@@ -246,7 +246,7 @@
 
 - type: loadoutGroup
   id: GSecPDAMedic
-  name: КПК
+  name: loadout-group-g-sec-pda-medic-name
   loadouts:
   - LoadoutPDAGSecMedic
   fallbacks:
@@ -254,7 +254,7 @@
 
 - type: loadoutGroup
   id: GSecPDATech
-  name: КПК
+  name: loadout-group-g-sec-pda-medic-name
   loadouts:
   - LoadoutPDAGSecTech
   fallbacks:
@@ -262,7 +262,7 @@
 
 - type: loadoutGroup
   id: GSecPDAAgent
-  name: КПК
+  name: loadout-group-g-sec-pda-medic-name
   loadouts:
   - LoadoutPDAGSecAgent
   fallbacks:
@@ -270,7 +270,7 @@
 
 - type: loadoutGroup
   id: GSecPDARecruit
-  name: КПК
+  name: loadout-group-g-sec-pda-medic-name
   loadouts:
   - LoadoutPDAGSecRecruit
   fallbacks:
@@ -281,7 +281,7 @@
 
 - type: loadoutGroup
   id: GSecFace
-  name: лицо
+  name: loadout-group-g-sec-face-name
   minLimit: 0
   loadouts:
   - MercenaryClothingMaskGasMercenary
@@ -293,7 +293,7 @@
 
 - type: loadoutGroup
   id: GSecFaceMedic
-  name: лицо
+  name: loadout-group-g-sec-face-medic-name
   minLimit: 0
   loadouts:
   - MercenaryClothingMaskGasMercenary
@@ -309,7 +309,7 @@
 
 - type: loadoutGroup
   id: GSecBelt
-  name: пояс
+  name: loadout-group-g-sec-belt-name
   loadouts:
   - SecurityWebbing
   - MercenaryClothingBeltMercenaryWebbing
@@ -318,7 +318,7 @@
 
 - type: loadoutGroup
   id: GSecBeltMedic
-  name: пояс
+  name: loadout-group-g-sec-belt-medic-name
   loadouts:
   - SecurityWebbing
   - MercenaryClothingBeltMercenaryWebbing
@@ -328,7 +328,7 @@
 
 - type: loadoutGroup
   id: GSecBeltOfficer
-  name: пояс
+  name: loadout-group-g-sec-belt-medic-name
   loadouts:
   - SecurityWebbing
   - MercenaryClothingBeltMercenaryWebbing
@@ -341,7 +341,7 @@
 #=============================================================================================
 - type: loadoutGroup
   id: GSecTop
-  name: нижнее белье (верх)
+  name: loadout-group-g-sec-top-name
   minLimit: 0
   maxLimit: 1
   loadouts:
@@ -351,7 +351,7 @@
 
 - type: loadoutGroup
   id: GSecTopMedic
-  name: нижнее белье (верх)
+  name: loadout-group-g-sec-top-medic-name
   minLimit: 0
   maxLimit: 1
   loadouts:
@@ -364,7 +364,7 @@
 #=============================================================================================
 - type: loadoutGroup
   id: GSecBottom
-  name: нижнее белье (низ)
+  name: loadout-group-g-sec-bottom-name
   minLimit: 0
   maxLimit: 1
   loadouts:
@@ -375,7 +375,7 @@
 
 - type: loadoutGroup
   id: GSecBottomMedic
-  name: нижнее белье (низ)
+  name: loadout-group-g-sec-bottom-medic-name
   minLimit: 0
   maxLimit: 1
   loadouts:
@@ -390,7 +390,7 @@
 #=============================================================================================
 - type: loadoutGroup
   id: GSecSocks
-  name: носки
+  name: loadout-group-g-sec-socks-name
   minLimit: 0
   maxLimit: 1
   loadouts:
@@ -401,7 +401,7 @@
 
 - type: loadoutGroup
   id: GSecSocksMedic
-  name: носки
+  name: loadout-group-g-sec-socks-medic-name
   minLimit: 0
   maxLimit: 1
   loadouts:

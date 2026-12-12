@@ -17,7 +17,6 @@
   category: Medium
   group: Shipyard
   shuttlePath: /Maps/_NF/Shuttles/backpacker.yml
-  guidebookPage: ShipyardBackpacker
   class:
   - Civilian
   engine:

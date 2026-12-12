@@ -3,7 +3,7 @@
 # ПОКА что Большое исключение! Потом пересмотреть!!! 12.01.2025
 
 - type: entity
-  noSpawn: true
+  categories: [ HideSpawnMenu ]
   parent: ClothingBackpackDuffel
   id: ClothingBackpackDuffelNaik21
   components:
@@ -14,7 +14,7 @@
     - id: BoxFolderClipboard
 
 - type: entity
-  noSpawn: true
+  categories: [ HideSpawnMenu ]
   name: блюспейс-мензурка
   parent: BluespaceBeaker
   description: Создана при помощи экспериментальной блюспейс технологии.
@@ -28,7 +28,7 @@
 # por1k
 
 - type: entity
-  noSpawn: true
+  categories: [ HideSpawnMenu ]
   parent: ClothingBackpackDuffel
   id: ClothingBackpackDuffelPor1k
   components:
@@ -39,7 +39,7 @@
     - id: ClothingHeadHatCapPor1k
 
 - type: entity
-  noSpawn: true
+  categories: [ HideSpawnMenu ]
   parent: ClothingUniformJumpsuitJanitor
   id: ClothingUniformJumpsuitJanitorPor1k
   name: куртка Dog Nest
@@ -51,7 +51,7 @@
     sprite: _Horizon/Sponsors/Clothing/por1k/jumpsuit.rsi
 
 - type: entity
-  noSpawn: true
+  categories: [ HideSpawnMenu ]
   parent: ClothingShoesGaloshes
   id: ClothingShoesGaloshesPor1k
   name: удобные кроксы
@@ -63,7 +63,7 @@
     sprite: _Horizon/Sponsors/Clothing/por1k/feet.rsi
 
 - type: entity
-  noSpawn: true
+  categories: [ HideSpawnMenu ]
   parent: ClothingHeadHatCowboyRed
   id: ClothingHeadHatCapPor1k
   name: золотистый козырёк
@@ -75,7 +75,7 @@
     sprite: _Horizon/Sponsors/Clothing/por1k/cap.rsi
 
 - type: entity
-  noSpawn: true
+  categories: [ HideSpawnMenu ]
   parent: ClothingBeltJanitor
   id: ClothingBeltJanitorPor1k
   name: тактический пояс уборщика

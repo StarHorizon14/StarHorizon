@@ -131,12 +131,6 @@
     radarColor: "#00fa9a"
     scale: 2.5
     shape: diamond
-    gridConfig:
-      color: "#00fa9a"
-      shape: Square
-      respectZoom: true
-      rotate: true
-      bounds: "-2.5,-2.5,2.5,2.5"
 
 # Crew nuclear reactors
 - type: entity
@@ -237,12 +231,6 @@
     radarColor: "#00fa9a"
     scale: 2
     shape: diamond
-    gridConfig:
-      color: "#00fa9a"
-      shape: Square
-      respectZoom: true
-      rotate: true
-      bounds: "-1.5,-1.5,1.5,1.5"
 
 - type: entity
   id: NuclearReactorSmallRandom
@@ -312,12 +300,6 @@
     radarColor: "#00fa9a"
     scale: 1.5
     shape: diamond
-    gridConfig:
-      color: "#00fa9a"
-      shape: Square
-      respectZoom: true
-      rotate: true
-      bounds: "-0.5,-0.5,0.5,0.5"
 
 - type: entity
   id: NuclearReactorMicroRandom

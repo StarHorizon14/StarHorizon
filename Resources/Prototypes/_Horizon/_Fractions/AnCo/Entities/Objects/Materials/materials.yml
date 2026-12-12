@@ -5,7 +5,7 @@
 
 - type: stack
   id: KazmieOreStack
-  name: казмиевая руда
+  name: stack-kazmie-ore-stack-name
   icon: { sprite: _Horizon/_Fractions/AnCo/Objects/Materials/material.rsi, state: kazmieore }
   spawn: KazmieOre1
   maxCount: 100
@@ -53,7 +53,7 @@
   id: RawKazmie
   stackEntity: KazmieOre1
   name: куб казмия
-  unit: куски необработанного казмия
+  unit: material-raw-kazmie-unit
   icon: { sprite: _Horizon/_Fractions/AnCo/Objects/Materials/material.rsi, state: kazmieore }
   price: 0.05
 
@@ -66,7 +66,7 @@
 
 - type: stack
   id: ArdonOreStack
-  name: ардониевый кристалл
+  name: stack-ardon-ore-stack-name
   icon: { sprite: _Horizon/_Fractions/AnCo/Objects/Materials/material.rsi, state: ardonore }
   spawn: ArdonOre1
   maxCount: 100
@@ -122,7 +122,7 @@
   id: RawArdon
   stackEntity: ArdonOre1
   name: ардониевый кристалл
-  unit: кристаллы необработанного ардония
+  unit: material-raw-ardon-unit
   icon: { sprite: _Horizon/_Fractions/AnCo/Objects/Materials/material.rsi, state: ardonore }
   price: 0.05
 
@@ -134,7 +134,7 @@
 
 - type: stack
   id: ArdonSheetStack
-  name: ардониевый листы
+  name: stack-ardon-sheet-stack-name
   icon: { sprite: _Horizon/_Fractions/AnCo/Objects/Materials/material.rsi, state: ardon_3 }
   spawn: ArdonSheet1
   maxCount: 30
@@ -197,7 +197,7 @@
   id: Ardon
   stackEntity: ArdonSheet1
   name: лист ардония
-  unit: листы
+  unit: material-ardon-unit
   icon: { sprite: _Horizon/_Fractions/AnCo/Objects/Materials/material.rsi, state: ardon_3 }
   price: 0.05
 
@@ -209,7 +209,7 @@
 
 - type: stack
   id: KazmieSheetStack
-  name: казмиевые листы
+  name: stack-kazmie-sheet-stack-name
   icon: { sprite: _Horizon/_Fractions/AnCo/Objects/Materials/material.rsi, state: kazmie_3 }
   spawn: KazmieSheet1
   maxCount: 30
@@ -272,7 +272,7 @@
   id: Kazmie
   stackEntity: KazmieSheet1
   name: лист казмия
-  unit: листы
+  unit: material-kazmie-unit
   icon: { sprite: _Horizon/_Fractions/AnCo/Objects/Materials/material.rsi, state: kazmie_3 }
   price: 0.05
 
@@ -282,14 +282,14 @@
 
 - type: stack
   id: FloorTileItemKazmieTech
-  name: казмиевые листы
+  name: stack-floor-tile-item-kazmie-tech-name
   icon: { sprite: _Horizon/_Fractions/AnCo/Tiles/tile.rsi, state: tech }
   spawn: FloorTileItemKazmieTech
   maxCount: 30
 
 - type: stack
   id: FloorTileItemProcessorArdon
-  name: казмиевые листы
+  name: stack-floor-tile-item-kazmie-tech-name
   icon: { sprite: _Horizon/_Fractions/AnCo/Tiles/tile.rsi, state: processor }
   spawn: FloorTileItemProcessorArdon
   maxCount: 30

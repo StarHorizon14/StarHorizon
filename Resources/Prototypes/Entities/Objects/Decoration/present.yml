@@ -492,8 +492,6 @@
         orGroup: TechDiskPool
       - id: TechnologyDiscCombatCybernetics
         orGroup: TechDiskPool
-      - id: TechnologyDiskCombatCyborgs
-        orGroup: TechDiskPool
       - id: CytologyDiskHealthSpeed
         orGroup: TechDiskPool
       - id: CytologyDiskMeleeDamage

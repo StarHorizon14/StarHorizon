@@ -35,6 +35,12 @@
     intensitySlope: 5
     maxIntensity: 30
     canCreateVacuum: false
-  - type: ActiveTimerTrigger
-    timeRemaining: 2
+  - type: TriggerOnSpawn
+    keyOut: timer
+  - type: TimerTrigger
+    keysIn:
+    - timer
+    delay: 2
+    popup: null
+    keyOut: trigger
 

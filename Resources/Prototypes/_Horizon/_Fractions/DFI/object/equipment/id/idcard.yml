@@ -17,7 +17,7 @@
     size: Small
     sprite: _Horizon/_Fractions/DFI/id_card_dfi.rsi
   - type: IdCard
-    jobTitle: Агент DFI
+    jobTitle: horizon-dfi-agent-id-job-title
     jobIcon: JobIconAgentDFI
   - type: Access
     tags:
@@ -43,7 +43,7 @@
   description: An ID card for DFI agents.
   components:
   - type: IdCard
-    jobTitle: Кадет DFI
+    jobTitle: horizon-dfi-cadet-id-job-title
     jobIcon: JobIconCadetDFI
   - type: Access
     tags:
@@ -60,7 +60,7 @@
   description: An ID card for DFI agents.
   components:
   - type: IdCard
-    jobTitle: Криминалист DFI
+    jobTitle: horizon-dfi-criminologist-id-job-title
     jobIcon: JobIconCriminologistDFI
   - type: Access
     tags:
@@ -78,7 +78,7 @@
   description: An ID card for DFI agents.
   components:
   - type: IdCard
-    jobTitle: Детектив DFI
+    jobTitle: horizon-dfi-detective-id-job-title
     jobIcon: JobIconDetectiveDFI
   - type: Access
     tags:
@@ -96,7 +96,7 @@
   description: An ID card for DFI agents.
   components:
   - type: IdCard
-    jobTitle: Детектив-сержант DFI
+    jobTitle: horizon-dfi-detective-sergeant-id-job-title
     jobIcon: JobIconDetectiveSergeantDFI
   - type: Access
     tags:
@@ -116,7 +116,7 @@
   description: An ID card for DFI agents.
   components:
   - type: IdCard
-    jobTitle: Инженер DFI
+    jobTitle: horizon-dfi-engineer-id-job-title
     jobIcon: JobIconEngineerDFI
   - type: Access
     tags:
@@ -133,7 +133,7 @@
   description: An ID card for DFI agents.
   components:
   - type: IdCard
-    jobTitle: Медик DFI
+    jobTitle: horizon-dfi-medic-id-job-title
     jobIcon: JobIconMedicDFI
   - type: Access
     tags:
@@ -150,7 +150,7 @@
   description: An ID card for DFI agents.
   components:
   - type: IdCard
-    jobTitle: Кадет DFI
+    jobTitle: horizon-dfi-officer-id-job-title
     jobIcon: JobIconOfficerDFI
   - type: Access
     tags:
@@ -167,7 +167,7 @@
   description: An ID card for DFI agents.
   components:
   - type: IdCard
-    jobTitle: Кадет DFI
+    jobTitle: horizon-dfi-officer-id-job-title
     jobIcon: JobIconSSEmployeeDFI
   - type: Access
     tags:
