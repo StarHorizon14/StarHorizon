@@ -3,6 +3,7 @@ using Content.Server.Ghost;
 using Content.Shared.Light.Components;
 using Content.Shared.Light.EntitySystems;
 using Robust.Shared.Random; // Frontier
+using Content.Server._Horizon.Light.Components; // Horizon
 
 namespace Content.Server.Light.EntitySystems;
 
@@ -39,16 +40,29 @@ public sealed partial class PoweredLightSystem : SharedPoweredLightSystem
         light.LastGhostBlink = time;
 
         ToggleBlinkingLight(uid, light, true);
-        // Horizon: TimerComponent was removed in engine 275, use a plain timer and check the entity still exists.
-        Robust.Shared.Timing.Timer.Spawn(light.GhostBlinkingTime, () =>
-        {
-            if (TerminatingOrDeleted(uid))
-                return;
-
-            ToggleBlinkingLight(uid, light, false);
-        });
+        // Horizon: TimerComponent was removed in engine 275. Blinking ends in Update via GhostBlinkingLightComponent.
+        EnsureComp<GhostBlinkingLightComponent>(uid).EndTime = time + light.GhostBlinkingTime;
 
         args.Handled = true;
+    }
+
+    /// <summary>
+    /// Horizon: stops ghost blinking for lights whose blink time is up. Only blinking lights are checked.
+    /// </summary>
+    public override void Update(float frameTime)
+    {
+        base.Update(frameTime);
+
+        var curTime = GameTiming.CurTime;
+        var query = EntityQueryEnumerator<GhostBlinkingLightComponent, PoweredLightComponent>();
+        while (query.MoveNext(out var uid, out var blinking, out var light))
+        {
+            if (blinking.EndTime > curTime)
+                continue;
+
+            RemCompDeferred<GhostBlinkingLightComponent>(uid);
+            ToggleBlinkingLight(uid, light, false);
+        }
     }
 
     private void OnMapInit(EntityUid uid, PoweredLightComponent light, MapInitEvent args)
