@@ -6,10 +6,10 @@ namespace Content.Shared._Horizon.NPC
 {
     [Serializable, NetSerializable]
     [Prototype("dialogueTree")]
-    public sealed class DialogueTreePrototype : IPrototype
+    public sealed partial class DialogueTreePrototype : IPrototype
     {
         [IdDataField]
-        public string ID { get; } = default!;
+        public string ID { get; private set; } = default!;
 
         [DataField("dialogues")]
         public List<DialogueEntry> Dialogues = new();
