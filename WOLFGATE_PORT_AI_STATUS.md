@@ -627,21 +627,19 @@ SH (через Frontier) делает абстрактными целые пап
 - **Главный пробел:** из 70 `wgEncounter` включены только 2 тестовых, остальные на корпусах WG/Mono (раздел 7.3). Ждёт решения: переложить на корабли SH или переносить карты WG.
 - Не перенесены: Dormancy (только планеты), JudgePatrol (нужны корабли WG и станция Caelestinus), ShipSquatters (зависит от Strangers, Planets, LandingGuide), SectorControl + ReaverCampaign + AdsIncursion (кампании фракций, ~16 тыс. строк; зависят от CargoSales, TradeGoods, Drydock, PlanetComms, AsteroidMining).
 
-## Тестовый полигон ИИ (2026-12-11)
+## Лагерь ИИ вместо полигона и планеты (2026-12-12)
 
-Админ-команда `wg_testmap` (кнопка «Полигон ИИ» во вкладке «Админ», флаг Spawn): новая карта с воздухом, корабль Dabber без замков доступа, игрок в новом теле у штурвала, джетпак, палуба с тремя торговцами. `wg_testmap pirates|boarders|vehicle` спавнит противника рядом. Код: `Content.Server/_WG/TestRange`. Тест `_WG.TestRange` проходит; в игре не проверялось.
+Решение пользователя: полигон ИИ (`wg_testmap`) и «Планету с ИИ» (`wg_aiplanet`) убрать, оставить команду, спавнящую лагерь ИИ под админом. Модули `TestRange` и `AiPlanet` удалены вместе с кнопками, локалями и тестами.
 
-## Планета с ИИ (2026-12-11)
-
-Решение пользователя: планеты WG не переносить, нужен только ИИ на планетах (Wolfmed позже).
-
-- `wg_aiplanet [Grasslands|Lavaland|Snow]` (кнопка «Планета с ИИ», флаг Spawn): новая планета SH, три лагеря пиратов в 45–70 тайлах (прототип `wgAiCamp`, `Resources/Prototypes/_WG/AiPlanet/camps.yml`), у одного хамви с экипажем; игрок переносится в новое тело. Планеты раунда не затрагиваются.
-- Космические энкаунтеры больше не появляются на картах планет (`OnPlanet` = карта с биомом).
-- Тест `_WG.AiPlanet` проходит на Grasslands (игрок и охрана живы). Lavaland, Snow и поведение в бою не проверялись.
+- `wg_aicamp [лагерь]` (кнопка «Лагерь ИИ», флаг Spawn): лагерь вокруг админа на планете или палубе; по умолчанию `WGAiCampPirates`, ещё `WGAiCampOutpost` и `WGAiCampMotorised`. Код: `Content.Server/_WG/AiCamp`, прототипы `Resources/Prototypes/_WG/AiCamp/camps.yml`.
+- Постройки не удаляет: всё ставится только на свободные клетки. На планете расчищается природа биома (камни, деревья) в лагере и под кораблём. Машина и корабль — только на планете. Без пола под админом команда отказывает.
+- Корабль (кроме `WGAiCampOutpost`): случайный из `Pioneer`, `Camper`, `Adder`, `Menace`, `hellfish`, садится сбоку от лагеря; 2–3 охранника на палубе и 4–6 спавнеров лута экспедиций (`Salvage...100`). Если со всех сторон постройки или другой корабль, лагерь ставится без корабля.
+- Из WG Streets перенесены только палатки `AU14PropTent1–6` и прожекторы `AU14TallFloodlight`/`AU14FloodlightBroken` с текстурами (AGPL-3.0, из ColonialMarinesUniverse).
+- Космические энкаунтеры по-прежнему не появляются на картах с биомом (`OnPlanet`).
 
 ## Прогон тестов ИИ по модулям (2026-12-11)
 
-Прошли полностью: AiPlanet 1, NpcNav 1, CrewBarks 3, NpcDialogue 5, Cleaning 3, Cowardice 2, HullBond 3, BattleLoad 2, NpcFacing 3, NpcIntents 9, NpcVehicleCrew 9, Hailing 9, Traders 15.
+Прошли полностью: NpcNav 1, CrewBarks 3, NpcDialogue 5, Cleaning 3, Cowardice 2, HullBond 3, BattleLoad 2, NpcFacing 3, NpcIntents 9, NpcVehicleCrew 9, Hailing 9, Traders 15.
 **Не запускались:** BoardingAction, ShipCommand, Encounters, NpcCrew.
 
 Исправленные баги игры:

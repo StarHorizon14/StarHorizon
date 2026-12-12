@@ -751,8 +751,7 @@
 |---|---|
 | «Настройка экипажа» (`wg_crew`) | NPC-экипаж на любом корабле: посты, приказы, охрана |
 | «Энкаунтеры» (`wg_encounter`) | спавн NPC-корабля и управление им. Сейчас доступны только 2 тестовых: остальные летают на кораблях WG |
-| «Полигон ИИ» (`wg_testmap`) | новая карта с вооружённым кораблём и торговцами; `wg_testmap pirates\|boarders\|vehicle` спавнит противника |
-| «Планета с ИИ» (`wg_aiplanet [Grasslands\|Lavaland\|Snow]`) | новая планета с тремя лагерями пиратов и машиной с экипажем. Состав — `Resources/Prototypes/_WG/AiPlanet/camps.yml` |
+| «Лагерь ИИ» (`wg_aicamp [лагерь]`) | лагерь пиратов там, где стоит админ: охрана, укрытия, палатки, прожекторы; на планете рядом садится случайный корабль SH с охраной и лутом экспедиций. Постройки не удаляет. Лагеря: `WGAiCampPirates` (по умолчанию), `WGAiCampOutpost`, `WGAiCampMotorised`; состав — `Resources/Prototypes/_WG/AiCamp/camps.yml` |
 
 Игрок нанять экипаж не может: это только админская настройка.
 
@@ -764,8 +763,8 @@
 
 | Модули | Состояние |
 |---|---|
-| AiPlanet, NpcNav, CrewBarks, NpcDialogue, Cleaning, Cowardice, HullBond, BattleLoad, NpcFacing, NpcIntents, NpcVehicleCrew, Hailing, Traders, Cockpit | прошли |
-| ProfileSaves, Drones, TestRange, ShipCombat, ShipMissiles, Companies, NanoChat, Warheads, AdminObserver, Cyborgs, ShipAccess | прошли в прогоне второго помощника; после его правок и правок этого дня целиком не перезапускались |
+| NpcNav, CrewBarks, NpcDialogue, Cleaning, Cowardice, HullBond, BattleLoad, NpcFacing, NpcIntents, NpcVehicleCrew, Hailing, Traders, Cockpit | прошли |
+| ProfileSaves, Drones, ShipCombat, ShipMissiles, Companies, NanoChat, Warheads, AdminObserver, Cyborgs, ShipAccess | прошли в прогоне второго помощника; после его правок и правок этого дня целиком не перезапускались |
 | ShipPa | 17 падают из-за заглушки звука из интернета |
 | Tether | 2 падают: не распаковывается гарпунная турель, гарпун не втыкается |
 | Shipyard | 2 падают: призрак удаляется вместе с проданным кораблём; переполненная коробка мешков |
@@ -794,7 +793,7 @@
 
 ## PlanetControl: «Управление планетой» (версия StarHorizon)
 
-- Кнопка в админ-панели открывает окно со списком карт с биомом (в том числе созданных `wg_aiplanet`). Окно запускает команду `wg_planetcontrol list | weather <карта> <id|clear> [секунды] | light <карта> <#rrggbb> | temperature <карта> <К> | gravity <карта> <on|off>`.
+- Кнопка в админ-панели открывает окно со списком карт с биомом. Окно запускает команду `wg_planetcontrol list | weather <карта> <id|clear> [секунды] | light <карта> <#rrggbb> | temperature <карта> <К> | gravity <карта> <on|off>`.
 - Свет = ambient-свет карты (кнопки «Рассвет/Полдень/Закат/Ночь» задают цвет), погода = стандартная система погоды, температура = смесь газов карты (`MapAtmosphereComponent`), гравитация только вкл/выкл.
 - Не перенесено из оригинала: время суток, сезоны, плавная гравитация в g, флаг Sanctioned, температура в списке (нужны системы планет WG).
 - Файлы: `Content.Server/_WG/PlanetControl`, `Content.Client/_WG/PlanetControl`, тест `Tests/_WG/PlanetControl`, локаль `_WG/PlanetControl`.

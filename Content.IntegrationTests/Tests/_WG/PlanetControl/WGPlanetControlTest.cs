@@ -1,6 +1,6 @@
 #nullable enable
 using Content.IntegrationTests.Tests.Interaction;
-using Content.Server._WG.AiPlanet;
+using Content.Server._Horizon.Planet;
 using Content.Server.Atmos.Components;
 using Content.Shared.Gravity;
 using Content.Shared.Weather;
@@ -28,7 +28,8 @@ public sealed class WGPlanetControlTest : InteractionTest
         MapId map = default;
         await Server.WaitAssertion(() =>
         {
-            Assert.That(SEntMan.System<WGAiPlanetSystem>().TryCreate(ServerSession, "Grasslands", out map), Is.True);
+            var planet = SEntMan.System<PlanetSystem>().SpawnPlanet("Grasslands");
+            map = SEntMan.GetComponent<MapComponent>(planet).MapId;
         });
         await RunTicks(5);
 
