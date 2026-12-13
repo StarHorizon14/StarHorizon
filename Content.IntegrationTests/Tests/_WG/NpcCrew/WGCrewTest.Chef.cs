@@ -20,11 +20,11 @@ public sealed partial class WGCrewTest
 {
     private const string ChefDish = "FoodMealPotatoLoaded";
 
-    // A microwave that counts as powered without an APC.
+    // StarHorizon: the chef's dishes cook in the electric range here, not a microwave. It counts as powered without an APC.
     [TestPrototypes]
     private const string ChefPrototypes = @"
 - type: entity
-  parent: KitchenMicrowave
+  parent: KitchenElectricRange
   id: WGTestChefMicrowave
   components:
   - type: ApcPowerReceiver
@@ -33,7 +33,7 @@ public sealed partial class WGCrewTest
 
     /// <summary>
     /// With his one dish missing from the counter, the chef takes its ingredients from the pantry, cooks them in the
-    /// real microwave and puts the dish on the table beside his post; with the stores spent he makes no more.
+    /// real range and puts the dish on the table beside his post; with the stores spent he makes no more.
     /// </summary>
     [Test]
     public async Task ChefCooksMissingDishFromStores()
@@ -46,7 +46,7 @@ public sealed partial class WGCrewTest
             EntityCoordinates At(float x, float y) => new(deck, new Vector2(x, y));
             var storage = Server.System<EntityStorageSystem>();
 
-            // The counter beside the post, and a prep table across from it with the microwave on it.
+            // The counter beside the post, and a prep table across from it with the range beside it.
             counter = SEntMan.SpawnAtPosition("TableReinforced", At(4.5f, 3.5f));
             SEntMan.SpawnAtPosition("TableReinforced", At(6.5f, 4.5f));
             oven = SEntMan.SpawnAtPosition("WGTestChefMicrowave", At(6.5f, 4.5f));

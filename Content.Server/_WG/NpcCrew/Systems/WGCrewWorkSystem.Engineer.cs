@@ -1,5 +1,6 @@
 using Content.Shared.Storage.Components; // StarHorizon: where this fork keeps it
 using Content.Server._FarHorizons.Power.Generation.FissionGenerator;
+using Content.Server._NF.Power.Generator;
 using Content.Server._WG.NpcCrew.Components;
 using Content.Server.Ame.Components;
 using Content.Server.Ame.EntitySystems;
@@ -25,6 +26,7 @@ using Robust.Shared.Map;
 using Robust.Shared.Map.Components;
 using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
+using System.Linq;
 using System.Numerics;
 
 namespace Content.Server._WG.NpcCrew.Systems;
@@ -239,10 +241,11 @@ public sealed partial class WGCrewWorkSystem
         if (TryComp<SolidFuelGeneratorAdapterComponent>(generator, out var solid))
         {
             // Walk the stacks, not everything made of a material.
+            var burns = Burns(generator, solid);
             var stacks = EntityQueryEnumerator<StackComponent, PhysicalCompositionComponent, TransformComponent>();
             while (stacks.MoveNext(out var uid, out _, out var composition, out var xform))
             {
-                if (xform.GridUid == grid && composition.MaterialComposition.ContainsKey(solid.FuelMaterial) && Loose(uid, engineer))
+                if (xform.GridUid == grid && composition.MaterialComposition.Keys.Any(burns.ContainsKey) && Loose(uid, engineer))
                     return uid;
             }
 
@@ -263,6 +266,35 @@ public sealed partial class WGCrewWorkSystem
                 if (solution.GetTotalPrototypeQuantity(reagent.Id) > 0)
                     return uid;
             }
+        }
+
+        return null;
+    }
+
+    // StarHorizon: a generator here burns a fuel grade it makes itself out of plainer materials (FuelGradeAdapter).
+    /// <summary>The materials a generator takes, each with how much fuel a unit of it makes.</summary>
+    private Dictionary<string, float> Burns(EntityUid generator, SolidFuelGeneratorAdapterComponent solid)
+    {
+        var burns = new Dictionary<string, float> { [solid.FuelMaterial] = 1f };
+        if (TryComp<FuelGradeAdapterComponent>(generator, out var adapter))
+        {
+            foreach (var conversion in adapter.Conversions)
+            {
+                if (conversion.Output == solid.FuelMaterial)
+                    burns[conversion.Input] = conversion.Rate;
+            }
+        }
+
+        return burns;
+    }
+
+    /// <summary>The stack stowed for a generator: of what it takes, the richest there is as sheets.</summary>
+    private EntProtoId? StoreStack(EntityUid generator, SolidFuelGeneratorAdapterComponent solid)
+    {
+        foreach (var (id, _) in Burns(generator, solid).OrderByDescending(pair => pair.Value))
+        {
+            if (_prototypes.TryIndex<MaterialPrototype>(id, out var material) && material.StackEntity is { } stack)
+                return stack.Id;
         }
 
         return null;
@@ -581,7 +613,7 @@ public sealed partial class WGCrewWorkSystem
         {
             if (TryComp<SolidFuelGeneratorAdapterComponent>(machine, out var solid))
             {
-                if (!_prototypes.TryIndex<MaterialPrototype>(solid.FuelMaterial, out var material) || material.StackEntity is not { } stackId)
+                if (StoreStack(machine, solid) is not { } stackId)
                     continue;
 
                 for (var i = 0; i < stores; i++)
@@ -649,8 +681,7 @@ public sealed partial class WGCrewWorkSystem
         var jars = 0;
         foreach (var machine in Plant(grid))
         {
-            if (TryComp<SolidFuelGeneratorAdapterComponent>(machine, out var solid)
-                && _prototypes.TryIndex<MaterialPrototype>(solid.FuelMaterial, out var material) && material.StackEntity is { } stackId)
+            if (TryComp<SolidFuelGeneratorAdapterComponent>(machine, out var solid) && StoreStack(machine, solid) is { } stackId)
                 machines[stackId] = machines.GetValueOrDefault(stackId) + 1;
             else if (HasComp<AmeControllerComponent>(machine))
                 jars++;

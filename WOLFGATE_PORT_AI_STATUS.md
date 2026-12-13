@@ -671,3 +671,10 @@ SH (через Frontier) делает абстрактными целые пап
 - По умолчанию: встроенному инструменту матросов дано `Welding` вместо `Applicating` (нанитного аппликатора Mono здесь нет).
 
 «Атака» исправна: ошибался тест, атака не подходит ближе `AttackRange` (350).
+
+## Роли экипажа (2026-12-13)
+
+- Новый тест `WGCrewTest.Roles.cs`: все 15 ролей `wgCrewRole` появляются на посту и вступают в бой по своей схеме (`OnSight` — сразу, остальные — после удара); новая роль без проверки роняет тест. Инженер заправляет и включает Pacman.
+- Исправлено: инженер не заправлял Pacman. В SH он жжёт `FuelGradeUnstablePlasma`, которой в листах нет, и делает её из обычной плазмы (`FuelGradeAdapter`); инженер и снабжение корабля теперь учитывают переделываемые материалы.
+- Тест повара переведён на `KitchenElectricRange`: блюда из его меню в SH готовятся на электроплите, не в микроволновке.
+- Падают не по вине ролей: `ReactorIsFuelledChargedAndTrimmed` (сборка Debug падает при появлении труб реактора `ReactorGasPipe`, заправка реактора инженером не проверена); `CargoNeverWallsOffARoute(WGTestFuelHub)` и `PersistentShipStocksMoreFuel...` (нет корабля `Saintie`); `StrandedShipsArriveWithoutFuel...` (на выбранном корабле не нашлось генераторов); `HolodoorsCloseBehindYou` (нет `WGHoloDoor`), `VerminAreNoBoarders...` (нет `MobCorticalBorer`).
