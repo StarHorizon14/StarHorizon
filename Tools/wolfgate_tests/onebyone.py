@@ -1,19 +1,18 @@
-"""Runs the _WG tests one method at a time and keeps a results file up to date.
+"""Runs the _WG tests one method at a time and keeps WOLFGATE_PORT_TESTS.md up to date.
 
-    python Tools/wolfgate_tests/onebyone.py [--list] [--rerun-failed] [--md=NAME.md] [Module ...]
+    python Tools/wolfgate_tests/onebyone.py [--list] [--rerun-failed] [Module ...]
 
-Build Content.IntegrationTests (Debug) first. Run again to carry on: finished tests are kept in results/.
+Build Content.IntegrationTests (Debug) first. The table is the only record of results: it lists every test, a run
+fills in the ones without a result, and new tests appear in it on their own. Run again to carry on.
 --rerun-failed forgets the failed results of the picked modules, so they run again after a fix.
+To run one test again, set its row back to ⬜.
 """
-import json, os, re, subprocess, sys, time
+import os, re, subprocess, sys, time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE)).replace('\\', '/')
-NAME = next((a[5:] for a in sys.argv[1:] if a.startswith('--md=')), 'WOLFGATE_PORT_TESTS.md')
-SCRATCH = os.path.join(HERE, 'results')
-STATE = os.path.join(SCRATCH, NAME + '.json')
-LOG = os.path.join(SCRATCH, NAME + '.last.log')
-MD = ROOT + '/' + NAME
+LOG = os.path.join(HERE, 'results', 'last.log')
+MD = ROOT + '/WOLFGATE_PORT_TESTS.md'
 DLL = ROOT + '/bin/Content.IntegrationTests/Content.IntegrationTests.dll'
 
 ORDER = ['NpcCrew', 'NpcVehicleCrew', 'NpcIntents', 'NpcNav', 'NpcDialogue', 'NpcFacing', 'CrewBarks',
@@ -74,24 +73,52 @@ def cell(text):
     return text.replace('|', '/').replace('\r', ' ').replace('\n', ' ').replace('<', '‹')
 
 
+def short(test):
+    return test.split('.Tests._WG.', 1)[-1].split('.', 1)[-1]
+
+
+def read(mods):
+    """The results already in the table. A later row of the same test wins."""
+    if not os.path.exists(MD):
+        return {}
+    names = {(module, short(test)): test for module, tests in mods for test in tests}
+    state, module = {}, None
+    for line in open(MD, encoding='utf-8-sig').read().split('\n'):
+        if line.startswith('## '):
+            module = line[3:].strip()
+            continue
+        row = re.match(r'\| (✅|❌) \| ([^|]+) \| *(\d*) *\|(.*)\|\s*$', line)
+        if row and (module, row[2].strip()) in names:
+            state[names[module, row[2].strip()]] = {
+                'ok': row[1] == '✅', 'seconds': int(row[3] or 0), 'error': row[4].strip()}
+    return state
+
+
 def write(mods, state):
-    out = ['# Тесты порта Wolfgate: прогон по одному', '',
-           f'Обновлено: {time.strftime("%Y-%m-%d %H:%M")}. Каждый тест запускается отдельно, чтобы падение одного '
-           'не портило следующий. ✅ прошёл, ❌ упал, ⬜ ещё не запускался. Сначала идут тесты ИИ.', '',
+    out = ['# Тесты порта Wolfgate', '',
+           f'Обновлено: {time.strftime("%Y-%m-%d %H:%M")}. Все тесты `_WG` в одном файле, каждый запускается отдельно. '
+           '✅ прошёл, ❌ упал, ⬜ ещё не запускался. Сначала идут тесты ИИ.', '',
+           'Запуск из корня репозитория: собрать `dotnet build Content.IntegrationTests/Content.IntegrationTests.csproj '
+           '-c Debug -p:WarningLevel=0`, затем `python -u Tools/wolfgate_tests/onebyone.py [Модуль ...]`. '
+           'Без модулей идут все тесты без результата; `--rerun-failed` повторяет упавшие. На Linux нужна '
+           '`libfreetype6`. Пока идёт прогон, проект не пересобирать.', '',
            '| Раздел | Всего | ✅ | ❌ | ⬜ |', '|---|---|---|---|---|']
+    total = [0, 0, 0, 0]
     for module, tests in mods:
         done = [state[t] for t in tests if t in state]
         ok = sum(r['ok'] for r in done)
-        out.append(f'| {module}{" (ИИ)" if module in AI else ""} | {len(tests)} | {ok} | {len(done) - ok} | {len(tests) - len(done)} |')
+        row = [len(tests), ok, len(done) - ok, len(tests) - len(done)]
+        total = [a + b for a, b in zip(total, row)]
+        out.append(f'| {module}{" (ИИ)" if module in AI else ""} | ' + ' | '.join(map(str, row)) + ' |')
+    out.append('| **Всего** | ' + ' | '.join(f'**{n}**' for n in total) + ' |')
     for module, tests in mods:
         out += ['', f'## {module}', '', '| | Тест | Время, с | Ошибка |', '|---|---|---|---|']
         for test in tests:
-            short = test.split('.Tests._WG.', 1)[-1].split('.', 1)[-1]
             r = state.get(test)
             if r is None:
-                out.append(f'| ⬜ | {short} | | |')
+                out.append(f'| ⬜ | {short(test)} | | |')
             else:
-                out.append(f'| {"✅" if r["ok"] else "❌"} | {short} | {r["seconds"]} | {cell(r["error"])} |')
+                out.append(f'| {"✅" if r["ok"] else "❌"} | {short(test)} | {r["seconds"] or ""} | {cell(r["error"])} |')
     with open(MD, 'w', encoding='utf-8', newline='\r\n') as f:
         f.write('\n'.join(out) + '\n')
 
@@ -127,28 +154,29 @@ def run(test, others):
 
 def main():
     sys.stdout.reconfigure(encoding='utf-8')
-    os.makedirs(SCRATCH, exist_ok=True)
+    os.makedirs(os.path.dirname(LOG), exist_ok=True)
     only = [a for a in sys.argv[1:] if not a.startswith('-')]
-    mods = [(m, t) for m, t in collect() if not only or m in only]
-    state = json.load(open(STATE, encoding='utf-8')) if os.path.exists(STATE) else {}
+    mods = collect()
+    picked = [(m, t) for m, t in mods if not only or m in only]
+    state = read(mods)
     # A test that could not be found is tried again.
     state = {t: r for t, r in state.items() if not r['error'].startswith('тест не найден')}
     if '--rerun-failed' in sys.argv:
-        picked = {t for _, tests in mods for t in tests}
-        state = {t: r for t, r in state.items() if r['ok'] or t not in picked}
-        json.dump(state, open(STATE, 'w', encoding='utf-8'), ensure_ascii=False)
+        again = {t for _, tests in picked for t in tests}
+        state = {t: r for t, r in state.items() if r['ok'] or t not in again}
     write(mods, state)
     if '--list' in sys.argv:
-        print({m: len(t) for m, t in mods}, sum(len(t) for _, t in mods))
+        print({m: len(t) for m, t in picked}, sum(len(t) for _, t in picked))
         return
-    for module, tests in mods:
+    for module, tests in picked:
         for index, test in enumerate(tests, 1):
             if test in state:
                 continue
-            state[test] = run(test, tests)
-            json.dump(state, open(STATE, 'w', encoding='utf-8'), ensure_ascii=False)
+            result = run(test, tests)
+            # Read again: the table may have been edited or pulled while the test ran.
+            state.update(read(mods))
+            state[test] = result
             write(mods, state)
-            result = state[test]
             if not result['ok']:
                 print(f'FAIL {module} {index}/{len(tests)} {test.rsplit(".", 1)[1]}: {result["error"][:200]}', flush=True)
             elif index % 10 == 0:

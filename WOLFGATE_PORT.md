@@ -759,15 +759,15 @@
 
 Запуск по модулям: `dotnet test Content.IntegrationTests -c Debug --filter "FullyQualifiedName~Tests._WG.<Модуль>." -- NUnit.NumberOfTestWorkers=1` (на машине с 14 ГБ два теста параллельно не помещаются в память).
 
-Состояние на 2026-12-13. Подробные таблицы — `WOLFGATE_PORT_TESTS.md` (первая машина) и `WOLFGATE_PORT_TESTS_2.md` (вторая), запуск по одному — `Tools/wolfgate_tests/onebyone.py`.
+Состояние на 2026-12-14: 639 тестов, все проходят. Все результаты в одной таблице `WOLFGATE_PORT_TESTS.md`; новые тесты `Tools/wolfgate_tests/onebyone.py` добавляет в неё сам.
 
 | Модули | Состояние |
 |---|---|
 | NpcCrew, NpcVehicleCrew, NpcIntents, NpcNav, NpcDialogue, NpcFacing, CrewBarks, Cleaning, Cowardice, HullBond, BattleLoad, Hailing, Traders, ShipCommand, BoardingAction, AiCamp, PlanetControl, AdminObserver | прошли |
 | Boombox, Cockpit, Companies, DoomArcade, Drones, GameHub, Modsuits, NanoChat, ProfileSaves, ShipAccess, ShipCombat, ShipMissiles, ShipPa, ShipPreview, ShipRepair, Shipyard, TractorBeam, Warheads | прошли |
-| Encounters | 103 из 104: `ReactorIsFuelledChargedAndTrimmed` падает на Debug-проверке при появлении труб реактора |
-| Cyborgs | прошли 10 из 15, остальные 5 ещё не запускались |
-| Tether | после переноса целиком не запускался (раньше 2 падали: не распаковывается гарпунная турель, гарпун не втыкается) |
+| Encounters | прошли 104 из 104 |
+| Cyborgs | прошли 15 из 15 |
+| Tether | прошли 32 из 32 |
 
 Тесты, которым нужен контент Wolfgate, отключены через `#if WG_PORT_<МОДУЛЬ>` и в эти числа не входят.
 

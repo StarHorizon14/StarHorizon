@@ -1,6 +1,8 @@
-# Тесты порта Wolfgate: прогон по одному
+# Тесты порта Wolfgate
 
-Обновлено: 2026-12-13 22:33. Каждый тест запускается отдельно, чтобы падение одного не портило следующий. ✅ прошёл, ❌ упал, ⬜ ещё не запускался. Сначала идут тесты ИИ.
+Обновлено: 2026-12-14 00:16. Все тесты `_WG` в одном файле, каждый запускается отдельно. ✅ прошёл, ❌ упал, ⬜ ещё не запускался. Сначала идут тесты ИИ.
+
+Запуск из корня репозитория: собрать `dotnet build Content.IntegrationTests/Content.IntegrationTests.csproj -c Debug -p:WarningLevel=0`, затем `python -u Tools/wolfgate_tests/onebyone.py [Модуль ...]`. Без модулей идут все тесты без результата; `--rerun-failed` повторяет упавшие. На Linux нужна `libfreetype6`. Пока идёт прогон, проект не пересобирать.
 
 | Раздел | Всего | ✅ | ❌ | ⬜ |
 |---|---|---|---|---|
@@ -19,11 +21,31 @@
 | Traders (ИИ) | 15 | 15 | 0 | 0 |
 | ShipCommand (ИИ) | 19 | 19 | 0 | 0 |
 | BoardingAction (ИИ) | 14 | 14 | 0 | 0 |
+| Encounters (ИИ) | 104 | 104 | 0 | 0 |
 | AiCamp (ИИ) | 2 | 2 | 0 | 0 |
 | PlanetControl (ИИ) | 1 | 1 | 0 | 0 |
 | AdminObserver | 17 | 17 | 0 | 0 |
-| Cyborgs | 15 | 10 | 0 | 5 |
-| Tether | 32 | 0 | 0 | 32 |
+| Boombox | 2 | 2 | 0 | 0 |
+| Cockpit | 4 | 4 | 0 | 0 |
+| Companies | 4 | 4 | 0 | 0 |
+| Cyborgs | 15 | 15 | 0 | 0 |
+| DoomArcade | 8 | 8 | 0 | 0 |
+| Drones | 1 | 1 | 0 | 0 |
+| GameHub | 10 | 10 | 0 | 0 |
+| Modsuits | 42 | 42 | 0 | 0 |
+| NanoChat | 7 | 7 | 0 | 0 |
+| ProfileSaves | 1 | 1 | 0 | 0 |
+| ShipAccess | 25 | 25 | 0 | 0 |
+| ShipCombat | 2 | 2 | 0 | 0 |
+| ShipMissiles | 2 | 2 | 0 | 0 |
+| ShipPa | 26 | 26 | 0 | 0 |
+| ShipPreview | 1 | 1 | 0 | 0 |
+| ShipRepair | 1 | 1 | 0 | 0 |
+| Shipyard | 12 | 12 | 0 | 0 |
+| Tether | 32 | 32 | 0 | 0 |
+| TractorBeam | 54 | 54 | 0 | 0 |
+| Warheads | 7 | 7 | 0 | 0 |
+| **Всего** | **639** | **639** | **0** | **0** |
 
 ## NpcCrew
 
@@ -359,6 +381,115 @@
 | ✅ | WGBoardingActionTest.StationDoesntPassTheGunLockOn | 43 |  |
 | ✅ | WGBoardingActionTest.LockdownStopsLedShotsAndNpcGunners | 44 |  |
 
+## Encounters
+
+| | Тест | Время, с | Ошибка |
+|---|---|---|---|
+| ✅ | WGEncounterTest.AdminOrdersSendAnExtorterAfterAChosenShip | 72 |  |
+| ✅ | WGEncounterTest.EncounterWindowShowsThePickedEncounterAndItsOrders | 67 |  |
+| ✅ | WGEncounterTest.EncounterCompletesWhileItsEscortStillFliesFormation | 75 |  |
+| ✅ | WGEncounterTest.PersistentEncounterTakesNoShareOfTheCapOrBudget | 67 |  |
+| ✅ | WGEncounterTest.TraderWithoutARadioOfficerCallsForHelpWhenItsPassengerIsHurt | 77 |  |
+| ✅ | WGEncounterTest.ZonesIgnoreStationGrids | 67 |  |
+| ✅ | WGEncounterTest.ZoneThreatIsNotAnAttackUntilTheShipFires | 68 |  |
+| ✅ | WGEncounterTest.DecidedSideIsTheOneWithLivingCrew | 61 |  |
+| ✅ | WGEncounterTest.EncounterBegunBesideAnotherIsNotCompletedAtOnce | 66 |  |
+| ✅ | WGEncounterTest.StrandedShipsArriveWithoutFuelOrThrustersAndWait | 75 |  |
+| ✅ | WGEncounterTest.AnnouncerSpeaksAndSidesShowTheirColors | 62 |  |
+| ✅ | WGEncounterTest.BattleSurvivorsTurnOnTheNextEnemyAndHoldTheField | 72 |  |
+| ✅ | WGEncounterTest.WarrantIsPostedOnTheBoardAndComesDownWhenTheEncounterEndsUnpaid | 61 |  |
+| ✅ | WGEncounterTest.ExpiredEncounterWithdrawsItsCrewWarrant | 60 |  |
+| ✅ | WGEncounterTest.AddingToTheWarrantUpdatesTheEntryInPlace | 63 |  |
+| ✅ | WGEncounterTest.KillingTheFugitivePaysTheHelperAndClearsTheBoard | 65 |  |
+| ✅ | WGEncounterTest.OnlyThoseBesideTheFallOrInTheFightArePaid | 67 |  |
+| ✅ | WGEncounterTest.WarrantDoesNotExpireUnderThePlayersOnIt | 68 |  |
+| ✅ | WGEncounterTest.AFighterWhoFellIsStillPaid | 67 |  |
+| ✅ | WGEncounterTest.CrewWarrantIsTakenWhenTheShipIsGone | 65 |  |
+| ✅ | WGEncounterTest.FleeingShipRunsFromAPlayerShipAndResumesItsWanderOnceClear | 62 |  |
+| ✅ | WGEncounterTest.CargoNeverWallsOffARoute | 71 |  |
+| ✅ | WGEncounterTest.DockingClampsHoldAShipUntilReleasedOrUnpowered | 58 |  |
+| ✅ | WGEncounterTest.DockingClampsAlertEveryoneAboard | 63 |  |
+| ✅ | WGEncounterTest.StealthShipsStayUnlabelledAndOffTheMarkers | 63 |  |
+| ✅ | WGEncounterTest.ResolvedShipWaitsOutTheGraceAfterPlayersLeave | 66 |  |
+| ✅ | WGEncounterTest.FoughtShipStaysThroughTheCombatGrace | 73 |  |
+| ✅ | WGEncounterTest.DowningACrewmanCountsTowardTheReward | 64 |  |
+| ✅ | WGEncounterTest.AttackedTraderRunsFromItsAttacker | 62 |  |
+| ✅ | WGEncounterTest.CrewTurnOnAPlayerWhoKeepsAGunOut | 64 |  |
+| ✅ | WGEncounterTest.CrewTurnOnAPlayerSeenTakingTheShipsThings | 67 |  |
+| ✅ | WGEncounterTest.CrowdingCountsNearbyEncountersAndFights | 62 |  |
+| ✅ | WGEncounterTest.ExtorterTakesItsTollAndLeavesThePayerAlone | 71 |  |
+| ✅ | WGEncounterTest.ExtorterBoardsAShipThatRefuses | 71 |  |
+| ✅ | WGEncounterTest.ExtorterBoardsAfterThreeUnansweredHails | 70 |  |
+| ✅ | WGEncounterTest.ExtorterBoardsAShipThatCannotPay | 63 |  |
+| ✅ | WGEncounterTest.ExtorterBoardsAShipThatHangsUp | 67 |  |
+| ✅ | WGEncounterTest.ExtorterBoardsAShipThatDoesNotChoose | 72 |  |
+| ✅ | WGEncounterTest.ExtorterRoamsAgainAfterItsRaid | 66 |  |
+| ✅ | WGEncounterTest.ExtorterGivesUpAShipItCannotDockWith | 68 |  |
+| ✅ | WGEncounterTest.ExtorterBoardsAShipItCannotRaise | 71 |  |
+| ✅ | WGEncounterTest.ExtorterBoardsAShipThatCutsItsLine | 67 |  |
+| ✅ | WGEncounterTest.ExtorterGivesUpAShipItCannotCatch | 67 |  |
+| ✅ | WGEncounterTest.ExtortersLeaveEachOthersShipsAlone | 69 |  |
+| ✅ | WGEncounterTest.TollGoesOnAWarrantWithNoBoard | 68 |  |
+| ✅ | WGEncounterTest.HandsLeftBehindComeOffTheWarrantOnlyWhileTheShipIsCrewed | 73 |  |
+| ✅ | WGEncounterTest.KillingAnExtortersCrewPaysTheBaseAndItsTolls | 67 |  |
+| ✅ | WGEncounterTest.StrayRoundsFromAVesselFightingYourFightAreForgiven | 62 |  |
+| ✅ | WGEncounterTest.PersistentShipStocksMoreFuelThanATransientOne | 69 |  |
+| ✅ | WGEncounterTest.PersistentShipRestocksItsEmptiedStores | 69 |  |
+| ✅ | WGEncounterTest.PersistentShipWithADryPlantRefuelsItself | 68 |  |
+| ✅ | WGEncounterTest.PersistentShipWithoutAnEngineerRefuelsItself | 73 |  |
+| ✅ | WGEncounterTest.EncounterRootStaysWhenItsLeadFliesOverIt | 60 |  |
+| ✅ | WGEncounterTest.ZoneEngagesFreeMech | 61 |  |
+| ✅ | WGEncounterTest.MechHitIsAnAttack | 61 |  |
+| ✅ | WGEncounterTest.AdminEncountersStayUntilEnded | 63 |  |
+| ✅ | WGEncounterTest.StationPatrolKeepsOffAnAvoidedNeighbour | 60 |  |
+| ✅ | WGEncounterTest.ReactorIsFuelledChargedAndTrimmed | 70 | перепроверен на первой машине после исправления |
+| ✅ | WGEncounterTest.OnlyAShipDockedToAStationIsInSanctuary | 62 |  |
+| ✅ | WGEncounterTest.HunterPassesOverAShipBerthedAtAStation | 64 |  |
+| ✅ | WGEncounterTest.HunterDropsAPreyThatBerthsAtAStation | 63 |  |
+| ✅ | WGEncounterTest.ExtorterReleasesAMarkThatBerthsAtAStation | 65 |  |
+| ✅ | WGEncounterTest.ZonesIgnoreAShipBerthedAtAStation | 64 |  |
+| ✅ | WGEncounterTest.SimulatedShipsSpawnWhenAPlayerComesNearAndGoBackWhenLeft | 65 |  |
+| ✅ | WGEncounterTest.AJumpPlottedNearASimulatedShipSpawnsIt | 66 |  |
+| ✅ | WGEncounterTest.UnwatchedSimulatedShipsFightItOutByARoll | 63 |  |
+| ✅ | WGEncounterTest.SimulatedDockingCarriesOverWhenTheShipsSpawn | 66 |  |
+| ✅ | WGEncounterTest.SimulatedExtortersRoamPickAMarkAndSpawnOnTheWay | 67 |  |
+| ✅ | WGEncounterTest.AShipThatWasShotStaysReal | 69 |  |
+| ✅ | WGEncounterTest.ASimulatedEscortKeepsPaceWithItsLead | 62 |  |
+| ✅ | WGEncounterTest.AHeldShipFliesOnOnceSimulated | 65 |  |
+| ✅ | WGEncounterTest.ASimulatedPatrolCirclesItsStation | 67 |  |
+| ✅ | WGEncounterTest.AnEncounterEndedMidBuildLeavesNothingBehind | 64 |  |
+| ✅ | WGEncounterTest.CrewsDoNotSeeStealthUntilItActsHostile | 68 |  |
+| ✅ | WGEncounterTest.StealthedBoarderIsLeftAlone | 77 |  |
+| ✅ | WGEncounterTest.CloakedShipInsideTheRingIsNotSeen | 70 |  |
+| ✅ | WGEncounterTest.AttackOnAShipThatCloaksIsGivenUp | 71 |  |
+| ✅ | WGEncounterTest.RoundStartEncounterTakesNothingFromTheBudget | 70 |  |
+| ✅ | WGEncounterTest.ShipThatCannotDockLoitersThenMovesOn | 74 |  |
+| ✅ | WGEncounterTest.FinishedShipWaitsForPlayersToLeaveAndLoadsNoWorld | 78 |  |
+| ✅ | WGEncounterTest.EngineerRefuelsTheGeneratorFromStores | 67 |  |
+| ✅ | WGEncounterTest.FighterWithoutAnEngineerRefuelsItself | 66 |  |
+| ✅ | WGEncounterTest.FactionCrewCarryItsNamesAndAccent | 66 |  |
+| ✅ | WGEncounterTest.DwellerHulkIsClaimedAndKept | 74 |  |
+| ✅ | WGEncounterTest.EveryEncounterHullSpawnsAndTakesACrew | 68 |  |
+| ✅ | WGEncounterTest.StrayingShipIsCalledBack | 78 |  |
+| ✅ | WGEncounterTest.StrandedFrigateLosesAllItsThrustersAndIsRescuedByForwardThrust | 76 |  |
+| ✅ | WGEncounterTest.TraderUnderWayHoldsPositionWhenHailedToStop | 70 |  |
+| ✅ | WGEncounterTest.EncounterSpawnsCrewedShipsAndEndsCleanly | 68 |  |
+| ✅ | WGEncounterTest.EncounterAdminControlsEncountersAndScheduler | 65 |  |
+| ✅ | WGEncounterTest.EveryEncounterPrototypeSpawnsAndEnds | 66 |  |
+| ✅ | WGEncounterTest.StorytellerKeepsToBudgetAndRevealsHiddenEncounters | 67 |  |
+| ✅ | WGEncounterTest.ZonesWarnThenTreatIntrudersAsAttackers | 70 |  |
+| ✅ | WGEncounterTest.EveryCrewProfileBodyAndLoadoutSpawns | 82 |  |
+| ✅ | WGEncounterTest.HunterRaidsNearestPlayerShip | 68 |  |
+| ✅ | WGEncounterTest.EncounterWaitsForAPlayerBeforeItBegins | 69 |  |
+| ✅ | WGEncounterTest.WaitingBattleSidesHoldFireUntilItBegins | 68 |  |
+| ✅ | WGEncounterTest.HotBattleHoldsBackUnpinnedSpawns | 65 |  |
+| ✅ | WGEncounterTest.WanderingTraderSellsALimitedDiscountedStock | 64 |  |
+| ✅ | WGEncounterTest.HittingOneSideAlliesAPlayerShipWithTheOther | 68 |  |
+| ✅ | WGEncounterTest.KilledTraderLeavesABoxOfItsStock | 65 |  |
+| ✅ | WGEncounterTest.EncounterWhoseCrewAreAllDeadIsOver | 69 |  |
+| ✅ | WGEncounterVehicleInteriorTest.VehicleInteriorIsNotOpenSpaceTest | 60 |  |
+| ✅ | WGTestShuttleTest.TestShuttleSpawnsWithItsCrew | 68 |  |
+
 ## AiCamp
 
 | | Тест | Время, с | Ошибка |
@@ -394,59 +525,358 @@
 | ✅ | ObserverPanelRequestsTest.RequestsAreSavedForAnAdminAndRefusedOtherwise | 249 |  |
 | ✅ | StaffMarkerFloorTest.MarkedEntitySaysSoEverywhere | 202 |  |
 
+## Boombox
+
+| | Тест | Время, с | Ошибка |
+|---|---|---|---|
+| ✅ | WGBoomboxTest.BoomboxRefusesBadLinksAndToggles | 63 |  |
+| ✅ | WGBoomboxTest.PlaylistLinksAndEntries | 1 |  |
+
+## Cockpit
+
+| | Тест | Время, с | Ошибка |
+|---|---|---|---|
+| ✅ | WGCockpitSeatTest.OrdinarySeatFamiliesRetainBuckleAndHelmRequirements | 65 |  |
+| ✅ | WGCockpitSmokeTest.CockpitOpensEveryPageAndRestoresTheConsole | 66 |  |
+| ✅ | WGCockpitSmokeTest.OpeningTheHelmWhileSeatedEntersTheCockpit | 67 |  |
+| ✅ | WGCockpitSmokeTest.GunneryConsoleBuildsAndListsAWeapon | 65 |  |
+
+## Companies
+
+| | Тест | Время, с | Ошибка |
+|---|---|---|---|
+| ✅ | WGCompanyTest.ApplicationsOpenAccessAndLoadouts | 67 |  |
+| ✅ | WGCompanyTest.MembersJoinAsTheirRank | 70 |  |
+| ✅ | WGCompanyTest.PayrollPaysPlayedHoursAndTakesCuts | 67 |  |
+| ✅ | WGCompanyTest.CompaniesPersistWithRanksAndMoney | 66 |  |
+
 ## Cyborgs
 
 | | Тест | Время, с | Ошибка |
 |---|---|---|---|
-| ✅ | BorgPdaTest.BorgPdaHasVagrantAppsAndChatsTest | 1 |  |
-| ✅ | BorgPdaTest.BorgOpensPdaOnClientTest | 155 |  |
-| ✅ | BorgPdaTest.BorgPdaSlotsTakeNothingTest | 173 |  |
-| ✅ | BorgPowerTest.DrinksIntoSlottedCellTest | 141 |  |
-| ✅ | BorgRadioKeysTest.BorgKeysAddChannelsTest | 114 |  |
-| ✅ | BorgRadioKeysTest.AiReturnRestoresCyborgChannelsTest | 185 |  |
-| ✅ | BorgShipAccessTest.CrewDoorAdmitsStowedCardTest | 214 |  |
-| ✅ | BorgShipPurchaseTest.BuysWithIssuedCardTest | 178 |  |
-| ✅ | BorgShipPurchaseTest.TraderTakesIssuedCardTest | 160 |  |
-| ✅ | WGAiChatRecipientsTest.DeletedDroneTest | 182 |  |
-| ⬜ | WGAiChatRecipientsTest.DeletedDroneGridTest | | |
-| ⬜ | WGAiChatRecipientsTest.DeletedHologramTest | | |
-| ⬜ | WGBorgRescueTest.NearbyPatientGetsBuckleVerbWithoutHandsAndCanBeUnbuckled | | |
-| ⬜ | WGBorgRescueTest.MovingPatientCancelsBorgBuckleDoAfter | | |
-| ⬜ | WGBorgRescueTest.PatientDrawDepthFollowsBorgFacingAndRestoresOnUnbuckle | | |
+| ✅ | BorgPdaTest.BorgPdaHasVagrantAppsAndChatsTest | 82 |  |
+| ✅ | BorgPdaTest.BorgOpensPdaOnClientTest | 62 |  |
+| ✅ | BorgPdaTest.BorgPdaSlotsTakeNothingTest | 61 |  |
+| ✅ | BorgPowerTest.DrinksIntoSlottedCellTest | 61 |  |
+| ✅ | BorgRadioKeysTest.BorgKeysAddChannelsTest | 60 |  |
+| ✅ | BorgRadioKeysTest.AiReturnRestoresCyborgChannelsTest | 59 |  |
+| ✅ | BorgShipAccessTest.CrewDoorAdmitsStowedCardTest | 59 |  |
+| ✅ | BorgShipPurchaseTest.BuysWithIssuedCardTest | 59 |  |
+| ✅ | BorgShipPurchaseTest.TraderTakesIssuedCardTest | 62 |  |
+| ✅ | WGAiChatRecipientsTest.DeletedDroneTest | 60 |  |
+| ✅ | WGAiChatRecipientsTest.DeletedDroneGridTest | 61 |  |
+| ✅ | WGAiChatRecipientsTest.DeletedHologramTest | 57 |  |
+| ✅ | WGBorgRescueTest.NearbyPatientGetsBuckleVerbWithoutHandsAndCanBeUnbuckled | 61 |  |
+| ✅ | WGBorgRescueTest.MovingPatientCancelsBorgBuckleDoAfter | 60 |  |
+| ✅ | WGBorgRescueTest.PatientDrawDepthFollowsBorgFacingAndRestoresOnUnbuckle | 61 |  |
+
+## DoomArcade
+
+| | Тест | Время, с | Ошибка |
+|---|---|---|---|
+| ✅ | DoomArcadeTest.LevelRendersAndPlayerWalks | 65 |  |
+| ✅ | DoomArcadeTest.Phase2LevelRendersAndPlayerWalks | 66 |  |
+| ✅ | DoomArcadeTest.Phase2TitleLoopPlaysItsDemos | 67 |  |
+| ✅ | DoomArcadeTest.EachGameKeepsItsOwnSaves | 67 |  |
+| ✅ | DoomArcadeTest.SaveGamesOutliveTheSession | 65 |  |
+| ✅ | DoomArcadeTest.LevelMusicStartsWithSoundEnabled | 74 |  |
+| ✅ | DoomArcadeTest.MusicTrackRendersSound | 74 |  |
+| ✅ | DoomArcadeTest.CabinetOpensWindow | 69 |  |
+
+## Drones
+
+| | Тест | Время, с | Ошибка |
+|---|---|---|---|
+| ✅ | WGDroneFireGuardTest.DroneSparesItsCarrierAndFaction | 70 |  |
+
+## GameHub
+
+| | Тест | Время, с | Ошибка |
+|---|---|---|---|
+| ✅ | WGGameHubTest.ScoreRewardsCompletionAndSpeed | 1 |  |
+| ✅ | WGGameHubTest.DataDownloadsToClient | 71 |  |
+| ✅ | WGGameHubTest.DataDownloadsOverTheNetwork | 116 |  |
+| ✅ | WGGameHubTest.ManifestForDisconnectedClientIsDropped | 71 |  |
+| ✅ | WGGameHubTest.FinishedLevelsPayPrizesAndReachLeaderboard | 66 |  |
+| ✅ | WGGameHubTest.NearbyPlayersHearTheGame | 70 |  |
+| ✅ | WGGameHubTest.NearbyGamesShareTheVolume | 1 |  |
+| ✅ | WGGameHubTest.ARowOfCabinetsStaysWithinTheLimits | 69 |  |
+| ✅ | WGGameHubTest.PdasGetTheGamehub | 66 |  |
+| ✅ | WGGameHubTest.WolfgateSellsTheCabinet | 67 |  |
+
+## Modsuits
+
+| | Тест | Время, с | Ошибка |
+|---|---|---|---|
+| ✅ | ModSuitWindowTest.WindowLoads | 67 |  |
+| ✅ | ModSuitWindowTest.ModulePowerColumnsAlignWithHeader | 65 |  |
+| ✅ | ModsuitModuleTest.SuitDeploysSealsAndAcceptsModule | 66 |  |
+| ✅ | ModsuitModuleTest.StandardSuitShipsReadyToUse | 64 |  |
+| ✅ | ModsuitModuleTest.CoreAndCellAreItemSlots | 66 |  |
+| ✅ | ModsuitModuleTest.CoreRejectsMediumAndHighPowerCages | 69 |  |
+| ✅ | ModsuitModuleTest.RemovingStorageModuleDropsContentsAndRemovesStorage | 68 |  |
+| ✅ | ModsuitModuleTest.EveryModSuitNamesItsParts | 69 |  |
+| ✅ | ModsuitModuleTest.EveryPortedModuleHasAComponent | 64 |  |
+| ✅ | ModsuitModuleTest.EveryModSuitStaysUnderItsSlowdownCap | 64 |  |
+| ✅ | ModsuitModuleTest.SuitChargesInsideBorgCharger | 66 |  |
+| ✅ | ModsuitModuleTest.SuitActivatesWithOnlyDeployedParts | 67 |  |
+| ✅ | ModsuitModuleTest.EveryModSuitInstallsItsStartingModules | 64 |  |
+| ✅ | ModsuitModuleTest.ModsuitShellExamineUsesLocalizedBuildSteps | 65 |  |
+| ✅ | ModsuitModuleTest.NightVisionModuleShowsOverlay | 69 |  |
+| ✅ | ModsuitModuleTest.ParamedicSuitGrantsHealingGauntlets | 67 |  |
+| ✅ | ModsuitModuleTest.KinesisRejectsGrabsWhileIncapacitated | 65 |  |
+| ✅ | ModsuitModuleTest.KinesisRejectsInvalidCursorCoordinates | 64 |  |
+| ✅ | ModsuitModuleTest.KinesisHighlightTintsAndRestoresHeldSprite | 64 |  |
+| ✅ | ModsuitModuleTest.ActionModulesInstallOnAWornSuit | 66 |  |
+| ✅ | ModsuitModuleTest.EmpShieldProtectsTheSuitCell | 67 |  |
+| ✅ | ModsuitModuleTest.AdvancedEmpWardProtectsContainedEquipment | 68 |  |
+| ✅ | ModsuitModuleTest.EmptyCoreTurnsTheSuitOff | 69 |  |
+| ✅ | ModsuitModuleTest.CoreScalesCellCapacityWhileInstalled | 69 |  |
+| ✅ | ModsuitModuleTest.RestoredSuitModulesAreBuiltIn | 73 |  |
+| ✅ | ModsuitModuleTest.VoidbootsModuleToggles | 74 |  |
+| ✅ | ModsuitModuleTest.PowerCagesFitIntoACore | 71 |  |
+| ✅ | ModsuitModuleTest.CoreSlotsExplainFailedInsertions | 69 |  |
+| ✅ | ModsuitModuleTest.VoidbootsArePrintableButTheAegisShieldIsNot | 66 |  |
+| ✅ | ModsuitModuleTest.ControllerModulesActivate | 70 |  |
+| ✅ | ModsuitModuleTest.BalloonBlowerSpawnsBalloons | 71 |  |
+| ✅ | ModsuitModuleTest.PepperShouldersUseTearGas | 67 |  |
+| ✅ | ModsuitModuleTest.JointTorsionModulesStack | 68 |  |
+| ✅ | ModsuitModuleTest.MagneticHarnessCatchesDroppedGun | 71 |  |
+| ✅ | ModsuitModuleTest.ShootingAssistantSeesGunHolder | 69 |  |
+| ✅ | ModsuitModuleTest.ResinMisterFoamLeavesOneWall | 69 |  |
+| ✅ | ModsuitModuleTest.MicroreactorCoreRechargesItself | 67 |  |
+| ✅ | ModsuitModuleTest.ModsuitHealthAnalyzerUsesInteractionRange | 65 |  |
+| ✅ | ModsuitModuleTest.ModsuitTechnologiesDoNotOverlapOtherResearch | 63 |  |
+| ✅ | ModsuitModuleTest.HardsuitBlocksModsuitDeploymentAndActivation | 66 |  |
+| ✅ | ModsuitModuleTest.MagneticDeploymentHalvesActivationTime | 64 |  |
+| ✅ | ModsuitModulesContentTest.ModulesAreFabricatedAndResearched | 63 |  |
+
+## NanoChat
+
+| | Тест | Время, с | Ошибка |
+|---|---|---|---|
+| ✅ | NanoChatEffectTest.EffectsAndDrunkTyping | 62 |  |
+| ✅ | NanoChatGroupTest.RoomsAddKickAndLeave | 65 |  |
+| ✅ | NanoChatGroupTest.CompanyGroupFollowsMembership | 64 |  |
+| ✅ | NanoChatGroupTest.CompanyGroupHasNoMemberLimit | 64 |  |
+| ✅ | NanoChatTest.CardsGetDistinctNumbers | 68 |  |
+| ✅ | NanoChatTest.MessageNeedsSignalAndIsRateLimited | 64 |  |
+| ✅ | NanoChatTest.GhostsSeeMessagesUnlessSubtle | 64 |  |
+
+## ProfileSaves
+
+| | Тест | Время, с | Ошибка |
+|---|---|---|---|
+| ✅ | TraitResaveTest.ResavingKeepsTraits | 68 |  |
+
+## ShipAccess
+
+| | Тест | Время, с | Ошибка |
+|---|---|---|---|
+| ✅ | ShipAccessAiTest.ShipAiOpensItsOwnLockedDoorsTest | 65 |  |
+| ✅ | ShipAccessCodeTest.DoorCodeOpensAndMissesLockOut | 64 |  |
+| ✅ | ShipAccessCodeTest.ShipCodeOpensCodeDoorsWithoutTheirOwn | 68 |  |
+| ✅ | ShipAccessCodeTest.CodeKeepsTheNormalDoorChecks | 66 |  |
+| ✅ | ShipAccessCodeTest.CodesAreNeverNetworked | 1 |  |
+| ✅ | ShipAccessCrewTest.CrewModeAndDoorRuleFollowMembershipWithoutGrantingOwnership | 74 |  |
+| ✅ | ShipAccessCrewTest.ConsoleRequiresOwnerAndValidCrewForCrewSettings | 70 |  |
+| ✅ | ShipAccessDeadStationKeyTest.CardFromADeletedStationHasNoKey | 67 |  |
+| ✅ | ShipAccessDoorRuleTest.RulesDecideAtTheDoor | 66 |  |
+| ✅ | ShipAccessDoorRuleTest.SetAllGivesEveryDoorOneRule | 64 |  |
+| ✅ | ShipAccessDoorRuleTest.SealingAnOpenDoorBoltsItOnceShut | 62 |  |
+| ✅ | ShipAccessDoorRuleTest.RuleTakesOverReaderOnUnlockedShip | 65 |  |
+| ✅ | ShipAccessDoorRuleTest.ResaleClearsCodesRulesAndSeals | 64 |  |
+| ✅ | ShipAccessTest.OwnerAddsHeldCardWithoutItsHolder | 66 |  |
+| ✅ | ShipAccessTest.DeedAndListedCardsGateLockedDoors | 70 |  |
+| ✅ | ShipAccessTest.AdminGhostOpensLockedShipDoors | 68 |  |
+| ✅ | ShipAccessTest.RefusalDeniesLikeAnAirlockAndHackingBypasses | 66 |  |
+| ✅ | ShipAccessTest.LockableButtonsFollowTheShipLock | 64 |  |
+| ✅ | ShipAccessTest.PurchaseWithoutOwnerKeyStaysUnlocked | 67 |  |
+| ✅ | ShipAccessTest.OwnerKeysFollowTheDeed | 66 |  |
+| ✅ | ShipAccessTest.ScreenLoadsAndShowsEmptyState | 62 |  |
+| ✅ | ShipAccessTest.ClientPredictsLockedDoorsLikeTheServer | 63 |  |
+| ✅ | ShipAccessTest.ClientSeesTheDeedAndGetsTheEditableTab | 66 |  |
+| ✅ | ShipAccessTest.NoticesAreNotClippedAtTheHelmSizes | 64 |  |
+| ✅ | ShipAccessTest.WrappedLabelBreaksToItsWidth | 63 |  |
+
+## ShipCombat
+
+| | Тест | Время, с | Ошибка |
+|---|---|---|---|
+| ✅ | WGTurretTraverseTest.GunHoldsFireUntilLaid | 65 |  |
+| ✅ | WGTurretTraverseTest.GunStopsAtTheEdgeOfItsFiringArc | 62 |  |
+
+## ShipMissiles
+
+| | Тест | Время, с | Ошибка |
+|---|---|---|---|
+| ✅ | WGMissileFlightTest.LaunchesAndLeads | 63 |  |
+| ✅ | WGMissileFlightTest.SoftLaunchTakesTheBearing | 63 |  |
+
+## ShipPa
+
+| | Тест | Время, с | Ошибка |
+|---|---|---|---|
+| ✅ | ShipDistressTest.DistressCallMarksAndLapses | 64 |  |
+| ✅ | ShipPaFallbackTest.AirAlarmsStandInUntilASpeakerIsPlaced | 66 |  |
+| ✅ | ShipPaFeedbackTest.DelayedInternetSoundFailureReachesRequestingPlayer | 70 |  |
+| ✅ | ShipPaInternetSoundTest.ATrackHasOneTimelineAndClearsItself | 64 |  |
+| ✅ | ShipPaInternetSoundTest.ManySpeakersShareOneServerBroadcast | 63 |  |
+| ✅ | ShipPaListenerTest.ListenerHandoffsPowerLossPriorityAndReleaseStayBounded | 64 |  |
+| ✅ | ShipPaListenerTest.ReplicatedTimelineWaitsForAssetAndReleaseCannotRestartIt | 66 |  |
+| ✅ | ShipPaListenerTest.ScheduledAnnouncementIsPreparedWithoutConsumingItsOpening | 64 |  |
+| ✅ | ShipPaListenerTest.CaptionsKeepUrgentTextButAllowEscalationAndGridChanges | 64 |  |
+| ✅ | ShipPaPlaylistTest.FirstLinkStartsAtOnceAndTheRestQueueInOrder | 65 |  |
+| ✅ | ShipPaPlaylistTest.TheNextLinkStartsWhenATrackEnds | 67 |  |
+| ✅ | ShipPaPlaylistTest.SkipStartsTheNextLinkAndIsPaced | 66 |  |
+| ✅ | ShipPaPlaylistTest.RemoveNamesAnEntryByIdAndClearKeepsThePlayingTrack | 66 |  |
+| ✅ | ShipPaPlaylistTest.StopEndsTheTrackAndEmptiesTheQueue | 64 |  |
+| ✅ | ShipPaPlaylistTest.TheQueueHoldsAtMostItsCap | 63 |  |
+| ✅ | ShipPaPlaylistTest.TheRequestCooldownPacesNewTracksButNotTheQueue | 65 |  |
+| ✅ | ShipPaPlaylistTest.ARefusedLinkIsDroppedAndTheQueueMovesOn | 67 |  |
+| ✅ | ShipPaPlaylistTest.TheQueueWaitsWhileNoSpeakerWorks | 69 |  |
+| ✅ | ShipPaPlaylistTest.BadRequestsChangeNothing | 68 |  |
+| ✅ | ShipPaPlaylistTest.PlayerRequestsOffRefusesNewLinks | 68 |  |
+| ✅ | ShipPaPlaylistTest.StoppingEveryInternetSoundEmptiesEveryShipsQueue | 66 |  |
+| ✅ | ShipPaPlaylistTest.TheQueueWaitsWhileTheServerIsAtItsTrackCap | 66 |  |
+| ✅ | ShipPaPlaylistTest.LinksThatFailToFetchLaterAreDroppedAndTheQueueMovesOn | 64 |  |
+| ✅ | ShipPaStopTest.StopReleasesCooldownOnlyWhenTrackExists | 60 |  |
+| ✅ | ShipPaTest.ShipPaLifecycleTest | 65 |  |
+| ✅ | ShipPaVolumeTest.VolumeIsClampedToTheAllowedRange | 68 |  |
+
+## ShipPreview
+
+| | Тест | Время, с | Ошибка |
+|---|---|---|---|
+| ✅ | WGShipPreviewTest.PreviewedShipSpritesCanBeChanged | 70 |  |
+
+## ShipRepair
+
+| | Тест | Время, с | Ошибка |
+|---|---|---|---|
+| ✅ | HullSectionTest.ReattachTimeGrowsWithTheSectionAndIsCapped | 1 |  |
+
+## Shipyard
+
+| | Тест | Время, с | Ошибка |
+|---|---|---|---|
+| ✅ | AgentIdShipPurchaseTest.AgentIdBecomesOwnerKey | 74 |  |
+| ✅ | AgentIdShipPurchaseTest.VoucherGetsNoRecord | 71 |  |
+| ✅ | UsedShipContainedUnsavableTest.MechInACrateComesAlong | 72 |  |
+| ✅ | UsedShipContainedUnsavableTest.MechInsideACarriedMechComesAlong | 73 |  |
+| ✅ | VesselShipyardTest.VesselGameMapsKeyStationByVesselId | 72 |  |
+| ✅ | VesselShipyardTest.VesselSeatsHoldOccupants | 395 | перепроверен на первой машине после исправления |
+| ✅ | WGHullRetireTest.CopyLoadsUnpausedAndHullGoes | 70 |  |
+| ✅ | WGHullRetireTest.EntityGoneMidCopyStillCopies | 79 |  |
+| ✅ | WGHullRetireTest.UnwrittenEntityDeletedRestartsWithoutStripping | 447 |  |
+| ✅ | WGHullRetireTest.RestartsRunningOutFailTheCopyWithoutStripping | 311 |  |
+| ✅ | WGHullRetireTest.HullDeletedMeanwhileEndsTheCopy | 66 |  |
+| ✅ | WGHullRetireTest.GhostStaysBehind | 2 | перепроверен на первой машине после исправления |
 
 ## Tether
 
 | | Тест | Время, с | Ошибка |
 |---|---|---|---|
-| ⬜ | HarpoonTest.ManningGrantsAndRemovesTheControls | | |
-| ⬜ | HarpoonTest.StraightShotEmbedsAndTiesOffToBothGrids | | |
-| ⬜ | HarpoonTest.ClearsItsOwnMachinesAndStrikesAnotherShips | | |
-| ⬜ | HarpoonTest.ShallowShotGlancesOff | | |
-| ⬜ | HarpoonTest.ShotBesideASeamBites | | |
-| ⬜ | HarpoonTest.LooseHarpoonsHurtNobody | | |
-| ⬜ | HarpoonTest.LooseHarpoonStaysInsideTheHull | | |
-| ⬜ | HarpoonTest.WinchStopsWhenTheHullsTouch | | |
-| ⬜ | HarpoonTest.ArcFollowsHowTheTurretIsTurned | | |
-| ⬜ | HarpoonTest.TurretRefusesHandCoils | | |
-| ⬜ | PowerCordTest.CordCarriesPowerBetweenHullsUntilItParts | | |
-| ⬜ | PowerCordTest.CoilClicksBoltClampsOntoPoweredTiles | | |
-| ⬜ | PowerCordTest.CordRefusesTheWrongVoltage | | |
-| ⬜ | PowerCordTest.CancellingTheFirstClickLeavesNoClampBehind | | |
-| ⬜ | RopeMathTest.SlackRopeAppliesNothingAndDampingNeverPulls | | |
-| ⬜ | RopeMathTest.StrainReportsTheHardLimitTravel | | |
-| ⬜ | RopeMathTest.ResamplingKeepsTheChainsShape | | |
-| ⬜ | RopeMathTest.SparksHoldTheirPaceAndSpacing | | |
-| ⬜ | RopeMathTest.BendStiffnessOpensUpAFold | | |
-| ⬜ | RopeMathTest.StiffRopeOnALightBodyCannotExplode | | |
-| ⬜ | RopeMathTest.EffectiveMassAccountsForAnchorArms | | |
-| ⬜ | RopeMathTest.VerletChainStaysFiniteAndRespectsItsMaximumLength | | |
-| ⬜ | RopeMathTest.TeleportingAnEndRequestsAReseed | | |
-| ⬜ | RopeTest.HardLimitHoldsAndDragsThePartnerGrid | | |
-| ⬜ | RopeTest.SlackRopeAppliesNoForce | | |
-| ⬜ | RopeTest.BreakForceSnapsTheRope | | |
-| ⬜ | RopeTest.DeletingAnEndRemovesTheRope | | |
-| ⬜ | RopeTest.CoilConsumesUnitsAndRefundsThemOnUntie | | |
-| ⬜ | RopeTest.UntyingALongRopeRefundsEveryUnitAcrossStacks | | |
-| ⬜ | TetherContentTest.AllContentPrototypesSpawnWithoutError | | |
-| ⬜ | TetherContentTest.InstallerPlacesAnEyeAndConsumesMaterial | | |
-| ⬜ | TetherContentTest.EachRealRopeTypeTiesBetweenTwoAnchorEyesOnOneGrid | | |
+| ✅ | HarpoonTest.ManningGrantsAndRemovesTheControls | 57 |  |
+| ✅ | HarpoonTest.StraightShotEmbedsAndTiesOffToBothGrids | 59 |  |
+| ✅ | HarpoonTest.ClearsItsOwnMachinesAndStrikesAnotherShips | 56 | исправлен и перепроверен на первой машине |
+| ✅ | HarpoonTest.ShallowShotGlancesOff | 58 |  |
+| ✅ | HarpoonTest.ShotBesideASeamBites | 65 |  |
+| ✅ | HarpoonTest.LooseHarpoonsHurtNobody | 57 |  |
+| ✅ | HarpoonTest.LooseHarpoonStaysInsideTheHull | 59 |  |
+| ✅ | HarpoonTest.WinchStopsWhenTheHullsTouch | 57 |  |
+| ✅ | HarpoonTest.ArcFollowsHowTheTurretIsTurned | 56 | исправлен и перепроверен на первой машине |
+| ✅ | HarpoonTest.TurretRefusesHandCoils | 57 |  |
+| ✅ | PowerCordTest.CordCarriesPowerBetweenHullsUntilItParts | 57 |  |
+| ✅ | PowerCordTest.CoilClicksBoltClampsOntoPoweredTiles | 58 |  |
+| ✅ | PowerCordTest.CordRefusesTheWrongVoltage | 60 |  |
+| ✅ | PowerCordTest.CancellingTheFirstClickLeavesNoClampBehind | 55 |  |
+| ✅ | RopeMathTest.SlackRopeAppliesNothingAndDampingNeverPulls | 1 |  |
+| ✅ | RopeMathTest.StrainReportsTheHardLimitTravel | 1 |  |
+| ✅ | RopeMathTest.ResamplingKeepsTheChainsShape | 1 |  |
+| ✅ | RopeMathTest.SparksHoldTheirPaceAndSpacing | 1 |  |
+| ✅ | RopeMathTest.BendStiffnessOpensUpAFold | 1 |  |
+| ✅ | RopeMathTest.StiffRopeOnALightBodyCannotExplode | 1 |  |
+| ✅ | RopeMathTest.EffectiveMassAccountsForAnchorArms | 1 |  |
+| ✅ | RopeMathTest.VerletChainStaysFiniteAndRespectsItsMaximumLength | 1 |  |
+| ✅ | RopeMathTest.TeleportingAnEndRequestsAReseed | 1 |  |
+| ✅ | RopeTest.HardLimitHoldsAndDragsThePartnerGrid | 56 |  |
+| ✅ | RopeTest.SlackRopeAppliesNoForce | 55 |  |
+| ✅ | RopeTest.BreakForceSnapsTheRope | 57 |  |
+| ✅ | RopeTest.DeletingAnEndRemovesTheRope | 56 |  |
+| ✅ | RopeTest.CoilConsumesUnitsAndRefundsThemOnUntie | 56 |  |
+| ✅ | RopeTest.UntyingALongRopeRefundsEveryUnitAcrossStacks | 55 |  |
+| ✅ | TetherContentTest.AllContentPrototypesSpawnWithoutError | 56 |  |
+| ✅ | TetherContentTest.InstallerPlacesAnEyeAndConsumesMaterial | 58 |  |
+| ✅ | TetherContentTest.EachRealRopeTypeTiesBetweenTwoAnchorEyesOnOneGrid | 56 |  |
+
+## TractorBeam
+
+| | Тест | Время, с | Ошибка |
+|---|---|---|---|
+| ✅ | TractorBeamArcTest.SourceRotationDrivesTargetAlongArcWithReciprocalMomentumAndPowerCost | 67 |  |
+| ✅ | TractorBeamArcTest.SidewaysTargetMotionTurnsArrestorAndConservesAngularMomentum | 71 |  |
+| ✅ | TractorBeamArcTest.CapturedBearingFollowsSourcePoseAfterRotationStops | 66 |  |
+| ✅ | TractorBeamAudioTest.BeamAssetsLoadAsFullLengthMonoClips | 64 |  |
+| ✅ | TractorBeamAudioTest.EngagementAndDisengagementPlayOnceAcrossBothHulls | 66 |  |
+| ✅ | TractorBeamAudioTest.CoordinatedBeamsShareOneHullLoopUntilTheLastBeamReleases | 65 |  |
+| ✅ | TractorBeamAudioTest.PowerLossDuringGraceStopsAudioEvenWhileCaptureIsRetained | 65 |  |
+| ✅ | TractorBeamAudioTest.RotationalResistanceCreaksOnBothShipsWithCooldownAndIdleStaysQuiet | 64 |  |
+| ✅ | TractorBeamAutoCatchTest.CatchesGridsInTheInnerZoneAndLocksThem | 66 |  |
+| ✅ | TractorBeamCollectionAccelerationTest.LooseObjectsAndNormalMobsReceiveAmplifiedFieldPull | 67 |  |
+| ✅ | TractorBeamCollectionAccelerationTest.CaughtObjectsKeepAcceleratingBeyondTheOldCollectionSpeed | 67 |  |
+| ✅ | TractorBeamCollectionAccelerationTest.UnpoweredCollectionDoesNotAccelerateAnAlreadyIncomingObject | 65 |  |
+| ✅ | TractorBeamCollectionAccelerationTest.SustainedCollectionSharesTheDishForceBudgetAndConservesMomentum | 64 |  |
+| ✅ | TractorBeamCollectionTest.TargetFanCannotCollectDebrisOrGridsOutsideDishOperatingSector | 65 |  |
+| ✅ | TractorBeamCollectionTest.ActiveConeCollectsOnlyLooseDebrisInsideItsFiniteFan | 66 |  |
+| ✅ | TractorBeamCollectionTest.ConeCollectsDynamicGridsWithoutSeparatelyPullingTheirContents | 67 |  |
+| ✅ | TractorBeamCollectionTest.PrimaryAndCollectedBodiesShareOneForceAndPowerBudget | 66 |  |
+| ✅ | TractorBeamCollectionTest.GracePeriodDoesNotLetAnUnpoweredDishCollectDebris | 67 |  |
+| ✅ | TractorBeamCollectionTest.PullReelsThePrimaryTargetWhileHoldRetainsSeparation | 69 |  |
+| ✅ | TractorBeamConsoleTest.ReleasedDishCannotRecaptureUntilCooldownExpires | 69 |  |
+| ✅ | TractorBeamConsoleTest.ShieldsBlockAcquisitionButPreserveExistingCapturePinAndRangeControls | 62 |  |
+| ✅ | TractorBeamConsoleTest.StoppedPinAvailabilityToleratesOnlySmallPowerAllocationLag | 67 |  |
+| ✅ | TractorBeamConsoleTest.PinAvailabilityExplainsTheActualStopOrPowerRequirement | 69 |  |
+| ✅ | TractorBeamConsoleTest.StoppedCaptureCanPinWithoutRecapturingPoseAndHoldExitsPin | 68 |  |
+| ✅ | TractorBeamConsoleTest.PinRejectsTargetsThatAreNotCapturedStoppedAndFullyPowered | 69 |  |
+| ✅ | TractorBeamConsoleTest.ConsoleSwitchesHoldAndPullWithoutRefreshingLockGrace | 64 |  |
+| ✅ | TractorBeamConsoleTest.ConsoleLocksWithoutRatchetAndReleasesDuringCooldown | 65 |  |
+| ✅ | TractorBeamConsoleTest.ConsoleRejectsInvalidCommands | 68 |  |
+| ✅ | TractorBeamConsoleWindowTest.ReopeningRestoresCaptureAndKeepsCommandsVisibleAndRangeEditable | 70 |  |
+| ✅ | TractorBeamConsoleWindowTest.DisabledPinKeepsTheServerReasonInItsTooltip | 69 |  |
+| ✅ | TractorBeamDistanceLoadTest.StationaryDistanceConsumesPowerWithoutInventingMechanicalStrain | 69 |  |
+| ✅ | TractorBeamDistanceLoadTest.EqualResistanceCostsMoreAndHasLessAvailableAuthorityAtLongRange | 71 |  |
+| ✅ | TractorBeamDistanceLoadTest.UnfundedDistanceBaselineHasNoAuthorityAndHardwarePowerLossReleasesAfterGrace | 69 |  |
+| ✅ | TractorBeamHoldRestraintTest.HoldResistsClosingVelocityAndPendingThrustWithPowerLimitedReaction | 71 |  |
+| ✅ | TractorBeamHoldRestraintTest.HoldAndPullResistBothRotationDirectionsAndQueuedGyros | 70 |  |
+| ✅ | TractorBeamHoldRestraintTest.HoldRestoresCapturedAngleAcrossWraparoundWithoutRecapturingDrift | 77 |  |
+| ✅ | TractorBeamHoldRestraintTest.HoldRestoresOriginalDistanceAfterTargetDriftsCloser | 77 |  |
+| ✅ | TractorBeamOverloadTest.SustainedOverloadBreaksCaptureButBriefSpikesRecover | 79 |  |
+| ✅ | TractorBeamRangeTest.SetRangeReelsExistingHoldOrPinAtConfiguredSpeedThenHoldsWithoutRecapturing | 74 |  |
+| ✅ | TractorBeamRangeTest.InvalidRangeCommandsCannotAcquireOrChangeCapture | 71 |  |
+| ✅ | TractorBeamSmallDishTest.SmallDishRestrainsWithinItsPowerBudgetAndReleasesBeyondItsShorterRange | 72 |  |
+| ✅ | TractorBeamSmallDishTest.PoweredSmallDishHoldsSmallerCraftAgainstSustainedThrust | 72 |  |
+| ✅ | TractorBeamStationKeepingTest.OnlyActivePoweredSourceRequestsActualShuttleBrakes | 73 |  |
+| ✅ | TractorBeamStationKeepingTest.BrakingRequiresThrustInTheOpposingDirection | 73 |  |
+| ✅ | TractorBeamStationKeepingTest.PilotOverridesTranslationAndRotationIndependently | 75 |  |
+| ✅ | TractorBeamStationKeepingTest.SustainedPinnedResistanceNeedsRealCounterthrust | 70 |  |
+| ✅ | TractorBeamStationKeepingTest.LateStationKeepingReplacesManualBrakingWithoutDoublingThrust | 73 |  |
+| ✅ | TractorBeamTest.PinCountersQueuedThrustAndTorqueChargesPowerAndSlipsDuringBrownout | 76 |  |
+| ✅ | TractorBeamTest.SidewaysRestraintPreservesLockBearingAndSharesPowerBudget | 74 |  |
+| ✅ | TractorBeamTest.CoordinatedShipsCombineAuthorityWithoutCreatingMomentum | 76 |  |
+| ✅ | TractorBeamTest.PoweredBeamConservesMomentumAndRespondsToResistance | 73 |  |
+| ✅ | TractorBeamTest.InvalidLocksReleaseAndResetPower | 77 |  |
+| ✅ | TractorCaptureWarningTest.HiddenAttackerIdentityStaysAnonymousWithoutSuppressingCaptureWarning | 78 |  |
+| ✅ | TractorCaptureWarningTest.VictimHelmNamesDistinctActiveArrestorsAndClearsOnReleasePowerLossAndDeletion | 72 |  |
+
+## Warheads
+
+| | Тест | Время, с | Ошибка |
+|---|---|---|---|
+| ✅ | WGWarheadTest.CountdownDetonatesAndLeavesFallout | 72 |  |
+| ✅ | WGWarheadTest.DisarmStopsTheCountdown | 71 |  |
+| ✅ | WGWarheadTest.TwoKeysFromTwoPeopleArm | 70 |  |
+| ✅ | WGWarheadTest.DeleteGridPayloadRemovesTheGrid | 68 |  |
+| ✅ | WGWarheadTest.EraseRadiusWipesGroundZero | 71 |  |
+| ✅ | WGWarheadTest.BlastRadiusEstimateGrowsWithYield | 1 |  |
+| ✅ | WGWarheadWiresTest.OneWireDisarmsTheOtherDetonates | 66 |  |

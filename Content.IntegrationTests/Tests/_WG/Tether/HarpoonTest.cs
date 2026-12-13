@@ -70,6 +70,24 @@ public sealed class HarpoonTest
     minAngle: 0
     maxAngle: 0
     recoil: 0
+
+# WG-PORT(Tests): StarHorizon's thrusters are not on the bullet layer, so shots pass over them. This one has
+# the fixtures Wolfgate's thruster has, to stand as the target.
+- type: entity
+  id: WGTestHarpoonMachine
+  parent: Thruster
+  components:
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: ""-0.45,-0.45,0.45,0.45""
+        density: 190
+        mask:
+        - MachineMask
+        layer:
+        - MachineLayer
 ";
 
     private const string Operator = "MobHuman";
@@ -240,7 +258,7 @@ public sealed class HarpoonTest
             gridB = MakeGrid(entities, maps, map.MapId, new Vector2(12f, 0f), 3);
             (turret, user) = MakeTurret(entities, gridA);
             entities.SpawnEntity("Thruster", new EntityCoordinates(gridA, new Vector2(3.5f, 1.5f)));
-            machine = entities.SpawnEntity("Thruster", new EntityCoordinates(gridB, new Vector2(0.5f, 1.5f)));
+            machine = entities.SpawnEntity("WGTestHarpoonMachine", new EntityCoordinates(gridB, new Vector2(0.5f, 1.5f)));
         });
 
         await server.WaitRunTicks(5);
@@ -548,16 +566,17 @@ public sealed class HarpoonTest
         {
             entities.DeleteEntity(map.Grid);
             grid = MakeGrid(entities, maps, map.MapId, Vector2.Zero, 3);
-            var center = new EntityCoordinates(grid, new Vector2(1.5f, 1.5f));
-            // WG-PORT(Tests): StarHorizon's flatpack refuses to unpack onto a tile with a mob on it, so the operator stands on the next tile.
+            // WG-PORT(Tests): StarHorizon's flatpack refuses to unpack while any body covers the tile's centre, so the
+            // operator stands on the next tile and the flatpack and tool lie in its corner.
+            var corner = new EntityCoordinates(grid, new Vector2(1.9f, 1.9f));
             user = entities.SpawnEntity(Operator, new EntityCoordinates(grid, new Vector2(0.5f, 1.5f)));
 
             // Unpack a flatpack turned to face east.
-            var flatpack = entities.SpawnEntity("WGShipHarpoonTurretFlatpack", center);
+            var flatpack = entities.SpawnEntity("WGShipHarpoonTurretFlatpack", corner);
             var transform = entities.System<SharedTransformSystem>();
             transform.SetLocalRotation(flatpack, new Vector2(1f, 0f).ToWorldAngle());
-            var tool = entities.SpawnEntity("Multitool", center);
-            var unpack = new InteractUsingEvent(user, tool, flatpack, center);
+            var tool = entities.SpawnEntity("Multitool", corner);
+            var unpack = new InteractUsingEvent(user, tool, flatpack, corner);
             entities.EventBus.RaiseLocalEvent(flatpack, unpack);
             Assert.That(unpack.Handled, Is.True);
             entities.DeleteEntity(tool);
