@@ -14,6 +14,7 @@ namespace Content.IntegrationTests.Tests._WG.NpcCrew;
 
 public sealed partial class WGCrewTest
 {
+#if WG_PORT_SHIPARMOR // WG-PORT(ShipArmor): no durasteel hull in StarHorizon
     /// <summary>A pirate-crewed hull loses its durasteel plating for plastitanium, in place and still anchored.</summary>
     [Test]
     public async Task PirateHullSwapsDurasteelForPlastitanium()
@@ -53,7 +54,9 @@ public sealed partial class WGCrewTest
             }
         });
     }
+#endif
 
+#if WG_PORT_SHIPARMOR // WG-PORT(ShipArmor): no durasteel hull in StarHorizon
     /// <summary>A big hull is swapped a share at a time over several ticks, never all in one, and ends with no durasteel.</summary>
     [Test]
     public async Task BigHullSwapsAreSpreadOverTicks()
@@ -98,7 +101,9 @@ public sealed partial class WGCrewTest
             }
         });
     }
+#endif
 
+#if WG_PORT_SHIPARMOR // WG-PORT(ShipArmor): no durasteel hull in StarHorizon
     /// <summary>A profile with no swaps leaves a hull alone.</summary>
     [Test]
     public async Task HaulerHullKeepsItsDurasteel()
@@ -113,7 +118,9 @@ public sealed partial class WGCrewTest
             Assert.That(SEntMan.Deleted(wall), Is.False);
         });
     }
+#endif
 
+#if WG_PORT_SHIPARMOR // WG-PORT(ShipArmor): no durasteel hull in StarHorizon
     /// <summary>Every profile that kits its crew as pirates swaps out every durasteel wall.</summary>
     [Test]
     public async Task PirateProfilesNeverFlyDurasteel()
@@ -141,6 +148,7 @@ public sealed partial class WGCrewTest
             Assert.That(checkedAny, Is.True, "No pirate profile was found.");
         });
     }
+#endif
 
     private string? FindAnchored(SharedMapSystem map, EntityUid grid, Robust.Shared.Map.Components.MapGridComponent gridComp, Vector2i tile)
     {

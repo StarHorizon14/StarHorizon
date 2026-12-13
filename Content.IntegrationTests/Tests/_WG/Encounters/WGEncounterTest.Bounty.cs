@@ -497,6 +497,7 @@ public sealed partial class WGEncounterTest
         await RunTicks(10);
     }
 
+#if WG_PORT_FUGITIVES // WG-PORT(Fugitives): every fugitive tier is switched off
     /// <summary>Every tier posts a warrant for a named captain, climbing in prize, crew and skill.</summary>
     [Test]
     public async Task EveryFugitiveTierPostsAWarrantAndClimbs()
@@ -541,4 +542,5 @@ public sealed partial class WGEncounterTest
         Assert.That(crews[0], Is.GreaterThanOrEqualTo(2), "The petty fugitive has a pilot as well.");
         TestContext.Out.WriteLine($"Crew sizes by tier: {string.Join(", ", crews)}");
     }
+#endif
 }

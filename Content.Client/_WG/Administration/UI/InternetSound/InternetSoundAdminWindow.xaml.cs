@@ -55,7 +55,7 @@ public sealed partial class InternetSoundAdminWindow : DefaultWindow
     private void UpdatePaControls()
     {
         GridEdit.Editable = PaCheck.Pressed;
-        PaHintLabel.Visible = false; // StarHorizon: no ShipPa, the PA row stays hidden.
+        PaHintLabel.Visible = PaCheck.Pressed;
         OnState(_internetSound.State);
     }
 

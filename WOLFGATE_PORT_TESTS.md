@@ -1,10 +1,10 @@
 # Тесты порта Wolfgate: прогон по одному
 
-Обновлено: 2026-12-13 12:30. Каждый тест запускается отдельно, чтобы падение одного не портило следующий. ✅ прошёл, ❌ упал, ⬜ ещё не запускался. Сначала идут тесты ИИ.
+Обновлено: 2026-12-13 16:04. Каждый тест запускается отдельно, чтобы падение одного не портило следующий. ✅ прошёл, ❌ упал, ⬜ ещё не запускался. Сначала идут тесты ИИ.
 
 | Раздел | Всего | ✅ | ❌ | ⬜ |
 |---|---|---|---|---|
-| NpcCrew (ИИ) | 168 | 32 | 4 | 132 |
+| NpcCrew (ИИ) | 162 | 162 | 0 | 0 |
 | NpcVehicleCrew (ИИ) | 10 | 0 | 0 | 10 |
 | NpcIntents (ИИ) | 9 | 0 | 0 | 9 |
 | NpcNav (ИИ) | 1 | 0 | 0 | 1 |
@@ -38,10 +38,9 @@
 | ✅ | WGCrewLifeTest.RevivedCrewGetBackToWork | 58 |  |
 | ✅ | WGCrewLifeTest.StrippedCrewDressAgain | 50 |  |
 | ✅ | WGCrewLifeTest.JanitorsBinSpentPens | 50 |  |
-| ❌ | WGCrewLifeTest.VerminAreNoBoardersAndBorersAlwaysAre | 49 | 1 из 1: Robust.Shared.GameObjects.EntityCreationException : Attempted to spawn an entity with an invalid prototype: MobCorticalBorer |
+| ✅ | WGCrewLifeTest.VerminAreNoBoardersAndBorersAlwaysAre | 95 |  |
 | ✅ | WGCrewLifeTest.JanitorsHuntMice | 45 |  |
 | ✅ | WGCrewLifeTest.GeneralQuartersSendsCrewToStations | 56 |  |
-| ❌ | WGCrewLifeTest.HolodoorsCloseBehindYou | 48 | 1 из 1: Robust.Shared.GameObjects.EntityCreationException : Attempted to spawn an entity with an invalid prototype: WGHoloDoor |
 | ✅ | WGCrewPostRangeTest.NewPostUsesArrivalRangeUntilReached | 51 |  |
 | ✅ | WGCrewSidestepPruneTest.PruneKeepsActiveWaypointsAndDropsStaleOnes | 49 |  |
 | ✅ | WGCrewTest.QueuedFlightObjectiveCompletes | 81 |  |
@@ -55,148 +54,143 @@
 | ✅ | WGCrewTest.UnseenHostileIsHuntedByAPartySizedBySkill | 47 |  |
 | ✅ | WGCrewTest.DownedPilotHandsTheHelmToACrewmate | 44 |  |
 | ✅ | WGCrewTest.OverdueTravelOrderReportsTargetLost | 49 |  |
-| ❌ | WGCrewTest.ReleasedHelmRestoresDampening | 60 | 1 из 1: Assert.That(shuttles.NfGetInertiaDampeningMode(ship.Grid), Is.EqualTo(InertiaDampeningMode.Off)) Expected: Off But was:  Station |
+| ✅ | WGCrewTest.ReleasedHelmRestoresDampening | 66 |  |
 | ✅ | WGCrewTest.LooterTakesValuablesAndLeavesClutter | 49 |  |
 | ✅ | WGCrewTest.LootCompletesWhenTheRaidCannotGoOn | 51 |  |
 | ✅ | WGCrewTest.LootIsStowedClearOfTheAirlock | 53 |  |
 | ✅ | WGCrewTest.AttackOnOneCrewmanIsAnsweredByTheCrewsFighters | 46 |  |
 | ✅ | WGCrewTest.WarnedStrangerWhoStaysIsTakenOn | 45 |  |
 | ✅ | WGCrewTest.DeadBoarderNoLongerCountsAboardThePrey | 45 |  |
-| ❌ | WGCrewTest.CrewIgnoresAiEquipmentAsBoarders | 44 | 1 из 1: Assert.That(ai.RemoteEntity, Is.Not.Null) Expected: not null But was:  null |
+| ✅ | WGCrewTest.CrewIgnoresAiEquipmentAsBoarders | 96 |  |
 | ✅ | WGCrewTest.CrewDetectsPhysicalBoarders | 48 |  |
 | ✅ | WGCrewTest.CaptainRestoresHeldStationAfterEvasiveOrbit | 145 |  |
-| ⬜ | WGCrewTest.CaptainEvasionContinuationPreservesTimedQueue | | |
-| ⬜ | WGCrewTest.CaptainResumesAutomaticDeparture | | |
-| ⬜ | WGCrewTest.ChefCooksMissingDishFromStores | | |
-| ⬜ | WGCrewTest.ChefPantryRestockIsBounded | | |
-| ⬜ | WGCrewTest.CrewOrbitQueueUsesTargetCenter | | |
-| ⬜ | WGCrewTest.CrewCircleEditorDefaultsPreserveEdits | | |
-| ⬜ | WGCrewTest.CrewProtectionEndsForAttackers | | |
-| ⬜ | WGCrewTest.CrewSameLabelOnAnotherShipIsNotAnAlly | | |
-| ⬜ | WGCrewTest.ShipDisabledNeedsSustainedIncapacity | | |
-| ⬜ | WGCrewTest.CrewShipThreatsExpirePerVessel | | |
-| ⬜ | WGCrewTest.DeterringCrewAnswersFireFromBeyondItsReach | | |
-| ⬜ | WGCrewTest.CrewAttackersShipIsAnEnemyVessel | | |
-| ⬜ | WGCrewTest.StrippingACrewmanIsAnAttack | | |
-| ⬜ | WGCrewTest.CarriedOffCorpsesOutliveTheirCrew | | |
-| ⬜ | WGCrewTest.GunnerSharesGunsAmongAttackers | | |
-| ⬜ | WGCrewTest.RammingIsAnAttackAndBumpingIsNot | | |
-| ⬜ | WGCrewTest.FormationPartnerFiringOnHullBecomesHostile | | |
-| ⬜ | WGCrewTest.HandheldShieldHitsAreNotShipAttacks | | |
-| ⬜ | WGCrewTest.CannonAttributionEndsWithItsGunner | | |
-| ⬜ | WGCrewTest.ExpiredRetaliationKeepsBoardingHostility | | |
-| ⬜ | WGCrewTest.CaptainEvadesShipAttack | | |
-| ⬜ | WGCrewTest.HullFireAlertsCrewAndRadio | | |
-| ⬜ | WGCrewTest.CaptainHoldsAndResumesCourse | | |
-| ⬜ | WGCrewTest.GunnerSitsAtConsole | | |
-| ⬜ | WGCrewTest.GunnerStandsWhenChairTaken | | |
-| ⬜ | WGCrewTest.PilotTakesSharedChairFromGunner | | |
-| ⬜ | WGCrewTest.PilotSitsAtHelm | | |
-| ⬜ | WGCrewTest.CrewSkipsFailedWorkTarget | | |
-| ⬜ | WGCrewTest.CrewAccessSetsUpShipsOnly | | |
-| ⬜ | WGCrewTest.CrewRadioSpeaksThroughOneOperator | | |
-| ⬜ | WGCrewTest.CrewUsesAccessBeforePrying | | |
-| ⬜ | WGCrewTest.CrewShipAccessFollowsItsCard | | |
-| ⬜ | WGCrewTest.CrewAccessSurvivesDeathAndCardSwaps | | |
-| ⬜ | WGCrewTest.CrewEscortSharesAttacksAcrossGroupsAndEvasiveOrders | | |
-| ⬜ | WGCrewTest.CrewEscortMembershipEndsWithExplicitOrders | | |
-| ⬜ | WGCrewTest.CrewEscortMembershipRequiresCurrentEscort | | |
-| ⬜ | WGCrewTest.CrewEscortRetaliatesAgainstSameFactionAndExpires | | |
-| ⬜ | WGCrewTest.CrewCannonShotsPreserveTheirOriginalController | | |
-| ⬜ | WGCrewTest.CrewSkipsRestrictedSnapshotStructures | | |
-| ⬜ | WGCrewTest.CrewRepairHonorsGridAndToolRestrictions | | |
-| ⬜ | WGCrewTest.EscortsKeepFormationWhenLeaderTurns | | |
-| ⬜ | WGCrewTest.DredgerDocksAtDrillsite | | |
-| ⬜ | WGCrewTest.CrewSetupWindowConstructs | | |
-| ⬜ | WGCrewTest.PilotDocksWithThrusters | | |
-| ⬜ | WGCrewTest.PilotRestoresCourseAfterCaptainDies | | |
-| ⬜ | WGCrewTest.CaptainHoldsWhenSavedTargetIsGone | | |
-| ⬜ | WGCrewTest.CaptainReactsToShipThreatAfterBoarderAlert | | |
-| ⬜ | WGCrewTest.AbsentCrewDelayUndockOnlyForAWhile | | |
-| ⬜ | WGCrewTest.HoldingShipFacesThreatsOnlyWhenTold | | |
-| ⬜ | WGCrewTest.PirateHullSwapsDurasteelForPlastitanium | | |
-| ⬜ | WGCrewTest.BigHullSwapsAreSpreadOverTicks | | |
-| ⬜ | WGCrewTest.HaulerHullKeepsItsDurasteel | | |
-| ⬜ | WGCrewTest.PirateProfilesNeverFlyDurasteel | | |
-| ⬜ | WGCrewTest.HunterProfileSetsNoSpeedCap | | |
-| ⬜ | WGCrewTest.UncappedTravelBudgetCountsOnTheHullsTopSpeed | | |
-| ⬜ | WGCrewTest.HunterOutrunsACappedPilot | | |
-| ⬜ | WGCrewTest.CrewNavigationOrbitPhysicallyRespectsRangeAndSpeed | | |
-| ⬜ | WGCrewTest.CrewNavigationHoldSettlesAndRetainsAnchor | | |
-| ⬜ | WGCrewTest.CrewNavigationEscortAvoidsLeaderDuringTurn | | |
-| ⬜ | WGCrewTest.CrewNavigationSettingsValidateAndClone | | |
-| ⬜ | WGCrewTest.CrewNavigationSettingsRoundTripInSetupRequest | | |
-| ⬜ | WGCrewTest.CrewNavigationEditorRejectsInvalidSettings | | |
-| ⬜ | WGCrewTest.RemoteCrewRunsEditableQueue | | |
-| ⬜ | WGCrewTest.ForgivingProfileNeverTurnsOnItsOwn | | |
-| ⬜ | WGCrewTest.CrewGivesUpOnUnpryableDoor | | |
-| ⬜ | WGCrewTest.CrewChambersLoadedGun | | |
-| ⬜ | WGCrewTest.CrewReloadsOrSwitches | | |
-| ⬜ | WGCrewTest.WieldedRifleReloadsFromAPocket | | |
-| ⬜ | WGCrewTest.CrewReloadFromWebbing | | |
-| ⬜ | WGCrewTest.SpentChamberFallsBackToUnarmed | | |
-| ⬜ | WGCrewTest.EmptyCrewDoesNotScavengeOrChaseOffShip | | |
-| ⬜ | WGCrewTest.BoardersNeedSightAndWorkingRadio | | |
-| ⬜ | WGCrewTest.CrewActionSpeechIsRateLimited | | |
-| ⬜ | WGCrewTest.AirlessHullIsCrewedInVoidKits | | |
-| ⬜ | WGCrewTest.AttackingShipTurnsItsGunSideToTheTarget | | |
-| ⬜ | WGCrewTest.CrewEnrollsUnmanagedShip | | |
-| ⬜ | WGCrewTest.CrewCannotDamageFriendlyCrew | | |
-| ⬜ | WGCrewTest.CrewBoardingRules | | |
-| ⬜ | WGCrewTest.BrandishRuleDefersToTheShipsCommand | | |
-| ⬜ | WGCrewTest.CrewSpawnWithTheirSuitSensorsOff | | |
-| ⬜ | WGCrewTest.CrewNavigationProfilesStayIndependentAcrossShips | | |
-| ⬜ | WGCrewTest.CrewServerRejectsInvalidNavigationAtomically | | |
-| ⬜ | WGCrewTest.CrewLiveNavigationEditsPreserveOrders | | |
-| ⬜ | WGCrewTest.GunnerOperatesConsoleUntilLost | | |
-| ⬜ | WGCrewTest.CrewSetupValidatesAndSpawnsMission | | |
-| ⬜ | WGCrewTest.CrewSetupKitsOutPostsInUnsafeAir | | |
-| ⬜ | WGCrewTest.ArenaRefusesSecondRunAndClears | | |
-| ⬜ | WGCrewTest.CrewSetupPollingKeepsDropdownClicksAndFilterFocus | | |
-| ⬜ | WGCrewTest.CrewSetupCloseReleasesDropdownModalAndExternalPopupStillWorks | | |
-| ⬜ | WGCrewTest.CrewSetupPollingPreservesCrewAndDraftControls | | |
-| ⬜ | WGCrewTest.CrewSetupIgnoresStaleQueueAcknowledgement | | |
-| ⬜ | WGCrewTest.CrewSetupDeduplicatesPendingActions | | |
-| ⬜ | WGCrewTest.CrewSetupNewVesselClearsOldRoster | | |
-| ⬜ | WGCrewTest.CrewSetupNewestPlanWins | | |
-| ⬜ | WGCrewTest.CrewSetupPollingPreservesQueueDraft | | |
-| ⬜ | WGCrewTest.CrewSetupMissingShipClearsSelection | | |
-| ⬜ | WGCrewTest.CrewSetupNormalizesHiddenTaskParameters | | |
-| ⬜ | WGCrewTest.CrewSetupCreationIsIndependentOfManualOrders | | |
-| ⬜ | WGCrewTest.CrewSetupPollsFramesNotPredictionReplays | | |
-| ⬜ | WGCrewTest.CrewSetupPreservesServerVerbMenus | | |
-| ⬜ | WGCrewTest.ShipIsDisabledOnceItLosesThrustAndWeapons | | |
-| ⬜ | WGCrewTest.CrewShoveACrateOutOfTheirWay | | |
-| ⬜ | WGCrewTest.CrewSkillScalesAndReachesTheCrew | | |
-| ⬜ | WGCrewTest.GreenCrewTakeMoreDamageThanElite | | |
-| ⬜ | WGCrewTest.IdleCrewMaySleepUntilTheyHaveSomethingToDo | | |
-| ⬜ | WGCrewTest.StationCrewReturnAndLimitRetaliation | | |
-| ⬜ | WGCrewTest.SkillTableAndOffsetsClamp | | |
-| ⬜ | WGCrewTest.CrewReacquireAnExpectedTargetSooner | | |
-| ⬜ | WGCrewTest.RegularCrewBraceAndGreensDoNot | | |
-| ⬜ | WGCrewTest.GrenadeChecksAgainBeforeItLeavesTheHand | | |
-| ⬜ | WGCrewTest.WieldingRiflemanReadiesHisGrenade | | |
-| ⬜ | WGCrewTest.CrewCombatTargetRechecksAfterPlanning | | |
-| ⬜ | WGCrewTest.NearbyLookupIsReusedOnlyBriefly | | |
-| ⬜ | WGCrewTest.ProfileTitlesReplaceTheRolesOwn | | |
-| ⬜ | WGCrewTest.CrewReplacesLowOxygenTank | | |
-| ⬜ | WGCrewTest.CrewRebuildsSnapshot | | |
-| ⬜ | WGCrewTest.CrewRepairsWithRealTool | | |
-| ⬜ | WGCrewTest.CrewCarriesSuppliesHome | | |
-| ⬜ | WGCrewTest.CrewHolstersWhenNoLiveThreatRemains | | |
-| ⬜ | WGCrewTest.ShipThatLosesMostOfItsHullIsDisabled | | |
-| ⬜ | WGCrewTest.DeterringCrewChasesAShooterOnlyThreeTimesItsRange | | |
-| ⬜ | WGCrewTest.PilotPrefersAHelmSquareToTheHull | | |
-| ⬜ | WGCrewTest.DeckhandDrawsForHostileAndHolstersAfter | | |
-| ⬜ | WGCrewTest.PlannerPlansHelmRadioDockAndDeck | | |
-| ⬜ | WGCrewTest.PilotTakesHelmAndReleasesOnDeath | | |
-| ⬜ | WGCrewTest.PilotRetaliatesAfterBodyDamage | | |
-| ⬜ | WGCrewTest.DockPlanPutsStandoffOutsideTheTargetDock | | |
-| ⬜ | WGCrewTest.DockFallsBackToFtlDockWhenAllowed | | |
-| ⬜ | WGCrewTest.RadioOperatorReportsDocking | | |
-| ⬜ | WGCrewTest.RadioOperatorMaydayThenCaptainDownThenSilence | | |
-| ⬜ | WGCrewTest.CrewAlertScopeAndDecay | | |
-| ⬜ | WGCrewTest.CrewAlertRecruitsDistantDeckhandAndCleansUpDeparture | | |
+| ✅ | WGCrewTest.CaptainEvasionContinuationPreservesTimedQueue | 160 |  |
+| ✅ | WGCrewTest.CaptainResumesAutomaticDeparture | 158 |  |
+| ✅ | WGCrewTest.ChefCooksMissingDishFromStores | 131 |  |
+| ✅ | WGCrewTest.ChefPantryRestockIsBounded | 87 |  |
+| ✅ | WGCrewTest.CrewOrbitQueueUsesTargetCenter | 73 |  |
+| ✅ | WGCrewTest.CrewCircleEditorDefaultsPreserveEdits | 75 |  |
+| ✅ | WGCrewTest.CrewProtectionEndsForAttackers | 73 |  |
+| ✅ | WGCrewTest.CrewSameLabelOnAnotherShipIsNotAnAlly | 72 |  |
+| ✅ | WGCrewTest.ShipDisabledNeedsSustainedIncapacity | 78 |  |
+| ✅ | WGCrewTest.CrewShipThreatsExpirePerVessel | 79 |  |
+| ✅ | WGCrewTest.DeterringCrewAnswersFireFromBeyondItsReach | 111 |  |
+| ✅ | WGCrewTest.CrewAttackersShipIsAnEnemyVessel | 164 |  |
+| ✅ | WGCrewTest.StrippingACrewmanIsAnAttack | 86 |  |
+| ✅ | WGCrewTest.CarriedOffCorpsesOutliveTheirCrew | 85 |  |
+| ✅ | WGCrewTest.GunnerSharesGunsAmongAttackers | 81 |  |
+| ✅ | WGCrewTest.RammingIsAnAttackAndBumpingIsNot | 83 |  |
+| ✅ | WGCrewTest.FormationPartnerFiringOnHullBecomesHostile | 91 |  |
+| ✅ | WGCrewTest.HandheldShieldHitsAreNotShipAttacks | 113 |  |
+| ✅ | WGCrewTest.CannonAttributionEndsWithItsGunner | 83 |  |
+| ✅ | WGCrewTest.ExpiredRetaliationKeepsBoardingHostility | 86 |  |
+| ✅ | WGCrewTest.CaptainEvadesShipAttack | 84 |  |
+| ✅ | WGCrewTest.HullFireAlertsCrewAndRadio | 92 |  |
+| ✅ | WGCrewTest.CaptainHoldsAndResumesCourse | 89 |  |
+| ✅ | WGCrewTest.GunnerSitsAtConsole | 100 |  |
+| ✅ | WGCrewTest.GunnerStandsWhenChairTaken | 125 |  |
+| ✅ | WGCrewTest.PilotTakesSharedChairFromGunner | 90 |  |
+| ✅ | WGCrewTest.PilotSitsAtHelm | 137 |  |
+| ✅ | WGCrewTest.CrewSkipsFailedWorkTarget | 97 |  |
+| ✅ | WGCrewTest.CrewAccessSetsUpShipsOnly | 151 |  |
+| ✅ | WGCrewTest.CrewRadioSpeaksThroughOneOperator | 108 |  |
+| ✅ | WGCrewTest.CrewUsesAccessBeforePrying | 101 |  |
+| ✅ | WGCrewTest.CrewShipAccessFollowsItsCard | 137 |  |
+| ✅ | WGCrewTest.CrewAccessSurvivesDeathAndCardSwaps | 109 |  |
+| ✅ | WGCrewTest.CrewEscortSharesAttacksAcrossGroupsAndEvasiveOrders | 195 |  |
+| ✅ | WGCrewTest.CrewEscortMembershipEndsWithExplicitOrders | 136 |  |
+| ✅ | WGCrewTest.CrewEscortMembershipRequiresCurrentEscort | 114 |  |
+| ✅ | WGCrewTest.CrewEscortRetaliatesAgainstSameFactionAndExpires | 80 |  |
+| ✅ | WGCrewTest.CrewCannonShotsPreserveTheirOriginalController | 61 |  |
+| ✅ | WGCrewTest.CrewSkipsRestrictedSnapshotStructures | 49 |  |
+| ✅ | WGCrewTest.CrewRepairHonorsGridAndToolRestrictions | 125 |  |
+| ✅ | WGCrewTest.EscortsKeepFormationWhenLeaderTurns | 73 |  |
+| ✅ | WGCrewTest.CrewSetupWindowConstructs | 70 |  |
+| ✅ | WGCrewTest.PilotDocksWithThrusters | 73 |  |
+| ✅ | WGCrewTest.PilotRestoresCourseAfterCaptainDies | 87 |  |
+| ✅ | WGCrewTest.CaptainHoldsWhenSavedTargetIsGone | 108 |  |
+| ✅ | WGCrewTest.CaptainReactsToShipThreatAfterBoarderAlert | 73 |  |
+| ✅ | WGCrewTest.AbsentCrewDelayUndockOnlyForAWhile | 75 |  |
+| ✅ | WGCrewTest.HoldingShipFacesThreatsOnlyWhenTold | 87 |  |
+| ✅ | WGCrewTest.HunterProfileSetsNoSpeedCap | 76 |  |
+| ✅ | WGCrewTest.UncappedTravelBudgetCountsOnTheHullsTopSpeed | 87 |  |
+| ✅ | WGCrewTest.HunterOutrunsACappedPilot | 78 |  |
+| ✅ | WGCrewTest.CrewNavigationOrbitPhysicallyRespectsRangeAndSpeed | 156 |  |
+| ✅ | WGCrewTest.CrewNavigationHoldSettlesAndRetainsAnchor | 145 |  |
+| ✅ | WGCrewTest.CrewNavigationEscortAvoidsLeaderDuringTurn | 58 |  |
+| ✅ | WGCrewTest.CrewNavigationSettingsValidateAndClone | 62 |  |
+| ✅ | WGCrewTest.CrewNavigationSettingsRoundTripInSetupRequest | 73 |  |
+| ✅ | WGCrewTest.CrewNavigationEditorRejectsInvalidSettings | 97 |  |
+| ✅ | WGCrewTest.RemoteCrewRunsEditableQueue | 88 |  |
+| ✅ | WGCrewTest.ForgivingProfileNeverTurnsOnItsOwn | 48 |  |
+| ✅ | WGCrewTest.CrewGivesUpOnUnpryableDoor | 74 |  |
+| ✅ | WGCrewTest.CrewChambersLoadedGun | 72 |  |
+| ✅ | WGCrewTest.CrewReloadsOrSwitches | 49 |  |
+| ✅ | WGCrewTest.WieldedRifleReloadsFromAPocket | 91 |  |
+| ✅ | WGCrewTest.CrewReloadFromWebbing | 73 |  |
+| ✅ | WGCrewTest.SpentChamberFallsBackToUnarmed | 85 |  |
+| ✅ | WGCrewTest.EmptyCrewDoesNotScavengeOrChaseOffShip | 91 |  |
+| ✅ | WGCrewTest.BoardersNeedSightAndWorkingRadio | 75 |  |
+| ✅ | WGCrewTest.CrewActionSpeechIsRateLimited | 73 |  |
+| ✅ | WGCrewTest.AirlessHullIsCrewedInVoidKits | 72 |  |
+| ✅ | WGCrewTest.AttackingShipTurnsItsGunSideToTheTarget | 70 |  |
+| ✅ | WGCrewTest.CrewEnrollsUnmanagedShip | 69 |  |
+| ✅ | WGCrewTest.CrewCannotDamageFriendlyCrew | 70 |  |
+| ✅ | WGCrewTest.CrewBoardingRules | 70 |  |
+| ✅ | WGCrewTest.BrandishRuleDefersToTheShipsCommand | 72 |  |
+| ✅ | WGCrewTest.CrewSpawnWithTheirSuitSensorsOff | 80 |  |
+| ✅ | WGCrewTest.CrewNavigationProfilesStayIndependentAcrossShips | 145 |  |
+| ✅ | WGCrewTest.CrewServerRejectsInvalidNavigationAtomically | 110 |  |
+| ✅ | WGCrewTest.CrewLiveNavigationEditsPreserveOrders | 72 |  |
+| ✅ | WGCrewTest.GunnerOperatesConsoleUntilLost | 78 |  |
+| ✅ | WGCrewTest.CrewSetupValidatesAndSpawnsMission | 69 |  |
+| ✅ | WGCrewTest.CrewSetupKitsOutPostsInUnsafeAir | 81 |  |
+| ✅ | WGCrewTest.ArenaRefusesSecondRunAndClears | 77 |  |
+| ✅ | WGCrewTest.CrewSetupPollingKeepsDropdownClicksAndFilterFocus | 45 |  |
+| ✅ | WGCrewTest.CrewSetupCloseReleasesDropdownModalAndExternalPopupStillWorks | 49 |  |
+| ✅ | WGCrewTest.CrewSetupPollingPreservesCrewAndDraftControls | 48 |  |
+| ✅ | WGCrewTest.CrewSetupIgnoresStaleQueueAcknowledgement | 47 |  |
+| ✅ | WGCrewTest.CrewSetupDeduplicatesPendingActions | 45 |  |
+| ✅ | WGCrewTest.CrewSetupNewVesselClearsOldRoster | 44 |  |
+| ✅ | WGCrewTest.CrewSetupNewestPlanWins | 48 |  |
+| ✅ | WGCrewTest.CrewSetupPollingPreservesQueueDraft | 49 |  |
+| ✅ | WGCrewTest.CrewSetupMissingShipClearsSelection | 47 |  |
+| ✅ | WGCrewTest.CrewSetupNormalizesHiddenTaskParameters | 50 |  |
+| ✅ | WGCrewTest.CrewSetupCreationIsIndependentOfManualOrders | 47 |  |
+| ✅ | WGCrewTest.CrewSetupPollsFramesNotPredictionReplays | 45 |  |
+| ✅ | WGCrewTest.CrewSetupPreservesServerVerbMenus | 47 |  |
+| ✅ | WGCrewTest.ShipIsDisabledOnceItLosesThrustAndWeapons | 44 |  |
+| ✅ | WGCrewTest.CrewShoveACrateOutOfTheirWay | 49 |  |
+| ✅ | WGCrewTest.CrewSkillScalesAndReachesTheCrew | 45 |  |
+| ✅ | WGCrewTest.GreenCrewTakeMoreDamageThanElite | 49 |  |
+| ✅ | WGCrewTest.IdleCrewMaySleepUntilTheyHaveSomethingToDo | 46 |  |
+| ✅ | WGCrewTest.StationCrewReturnAndLimitRetaliation | 51 |  |
+| ✅ | WGCrewTest.SkillTableAndOffsetsClamp | 47 |  |
+| ✅ | WGCrewTest.CrewReacquireAnExpectedTargetSooner | 43 |  |
+| ✅ | WGCrewTest.RegularCrewBraceAndGreensDoNot | 42 |  |
+| ✅ | WGCrewTest.GrenadeChecksAgainBeforeItLeavesTheHand | 43 |  |
+| ✅ | WGCrewTest.WieldingRiflemanReadiesHisGrenade | 45 |  |
+| ✅ | WGCrewTest.CrewCombatTargetRechecksAfterPlanning | 47 |  |
+| ✅ | WGCrewTest.NearbyLookupIsReusedOnlyBriefly | 45 |  |
+| ✅ | WGCrewTest.ProfileTitlesReplaceTheRolesOwn | 50 |  |
+| ✅ | WGCrewTest.CrewReplacesLowOxygenTank | 48 |  |
+| ✅ | WGCrewTest.CrewRebuildsSnapshot | 49 |  |
+| ✅ | WGCrewTest.CrewRepairsWithRealTool | 48 |  |
+| ✅ | WGCrewTest.CrewCarriesSuppliesHome | 48 |  |
+| ✅ | WGCrewTest.CrewHolstersWhenNoLiveThreatRemains | 46 |  |
+| ✅ | WGCrewTest.ShipThatLosesMostOfItsHullIsDisabled | 48 |  |
+| ✅ | WGCrewTest.DeterringCrewChasesAShooterOnlyThreeTimesItsRange | 45 |  |
+| ✅ | WGCrewTest.PilotPrefersAHelmSquareToTheHull | 44 |  |
+| ✅ | WGCrewTest.DeckhandDrawsForHostileAndHolstersAfter | 55 |  |
+| ✅ | WGCrewTest.PlannerPlansHelmRadioDockAndDeck | 47 |  |
+| ✅ | WGCrewTest.PilotTakesHelmAndReleasesOnDeath | 45 |  |
+| ✅ | WGCrewTest.PilotRetaliatesAfterBodyDamage | 50 |  |
+| ✅ | WGCrewTest.DockPlanPutsStandoffOutsideTheTargetDock | 53 |  |
+| ✅ | WGCrewTest.DockFallsBackToFtlDockWhenAllowed | 50 |  |
+| ✅ | WGCrewTest.RadioOperatorReportsDocking | 49 |  |
+| ✅ | WGCrewTest.RadioOperatorMaydayThenCaptainDownThenSilence | 48 |  |
+| ✅ | WGCrewTest.CrewAlertScopeAndDecay | 61 |  |
+| ✅ | WGCrewTest.CrewAlertRecruitsDistantDeckhandAndCleansUpDeparture | 60 |  |
 
 ## NpcVehicleCrew
 

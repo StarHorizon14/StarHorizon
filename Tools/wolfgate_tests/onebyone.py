@@ -1,8 +1,9 @@
 """Runs the _WG tests one method at a time and keeps a results file up to date.
 
-    python Tools/wolfgate_tests/onebyone.py [--list] [--md=NAME.md] [Module ...]
+    python Tools/wolfgate_tests/onebyone.py [--list] [--rerun-failed] [--md=NAME.md] [Module ...]
 
 Build Content.IntegrationTests (Debug) first. Run again to carry on: finished tests are kept in results/.
+--rerun-failed forgets the failed results of the picked modules, so they run again after a fix.
 """
 import json, os, re, subprocess, sys, time
 
@@ -132,6 +133,10 @@ def main():
     state = json.load(open(STATE, encoding='utf-8')) if os.path.exists(STATE) else {}
     # A test that could not be found is tried again.
     state = {t: r for t, r in state.items() if not r['error'].startswith('тест не найден')}
+    if '--rerun-failed' in sys.argv:
+        picked = {t for _, tests in mods for t in tests}
+        state = {t: r for t, r in state.items() if r['ok'] or t not in picked}
+        json.dump(state, open(STATE, 'w', encoding='utf-8'), ensure_ascii=False)
     write(mods, state)
     if '--list' in sys.argv:
         print({m: len(t) for m, t in mods}, sum(len(t) for _, t in mods))

@@ -138,7 +138,7 @@ public sealed partial class WGCrewTest
 
     /// <summary>Cargo must be reached and carried home before a collection order completes.</summary>
     [TestCase(WGCrewObjectiveKind.Salvage, "SheetSteel1")]
-    [TestCase(WGCrewObjectiveKind.Resupply, "Magazine45_ACPPistolFMJ")]
+    [TestCase(WGCrewObjectiveKind.Resupply, "NFMagazinePistol35" /* WOLFGATE(NpcCrew): SH pistol magazine */)]
     public async Task CrewCarriesSuppliesHome(WGCrewObjectiveKind kind, string prototype)
     {
         var deck = await CreateDeck(new Vector2(6, 0), 5, gravity: true);

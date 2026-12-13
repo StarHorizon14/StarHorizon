@@ -4,6 +4,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using Content.Shared._WG.Audio.InternetSound;
 using Content.Shared._WG.CCVar;
+using Content.Shared._WG.ShipPa;
 using Robust.Shared.Enums;
 using Robust.Shared.Map;
 using Robust.Shared.Player;
@@ -114,7 +115,7 @@ public sealed partial class InternetSoundSystem
         // Lead time lets nearby clients that already have the audio start together.
         comp.Path = path;
         comp.TrackId = track.Id;
-        comp.Start = _timing.CurTime + TimeSpan.FromSeconds(WGInternetSoundNoPa.StartLeadSeconds);
+        comp.Start = _timing.CurTime + TimeSpan.FromSeconds(ShipPaPlaybackPolicy.StartLeadSeconds);
         comp.Length = (float) track.Length.TotalSeconds;
         comp.Title = track.Title;
         Dirty(source, comp);

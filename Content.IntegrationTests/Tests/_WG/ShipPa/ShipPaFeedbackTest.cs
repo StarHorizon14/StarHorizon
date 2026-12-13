@@ -95,8 +95,11 @@ public sealed class ShipPaFeedbackTest : InteractionTest
                 await Task.Delay(10);
             }
 
+            // WG-PORT(Tests): StarHorizon's test server speaks Russian, so match the localized failure.
+            var expected = Server.ResolveDependency<Robust.Shared.Localization.ILocalizationManager>()
+                .GetString("wg-internet-sound-error-ytdlp-missing", ("detail", "wolfgate-test-missing-yt-dlp"));
             Assert.That(observer.CursorPopups, Has.Some.Matches<PopupCursorEvent>(popup =>
-                    popup.Type == PopupType.MediumCaution && popup.Message.Contains("yt-dlp wasn't found")),
+                    popup.Type == PopupType.MediumCaution && popup.Message.Contains(expected)),
                 "The requesting player should receive the delayed yt-dlp failure popup.");
 
             await Server.WaitAssertion(() =>

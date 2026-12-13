@@ -24,7 +24,7 @@
     shoes: ClothingShoesColorBlack
     ears: WGCrewHeadset
     belt: NFWeaponPistolMk58 # WG-PORT(IgnoredPrototypes): StarHorizon makes the vanilla one abstract; Frontier's replacement
-    pocket1: MagazinePistol35 # WOLFGATE(NpcCrew): Magazine45_ACPPistolFMJ in Wolfgate; the Mk58 takes .35 here
+    pocket1: NFMagazinePistol35 # WOLFGATE(NpcCrew): Magazine45_ACPPistolFMJ in Wolfgate; the Mk58 takes .35 here
 
 - type: wgCrewRole
   id: WGCrewBartender

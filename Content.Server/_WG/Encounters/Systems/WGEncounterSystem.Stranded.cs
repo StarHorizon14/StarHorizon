@@ -85,6 +85,14 @@ public sealed partial class WGEncounterSystem
         {
             if (TryComp<Content.Server.Power.Generator.SolidFuelGeneratorAdapterComponent>(uid, out var adapter))
                 fuels.Add(adapter.FuelMaterial);
+            // WOLFGATE(Encounters): so is what the generator refines its fuel from, which the engineer would feed it
+            if (TryComp<Content.Server._NF.Power.Generator.FuelGradeAdapterComponent>(uid, out var grade))
+            {
+                foreach (var conversion in grade.Conversions)
+                {
+                    fuels.Add(conversion.Input);
+                }
+            }
         }
 
         var spares = new List<EntityUid>();

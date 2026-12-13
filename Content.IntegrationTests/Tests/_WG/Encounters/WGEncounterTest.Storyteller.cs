@@ -48,7 +48,7 @@ public sealed partial class WGEncounterTest
   start: Manual
   ships:
   - key: fighter
-    vessel: WGDredger
+    vessel: WGDredgerPlant
     company: TSF
     deckhands: 0
     captain: false
@@ -95,7 +95,7 @@ public sealed partial class WGEncounterTest
   start: Manual
   ships:
   - key: rival
-    vessel: WGDredger
+    vessel: WGDredgerPlant
     company: PDV
 
 - type: wgEncounter
@@ -569,7 +569,7 @@ public sealed partial class WGEncounterTest
                     Is.True, "A Union crewman wears a Union headset.");
                 Assert.That(inventory.TryGetSlotEntity(uid, "id", out var card), Is.True, "And carries a card.");
                 var id = SEntMan.GetComponent<Content.Shared.Access.Components.IdCardComponent>(card!.Value);
-                Assert.That(SEntMan.GetComponent<MetaDataComponent>(card.Value).EntityPrototype?.ID, Does.StartWith("USSP"), "A Union service card.");
+                Assert.That(SEntMan.GetComponent<MetaDataComponent>(card.Value).EntityPrototype?.ID, Is.EqualTo("MercenaryIDCard"), "A service card: StarHorizon has no Union ones."); // WOLFGATE(Encounters)
                 Assert.That(id.FullName, Is.Not.Null.And.Not.Empty);
                 Assert.That(name, Does.EndWith(id.FullName!), "The card carries his name without the title.");
                 Assert.That(id.LocalizedJobTitle, Is.Not.Null.And.Not.Empty, "And his post.");
@@ -790,6 +790,7 @@ public sealed partial class WGEncounterTest
         WGCrewObjectiveKind First() => Orders()[0].Kind;
     }
 
+#if WG_PORT_CRATES // WG-PORT(Crates): the mixed lots are switched off
     /// <summary>
     /// A mixed lot crate packs one thing from each of its lists, whatever it rolls: nothing is left out for want of
     /// room, and two crates of a kind are seldom alike.
@@ -837,4 +838,5 @@ public sealed partial class WGEncounterTest
             });
         }
     }
+#endif
 }

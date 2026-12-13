@@ -72,14 +72,18 @@ public sealed partial class WGCrewTest
         var ship = await PoweredNavigationShip(new Vector2(800, 500));
         await Server.WaitAssertion(() =>
         {
+            // WOLFGATE(NpcCrew): the deck has no deed, like an encounter ship; the crew's own calls pass that check
             var shuttles = Server.System<ShuttleSystem>();
-            shuttles.SetInertiaDampening(ship.Grid, SEntMan.GetComponent<PhysicsComponent>(ship.Grid),
-                SEntMan.GetComponent<ShuttleComponent>(ship.Grid), SEntMan.GetComponent<TransformComponent>(ship.Grid),
-                InertiaDampeningMode.Off);
-            Assert.That(shuttles.NfGetInertiaDampeningMode(ship.Grid), Is.EqualTo(InertiaDampeningMode.Off));
+            var body = SEntMan.GetComponent<PhysicsComponent>(ship.Grid);
+            var shuttle = SEntMan.GetComponent<ShuttleComponent>(ship.Grid);
+            var xform = SEntMan.GetComponent<TransformComponent>(ship.Grid);
+            Assert.That(shuttles.SetInertiaDampening(ship.Grid, body, shuttle, xform, InertiaDampeningMode.Dampen, wgCrew: true), Is.True);
+            var dampened = shuttle.BodyModifier;
+            Assert.That(shuttles.SetInertiaDampening(ship.Grid, body, shuttle, xform, InertiaDampeningMode.Off, wgCrew: true), Is.True);
+            Assert.That(shuttle.BodyModifier, Is.LessThan(dampened));
 
             Server.System<WGPilotDutySystem>().ReleaseHelm(ship.Pilot);
-            Assert.That(shuttles.NfGetInertiaDampeningMode(ship.Grid), Is.EqualTo(InertiaDampeningMode.Dampen));
+            Assert.That(shuttle.BodyModifier, Is.EqualTo(dampened));
         });
     }
 }

@@ -713,7 +713,7 @@
 
 Отличия от Wolfgate:
 - В движке SH нет `ITransferManager`. Аудио идёт клиентам сетевыми событиями `InternetSoundChunkEvent` по 8 КБ (`InternetSoundChunkStream` на сервере, сборка в `InternetSoundSystem.OnChunk` на клиенте).
-- **Не работает проигрывание через громкую связь корабля.** ShipPa перенесён позже, а звук из интернета всё ещё обращается к заглушкам `WGInternetSoundNoPa` / `WGInternetSoundNoPaMesh`, поэтому запрос по ссылке с консоли корабля отклоняется «нет динамиков» (из-за этого падают 17 тестов ShipPa). Команда `playinternetsoundpa` и галочка в окне админа убраны.
+- Проигрывание через громкую связь корабля подключено к ShipPa (ссылка с консоли корабля, команда `playinternetsoundpa`, галочка в окне админа). Заглушки `WGInternetSoundNoPa` / `WGInternetSoundNoPaMesh` удалены.
 - Нет бумбоксов (модуль Boombox не перенесён); система источников звука осталась, но громкость берёт из `wg.internet_sound.volume`.
 - Из модуля Audio не перенесены лимиты звуков при крушениях, доплер и прочие аудиофиксы.
 - В SH нет боевой музыки, поэтому `WgCombatMusicPlaying` всегда false.

@@ -118,7 +118,7 @@ public sealed partial class WGCrewTest
             Assert.That(SEntMan.GetComponent<WieldableComponent>(rifle).Wielded, Is.True, "Precondition: the rifle is wielded.");
             Assert.That(slots.TryGetSlot(rifle, "gun_magazine", out var slot) && slot.Item is { }, Is.True);
             SEntMan.DeleteEntity(slot!.Item!.Value);
-            var spent = SEntMan.SpawnAtPosition("Magazine68x52mmCaselessEmpty", new EntityCoordinates(deck, new Vector2(2.5f)));
+            var spent = SEntMan.SpawnAtPosition("NFMagazineRifle20Empty" /* WOLFGATE(NpcCrew): SH rifle magazine */, new EntityCoordinates(deck, new Vector2(2.5f)));
             Assert.That(slots.TryInsert(rifle, slot, spent, null), Is.True);
             if (slots.TryEject(rifle, "gun_chamber", null, out var round))
                 SEntMan.DeleteEntity(round.Value);
@@ -158,7 +158,7 @@ public sealed partial class WGCrewTest
             Assert.That(SEntMan.GetComponent<WieldableComponent>(rifle).Wielded, Is.True, "Precondition: the rifle is wielded.");
             Assert.That(slots.TryGetSlot(rifle, "gun_magazine", out var slot) && slot.Item is { }, Is.True);
             SEntMan.DeleteEntity(slot!.Item!.Value);
-            var spent = SEntMan.SpawnAtPosition("Magazine68x52mmCaselessEmpty", new EntityCoordinates(deck, new Vector2(2.5f)));
+            var spent = SEntMan.SpawnAtPosition("NFMagazineRifle20Empty" /* WOLFGATE(NpcCrew): SH rifle magazine */, new EntityCoordinates(deck, new Vector2(2.5f)));
             Assert.That(slots.TryInsert(rifle, slot, spent, null), Is.True);
             if (slots.TryEject(rifle, "gun_chamber", null, out var round))
                 SEntMan.DeleteEntity(round.Value);

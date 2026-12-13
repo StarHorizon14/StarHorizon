@@ -2,6 +2,7 @@
 using Content.IntegrationTests.Tests._WG.EngineCompat;
 using System.Collections.Generic;
 using System.Linq;
+using Robust.Shared.Maths;
 using System.Numerics;
 using Content.Server._WG.Encounters.Components;
 using Content.Server._WG.Encounters.Systems;
@@ -78,7 +79,11 @@ public sealed partial class WGEncounterTest
             Assert.That(Server.System<WGEncounterSystem>().TrySpawn(prototype, new MapCoordinates(new Vector2(-45000, 45000), MapData.MapId), out encounter), Is.True);
             var comp = SEntMan.GetComponent<WGEncounterComponent>(encounter);
             ship = comp.Ships["lead"].Grid;
-            attacker = Server.System<SharedMapSystem>().CreateGridEntity(MapData.MapId).Owner;
+            var maps = Server.System<SharedMapSystem>();
+            var other = maps.CreateGridEntity(MapData.MapId);
+            // WOLFGATE(Encounters): a player put on a grid with no tile under him is moved off it at once here
+            maps.SetTile(other.Owner, other.Comp, Vector2i.Zero, new Tile(1));
+            attacker = other.Owner;
 
             var rewards = Server.System<WGEncounterRewardSystem>();
             rewards.RecordHit(ship, attacker);

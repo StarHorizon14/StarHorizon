@@ -2,6 +2,28 @@
 
 Ты берёшь вторую половину тестов порта Wolfgate. Первая машина в это время гоняет свою половину — её разделы не бери.
 
+## Задание 2 (2026-12-13): перепроверить исправленное и доделать остаток
+
+Твои падения разобраны и исправлены на первой машине. Подтяни изменения и прогони снова.
+
+1. Убери свою копию таблицы, она уже в репозитории (сами результаты лежат локально в `Tools/wolfgate_tests/results/` и не пропадут):
+   `git checkout -- WOLFGATE_PORT_TESTS_2.md`
+2. `git pull`. Если есть другие локальные изменения, не затирай их, а напиши пользователю.
+3. `dotnet build Content.IntegrationTests/Content.IntegrationTests.csproj -c Debug -p:WarningLevel=0`
+4. Запуск (ключ `--rerun-failed` заново прогонит только упавшие, потом пойдут незапущенные):
+
+```
+python -u Tools/wolfgate_tests/onebyone.py --rerun-failed --md=WOLFGATE_PORT_TESTS_2.md Encounters Modsuits ShipPa ShipPreview ShipRepair Shipyard TractorBeam Warheads
+```
+
+Что изменилось:
+- `ShipPa`: звук из интернета подключён к корабельным динамикам вместо заглушки (это была ошибка игры).
+- `Encounters`: часть тестов отключена через `#if WG_PORT_...` (нет контента), остальные подстроены под SH.
+- `Modsuits`: тест ночного видения подстроен под SH.
+- Ожидаемое падение одно: `ReactorIsFuelledChargedAndTrimmed`.
+
+Правила ниже остаются в силе. В конце пришли `WOLFGATE_PORT_TESTS_2.md` и причины падений.
+
 ## Как поделено
 
 Всего 659 тестов в `Content.IntegrationTests/Tests/_WG`, по одному запуску на тест.

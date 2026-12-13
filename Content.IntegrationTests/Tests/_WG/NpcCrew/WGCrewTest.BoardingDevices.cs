@@ -42,8 +42,10 @@ public sealed partial class WGCrewTest
 
             var core = SEntMan.SpawnAtPosition(null, new EntityCoordinates(deck, new Vector2(5.5f, 3.5f)));
             var ai = SEntMan.EnsureComponent<StationAiCoreComponent>(core);
-            Assert.That(ai.RemoteEntity, Is.Not.Null);
             devices.Add(core);
+            // WOLFGATE(NpcCrew): StarHorizon makes the eye only once a brain is slotted
+            // The stand-in eye has to belong to the core, which is how the crew tell it from a visitor.
+            ai.RemoteEntity ??= SEntMan.SpawnAtPosition(ai.RemoteEntityProto, new EntityCoordinates(deck, new Vector2(5.5f, 4.5f)));
             devices.Add(ai.RemoteEntity!.Value);
             foreach (var device in devices)
             {

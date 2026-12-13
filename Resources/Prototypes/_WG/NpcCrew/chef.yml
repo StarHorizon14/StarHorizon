@@ -10,7 +10,7 @@
     shoes: ClothingShoesChef
     ears: WGCrewHeadset
     pocket1: NFWeaponPistolMk58 # WG-PORT(IgnoredPrototypes): StarHorizon makes the vanilla one abstract; Frontier's replacement
-    pocket2: MagazinePistol35 # WOLFGATE(NpcCrew): Magazine45_ACPPistolFMJ in Wolfgate; the Mk58 takes .35 here
+    pocket2: NFMagazinePistol35 # WOLFGATE(NpcCrew): Magazine45_ACPPistolFMJ in Wolfgate; the Mk58 takes .35 here
 
 - type: entity
   parent: WGMobCrewBase

@@ -2,6 +2,7 @@ using System.IO;
 using System.Linq;
 using System.Numerics;
 using Content.Client.Audio;
+using Content.Client._WG.ShipPa;
 using Content.Shared._WG.Audio.InternetSound;
 using Content.Shared._WG.CCVar;
 using Content.Shared.CCVar;
@@ -30,8 +31,7 @@ public sealed partial class InternetSoundSystem : EntitySystem
     [Dependency] private IConfigurationManager _cfg = default!;
     [Dependency] private IClientConsoleHost _console = default!;
     [Dependency] private IResourceCache _resourceCache = default!;
-    // StarHorizon: ShipPa is not ported; nothing plays over a PA, so there is nothing for it to release.
-    private readonly WGInternetSoundNoPaMesh _pa = new();
+    [Dependency] private ShipPaMeshSystem _pa = default!;
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private ContentAudioSystem _contentAudio = default!;
     [Dependency] private SharedAudioSystem _audio = default!;
@@ -110,6 +110,8 @@ public sealed partial class InternetSoundSystem : EntitySystem
 
         // The engine starts new music on its own audio frame; run after it so we can re-pause in the same frame.
         UpdatesAfter.Add(typeof(AudioSystem));
+
+        UpdatesBefore.Add(typeof(ShipPaMeshSystem));
 
         SubscribeNetworkEvent<InternetSoundChunkEvent>(OnChunk);
         SubscribeNetworkEvent<InternetSoundPlayingEvent>(OnPlaying);

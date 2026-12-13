@@ -5,12 +5,14 @@ using System.Threading;
 using System.Threading.Tasks;
 using Content.Server.Administration.Logs;
 using Content.Server.Administration.Managers;
+using Content.Server._WG.ShipPa;
 using Content.Shared._WG.Audio.InternetSound;
 using Content.Shared._WG.CCVar;
 using Content.Shared.Administration;
 using Content.Shared.Database;
 using Content.Shared.GameTicking;
 using Content.Shared.Popups;
+using Content.Shared._WG.ShipPa;
 using Robust.Shared.Enums;
 using Robust.Server.Player;
 using Robust.Shared.Asynchronous;
@@ -44,9 +46,8 @@ public sealed partial class InternetSoundSystem : EntitySystem
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private IResourceManager _resourceManager = default!;
     [Dependency] private SharedAudioSystem _audio = default!;
-    // StarHorizon: ShipPa (ship PA speakers) is not ported; this stand-in has no speakers, so PA plays are refused.
-    private readonly WGInternetSoundNoPa _shipPa = new();
-    private readonly WGInternetSoundNoPa _playlist = new();
+    [Dependency] private ShipPaSystem _shipPa = default!;
+    [Dependency] private ShipPaPlaylistSystem _playlist = default!;
 
     private const int MaxTitleLength = 200;
 
@@ -140,6 +141,7 @@ public sealed partial class InternetSoundSystem : EntitySystem
 
         SubscribeNetworkEvent<InternetSoundStateRequestEvent>(OnStateRequest);
         SubscribeNetworkEvent<InternetSoundReadyEvent>(OnClientReady);
+        SubscribeLocalEvent<ShipPaTrackFinishedEvent>(OnTrackFinished);
         SubscribeLocalEvent<RoundRestartCleanupEvent>(_ => Stop(null));
         _players.PlayerStatusChanged += OnPlayerStatusChanged;
     }
@@ -766,5 +768,13 @@ public sealed partial class InternetSoundSystem : EntitySystem
         }
 
         return payload.ToArray();
+    }
+
+    private void OnTrackFinished(ref ShipPaTrackFinishedEvent ev)
+    {
+        if (ev.Key != TrackKey || !_byGrid.TryGetValue(ev.Grid, out var id) || !_tracks.TryGetValue(id, out var track))
+            return;
+
+        Finish(track);
     }
 }

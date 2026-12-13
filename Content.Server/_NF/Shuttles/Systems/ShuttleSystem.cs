@@ -38,7 +38,7 @@ public sealed partial class ShuttleSystem
         SubscribeLocalEvent<ShuttleConsoleComponent, SetMaxShuttleSpeedRequest>(OnSetMaxShuttleSpeed);
     }
 
-    public bool SetInertiaDampening(EntityUid uid, PhysicsComponent physicsComponent, ShuttleComponent shuttleComponent, TransformComponent transform, InertiaDampeningMode mode) // WOLFGATE(NpcCrew): public, so crew pilots can set the dampening
+    public bool SetInertiaDampening(EntityUid uid, PhysicsComponent physicsComponent, ShuttleComponent shuttleComponent, TransformComponent transform, InertiaDampeningMode mode, bool wgCrew = false) // WOLFGATE(NpcCrew): public, so crew pilots can set the dampening
     {
         if (!transform.GridUid.HasValue)
         {
@@ -55,7 +55,8 @@ public sealed partial class ShuttleSystem
             return false;
         }
 
-        if (!EntityManager.HasComponent<ShuttleDeedComponent>(transform.GridUid) ||
+        // WOLFGATE(NpcCrew): encounter ships have no deed, and their NPC pilots must still be able to brake them
+        if (!wgCrew && !EntityManager.HasComponent<ShuttleDeedComponent>(transform.GridUid) ||
             EntityManager.HasComponent<StationDampeningComponent>(_station.GetOwningStation(transform.GridUid)))
         {
             return false;

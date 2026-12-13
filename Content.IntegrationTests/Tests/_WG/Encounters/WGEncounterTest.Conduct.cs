@@ -158,6 +158,11 @@ public sealed partial class WGEncounterTest
             Server.System<SharedTransformSystem>().SetCoordinates(SPlayer, coordinates);
             own = SEntMan.SpawnEntity("NFWeaponPistolViper", coordinates);
 
+            // WOLFGATE(Encounters): the stand-in hull has nothing lying loose, so something of the ship's is put aboard
+            SEntMan.SpawnEntity("SheetSteel1", coordinates);
+            Server.System<Content.Server._WG.NpcCrew.Systems.WGCrewConductSystem>().MarkProperty(ship.Grid, ship.Group);
+            SEntMan.RemoveComponent<Content.Server._WG.NpcCrew.Components.WGCrewPropertyComponent>(own);
+
             var containers = Server.System<SharedContainerSystem>();
             var hands = Server.System<SharedHandsSystem>();
             var query = SEntMan.EntityQueryEnumerator<WGCrewPropertyComponent>();

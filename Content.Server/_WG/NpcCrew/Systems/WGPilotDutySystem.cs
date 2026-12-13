@@ -456,7 +456,7 @@ public sealed partial class WGPilotDutySystem : EntitySystem
             && TryComp<ShuttleComponent>(grid, out var shuttle) && TryComp<PhysicsComponent>(grid, out var body))
         {
             _shuttle.SetInertiaDampening(grid, body, shuttle, Transform(grid),
-                duty.Docked ? InertiaDampeningMode.Anchor : InertiaDampeningMode.Dampen);
+                duty.Docked ? InertiaDampeningMode.Anchor : InertiaDampeningMode.Dampen, wgCrew: true);
         }
         var ev = new WGHelmReleasedEvent(mob);
         RaiseLocalEvent(mob, ref ev, true);

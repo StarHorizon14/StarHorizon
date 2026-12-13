@@ -26,6 +26,10 @@ public sealed partial class WGCrewTest
 {
     [TestPrototypes]
     private const string FireAndRepairPrototypes = @"
+# WOLFGATE(NpcCrew): the tag belongs to the unported AdsIncursion module
+- type: Tag
+  id: ADSRepairTool
+
 - type: entity
   parent: NFWeaponPistolMk58
   id: WGTestCrewCannon
@@ -119,7 +123,7 @@ public sealed partial class WGCrewTest
                 "Hitscan damage uses the cannon itself as its origin and must also protect allies.");
             SEntMan.GetComponent<FireControllableComponent>(cannon).NextFire = TimeSpan.Zero;
             Assert.That(Server.System<FireControlSystem>().AttemptFire(cannon, cannon,
-                new EntityCoordinates(friendly, new Vector2(3.5f))), Is.True); // WG-PORT(Tests): StarHorizon's AttemptFire has no noServer
+                new EntityCoordinates(friendly, new Vector2(3.5f)), noServer: true), Is.True);
             Assert.That(protection.Protected(cannon, ally), Is.False, "A manual fire-control command is not an NPC shot.");
             Server.System<MobStateSystem>().ChangeMobState(crew, MobState.Dead);
             Server.System<DamageableSystem>().TryChangeDamage(wall, damage, ignoreResistances: true, origin: crew, tool: round);

@@ -107,8 +107,7 @@ public sealed partial class WGCrewFriendlyFireSystem : EntitySystem
         }
         // Hitscan names its gun as the origin; the wielder is the one who shot.
         var shooter = _crew.Wielder(origin);
-        // StarHorizon: BeforeDamageChangedEvent names no tool here; a crew round is already stopped in OnCollision.
-        if (Protected(origin, ent.Owner)
+        if (args.Tool is { } tool && ProtectedShot(tool, ent.Owner) || Protected(origin, ent.Owner)
             || shooter != origin && Protected(shooter, ent.Owner))
         {
             args.Cancelled = true;

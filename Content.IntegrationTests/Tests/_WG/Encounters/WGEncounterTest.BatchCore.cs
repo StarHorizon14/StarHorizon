@@ -59,7 +59,7 @@ public sealed partial class WGEncounterTest
   start: Manual
   ships:
   - key: dry
-    vessel: WGDredger
+    vessel: WGDredgerPlant
     side: stranded
     stranded: Fuel
     objectives:

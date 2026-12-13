@@ -121,7 +121,8 @@ public sealed partial class WGCrewTest : InteractionTest
         await Server.WaitAssertion(() =>
         {
             Assert.That(SEntMan.HasComponent<WGCrewComponent>(crew), "The crew component should be on the mob.");
-            Assert.That(SEntMan.GetComponent<MetaDataComponent>(crew).EntityName, Does.StartWith("Deckhand "),
+            Assert.That(SEntMan.GetComponent<MetaDataComponent>(crew).EntityName, // WOLFGATE(NpcCrew): tests run in the server locale, which is not English
+                Does.StartWith(Server.ResolveDependency<Robust.Shared.Localization.ILocalizationManager>().GetString("wg-crew-role-deckhand") + " "),
                 "The role title should go in front of the name.");
             Assert.That(Holstered(crew), "A deckhand should spawn with a sidearm in a pocket.");
             Assert.That(hands.TryGetActiveItem(crew, out _), Is.False, "Hands should be empty off duty.");

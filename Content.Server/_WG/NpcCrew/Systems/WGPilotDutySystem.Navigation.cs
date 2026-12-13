@@ -278,7 +278,7 @@ public sealed partial class WGPilotDutySystem
         {
             // The dock's soft weld alone lets a pair wander; brake it and anchor our hull until the orders move on.
             args.Input = new ShuttleInput(Vector2.Zero, 0f, 1f);
-            _shuttle.SetInertiaDampening(grid, body, shuttle, Transform(grid), InertiaDampeningMode.Anchor);
+            _shuttle.SetInertiaDampening(grid, body, shuttle, Transform(grid), InertiaDampeningMode.Anchor, wgCrew: true);
             steerer.Status = ShipSteeringStatus.InRange;
             return;
         }

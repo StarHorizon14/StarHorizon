@@ -38,7 +38,7 @@ public sealed partial class WGEncounterTest
   lifetime: Persistent
   ships:
   - key: hub
-    vessel: WGDredger
+    vessel: WGDredgerPlant
 
 - type: wgEncounter
   id: WGTestFuelTransient

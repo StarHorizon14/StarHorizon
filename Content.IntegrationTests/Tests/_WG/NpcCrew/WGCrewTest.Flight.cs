@@ -66,6 +66,7 @@ public sealed partial class WGCrewTest
         });
     }
 
+#if WG_PORT_MAPS // WG-PORT(Maps): Wolfgate maps are not ported
     /// <summary>The actual Dredger hull can physically mate with the actual Drillsite without FTL.</summary>
     [Test]
     public async Task DredgerDocksAtDrillsite()
@@ -121,6 +122,7 @@ public sealed partial class WGCrewTest
             && SEntMan.GetComponent<WGPilotDutyComponent>(pilot).Orders == WGPilotOrder.GoTo, 6000,
             () => $"Docked ship did not release and resume travel: {DescribePilot(pilot, helm)}");
     }
+#endif
 
     [TestPrototypes]
     private const string FlightPrototypes = @"

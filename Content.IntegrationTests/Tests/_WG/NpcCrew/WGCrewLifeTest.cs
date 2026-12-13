@@ -72,15 +72,17 @@ public sealed partial class WGCrewLifeTest
             var security = entMan.System<WGCrewSecuritySystem>();
             var deckhand = Crewman(entMan, scene, "WGCrewDeckhand");
             var mouse = entMan.SpawnEntity("MobMouse", scene.Origin.Offset(new System.Numerics.Vector2(2, 0)));
-            var borer = entMan.SpawnEntity("MobCorticalBorer", scene.Origin.Offset(new System.Numerics.Vector2(-2, 0)));
             var human = entMan.SpawnEntity("MobHuman", scene.Origin.Offset(new System.Numerics.Vector2(0, 2)));
 
             Assert.That(security.IsFauna(deckhand, mouse), Is.True, "A mouse is fauna, not a boarder.");
             Assert.That(security.IsFauna(deckhand, human), Is.False, "A person is never fauna.");
+#if WG_PORT_CORTICALBORER // WG-PORT(CorticalBorer): no borers in StarHorizon
+            var borer = entMan.SpawnEntity("MobCorticalBorer", scene.Origin.Offset(new System.Numerics.Vector2(-2, 0)));
             Assert.That(security.IsFauna(deckhand, borer), Is.False, "A borer is never fauna.");
             Assert.That(security.IsAuthorized(deckhand, borer), Is.False, "A borer is never welcome aboard.");
             Assert.That(security.BoardingResponse(deckhand, borer, entMan.EnsureComponent<WGCrewSecurityComponent>(deckhand)),
                 Is.EqualTo(WGCrewSecurityResponse.Hostile), "A borer is answered as hostile whatever the rule.");
+#endif
         });
 
         await scene.Pair.CleanReturnAsync();
@@ -245,6 +247,7 @@ public sealed partial class WGCrewLifeTest
     }
 #endif
 
+#if WG_PORT_ADMINVESSELS // WG-PORT(AdminVessels): no holodoor in StarHorizon
     [Test]
     public async Task HolodoorsCloseBehindYou()
     {
@@ -268,6 +271,7 @@ public sealed partial class WGCrewLifeTest
 
         await scene.Pair.CleanReturnAsync();
     }
+#endif
 
 #if WG_PORT_WOLFMED // WG-PORT(Wolfmed): Rejected: needs the Wolfmed medic system or WG door interlocks.
     [Test]

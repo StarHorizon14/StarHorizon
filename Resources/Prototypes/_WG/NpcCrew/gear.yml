@@ -14,12 +14,12 @@
     suitstorage: OxygenTankFilled
     belt: ClothingBeltSalvageWebbing
     pocket1: NFWeaponPistolMk58 # WG-PORT(IgnoredPrototypes): StarHorizon makes the vanilla one abstract; Frontier's replacement
-    pocket2: MagazinePistol35 # WOLFGATE(NpcCrew): Magazine45_ACPPistolFMJ
+    pocket2: NFMagazinePistol35 # WOLFGATE(NpcCrew): Magazine45_ACPPistolFMJ
   storage:
     belt:
-    - MagazinePistol35 # WOLFGATE(NpcCrew): Magazine45_ACPPistolFMJ
-    - MagazinePistol35 # WOLFGATE(NpcCrew): Magazine45_ACPPistolFMJ
-    - MagazinePistol35 # WOLFGATE(NpcCrew): Magazine45_ACPPistolFMJ
+    - NFMagazinePistol35 # WOLFGATE(NpcCrew): Magazine45_ACPPistolFMJ
+    - NFMagazinePistol35 # WOLFGATE(NpcCrew): Magazine45_ACPPistolFMJ
+    - NFMagazinePistol35 # WOLFGATE(NpcCrew): Magazine45_ACPPistolFMJ
 
 - type: startingGear
   id: WGCrewJanitorGear
@@ -29,7 +29,7 @@
     ears: WGCrewHeadset
     gloves: ClothingHandsGlovesJanitor
     belt: NFWeaponPistolMk58 # WG-PORT(IgnoredPrototypes): StarHorizon makes the vanilla one abstract; Frontier's replacement
-    pocket1: MagazinePistol35 # WOLFGATE(NpcCrew): Magazine45_ACPPistolFMJ
+    pocket1: NFMagazinePistol35 # WOLFGATE(NpcCrew): Magazine45_ACPPistolFMJ
 
 - type: startingGear
   id: WGCrewMarineGear
@@ -51,8 +51,8 @@
     - NFMagazineRifle20 # WOLFGATE(NpcCrew): Magazine68x52mmCaseless
     - NFMagazineRifle20 # WOLFGATE(NpcCrew): Magazine68x52mmCaseless
     - NFMagazineRifle20 # WOLFGATE(NpcCrew): Magazine68x52mmCaseless
-    - MagazinePistol35 # WOLFGATE(NpcCrew): Magazine45_ACPPistolFMJ
-    - MagazinePistol35 # WOLFGATE(NpcCrew): Magazine45_ACPPistolFMJ
+    - NFMagazinePistol35 # WOLFGATE(NpcCrew): Magazine45_ACPPistolFMJ
+    - NFMagazinePistol35 # WOLFGATE(NpcCrew): Magazine45_ACPPistolFMJ
 
 - type: startingGear
   id: WGCrewOfficerGear
@@ -66,12 +66,12 @@
     suitstorage: OxygenTankFilled
     belt: ClothingBeltSalvageWebbing
     pocket1: NFWeaponPistolMk58 # WG-PORT(IgnoredPrototypes): StarHorizon makes the vanilla one abstract; Frontier's replacement
-    pocket2: MagazinePistol35 # WOLFGATE(NpcCrew): Magazine45_ACPPistolFMJ
+    pocket2: NFMagazinePistol35 # WOLFGATE(NpcCrew): Magazine45_ACPPistolFMJ
   storage:
     belt:
-    - MagazinePistol35 # WOLFGATE(NpcCrew): Magazine45_ACPPistolFMJ
-    - MagazinePistol35 # WOLFGATE(NpcCrew): Magazine45_ACPPistolFMJ
-    - MagazinePistol35 # WOLFGATE(NpcCrew): Magazine45_ACPPistolFMJ
+    - NFMagazinePistol35 # WOLFGATE(NpcCrew): Magazine45_ACPPistolFMJ
+    - NFMagazinePistol35 # WOLFGATE(NpcCrew): Magazine45_ACPPistolFMJ
+    - NFMagazinePistol35 # WOLFGATE(NpcCrew): Magazine45_ACPPistolFMJ
 
 # Put on crew posted where their ship has no air, over whatever their loadout wore in these slots.
 - type: startingGear

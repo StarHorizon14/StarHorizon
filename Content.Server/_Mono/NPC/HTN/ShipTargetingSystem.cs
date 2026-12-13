@@ -169,7 +169,10 @@ public sealed partial class ShipTargetingSystem : EntitySystem
                 continue;
             // WOLFGATE END
 
-            _cannon.AttemptFire(uid, user ?? uid, _transform.ToCoordinates(targetMapPos)); // WOLFGATE(NpcCrew): attribute crew bursts without changing the muzzle. StarHorizon: no noServer flag here
+            // WOLFGATE(NpcCrew): attribute crew bursts without changing the muzzle. A crew needs no gunnery server, as in
+            // Wolfgate; StarHorizon's own NPC ships keep needing one.
+            _cannon.AttemptFire(uid, user ?? uid, _transform.ToCoordinates(targetMapPos),
+                noServer: HasComp<Content.Server._WG.NpcCrew.Components.WGCrewComponent>(user));
         }
     }
 

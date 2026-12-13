@@ -67,6 +67,7 @@ public sealed partial class WGEncounterTest
       holdTime: 100000
 ";
 
+#if WG_PORT_MAPS // WG-PORT(Maps): the abductors' hull, with its cell, is not ported
     /// <summary>Every hull an abductor can fly has a cell chair with a door to bolt.</summary>
     [Test]
     public async Task AbductorHullsHaveACell()
@@ -97,6 +98,7 @@ public sealed partial class WGEncounterTest
             Assert.That(checkedHulls, Is.GreaterThan(0));
         });
     }
+#endif
 
     /// <summary>A scene: a real abductor with a free tile for the test player on its own deck.</summary>
     private async Task<(EntityUid Encounter, WGEncounterShipState Ship, WGAbductState Abduct, EntityUid Cell)> StartAbductor(Vector2 at,
@@ -124,6 +126,7 @@ public sealed partial class WGEncounterTest
         return (encounter, ship, ship.Abduct!, cell);
     }
 
+#if WG_PORT_MAPS // WG-PORT(Maps): the abductors' hull, with its cell, is not ported
     /// <summary>Crew stun, cuff and drag a mob to the chair across the hull, door included, and it stays alive.</summary>
     [Test]
     public async Task GrabbersStunCuffAndStrapSomeoneIn()
@@ -192,7 +195,9 @@ public sealed partial class WGEncounterTest
             Assert.That(SEntMan.GetComponent<Content.Shared.Damage.DamageableComponent>(captive).TotalDamage.Float(), Is.LessThan(1f), "Taken unhurt.");
         });
     }
+#endif
 
+#if WG_PORT_MAPS // WG-PORT(Maps): the abductors' hull, with its cell, is not ported
     /// <summary>
     /// A ransom paid over the hail leaves the prisoner free aboard, the crew standing down and the doors unlocked, and
     /// the ship waits till they are off it. The scanner shows a hostage until then.
@@ -263,7 +268,9 @@ public sealed partial class WGEncounterTest
             }
         });
     }
+#endif
 
+#if WG_PORT_MAPS // WG-PORT(Maps): the abductors' hull, with its cell, is not ported
     /// <summary>A crew flagged to spare crewed ships holds fire on a ship with a player aboard, and on one docked to it.</summary>
     [Test]
     public async Task CrewSparingCrewedShipsHoldsFireOnThem()
@@ -302,7 +309,9 @@ public sealed partial class WGEncounterTest
             Server.System<SharedTransformSystem>().SetCoordinates(SPlayer, new EntityCoordinates(MapData.MapUid, Vector2.Zero));
         });
     }
+#endif
 
+#if WG_PORT_MAPS // WG-PORT(Maps): the abductors' hull, with its cell, is not ported
     /// <summary>A baton all but flat is full and switched on again after a swing in an abductor's hands.</summary>
     [Test]
     public async Task AbductorBatonsNeverRunFlat()
@@ -331,7 +340,9 @@ public sealed partial class WGEncounterTest
             Assert.That(toggle.IsActivated(baton), Is.True);
         });
     }
+#endif
 
+#if WG_PORT_MAPS // WG-PORT(Maps): the abductors' hull, with its cell, is not ported
     /// <summary>An admin's board order drops what the abductor was flying, and its crew fly to the ship and dock with it.</summary>
     [Test]
     public async Task AdminBoardOrderFliesAnAbductorToTheShip()
@@ -393,7 +404,9 @@ public sealed partial class WGEncounterTest
             Assert.That(SEntMan.GetComponent<MobStateComponent>(body).CurrentState, Is.EqualTo(Content.Shared.Mobs.MobState.Alive));
         });
     }
+#endif
 
+#if WG_PORT_MAPS // WG-PORT(Maps): the abductors' hull, with its cell, is not ported
     /// <summary>The prisoner buys their way out from the chair, and goes home uncuffed with the money gone.</summary>
     [Test]
     public async Task PaidRansomSendsThePrisonerHome()
@@ -447,7 +460,9 @@ public sealed partial class WGEncounterTest
             Server.System<SharedTransformSystem>().SetCoordinates(SPlayer, new EntityCoordinates(MapData.MapUid, Vector2.Zero));
         });
     }
+#endif
 
+#if WG_PORT_MAPS // WG-PORT(Maps): the abductors' hull, with its cell, is not ported
     /// <summary>
     /// From hands on someone to the ransom: the prisoner in the chair raises the warrant and bolts the door behind the
     /// crew, and with nobody paying they are sent home cuffs off when the ship's patience runs out.
@@ -553,7 +568,9 @@ public sealed partial class WGEncounterTest
             Server.System<SharedTransformSystem>().SetCoordinates(SPlayer, new EntityCoordinates(MapData.MapUid, Vector2.Zero));
         });
     }
+#endif
 
+#if WG_PORT_MAPS // WG-PORT(Maps): the abductors' hull, with its cell, is not ported
     /// <summary>With the crew dead the door stands open for a rescue, and the prisoner isn't deleted with the hull.</summary>
     [Test]
     public async Task DeadCrewLeaveTheCellDoorOpen()
@@ -591,6 +608,7 @@ public sealed partial class WGEncounterTest
             Server.System<SharedTransformSystem>().SetCoordinates(SPlayer, new EntityCoordinates(MapData.MapUid, Vector2.Zero));
         });
     }
+#endif
 
     private EntityCoordinates Transform(EntityUid parent, Vector2 offset)
     {

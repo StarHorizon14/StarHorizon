@@ -25,8 +25,7 @@
                     StyleClasses="ButtonSquare"
                     MinWidth="70" />
         </BoxContainer>
-        <!-- StarHorizon: playing over a ship's PA needs ShipPa, which is not ported. -->
-        <BoxContainer Orientation="Horizontal" Margin="0 4 0 0" Visible="False">
+        <BoxContainer Orientation="Horizontal" Margin="0 4 0 0">
             <CheckBox Name="PaCheck"
                       Text="{Loc 'wg-internet-sound-admin-pa'}"
                       Margin="0 0 4 0" />
@@ -35,7 +34,6 @@
                       HorizontalExpand="True" />
         </BoxContainer>
         <Label Name="PaHintLabel"
-               Visible="False"
                Text="{Loc 'wg-internet-sound-admin-pa-hint'}"
                StyleClasses="LabelSubText"
                Margin="0 2 0 0" />

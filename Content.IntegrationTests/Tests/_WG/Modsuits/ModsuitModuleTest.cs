@@ -896,14 +896,15 @@ public sealed class ModsuitModuleTest
                 entMan.GetComponent<MetaDataComponent>(m).EntityPrototype?.ID == "ModsuitModuleBuiltinNightVision");
             modSuit.ToggleAllParts((suit, comp), wearer);
         });
-        await server.WaitRunTicks(150);
+        // WG-PORT(Tests): the client keeps pace, or it falls behind and asks this engine for a full state.
+        await pair.RunTicksSync(150);
 
         await server.WaitAssertion(() =>
         {
             var comp = entMan.GetComponent<ModSuitComponent>(suit);
             Assert.That(modSuit.TryStartActivation((suit, comp), wearer), Is.True);
         });
-        await server.WaitRunTicks(360);
+        await pair.RunTicksSync(360);
 
         await server.WaitAssertion(() =>
         {
@@ -913,7 +914,9 @@ public sealed class ModsuitModuleTest
         });
         await pair.RunTicksSync(20);
 
-        bool Overlay() => client.ResolveDependency<IOverlayManager>().HasOverlay<Content.Client._Horizon.NightVision.NightVisionOverlay>();
+        // WG-PORT(Tests): every StarHorizon humanoid has NightVision, so the overlay stays and the flag turns it on.
+        bool Overlay() => client.ResolveDependency<IOverlayManager>().HasOverlay<Content.Client._Horizon.NightVision.NightVisionOverlay>()
+            && client.EntMan.GetComponent<Content.Shared._Horizon.NightVision.NightVisionComponent>(client.Session!.AttachedEntity!.Value).IsNightVision;
         await client.WaitAssertion(() => Assert.That(Overlay(), Is.True, "The night vision module gave no overlay."));
 
         await server.WaitAssertion(() =>

@@ -333,7 +333,7 @@ public sealed partial class WGEncounterTest
 
             var system = Server.System<WGEncounterSystem>();
             var detail = system.StateDetail(scene.Encounter, SEntMan.GetComponent<WGEncounterComponent>(scene.Encounter), "Active", true);
-            Assert.That(detail, Does.StartWith("Active").And.Contain(system.ExtortStatus(scene.Ship)!).And.Contain("pool"),
+            Assert.That(detail, Does.StartWith("Active").And.Contain(system.ExtortStatus(scene.Ship)!).And.Contain("пул"), // WOLFGATE(Encounters): tests run in ru-RU
                 "The admin's line says what it is doing and what its warrant pays.");
         });
 
@@ -721,6 +721,9 @@ public sealed partial class WGEncounterTest
     [Test]
     public async Task TollGoesOnAWarrantWithNoBoard()
     {
+        // WOLFGATE(Encounters): having no board is the point here, and it is worth a warning
+        var failureLevel = Pair.ServerLogHandler.FailureLevel;
+        Pair.ServerLogHandler.FailureLevel = Robust.Shared.Log.LogLevel.Error;
         var scene = await StartExtortion("WGTestExtorter", new Vector2(46000, -58000), true, board: false);
         await Server.WaitAssertion(() =>
         {
@@ -734,6 +737,7 @@ public sealed partial class WGEncounterTest
             Assert.That(bounties.Pool(scene.Encounter), Is.EqualTo(ExtortBase + ExtortToll), "The toll is not lost for want of a board.");
         });
         await EndExtortion(scene);
+        Pair.ServerLogHandler.FailureLevel = failureLevel;
     }
 
     /// <summary>

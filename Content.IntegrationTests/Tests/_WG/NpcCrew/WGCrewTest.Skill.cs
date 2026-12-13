@@ -60,7 +60,8 @@ public sealed partial class WGCrewTest
                 SEntMan.GetComponent<WGCrewComponent>(hand).Skill = skill;
                 var before = SEntMan.GetComponent<Content.Shared.Damage.DamageableComponent>(hand).TotalDamage;
                 var blow = new Content.Shared.Damage.DamageSpecifier { DamageDict = { ["Blunt"] = 10 } };
-                damageable.TryChangeDamage(hand, blow, ignoreResistances: true);
+                // WOLFGATE(NpcCrew): without wounds the skill scales in DamageModifyEvent, which ignoreResistances skips
+                damageable.TryChangeDamage(hand, blow);
                 return SEntMan.GetComponent<Content.Shared.Damage.DamageableComponent>(hand).TotalDamage - before;
             }
 
