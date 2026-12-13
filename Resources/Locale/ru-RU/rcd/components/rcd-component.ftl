@@ -24,6 +24,7 @@ rcd-component-must-build-on-subfloor-message = Вы можете построи�
 rcd-component-cannot-build-on-subfloor-message = Вы не можете построить это на открытом черновом полу!
 rcd-component-cannot-build-on-occupied-tile-message = Здесь нельзя строить, место уже занято!
 rcd-component-cannot-build-identical-tile = Эта плитка уже существует там!
+rcd-component-cannot-build-identical-entity = Это уже здесь есть!
 
 ### Category names
 

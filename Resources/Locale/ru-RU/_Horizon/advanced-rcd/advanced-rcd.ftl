@@ -43,3 +43,4 @@ advanced-rcd-selected = Выбрано: {$name}
 advanced-rcd-cannot-afford = [Недостаточно материалов]
 advanced-rcd-board-installed = Плата рецептов установлена!
 advanced-rcd-board-already-installed = Эти рецепты уже установлены!
+advanced-rcd-board-no-cost = Эту плату нельзя установить: не удаётся рассчитать её стоимость.

@@ -7,6 +7,8 @@ reagent-effect-condition-guidebook-total-damage =
                  }
     }
 
+
+
 reagent-effect-condition-guidebook-total-hunger =
     { $max ->
         [2147483648] the target has at least {NATURALFIXED($min, 2)} total hunger

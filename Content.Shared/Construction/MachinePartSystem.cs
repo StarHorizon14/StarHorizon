@@ -87,11 +87,11 @@ namespace Content.Shared.Construction
         }
         // End Frontier
 
-        public Dictionary<string, int> GetMachineBoardMaterialCost(Entity<MachineBoardComponent> entity, int coefficient = 1)
+        public bool TryGetMachineBoardMaterialCost(Entity<MachineBoardComponent> entity, out Dictionary<string, int> materials, int coefficient = 1)
         {
             var (_, comp) = entity;
 
-            var materials = new Dictionary<string, int>();
+            materials = new Dictionary<string, int>();
 
             foreach (var (stackId, amount) in comp.StackRequirements)
             {
@@ -117,6 +117,11 @@ namespace Content.Shared.Construction
                         materials.TryAdd(mat, 0);
                         materials[mat] += matAmount * amount * coefficient;
                     }
+                }
+                else
+                {
+                    // The item has no material cost, so we cannot get the full cost.
+                    return false;
                 }
             }
 
@@ -147,6 +152,11 @@ namespace Content.Shared.Construction
                         materials[mat] += matAmount * amount * coefficient;
                     }
                 }
+                else
+                {
+                    // The item has no material cost, so we cannot get the full cost.
+                    return false;
+                }
             }
 
             // Frontier: handle machine part requirements
@@ -176,10 +186,16 @@ namespace Content.Shared.Construction
                         materials[mat] += matAmount * amount * coefficient;
                     }
                 }
+                else
+                {
+                    // Upstream #42445: the part has no material cost, so we cannot get the full cost.
+                    return false;
+                }
             }
             // End Frontier
 
-            return materials;
+            // We were able to construct all elements of the recipe.
+            return true;
         }
     }
 }

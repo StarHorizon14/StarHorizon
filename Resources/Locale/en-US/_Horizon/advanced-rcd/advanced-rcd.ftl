@@ -43,3 +43,4 @@ advanced-rcd-selected = Selected: {$name}
 advanced-rcd-cannot-afford = [Insufficient materials]
 advanced-rcd-board-installed = Recipe board installed!
 advanced-rcd-board-already-installed = These recipes are already installed!
+advanced-rcd-board-no-cost = This board cannot be installed: its cost cannot be calculated.

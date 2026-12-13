@@ -209,7 +209,13 @@ public abstract class SharedAdvancedRCDSystem : EntitySystem
         }
 
         // Calculate material cost from board requirements using MachinePartSystem
-        var materialCost = _machinePart.GetMachineBoardMaterialCost((args.Used, board));
+        // Upstream #42445: refuse boards whose full material cost can't be calculated
+        if (!_machinePart.TryGetMachineBoardMaterialCost((args.Used, board), out var materialCost))
+        {
+            Popup.PopupClient(Loc.GetString("advanced-rcd-board-no-cost"), uid, args.User);
+            args.Handled = true;
+            return;
+        }
 
         // Add base board cost (similar to FlatpackCreator's baseMachineCost)
         foreach (var (mat, amount) in component.BaseBoardCost)

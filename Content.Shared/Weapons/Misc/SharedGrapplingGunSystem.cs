@@ -141,7 +141,7 @@ public abstract partial class SharedGrapplingGunSystem : EntitySystem
         if (value)
         {
             if (Timing.IsFirstTimePredicted)
-                component.Stream = _audio.PlayPredicted(component.ReelSound, uid, user)?.Entity;
+                component.Stream ??= _audio.PlayPredicted(component.ReelSound, uid, user)?.Entity; // Upstream #42588: don't restart a playing loop
         }
         else
         {
