@@ -87,7 +87,7 @@ public sealed class WGBoardingActionTest
 ";
 
     private const string Wall = "WallSolid";
-    private const float ParkDamping = 2.5f;
+    private const float ParkDamping = 0.5f; // WG-PORT(Tests): StarHorizon parks softer than Wolfgate.
     private const string ShipGun = "WeaponTurretL85Autocannon";
 
     [Test]

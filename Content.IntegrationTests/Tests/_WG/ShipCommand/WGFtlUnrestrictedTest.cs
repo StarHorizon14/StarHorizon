@@ -16,7 +16,8 @@ namespace Content.IntegrationTests.Tests._WG.ShipCommand;
 [TestFixture]
 public sealed class WGFtlUnrestrictedTest
 {
-    private static readonly ResPath Hull = new("/SharedMaps/_WG/OldVessels/BlackMarket/bastion.yml");
+    // WG-PORT(Maps): any hull over the lowered limit will do; Wolfgate's Bastion is not ported.
+    private static readonly ResPath Hull = new("/Maps/_NF/Shuttles/baroness.yml");
 
     [Test]
     public async Task MassLimitDoesNotHoldAnUnrestrictedGrid()

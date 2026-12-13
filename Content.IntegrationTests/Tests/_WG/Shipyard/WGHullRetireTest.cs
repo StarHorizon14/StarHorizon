@@ -238,6 +238,7 @@ public sealed class WGHullRetireTest
             Assert.That(entMan.EntityExists(ghost), "The ghost was deleted with the hull.");
             var xform = entMan.GetComponent<TransformComponent>(ghost);
             Assert.That(xform.MapID, Is.EqualTo(map.MapId), "The ghost should stay on its map.");
+            Assert.That(entMan.GetComponent<MetaDataComponent>(ghost).EntityPaused, Is.False, "The ghost was left paused.");
         });
 
         await pair.CleanReturnAsync();

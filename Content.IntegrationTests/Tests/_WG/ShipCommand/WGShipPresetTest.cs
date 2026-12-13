@@ -28,6 +28,7 @@ namespace Content.IntegrationTests.Tests._WG.ShipCommand;
 [TestOf(typeof(WGShipPresetSystem))]
 public sealed class WGShipPresetTest
 {
+#if WG_PORT_MAPS // WG-PORT(Maps): StarHorizon has no Lupercal.
     [Test]
     public async Task PresetRoundTripOntoAFreshShip()
     {
@@ -133,4 +134,5 @@ public sealed class WGShipPresetTest
         await db.DeleteShipCommandPresetAsync(session.UserId.UserId, "WGLupercal", WGShipPresetSystem.DefaultName);
         await pair.CleanReturnAsync();
     }
+#endif
 }

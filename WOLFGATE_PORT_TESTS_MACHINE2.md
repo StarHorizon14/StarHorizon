@@ -2,6 +2,18 @@
 
 Ты берёшь вторую половину тестов порта Wolfgate. Первая машина в это время гоняет свою половину — её разделы не бери.
 
+## Задание 3 (2026-12-13): остаток первой машины
+
+Разделы `Cyborgs` и `Tether`, 47 тестов (10 из них уже проходили), около часа.
+
+1. `git checkout -- WOLFGATE_PORT_TESTS_2.md`, затем `git pull`.
+2. `dotnet build Content.IntegrationTests/Content.IntegrationTests.csproj -c Debug -p:WarningLevel=0`
+3. `python -u Tools/wolfgate_tests/onebyone.py --md=WOLFGATE_PORT_TESTS_3.md Cyborgs Tether`
+
+`BorgPdaHasVagrantAppsAndChatsTest` исправлен на первой машине: если он упадёт с отсутствующим `WGGameHubCartridge`, значит изменения ещё не подтянуты.
+
+Правила ниже остаются в силе. В конце пришли `WOLFGATE_PORT_TESTS_3.md` и причины падений.
+
 ## Задание 2 (2026-12-13): перепроверить исправленное и доделать остаток
 
 Твои падения разобраны и исправлены на первой машине. Подтяни изменения и прогони снова.

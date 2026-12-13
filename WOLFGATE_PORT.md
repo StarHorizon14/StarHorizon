@@ -759,18 +759,17 @@
 
 Запуск по модулям: `dotnet test Content.IntegrationTests -c Debug --filter "FullyQualifiedName~Tests._WG.<Модуль>." -- NUnit.NumberOfTestWorkers=1` (на машине с 14 ГБ два теста параллельно не помещаются в память).
 
-Состояние на 2026-12-11:
+Состояние на 2026-12-13. Подробные таблицы — `WOLFGATE_PORT_TESTS.md` (первая машина) и `WOLFGATE_PORT_TESTS_2.md` (вторая), запуск по одному — `Tools/wolfgate_tests/onebyone.py`.
 
 | Модули | Состояние |
 |---|---|
-| NpcNav, CrewBarks, NpcDialogue, Cleaning, Cowardice, HullBond, BattleLoad, NpcFacing, NpcIntents, NpcVehicleCrew, Hailing, Traders, Cockpit | прошли |
-| ProfileSaves, Drones, ShipCombat, ShipMissiles, Companies, NanoChat, Warheads, AdminObserver, Cyborgs, ShipAccess | прошли в прогоне второго помощника; после его правок и правок этого дня целиком не перезапускались |
-| ShipPa | 17 падают из-за заглушки звука из интернета |
-| Tether | 2 падают: не распаковывается гарпунная турель, гарпун не втыкается |
-| Shipyard | 2 падают: призрак удаляется вместе с проданным кораблём; переполненная коробка мешков |
-| Modsuits | ночное зрение падает, стартовые модули не перепроверены |
-| TractorBeam | перепроверен один тест |
-| BoardingAction, ShipCommand, Encounters, NpcCrew | целиком не запускались |
+| NpcCrew, NpcVehicleCrew, NpcIntents, NpcNav, NpcDialogue, NpcFacing, CrewBarks, Cleaning, Cowardice, HullBond, BattleLoad, Hailing, Traders, ShipCommand, BoardingAction, AiCamp, PlanetControl, AdminObserver | прошли |
+| Boombox, Cockpit, Companies, DoomArcade, Drones, GameHub, Modsuits, NanoChat, ProfileSaves, ShipAccess, ShipCombat, ShipMissiles, ShipPa, ShipPreview, ShipRepair, Shipyard, TractorBeam, Warheads | прошли |
+| Encounters | 103 из 104: `ReactorIsFuelledChargedAndTrimmed` падает на Debug-проверке при появлении труб реактора |
+| Cyborgs | прошли 10 из 15, остальные 5 ещё не запускались |
+| Tether | после переноса целиком не запускался (раньше 2 падали: не распаковывается гарпунная турель, гарпун не втыкается) |
+
+Тесты, которым нужен контент Wolfgate, отключены через `#if WG_PORT_<МОДУЛЬ>` и в эти числа не входят.
 
 # Магнитофон (Boombox)
 

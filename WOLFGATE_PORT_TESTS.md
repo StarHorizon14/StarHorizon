@@ -1,28 +1,28 @@
 # Тесты порта Wolfgate: прогон по одному
 
-Обновлено: 2026-12-13 16:04. Каждый тест запускается отдельно, чтобы падение одного не портило следующий. ✅ прошёл, ❌ упал, ⬜ ещё не запускался. Сначала идут тесты ИИ.
+Обновлено: 2026-12-13 22:33. Каждый тест запускается отдельно, чтобы падение одного не портило следующий. ✅ прошёл, ❌ упал, ⬜ ещё не запускался. Сначала идут тесты ИИ.
 
 | Раздел | Всего | ✅ | ❌ | ⬜ |
 |---|---|---|---|---|
 | NpcCrew (ИИ) | 162 | 162 | 0 | 0 |
-| NpcVehicleCrew (ИИ) | 10 | 0 | 0 | 10 |
-| NpcIntents (ИИ) | 9 | 0 | 0 | 9 |
-| NpcNav (ИИ) | 1 | 0 | 0 | 1 |
-| NpcDialogue (ИИ) | 5 | 0 | 0 | 5 |
-| NpcFacing (ИИ) | 2 | 0 | 0 | 2 |
-| CrewBarks (ИИ) | 3 | 0 | 0 | 3 |
-| Cleaning (ИИ) | 3 | 0 | 0 | 3 |
-| Cowardice (ИИ) | 2 | 0 | 0 | 2 |
-| HullBond (ИИ) | 3 | 0 | 0 | 3 |
-| BattleLoad (ИИ) | 2 | 0 | 0 | 2 |
-| Hailing (ИИ) | 9 | 0 | 0 | 9 |
-| Traders (ИИ) | 15 | 0 | 0 | 15 |
-| ShipCommand (ИИ) | 22 | 0 | 0 | 22 |
-| BoardingAction (ИИ) | 14 | 0 | 0 | 14 |
-| AiCamp (ИИ) | 2 | 0 | 0 | 2 |
-| PlanetControl (ИИ) | 1 | 0 | 0 | 1 |
-| AdminObserver | 17 | 0 | 0 | 17 |
-| Cyborgs | 15 | 0 | 0 | 15 |
+| NpcVehicleCrew (ИИ) | 10 | 10 | 0 | 0 |
+| NpcIntents (ИИ) | 9 | 9 | 0 | 0 |
+| NpcNav (ИИ) | 1 | 1 | 0 | 0 |
+| NpcDialogue (ИИ) | 5 | 5 | 0 | 0 |
+| NpcFacing (ИИ) | 2 | 2 | 0 | 0 |
+| CrewBarks (ИИ) | 3 | 3 | 0 | 0 |
+| Cleaning (ИИ) | 3 | 3 | 0 | 0 |
+| Cowardice (ИИ) | 2 | 2 | 0 | 0 |
+| HullBond (ИИ) | 3 | 3 | 0 | 0 |
+| BattleLoad (ИИ) | 2 | 2 | 0 | 0 |
+| Hailing (ИИ) | 9 | 9 | 0 | 0 |
+| Traders (ИИ) | 15 | 15 | 0 | 0 |
+| ShipCommand (ИИ) | 19 | 19 | 0 | 0 |
+| BoardingAction (ИИ) | 14 | 14 | 0 | 0 |
+| AiCamp (ИИ) | 2 | 2 | 0 | 0 |
+| PlanetControl (ИИ) | 1 | 1 | 0 | 0 |
+| AdminObserver | 17 | 17 | 0 | 0 |
+| Cyborgs | 15 | 10 | 0 | 5 |
 | Tether | 32 | 0 | 0 | 32 |
 
 ## NpcCrew
@@ -196,221 +196,218 @@
 
 | | Тест | Время, с | Ошибка |
 |---|---|---|---|
-| ⬜ | WGVehicleCrewDrivingTest.DrivesRoundABendWithoutCircling | | |
-| ⬜ | WGVehicleCrewDrivingTest.DrivesRoundAWallInTheWay | | |
-| ⬜ | WGVehicleCrewDrivingTest.PatrolRollsThroughStraightWaypointsWithoutStopping | | |
-| ⬜ | WGVehicleCrewDrivingTest.PatrolRollsThroughABendWithoutStopping | | |
-| ⬜ | WGVehicleCrewPanelTest.ThePanelSpawnsOrdersAndClearsCrews | | |
-| ⬜ | WGVehicleCrewTest.SpawnSeatsStartsAndDrives | | |
-| ⬜ | WGVehicleCrewTest.PlayerAtTheWheelDrivesOverTheCrewsAutopilot | | |
-| ⬜ | WGVehicleCrewTest.GunnerShootsAHostileAndHoldsFireOnFriends | | |
-| ⬜ | WGVehicleCrewTest.BailsWhenTheFrameBreaks | | |
-| ⬜ | WGVehicleCrewTest.ADeadDriverStopsTheVehicle | | |
+| ✅ | WGVehicleCrewDrivingTest.DrivesRoundABendWithoutCircling | 102 |  |
+| ✅ | WGVehicleCrewDrivingTest.DrivesRoundAWallInTheWay | 61 |  |
+| ✅ | WGVehicleCrewDrivingTest.PatrolRollsThroughStraightWaypointsWithoutStopping | 62 |  |
+| ✅ | WGVehicleCrewDrivingTest.PatrolRollsThroughABendWithoutStopping | 104 |  |
+| ✅ | WGVehicleCrewPanelTest.ThePanelSpawnsOrdersAndClearsCrews | 128 |  |
+| ✅ | WGVehicleCrewTest.SpawnSeatsStartsAndDrives | 124 |  |
+| ✅ | WGVehicleCrewTest.PlayerAtTheWheelDrivesOverTheCrewsAutopilot | 139 |  |
+| ✅ | WGVehicleCrewTest.GunnerShootsAHostileAndHoldsFireOnFriends | 127 |  |
+| ✅ | WGVehicleCrewTest.BailsWhenTheFrameBreaks | 109 |  |
+| ✅ | WGVehicleCrewTest.ADeadDriverStopsTheVehicle | 70 |  |
 
 ## NpcIntents
 
 | | Тест | Время, с | Ошибка |
 |---|---|---|---|
-| ⬜ | NpcIntentTest.MugDownsStopsTakesCashAndLeaves | | |
-| ⬜ | NpcIntentTest.HoldUpResolvesOnPayment | | |
-| ⬜ | NpcIntentTest.HoldUpRefusedBecomesAFight | | |
-| ⬜ | NpcIntentTest.LethalNeverSpares | | |
-| ⬜ | NpcIntentTest.CooldownStopsReEngaging | | |
-| ⬜ | NpcIntentTest.BoardersHoldFireUntilHit | | |
-| ⬜ | NpcIntentTest.MeetingSomeoneRollsAnEndpoint | | |
-| ⬜ | NpcIntentTest.WarnOffGivesTimeThenChasesThemOut | | |
-| ⬜ | NpcIntentTest.SetsAreSound | | |
+| ✅ | NpcIntentTest.MugDownsStopsTakesCashAndLeaves | 71 |  |
+| ✅ | NpcIntentTest.HoldUpResolvesOnPayment | 64 |  |
+| ✅ | NpcIntentTest.HoldUpRefusedBecomesAFight | 65 |  |
+| ✅ | NpcIntentTest.LethalNeverSpares | 65 |  |
+| ✅ | NpcIntentTest.CooldownStopsReEngaging | 68 |  |
+| ✅ | NpcIntentTest.BoardersHoldFireUntilHit | 70 |  |
+| ✅ | NpcIntentTest.MeetingSomeoneRollsAnEndpoint | 67 |  |
+| ✅ | NpcIntentTest.WarnOffGivesTimeThenChasesThemOut | 70 |  |
+| ✅ | NpcIntentTest.SetsAreSound | 71 |  |
 
 ## NpcNav
 
 | | Тест | Время, с | Ошибка |
 |---|---|---|---|
-| ⬜ | ThinObstacleNavmeshTest.ThinFixturesBlockTheirCells | | |
+| ✅ | ThinObstacleNavmeshTest.ThinFixturesBlockTheirCells | 65 |  |
 
 ## NpcDialogue
 
 | | Тест | Время, с | Ошибка |
 |---|---|---|---|
-| ⬜ | WGNpcDialogueTest.WarnsOnceThenFinallyThenFallsSilent | | |
-| ⬜ | WGNpcDialogueTest.DesperateShipMakesNoDemandsAndPicksNoFight | | |
-| ⬜ | WGNpcDialogueTest.SurrenderStandsCrewDownAndBetrayalEndsIt | | |
-| ⬜ | WGNpcDialogueTest.BeatenShipRollsItsSurrenderOnce | | |
-| ⬜ | WGNpcDialogueTest.RadioBudgetDropsChorusAndCapsRoutine | | |
+| ✅ | WGNpcDialogueTest.WarnsOnceThenFinallyThenFallsSilent | 102 |  |
+| ✅ | WGNpcDialogueTest.DesperateShipMakesNoDemandsAndPicksNoFight | 72 |  |
+| ✅ | WGNpcDialogueTest.SurrenderStandsCrewDownAndBetrayalEndsIt | 73 |  |
+| ✅ | WGNpcDialogueTest.BeatenShipRollsItsSurrenderOnce | 74 |  |
+| ✅ | WGNpcDialogueTest.RadioBudgetDropsChorusAndCapsRoutine | 68 |  |
 
 ## NpcFacing
 
 | | Тест | Время, с | Ошибка |
 |---|---|---|---|
-| ⬜ | NpcFacingTest.NpcLooksTheWayItIsSentWalking | | |
-| ⬜ | NpcFacingTest.ZombieFacesThePlayerItWalksToAndHits | | |
+| ✅ | NpcFacingTest.NpcLooksTheWayItIsSentWalking | 69 |  |
+| ✅ | NpcFacingTest.ZombieFacesThePlayerItWalksToAndHits | 78 |  |
 
 ## CrewBarks
 
 | | Тест | Время, с | Ошибка |
 |---|---|---|---|
-| ⬜ | WGCrewBarkTest.BossPunchDrawsThanks | | |
-| ⬜ | WGCrewBarkTest.StrangerPunchKeepsOldResponse | | |
-| ⬜ | WGCrewBarkTest.GreetingOncePerCooldown | | |
+| ✅ | WGCrewBarkTest.BossPunchDrawsThanks | 66 |  |
+| ✅ | WGCrewBarkTest.StrangerPunchKeepsOldResponse | 72 |  |
+| ✅ | WGCrewBarkTest.GreetingOncePerCooldown | 73 |  |
 
 ## Cleaning
 
 | | Тест | Время, с | Ошибка |
 |---|---|---|---|
-| ⬜ | DecalCleaningTest.SpaceCleanerTakesMappedGrime | | |
-| ⬜ | DecalCleaningTest.MopScrubsBareFloor | | |
-| ⬜ | DecalCleaningTest.CleanbotPicksDirtyTile | | |
+| ✅ | DecalCleaningTest.SpaceCleanerTakesMappedGrime | 72 |  |
+| ✅ | DecalCleaningTest.MopScrubsBareFloor | 68 |  |
+| ✅ | DecalCleaningTest.CleanbotPicksDirtyTile | 68 |  |
 
 ## Cowardice
 
 | | Тест | Время, с | Ошибка |
 |---|---|---|---|
-| ⬜ | CowardiceTest.ATraderRunsTheWayHeDoesWhenHurtAndStillTradesAfter | | |
-| ⬜ | CowardiceTest.OnlyCiviliansHaveNerve | | |
+| ✅ | CowardiceTest.ATraderRunsTheWayHeDoesWhenHurtAndStillTradesAfter | 73 |  |
+| ✅ | CowardiceTest.OnlyCiviliansHaveNerve | 101 |  |
 
 ## HullBond
 
 | | Тест | Время, с | Ошибка |
 |---|---|---|---|
-| ⬜ | HullBondTest.FittingOnlyBoltsToItsHull | | |
-| ⬜ | HullBondTest.LooseHullFittingsBondElsewhere | | |
-| ⬜ | HullBondTest.UnboltedFittingBondsWhereFirstBolted | | |
+| ✅ | HullBondTest.FittingOnlyBoltsToItsHull | 109 |  |
+| ✅ | HullBondTest.LooseHullFittingsBondElsewhere | 109 |  |
+| ✅ | HullBondTest.UnboltedFittingBondsWhereFirstBolted | 65 |  |
 
 ## BattleLoad
 
 | | Тест | Время, с | Ошибка |
 |---|---|---|---|
-| ⬜ | BattleLoadTest.TinyFragmentsAreDeleted | | |
-| ⬜ | BattleLoadTest.FragmentSomeoneIsSteppingOntoStays | | |
+| ✅ | BattleLoadTest.TinyFragmentsAreDeleted | 68 |  |
+| ✅ | BattleLoadTest.FragmentSomeoneIsSteppingOntoStays | 66 |  |
 
 ## Hailing
 
 | | Тест | Время, с | Ошибка |
 |---|---|---|---|
-| ⬜ | HailingTest.AutomatedEndsHoldACallWithNoUi | | |
-| ⬜ | HailingTest.AutomatedRingNobodyAnswersEnds | | |
-| ⬜ | HailingTest.AutomatedCallerIsDeclinedAndAnswered | | |
-| ⬜ | HailingTest.OfferRules | | |
-| ⬜ | HailingTest.UnansweredHailsEnd | | |
-| ⬜ | HailingTest.CallsDropWhenAnEndGoesAway | | |
-| ⬜ | HailingTest.HailIsAnnouncedOverThePa | | |
-| ⬜ | HailingTest.TestShipHailsAnswersAndEchoes | | |
-| ⬜ | HailingTest.AdminHailsAsGod | | |
+| ✅ | HailingTest.AutomatedEndsHoldACallWithNoUi | 69 |  |
+| ✅ | HailingTest.AutomatedRingNobodyAnswersEnds | 67 |  |
+| ✅ | HailingTest.AutomatedCallerIsDeclinedAndAnswered | 68 |  |
+| ✅ | HailingTest.OfferRules | 67 |  |
+| ✅ | HailingTest.UnansweredHailsEnd | 75 |  |
+| ✅ | HailingTest.CallsDropWhenAnEndGoesAway | 74 |  |
+| ✅ | HailingTest.HailIsAnnouncedOverThePa | 72 |  |
+| ✅ | HailingTest.TestShipHailsAnswersAndEchoes | 85 |  |
+| ✅ | HailingTest.AdminHailsAsGod | 120 |  |
 
 ## Traders
 
 | | Тест | Время, с | Ошибка |
 |---|---|---|---|
-| ⬜ | TraderDamageTest.KillableTraderKeepsItsBody | | |
-| ⬜ | TraderDamageTest.HurtTraderRefusesItsAttacker | | |
-| ⬜ | TraderShipTest.DialogueArgumentsMatchConsoles | | |
-| ⬜ | TraderShipTest.HeldIdComesBack | | |
-| ⬜ | TraderShipTest.VoucherAndPendingBuyShip | | |
-| ⬜ | TraderShipTest.DealerRenamesAndUnassigns | | |
-| ⬜ | TraderShipTest.UsedShipRoundTrip | | |
-| ⬜ | TraderShipTest.DockedSaleReloads | | |
-| ⬜ | TraderStockTest.TravellingStockIsRealAndPriced | | |
-| ⬜ | TraderTest.SplitChangeAddsUp | | |
-| ⬜ | UsedShipListingReadyTest.ReadyFollowsTheWrite | | |
-| ⬜ | UsedShipListingReadyTest.MarketDropsAFailedWrite | | |
-| ⬜ | UsedShipRetaliationSaveTest.ShipWithAngryNpcStillSaves | | |
-| ⬜ | UsedShipUnsavableTest.BadComponentDoesNotLoseTheShip | | |
-| ⬜ | UsedShipUnsavableTest.NoComponentIsBuiltToFailASave | | |
+| ✅ | TraderDamageTest.KillableTraderKeepsItsBody | 73 |  |
+| ✅ | TraderDamageTest.HurtTraderRefusesItsAttacker | 66 |  |
+| ✅ | TraderShipTest.DialogueArgumentsMatchConsoles | 66 |  |
+| ✅ | TraderShipTest.HeldIdComesBack | 69 |  |
+| ✅ | TraderShipTest.VoucherAndPendingBuyShip | 73 |  |
+| ✅ | TraderShipTest.DealerRenamesAndUnassigns | 70 |  |
+| ✅ | TraderShipTest.UsedShipRoundTrip | 69 |  |
+| ✅ | TraderShipTest.DockedSaleReloads | 71 |  |
+| ✅ | TraderStockTest.TravellingStockIsRealAndPriced | 66 |  |
+| ✅ | TraderTest.SplitChangeAddsUp | 2 |  |
+| ✅ | UsedShipListingReadyTest.ReadyFollowsTheWrite | 2 |  |
+| ✅ | UsedShipListingReadyTest.MarketDropsAFailedWrite | 72 |  |
+| ✅ | UsedShipRetaliationSaveTest.ShipWithAngryNpcStillSaves | 71 |  |
+| ✅ | UsedShipUnsavableTest.BadComponentDoesNotLoseTheShip | 71 |  |
+| ✅ | UsedShipUnsavableTest.NoComponentIsBuiltToFailASave | 66 |  |
 
 ## ShipCommand
 
 | | Тест | Время, с | Ошибка |
 |---|---|---|---|
-| ⬜ | WGBargainStackTest.MergingKeepsTheDiscount | | |
-| ⬜ | WGFtlUnrestrictedTest.MassLimitDoesNotHoldAnUnrestrictedGrid | | |
-| ⬜ | WGRecoveryPadTest.AdminOnlyByDefault | | |
-| ⬜ | WGRecoveryPadTest.RecallsTheDeadAndWarnsTheLiving | | |
-| ⬜ | WGRecoveryPadTest.RecallsOutOfNestedContainers | | |
-| ⬜ | WGShipBehaviourTest.ConsoleSetsTheCrewsStandingOrders | | |
-| ⬜ | WGShipBehaviourTest.DefendingTheDocksAnswersAShotAtADockedShip | | |
-| ⬜ | WGShipConsoleTest.EachStandingGetsItsShare | | |
-| ⬜ | WGShipCrewTest.CrewJudgeByZoneAndStanding | | |
-| ⬜ | WGShipCrewTest.CrewWalkTheirZones | | |
-| ⬜ | WGShipJobsTest.JobsClosedRelieveAndHandBack | | |
-| ⬜ | WGShipJobsTest.JobsNeverLiftABarOrLowerAStanding | | |
-| ⬜ | WGShipPresetTest.PresetRoundTripOntoAFreshShip | | |
-| ⬜ | WGShipRosterTest.PostsStaffAndRestaff | | |
-| ⬜ | WGShipRosterTest.CountersStandDownAndHandOver | | |
-| ⬜ | WGShipServiceTest.RulesPriceEachCustomer | | |
-| ⬜ | WGShipZoneTest.ZoneSwitchRewritesItsDoors | | |
-| ⬜ | WGShipZoneTest.ListsAndBarredFollowAtOnce | | |
-| ⬜ | WGShipZoneTest.OfficersOperateButDoNotConfigure | | |
-| ⬜ | WGShipZoneTest.AdminsPassAndHoldTheConsole | | |
-| ⬜ | WGShipZoneTest.ListedAdminKeepsTheirStanding | | |
-| ⬜ | WGShipZoneTest.AccessTabLeavesZoneDoorsAlone | | |
+| ✅ | WGBargainStackTest.MergingKeepsTheDiscount | 72 |  |
+| ✅ | WGFtlUnrestrictedTest.MassLimitDoesNotHoldAnUnrestrictedGrid | 2 |  |
+| ✅ | WGRecoveryPadTest.AdminOnlyByDefault | 124 |  |
+| ✅ | WGRecoveryPadTest.RecallsTheDeadAndWarnsTheLiving | 72 |  |
+| ✅ | WGRecoveryPadTest.RecallsOutOfNestedContainers | 68 |  |
+| ✅ | WGShipBehaviourTest.ConsoleSetsTheCrewsStandingOrders | 73 |  |
+| ✅ | WGShipBehaviourTest.DefendingTheDocksAnswersAShotAtADockedShip | 70 |  |
+| ✅ | WGShipConsoleTest.EachStandingGetsItsShare | 68 |  |
+| ✅ | WGShipCrewTest.CrewJudgeByZoneAndStanding | 72 |  |
+| ✅ | WGShipCrewTest.CrewWalkTheirZones | 74 |  |
+| ✅ | WGShipRosterTest.PostsStaffAndRestaff | 47 |  |
+| ✅ | WGShipRosterTest.CountersStandDownAndHandOver | 1 |  |
+| ✅ | WGShipServiceTest.RulesPriceEachCustomer | 45 |  |
+| ✅ | WGShipZoneTest.ZoneSwitchRewritesItsDoors | 42 |  |
+| ✅ | WGShipZoneTest.ListsAndBarredFollowAtOnce | 43 |  |
+| ✅ | WGShipZoneTest.OfficersOperateButDoNotConfigure | 43 |  |
+| ✅ | WGShipZoneTest.AdminsPassAndHoldTheConsole | 42 |  |
+| ✅ | WGShipZoneTest.ListedAdminKeepsTheirStanding | 43 |  |
+| ✅ | WGShipZoneTest.AccessTabLeavesZoneDoorsAlone | 43 |  |
 
 ## BoardingAction
 
 | | Тест | Время, с | Ошибка |
 |---|---|---|---|
-| ⬜ | WGBoardingActionTest.HeldShipCantJumpUntilEverythingLetsGo | | |
-| ⬜ | WGBoardingActionTest.DisruptionStopsASpoolAndTheShipCanJumpAfter | | |
-| ⬜ | WGBoardingActionTest.DartSinksIntoAMachineAndGoesWithIt | | |
-| ⬜ | WGBoardingActionTest.HackLandsInStagesAndEndsWithTheCable | | |
-| ⬜ | WGBoardingActionTest.CablePaysOutThenPartsPastItsLength | | |
-| ⬜ | WGBoardingActionTest.ShieldStopsTheDart | | |
-| ⬜ | WGBoardingActionTest.DartLeavesItsOwnShipsShield | | |
-| ⬜ | WGBoardingActionTest.ShotOffAProtectedGridLeavesNoHack | | |
-| ⬜ | WGBoardingActionTest.HelmSurvivesTheHolderBeingDeleted | | |
-| ⬜ | WGBoardingActionTest.BannerShowsEachRowOnlyWhenItApplies | | |
-| ⬜ | WGBoardingActionTest.ShipDockedToAProtectedGridCantBeHeld | | |
-| ⬜ | WGBoardingActionTest.DockedShipsShareTheGunLock | | |
-| ⬜ | WGBoardingActionTest.StationDoesntPassTheGunLockOn | | |
-| ⬜ | WGBoardingActionTest.LockdownStopsLedShotsAndNpcGunners | | |
+| ✅ | WGBoardingActionTest.HeldShipCantJumpUntilEverythingLetsGo | 43 |  |
+| ✅ | WGBoardingActionTest.DisruptionStopsASpoolAndTheShipCanJumpAfter | 42 |  |
+| ✅ | WGBoardingActionTest.DartSinksIntoAMachineAndGoesWithIt | 43 |  |
+| ✅ | WGBoardingActionTest.HackLandsInStagesAndEndsWithTheCable | 272 |  |
+| ✅ | WGBoardingActionTest.CablePaysOutThenPartsPastItsLength | 43 |  |
+| ✅ | WGBoardingActionTest.ShieldStopsTheDart | 44 |  |
+| ✅ | WGBoardingActionTest.DartLeavesItsOwnShipsShield | 44 |  |
+| ✅ | WGBoardingActionTest.ShotOffAProtectedGridLeavesNoHack | 43 |  |
+| ✅ | WGBoardingActionTest.HelmSurvivesTheHolderBeingDeleted | 41 |  |
+| ✅ | WGBoardingActionTest.BannerShowsEachRowOnlyWhenItApplies | 43 |  |
+| ✅ | WGBoardingActionTest.ShipDockedToAProtectedGridCantBeHeld | 45 |  |
+| ✅ | WGBoardingActionTest.DockedShipsShareTheGunLock | 45 |  |
+| ✅ | WGBoardingActionTest.StationDoesntPassTheGunLockOn | 43 |  |
+| ✅ | WGBoardingActionTest.LockdownStopsLedShotsAndNpcGunners | 44 |  |
 
 ## AiCamp
 
 | | Тест | Время, с | Ошибка |
 |---|---|---|---|
-| ⬜ | WGAiCampTest.CampIsSpawnedRoundThePlayerOnAPlanet | | |
-| ⬜ | WGAiCampTest.CampOnADeckKeepsWhatStandsThere | | |
+| ✅ | WGAiCampTest.CampIsSpawnedRoundThePlayerOnAPlanet | 68 |  |
+| ✅ | WGAiCampTest.CampOnADeckKeepsWhatStandsThere | 42 |  |
 
 ## PlanetControl
 
 | | Тест | Время, с | Ошибка |
 |---|---|---|---|
-| ⬜ | WGPlanetControlTest.TheCommandChangesAPlanetsSky | | |
+| ✅ | WGPlanetControlTest.TheCommandChangesAPlanetsSky | 49 |  |
 
 ## AdminObserver
 
 | | Тест | Время, с | Ошибка |
 |---|---|---|---|
-| ⬜ | AdminKitCatalogueTest.EveryEntrySpawnsAndTheDefaultKitIsListed | | |
-| ⬜ | AdminKitRoundTripTest.LayoutSurvivesANewObserver | | |
-| ⬜ | AdminKitRulesTest.OnlyTheCatalogueIsSavedAndGiven | | |
-| ⬜ | AdminObserverStoreTest.SavedDocumentSurvivesReconnect | | |
-| ⬜ | AvatarBodyTest.BodyIsInertAndGoesWithItsObserver | | |
-| ⬜ | AvatarBodyTest.LivingPlayerReceivesTheBodyOnlyWhileManifested | | |
-| ⬜ | AvatarBodyTest.HidingKeepsTheGhostColour | | |
-| ⬜ | AvatarOutfitTest.GearAndSavedLayoutBothDressTheBody | | |
-| ⬜ | AvatarOutfitTest.SpeechUsesTheCharactersNameAndVoice | | |
-| ⬜ | AvatarPrototypeRulesTest.OnlyRealPrototypesWithASpriteAreAvatars | | |
-| ⬜ | ManifestPermissionTest.OnlyAnAdminInAnObserverManifests | | |
-| ⬜ | ManifestPermissionTest.AccountNameStaysOutUnlessAskedFor | | |
-| ⬜ | ManifestSpeechTest.LivingPlayerHearsAManifestedObserver | | |
-| ⬜ | ManifestSpeechTest.ObserverChannelsFollowManifesting | | |
-| ⬜ | ManifestVisibilityTest.LivingPlayerSeesOnlyAManifestedObserver | | |
-| ⬜ | ObserverPanelRequestsTest.RequestsAreSavedForAnAdminAndRefusedOtherwise | | |
-| ⬜ | StaffMarkerFloorTest.MarkedEntitySaysSoEverywhere | | |
+| ✅ | AdminKitCatalogueTest.EveryEntrySpawnsAndTheDefaultKitIsListed | 43 |  |
+| ✅ | AdminKitRoundTripTest.LayoutSurvivesANewObserver | 44 |  |
+| ✅ | AdminKitRulesTest.OnlyTheCatalogueIsSavedAndGiven | 45 |  |
+| ✅ | AdminObserverStoreTest.SavedDocumentSurvivesReconnect | 46 |  |
+| ✅ | AvatarBodyTest.BodyIsInertAndGoesWithItsObserver | 54 |  |
+| ✅ | AvatarBodyTest.LivingPlayerReceivesTheBodyOnlyWhileManifested | 44 |  |
+| ✅ | AvatarBodyTest.HidingKeepsTheGhostColour | 47 |  |
+| ✅ | AvatarOutfitTest.GearAndSavedLayoutBothDressTheBody | 44 |  |
+| ✅ | AvatarOutfitTest.SpeechUsesTheCharactersNameAndVoice | 43 |  |
+| ✅ | AvatarPrototypeRulesTest.OnlyRealPrototypesWithASpriteAreAvatars | 45 |  |
+| ✅ | ManifestPermissionTest.OnlyAnAdminInAnObserverManifests | 51 |  |
+| ✅ | ManifestPermissionTest.AccountNameStaysOutUnlessAskedFor | 53 |  |
+| ✅ | ManifestSpeechTest.LivingPlayerHearsAManifestedObserver | 132 |  |
+| ✅ | ManifestSpeechTest.ObserverChannelsFollowManifesting | 66 |  |
+| ✅ | ManifestVisibilityTest.LivingPlayerSeesOnlyAManifestedObserver | 193 |  |
+| ✅ | ObserverPanelRequestsTest.RequestsAreSavedForAnAdminAndRefusedOtherwise | 249 |  |
+| ✅ | StaffMarkerFloorTest.MarkedEntitySaysSoEverywhere | 202 |  |
 
 ## Cyborgs
 
 | | Тест | Время, с | Ошибка |
 |---|---|---|---|
-| ⬜ | BorgPdaTest.BorgPdaHasVagrantAppsAndChatsTest | | |
-| ⬜ | BorgPdaTest.BorgOpensPdaOnClientTest | | |
-| ⬜ | BorgPdaTest.BorgPdaSlotsTakeNothingTest | | |
-| ⬜ | BorgPowerTest.DrinksIntoSlottedCellTest | | |
-| ⬜ | BorgRadioKeysTest.BorgKeysAddChannelsTest | | |
-| ⬜ | BorgRadioKeysTest.AiReturnRestoresCyborgChannelsTest | | |
-| ⬜ | BorgShipAccessTest.CrewDoorAdmitsStowedCardTest | | |
-| ⬜ | BorgShipPurchaseTest.BuysWithIssuedCardTest | | |
-| ⬜ | BorgShipPurchaseTest.TraderTakesIssuedCardTest | | |
-| ⬜ | WGAiChatRecipientsTest.DeletedDroneTest | | |
+| ✅ | BorgPdaTest.BorgPdaHasVagrantAppsAndChatsTest | 1 |  |
+| ✅ | BorgPdaTest.BorgOpensPdaOnClientTest | 155 |  |
+| ✅ | BorgPdaTest.BorgPdaSlotsTakeNothingTest | 173 |  |
+| ✅ | BorgPowerTest.DrinksIntoSlottedCellTest | 141 |  |
+| ✅ | BorgRadioKeysTest.BorgKeysAddChannelsTest | 114 |  |
+| ✅ | BorgRadioKeysTest.AiReturnRestoresCyborgChannelsTest | 185 |  |
+| ✅ | BorgShipAccessTest.CrewDoorAdmitsStowedCardTest | 214 |  |
+| ✅ | BorgShipPurchaseTest.BuysWithIssuedCardTest | 178 |  |
+| ✅ | BorgShipPurchaseTest.TraderTakesIssuedCardTest | 160 |  |
+| ✅ | WGAiChatRecipientsTest.DeletedDroneTest | 182 |  |
 | ⬜ | WGAiChatRecipientsTest.DeletedDroneGridTest | | |
 | ⬜ | WGAiChatRecipientsTest.DeletedHologramTest | | |
 | ⬜ | WGBorgRescueTest.NearbyPatientGetsBuckleVerbWithoutHandsAndCanBeUnbuckled | | |

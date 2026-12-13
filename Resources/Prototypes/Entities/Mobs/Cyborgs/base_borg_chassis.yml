@@ -185,6 +185,7 @@
     - NewsReaderCartridge
     - BountyContractsCartridge
     - AstroNavCartridge
+    - WGGameHubCartridge # WOLFGATE(GameHub): the same apps as a crew PDA
     cartridgeSlot:
       locked: true
       priority: -1

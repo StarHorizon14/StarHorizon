@@ -27,6 +27,7 @@ namespace Content.IntegrationTests.Tests._WG.ShipCommand;
 [TestOf(typeof(WGShipJobsSystem))]
 public sealed class WGShipJobsTest
 {
+#if WG_PORT_MAPS // WG-PORT(Maps): StarHorizon has no Lupercal.
     [Test]
     public async Task JobsClosedRelieveAndHandBack()
     {
@@ -125,7 +126,9 @@ public sealed class WGShipJobsTest
 
         await pair.CleanReturnAsync();
     }
+#endif
 
+#if WG_PORT_MAPS // WG-PORT(Maps): StarHorizon has no Lupercal.
     /// <summary>
     /// A job only raises a standing (the pre-PR audit): a barred player is turned away from the jobs and keeps the bar
     /// if they get in; an officer on a Staff job stays an officer; someone a job raised gets their old standing back
@@ -201,4 +204,5 @@ public sealed class WGShipJobsTest
 
         await pair.CleanReturnAsync();
     }
+#endif
 }

@@ -20,6 +20,17 @@ namespace Content.IntegrationTests.Tests._WG.ShipCommand;
 [TestOf(typeof(WGShipRosterSystem))]
 public sealed class WGShipRosterTest
 {
+    // WG-PORT(Tests): the Lupercal's counter posts are not ported, so a marker of the test's own names a trader.
+    [TestPrototypes]
+    private const string Prototypes = @"
+- type: entity
+  parent: WGShipCounterPostBase
+  id: WGTestShipCounterPost
+  components:
+  - type: WGShipCounterPost
+    trader: WGTraderMedic
+";
+
     [Test]
     public async Task PostsStaffAndRestaff()
     {
@@ -106,7 +117,7 @@ public sealed class WGShipRosterTest
             for (var x = 1; x <= 3; x++)
                 maps.SetTile(map.Grid.Owner, map.Grid.Comp, new Vector2i(x, 0), map.Tile.Tile);
 
-            var desk = entMan.SpawnEntity("WGShipCounterPostLupercalApothecary", map.GridCoords);
+            var desk = entMan.SpawnEntity("WGTestShipCounterPost", map.GridCoords);
             entMan.System<SharedTransformSystem>().SetLocalRotation(desk, Angle.FromDegrees(90));
             entMan.SpawnEntity("WGShipCrewPostGunner", map.GridCoords.Offset(new System.Numerics.Vector2(1, 0)));
             entMan.SpawnEntity("WGShipCrewBay", map.GridCoords.Offset(new System.Numerics.Vector2(3, 0)));
@@ -123,7 +134,7 @@ public sealed class WGShipRosterTest
         await server.WaitAssertion(() =>
         {
             Assert.That(ship.Comp.Bay, Is.Not.Null, "The roster found the crew bay.");
-            Assert.That(entMan.GetComponent<MetaDataComponent>(trader).EntityPrototype?.ID, Is.EqualTo("WGLupercalApothecary"));
+            Assert.That(entMan.GetComponent<MetaDataComponent>(trader).EntityPrototype?.ID, Is.EqualTo("WGTraderMedic"));
             Assert.That(entMan.HasComponent<TraderComponent>(trader), Is.True);
             Assert.That(entMan.GetComponent<TransformComponent>(trader).LocalRotation.Degrees, Is.EqualTo(90).Within(0.1),
                 "The trader faces the way his post does, at the counter.");

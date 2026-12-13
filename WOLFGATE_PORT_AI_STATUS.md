@@ -717,3 +717,19 @@ SH (через Frontier) делает абстрактными целые пап
 - `ShipPaFeedbackTest`: тестовый сервер говорит по-русски, проверка идёт по локализованной строке.
 - `NightVisionModuleShowsOverlay`: сервер крутился без клиента (клиент запрашивал состояние заново), а в SH у всех гуманоидов есть `NightVision`, поэтому оверлей не пропадает и проверяется флаг `IsNightVision`.
 - Проверено на первой машине: ShipPa целиком, Modsuits, Boombox, дроны, турели, ракеты.
+
+## Падения ShipCommand, BoardingAction, Cyborgs и Shipyard (2026-12-13)
+
+Ошибки игры:
+- **Призрак удалялся вместе с проданным кораблём** (`WGHullRetireSystem`): на движке v268 grid traversal сразу прицеплял его обратно. Теперь игроки возвращаются на место после увода корпуса.
+- **Мусорные шаттлы SH не загружались:** класс компонента назывался `SpipyardGridRequiresRustClearing`, а карты ссылаются на `Shipyard...`. Это ошибка SH, есть и в `develop`. Вместе с исправлением заработала надбавка за ржавчину.
+- В КПК киборга не было приложения игр (`WGGameHubCartridge`).
+
+Тесты:
+- `WGShipJobsTest` (2) и `PresetRoundTripOntoAFreshShip` отключены: нет корабля Lupercal.
+- Тест стойки использует свой маркер с `WGTraderMedic`; тест лимита массы берёт `baroness`; порог парковки 0.5 вместо 2.5.
+- `VesselSeatsHoldOccupants`: посторонние ошибки содержимого идут в лог, а не обрывают тест.
+
+Найдено в содержимом SH, не исправлено:
+- Сиденья, с которых пристёгнутого сбрасывает, на 17 кораблях: Velvet, Wasp, libertia, Barnacle, Vagabond, CrescentLostVoid, Gourd, Kilderkin, Sapphire, Ambition, Anchor, BisonLostVoid, Firefighter, Gazebo, Ophiophagus, Retort, Stronghold. Занесены в `LooseSeatHulls`.
+- `BoxWarmLightbulb` и `BoxTrashbag` не вмещают всё, что в них кладёт `StorageFill`.

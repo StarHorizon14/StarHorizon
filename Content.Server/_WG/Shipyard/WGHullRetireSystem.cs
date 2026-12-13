@@ -125,7 +125,7 @@ public sealed partial class WGHullRetireSystem : EntitySystem
     private void Park(EntityUid grid)
     {
         _docking.UndockDocks(grid);
-        KeepPlayersBehind(grid);
+        var staying = PlayersAboard(grid);
 
         if (!Exists(_parkMap))
         {
@@ -136,13 +136,21 @@ public sealed partial class WGHullRetireSystem : EntitySystem
 
         _parkOffset += ParkSpacing;
         _transform.SetCoordinates(grid, new EntityCoordinates(_parkMap.Value, new Vector2(_parkOffset, 0f)));
+
+        // WOLFGATE(Shipyard): put them back only once the hull has gone. While it is still under them, this engine's
+        // grid traversal hands them straight back to it, and they would be deleted with it.
+        foreach (var (player, coordinates) in staying)
+        {
+            _transform.SetCoordinates(player, coordinates);
+        }
     }
 
     /// <summary>Ghosts can drift over a hull being sold; they stay where they are when it goes.</summary>
-    private void KeepPlayersBehind(EntityUid grid)
+    private List<(EntityUid Player, EntityCoordinates Coordinates)> PlayersAboard(EntityUid grid)
     {
+        var aboard = new List<(EntityUid, EntityCoordinates)>();
         if (Transform(grid).MapUid is not { } map)
-            return;
+            return aboard;
 
         foreach (var session in _players.Sessions)
         {
@@ -153,9 +161,10 @@ public sealed partial class WGHullRetireSystem : EntitySystem
                 continue;
             }
 
-            var position = _transform.GetWorldPosition(player);
-            _transform.SetCoordinates(player, new EntityCoordinates(map, position));
+            aboard.Add((player, new EntityCoordinates(map, _transform.GetWorldPosition(player))));
         }
+
+        return aboard;
     }
 
     public override void Update(float frameTime)
