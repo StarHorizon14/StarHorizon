@@ -1,0 +1,176 @@
+using System.Linq;
+using Content.Client._WG.CombatConsole;
+using Content.Client._WG.Stylesheets;
+using Content.Client.UserInterface.Controls;
+using Robust.Client.Graphics;
+using Robust.Client.UserInterface;
+using Robust.Client.UserInterface.Controls;
+
+namespace Content.Client._Horizon.Shuttles.UI;
+
+/// <summary>
+/// The look of the ship consoles: flat warm graphite cards, laid out like the map page, with the instrument console's
+/// iron keys and their click sounds.
+/// </summary>
+public static class HorizonConsoleStyle
+{
+    // The warm graphite of the retro skin, whichever skin the player picked.
+    private static Color PageFill => WolfgateSkins.Retro.Glass;
+    private static Color CardFill => WolfgateSkins.Retro.GlassRaised;
+    private static Color CardEdge => WolfgateSkins.Retro.Edge;
+    private static Color CaptionColor => WolfgateSkins.Retro.TextMuted;
+    public static Color TextColor => WolfgateSkins.Retro.Text;
+    private static Color MutedColor => WolfgateSkins.Retro.TextMuted;
+
+    /// <summary>Paints a window's own frame and title bar to match its cards.</summary>
+    public static void Frame(FancyWindow window)
+    {
+        foreach (var control in WindowParts(window))
+        {
+            if (control is not PanelContainer panel)
+                continue;
+            if (panel.HasStyleClass("AngleRect"))
+                panel.PanelOverride = new StyleBoxFlat { BackgroundColor = PageFill, BorderColor = CardEdge, BorderThickness = new Thickness(1) };
+            else if (panel.HasStyleClass("WindowHeadingBackground"))
+                panel.PanelOverride = new StyleBoxFlat { BackgroundColor = CardFill };
+            else if (panel.HasStyleClass("LowDivider"))
+                panel.PanelOverride = new StyleBoxFlat { BackgroundColor = CardEdge, ContentMarginTopOverride = 1 };
+        }
+    }
+
+    private static IEnumerable<Control> WindowParts(Control root)
+    {
+        foreach (var child in root.Children)
+        {
+            yield return child;
+            foreach (var inner in WindowParts(child))
+            {
+                yield return inner;
+            }
+        }
+    }
+
+    public static StyleBoxFlat CardBox(int horizontal = 8, int vertical = 5)
+    {
+        var box = new StyleBoxFlat { BackgroundColor = CardFill, BorderColor = CardEdge, BorderThickness = new Thickness(1) };
+        box.SetContentMarginOverride(StyleBox.Margin.Horizontal, horizontal);
+        box.SetContentMarginOverride(StyleBox.Margin.Vertical, vertical);
+        return box;
+    }
+
+    /// <summary>Moves the controls into a new card, under an optional caption.</summary>
+    public static PanelContainer Card(string? caption, params Control[] controls)
+    {
+        var body = new BoxContainer { Orientation = BoxContainer.LayoutOrientation.Vertical, SeparationOverride = 3 };
+        if (caption != null)
+            body.AddChild(new Label { Text = Loc.GetString(caption), FontColorOverride = CaptionColor });
+        foreach (var control in controls)
+        {
+            WGInstrumentTheme.Detach(control);
+            body.AddChild(control);
+        }
+
+        var card = new PanelContainer { PanelOverride = CardBox(), HorizontalExpand = true };
+        card.AddChild(body);
+        return card;
+    }
+
+    /// <summary>A scrolling column of cards, as wide as the map page's.</summary>
+    public static ScrollContainer Column(params Control[] cards)
+    {
+        var box = new BoxContainer { Orientation = BoxContainer.LayoutOrientation.Vertical, SeparationOverride = 5 };
+        foreach (var card in cards)
+        {
+            box.AddChild(card);
+        }
+
+        var scroll = new ScrollContainer
+        {
+            HScrollEnabled = false,
+            VerticalExpand = true,
+            MinWidth = 292,
+            MaxWidth = 292,
+        };
+        scroll.AddChild(box);
+        return scroll;
+    }
+
+    /// <summary>Keeps a toggle's full label width: no rocker switch, for keys that share a row.</summary>
+    public static void NoRocker(params Control[] buttons)
+    {
+        foreach (var button in buttons)
+        {
+            button.AddStyleClass("WgNoRocker");
+        }
+    }
+
+    /// <summary>
+    /// Turns every captioned button under the control into an iron key and gives sliders their detent sound, including
+    /// those added later.
+    /// </summary>
+    public static void Keys(Control root)
+    {
+        switch (root)
+        {
+            case Button { Text: { Length: > 0 } } button:
+                WGInstrumentTheme.Switch(button);
+                return;
+            case CheckBox check:
+                WGInstrumentTheme.Switch(check);
+                return;
+            case Slider slider:
+                slider.OnReleased -= WGConsoleAudio.Release;
+                slider.OnReleased += WGConsoleAudio.Release;
+                return;
+        }
+
+        foreach (var child in root.Children.ToArray())
+        {
+            Keys(child);
+        }
+
+        root.OnChildAdded -= Keys;
+        root.OnChildAdded += Keys;
+    }
+
+    /// <summary>Swaps the metal housings and glass of an instrument page for flat cards and plain text.</summary>
+    public static void Flatten(Control root)
+    {
+        switch (root)
+        {
+            case BaseButton:
+                return;
+            case WGInstrumentPanel panel:
+                panel.Flat = true;
+                panel.PanelOverride = CardBox();
+                break;
+            case WGGlassReadout readout:
+                readout.Flat = true;
+                readout.PanelOverride = CardBox();
+                break;
+            case WGScreenBezel bezel:
+                bezel.PanelOverride = CardBox(1, 1);
+                break;
+            case WGCrtGlass glass:
+                glass.Visible = false;
+                return;
+            case PanelContainer { PanelOverride: WGConsoleFrameStyleBox } frame:
+                frame.PanelOverride = CardBox(4, 4);
+                break;
+            case Label label:
+                label.FontOverride = null;
+                if (label.FontColorOverride == WGInstrumentTheme.Accent)
+                    label.FontColorOverride = CaptionColor;
+                else if (label.FontColorOverride == WGInstrumentTheme.Cream)
+                    label.FontColorOverride = TextColor;
+                else if (label.FontColorOverride == WGInstrumentTheme.Muted)
+                    label.FontColorOverride = MutedColor;
+                return;
+        }
+
+        foreach (var child in root.Children.ToArray())
+        {
+            Flatten(child);
+        }
+    }
+}

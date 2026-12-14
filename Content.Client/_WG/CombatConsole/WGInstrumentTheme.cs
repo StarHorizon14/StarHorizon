@@ -24,6 +24,8 @@ public static class WGInstrumentTheme
         : WolfgateSkins.Get(IoCManager.Resolve<IConfigurationManager>().GetCVar(WolfgateCVars.UiStyle));
     /// <summary>Futurist instruments replace physical chrome with luminous digital geometry.</summary>
     public static bool Digital => Skin == WolfgateSkins.Futurist;
+    /// <summary>StarHorizon: consoles and the cockpit are flat graphite cards, without metal, fasteners or glare.</summary>
+    public static bool Flat => !Digital;
     public static Color Accent => Skin.Accent;
     public static Color Ink => Skin.Ink;
     public static Color Cream => Skin.Text;
@@ -31,7 +33,18 @@ public static class WGInstrumentTheme
     public static Color Red => Skin.Danger;
     public static Color Green => Skin.Good;
 
-    private static Font Mono => IoCManager.Resolve<IResourceCache>().GetFont(Skin.MenuFonts, 12);
+    /// <summary>StarHorizon: the flat look keeps the stock interface font the map page is set in.</summary>
+    private static readonly string[] FlatFonts =
+    {
+        "/Fonts/NotoSans/NotoSans-Regular.ttf",
+        "/Fonts/NotoSans/NotoSansSymbols-Regular.ttf",
+        "/Fonts/NotoSans/NotoSansSymbols2-Regular.ttf",
+    };
+
+    private static Font Mono => Flat ? InstrumentFont(10) : InstrumentFont(12);
+
+    private static Font InstrumentFont(int size) =>
+        IoCManager.Resolve<IResourceCache>().GetFont(Flat ? FlatFonts : Skin.MenuFonts, size);
 
     /// <summary>Styles the current controls and follows later skin changes without rebuilding their state.</summary>
     public static void Install(Control root)
@@ -82,7 +95,7 @@ public static class WGInstrumentTheme
         if (!button.HasStyleClass("WgBearingDetent"))
             button.OnPressed += WGConsoleAudio.Press;
         var compact = button.HasStyleClass("WgCompact");
-        var toggle = button.ToggleMode && button.Group == null && !compact;
+        var toggle = button.ToggleMode && button.Group == null && !compact && !button.HasStyleClass("WgNoRocker");
         // The per-button stylesheet below replaces the stock rule that centres button text.
         if (button is Button)
         {
@@ -92,7 +105,7 @@ public static class WGInstrumentTheme
         }
         var header = button.HasStyleClass("WgHeader");
         var compactSize = button.HasStyleClass("WgWeaponDense") ? 8 : 10;
-        var font = compact ? IoCManager.Resolve<IResourceCache>().GetFont(Skin.MenuFonts, compactSize) : Mono;
+        var font = compact ? InstrumentFont(compactSize) : Mono;
         var danger = button.HasStyleClass("WgDispense");
         var amber = button.HasStyleClass("WgGroup");
         var normal = danger ? "button_red" : amber ? "button_amber" : "button_up";
@@ -287,6 +300,9 @@ public static class WGInstrumentTheme
 /// <summary>Draws the worn instrument housing with recessed edges and corner fasteners.</summary>
 public sealed class WGInstrumentPanel : PanelContainer
 {
+    /// <summary>StarHorizon: drawn as a plain card, without fasteners.</summary>
+    public bool Flat;
+
     public WGInstrumentPanel() : this(12)
     {
     }
@@ -300,7 +316,7 @@ public sealed class WGInstrumentPanel : PanelContainer
     protected override void Draw(DrawingHandleScreen handle)
     {
         base.Draw(handle);
-        if (WGInstrumentTheme.Digital)
+        if (Flat || WGInstrumentTheme.Flat || WGInstrumentTheme.Digital)
             return;
         var size = PixelSize;
         var inset = 5 * UIScale;

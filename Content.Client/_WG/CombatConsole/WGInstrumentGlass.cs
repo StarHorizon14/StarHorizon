@@ -15,6 +15,9 @@ public static class WGInstrumentGlass
     /// <summary>Adds a convex lens reflection contained within a circular dial.</summary>
     public static void Round(DrawingHandleScreen handle, Vector2 center, float radius, float scale)
     {
+        if (WGInstrumentTheme.Flat) // StarHorizon
+            return;
+
         var index = 0;
         for (var i = 0; i < 18; i++)
         {
@@ -47,6 +50,11 @@ public static class WGInstrumentGlass
         if (WGInstrumentTheme.Digital)
         {
             handle.DrawLine(box.TopLeft, new Vector2(box.Right, box.Top), WGInstrumentTheme.Skin.EdgeLight.WithAlpha(0.5f));
+            return;
+        }
+        if (WGInstrumentTheme.Flat) // StarHorizon: an edge, no reflection
+        {
+            handle.DrawRect(box, WGInstrumentTheme.Skin.Edge, false);
             return;
         }
         var top = box.TopLeft;

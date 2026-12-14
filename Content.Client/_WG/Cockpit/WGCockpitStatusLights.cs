@@ -132,7 +132,7 @@ public sealed class WGCockpitStatusLamp : Control
         }
         WGConsoleDigital.Arc(handle, center, 4.2f * UIScale, 0.7f * UIScale,
             MathF.PI * 1.13f, MathF.PI * 1.74f, skin.Text.WithAlpha(lit ? 0.65f : 0.18f), ref _vertices);
-        if (PixelWidth > 92 * UIScale)
+        if (PixelWidth > 92 * UIScale && !WGInstrumentTheme.Flat) // StarHorizon: no fastener on a flat card
             WGConsoleMetal.Screw(handle, new Vector2(PixelWidth - 6 * UIScale, center.Y), 1.8f * UIScale, skin.EdgeLight);
     }
 
