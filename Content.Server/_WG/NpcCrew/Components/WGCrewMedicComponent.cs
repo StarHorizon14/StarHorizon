@@ -84,6 +84,9 @@ public enum WGCrewMedicAction : byte
     /// <summary>A surgeon operated by hand at a table, the pod being busy or missing.</summary>
     TableSurgery,
 
+    /// <summary>WG-PORT(Wolfmed): a blood pack for lost blood, used by StarHorizon's medics.</summary>
+    Blood,
+
     /// <summary>A brute auto-injector for heavy brute damage.</summary>
     BrutePen,
 
@@ -114,6 +117,10 @@ public sealed partial class WGCrewMedicComponent : Component
     /// <summary>The item whose effect dresses a bleeding part.</summary>
     [DataField]
     public EntProtoId Gauze = "Gauze";
+
+    /// <summary>WG-PORT(Wolfmed): the item that restores lost blood, used by StarHorizon's medics.</summary>
+    [DataField]
+    public EntProtoId Bloodpack = "Bloodpack";
 
     /// <summary>The item whose effect patches brute damage.</summary>
     [DataField]

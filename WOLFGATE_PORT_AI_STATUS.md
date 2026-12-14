@@ -41,7 +41,7 @@
 
 | Модуль | Маркер | Что потеряли |
 |---|---|---|
-| Wolfmed | `WG-PORT(Wolfmed)`, `#if WG_PORT_WOLFMED` | Медик-NPC на заглушке `WGCrewMedicSystem.Stub.cs`. При Harvest органы забираются, конечности нет |
+| Wolfmed | `WG-PORT(Wolfmed)`, `#if WG_PORT_WOLFMED` | Медик-NPC переделан под лечение SH (`WGCrewMedicSystem.Topicals.cs`, см. раздел в конце). При Harvest органы забираются, конечности нет |
 | Shitmed | `WG-PORT(Shitmed)` | Иммунитет к дыханию заменён проверкой `RespiratorComponent` |
 | Onyx Wounds | `WG-PORT(OnyxWounds)` | Учёт ран в friendly fire; порядок систем `before: Onyx` |
 | Planets / PlanetComms | `WG-PORT(Planets)`, `WG-PORT(PlanetComms)`, `#if WG_PORT_PLANETS` | Планетные прыжки пилота и радиста. «На планете» и «в гравитационном колодце» всегда false |
@@ -453,7 +453,7 @@ SH (через Frontier) делает абстрактными целые пап
 
 Отключено `#if WG_PORT_<TAG>` во второй партии (методы, если не сказано «файл»):
 - Companies: `WGAiCoreTest` (файл, ещё Rat Overwatch), OnSight, Spared, RadioSecurity, NeutralZones (файлы), часть SetupFixes, Storyteller, CombatFixes, LineOfFire, патрульные зоны энкаунтеров;
-- Wolfmed: SuitHelmet, Surgeon, SetupNestedMenus, DownedShooting, `WGCrewMedicTest` (файлы; система медика в SH — заглушка), Muster, часть Life;
+- Wolfmed: SuitHelmet, Surgeon, SetupNestedMenus, DownedShooting, `WGCrewMedicTest` (файлы; у медика SH свой `WGCrewTopicalMedicTest`), Muster, часть Life;
 - Hardpoints: Disable, Retrofit, VesselShipyard;
 - Cockpit: часть Hailing (окно штурвала, HUD), баннер BoardingAction;
 - Planets: большая часть `HullSectionTest` (строит корпуса через `PlanetFixture`; помощник `Children` скопирован);
@@ -786,3 +786,12 @@ SH (через Frontier) делает абстрактными целые пап
 - Одежда под атмосферу мира (`PlanetNpcGear`) не переносилась: на враждебной планете захватчик может задохнуться или замёрзнуть.
 
 Тесты Wolfgate для Dormancy и ShipSquatters строят планеты WG, поэтому написаны свои, короткие; `StrangerTest` перенесён. Перевод на русский есть. В игре не проверялось.
+
+## Медик экипажа на лечении SH (2026-12-14)
+
+Решение: пока медик работает по системе SH и лечит только накладываемыми медикаментами. Код: `Content.Server/_WG/NpcCrew/Systems/WGCrewMedicSystem.Topicals.cs` (вместо заглушки), под `#if !WG_PORT_WOLFMED`; медик Wolfgate остаётся в остальных `WGCrewMedicSystem*.cs`.
+
+- Чем лечит: марля при кровотечении, пакет крови при потере крови (меньше 90%), набор от ушибов (от 30 урона — шовный материал), регенеративная сетка при ожогах. Обычный do-after лечения SH, запасы не кончаются.
+- Кого: гуманоиды на родном корабле и пристыкованных. Сначала в крите, потом кровоточащие, потом ближайшие. Не лечит напавших на него и тех, кому отказывает корабль (`WGCrewMayTreatEvent`).
+- Не делает: мёртвых, яды, удушье, радиацию; шприцы, пены, дефибриллятор, таблетки; не таскает на койки, не оперирует, не клонирует. Парамедик и хирург одинаковы.
+- Экипаж без боя лечит себя теми же предметами (штраф на самолечение как у игроков).
