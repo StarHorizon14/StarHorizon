@@ -14,9 +14,7 @@
         visible: false
   - type: Item
     size: Normal
-  - type: Tag
-    tags:
-    - AnCoReactorCoolantContainer
+  - type: AnCoReactorCoolantContainer
   - type: MeleeWeapon
     soundNoDamage:
       path: "/Audio/Effects/Fluids/splat.ogg"

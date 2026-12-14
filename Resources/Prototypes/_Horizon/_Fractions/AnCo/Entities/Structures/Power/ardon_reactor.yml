@@ -84,7 +84,7 @@
       coolant_slot:
         name: anco-ardon-reactor-slot-coolant
         whitelist:
-          tags:
+          components:
           - AnCoReactorCoolantContainer
   - type: ContainerContainer
     containers:
