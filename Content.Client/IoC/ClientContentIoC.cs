@@ -74,6 +74,7 @@ namespace Content.Client.IoC
             collection.Register<ClientsidePlaytimeTrackingManager>();
             collection.Register<IGlobalWhitelistCheck, GlobalWhitelistCheck>(); //Frontier
             collection.Register<_WG.GameHub.WGGameDataManager>(); // WOLFGATE(GameHub): downloads and caches game data
+            collection.Register<_WG.MameArcade.MameArcadeNetManager>(); // WOLFGATE(MameArcade): relays 2-player inputs
         }
     }
 }

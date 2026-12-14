@@ -1,0 +1,116 @@
+# WG-PORT(Company): StarHorizon has no Mono companies, so the judges fly under no company flag.
+# The judges keep the station's approaches clear of the sector's threats and leave every captain alone.
+- type: wgStanding
+  id: WGJudges
+  atWar: [] # WG-PORT(MissingProto): WGAshfallReavers, WGAds, RedSailCorsairs
+
+# Judges in station guard blues and robes, sidearms only, guards with a rifle. No ID: a dead judge's card would open the station.
+- type: startingGear
+  id: WGCrewJudge
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitSecGuard
+    outerClothing: ClothingOuterRobesJudge
+    shoes: ClothingShoesBootsCombat
+    belt: ClothingBeltSecurityWebbing
+    pocket1: WeaponPistolMk58
+    pocket2: NFMagazinePistol35 # WOLFGATE(NpcCrew): Magazine45_ACPPistolFMJ in Wolfgate
+    ears: WGCrewHeadset
+  storage:
+    belt:
+    - NFMagazinePistol35 # WOLFGATE(NpcCrew): Magazine45_ACPPistolFMJ in Wolfgate
+    - NFMagazinePistol35 # WOLFGATE(NpcCrew): Magazine45_ACPPistolFMJ in Wolfgate
+    - NFMagazinePistol35 # WOLFGATE(NpcCrew): Magazine45_ACPPistolFMJ in Wolfgate
+
+- type: startingGear
+  id: WGCrewJudgeGuard
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitSecGuard
+    outerClothing: ClothingOuterArmorBulletproof
+    head: ClothingHeadHelmetBasic
+    shoes: ClothingShoesBootsCombat
+    gloves: ClothingHandsGlovesColorBlack
+    back: WeaponRifleLecter
+    belt: ClothingBeltSecurityWebbing
+    pocket1: NFMagazineRifle20 # WOLFGATE(NpcCrew): Magazine68x52mmCaseless
+    pocket2: WeaponPistolMk58
+    ears: WGCrewHeadset
+  storage:
+    belt:
+    - NFMagazineRifle20 # WOLFGATE(NpcCrew): Magazine68x52mmCaseless
+    - NFMagazineRifle20 # WOLFGATE(NpcCrew): Magazine68x52mmCaseless
+    - NFMagazineRifle20 # WOLFGATE(NpcCrew): Magazine68x52mmCaseless
+    - NFMagazineRifle20 # WOLFGATE(NpcCrew): Magazine68x52mmCaseless
+    - NFMagazinePistol35 # WOLFGATE(NpcCrew): Magazine45_ACPPistolFMJ in Wolfgate
+    - NFMagazinePistol35 # WOLFGATE(NpcCrew): Magazine45_ACPPistolFMJ in Wolfgate
+
+# Caelestinus Central's judges. They take a great deal of stray fire from captains before they turn on one.
+- type: wgCrewProfile
+  id: WGCrewProfileJudge
+  bodies:
+  - WGMobCrewBodyHuman
+  - WGMobCrewBodyHuman
+  - WGMobCrewBodyHuman
+  - WGMobCrewBodyReptilian
+  - WGMobCrewBodyDwarf
+  - WGMobCrewBodyVulpkanin
+  - WGMobCrewBodyTajaran
+  skills: [ Elite ]
+  forgivesOwn: true
+  strayHits: 40
+  sparesCrewedShips: true
+  loadouts:
+    WGCrewDeckhand: [ WGCrewJudge ]
+    WGCrewEngineer: [ WGCrewJudge ]
+    WGCrewPilot: [ WGCrewJudge ]
+    WGCrewRadioOperator: [ WGCrewJudge ]
+    WGCrewCaptain: [ WGCrewJudge ]
+    WGCrewGunner: [ WGCrewJudge ]
+    WGCrewMarine: [ WGCrewJudgeGuard ]
+
+# One judge ship circling Caelestinus Central. The station patrol below keeps two of them on the orbit, opposite each
+# other, and replaces one 20 minutes after it is lost. Neutral to every captain: it fires only on the Reavers, the ADS
+# and the corsairs, on sight inside 1500 m, and on hostile drones within 6000 m of the station, and drives them off
+# rather than chasing them down. Only known threats: a player hull with its IFF hidden or unlabelled is left alone until
+# it fires, where other patrols warn it off and fire on it as an unknown.
+- type: wgEncounter
+  id: WGEncounterJudgePatrol
+  name: wg-encounter-name-judge-patrol
+  start: Manual
+  lifetime: Persistent
+  category: Patrol
+  icon: Shield
+  cost: 0
+  placement: Station
+  ships:
+  - key: judge
+    navigation: WGCrewNavigationWarship
+    vessels: [ Prowler, Paladin, Hospitaller, Heimdall ] # WG-PORT(Vessels): StarHorizon security ships
+    deckhands: 0
+    guards: 2
+    captain: false
+    roles: [ WGCrewPilot, WGCrewGunner, WGCrewDeckhand ]
+    side: judges
+    faction: WGCrew
+    profile: WGCrewProfileJudge
+    boarding: Warn
+    docking: Warn
+    distress: false
+    disengage: Deter
+    disengageRange: 2500
+    warnRange: 1500
+    attackRange: 400
+    zoneTargets: AtWar
+    knownThreatsOnly: true # player hulls running dark are left alone until they fire
+    npcTargetsOnly: true # no player ship is a target until its fire runs past the judges' 40 stray hits
+    objectives:
+    - kind: Circle
+      target: "@origin"
+      range: 2000
+
+- type: wgStationPatrol
+  id: WGStationPatrolCaelestinus
+  stations: [ Frontier ] # WG-PORT(Maps): StarHorizon's station
+  encounter: WGEncounterJudgePatrol
+  count: 2
+  droneRange: 6000 # Caelestinus deletes drones inside 4000 m of itself; the judges take on those loitering beyond
+  respawn: 1200

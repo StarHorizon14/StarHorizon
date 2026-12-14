@@ -1,0 +1,107 @@
+# WG-PORT(RMC14): the fence and container bases the streets build on, without the xeno parts.
+- type: entity
+  parent: BaseFenceMetal
+  id: CMFence
+  components:
+  - type: Transform
+    anchored: true
+  - type: Sprite
+    sprite: _RMC14/Structures/fences.rsi
+    state: fence0
+  - type: InteractionOutline
+  - type: Clickable
+  - type: VehicleSmashable
+    deleteOnHit: false
+    damageOnHit: 50
+    slowdownBelowWeightClass: Medium
+    slowdownMultiplier: 0.5
+    slowdownDuration: 0.4
+  - type: IconSmooth
+    key: fences
+    base: fence
+    mode: CardinalFlags
+  - type: Damageable
+    damageContainer: StructuralInorganic # WG-PORT(MissingProto): StructuralMarine
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 600
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+    - trigger:
+        !type:DamageTrigger
+        damage: 50
+      behaviors:
+        - !type:PlaySoundBehavior
+          sound:
+            path: /Audio/Items/wirecutter.ogg
+        - !type:SpawnEntitiesBehavior
+          spawn:
+            RMCFenceBroken:
+              min: 1
+              max: 1
+          offset: 0
+        - !type:DoActsBehavior
+          acts: [ "Destruction" ]
+
+- type: entity
+  parent: BaseStructure # WG-PORT(MissingProto): CMBaseStructureCorrodible
+  id: RMCFenceBroken
+  components:
+  - type: Transform
+    anchored: true
+  - type: Sprite
+    sprite: _RMC14/Structures/fences.rsi
+    state: brokenfence0
+  - type: Clickable
+  - type: InteractionOutline
+  - type: PlacementReplacement
+    key: walls
+  - type: IconSmooth
+    key: fences
+    base: brokenfence
+    mode: CardinalFlags
+  - type: Physics
+    canCollide: false
+  - type: Damageable
+    damageContainer: StructuralInorganic # WG-PORT(MissingProto): StructuralMarine
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 600
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+  - type: Tag
+    tags: []
+
+- type: entity
+  abstract: true
+  id: RMCContainerBase
+  name: cargo container
+  description: A huge industrial shipping container.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Transform
+    anchored: true
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.5,-0.5,0.5,1.5"
+        density: 190
+        layer:
+        - MobMask
+  - type: Sprite
+    sprite: _RMC14/Structures/containers.rsi
+    offset: 0, 0.5
+  - type: Clickable
+  - type: Occluder
+  - type: SunShadowCast
