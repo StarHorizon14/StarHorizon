@@ -98,3 +98,12 @@
   components:
   - type: Pda
     id: AnCoContractorID
+
+- type: entity
+  parent: PDAAnCo
+  id: PDAProdavanAnCo
+  suffix: StarHorizon, AnCo
+  name: кпк менеджера АнКо
+  components:
+  - type: Pda
+    id: AnCoProdavanID

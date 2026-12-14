@@ -1,0 +1,699 @@
+# валюта
+- type: currency
+  id: AnCoRepCoin
+  displayName: КЕ
+  cash:
+    1: CitadelCoin1
+  canWithdraw: true
+
+- type: stack
+  id: AnCoRepCoin
+  name: Крипто-Енды
+  icon: _Horizon/_Fractions/AnCo/Objects/Misc/coin.rsi
+  spawn: AnCoRepCoin1
+
+- type: entity
+  parent: AnCoRepCoin
+  id: AnCoRepCoin1
+  suffix: StarHorizon, AnCo, 1 Енды
+  components:
+  - type: Stack
+    count: 1
+
+- type: entity
+  parent: AnCoRepCoin
+  id: AnCoRepCoin2
+  suffix: StarHorizon, AnCo, 2 Енды
+  components:
+  - type: Stack
+    count: 2
+
+- type: entity
+  parent: AnCoRepCoin
+  id: AnCoRepCoin3
+  suffix: StarHorizon, AnCo, 3 Енды
+  components:
+  - type: Stack
+    count: 3
+
+- type: entity
+  parent: AnCoRepCoin
+  id: AnCoRepCoin4
+  suffix: StarHorizon, AnCo, 4 Енды
+  components:
+  - type: Stack
+    count: 4
+
+- type: entity
+  parent: AnCoRepCoin
+  id: AnCoRepCoin5
+  suffix: StarHorizon, AnCo, 5 Енды
+  components:
+  - type: Stack
+    count: 5
+
+- type: entity
+  name: крипто-енд
+  parent: [BaseItem, BaseTKAnCoContraband]
+  id: AnCoRepCoin
+  suffix: StarHorizon, AnCo, 20 Енды
+  description: Небольшое устройство эквивалентное одному Енду корпорации.
+  components:
+  - type: Sprite
+    sprite: _Horizon/_Fractions/AnCo/Objects/Misc/repcoin.rsi
+    state: ancocoin
+  - type: Item
+    sprite: _Horizon/_Fractions/AnCo/Objects/Misc/repcoin.rsi
+    size: Tiny
+  - type: Stack
+    count: 50
+    stackType: AnCoRepCoin
+  - type: StaticPrice
+    price: 10
+  - type: StackPrice
+    price: 200
+  - type: Currency
+    price:
+      AnCoRepCoin: 1
+# конец валюты
+# категории
+- type: entity
+  id: AnCoStoreProdavan
+  abstract: true
+  components:
+  - type: Store
+    name: Терминал запроса
+    categories:
+    - AnCoUplinkWeaponryProdavan
+    - AnCoUplinkAmmoProdavan
+    - AnCoUplinkExplosivesProdavan
+    - AnCoUplinkChemicalsProdavan
+    - AnCoUplinkPointlessProdavan
+    - AnCoUplinkDisruptionProdavan
+    - AnCoUplinkWearablesProdavan
+    - AnCoUplinkKitProdavan
+    - AnCoUplinkUtilityProdavan
+    currencyWhitelist:
+    - AnCoRepCoin
+
+- type: storeCategory
+  id: AnCoUplinkWeaponryProdavan
+  name: store-category-weapons
+  priority: 0
+
+- type: storeCategory
+  id: AnCoUplinkWearablesProdavan
+  name: store-category-wearables
+  priority: 1
+
+- type: storeCategory
+  id: AnCoUplinkAmmoProdavan
+  name: store-category-ammo
+  priority: 2
+
+- type: storeCategory
+  id: AnCoUplinkExplosivesProdavan
+  name: store-category-explosives
+  priority: 3
+
+- type: storeCategory
+  id: AnCoUplinkChemicalsProdavan
+  name: store-category-chemicals
+  priority: 4
+
+- type: storeCategory
+  id: AnCoUplinkDisruptionProdavan
+  name: store-category-disruption
+  priority: 5
+
+- type: storeCategory
+  id: AnCoUplinkKitProdavan
+  name: Наборы
+  priority: 6
+
+- type: storeCategory
+  id: AnCoUplinkUtilityProdavan
+  name: store-category-utility
+  priority: 7
+
+- type: storeCategory
+  id: AnCoUplinkPointlessProdavan
+  name: store-category-pointless
+  priority: 10
+
+
+#  товары
+
+# region Гранаты
+
+- type: listing
+  id: AnCoPlasticExplodeProdavan
+  productEntity: AnCoPlasticExplode
+  cost:
+    AnCoRepCoin: 5
+  categories:
+  - AnCoUplinkExplosivesProdavan
+
+- type: listing
+  id: AnCoGranadeProdavan
+  productEntity: AnCoGranade
+  cost:
+    AnCoRepCoin: 5
+  categories:
+  - AnCoUplinkExplosivesProdavan
+
+- type: listing
+  id: GrenadeStingerAnCoTargetProdavan
+  productEntity: GrenadeStingerAnCoTarget
+  cost:
+    AnCoRepCoin: 5
+  categories:
+  - AnCoUplinkExplosivesProdavan
+
+- type: listing
+  id: AnCoGranadeSpawnSecureProdavan
+  productEntity: AnCoGranadeSpawnSecure
+  cost:
+    AnCoRepCoin: 5
+  categories:
+  - AnCoUplinkExplosivesProdavan
+
+# region Боеприпасы
+
+- type: listing
+  id: AnCoMagazineBox20Prodavan
+  productEntity: AnCoMagazineBox20
+  cost:
+    AnCoRepCoin: 5
+  categories:
+  - AnCoUplinkAmmoProdavan
+
+- type: listing
+  id: AnCoMagazineBox30Prodavan
+  productEntity: AnCoMagazineBox30
+  cost:
+    AnCoRepCoin: 5
+  categories:
+  - AnCoUplinkAmmoProdavan
+
+- type: listing
+  id: AnCoMagazineBox35Prodavan
+  productEntity: AnCoMagazineBox35
+  cost:
+    AnCoRepCoin: 5
+  categories:
+  - AnCoUplinkAmmoProdavan
+
+- type: listing
+  id: AnCoMagazineBox50Prodavan
+  productEntity: AnCoMagazineBox50
+  cost:
+    AnCoRepCoin: 5
+  categories:
+  - AnCoUplinkAmmoProdavan
+
+- type: listing
+  id: NewMagazineAnCoShotgun50Prodavan
+  productEntity: NewMagazineAnCoShotgun50
+  cost:
+    AnCoRepCoin: 5
+  categories:
+  - AnCoUplinkAmmoProdavan
+
+- type: listing
+  id: NewMagazinePistolBig35Prodavan
+  productEntity: NewMagazinePistolBig35
+  cost:
+    AnCoRepCoin: 5
+  categories:
+  - AnCoUplinkAmmoProdavan
+
+- type: listing
+  id: MagazineRifle20Prodavan
+  productEntity: MagazineRifle20
+  cost:
+    AnCoRepCoin: 5
+  categories:
+  - AnCoUplinkAmmoProdavan
+
+- type: listing
+  id: MagazinePistol35Prodavan
+  productEntity: MagazinePistol35
+  cost:
+    AnCoRepCoin: 5
+  categories:
+  - AnCoUplinkAmmoProdavan
+
+- type: listing
+  id: MagazineRifle30Prodavan
+  productEntity: MagazineRifle30
+  cost:
+    AnCoRepCoin: 5
+  categories:
+  - AnCoUplinkAmmoProdavan
+
+- type: listing
+  id: MagazineAnCoShotgun50Prodavan
+  productEntity: MagazineAnCoShotgun50
+  cost:
+    AnCoRepCoin: 5
+  categories:
+  - AnCoUplinkAmmoProdavan
+
+# region безделушки
+
+- type: listing
+  id: AnCoCandleProdavan
+  productEntity: AnCoCandle
+  cost:
+    AnCoRepCoin: 5
+  categories:
+  - AnCoUplinkPointlessProdavan
+
+- type: listing
+  id: AnCoFlippoProdavan
+  productEntity: AnCoFlippo
+  cost:
+    AnCoRepCoin: 5
+  categories:
+  - AnCoUplinkPointlessProdavan
+
+- type: listing
+  id: PenAnCoProdavan
+  productEntity: PenAnCo
+  cost:
+    AnCoRepCoin: 5
+  categories:
+  - AnCoUplinkPointlessProdavan
+
+- type: listing
+  id: BoxRationAnCoProdavan
+  productEntity: BoxRationAnCo
+  cost:
+    AnCoRepCoin: 5
+  categories:
+  - AnCoUplinkPointlessProdavan
+
+- type: listing
+  id: AnCoDiskCryptonimerProdavan
+  productEntity: AnCoDiskCryptonimer
+  cost:
+    AnCoRepCoin: 5
+  categories:
+  - AnCoUplinkPointlessProdavan
+
+- type: listing
+  id: AnCoBusinessCardProdavan
+  productEntity: AnCoBusinessCard
+  cost:
+    AnCoRepCoin: 5
+  categories:
+  - AnCoUplinkPointlessProdavan
+
+- type: listing
+  id: EncryptionKeyAnCoProdavan
+  productEntity: EncryptionKeyAnCo
+  cost:
+    AnCoRepCoin: 5
+  categories:
+  - AnCoUplinkPointlessProdavan
+
+- type: listing
+  id: BedsheetAnCoProdavan
+  productEntity: BedsheetAnCo
+  cost:
+    AnCoRepCoin: 5
+  categories:
+  - AnCoUplinkPointlessProdavan
+
+- type: listing
+  id: KnightPlushinProdavan
+  productEntity: KnightPlushin
+  cost:
+    AnCoRepCoin: 5
+  categories:
+  - AnCoUplinkPointlessProdavan
+
+- type: listing
+  id: RipsiPlushinProdavan
+  productEntity: RipsiPlushin
+  cost:
+    AnCoRepCoin: 5
+  categories:
+  - AnCoUplinkPointlessProdavan
+
+- type: listing
+  id: TitanPlushinProdavan
+  productEntity: TitanPlushin
+  cost:
+    AnCoRepCoin: 5
+  categories:
+  - AnCoUplinkPointlessProdavan
+
+- type: listing
+  id: CyclopPlushinProdavan
+  productEntity: CyclopPlushin
+  cost:
+    AnCoRepCoin: 5
+  categories:
+  - AnCoUplinkPointlessProdavan
+
+- type: listing
+  id: EngiPlushinProdavan
+  productEntity: EngiPlushin
+  cost:
+    AnCoRepCoin: 5
+  categories:
+  - AnCoUplinkPointlessProdavan
+
+- type: listing
+  id: LumaPlushinaProdavan
+  productEntity: LumaPlushina
+  cost:
+    AnCoRepCoin: 5
+  categories:
+  - AnCoUplinkPointlessProdavan
+
+# region инструментарий
+
+- type: listing
+  id: ArdonSheetProdavan
+  productEntity: ArdonSheet
+  cost:
+    AnCoRepCoin: 5
+  categories:
+  - AnCoUplinkUtilityProdavan
+
+- type: listing
+  id: KazmieSheetProdavan
+  productEntity: KazmieSheet
+  cost:
+    AnCoRepCoin: 5
+  categories:
+  - AnCoUplinkUtilityProdavan
+
+- type: listing
+  id: AnCoSuitCircuitboardProdavan
+  productEntity: AnCoSuitCircuitboard
+  cost:
+    AnCoRepCoin: 5
+  categories:
+  - AnCoUplinkUtilityProdavan
+
+- type: listing
+  id: AnCoOtherCircuitboardProdavan
+  productEntity: AnCoOtherCircuitboard
+  cost:
+    AnCoRepCoin: 5
+  categories:
+  - AnCoUplinkUtilityProdavan
+
+- type: listing
+  id: AnCoAnomalyCircuitboardProdavan
+  productEntity: AnCoAnomalyCircuitboard
+  cost:
+    AnCoRepCoin: 5
+  categories:
+  - AnCoUplinkUtilityProdavan
+
+- type: listing
+  id: AnCoWeaponCircuitboardProdavan
+  productEntity: AnCoWeaponCircuitboard
+  cost:
+    AnCoRepCoin: 5
+  categories:
+  - AnCoUplinkUtilityProdavan
+
+- type: listing
+  id: AnCoDrillCircuitboardProdavan
+  productEntity: AnCoDrillCircuitboard
+  cost:
+    AnCoRepCoin: 5
+  categories:
+  - AnCoUplinkUtilityProdavan
+
+- type: listing
+  id: AccessConfiguratorAnCoProdavan
+  productEntity: AccessConfiguratorAnCo
+  cost:
+    AnCoRepCoin: 5
+  categories:
+  - AnCoUplinkUtilityProdavan
+
+- type: listing
+  id: AnCoOmegaToolProdavan
+  productEntity: AnCoOmegaTool
+  cost:
+    AnCoRepCoin: 5
+  categories:
+  - AnCoUplinkUtilityProdavan
+
+- type: listing
+  id: ModStationJuggernautProdavan
+  productEntity: ModStationJuggernaut
+  cost:
+    AnCoRepCoin: 5
+  categories:
+  - AnCoUplinkUtilityProdavan
+
+- type: listing
+  id: ModStationJuggernautCerberusProdavan
+  productEntity: ModStationJuggernautCerberus
+  cost:
+    AnCoRepCoin: 5
+  categories:
+  - AnCoUplinkUtilityProdavan
+
+- type: listing
+  id: ModStationSyndieProdavan
+  productEntity: ModStationSyndie
+  cost:
+    AnCoRepCoin: 5
+  categories:
+  - AnCoUplinkUtilityProdavan
+
+- type: listing
+  id: ModStationEliteProdavan
+  productEntity: ModStationElite
+  cost:
+    AnCoRepCoin: 5
+  categories:
+  - AnCoUplinkUtilityProdavan
+
+- type: listing
+  id: ModStationMaximPrototypeProdavan
+  productEntity: ModStationMaximPrototype
+  cost:
+    AnCoRepCoin: 5
+  categories:
+  - AnCoUplinkUtilityProdavan
+
+- type: listing
+  id: ModStationDurandProdavan
+  productEntity: ModStationDurand
+  cost:
+    AnCoRepCoin: 5
+  categories:
+  - AnCoUplinkUtilityProdavan
+
+# region пушки
+
+- type: listing
+  id: AnCoKnifeProdavan
+  productEntity: AnCoKnife
+  cost:
+    AnCoRepCoin: 5
+  categories:
+  - AnCoUplinkWeaponryProdavan
+
+- type: listing
+  id: AnCoAxeProdavan
+  productEntity: AnCoAxe
+  cost:
+    AnCoRepCoin: 5
+  categories:
+  - AnCoUplinkWeaponryProdavan
+
+- type: listing
+  id: AnCoSwordProdavan
+  productEntity: AnCoSword
+  cost:
+    AnCoRepCoin: 5
+  categories:
+  - AnCoUplinkWeaponryProdavan
+
+- type: listing
+  id: AnCoSpearPlasmaProdavan
+  productEntity: AnCoSpearPlasma
+  cost:
+    AnCoRepCoin: 5
+  categories:
+  - AnCoUplinkWeaponryProdavan
+
+- type: listing
+  id: AnCoShovelProdavan
+  productEntity: AnCoShovel
+  cost:
+    AnCoRepCoin: 5
+  categories:
+  - AnCoUplinkWeaponryProdavan
+
+- type: listing
+  id: AnCoLineProdavan
+  productEntity: AnCoLine
+  cost:
+    AnCoRepCoin: 5
+  categories:
+  - AnCoUplinkWeaponryProdavan
+
+- type: listing
+  id: AnCoSabreProdavan
+  productEntity: AnCoSabre
+  cost:
+    AnCoRepCoin: 5
+  categories:
+  - AnCoUplinkWeaponryProdavan
+
+- type: listing
+  id: AnCoSplahProdavan
+  productEntity: AnCoSplah
+  cost:
+    AnCoRepCoin: 5
+  categories:
+  - AnCoUplinkWeaponryProdavan
+
+- type: listing
+  id: AnCoHammerProdavan
+  productEntity: AnCoHammer
+  cost:
+    AnCoRepCoin: 5
+  categories:
+  - AnCoUplinkWeaponryProdavan
+
+- type: listing
+  id: PMLaserAnCoGunProdavan
+  productEntity: PMLaserAnCoGun
+  cost:
+    AnCoRepCoin: 5
+  categories:
+  - AnCoUplinkWeaponryProdavan
+
+- type: listing
+  id: AnCoWeaponHeaterProdavan
+  productEntity: AnCoWeaponHeater
+  cost:
+    AnCoRepCoin: 5
+  categories:
+  - AnCoUplinkWeaponryProdavan
+
+- type: listing
+  id: WeaponPistolAnCoProdavan
+  productEntity: WeaponPistolAnCo
+  cost:
+    AnCoRepCoin: 5
+  categories:
+  - AnCoUplinkWeaponryProdavan
+
+- type: listing
+  id: WeaponAutoPistolAnCoProdavan
+  productEntity: WeaponAutoPistolAnCo
+  cost:
+    AnCoRepCoin: 5
+  categories:
+  - AnCoUplinkWeaponryProdavan
+
+- type: listing
+  id: WeaponAutoRiflesAnCoProdavan
+  productEntity: WeaponAutoRiflesAnCo
+  cost:
+    AnCoRepCoin: 5
+  categories:
+  - AnCoUplinkWeaponryProdavan
+
+- type: listing
+  id: WeaponRiflesAnCoProdavan
+  productEntity: WeaponRiflesAnCo
+  cost:
+    AnCoRepCoin: 5
+  categories:
+  - AnCoUplinkWeaponryProdavan
+
+- type: listing
+  id: WeaponShotgunSpeedAnCoProdavan
+  productEntity: WeaponShotgunSpeedAnCo
+  cost:
+    AnCoRepCoin: 5
+  categories:
+  - AnCoUplinkWeaponryProdavan
+
+- type: listing
+  id: WeaponShotgunAnCoProdavan
+  productEntity: WeaponShotgunAnCo
+  cost:
+    AnCoRepCoin: 5
+  categories:
+  - AnCoUplinkWeaponryProdavan
+
+- type: listing
+  id: WeaponMachineGun30AnCoProdavan
+  productEntity: WeaponMachineGun30AnCo
+  cost:
+    AnCoRepCoin: 5
+  categories:
+  - AnCoUplinkWeaponryProdavan
+
+- type: listing
+  id: WeaponRifles30AnCoProdavan
+  productEntity: WeaponRifles30AnCo
+  cost:
+    AnCoRepCoin: 5
+  categories:
+  - AnCoUplinkWeaponryProdavan
+
+- type: listing
+  id: WeaponVectorAnCoProdavan
+  productEntity: WeaponVectorAnCo
+  cost:
+    AnCoRepCoin: 5
+  categories:
+  - AnCoUplinkWeaponryProdavan
+
+- type: listing
+  id: NewWeaponShotgunAnCoProdavan
+  productEntity: NewWeaponShotgunAnCo
+  cost:
+    AnCoRepCoin: 5
+  categories:
+  - AnCoUplinkWeaponryProdavan
+
+- type: listing
+  id: WeaponC20RAnCoProdavan
+  productEntity: WeaponC20RAnCo
+  cost:
+    AnCoRepCoin: 5
+  categories:
+  - AnCoUplinkWeaponryProdavan
+
+- type: listing
+  id: AnCoDrellProdavan
+  productEntity: AnCoDrell
+  cost:
+    AnCoRepCoin: 5
+  categories:
+  - AnCoUplinkWeaponryProdavan
+
+- type: listing
+  id: AnCoBulletShieldProdavan
+  productEntity: AnCoBulletShield
+  cost:
+    AnCoRepCoin: 5
+  categories:
+  - AnCoUplinkWeaponryProdavan
+
+- type: listing
+  id: AnCoArdonShieldProdavan
+  productEntity: AnCoArdonShield
+  cost:
+    AnCoRepCoin: 5
+  categories:
+  - AnCoUplinkWeaponryProdavan

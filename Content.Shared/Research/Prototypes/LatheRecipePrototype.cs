@@ -47,6 +47,12 @@ namespace Content.Shared.Research.Prototypes
         public Dictionary<ProtoId<ReagentPrototype>, FixedPoint2>? ResultReagents;
 
         /// <summary>
+        /// Horizon. Реагенты, которые рецепт забирает из входной ёмкости станка (см. LatheComponent.ReagentInputSlotId).
+        /// </summary>
+        [DataField]
+        public Dictionary<ProtoId<ReagentPrototype>, FixedPoint2>? RequiredReagents;
+
+        /// <summary>
         ///     An entity whose sprite is displayed in the ui in place of the actual recipe result.
         /// </summary>
         [DataField]

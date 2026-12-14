@@ -1,0 +1,105 @@
+#Base
+- type: entity
+  id: AnCoAirlockAssembly
+  name: каркас шлюза анко
+  description: Оно открывается из закрывается.. Но чего то не хватает.
+  components:
+  - type: Clickable
+  - type: InteractionOutline
+  - type: Sprite
+    sprite: _Horizon/_Fractions/AnCo/Structures/Airlocks/airlock.rsi
+    state: "assembly"
+  - type: Physics
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.45,-0.45,0.45,0.45"
+        density: 110
+        mask:
+        - FullTileMask
+        layer:
+        - HumanoidBlockLayer
+  - type: Anchorable
+    delay: 2
+  - type: Pullable
+  - type: Transform
+    anchored: true
+    noRot: true
+  - type: Damageable
+    damageContainer: StructuralInorganic
+    damageModifierSet: StructuralMetallicStrong
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 300
+      behaviors:
+      - !type:DoActsBehavior
+        acts: ["Destruction"]
+  - type: Construction
+    graph: AnCoAirlock
+    node: assemblyAnCoAirlock
+  placement:
+    mode: SnapgridCenter
+
+- type: entity
+  id: AnCoAirlockGlassAssembly
+  parent: AnCoAirlockAssembly
+  name: каркас шлюза анко
+  description: Оно открывается из закрывается.. Но чего то не хватает.
+  components:
+  - type: Sprite
+    sprite: _Horizon/_Fractions/AnCo/Structures/Airlocks/airlockglass.rsi
+    state: "assembly"
+  - type: Construction
+    graph: AnCoAirlock
+    node: assemlbyAnCoAirlockGlass
+  placement:
+    mode: SnapgridCenter
+
+- type: entity
+  id: AnCoAirlockGlassOpenAssembly
+  parent: AnCoAirlockAssembly
+  name: каркас шлюза анко
+  description: Оно открывается из закрывается.. Но чего то не хватает.
+  components:
+  - type: Sprite
+    sprite: _Horizon/_Fractions/AnCo/Structures/Airlocks/airlockopen.rsi
+    state: "assembly"
+  - type: Construction
+    graph: AnCoAirlock
+    node: assemlbyAnCoAirlockGlassOpen
+  placement:
+    mode: SnapgridCenter
+
+- type: entity
+  id: AnCoAirlockShuttleAssembly
+  parent: AnCoAirlockAssembly
+  name: каркас шлюза анко
+  description: Оно открывается из закрывается.. Но чего то не хватает.
+  components:
+  - type: Sprite
+    sprite: _Horizon/_Fractions/AnCo/Structures/Airlocks/shuttle.rsi
+    state: "assembly"
+  - type: Construction
+    graph: AnCoAirlock
+    node: assemlbyAnCoAirlockShuttle
+  placement:
+    mode: SnapgridCenter
+
+- type: entity
+  id: AnCoAirlockGlassShuttleAssembly
+  parent: AnCoAirlockAssembly
+  name: каркас шлюза анко
+  description: Оно открывается из закрывается.. Но чего то не хватает.
+  components:
+  - type: Sprite
+    sprite: _Horizon/_Fractions/AnCo/Structures/Airlocks/shuttleglass.rsi
+    state: "assembly"
+  - type: Construction
+    graph: AnCoAirlock
+    node: assemlbyAnCoAirlockGlassShuttle
+  placement:
+    mode: SnapgridCenter

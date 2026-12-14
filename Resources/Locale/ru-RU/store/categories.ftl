@@ -7,6 +7,7 @@ store-category-explosives = Взрывчатка
 store-category-chemicals = Химикаты
 store-category-deception = Обманки
 store-category-disruption = Саботаж
+store-category-utility = Инструментарий
 store-category-allies = Союзники
 store-category-wearables = Броня
 store-category-attachments = Оружейные навесы

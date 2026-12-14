@@ -6,3 +6,4 @@
   weight: 90 # accounted for in jobs
   roles:
   - AnCoMercenary
+  - AnCoProdavan

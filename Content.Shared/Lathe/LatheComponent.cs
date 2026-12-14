@@ -45,6 +45,12 @@ namespace Content.Shared.Lathe
         public string? ReagentOutputSlotId;
 
         /// <summary>
+        /// Horizon. Слот ёмкости, из которой берутся реагенты для рецептов с RequiredReagents.
+        /// </summary>
+        [DataField]
+        public string? ReagentInputSlotId;
+
+        /// <summary>
         /// The default amount that's displayed in the UI for selecting the print amount.
         /// </summary>
         [DataField, AutoNetworkedField]

@@ -87,3 +87,14 @@
     eyes: ClothingEyesGlassesAnCoAgent
     wallet: ClothingWalletAnCo
     id: PDAContractorAnCo
+
+- type: startingGear
+  id: BaseAnCoGearProdavan
+  equipment:
+    pocket1: RubberStampAnCoMpac
+    pocket2: AnCoFlippo
+    eyes: ClothingEyesGlassesAnCoAgent
+    wallet: ClothingWalletAnCo
+    shoes: AnCoShoes
+    id: PDAProdavanAnCo
+    ears: ClothingHeadsetAnCo

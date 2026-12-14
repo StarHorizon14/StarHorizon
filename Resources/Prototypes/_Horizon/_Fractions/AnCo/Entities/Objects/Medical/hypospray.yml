@@ -139,7 +139,7 @@
     solution:
       maxVol: 20
       reagents:
-      - ReagentId: AnConanits
+      - ReagentId: AnConanitsMedTierThree
         Quantity: 20
 
 - type: entity
@@ -205,7 +205,7 @@
       pen:
         maxVol: 20
         reagents:
-        - ReagentId: AnConanits
+        - ReagentId: AnConanitsMedTierThree
           Quantity: 20
   - type: Hypospray
     solutionName: pen
@@ -240,7 +240,7 @@
 #       pen:
 #         maxVol: 29.5
 #         reagents:
-#         - ReagentId: AnConanits
+#         - ReagentId: AnConanitsMedTierThree
 #           Quantity: 29.5
 #   - type: Hypospray
 #     solutionName: pen

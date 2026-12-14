@@ -455,7 +455,7 @@
 
 - type: entity
   name: лазерный бур АнКо
-  parent: [BaseOperAnCoContraband, BaseWeaponAnCo]
+  parent: [BaseTKAnCoContraband, BaseWeaponAnCo]
   id: AnCoDrell
   description: Специально созданный лазер под работу с астероидами.
   suffix: StarHorizon, AnCo, Weapon

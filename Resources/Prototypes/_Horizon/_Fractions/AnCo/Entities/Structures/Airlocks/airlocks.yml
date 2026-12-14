@@ -26,6 +26,12 @@
             ArdonSheet1:
               min: 3
               max: 5
+  - type: ContainerFill
+    containers:
+      board: [ AnCoDoorElectronics ]
+  - type: Construction
+    graph: AnCoAirlock
+    node: airlockAnCoAirlockGlass
 
 - type: entity
   id: AnCoAirlockGlassOpen
@@ -56,8 +62,11 @@
               min: 3
               max: 5
   - type: Construction
-    graph: GraphAnCoAirlock
-    node: NodeAnCoAirlockGlassOpen
+    graph: AnCoAirlock
+    node: airlockAnCoAirlockGlassOpen
+  - type: ContainerFill
+    containers:
+      board: [ AnCoDoorElectronics ]
 
 - type: entity
   id: AnCoAirlockGlassDungeon
@@ -97,8 +106,11 @@
               min: 3
               max: 5
   - type: Construction
-    graph: GraphAnCoAirlock
-    node: NodeAnCoAirlockGlass
+    graph: AnCoAirlock
+    node: airlockAnCoAirlockGlass
+  - type: ContainerFill
+    containers:
+      board: [ AnCoDoorElectronics ]
 
 - type: entity
   id: AnCoAirlock
@@ -129,8 +141,11 @@
               min: 3
               max: 5
   - type: Construction
-    graph: GraphAnCoAirlock
-    node: NodeAnCoAirlock
+    graph: AnCoAirlock
+    node: airlockAnCoAirlock
+  - type: ContainerFill
+    containers:
+      board: [ AnCoDoorElectronics ]
 
 # для шаттлов йоу
 
@@ -164,8 +179,11 @@
       - !type:DoActsBehavior
         acts: ["Destruction"]
   - type: Construction
-    graph: GraphAnCoAirlock
-    node: NodeAnCoAirlockGlassShuttle
+    graph: AnCoAirlock
+    node: airlockAnCoAirlockGlassShuttle
+  - type: ContainerFill
+    containers:
+      board: [ AnCoDoorElectronics ]
 
 - type: entity
   id: AnCoAirlockShuttle
@@ -197,6 +215,65 @@
       - !type:DoActsBehavior
         acts: ["Destruction"]
   - type: Construction
-    graph: GraphAnCoAirlock
-    node: NodeAnCoAirlockShuttle
+    graph: AnCoAirlock
+    node: airlockAnCoAirlockShuttle
+  - type: ContainerFill
+    containers:
+      board: [ AnCoDoorElectronics ]
+
+- type: entity
+  id: AnCoAirlockOfficer
+  parent: AnCoAirlock
+  name: стеклянный шлюз АнКо
+  suffix: StarHorizon, AnCo, Structure, Officer
+  description: зачем им окна?
+  components:
+  - type: ContainerFill
+    containers:
+      board: [ AnCoDoorElectronicsOfficer ]
+
+- type: entity
+  id: AnCoAirlockGlassOfficer
+  parent: AnCoAirlockGlass
+  name: стеклянный шлюз АнКо
+  suffix: StarHorizon, AnCo, Structure, Officer
+  description: зачем им окна?
+  components:
+  - type: ContainerFill
+    containers:
+      board: [ AnCoDoorElectronicsOfficer ]
+
+- type: entity
+  id: AnCoAirlockGlassOpenOfficer
+  parent: AnCoAirlockGlassOpen
+  name: стеклянный шлюз АнКо
+  suffix: StarHorizon, AnCo, Structure, Officer
+  description: зачем им окна?
+  components:
+  - type: ContainerFill
+    containers:
+      board: [ AnCoDoorElectronicsOfficer ]
+
+- type: entity
+  id: AnCoAirlockShuttleOfficer
+  parent: AnCoAirlockShuttle
+  name: стеклянный шлюз АнКо
+  suffix: StarHorizon, AnCo, Structure, Officer
+  description: зачем им окна?
+  components:
+  - type: ContainerFill
+    containers:
+      board: [ AnCoDoorElectronicsOfficer ]
+
+- type: entity
+  id: AnCoAirlockGlassShuttleOfficer
+  parent: AnCoAirlockGlassShuttle
+  name: стеклянный шлюз АнКо
+  suffix: StarHorizon, AnCo, Structure, Officer
+  description: зачем им окна?
+  components:
+  - type: ContainerFill
+    containers:
+      board: [ AnCoDoorElectronicsOfficer ]
+
 # прочность казмиевой стены

@@ -58,6 +58,13 @@
 
 - type: jobIcon
   parent: JobIcon
+  id: JobIconProdavanAnCo
+  icon:
+    sprite: /Textures/_Horizon/_Fractions/AnCo/Interface/Misc/jobicon.rsi
+    state: endi
+
+- type: jobIcon
+  parent: JobIcon
   id: JobIconWelcomeAnCo
   icon:
     sprite: /Textures/_Horizon/_Fractions/AnCo/Interface/Misc/jobicon.rsi

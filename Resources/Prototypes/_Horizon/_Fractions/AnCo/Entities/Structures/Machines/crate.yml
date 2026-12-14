@@ -98,7 +98,7 @@
   components:
   - type: StorageFill
     contents:
-      - id: ReliableContainerAnConanits
+      - id: ReliableContainerAnConanitsMed
         amount: 1
       - id: BoxRationAnCo
         amount: 1

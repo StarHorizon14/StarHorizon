@@ -18,6 +18,44 @@
     vendPrice: 1000
 
 - type: entity
+  parent: [ClothingShoesMilitaryBase, BaseAnCoContraband]
+  id: AnCoBootsHeavy
+  suffix: StarHorizon, AnCo
+  name: тяжелые боевые ботинки АнКо
+  description: Ботинки с укреплённой подошвой из кристалла Ардония.
+  components:
+  - type: Sprite
+    sprite: _Horizon/_Fractions/AnCo/Clothing/Shoes/Boots/heavy-boot.rsi
+  - type: Clothing
+    sprite: _Horizon/_Fractions/AnCo/Clothing/Shoes/Boots/heavy-boot.rsi
+  - type: Tag
+    tags: [] # Выносим с ВЛа для хамелеонки
+  - type: ClothingSlowOnDamageModifier
+    modifier: 1
+  - type: StaticPrice
+    price: 500
+    vendPrice: 2000
+
+- type: entity
+  parent: [ClothingShoesMilitaryBase, BaseAnCoContraband]
+  id: AnCoShoes
+  suffix: StarHorizon, AnCo
+  name: корпоративные туфли АнКо
+  description: Вы можете засунуть сюда нож. Зачем? Потому что можете.
+  components:
+  - type: Sprite
+    sprite: _Horizon/_Fractions/AnCo/Clothing/Shoes/Boots/shoes.rsi
+  - type: Clothing
+    sprite: _Horizon/_Fractions/AnCo/Clothing/Shoes/Boots/shoes.rsi
+  - type: Tag
+    tags: [] # Выносим с ВЛа для хамелеонки
+  - type: ClothingSlowOnDamageModifier
+    modifier: 0.2
+  - type: StaticPrice
+    price: 500
+    vendPrice: 2000
+
+- type: entity
   parent: [ClothingShoesBootsMagBase, BaseAnCoContraband]
   id: AnCoClothingShoesBootsMag
   name: магнитные ботинки АнКо

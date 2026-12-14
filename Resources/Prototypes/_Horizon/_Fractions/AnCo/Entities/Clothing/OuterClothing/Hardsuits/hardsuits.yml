@@ -197,13 +197,17 @@
     sprintModifier: 1
   - type: ExplosionResistance
     damageCoefficient: 0.8
+  - type: Storage
+    maxItemSize: Normal
+    grid:
+    - 0,0,1,1
 
 - type: entity
   parent: [NFClothingOuterEVASuitBase, BaseAnCoContraband]
   id: ClothingOuterHardsuitGranite
   suffix: StarHorizon, AnCo, HardSuit
   name: Гранит
-  description: Тяжелый боевой скафандр класса ВО, используется для подавления противника.
+  description: Тяжелый боевой скафандр класса ВО, используется для подавления противника. 
   components:
   - type: Sprite
     sprite: _Horizon/_Fractions/AnCo/Clothing/OuterClothing/Hardsuits/granite.rsi
@@ -231,13 +235,17 @@
         Caustic: 0.5
   - type: ExplosionResistance
     damageCoefficient: 0.4
+  - type: Storage
+    maxItemSize: Normal
+    grid:
+    - 0,0,1,1
 
 - type: entity
   parent: [NFClothingOuterEVASuitBase, BaseAnCoContraband]
   id: ClothingOuterHardsuitDusk
   suffix: StarHorizon, AnCo, HardSuit
   name: Сумрак
-  description: Скафандр класса СО, используется в опасных средах для организма.
+  description: Скафандр класса СО, используется в опасных средах для организма. 
   components:
   - type: Sprite
     sprite: _Horizon/_Fractions/AnCo/Clothing/OuterClothing/Hardsuits/dusk.rsi
@@ -265,6 +273,10 @@
         Caustic: 0.5
   - type: ExplosionResistance
     damageCoefficient: 0.6
+  - type: Storage
+    maxItemSize: Normal
+    grid:
+    - 0,0,1,1
 
 - type: entity
   parent: ClothingOuterHardsuitKnight

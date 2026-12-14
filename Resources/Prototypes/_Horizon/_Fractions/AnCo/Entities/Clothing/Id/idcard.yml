@@ -235,3 +235,25 @@
     - AccessAnCoWelcome
     - Maintenance
     - AccessAnCoCadet
+
+- type: entity
+  parent: AnCoStandartID
+  id: AnCoProdavanID
+  suffix: StarHorizon, AnCo
+  name: карта МпАК
+  description: Карта с необходимыми для членов АнКо доступами.
+  components:
+  - type: Sprite
+    layers:
+    - state: default
+    - state: endi
+  - type: Item
+  - type: IdCard
+    jobTitle: Менеджер по Активам Корпорации
+    jobIcon: JobIconProdavanAnCo
+  - type: Access
+    tags:
+    - AccessAnCoWelcome
+    - Maintenance
+    - AccessAnCoCadet
+    - AccessAnCoOfficer

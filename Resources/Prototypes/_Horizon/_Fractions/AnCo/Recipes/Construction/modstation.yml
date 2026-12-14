@@ -23,8 +23,14 @@
           steps:
             - tag: AnCoUpgradeJuggernaut
               doAfter: 4
+        - to: donecerberus
+          steps:
+            - tag: AnCoUpgradeJuggernautCerberus
+              doAfter: 4
     - node: done
       entity: ClothingOuterHardsuitAnCoJuggernaut
+    - node: donecerberus
+      entity: ClothingOuterHardsuitCerberus
 
 - type: constructionGraph
   id: AnCoUpgradeElite

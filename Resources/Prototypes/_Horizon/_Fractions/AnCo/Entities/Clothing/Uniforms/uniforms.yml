@@ -154,3 +154,36 @@
     sprite:  _Horizon/_Fractions/AnCo/Clothing/OuterClothing/Dress/ardon-dress.rsi
   - type: Clothing
     sprite:  _Horizon/_Fractions/AnCo/Clothing/OuterClothing/Dress/ardon-dress.rsi
+
+- type: entity
+  suffix: StarHorizon, AnCo
+  description: Стильный пиджак из казмия, то что нужно для внушения силы.
+  name: корпоративный пиджак
+  parent: [ClothingOuterBaseMedium, BaseAnCoContraband]
+  id: ArdonDiplomateVests
+  components:
+  - type: Sprite
+    sprite:  _Horizon/_Fractions/AnCo/Clothing/OuterClothing/Vests/vest-diplomate.rsi
+  - type: Clothing
+    sprite:  _Horizon/_Fractions/AnCo/Clothing/OuterClothing/Vests/vest-diplomate.rsi
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.6
+        Slash: 0.6
+        Piercing: 0.5
+        Heat: 0.6
+  - type: ExplosionResistance
+    damageCoefficient: 0.7
+
+- type: entity
+  suffix: StarHorizon, AnCo
+  description: Вы, бумага и Ардон неразлучные друзья, такие же как пламя и кислород.
+  name: ардоновая рубашка
+  parent: [SuitAnCo, BaseAnCoContraband]
+  id: AnCoDiplomateUniform
+  components:
+  - type: Sprite
+    sprite:  _Horizon/_Fractions/AnCo/Clothing/Uniforms/uniform-diplomate.rsi
+  - type: Clothing
+    sprite:  _Horizon/_Fractions/AnCo/Clothing/Uniforms/uniform-diplomate.rsi

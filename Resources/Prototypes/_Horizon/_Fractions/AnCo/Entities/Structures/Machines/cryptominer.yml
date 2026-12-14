@@ -118,10 +118,17 @@
   components:
   - type: CryptominerHub
   - type: Sprite
-    sprite: _Horizon/_Fractions/AnCo/Structures/Machines/server.rsi
+    sprite: _Horizon/_Fractions/AnCo/Structures/Machines/serverendi.rsi
     snapCardinals: true
     layers:
-      - state: icon
+    - state: base
+    - state: base-unshaded
+      shader: unshaded
+      map: ["enum.PowerDeviceVisualLayers.Powered"]
+      visible: False
+    - state: disk-unshaded
+      visible: False
+      shader: unshaded
   - type: Appearance
   - type: DeviceLinkSink
     ports:
@@ -171,6 +178,22 @@
       machine_board: !type:Container
       machine_parts: !type:Container
       hub_disk_slot: !type:ContainerSlot
+  - type: GenericVisualizer
+    visuals:
+      enum.PowerDeviceVisuals.Powered:
+        enum.PowerDeviceVisualLayers.Powered:
+          True: { visible: true }
+          False: { visible: false }
+  - type: ItemMapper
+    mapLayers:
+      disk-unshaded:
+        minCount: 1
+        whitelist:
+          components:
+          - CryptominerDisk
+
+
+
 
 - type: entity
   parent: [CybersunDataMiner, BaseAnCoContraband]
