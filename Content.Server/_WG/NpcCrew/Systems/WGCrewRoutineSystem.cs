@@ -1,5 +1,5 @@
 using System.Linq;
-using Content.Server._WG.NpcVehicleCrew; // StarHorizon: stands in for Wolfgate's Dormancy, WG-PORT(Dormancy)
+using Content.Server._WG.Dormancy;
 using Content.Server._WG.NpcCrew.Components;
 using Content.Server.NPC.HTN;
 using Content.Server.Shuttles.Components;
@@ -23,7 +23,7 @@ public sealed partial class WGCrewRoutineSystem : EntitySystem
     [Dependency] private WGCrewWeaponSystem _weapons = default!;
     [Dependency] private WGCrewWorkSystem _work = default!;
     [Dependency] private MobStateSystem _mobs = default!;
-    [Dependency] private WGVehicleCrewPresenceSystem _dormancy = default!; // WG-PORT(Dormancy): WGDormancySystem
+    [Dependency] private WGDormancySystem _dormancy = default!;
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private IRobustRandom _random = default!;
 

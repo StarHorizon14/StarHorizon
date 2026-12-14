@@ -3,7 +3,7 @@ using System.Linq;
 using System.Numerics;
 using Content.IntegrationTests.Pair;
 using Content.Server._WG.Cowardice;
-// using Content.Server._WG.Strangers; // WG-PORT(Strangers)
+using Content.Server._WG.Strangers;
 using Content.Server._WG.Traders;
 using Content.Shared.ActionBlocker;
 using Content.Shared.Damage;
@@ -73,7 +73,6 @@ public sealed class CowardiceTest
         return npc;
     }
 
-#if WG_PORT_STRANGERS // WG-PORT(Strangers): these three use the stranger beggar
     [Test]
     public async Task ADrawnGunMakesACowardCowerUntilHeCalmsDown()
     {
@@ -165,7 +164,6 @@ public sealed class CowardiceTest
         await pair.CleanReturnAsync();
     }
 
-#endif
 
     [Test]
     public async Task ATraderRunsTheWayHeDoesWhenHurtAndStillTradesAfter()

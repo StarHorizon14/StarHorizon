@@ -1,6 +1,6 @@
 # Тесты порта Wolfgate
 
-Обновлено: 2026-12-14 00:16. Все тесты `_WG` в одном файле, каждый запускается отдельно. ✅ прошёл, ❌ упал, ⬜ ещё не запускался. Сначала идут тесты ИИ.
+Обновлено: 2026-12-14. Все тесты `_WG` в одном файле, каждый запускается отдельно. ✅ прошёл, ❌ упал, ⬜ ещё не запускался. Сначала идут тесты ИИ.
 
 Запуск из корня репозитория: собрать `dotnet build Content.IntegrationTests/Content.IntegrationTests.csproj -c Debug -p:WarningLevel=0`, затем `python -u Tools/wolfgate_tests/onebyone.py [Модуль ...]`. Без модулей идут все тесты без результата; `--rerun-failed` повторяет упавшие. На Linux нужна `libfreetype6`. Пока идёт прогон, проект не пересобирать.
 
@@ -14,16 +14,19 @@
 | NpcFacing (ИИ) | 2 | 2 | 0 | 0 |
 | CrewBarks (ИИ) | 3 | 3 | 0 | 0 |
 | Cleaning (ИИ) | 3 | 3 | 0 | 0 |
-| Cowardice (ИИ) | 2 | 2 | 0 | 0 |
+| Cowardice (ИИ) | 5 | 5 | 0 | 0 |
 | HullBond (ИИ) | 3 | 3 | 0 | 0 |
 | BattleLoad (ИИ) | 2 | 2 | 0 | 0 |
 | Hailing (ИИ) | 9 | 9 | 0 | 0 |
 | Traders (ИИ) | 15 | 15 | 0 | 0 |
 | ShipCommand (ИИ) | 19 | 19 | 0 | 0 |
 | BoardingAction (ИИ) | 14 | 14 | 0 | 0 |
-| Encounters (ИИ) | 104 | 104 | 0 | 0 |
+| Encounters (ИИ) | 117 | 117 | 0 | 0 |
 | AiCamp (ИИ) | 2 | 2 | 0 | 0 |
 | PlanetControl (ИИ) | 1 | 1 | 0 | 0 |
+| Strangers (ИИ) | 15 | 15 | 0 | 0 |
+| Dormancy (ИИ) | 1 | 1 | 0 | 0 |
+| ShipSquatters (ИИ) | 1 | 1 | 0 | 0 |
 | AdminObserver | 17 | 17 | 0 | 0 |
 | Boombox | 2 | 2 | 0 | 0 |
 | Cockpit | 4 | 4 | 0 | 0 |
@@ -45,7 +48,7 @@
 | Tether | 32 | 32 | 0 | 0 |
 | TractorBeam | 54 | 54 | 0 | 0 |
 | Warheads | 7 | 7 | 0 | 0 |
-| **Всего** | **639** | **639** | **0** | **0** |
+| **Всего** | **672** | **672** | **0** | **0** |
 
 ## NpcCrew
 
@@ -288,6 +291,9 @@
 |---|---|---|---|
 | ✅ | CowardiceTest.ATraderRunsTheWayHeDoesWhenHurtAndStillTradesAfter | 73 |  |
 | ✅ | CowardiceTest.OnlyCiviliansHaveNerve | 101 |  |
+| ✅ | CowardiceTest.ADrawnGunMakesACowardCowerUntilHeCalmsDown | 189 |  |
+| ✅ | CowardiceTest.ABraveManIgnoresTheGunAndAnUnarmedPlayerIsNoThreat | 188 |  |
+| ✅ | CowardiceTest.EnoughHitsBreakABeggarWhoWasFightingBack | 2 |  |
 
 ## HullBond
 
@@ -489,6 +495,19 @@
 | ✅ | WGEncounterTest.EncounterWhoseCrewAreAllDeadIsOver | 69 |  |
 | ✅ | WGEncounterVehicleInteriorTest.VehicleInteriorIsNotOpenSpaceTest | 60 |  |
 | ✅ | WGTestShuttleTest.TestShuttleSpawnsWithItsCrew | 68 |  |
+| ✅ | WGEncounterTest.PeacefulEncounterWorksOnItsHulls("WGEncounterFreightSmall") | 129 |  |
+| ✅ | WGEncounterTest.PeacefulEncounterWorksOnItsHulls("WGEncounterFreightMedium") | 21 |  |
+| ✅ | WGEncounterTest.PeacefulEncounterWorksOnItsHulls("WGEncounterFreightLarge") | 30 |  |
+| ✅ | WGEncounterTest.PeacefulEncounterWorksOnItsHulls("WGEncounterStrandedSmall") | 14 |  |
+| ✅ | WGEncounterTest.PeacefulEncounterWorksOnItsHulls("WGEncounterStrandedMedium") | 3 |  |
+| ✅ | WGEncounterTest.PeacefulEncounterWorksOnItsHulls("WGEncounterStrandedLarge") | 4 |  |
+| ✅ | WGEncounterTest.PeacefulEncounterWorksOnItsHulls("WGEncounterWanderingTrader") | 1 |  |
+| ✅ | WGEncounterTest.PeacefulEncounterWorksOnItsHulls("WGEncounterSurplusTrader") | 2 |  |
+| ✅ | WGEncounterTest.PeacefulEncounterWorksOnItsHulls("WGEncounterCuriosTrader") | 2 |  |
+| ✅ | WGEncounterTest.PeacefulEncounterWorksOnItsHulls("WGEncounterMedicTrader") | 2 |  |
+| ✅ | WGEncounterTest.PeacefulEncounterWorksOnItsHulls("WGEncounterShipwrightTrader") | 7 |  |
+| ✅ | WGEncounterTest.PeacefulEncounterWorksOnItsHulls("WGEncounterFenceTrader") | 5 |  |
+| ✅ | WGEncounterTest.HaulerCargoCanAllBeSpawned | 123 |  |
 
 ## AiCamp
 
@@ -880,3 +899,35 @@
 | ✅ | WGWarheadTest.EraseRadiusWipesGroundZero | 71 |  |
 | ✅ | WGWarheadTest.BlastRadiusEstimateGrowsWithYield | 1 |  |
 | ✅ | WGWarheadWiresTest.OneWireDisarmsTheOtherDetonates | 66 |  |
+
+## Strangers
+
+| | Тест | Время, с | Ошибка |
+|---|---|---|---|
+| ✅ | StrangerTest.APoliteNoLeavesTheDealerCalm(NotInterested) | 3 |  |
+| ✅ | StrangerTest.ACamperSetsOffToMeetAVisitorAndTheRestStayPut | 4 |  |
+| ✅ | StrangerTest.APoliteNoLeavesTheDealerCalm(TooRichForMe) | 2 |  |
+| ✅ | StrangerTest.ARoamerWandersOff | 4 |  |
+| ✅ | StrangerTest.ARoamerLingersBetweenLegs | 7 |  |
+| ✅ | StrangerTest.RefusingACamperTurnsTheWholeCampHostile("WGStrangerMugger",1) | 3 |  |
+| ✅ | StrangerTest.IgnoringTheDealerLeavesHimCalm | 6 |  |
+| ✅ | StrangerTest.ShotWithAGunHeTurnsAndRemembers | 2 |  |
+| ✅ | StrangerTest.RefusingACamperTurnsTheWholeCampHostile("WGStrangerDealer",2) | 3 |  |
+| ✅ | StrangerTest.TheDealerHailsAndTurnsOnYouWhenThreatened | 2 |  |
+| ✅ | StrangerTest.TheCamperWalksHomeAfterTheTalk | 3 |  |
+| ✅ | StrangerTest.TheDealerSellsForCashInHand | 2 |  |
+| ✅ | StrangerTest.TheSquatterAttacksOnSightAndDropsHisKey | 2 |  |
+| ✅ | StrangerTest.TheStalkerTurnsUpAboardYourShip | 3 |  |
+| ✅ | StrangerTest.WalkingIntoTheCampIsNotHostile | 3 |  |
+
+## Dormancy
+
+| | Тест | Время, с | Ошибка |
+|---|---|---|---|
+| ✅ | DormancyTest.OnlyBiomeMapsSleepAndOnlyFarFromPlayers | 3 |  |
+
+## ShipSquatters
+
+| | Тест | Время, с | Ошибка |
+|---|---|---|---|
+| ✅ | ShipSquatterTest.OnlyOnABiomeMapAndOnlyWhenTurnedOn | 3 |  |

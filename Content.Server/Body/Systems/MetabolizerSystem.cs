@@ -22,6 +22,7 @@ namespace Content.Server.Body.Systems
     /// <inheritdoc/>
     public sealed partial class MetabolizerSystem : SharedMetabolizerSystem
     {
+        [Dependency] private Content.Server._WG.Dormancy.WGDormancySystem _wgDormancy = default!; // WOLFGATE(Dormancy): skips NPC bodies nobody is near
         [Dependency] private IGameTiming _gameTiming = default!;
         [Dependency] private IPrototypeManager _prototypeManager = default!;
         [Dependency] private IRobustRandom _random = default!;
@@ -91,6 +92,7 @@ namespace Content.Server.Body.Systems
                     continue;
 
                 metab.NextUpdate += metab.AdjustedUpdateInterval;
+                if (_wgDormancy.BodySleeps(uid)) continue; // WOLFGATE(Dormancy): an NPC body no player is near on a planet skips its upkeep
                 TryMetabolize((uid, metab));
             }
         }

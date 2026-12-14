@@ -1,3 +1,4 @@
+using Content.Server._WG.Dormancy;
 using Content.Server._WG.NpcCrew.Components;
 using Content.Server._WG.NpcCrew.Systems;
 using Content.Server._WG.Vehicles.Core;
@@ -55,7 +56,7 @@ public sealed partial class WGVehicleCrewSystem : EntitySystem
     [Dependency] private ExamineSystemShared _examine = default!;
     [Dependency] private MobStateSystem _mobState = default!;
     [Dependency] private PathfindingSystem _pathfinding = default!;
-    [Dependency] private WGVehicleCrewPresenceSystem _dormancy = default!; // StarHorizon: stands in for Wolfgate's Dormancy
+    [Dependency] private WGDormancySystem _dormancy = default!;
 
     private static readonly TimeSpan ThinkInterval = TimeSpan.FromSeconds(0.2);
 

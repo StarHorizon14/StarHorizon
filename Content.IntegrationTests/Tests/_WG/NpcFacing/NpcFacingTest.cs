@@ -53,7 +53,7 @@ public sealed class NpcFacingTest
     }
 
     /// <summary>Strangers and crew, whose brains never touched combat mode before they existed, look the way a steering order sends them.</summary>
-    // WG-PORT(Strangers): [TestCase("WGStrangerDealer")]
+    [TestCase("WGStrangerDealer")]
     [TestCase("WGMobCrewDeckhand")]
     public async Task NpcLooksTheWayItIsSentWalking(string proto)
     {

@@ -27,6 +27,7 @@ public sealed partial class MoverController : SharedMoverController
         "physics_active_mover_count",
         "Active amount of InputMovers being processed by MoverController");
 
+    [Dependency] private Content.Server._WG.Dormancy.WGDormancySystem _wgDormancy = default!; // WOLFGATE(Dormancy): skips NPC bodies nobody is near
     [Dependency] private ThrusterSystem _thruster = default!;
     [Dependency] private SharedTransformSystem _xformSystem = default!;
 
@@ -208,6 +209,10 @@ public sealed partial class MoverController : SharedMoverController
         {
             if (IsPaused(uid) && !HasComp<GhostComponent>(uid)) // Frontier: Skip processing paused entities. Ghosts are excepted for mapping reasons
                 continue; // Frontier
+
+            // WOLFGATE(Dormancy): an NPC at rest with no input on planet ground no player is near has nothing to move
+            if (mover.HeldMoveButtons == MoveButtons.None && !HasComp<MovementRelayTargetComponent>(uid) && _wgDormancy.MoverSleeps(uid))
+                continue;
 
             InsertMover((uid, mover));
         }

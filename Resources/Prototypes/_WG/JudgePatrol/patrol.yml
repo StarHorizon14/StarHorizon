@@ -12,7 +12,7 @@
     outerClothing: ClothingOuterRobesJudge
     shoes: ClothingShoesBootsCombat
     belt: ClothingBeltSecurityWebbing
-    pocket1: WeaponPistolMk58
+    pocket1: NFWeaponPistolMk58 # WG-PORT(IgnoredPrototypes): was WeaponPistolMk58
     pocket2: NFMagazinePistol35 # WOLFGATE(NpcCrew): Magazine45_ACPPistolFMJ in Wolfgate
     ears: WGCrewHeadset
   storage:
@@ -29,10 +29,10 @@
     head: ClothingHeadHelmetBasic
     shoes: ClothingShoesBootsCombat
     gloves: ClothingHandsGlovesColorBlack
-    back: WeaponRifleLecter
+    back: NFWeaponRifleAssaultLecter # WG-PORT(IgnoredPrototypes): was WeaponRifleLecter
     belt: ClothingBeltSecurityWebbing
     pocket1: NFMagazineRifle20 # WOLFGATE(NpcCrew): Magazine68x52mmCaseless
-    pocket2: WeaponPistolMk58
+    pocket2: NFWeaponPistolMk58 # WG-PORT(IgnoredPrototypes): was WeaponPistolMk58
     ears: WGCrewHeadset
   storage:
     belt:

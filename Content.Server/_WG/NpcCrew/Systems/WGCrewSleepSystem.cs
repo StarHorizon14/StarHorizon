@@ -1,4 +1,4 @@
-using Content.Server._WG.NpcVehicleCrew; // StarHorizon: stands in for Wolfgate's Dormancy, WG-PORT(Dormancy)
+using Content.Server._WG.Dormancy;
 using Content.Server._WG.NpcCrew.Components;
 using Content.Server.Atmos.EntitySystems;
 using Content.Server.NPC.Components;
@@ -24,7 +24,7 @@ public sealed partial class WGCrewSleepSystem : EntitySystem
     [Dependency] private WGCrewWorkSystem _work = default!;
     [Dependency] private WGCrewEvaSystem _eva = default!;
     [Dependency] private AtmosphereSystem _atmos = default!;
-    [Dependency] private WGVehicleCrewPresenceSystem _dormancy = default!; // WG-PORT(Dormancy): WGDormancySystem
+    [Dependency] private WGDormancySystem _dormancy = default!;
     [Dependency] private SharedMapSystem _map = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
 

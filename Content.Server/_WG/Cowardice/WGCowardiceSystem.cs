@@ -1,7 +1,7 @@
 using System.Linq;
 using System.Numerics;
 using Content.Server._WG.NpcCrew.Systems;
-// WG-PORT(Strangers): using Content.Server._WG.Strangers;
+using Content.Server._WG.Strangers;
 using Content.Server._WG.Traders;
 using Content.Server.Chat.Systems;
 using Content.Server.NPC.Components;
@@ -50,7 +50,7 @@ public sealed class WGCowardiceSystem : EntitySystem
     [Dependency] private TraderFleeSystem _traderFlee = default!;
     [Dependency] private TraderSystem _trader = default!;
     [Dependency] private WGCrewSystem _crew = default!;
-    // WG-PORT(Strangers): [Dependency] private WGStrangerSystem _strangers = default!;
+    [Dependency] private WGStrangerSystem _strangers = default!;
 
     /// <summary>Within this a drawn gun is a threat whichever way it points.</summary>
     private const float PointBlank = 3f;
@@ -72,7 +72,7 @@ public sealed class WGCowardiceSystem : EntitySystem
     {
         base.Initialize();
         SubscribeLocalEvent<WGCowardiceComponent, BeforeDamageChangedEvent>(OnDamaged,
-            before: []); // WG-PORT(OnyxWounds, Strangers): before WoundDamageRoutingSystem, WGStrangerSystem
+            before: [typeof(WGStrangerSystem)]); // WG-PORT(OnyxWounds): and before WoundDamageRoutingSystem
         SubscribeLocalEvent<WGCowardiceComponent, UpdateCanMoveEvent>(OnCanMove);
         SubscribeLocalEvent<WGCowardiceComponent, AttackAttemptEvent>(OnAttack);
     }
@@ -220,10 +220,10 @@ public sealed class WGCowardiceSystem : EntitySystem
             return false;
 
         var trader = TryComp(ent, out TraderComponent? serving) ? serving : null;
-        // WG-PORT(Strangers): var strangers = TryComp(ent, out WGStrangerComponent? stranger) ? stranger : null;
+        var strangers = TryComp(ent, out WGStrangerComponent? stranger) ? stranger : null;
         if (trader?.Customer != null)
             _trader.EndConversation((ent, trader), false);
-        // WG-PORT(Strangers): if (strangers != null) _strangers.Frighten((ent, strangers), threat);
+        if (strangers != null) _strangers.Frighten((ent, strangers), threat);
 
         coward.Threat = threat;
         coward.Until = now + TimeSpan.FromSeconds(_random.NextFloat(coward.MinSeconds, Math.Max(coward.MinSeconds, coward.MaxSeconds)));
