@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "license": "CLA with hosting restrictions",
+  "copyright": "Temporary placeholder for StarHorizon, replace with the author's sprite",
+  "size": {
+    "x": 64,
+    "y": 64
+  },
+  "states": [
+    {
+      "name": "icon"
+    },
+    {
+      "name": "working-unshaded"
+    }
+  ]
+}

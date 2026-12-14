@@ -1,0 +1,79 @@
+<controls:FancyWindow xmlns="https://spacestation14.io"
+                      xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
+                      xmlns:hack="clr-namespace:Content.Client._Horizon._Fractions.AnCo.WeaponCaseHack"
+                      xmlns:reactor="clr-namespace:Content.Client._Horizon._Fractions.AnCo.ArdonReactor"
+                      Title="{Loc 'anco-ardon-reactor-window-title'}"
+                      MinSize="560 760"
+                      SetSize="560 760">
+    <Control>
+        <!-- Чёрный фон консоли на всё содержимое -->
+        <PanelContainer Name="BackgroundPanel" />
+
+        <BoxContainer Orientation="Vertical" Margin="10">
+            <!-- Состояние реактора -->
+            <PanelContainer Name="StatusPanel" HorizontalExpand="True">
+                <BoxContainer Orientation="Vertical" Margin="10 5">
+                    <BoxContainer Orientation="Horizontal" HorizontalExpand="True">
+                        <Label Name="StateTitle" Text="{Loc 'anco-ardon-reactor-state-title'}" />
+                        <Control HorizontalExpand="True" />
+                        <Label Name="StateLabel" />
+                    </BoxContainer>
+                    <BoxContainer Orientation="Horizontal" HorizontalExpand="True">
+                        <Label Name="TemperatureTitle" Text="{Loc 'anco-ardon-reactor-temperature-title'}" />
+                        <Control HorizontalExpand="True" />
+                        <Label Name="TemperatureLabel" />
+                    </BoxContainer>
+                    <BoxContainer Orientation="Horizontal" HorizontalExpand="True">
+                        <Label Name="OutputTitle" Text="{Loc 'anco-ardon-reactor-output-title'}" />
+                        <Control HorizontalExpand="True" />
+                        <Label Name="OutputLabel" />
+                    </BoxContainer>
+                    <BoxContainer Orientation="Horizontal" HorizontalExpand="True">
+                        <Label Name="CoolantTitle" Text="{Loc 'anco-ardon-reactor-coolant-title'}" />
+                        <Control HorizontalExpand="True" />
+                        <Label Name="CoolantLabel" />
+                    </BoxContainer>
+                    <reactor:AnCoReactorBar Name="CoolantBar" HorizontalExpand="True" MinHeight="10" Margin="0 2 0 4" />
+                    <BoxContainer Name="IgnitionBox" Orientation="Vertical" HorizontalExpand="True">
+                        <BoxContainer Orientation="Horizontal" HorizontalExpand="True">
+                            <Label Name="IgnitionTitle" Text="{Loc 'anco-ardon-reactor-ignition-title'}" />
+                            <Control HorizontalExpand="True" />
+                            <Label Name="IgnitionLabel" />
+                        </BoxContainer>
+                        <reactor:AnCoReactorBar Name="IgnitionBar" HorizontalExpand="True" MinHeight="10" Margin="0 2 0 4" />
+                    </BoxContainer>
+                </BoxContainer>
+            </PanelContainer>
+
+            <Control MinHeight="10" />
+
+            <!-- Стержни 2x2 с ползунками -->
+            <PanelContainer Name="RodPanel" HorizontalExpand="True" VerticalExpand="True">
+                <GridContainer Name="RodGrid" Columns="2" HorizontalExpand="True" VerticalExpand="True"
+                               HorizontalAlignment="Center" VerticalAlignment="Center" Margin="10" />
+            </PanelContainer>
+
+            <Control MinHeight="10" />
+
+            <!-- Подсказка/предупреждение -->
+            <PanelContainer Name="MessagePanel" HorizontalExpand="True">
+                <RichTextLabel Name="MessageLabel" HorizontalExpand="True" Margin="10 6" />
+            </PanelContainer>
+
+            <Control MinHeight="10" />
+
+            <!-- Управление -->
+            <BoxContainer Orientation="Horizontal" HorizontalExpand="True">
+                <hack:AnCoConsoleButton Name="StartButton" Text="{Loc 'anco-ardon-reactor-button-start'}" HorizontalExpand="True" MinHeight="35" />
+                <Control MinWidth="10" />
+                <hack:AnCoConsoleButton Name="AutoButton" HorizontalExpand="True" MinHeight="35" />
+            </BoxContainer>
+            <Control MinHeight="10" />
+            <reactor:AnCoReactorEmergencyButton Name="EmergencyButton" Text="{Loc 'anco-ardon-reactor-button-emergency'}"
+                                                HorizontalExpand="True" MinHeight="54" />
+        </BoxContainer>
+
+        <!-- Scanlines поверх всего -->
+        <hack:AnCoConsoleScanlines />
+    </Control>
+</controls:FancyWindow>

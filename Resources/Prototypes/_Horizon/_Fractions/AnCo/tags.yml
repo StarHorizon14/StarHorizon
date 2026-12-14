@@ -124,3 +124,8 @@
 - type: Tag
   id: AnCoDoorElectronics
 
+- type: Tag
+  id: AnCoArdonRod
+
+- type: Tag
+  id: AnCoReactorCoolantContainer
