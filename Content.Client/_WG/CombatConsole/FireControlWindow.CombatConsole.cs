@@ -179,6 +179,7 @@ public sealed partial class FireControlWindow
         ContentsContainer.RemoveAllChildren();
         ContentsContainer.AddChild(body);
         Install(this);
+        Content.Client._Horizon.Shuttles.UI.HorizonConsoleStyle.Flatten(this);
         OnWeaponSelectionChanged += WgUpdateSelection;
         WgUpdateSelection();
     }

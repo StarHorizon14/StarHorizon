@@ -83,6 +83,9 @@ public static class WGInstrumentGlass
 /// <summary>Retains a bound text or status control inside a recessed glass display.</summary>
 public sealed class WGGlassReadout : PanelContainer
 {
+    /// <summary>StarHorizon: drawn as a plain card, without the glass.</summary>
+    public bool Flat;
+
     /// <summary>Rehouses a bound control, optionally covering a live bar with engraved graduations.</summary>
     public WGGlassReadout(Control content, bool meter = false)
     {
@@ -96,7 +99,8 @@ public sealed class WGGlassReadout : PanelContainer
     protected override void Draw(DrawingHandleScreen handle)
     {
         base.Draw(handle);
-        WGInstrumentGlass.Window(handle, new UIBox2(Vector2.Zero, PixelSize), UIScale);
+        if (!Flat)
+            WGInstrumentGlass.Window(handle, new UIBox2(Vector2.Zero, PixelSize), UIScale);
     }
 }
 

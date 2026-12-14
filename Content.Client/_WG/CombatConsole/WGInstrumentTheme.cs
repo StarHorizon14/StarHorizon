@@ -82,7 +82,7 @@ public static class WGInstrumentTheme
         if (!button.HasStyleClass("WgBearingDetent"))
             button.OnPressed += WGConsoleAudio.Press;
         var compact = button.HasStyleClass("WgCompact");
-        var toggle = button.ToggleMode && button.Group == null && !compact;
+        var toggle = button.ToggleMode && button.Group == null && !compact && !button.HasStyleClass("WgNoRocker");
         // The per-button stylesheet below replaces the stock rule that centres button text.
         if (button is Button)
         {
@@ -287,6 +287,9 @@ public static class WGInstrumentTheme
 /// <summary>Draws the worn instrument housing with recessed edges and corner fasteners.</summary>
 public sealed class WGInstrumentPanel : PanelContainer
 {
+    /// <summary>StarHorizon: drawn as a plain card, without fasteners.</summary>
+    public bool Flat;
+
     public WGInstrumentPanel() : this(12)
     {
     }
@@ -300,7 +303,7 @@ public sealed class WGInstrumentPanel : PanelContainer
     protected override void Draw(DrawingHandleScreen handle)
     {
         base.Draw(handle);
-        if (WGInstrumentTheme.Digital)
+        if (Flat || WGInstrumentTheme.Digital)
             return;
         var size = PixelSize;
         var inset = 5 * UIScale;

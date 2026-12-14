@@ -1,4 +1,5 @@
 using System.Numerics;
+using Content.Client._Horizon.Shuttles.UI;
 using Content.Client._WG.CombatConsole;
 using Robust.Client.UserInterface;
 using static Content.Client._WG.CombatConsole.WGInstrumentTheme;
@@ -14,14 +15,11 @@ public sealed partial class ShuttleConsoleWindow
     {
         MinSize = new Vector2(960, 600);
         FitWindow(this, WgDefaultSize);
-        WgInstallHeader();
-        NavModeButton.Text = Loc.GetString("wg-console-nav");
-        MapModeButton.Text = Loc.GetString("wg-console-map");
-        DockModeButton.Text = Loc.GetString("wg-console-dock");
-        NavContainer.WgRefitInstruments(WgCreateCockpitButton());
+        // StarHorizon: the pages keep the map page's flat look; only the keys come from the instrument console.
+        NavContainer.HzRefit(WgCreateCockpitButton());
         ShipContainer.WgRefitInstruments();
-        MapContainer.WgRefitInstruments();
-        DockContainer.WgRefitInstruments();
+        DockContainer.HzRefit();
+        MapContainer.HzRefit();
 
         // StarHorizon: the layout around the pages carries the distortion static, so it moves as one.
         foreach (var control in new Control[] { CaptureBanner, ModeButtons, ContentsLayout })
@@ -40,13 +38,12 @@ public sealed partial class ShuttleConsoleWindow
         body.HorizontalExpand = body.VerticalExpand = true;
         ContentsContainer.RemoveAllChildren();
         ContentsContainer.AddChild(body);
-        Install(this);
-    }
+        foreach (var page in new Control[] { ShipContainer, AccessContainer })
+        {
+            Apply(page);
+            HorizonConsoleStyle.Flatten(page);
+        }
 
-    /// <summary>Puts the flight deck caption in the title bar.</summary>
-    private void WgInstallHeader()
-    {
-        Title = Loc.GetString("wg-console-helm-title");
-        WindowTitle.FontColorOverride = Accent;
+        HorizonConsoleStyle.Keys(this);
     }
 }

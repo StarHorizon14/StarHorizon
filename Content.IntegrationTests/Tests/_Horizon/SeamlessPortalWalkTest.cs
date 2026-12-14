@@ -527,6 +527,7 @@ internal sealed class TestViewport(Vector2i size) : IClydeViewport
     public event Action<ClearCachedViewportResourcesEvent>? ClearCachedResources;
 #pragma warning restore CS0067
     public Color? ClearColor { get; set; }
+    public bool ClearWhenMissingEye { get; set; }
     public Vector2 RenderScale { get; set; } = Vector2.One;
     public bool AutomaticRender { get; set; }
 
