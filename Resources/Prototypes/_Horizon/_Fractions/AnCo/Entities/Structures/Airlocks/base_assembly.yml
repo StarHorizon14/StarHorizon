@@ -55,7 +55,7 @@
     state: "assembly"
   - type: Construction
     graph: AnCoAirlock
-    node: assemlbyAnCoAirlockGlass
+    node: assemblyAnCoAirlockGlass
   placement:
     mode: SnapgridCenter
 
@@ -70,7 +70,7 @@
     state: "assembly"
   - type: Construction
     graph: AnCoAirlock
-    node: assemlbyAnCoAirlockGlassOpen
+    node: assemblyAnCoAirlockGlassOpen
   placement:
     mode: SnapgridCenter
 
@@ -85,7 +85,7 @@
     state: "assembly"
   - type: Construction
     graph: AnCoAirlock
-    node: assemlbyAnCoAirlockShuttle
+    node: assemblyAnCoAirlockShuttle
   placement:
     mode: SnapgridCenter
 
@@ -100,6 +100,6 @@
     state: "assembly"
   - type: Construction
     graph: AnCoAirlock
-    node: assemlbyAnCoAirlockGlassShuttle
+    node: assemblyAnCoAirlockGlassShuttle
   placement:
     mode: SnapgridCenter
