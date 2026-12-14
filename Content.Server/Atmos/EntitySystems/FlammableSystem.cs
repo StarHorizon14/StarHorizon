@@ -30,12 +30,15 @@ using Robust.Shared.Physics.Events;
 using Robust.Shared.Physics.Systems;
 using Robust.Shared.Random;
 using Content.Server._NF.Atmos.Components; // Frontier
+using Content.Server._Horizon.Atmos.Components; // Horizon
+using Robust.Shared.Timing; // Horizon
 
 namespace Content.Server.Atmos.EntitySystems
 {
     public sealed partial class FlammableSystem : EntitySystem
     {
         [Dependency] private ActionBlockerSystem _actionBlockerSystem = default!;
+        [Dependency] private IGameTiming _timing = default!; // Horizon
         [Dependency] private AtmosphereSystem _atmosphereSystem = default!;
         [Dependency] private StunSystem _stunSystem = default!;
         [Dependency] private TemperatureSystem _temperatureSystem = default!;
@@ -415,13 +418,30 @@ namespace Content.Server.Atmos.EntitySystems
             _popup.PopupEntity(Loc.GetString("flammable-component-resist-message"), uid, uid);
             _stunSystem.TryUpdateParalyzeDuration(uid, TimeSpan.FromSeconds(2f));
 
-            // TODO FLAMMABLE: Make this not use TimerComponent...
-            uid.SpawnTimer(2000, () =>
+            // Horizon: TimerComponent was removed in engine 275. Resisting ends in Update via FlammableResistingComponent.
+            EnsureComp<FlammableResistingComponent>(uid).EndTime = _timing.CurTime + ResistDuration;
+        }
+
+        // Horizon
+        private static readonly TimeSpan ResistDuration = TimeSpan.FromSeconds(2);
+
+        /// <summary>
+        /// Horizon: ends resisting for entities whose resist time is up. Only resisting entities are checked.
+        /// </summary>
+        private void UpdateResisting()
+        {
+            var curTime = _timing.CurTime;
+            var query = EntityQueryEnumerator<FlammableResistingComponent, FlammableComponent>();
+            while (query.MoveNext(out var uid, out var resisting, out var flammable))
             {
+                if (resisting.EndTime > curTime)
+                    continue;
+
+                RemCompDeferred<FlammableResistingComponent>(uid);
                 flammable.Resisting = false;
                 flammable.FireStacks -= 1f;
                 UpdateAppearance(uid, flammable);
-            });
+            }
         }
 
         public override void Update(float frameTime)
@@ -440,6 +460,8 @@ namespace Content.Server.Atmos.EntitySystems
                 Ignite(flammableEntity, flammableEntity, flammable);
             }
             _fireEvents.Clear();
+
+            UpdateResisting(); // Horizon
 
             _timer += frameTime;
 

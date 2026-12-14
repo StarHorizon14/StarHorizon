@@ -314,7 +314,7 @@ public class SharedOutpostCaptureSystem : EntitySystem
 public sealed partial class OutpostSpawnPrototype : IPrototype
 {
     [IdDataField]
-    public string ID { get; } = null!;
+    public string ID { get; private set; } = null!;
 
     [DataField("spawn")]
     public List<EntitySpawnEntry> SpawnList = [];

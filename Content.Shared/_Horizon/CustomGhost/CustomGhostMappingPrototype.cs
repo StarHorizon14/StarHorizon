@@ -7,7 +7,7 @@ namespace Content.Shared._Horizon.CustomGhost;
 /// Проверка нужного CKey для выдачи кастомного призрака
 /// </summary>
 [Prototype("customGhost")]
-public sealed class CustomGhostMappingPrototype : IPrototype
+public sealed partial class CustomGhostMappingPrototype : IPrototype
 {
     [IdDataField]
     public string ID { get; private set; } = default!;
