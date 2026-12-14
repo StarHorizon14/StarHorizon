@@ -7,7 +7,7 @@
     - to: pendantgreen
       steps:
       - tag: CrystalGreen
-        name: осколок зелёного кристалла.
+        name: construction-graph-cheap-pendant-green-name
         icon:
           sprite: Objects/Materials/Shards/crystal.rsi
           state: shard1
@@ -28,7 +28,7 @@
     - to: pendantorange
       steps:
       - tag: CrystalOrange
-        name: осколок оранжевого кристалла.
+        name: construction-graph-cheap-pendant-orange-name
         icon:
           sprite: Objects/Materials/Shards/crystal.rsi
           state: shard1
@@ -49,7 +49,7 @@
     - to: pendantpink
       steps:
       - tag: CrystalPink
-        name: осколок розового кристалла.
+        name: construction-graph-cheap-pendant-pink-name
         icon:
           sprite: Objects/Materials/Shards/crystal.rsi
           state: shard1
@@ -70,7 +70,7 @@
     - to: pendantcyan
       steps:
       - tag: CrystalCyan
-        name: осколок голубого кристалла.
+        name: construction-graph-cheap-pendant-cyan-name
         icon:
           sprite: Objects/Materials/Shards/crystal.rsi
           state: shard1
@@ -91,7 +91,7 @@
     - to: pendantblue
       steps:
       - tag: CrystalBlue
-        name: осколок синего кристалла.
+        name: construction-graph-cheap-pendant-blue-name
         icon:
           sprite: Objects/Materials/Shards/crystal.rsi
           state: shard1
@@ -112,7 +112,7 @@
     - to: pendantred
       steps:
       - tag: CrystalRed
-        name: осколок красного кристалла.
+        name: construction-graph-cheap-pendant-red-name
         icon:
           sprite: Objects/Materials/Shards/crystal.rsi
           state: shard1
@@ -133,7 +133,7 @@
     - to: pendantyellow
       steps:
       - tag: CrystalYellow
-        name: осколок желтого кристалла.
+        name: construction-graph-cheap-pendant-yellow-name
         icon:
           sprite: Objects/Materials/Shards/crystal.rsi
           state: shard1
@@ -154,7 +154,7 @@
     - to: pendantblack
       steps:
       - tag: CrystalBlack
-        name: осколок черного кристалла.
+        name: construction-graph-cheap-pendant-black-name
         icon:
           sprite: Objects/Materials/Shards/crystal.rsi
           state: shard1

@@ -328,7 +328,7 @@
   - type: Sprite
     sprite: _Horizon/Objects/Specific/Hydroponics/coffeearabica.rsi
   - type: Produce
-    seedId: сoffeearabica
+    seedId: coffeearabica
   - type: SpawnItemsOnUse
     items:
       - id: FoodCoffeearabicaRaw2
@@ -364,7 +364,7 @@
   - type: Sprite
     sprite: _Horizon/Objects/Specific/Hydroponics/coffeeliberica.rsi
   - type: Produce
-    seedId: сoffeeliberica
+    seedId: coffeeliberica
   - type: SpawnItemsOnUse
     items:
       - id: FoodCoffeelibericaRaw2
@@ -400,7 +400,7 @@
   - type: Sprite
     sprite: _Horizon/Objects/Specific/Hydroponics/coffeerobusta.rsi
   - type: Produce
-    seedId: сoffeerobusta
+    seedId: coffeerobusta
   - type: SpawnItemsOnUse
     items:
       - id: FoodCoffeerobustaRaw2
@@ -433,7 +433,7 @@
         - ReagentId: Phosphorus
           Quantity: 5
   - type: Log
-    spawnedPrototype: MaterialDurathreadraw1
+    spawnedPrototype: MaterialDurathread1
     spawnCount: 2
   - type: Produce
     seedId: durotton

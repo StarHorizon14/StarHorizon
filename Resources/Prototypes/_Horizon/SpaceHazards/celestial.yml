@@ -84,7 +84,6 @@
   - type: SingularityDistortion
     intensity: 18000
     falloffPower: 1.55
-    maxDistance: 96
   - type: RadiationSource
     intensity: 10
     slope: 0.02

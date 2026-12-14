@@ -17,7 +17,6 @@
   category: Medium
   group: Shipyard
   shuttlePath: /Maps/_NF/Shuttles/balena.yml
-  guidebookPage: ShipyardBalena
   class:
   - Kitchen
   engine:

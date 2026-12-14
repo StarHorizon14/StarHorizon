@@ -10,7 +10,6 @@
     state: hypo
   - type: Item
     sprite: _Horizon/_Fractions/AnCo/Objects/Specific/Medical/hypospray.rsi
-    state: hypo
   - type: SolutionContainerManager
     solutions:
       hypospray:

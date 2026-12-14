@@ -8,7 +8,7 @@
     mode: SnapgridCenter
   components:
   - type: AnCoCryptominer
-    baseCreditsPerSecond: 50
+    baseCreditsPerMinute: 50
     powerConsumption: 500
     baseHeatEnergyPerSecond: 5000
     warningTemperature: 373.15

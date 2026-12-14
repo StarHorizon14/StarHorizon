@@ -33,7 +33,6 @@
       whitelist:
         components:
         - MobState
-      activationContainer: "implant"
     - type: DeviceNetwork
       deviceNetId: Wireless
       transmitFrequencyId: SuitSensor

@@ -25,7 +25,7 @@
       steps:
       - tag: DoorElectronics
         store: board
-        name: "микросхема шлюза"
+        name: construction-graph-airlock-external-name
         icon:
           sprite: "Objects/Misc/module.rsi"
           state: "door_electronics"

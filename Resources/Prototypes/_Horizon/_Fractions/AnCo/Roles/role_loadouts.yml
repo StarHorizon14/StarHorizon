@@ -18,7 +18,7 @@
 
 - type: loadoutGroup
   id: AnCoBackpackItems
-  name: в рюкзаке
+  name: loadout-group-an-co-backpack-items-name
   minLimit: 0
   maxLimit: 3 # Caveat emptor - enjoy picking stuff up off the ground
   loadouts:
@@ -89,9 +89,9 @@
 
 - type: loadoutGroup
   id: AnCoGloves
-  name: перчатки
+  name: loadout-group-an-co-gloves-name
   minLimit: 0
-  maxnLimit: 1
+  maxLimit: 1
   loadouts:
   - AnCoGloves
   - AnCoGlovesKazmie
@@ -117,7 +117,7 @@
 
 - type: loadoutGroup
   id: AnCoBoots
-  name: ботинки
+  name: loadout-group-an-co-boots-name
   loadouts:
   - AnCoBoots
   - AnCoClothingShoesBootsMag
@@ -138,7 +138,7 @@
 
 - type: loadoutGroup
   id: AnCoEars
-  name: гарнитура
+  name: loadout-group-an-co-ears-name
   loadouts:
   - ClothingHeadsetAnCo
 
@@ -150,7 +150,7 @@
 
 - type: loadoutGroup
   id: AnCoOuterClothing
-  name: верхняя одежда
+  name: loadout-group-an-co-outer-clothing-name
   minLimit: 0
   maxLimit: 1
   loadouts:
@@ -171,7 +171,7 @@
 
 - type: loadoutGroup
   id: AnCoHead
-  name: головной убор
+  name: loadout-group-an-co-head-name
   minLimit: 0
   maxLimit: 1
   loadouts:
@@ -192,7 +192,7 @@
 
 - type: loadoutGroup
   id: AnCoBack
-  name: рюкзаки
+  name: loadout-group-an-co-back-name
   loadouts:
   - AnCosatchel
   - AnCoBackpackDuffel
@@ -215,7 +215,7 @@
 # ----------------------------
 - type: loadoutGroup
   id: AnCoTop
-  name: нижнее белье (верх)
+  name: loadout-group-an-co-top-name
   minLimit: 0
   maxLimit: 1
   loadouts:
@@ -249,7 +249,7 @@
 
 - type: loadoutGroup
   id: AnCoBottom
-  name: нижнее белье (низ)
+  name: loadout-group-an-co-bottom-name
   minLimit: 0
   maxLimit: 1
   loadouts:
@@ -285,7 +285,7 @@
 
 - type: loadoutGroup
   id: AnCoSocks
-  name: носки
+  name: loadout-group-an-co-socks-name
   minLimit: 0
   maxLimit: 1
   loadouts:
@@ -303,7 +303,7 @@
 
 - type: loadoutGroup
   id: AnCoJumpsuit
-  name: комбенизоны
+  name: loadout-group-an-co-jumpsuit-name
   loadouts:
   - TurtleneckLessPocketAnCo
   - TurtleneckLessAnCo

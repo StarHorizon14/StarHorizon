@@ -126,10 +126,12 @@
         Structural: 100
     soundHit:
       path: /Audio/_Horizon/Misc/hit.ogg
-      volume: 3
+      params:
+        volume: 3
   - type: Devourer
-    foodPreference: Humanoid
-    shouldStoreDevoured: true
+    foodPreferenceWhitelist:
+      components:
+      - HumanoidAppearance
     chemical: Ichor
     healRate: 75.0
     whitelist:
@@ -158,7 +160,7 @@
       params:
         volume: 50
         maxDistance: 100
-        pitchscale: 0.5
+        pitch: 0.5
 
   - type: GhostRole
     name: Жнец

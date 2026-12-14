@@ -297,9 +297,6 @@
   - type: Wieldable
   - type: UseDelay
     delay: 0.2
-  - type: Construction
-    graph: M28Tactical
-    node: start
   - type: NFWeaponDetails
     class: weapon-details-manufacturer-nanotrasen-munitions
 

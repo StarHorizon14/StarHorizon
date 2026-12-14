@@ -20,6 +20,5 @@
     state: implant
   - type: FunctionalOrgan
     armor:
-      modifiers:
       coefficients:
         Poison: 0.4

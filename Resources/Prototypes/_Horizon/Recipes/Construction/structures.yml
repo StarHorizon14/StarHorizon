@@ -50,7 +50,7 @@
 
 - type: construction
   id: ShuttleMagnet
-  name: Магнит для шаттлов
+  name: construction-shuttle-magnet-name
   graph: GraphShuttleMagnet
   startNode: start
   targetNode: complete

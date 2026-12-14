@@ -1,25 +1,19 @@
 - type: construction
-  name: стеклянная ваза
+  name: construction-craft-vase-name
   id: CraftVase
   graph: craftvaseone
   startNode: start
   targetNode: CraftVaseOne
   category: construction-category-misc
   objectType: Item
-  description: Красивая стеклянная ваза, предназначенная для цветов.
-  icon:
-    sprite: _Horizon/Objects/Consumable/Drinks/vase_one.rsi
-    state: icon
+  description: construction-craft-vase-description
 
 - type: construction
-  name: стеклянная ваза
+  name: construction-craft-vase-two-name
   id: CraftVaseTwo
   graph: craftvasetwo
   startNode: start
   targetNode: CraftVaseTwo
   category: construction-category-misc
   objectType: Item
-  description: Красивая стеклянная ваза, предназначенная для цветов.
-  icon:
-    sprite: _Horizon/Objects/Consumable/Drinks/vase_two.rsi
-    state: icon
+  description: construction-craft-vase-two-description

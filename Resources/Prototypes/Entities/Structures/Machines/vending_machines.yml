@@ -476,7 +476,7 @@
   description: A vending machine for underwear.
   components:
   - type: VendingMachine
-    pack: UnderwearMateInventory
+    pack: ClothesMateInventory # Horizon: UnderwearMateInventory was removed
     offState: off
     brokenState: broken
     normalState: normal-unshaded

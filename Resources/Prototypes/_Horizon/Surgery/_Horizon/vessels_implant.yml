@@ -19,6 +19,5 @@
     state: implant
   - type: FunctionalOrgan
     armor:
-      modifiers:
       coefficients:
         Bloodloss: 0.4

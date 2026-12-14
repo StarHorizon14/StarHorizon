@@ -1,8 +1,8 @@
 - type: reagent
   id: FruitWineWeak
-  name: фруктовое вино (слабое)
+  name: reagent-fruit-wine-weak-name
   parent: Wine
-  desc: В данном вине безусловно есть истина!
+  desc: reagent-fruit-wine-weak-desc
   physicalDesc: reagent-physical-desc-translucent
   flavor: bitter
   color: "#7E4043"
@@ -22,9 +22,9 @@
 
 - type: reagent
   id: FruitWineNormal
-  name: фруктовое вино
+  name: reagent-fruit-wine-normal-name
   parent: Wine
-  desc: В данном вине безусловно есть истина!
+  desc: reagent-fruit-wine-normal-desc
   physicalDesc: reagent-physical-desc-translucent
   flavor: bitter
   color: "#7E4043"
@@ -44,9 +44,9 @@
 
 - type: reagent
   id: FruitWineStrong
-  name: фруктовое вино (крепкое)
+  name: reagent-fruit-wine-strong-name
   parent: Wine
-  desc: В данном вине безусловно есть истина!
+  desc: reagent-fruit-wine-normal-desc
   physicalDesc: reagent-physical-desc-translucent
   flavor: bitter
   color: "#7E4043"
@@ -66,9 +66,9 @@
 
 - type: reagent
   id: Sider
-  name: яблочный сидр
+  name: reagent-sider-name
   parent: BaseAlcohol
-  desc: Кислый яблочный сидр
+  desc: reagent-sider-desc
   physicalDesc: reagent-physical-desc-thick-and-grainy
   flavor: apple
   color: "#e3e77b"
@@ -89,9 +89,9 @@
 
 - type: reagent
   id: MushroomBeer
-  name: грыбное пиво
+  name: reagent-mushroom-beer-name
   parent: Beer
-  desc: Самое настоящее грыбное пыво!
+  desc: reagent-mushroom-beer-desc
   physicalDesc: reagent-physical-desc-thick-and-grainy
   flavor: apple
   color: "#e3e77b"
@@ -141,9 +141,9 @@
 
 - type: reagent
   id: WaaaghBeer
-  name: вааааааагх пыво
+  name: reagent-waaagh-beer-name
   parent: Beer
-  desc: Самое настоящее орочье пыво!
+  desc: reagent-waaagh-beer-desc
   physicalDesc: reagent-physical-desc-thick-and-grainy
   flavor: apple
   color: "#e3e77b"

@@ -89,7 +89,7 @@
   - type: StationBankATM
     account: GSecBank
   - type: AccessReader
-    access: [["AccessGSecOfficer"], ["SyndicateOfficerTeleCommunication"]]
+    access: [["AccessGSecOfficer"]]
   - type: AnCoFactionAccess
     allowedFactions:
     - FactionGSec

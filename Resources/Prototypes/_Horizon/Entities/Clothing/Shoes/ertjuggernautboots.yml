@@ -13,11 +13,9 @@
   - type: Clothing
     sprite: _StarHorizon/Clothing/Shoes/ertjuggernautboots.rsi
   - type: Magboots
-    toggleAction: ActionToggleMagbootsAdvanced
   - type: ClothingSpeedModifier
     walkModifier: 1.1
     sprintModifier: 1.1
-    enabled: false
   - type: Appearance
   - type: GenericVisualizer
     visuals:

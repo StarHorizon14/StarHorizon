@@ -227,7 +227,7 @@
 
 - type: technology
   id: ModernCombatMechsPaint
-  name: Модернизированные современные боевые мехи
+  name: technology-modern-combat-mechs-paint-name
   entityIcon: MechDurDollhouse
   discipline: NFArsenalNfsd
   tier: 3

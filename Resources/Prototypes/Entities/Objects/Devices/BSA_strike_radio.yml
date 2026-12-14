@@ -53,8 +53,14 @@
     intensitySlope: 7.5
     maxIntensity: 150
     canCreateVacuum: true
-  - type: ActiveTimerTrigger
-    timeRemaining: 69
+  - type: TriggerOnSpawn
+    keyOut: timer
+  - type: TimerTrigger
+    keysIn:
+    - timer
+    delay: 69
+    popup: null
+    keyOut: trigger
   - type: ConditionalSpawner
     prototypes:
       - BSAStrikeSound # Спавним отдельный энтити что бы звук не прирывался после взрыва
@@ -81,9 +87,8 @@
       path: "/Audio/_Horizon/Misc/A_Grave_Soul._Now_Run.ogg"
       params:
         volume: 1
-        range: 15
         maxDistance: 15
-        pitchscale: 0.5
+        pitch: 0.5
 
 - type: localizedDataset
   id: BSAStrikeRadio

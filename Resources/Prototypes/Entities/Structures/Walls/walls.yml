@@ -727,10 +727,10 @@
       - !type:DoActsBehavior
         acts: ["Destruction"]
   # Horizon start
-    - type: Tag
-      tags:
-      - Wall
-      - RustedWall
+  - type: Tag
+    tags:
+    - Wall
+    - RustedWall
   # Horizon end
 
 - type: entity
@@ -1161,10 +1161,10 @@
       - !type:DoActsBehavior
         acts: ["Destruction"]
   # Horizon start
-    - type: Tag
-      tags:
-      - Wall
-      - RustedWall
+  - type: Tag
+    tags:
+    - Wall
+    - RustedWall
   # Horizon end
 
 - type: entity

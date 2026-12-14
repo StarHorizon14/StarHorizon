@@ -17,8 +17,6 @@
     - type: MobMover
     - type: InputMover
     - type: Vocal
-      maleScream: /Audio/Voice/Human/malescream_1.ogg
-      femaleScream: /Audio/Voice/Human/femalescream_2.ogg
     - type: Alerts
     - type: Eye
     - type: CameraRecoil

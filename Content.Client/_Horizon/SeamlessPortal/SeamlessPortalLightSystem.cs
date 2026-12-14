@@ -4,7 +4,7 @@ using Robust.Client.GameObjects;
 using Robust.Shared.Map;
 using Robust.Shared.Serialization.Manager;
 using Robust.Shared.Serialization.Markdown.Mapping;
-using Robust.Shared.Utility;
+using Robust.Shared.Timing;
 
 namespace Content.Client._Horizon.SeamlessPortal;
 
@@ -25,6 +25,7 @@ public sealed class SeamlessPortalLightSystem : EntitySystem
     [Dependency] private readonly SeamlessPortalSystem _portal = default!;
     [Dependency] private readonly SharedTransformSystem _transform = default!;
     [Dependency] private readonly ISerializationManager _serialization = default!;
+    [Dependency] private readonly IGameTiming _timing = default!;
 
     /// <summary>
     /// Half-plane mask: the proxy only shines away from the opening it sits in.
@@ -51,11 +52,19 @@ public sealed class SeamlessPortalLightSystem : EntitySystem
     /// </summary>
     private const float MaxLightRadius = 15f;
 
+    /// <summary>
+    /// How often the lights around an opening are looked up again. Known lights are still followed every frame,
+    /// only lights coming into range show up with this delay.
+    /// </summary>
+    private static readonly TimeSpan ScanInterval = TimeSpan.FromSeconds(0.25);
+
     private readonly Dictionary<(EntityUid From, EntityUid To, EntityUid Source), EntityUid> _proxies = new();
     private readonly HashSet<(EntityUid From, EntityUid To, EntityUid Source)> _alive = new();
-    private readonly HashSet<Entity<PointLightComponent>> _sources = new();
+    private readonly HashSet<Entity<PointLightComponent>> _found = new();
+    private readonly Dictionary<(EntityUid From, EntityUid To), LightScan> _scans = new();
     private readonly HashSet<(EntityUid From, EntityUid To)> _pairs = new();
     private readonly List<(EntityUid From, EntityUid To, EntityUid Source)> _toRemove = new();
+    private readonly List<(EntityUid From, EntityUid To)> _scansToRemove = new();
 
     public override void Initialize()
     {
@@ -74,6 +83,7 @@ public sealed class SeamlessPortalLightSystem : EntitySystem
         }
 
         _proxies.Clear();
+        _scans.Clear();
     }
 
     public override void FrameUpdate(float frameTime)
@@ -83,16 +93,29 @@ public sealed class SeamlessPortalLightSystem : EntitySystem
         _alive.Clear();
         _pairs.Clear();
 
-        // Only openings that are being looked at matter. Light goes both ways through them.
-        foreach (var (portal, view) in _portal.Views)
+        // Only openings close to the eye matter, even if they are just off screen their light can be on it.
+        // Light goes both ways through them.
+        foreach (var (portal, linked) in _portal.Nearby)
         {
-            _pairs.Add((view.Linked, portal));
-            _pairs.Add((portal, view.Linked));
+            _pairs.Add((linked, portal));
+            _pairs.Add((portal, linked));
         }
 
         foreach (var (from, to) in _pairs)
         {
             UpdatePair(from, to);
+        }
+
+        _scansToRemove.Clear();
+        foreach (var key in _scans.Keys)
+        {
+            if (!_pairs.Contains(key))
+                _scansToRemove.Add(key);
+        }
+
+        foreach (var key in _scansToRemove)
+        {
+            _scans.Remove(key);
         }
 
         _toRemove.Clear();
@@ -128,19 +151,23 @@ public sealed class SeamlessPortalLightSystem : EntitySystem
         var (matrix, delta) = _portal.GetPortalTransform(from, to);
         var (toPos, toRot) = _transform.GetWorldPositionRotation(toXform);
 
-        _sources.Clear();
-        _lookup.GetEntitiesInRange(fromXform.MapID, _transform.GetWorldPosition(fromXform), fromPortal.HalfWidth + MaxLightRadius, _sources, LookupFlags.All);
+        var scan = GetSources((from, fromPortal, fromXform), to);
 
-        foreach (var source in _sources)
+        foreach (var sourceUid in scan.Sources)
         {
-            var light = source.Comp;
+            if (!TryComp<PointLightComponent>(sourceUid, out var light)
+                || !TryComp(sourceUid, out TransformComponent? sourceXform)
+                || sourceXform.MapID != fromXform.MapID)
+                continue;
+
+            var source = new Entity<PointLightComponent>(sourceUid, light);
             if (!light.Enabled
                 || light.ContainerOccluded
                 || light.Radius <= 0f
                 || HasComp<SeamlessPortalLightProxyComponent>(source))
                 continue;
 
-            var (srcPos, srcRot) = _transform.GetWorldPositionRotation(source);
+            var (srcPos, srcRot) = _transform.GetWorldPositionRotation(sourceXform);
             var center = srcPos + srcRot.RotateVec(light.Offset);
 
             // Where the light would be behind the other opening if both were one, in the frame of that opening.
@@ -179,9 +206,54 @@ public sealed class SeamlessPortalLightSystem : EntitySystem
 
             // The mask turns with the proxy, so the entity rotation is the mask rotation.
             var (mask, rotation) = GetMask(light, srcRot + delta, delta, exitSide, toRot);
-            _transform.SetWorldPositionRotation(proxy, proxyPos, rotation);
+            var proxyXform = Transform(proxy);
+            var (oldPos, oldRot) = _transform.GetWorldPositionRotation(proxyXform);
+            if (!oldPos.EqualsApprox(proxyPos, 0.0001) || !oldRot.EqualsApprox(rotation, 0.0001))
+                _transform.SetWorldPositionRotation(proxy, proxyPos, rotation, proxyXform);
+
             CopyLight(proxy, light, mask, radius);
         }
+    }
+
+    /// <summary>
+    /// Lights around <paramref name="from"/>, looked up again every <see cref="ScanInterval"/>.
+    /// </summary>
+    private LightScan GetSources(Entity<SeamlessPortalComponent, TransformComponent> from, EntityUid to)
+    {
+        var key = (from.Owner, to);
+        if (!_scans.TryGetValue(key, out var scan))
+        {
+            scan = new LightScan();
+            _scans[key] = scan;
+        }
+
+        var now = _timing.RealTime;
+        if (now < scan.NextScan)
+            return scan;
+
+        scan.NextScan = now + ScanInterval;
+        scan.Sources.Clear();
+
+        _found.Clear();
+        _lookup.GetEntitiesInRange(
+            from.Comp2.MapID,
+            _transform.GetWorldPosition(from.Comp2),
+            from.Comp1.HalfWidth + MaxLightRadius,
+            _found,
+            LookupFlags.Dynamic | LookupFlags.Static | LookupFlags.Sundries | LookupFlags.Approximate);
+
+        foreach (var light in _found)
+        {
+            scan.Sources.Add(light.Owner);
+        }
+
+        return scan;
+    }
+
+    private sealed class LightScan
+    {
+        public readonly List<EntityUid> Sources = new();
+        public TimeSpan NextScan;
     }
 
     /// <summary>

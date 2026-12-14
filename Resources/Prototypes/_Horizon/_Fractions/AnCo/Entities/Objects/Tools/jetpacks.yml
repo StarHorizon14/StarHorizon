@@ -8,6 +8,7 @@
     sprite: _Horizon/_Fractions/AnCo/Objects/Tanks/Jetpacks/jet.rsi
   - type: Sprite
     sprite: _Horizon/_Fractions/AnCo/Objects/Tanks/Jetpacks/jet.rsi
+  - type: Jetpack
     weightlessModifier: 2
   - type: Clothing
     sprite: _Horizon/_Fractions/AnCo/Objects/Tanks/Jetpacks/jet.rsi

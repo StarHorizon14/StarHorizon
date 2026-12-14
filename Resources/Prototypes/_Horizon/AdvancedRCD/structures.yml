@@ -85,7 +85,7 @@
   id: AdvRcdReinforcedWindowDirectional
   name: advanced-rcd-window-reinforced-directional
   category: Windows
-  prototype: ReinforcedWindowDirectional
+  prototype: WindowReinforcedDirectional
   sprite: /Textures/Interface/Radial/RCD/directional_reinforced.png
   delay: 2
   priority: 3
