@@ -118,7 +118,7 @@
     - state: frag
   - type: ExplodeOnTrigger
   - type: Explosive
-    explosionType: DefaultFire
+    explosionType: FireBomb
     maxIntensity: 15 # max 30 per tile
     intensitySlope: 1
     totalIntensity: 30 # 60 total damage to distribute over tiles

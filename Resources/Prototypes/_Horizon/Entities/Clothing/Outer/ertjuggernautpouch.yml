@@ -11,6 +11,7 @@
     - type: Sprite
       sprite: _StarHorizon/Clothing/Outer/ertjuggernautsuitstorage.rsi
     - type: Storage
+      maxItemSize: Large
       grid:
       - 0,0,7,5
     - type: StorageFill
@@ -21,7 +22,6 @@
         - id: MagazineMinigunERT15Incendiary
         - id: MagazineMinigunERT15
         - id: MagazineMinigunERT15Incendiary
-      maxItemSize: Large
     - type: ContainerContainer
       containers:
         storagebase: !type:Container

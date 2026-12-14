@@ -605,7 +605,7 @@
     moduleId: Mining # Frontier
     hands:
     - item: MiningDrill
-    - item: NFCyborgWeaponPka # Frontier
+    - item: NFWeaponPka # Frontier
     - item: Shovel
     - item: MineralScannerUnpowered
     # - item: BorgOreBag # Frontier
@@ -635,7 +635,7 @@
     moduleId: AdvancedMining # Frontier
     hands:
     - item: MiningDrillDiamond
-    - item: NFCyborgWeaponPkaCannon # Frontier
+    - item: NFWeaponPkaCannon # Frontier
     - item: Shovel
     - item: AdvancedMineralScannerUnpowered
     # - item: OreBagOfHolding # Frontier

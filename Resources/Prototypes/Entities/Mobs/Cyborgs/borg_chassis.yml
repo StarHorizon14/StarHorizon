@@ -302,12 +302,11 @@
       damageProtection:
         flatReductions:
           Heat: 5
-        modifiers:
-          types:
-            Blunt: 0.92      # 8% reduction - minimal armor
-            Slash: 0.92
-            Piercing: 0.95   # 5% reduction
-            Shock: 0.85      # 15% reduction
+        coefficients:
+          Blunt: 0.92      # 8% reduction - minimal armor
+          Slash: 0.92
+          Piercing: 0.95   # 5% reduction
+          Shock: 0.85      # 15% reduction
     - type: BorgChassis
       hasMindState: sputnik_blue_e
       noMindState: sputnik_blue
@@ -350,12 +349,11 @@
       damageProtection:
         flatReductions:
           Heat: 10
-        modifiers:
-          types:
-            Blunt: 0.85      # 15% reduction - light armor
-            Slash: 0.85
-            Piercing: 0.90   # 10% reduction
-            Shock: 0.80      # 20% reduction
+        coefficients:
+          Blunt: 0.85      # 15% reduction - light armor
+          Slash: 0.85
+          Piercing: 0.90   # 10% reduction
+          Shock: 0.80      # 20% reduction
     - type: BorgChassis
       hasMindState: drone_hs_e
       noMindState: drone_hs_e_r
@@ -395,12 +393,11 @@
       damageProtection:
         flatReductions:
           Heat: 20
-        modifiers:
-          types:
-            Blunt: 0.75      # 25% reduction - medium armor
-            Slash: 0.75
-            Piercing: 0.75   # 25% reduction
-            Shock: 0.75
+        coefficients:
+          Blunt: 0.75      # 25% reduction - medium armor
+          Slash: 0.75
+          Piercing: 0.75   # 25% reduction
+          Shock: 0.75
     - type: MovementSpeedModifier
       baseWalkSpeed: 3.0
       baseSprintSpeed: 4.8
@@ -443,12 +440,11 @@
       damageProtection:
         flatReductions:
           Heat: 25
-        modifiers:
-          types:
-            Blunt: 0.70      # 30% reduction - medium+ armor
-            Slash: 0.70
-            Piercing: 0.72   # 28% reduction
-            Shock: 0.70
+        coefficients:
+          Blunt: 0.70      # 30% reduction - medium+ armor
+          Slash: 0.70
+          Piercing: 0.72   # 28% reduction
+          Shock: 0.70
     - type: MovementSpeedModifier
       baseWalkSpeed: 2.6
       baseSprintSpeed: 4.3
@@ -491,12 +487,11 @@
       damageProtection:
         flatReductions:
           Heat: 15
-        modifiers:
-          types:
-            Blunt: 0.78      # 22% reduction - light-medium armor
-            Slash: 0.78
-            Piercing: 0.82   # 18% reduction
-            Shock: 0.80      # 20% reduction
+        coefficients:
+          Blunt: 0.78      # 22% reduction - light-medium armor
+          Slash: 0.78
+          Piercing: 0.82   # 18% reduction
+          Shock: 0.80      # 20% reduction
     - type: MovementSpeedModifier
       baseWalkSpeed: 3.2
       baseSprintSpeed: 5.0
@@ -539,12 +534,11 @@
       damageProtection:
         flatReductions:
           Heat: 22
-        modifiers:
-          types:
-            Blunt: 0.73      # 27% reduction - medium armor
-            Slash: 0.73
-            Piercing: 0.76   # 24% reduction
-            Shock: 0.73
+        coefficients:
+          Blunt: 0.73      # 27% reduction - medium armor
+          Slash: 0.73
+          Piercing: 0.76   # 24% reduction
+          Shock: 0.73
     - type: MovementSpeedModifier
       baseWalkSpeed: 2.8
       baseSprintSpeed: 4.5

@@ -398,7 +398,6 @@
     - id: CrateVendingMachineRestockCuddlyCritterVendFilled
     - id: CrateVendingMachineRestockAutoTuneVendFilled
     - id: CrateVendingMachineRestockPottedPlantVendFilled
-    - id: CrateVendingMachineRestockPrideFilled
     - id: CrateVendingMachineRestockSalvageEquipmentFilled
     - id: CrateVendingMachineRestockSecTechFilled
 

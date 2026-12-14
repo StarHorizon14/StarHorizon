@@ -145,7 +145,7 @@
         - id: AltarTechnology
           prob: 0.03
         # "Medical"
-        - id: RipleyChassis # Build it yourself
+        - id: RipleyHarness # Build it yourself
           prob: 0.03
         # "Mobs"
         - id: PlayerBorgDerelictGhostRole

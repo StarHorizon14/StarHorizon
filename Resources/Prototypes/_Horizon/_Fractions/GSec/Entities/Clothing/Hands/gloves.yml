@@ -10,7 +10,7 @@
   - type: Clothing
     sprite: _Horizon/_Fractions/GSec/Clothing/Hands/Gloves/combat.rsi
   - type: StaticPrice
-  price: 120
+    price: 120
 
 - type: entity
   parent: GSecGloves

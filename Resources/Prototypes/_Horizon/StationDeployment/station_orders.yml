@@ -353,7 +353,7 @@
 
 - type: stationOrder
   id: StationOrderScienceNFTreasureTrophyXenoQueen
-  description: Ученым необходим материал для исследований.
+  description: station-order-station-order-science-nf-treasure-trophy-xeno-queen-description
   category: NFScience
   entries:
   - item: NFTreasureTrophyXenoQueen
@@ -361,7 +361,7 @@
 
 - type: stationOrder
   id: StationOrderScienceLaserAnCoGun
-  description: Ученые решили занятся обратной инженерией, и им требуется ценный экземпляр.
+  description: station-order-station-order-science-laser-an-co-gun-description
   category: NFScience
   entries:
   - item: LaserAnCoGun
@@ -369,7 +369,7 @@
 
 - type: stationOrder
   id: StationOrderScienceMobCockroach
-  description: Ученые захотели себе таракана на радио-управлении.
+  description: station-order-station-order-science-mob-cockroach-description
   category: NFScience
   entries:
   - item: MobCockroach
@@ -377,7 +377,7 @@
 
 - type: stationOrder
   id: StationOrderScienceProtolatheHyperConvection
-  description: Ученым стало необходимо экономить свои ресурсы.
+  description: station-order-station-order-science-protolathe-hyper-convection-description
   category: NFScience
   entries:
   - item: ProtolatheHyperConvection
@@ -385,7 +385,7 @@
 
 - type: stationOrder
   id: StationOrderScienceMachineArtifactCrusher
-  description: Ученые решили узнать необходимое давление для превращения человека в куб.
+  description: station-order-station-order-science-machine-artifact-crusher-description
   category: NFScience
   entries:
   - item: MachineArtifactCrusher
@@ -393,7 +393,7 @@
 
 - type: stationOrder
   id: StationOrderEngineeringMaterialBluespace1
-  description: Центральному командованию не хватает кристалла для запуска БС двигателя.
+  description: station-order-station-order-engineering-material-bluespace1-description
   category: NFEngineering
   entries:
   - item: MaterialBluespace1
@@ -402,7 +402,7 @@
 
 - type: stationOrder
   id: StationOrderEngineeringAmeController
-  description: Инженеры потеряли очень важную деталь на станции.
+  description: station-order-station-order-engineering-ame-controller-description
   category: NFEngineering
   entries:
   - item: AmeController
@@ -410,7 +410,7 @@
 
 - type: stationOrder
   id: StationOrderEngineeringThruster
-  description: Инженеры захотели покататься на обломке без водительских прав.
+  description: station-order-station-order-engineering-thruster-description
   category: NFEngineering
   entries:
   - item: Gyroscope
@@ -420,7 +420,7 @@
 
 - type: stationOrder
   id: StationOrderEngineeringClosetSmallAnCo
-  description: Инженерам необходимы крутые черные шкафы для хранения алкоголя
+  description: station-order-station-order-engineering-closet-small-an-co-description
   category: NFEngineering
   entries:
   - item: ClosetSmallAnCo
@@ -428,7 +428,7 @@
 
 - type: stationOrder
   id: StationOrderEngineeringTechnologyDiscDurandTechnology
-  description: Инженеры захотели покататься внутри механоидов. Не революция.
+  description: station-order-station-order-engineering-technology-disc-durand-technology-description
   category: NFEngineering
   entries:
   - item: TechnologyDiscDurandTechnology
@@ -436,7 +436,7 @@
 
 - type: stationOrder
   id: StationOrderArsenalClothingOuterHardsuitKnight
-  description: Высокопоставлену офицеру требуется защита.
+  description: station-order-station-order-arsenal-clothing-outer-hardsuit-knight-description
   category: NFArsenalMercenary
   entries:
   - item: ClothingOuterHardsuitKnight
@@ -444,7 +444,7 @@
 
 - type: stationOrder
   id: StationOrderArsenalNFMagazineDrumRifle20Empty
-  description: Отделу безопасности требуются расширенные магазины.
+  description: station-order-station-order-arsenal-nf-magazine-drum-rifle20-empty-description
   category: NFArsenalMercenary
   entries:
   - item: NFMagazineDrumRifle20Empty
@@ -453,7 +453,7 @@
 
 - type: stationOrder
   id: StationOrderArsenalWeaponTurretAsmgtNtPacked
-  description: Отделу безопасности требуется турель для клоуна.
+  description: station-order-station-order-arsenal-weapon-turret-asmgt-nt-packed-description
   category: NFArsenalMercenary
   entries:
   - item: WeaponTurretAsmgtNtPacked
@@ -461,7 +461,7 @@
 
 - type: stationOrder
   id: StationOrderArsenalBoxAmmoGranade
-  description: Отделу безопасности требуется наборы ракет. Они смогли засунуть ЭТО в пистолет.
+  description: station-order-station-order-arsenal-box-ammo-granade-description
   category: NFArsenalMercenary
   entries:
   - item: BoxAmmoGranade
@@ -469,7 +469,7 @@
 
 - type: stationOrder
   id: StationOrderArsenalClothingUniformJumpsuitSec
-  description: Отделу безопасности требуются новые комбенизоны. Прошлые были утеряны в борьбе с клоуном.
+  description: station-order-station-order-arsenal-clothing-uniform-jumpsuit-sec-description
   category: NFArsenalMercenary
   entries:
   - item: ClothingUniformJumpsuitSec
@@ -477,7 +477,7 @@
 
 - type: stationOrder
   id: StationOrderServiceFoodCucumber
-  description: Один из ученых превратил себя в огурец, и требуется его спрятать от СБ.
+  description: station-order-station-order-service-food-cucumber-description
   category: NFService
   entries:
   - item: FoodCucumber
@@ -485,7 +485,7 @@
 
 - type: stationOrder
   id: StationOrderServiceTrashBananaPeel
-  description: Одному из клоунов требуются банановые кожурки для революции.
+  description: station-order-station-order-service-trash-banana-peel-description
   category: NFService
   entries:
   - item: TrashBananaPeel
@@ -493,7 +493,7 @@
 
 - type: stationOrder
   id: StationOrderServiceMechDurand
-  description: Отправьте мне это быстрее пока краснопузые не проснулись.
+  description: station-order-station-order-service-mech-durand-description
   category: NFService
   entries:
   - item: MechDurand
@@ -505,7 +505,7 @@
 
 - type: stationOrder
   id: StationOrderServiceFoodGatfruit
-  description: Ботаник, спрашивает какой то гат.. Гатфрукт да. Два? Две штуки пожалуйста.
+  description: station-order-station-order-service-food-gatfruit-description
   category: NFService
   entries:
   - item: FoodGatfruit
@@ -513,7 +513,7 @@
 
 - type: stationOrder
   id: StationOrderServiceSyringe
-  description: Только медику и СБ не говорите, тссс.
+  description: station-order-station-order-service-syringe-description
   category: NFService
   entries:
   - item: Syringe

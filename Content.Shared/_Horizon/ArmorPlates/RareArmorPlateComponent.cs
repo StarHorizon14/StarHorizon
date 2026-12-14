@@ -6,7 +6,7 @@ namespace Content.Shared._Horizon.ArmorPlates;
 
 /// <summary>
 /// Редкая бронепластина. При появлении получает столько случайных улучшений, каков уровень редкости:
-/// каждое улучшение — это либо защита, либо прочность, либо меньшее замедление.
+/// каждое улучшение — это либо защита, либо прочность. Замедление редкость не меняет.
 /// Каждое следующее улучшение сильнее предыдущего на <see cref="LevelScaling"/>.
 /// </summary>
 /// <remarks>
@@ -33,13 +33,6 @@ public sealed partial class RareArmorPlateComponent : Component
     public float DurabilityBonus;
 
     /// <summary>
-    /// Насколько уменьшается замедление от пластины (0.3 = замедление на 30% меньше).
-    /// Применяется один раз при появлении.
-    /// </summary>
-    [DataField, AutoNetworkedField]
-    public float SlowdownReduction;
-
-    /// <summary>
     /// Разброс одного улучшения защиты.
     /// </summary>
     [DataField]
@@ -50,12 +43,6 @@ public sealed partial class RareArmorPlateComponent : Component
     /// </summary>
     [DataField]
     public Vector2 DurabilityRoll = new(0.15f, 0.3f);
-
-    /// <summary>
-    /// Разброс одного уменьшения замедления.
-    /// </summary>
-    [DataField]
-    public Vector2 SlowdownRoll = new(0.15f, 0.3f);
 
     /// <summary>
     /// Во сколько раз каждое следующее улучшение сильнее предыдущего.

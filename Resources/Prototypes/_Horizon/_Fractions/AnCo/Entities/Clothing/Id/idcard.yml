@@ -27,7 +27,7 @@
     - state: counselor
   - type: Item
   - type: IdCard
-    jobTitle: Советник АнКо
+    jobTitle: horizon-an-co-counselor-id-job-title
     jobIcon: JobIconCounselorAnCo
   - type: Access
     tags:
@@ -56,7 +56,7 @@
     - state: titan
   - type: Item
   - type: IdCard
-    jobTitle: Офицер Титан АнКо
+    jobTitle: horizon-an-co-titan-id-job-title
     jobIcon: JobIconTitanAnCo
   - type: Access
     tags:
@@ -84,7 +84,7 @@
     - state: spider
   - type: Item
   - type: IdCard
-    jobTitle: Офицер Паук АнКо
+    jobTitle: horizon-an-co-spider-id-job-title
     jobIcon: JobIconSpiderAnCo
   - type: Access
     tags:
@@ -110,7 +110,7 @@
     - state: knight
   - type: Item
   - type: IdCard
-    jobTitle: Офицер Рыцарь АнКо
+    jobTitle: horizon-an-co-knight-id-job-title
     jobIcon: JobIconKnightAnCo
   - type: Access
     tags:
@@ -136,7 +136,7 @@
     - state: officer
   - type: Item
   - type: IdCard
-    jobTitle: Офицер АнКо
+    jobTitle: horizon-an-co-officer-id-job-title
     jobIcon: JobIconOfficerAnCo
   - type: Access
     tags:
@@ -161,7 +161,7 @@
     - state: cadet
   - type: Item
   - type: IdCard
-    jobTitle: Кадет АнКо
+    jobTitle: horizon-an-co-cadet-id-job-title
     jobIcon: JobIconCadetAnCo
   - type: Access
     tags:
@@ -184,7 +184,7 @@
     - state: ripsoid
   - type: Item
   - type: IdCard
-    jobTitle: Рипсоид АнКо
+    jobTitle: horizon-an-co-ripsoid-id-job-title
     jobIcon: JobIconRipsoidAnCo
   - type: Access
     tags:
@@ -208,7 +208,7 @@
     - state: welcome
   - type: Item
   - type: IdCard
-    jobTitle: Гость АнКо
+    jobTitle: horizon-an-co-welcome-id-job-title
     jobIcon: JobIconWelcomeAnCo
   - type: Access
     tags:
@@ -228,7 +228,7 @@
     - state: contractor
   - type: Item
   - type: IdCard
-    jobTitle: Наемник АнКо
+    jobTitle: horizon-an-co-contractor-id-job-title
     jobIcon: JobIconContractorAnCo
   - type: Access
     tags:

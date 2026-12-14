@@ -8,7 +8,7 @@
 
 - type: stack
   id: CitadelCoin
-  name: Енды
+  name: stack-citadel-coin-name
   icon: _Horizon/_Fractions/AnCo/Objects/Misc/coin.rsi
   spawn: CitadelCoin1
 
@@ -82,7 +82,7 @@
   abstract: true
   components:
   - type: Store
-    name: Консоль Запроса
+    name: horizon-an-co-store-name
     categories:
     - AnCoUplinkWeaponry
     - AnCoUplinkAmmo

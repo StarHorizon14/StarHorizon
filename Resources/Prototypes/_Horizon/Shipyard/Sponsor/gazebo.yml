@@ -35,7 +35,7 @@
 - type: gameMap
   id: Gazebo
   mapName: 'NECG Ruby'
-  mapPath: /Maps/_Horizon/Shuttles/Sponsor/gazebo.yml
+  mapPath: /Maps/_Horizon/Shuttles/Shipyard/Sponsor/gazebo.yml
   minPlayers: 0
   stations:
     Gazebo:

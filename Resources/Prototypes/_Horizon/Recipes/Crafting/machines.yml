@@ -7,22 +7,20 @@
         - to: upgraded
           steps:
             - tag: HydroponicsTrayUpgradeKit
+              name: construction-graph-tag-horizon-hydroponics-tray-upgrade-kit
               doAfter: 2
 
     - node: upgraded
       entity: indhydroponicsTray
 
 - type: construction
-  name: бочка для ферментации
+  name: construction-fermentation-barrel-name
   id: FermentationBarrel
   graph: FermentationBarrel
   startNode: start
   targetNode: fermentationBarrel
   category: construction-category-furniture
-  description: Простая деревянная бочка для ферментации.
-  icon:
-    sprite: _Horizon/Structures/Hydroponics/barrel.rsi
-    state: barrel-1
+  description: construction-fermentation-barrel-description
   objectType: Structure
   placementMode: SnapgridCenter
   canBuildInImpassable: false

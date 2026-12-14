@@ -49,6 +49,8 @@ using Content.Shared._Lua.Shipyard.BUIStates;
 using Content.Shared.Stacks;
 using Content.Server._Horizon.SponsorManager;
 using Content.Shared.Roles;
+using Content.Shared.Roles.Jobs;
+using Content.Shared._NF.Roles.Components;
 
 namespace Content.Server._NF.Shipyard.Systems;
 
@@ -71,6 +73,7 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
     [Dependency] private readonly StationRecordsSystem _records = default!;
     [Dependency] private readonly ChatSystem _chat = default!;
     [Dependency] private readonly MindSystem _mind = default!;
+    [Dependency] private readonly SharedJobSystem _jobs = default!; // Horizon
     [Dependency] private readonly ShuttleRecordsSystem _shuttleRecordsSystem = default!;
     [Dependency] private readonly IEntityManager _entityManager = default!;
     [Dependency] private readonly SponsorManager _sponsorManager = default!;
@@ -83,6 +86,29 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
     public void InitializeConsole()
     {
 
+    }
+
+    /// <summary>
+    /// Horizon: returns true if the pawn's job (from its mind, or the tracked job on the body) forbids shuttle purchases.
+    /// </summary>
+    public bool IsShipyardPurchaseRestricted(EntityUid user)
+    {
+        if (_mind.TryGetMind(user, out var mindId, out _)
+            && _jobs.MindTryGetJob(mindId, out var mindJob)
+            && mindJob.ShipyardPurchaseRestricted)
+        {
+            return true;
+        }
+
+        if (TryComp<JobTrackingComponent>(user, out var tracking)
+            && tracking.Job is { } trackedJob
+            && _prototypeManager.TryIndex(trackedJob, out var trackedJobProto)
+            && trackedJobProto.ShipyardPurchaseRestricted)
+        {
+            return true;
+        }
+
+        return false;
     }
 
     private void OnPurchaseMessage(EntityUid shipyardConsoleUid, ShipyardConsoleComponent component, ShipyardConsolePurchaseMessage args)
@@ -113,24 +139,12 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
             return;
         }
 
-        if (idCard is not null)
+        // Horizon: shipyard purchase restriction is checked against the job of the pawn using the console, not the ID card.
+        if (IsShipyardPurchaseRestricted(player))
         {
-            string purchaseJobProtoId = idCard.JobPrototype ?? string.Empty;
-            if (TryComp<StationRecordKeyStorageComponent>(targetId, out var purchaseKeyStorage)
-                && purchaseKeyStorage.Key is { } purchaseRecordKey
-                && _records.TryGetRecord<GeneralStationRecord>(purchaseRecordKey, out var purchaseRecord))
-            {
-                purchaseJobProtoId = purchaseRecord.JobPrototype;
-            }
-
-            if (!string.IsNullOrEmpty(purchaseJobProtoId)
-                && _prototypeManager.TryIndex<JobPrototype>(purchaseJobProtoId, out var purchaseJobPrototype)
-                && purchaseJobPrototype.ShipyardPurchaseRestricted)
-            {
-                ConsolePopup(player, Loc.GetString("comms-console-permission-denied"));
-                PlayDenySound(player, shipyardConsoleUid, component);
-                return;
-            }
+            ConsolePopup(player, Loc.GetString("comms-console-permission-denied"));
+            PlayDenySound(player, shipyardConsoleUid, component);
+            return;
         }
 
         if (component.ParkingConsole) // Lua

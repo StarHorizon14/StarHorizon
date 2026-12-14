@@ -11,7 +11,6 @@
   - type: Item
     sprite: _Horizon/Objects/Specific/Mech/equipment.rsi
     size: Ginormous
-    state: cc_sword
   - type: MeleeWeapon
     attackRate: 1.0
     wideAnimationRotation: -135
@@ -36,7 +35,6 @@
   - type: Item
     sprite: _Horizon/Objects/Specific/Mech/equipment.rsi
     size: Ginormous
-    state: cc_spear
   - type: MeleeWeapon
     attackRate: 1.0
     wideAnimationRotation: -135
@@ -61,7 +59,6 @@
   - type: Item
     sprite: _Horizon/Objects/Specific/Mech/equipment.rsi
     size: Ginormous
-    state: cc_claw
   - type: MeleeWeapon
     attackRate: 1.5
     wideAnimationRotation: -135
@@ -86,7 +83,6 @@
   - type: Item
     sprite: _Horizon/Objects/Specific/Mech/equipment.rsi
     size: Ginormous
-    state: cc_hammer
   - type: MeleeWeapon
     attackRate: 0.5
     wideAnimationRotation: -135
@@ -97,7 +93,6 @@
   - type: Appearance
   - type: MeleeThrowOnHit
     speed: 5
-    lifetime: 1
   - type: Tag
     tags:
     - MechEquipmentSecCC

@@ -167,7 +167,7 @@
   # The kidneys just remove anything that doesn't currently have any metabolisms, as a stopgap.
   - type: Metabolizer
     maxReagents: 5
-    metabolizerTypes: [Diona]
+    metabolizerTypes: [ Plant ]
     removeEmpty: true
 
 - type: entity

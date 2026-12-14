@@ -1,7 +1,7 @@
 
 - type: metabolizerType
   id: Akulki
-  name: Akulki
+  name: metabolizer-type-akulki-name
 
 - type: entity
   save: false
@@ -61,13 +61,29 @@
   - type: HumanoidAppearance
     species: Akulki
   - type: Inventory
-    speciesId: akulki
+    speciesId: reptilian
     femaleDisplacements:
       jumpsuit:
         sizeMaps:
           32:
-            sprite: _StarHorizon/Mobs/Species/Akulki/displacement.rsi
+            sprite: _White/Mobs/Species/displacement.rsi
             state: jumpsuit-female
+      shoes:
+        sizeMaps:
+          32:
+            sprite: _White/Mobs/Species/displacement.rsi
+            state: shoes
+    displacements:
+      jumpsuit:
+        sizeMaps:
+          32:
+            sprite: _White/Mobs/Species/displacement.rsi
+            state: jumpsuit
+      shoes:
+        sizeMaps:
+          32:
+            sprite: _White/Mobs/Species/displacement.rsi
+            state: shoes
   - type: MobThresholds
     thresholds:
       0: Alive
@@ -150,15 +166,32 @@
 - type: entity
   parent: BaseMobAkulki
   id: MobAkulkiDummy
-  noSpawn: true
+  categories: [ HideSpawnMenu ]
   components:
   - type: Inventory
+    speciesId: reptilian
     femaleDisplacements:
       jumpsuit:
         sizeMaps:
           32:
-            sprite: _StarHorizon/Mobs/Species/Akulki/displacement.rsi
+            sprite: _White/Mobs/Species/displacement.rsi
             state: jumpsuit-female
+      shoes:
+        sizeMaps:
+          32:
+            sprite: _White/Mobs/Species/displacement.rsi
+            state: shoes
+    displacements:
+      jumpsuit:
+        sizeMaps:
+          32:
+            sprite: _White/Mobs/Species/displacement.rsi
+            state: jumpsuit
+      shoes:
+        sizeMaps:
+          32:
+            sprite: _White/Mobs/Species/displacement.rsi
+            state: shoes
 
 - type: species
   id: Akulki

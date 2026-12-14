@@ -108,7 +108,6 @@
   - type: Armor
     modifiers:
       coefficients:
-        Bleed: 0.97
         Radiation: 0.95
         Caustic: 0.90
   - type: StaticPrice
@@ -186,7 +185,6 @@
     modifiers:
       coefficients:
         Slash: 1.05
-        Bleed: 1.05
         Caustic: 1.05
   - type: ClothingSpeedModifier
     walkModifier: 1.1

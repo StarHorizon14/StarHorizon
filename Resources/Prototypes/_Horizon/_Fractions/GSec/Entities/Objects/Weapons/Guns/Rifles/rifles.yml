@@ -253,6 +253,6 @@
   - type: GunRequiresWield
   - type: NFWeaponDetails
     class: weapon-details-class-assault-rifle
-    manufacturer: "AnCo - MiliGalax"
+    manufacturer: horizon-weapon-rifle-g-sec-praetor-manufacturer
   - type: StaticPrice
     price: 30000

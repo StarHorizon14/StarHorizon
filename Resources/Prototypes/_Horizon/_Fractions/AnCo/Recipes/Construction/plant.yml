@@ -15,26 +15,32 @@
         - to: grass
           steps:
             - tag: AnCoPlantSeedGrass
+              name: construction-graph-tag-horizon-an-co-plant-seed-grass
               doAfter: 4
         - to: big-mushroom
           steps:
             - tag: AnCoPlantSeedBigMushroom
+              name: construction-graph-tag-horizon-an-co-plant-seed-big-mushroom
               doAfter: 4
         - to: mushroom
           steps:
             - tag: AnCoPlantSeedMushroom
+              name: construction-graph-tag-horizon-an-co-plant-seed-mushroom
               doAfter: 4
         - to: mimic
           steps:
             - tag: AnCoPlantSeedMimic
+              name: construction-graph-tag-horizon-an-co-plant-seed-mimic
               doAfter: 4
         - to: ball
           steps:
             - tag: AnCoPlantSeedBall
+              name: construction-graph-tag-horizon-an-co-plant-seed-ball
               doAfter: 4
         - to: sliced
           steps:
             - tag: AnCoPlantSeedSliced
+              name: construction-graph-tag-horizon-an-co-plant-seed-sliced
               doAfter: 4
     - node: grass
       entity: AnCoPottedGrass

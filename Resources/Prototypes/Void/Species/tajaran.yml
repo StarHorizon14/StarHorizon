@@ -10,7 +10,7 @@
   skinColoration: Hues
   maleFirstNames: NamesTajaranFirstMale
   femaleFirstNames: NamesTajaranFirstFemale
-  LastNames: NamesTajaranLast
+  lastNames: NamesTajaranLast
   naming: FirstLast
   # Horizon start
   defaultLanguages:

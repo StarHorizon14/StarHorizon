@@ -42,8 +42,13 @@ public static partial class PoolManager
         (CCVars.InteractionRateLimitPeriod.Name, "0.1"),
         (CCVars.MovementMobPushing.Name, "false"),
         (CCVars.GameLobbyDefaultPreset.Name, "nftest"), // Frontier: Adventure takes ages, default to nftest (no need to test events we will not run, e.g. meteor swarm)
-        (CCVars.StaticStorageUI.Name, "true"), // Frontier: causes storage test failures
         (CCVars.StorageLimit.Name, "1")// Frontier: test failures with multiple storage enabled
+    };
+
+    // Horizon: client-only cvars. The server doesn't register them and would warn about an unknown cvar.
+    private static readonly (string cvar, string value)[] ClientTestCvars =
+    {
+        (CCVars.StaticStorageUI.Name, "true"), // Frontier: causes storage test failures
     };
 
     public static async Task SetupCVars(RobustIntegrationTest.IntegrationInstance instance, PoolSettings settings)
@@ -57,7 +62,7 @@ public static partial class PoolManager
             if (cfg.IsCVarRegistered(CCVars.GameLobbyEnabled.Name))
                 cfg.SetCVar(CCVars.GameLobbyEnabled, settings.InLobby);
 
-            if (cfg.IsCVarRegistered(CVars.NetInterp.Name))
+            if (instance is RobustIntegrationTest.ClientIntegrationInstance && cfg.IsCVarRegistered(CVars.NetInterp.Name)) // Horizon: client-only cvar, server warns
                 cfg.SetCVar(CVars.NetInterp, settings.DisableInterpolate);
 
             if (cfg.IsCVarRegistered(CCVars.GameMap.Name))
@@ -66,7 +71,7 @@ public static partial class PoolManager
             if (cfg.IsCVarRegistered(CCVars.AdminLogsEnabled.Name))
                 cfg.SetCVar(CCVars.AdminLogsEnabled, settings.AdminLogsEnabled);
 
-            if (cfg.IsCVarRegistered(CVars.NetInterp.Name))
+            if (instance is RobustIntegrationTest.ClientIntegrationInstance && cfg.IsCVarRegistered(CVars.NetInterp.Name)) // Horizon: client-only cvar, server warns
                 cfg.SetCVar(CVars.NetInterp, !settings.DisableInterpolate);
 
             if (cfg.IsCVarRegistered(CCVars.GameLobbyDefaultPreset.Name) && !string.IsNullOrEmpty(settings.GameLobbyDefaultPreset)) // Frontier
@@ -77,6 +82,14 @@ public static partial class PoolManager
     private static void SetDefaultCVars(RobustIntegrationTest.IntegrationOptions options)
     {
         foreach (var (cvar, value) in TestCvars)
+        {
+            options.CVarOverrides[cvar] = value;
+        }
+
+        if (options is not RobustIntegrationTest.ClientIntegrationOptions)
+            return;
+
+        foreach (var (cvar, value) in ClientTestCvars)
         {
             options.CVarOverrides[cvar] = value;
         }

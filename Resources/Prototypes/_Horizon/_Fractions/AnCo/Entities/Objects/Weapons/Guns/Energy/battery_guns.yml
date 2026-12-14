@@ -4,6 +4,9 @@
   categories: [ HideSpawnMenu ]
   suffix: StarHorizon, AnCo, Weapon
   components:
+  # Horizon Durability start
+  - type: WeaponWear
+  # Horizon Durability end
   - type: Sprite
   - type: Item
     size: Ginormous
@@ -34,7 +37,7 @@
   suffix: StarHorizon, AnCo, Weapon
   components:
   - type: NFWeaponDetails
-    manufacturer: "AnroxComputer`s"
+    manufacturer: horizon-manufacturer-an-co-manufacturer
 
 - type: entity
   id: BaseWeaponPowerCellAnCo
@@ -42,6 +45,9 @@
   categories: [ HideSpawnMenu ]
   suffix: StarHorizon, AnCo, Weapon
   components:
+  # Horizon Durability start
+  - type: WeaponWear
+  # Horizon Durability end
   - type: Sprite
   - type: Item
     size: Large
@@ -241,8 +247,6 @@
     - type: GunWieldBonus
       minAngle: -25
       maxAngle: -25
-      soundGunshot:
-        path: /Audio/Weapons/Guns/Gunshots/taser2.ogg
     - type: ProjectileBatteryAmmoProvider
       proto: SniperDisablerAnCo
       fireCost: 60

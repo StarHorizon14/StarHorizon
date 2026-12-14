@@ -3,7 +3,6 @@
   abstract: true
   components:
   - type: Store
-    canWithdraw: true
     currencyWhitelist:
     - Speso
     balance:

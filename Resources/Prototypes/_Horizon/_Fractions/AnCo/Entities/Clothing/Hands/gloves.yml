@@ -13,7 +13,7 @@
     sprite: _Horizon/_Fractions/AnCo/Clothing/Hands/Gloves/glovesisolate.rsi
   - type: Insulated
   - type: Fiber
-    fiberMaterial: красные переливающиеся
+    fiberMaterial: horizon-an-co-gloves-isolate-fiber-material
   - type: StaticPrice
     price: 500
     vendPrice: 500
@@ -33,7 +33,7 @@
     price: 500
     vendPrice: 500
   - type: Fiber
-    fiberMaterial: красные переливающиеся
+    fiberMaterial: horizon-an-co-gloves-fiber-material
 
 - type: entity
   parent: [ClothingHandsGlovesSyntheticBase, BaseAnCoContraband]
@@ -49,7 +49,7 @@
   - type: StaticPrice
     price: 500
   - type: Fiber
-    fiberMaterial: темные металлические
+    fiberMaterial: horizon-an-co-gloves-kazmie-fiber-material
 
 - type: entity
   parent: [ClothingHandsGlovesSyntheticBase, BaseMaxAnCoContraband]
@@ -66,7 +66,7 @@
     sprite: _Horizon/_Fractions/AnCo/Clothing/Hands/Gloves/titan-gloves.rsi
   - type: Insulated
   - type: Fiber
-    fiberMaterial: грубые царапины и темные
+    fiberMaterial: horizon-an-co-gloves-titan-fiber-material
   - type: StaticPrice
     price: 500
   - type: AnCoWeaponWeight

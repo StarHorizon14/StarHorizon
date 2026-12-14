@@ -3,7 +3,6 @@
   name: seeds-mintplant-name
   noun: seeds-noun-seeds
   displayName: seeds-mintplant-display-name
-  suffix: Horizon
   plantRsi: _Horizon/Objects/Specific/Hydroponics/mint.rsi
   packetPrototype: MintPlantSeeds
   productPrototypes:
@@ -29,7 +28,6 @@
   name: seeds-catnip-name
   noun: seeds-noun-seeds
   displayName: seeds-catnip-display-name
-  suffix: Horizon
   plantRsi: _Horizon/Objects/Specific/Hydroponics/catnip.rsi
   packetPrototype: CatNipSeeds
   productPrototypes:
@@ -53,7 +51,6 @@
   name: seeds-glasscap-name
   noun: seeds-noun-seeds
   displayName: seeds-glasscap-display-name
-  suffix: Horizon
   plantRsi: _Horizon/Objects/Specific/Hydroponics/glasscap.rsi
   packetPrototype: GlasscapSeeds
   productPrototypes:
@@ -75,7 +72,6 @@
   name: seeds-plaststeelcap-name
   noun: seeds-noun-seeds
   displayName: seeds-plaststeelcap-display-name
-  suffix: Horizon
   plantRsi: _Horizon/Objects/Specific/Hydroponics/plaststeelcap.rsi
   packetPrototype: PlastSteelcapSeeds
   productPrototypes:
@@ -97,7 +93,6 @@
   name: seeds-berriesbluespace-name
   noun: seeds-noun-seeds
   displayName: seeds-berriesbluespace-display-name
-  suffix: Horizon
   plantRsi: _Horizon/Objects/Specific/Hydroponics/berriesbluespace.rsi
   packetPrototype: BerriesbluespaceSeeds
   productPrototypes:
@@ -124,7 +119,6 @@
   name: seeds-berriesdeath-name
   noun: seeds-noun-seeds
   displayName: seeds-berriesdeath-display-name
-  suffix: Horizon
   plantRsi: _Horizon/Objects/Specific/Hydroponics/berriesdeath.rsi
   packetPrototype: BerriesdeathSeeds
   productPrototypes:
@@ -147,7 +141,6 @@
   name: seeds-berriesice-name
   noun: seeds-noun-seeds
   displayName: seeds-berriesice-display-name
-  suffix: Horizon
   plantRsi: _Horizon/Objects/Specific/Hydroponics/berriesice.rsi
   packetPrototype: BerriesiceSeeds
   productPrototypes:
@@ -176,7 +169,6 @@
   name: seeds-berriesflame-name
   noun: seeds-noun-seeds
   displayName: seeds-berriesflame-display-name
-  suffix: Horizon
   plantRsi: _Horizon/Objects/Specific/Hydroponics/berriesflame.rsi
   packetPrototype: BerriesflameSeeds
   productPrototypes:
@@ -209,7 +201,6 @@
   name: seeds-lightmushroom-name
   noun: seeds-noun-seeds
   displayName: seeds-lightmushroom-display-name
-  suffix: Horizon
   plantRsi: _Horizon/Objects/Specific/Hydroponics/lightmushroom.rsi
   packetPrototype: LightmushroomSeeds
   productPrototypes:
@@ -217,7 +208,7 @@
   mutationPrototypes:
     - mushroompolymore
     - mushroominocybe
-    - mushroompornici
+    - mushroomporcini
   lifespan: 35
   maturation: 10
   production: 7
@@ -243,7 +234,6 @@
   name: seeds-whitemushroom-name
   noun: seeds-noun-seeds
   displayName: seeds-whitemushroom-display-name
-  suffix: Horizon
   plantRsi: _Horizon/Objects/Specific/Hydroponics/whitemushroom.rsi
   packetPrototype: WhitemushroomSeeds
   productPrototypes:
@@ -269,7 +259,6 @@
   name: seeds-wineshop-name
   noun: seeds-noun-seeds
   displayName: seeds-wineshop-display-name
-  suffix: Horizon
   plantRsi: _Horizon/Objects/Specific/Hydroponics/wineshop.rsi
   packetPrototype: WineshopSeeds
   productPrototypes:
@@ -292,7 +281,6 @@
   name: seeds-coffeearabica-name
   noun: seeds-noun-seeds
   displayName: seeds-coffeearabica-display-name
-  suffix: Horizon
   plantRsi: _Horizon/Objects/Specific/Hydroponics/coffeearabica.rsi
   packetPrototype: CoffeearabicaSeeds
   productPrototypes:
@@ -328,7 +316,6 @@
   name: seeds-coffeeliberica-name
   noun: seeds-noun-seeds
   displayName: seeds-coffeeliberica-display-name
-  suffix: Horizon
   plantRsi: _Horizon/Objects/Specific/Hydroponics/coffeeliberica.rsi
   packetPrototype: CoffeelibericaSeeds
   productPrototypes:
@@ -361,7 +348,6 @@
   name: seeds-coffeerobusta-name
   noun: seeds-noun-seeds
   displayName: seeds-coffeerobusta-display-name
-  suffix: Horizon
   plantRsi: _Horizon/Objects/Specific/Hydroponics/coffeerobusta.rsi
   packetPrototype: CoffeerobustaSeeds
   productPrototypes:
@@ -394,7 +380,6 @@
   name: seeds-durotton-name
   noun: seeds-noun-seeds
   displayName: seeds-durotton-display-name
-  suffix: Horizon
   plantRsi: _Horizon/Objects/Specific/Hydroponics/durotton.rsi
   packetPrototype: DurottonSeeds
   productPrototypes:
@@ -423,7 +408,6 @@
   name: seeds-lifeweed-name
   noun: seeds-noun-seeds
   displayName: seeds-lifeweed-display-name
-  suffix: Horizon
   plantRsi: _Horizon/Objects/Specific/Hydroponics/lifeweed.rsi
   packetPrototype: LifeweedSeeds
   productPrototypes:
@@ -450,7 +434,6 @@
   name: seeds-deathweed-name
   noun: seeds-noun-seeds
   displayName: seeds-deathweed-display-name
-  suffix: Horizon
   plantRsi: _Horizon/Objects/Specific/Hydroponics/deathweed.rsi
   packetPrototype: DeathweedSeeds
   productPrototypes:
@@ -481,7 +464,6 @@
   name: seeds-ambrosiagaia-name
   noun: seeds-noun-seeds
   displayName: seeds-ambrosiagaia-display-name
-  suffix: Horizon
   plantRsi: _Horizon/Objects/Specific/Hydroponics/ambrosia_gaia.rsi
   packetPrototype: AmbrosiaGaiaSeeds
   productPrototypes:
@@ -512,7 +494,6 @@
   name: seeds-moneycabbage-name
   noun: seeds-noun-seeds
   displayName: seeds-moneycabbage-display-name
-  suffix: Horizon
   plantRsi: _Horizon/Objects/Specific/Hydroponics/moneycabbage.rsi
   packetPrototype: MoneyCabbageSeeds
   productPrototypes:
@@ -529,7 +510,6 @@
   name: seeds-plasmacabbage-name
   noun: seeds-noun-seeds
   displayName: seeds-plasmacabbage-display-name
-  suffix: Horizon
   plantRsi: _Horizon/Objects/Specific/Hydroponics/plasmacabbage.rsi
   packetPrototype: PlasmaCabbageSeeds
   productPrototypes:
@@ -557,7 +537,6 @@
   name: seeds-barrelmelon-name
   noun: seeds-noun-seeds
   displayName: seeds-barrelmelon-display-name
-  suffix: Horizon
   plantRsi: _Horizon/Objects/Specific/Hydroponics/barrelmelon.rsi
   packetPrototype: BarrelmelonSeeds
   productPrototypes:
@@ -583,7 +562,6 @@
   name: seeds-clovey-name
   noun: seeds-noun-seeds
   displayName: seeds-clovey-display-name
-  suffix: Horizon
   plantRsi: _Horizon/Objects/Specific/Hydroponics/clovey.rsi
   packetPrototype: CloveySeeds
   productPrototypes:
@@ -610,7 +588,6 @@
   name: seeds-clovew-name
   noun: seeds-noun-seeds
   displayName: seeds-clovew-display-name
-  suffix: Horizon
   plantRsi: _Horizon/Objects/Specific/Hydroponics/clovew.rsi
   packetPrototype: ClovewSeeds
   productPrototypes:
@@ -637,7 +614,6 @@
   name: seeds-clover-name
   noun: seeds-noun-seeds
   displayName: seeds-clover-display-name
-  suffix: Horizon
   plantRsi: _Horizon/Objects/Specific/Hydroponics/clover.rsi
   packetPrototype: CloverSeeds
   productPrototypes:
@@ -664,7 +640,6 @@
   name: seeds-clovep-name
   noun: seeds-noun-seeds
   displayName: seeds-clovep-display-name
-  suffix: Horizon
   plantRsi: _Horizon/Objects/Specific/Hydroponics/clovep.rsi
   packetPrototype: ClovepSeeds
   productPrototypes:
@@ -691,7 +666,6 @@
   name: seeds-lilyp-name
   noun: seeds-noun-seeds
   displayName: seeds-lilyp-display-name
-  suffix: Horizon
   plantRsi: _Horizon/Objects/Specific/Hydroponics/lilyp.rsi
   packetPrototype: LilypSeeds
   productPrototypes:
@@ -718,7 +692,6 @@
   name: seeds-lilyo-name
   noun: seeds-noun-seeds
   displayName: seeds-lilyo-display-name
-  suffix: Horizon
   plantRsi: _Horizon/Objects/Specific/Hydroponics/lilyo.rsi
   packetPrototype: LilyoSeeds
   productPrototypes:
@@ -745,7 +718,6 @@
   name: seeds-lilyb-name
   noun: seeds-noun-seeds
   displayName: seeds-lilyb-display-name
-  suffix: Horizon
   plantRsi: _Horizon/Objects/Specific/Hydroponics/lilyb.rsi
   packetPrototype: LilybSeeds
   productPrototypes:
@@ -772,7 +744,6 @@
   name: seeds-rosew-name
   noun: seeds-noun-seeds
   displayName: seeds-rosew-display-name
-  suffix: Horizon
   plantRsi: _Horizon/Objects/Specific/Hydroponics/rosew.rsi
   packetPrototype: RosewSeeds
   productPrototypes:
@@ -799,7 +770,6 @@
   name: seeds-roser-name
   noun: seeds-noun-seeds
   displayName: seeds-roser-display-name
-  suffix: Horizon
   plantRsi: _Horizon/Objects/Specific/Hydroponics/roser.rsi
   packetPrototype: RoserSeeds
   productPrototypes:
@@ -826,7 +796,6 @@
   name: seeds-rosep-name
   noun: seeds-noun-seeds
   displayName: seeds-rosep-display-name
-  suffix: Horizon
   plantRsi: _Horizon/Objects/Specific/Hydroponics/rosep.rsi
   packetPrototype: RosepSeeds
   productPrototypes:
@@ -853,7 +822,6 @@
   name: seeds-roselp-name
   noun: seeds-noun-seeds
   displayName: seeds-roselp-display-name
-  suffix: Horizon
   plantRsi: _Horizon/Objects/Specific/Hydroponics/roselp.rsi
   packetPrototype: RoselpSeeds
   productPrototypes:
@@ -880,7 +848,6 @@
   name: seeds-chamomiler-name
   noun: seeds-noun-seeds
   displayName: seeds-chamomiler-display-name
-  suffix: Horizon
   plantRsi: _Horizon/Objects/Specific/Hydroponics/chamomiler.rsi
   packetPrototype: ChamomilerSeeds
   productPrototypes:
@@ -907,7 +874,6 @@
   name: seeds-chamomilev-name
   noun: seeds-noun-seeds
   displayName: seeds-chamomilev-display-name
-  suffix: Horizon
   plantRsi: _Horizon/Objects/Specific/Hydroponics/chamomilev.rsi
   packetPrototype: ChamomilevSeeds
   productPrototypes:
@@ -934,7 +900,6 @@
   name: seeds-tuliplp-name
   noun: seeds-noun-seeds
   displayName: seeds-tuliplp-display-name
-  suffix: Horizon
   plantRsi: _Horizon/Objects/Specific/Hydroponics/tuliplp.rsi
   packetPrototype: TuliplpSeeds
   productPrototypes:
@@ -961,7 +926,6 @@
   name: seeds-tulipp-name
   noun: seeds-noun-seeds
   displayName: seeds-tulipp-display-name
-  suffix: Horizon
   plantRsi: _Horizon/Objects/Specific/Hydroponics/tulipp.rsi
   packetPrototype: TulippSeeds
   productPrototypes:
@@ -988,7 +952,6 @@
   name: seeds-tulipr-name
   noun: seeds-noun-seeds
   displayName: seeds-tulipr-display-name
-  suffix: Horizon
   plantRsi: _Horizon/Objects/Specific/Hydroponics/tulipr.rsi
   packetPrototype: TuliprSeeds
   productPrototypes:
@@ -1015,7 +978,6 @@
   name: seeds-tulipy-name
   noun: seeds-noun-seeds
   displayName: seeds-tulipy-display-name
-  suffix: Horizon
   plantRsi: _Horizon/Objects/Specific/Hydroponics/tulipy.rsi
   packetPrototype: TulipySeeds
   productPrototypes:
@@ -1042,7 +1004,6 @@
   name: seeds-chillfire-name
   noun: seeds-noun-seeds
   displayName: seeds-chillfire-display-name
-  suffix: Horizon
   plantRsi: _Horizon/Objects/Specific/Hydroponics/chillfire.rsi
   packetPrototype: ChillFireSeeds
   productPrototypes:
@@ -1074,7 +1035,6 @@
   name: seeds-grapeg-name
   noun: seeds-noun-seeds
   displayName: seeds-grapeg-display-name
-  suffix: Horizon
   plantRsi: _Horizon/Objects/Specific/Hydroponics/grapeg.rsi
   packetPrototype: GrapegSeeds
   productPrototypes:
@@ -1100,7 +1060,6 @@
   name: seeds-grapeb-name
   noun: seeds-noun-seeds
   displayName: seeds-grapeb-display-name
-  suffix: Horizon
   plantRsi: _Horizon/Objects/Specific/Hydroponics/grapeb.rsi
   packetPrototype: GrapebSeeds
   productPrototypes:

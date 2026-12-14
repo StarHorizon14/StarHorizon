@@ -43,12 +43,10 @@ public sealed class SeamlessPortalOverlay : Overlay
 
     private readonly DrawVertexUV2D[] _vertices = new DrawVertexUV2D[4];
     private readonly HashSet<Entity<OccluderComponent>> _occluders = new();
-    private readonly List<Vector2> _clipIn = new();
-    private readonly List<Vector2> _clipOut = new();
+    private readonly SeamlessPortalClipper _clipper = new();
     private readonly Vector2[] _cone = new Vector2[4];
     private readonly Vector2[] _corners = new Vector2[4];
     private readonly Vector2[] _quad = new Vector2[4];
-    private readonly Vector2[] _boxCorners = new Vector2[4];
     private Vector2[] _fillPoints = new Vector2[16];
 
     public override OverlaySpace Space => OverlaySpace.WorldSpace;
@@ -72,8 +70,8 @@ public sealed class SeamlessPortalOverlay : Overlay
         if (_portal.IsPortalViewport(args.Viewport) || args.Viewport.Eye != _eye.CurrentEye)
             return false;
 
-        _portal.MainSize = args.Viewport.Size;
-        _portal.MainRenderScale = args.Viewport.RenderScale;
+        // The system works out what is visible from this viewport for the next frames.
+        _portal.MainViewport = args.Viewport;
 
         return _portal.Views.Count > 0;
     }
@@ -85,28 +83,26 @@ public sealed class SeamlessPortalOverlay : Overlay
 
         var handle = args.WorldHandle;
         var eyeCenter = SeamlessPortalSystem.GetEyeCenter(eye);
-        var size = args.Viewport.Size;
         var shade = eye.DrawFov;
 
         if (!Color.TryParse(_cfg.GetCVar(CVars.RenderFOVColor), out var shadeColor))
             shadeColor = Color.Black;
 
-        // Anything going this far from the opening is surely out of the screen.
-        var reach = (args.WorldAABB.Size.Length() + (args.WorldAABB.Center - eyeCenter).Length()) * 2f;
+        var reach = SeamlessPortalSystem.GetReach(args.WorldAABB, eyeCenter);
 
         handle.UseShader(_shader);
 
         // The view through every opening, shaded by the walls of the other side.
         foreach (var (uid, view) in _portal.Views)
         {
-            if (!TryGetCone(uid, args, eyeCenter, reach, out var portal, out var cone)
-                || view.Viewport.Size != size)
+            if (!TryUseCone(uid, view, args, out var portal))
                 continue;
 
-            SetVertex(0, cone.ToWorld(cone.A), args.Viewport, size);
-            SetVertex(1, cone.ToWorld(cone.B), args.Viewport, size);
-            SetVertex(2, cone.ToWorld(cone.FarB), args.Viewport, size);
-            SetVertex(3, cone.ToWorld(cone.FarA), args.Viewport, size);
+            var cone = view.Cone;
+            SetVertex(0, cone.ToWorld(cone.A), args.Viewport, view);
+            SetVertex(1, cone.ToWorld(cone.B), args.Viewport, view);
+            SetVertex(2, cone.ToWorld(cone.FarB), args.Viewport, view);
+            SetVertex(3, cone.ToWorld(cone.FarA), args.Viewport, view);
 
             handle.DrawPrimitives(DrawPrimitiveTopology.TriangleFan, view.Viewport.RenderTarget.Texture, _vertices);
 
@@ -121,10 +117,10 @@ public sealed class SeamlessPortalOverlay : Overlay
         // Walls in front of the openings shade the view through them, including the travelers drawn on top.
         if (shade)
         {
-            foreach (var uid in _portal.Views.Keys)
+            foreach (var (uid, view) in _portal.Views)
             {
-                if (TryGetCone(uid, args, eyeCenter, reach, out _, out var cone))
-                    DrawNearShadows(handle, args, cone, reach, shadeColor);
+                if (TryUseCone(uid, view, args, out _))
+                    DrawNearShadows(handle, args, view.Cone, reach, shadeColor);
             }
         }
 
@@ -132,10 +128,11 @@ public sealed class SeamlessPortalOverlay : Overlay
         handle.SetTransform(Matrix3x2.Identity);
     }
 
-    private bool TryGetCone(EntityUid uid, in OverlayDrawArgs args, Vector2 eyeCenter, float reach,
-        out SeamlessPortalComponent portal, out SeamlessPortalViewCone cone)
+    /// <summary>
+    /// Makes the cone of the view, worked out by the system this frame, the one shadows are clipped to.
+    /// </summary>
+    private bool TryUseCone(EntityUid uid, SeamlessPortalView view, in OverlayDrawArgs args, out SeamlessPortalComponent portal)
     {
-        cone = default;
         portal = default!;
 
         if (!_entManager.TryGetComponent(uid, out SeamlessPortalComponent? comp)
@@ -144,8 +141,7 @@ public sealed class SeamlessPortalOverlay : Overlay
             return false;
 
         portal = comp;
-        cone = _portal.GetViewCone((uid, comp), eyeCenter, reach);
-
+        var cone = view.Cone;
         _cone[0] = cone.ToWorld(cone.A);
         _cone[1] = cone.ToWorld(cone.B);
         _cone[2] = cone.ToWorld(cone.FarB);
@@ -153,12 +149,13 @@ public sealed class SeamlessPortalOverlay : Overlay
         return true;
     }
 
-    private void SetVertex(int index, Vector2 world, IClydeViewport viewport, Vector2i size)
+    private void SetVertex(int index, Vector2 world, IClydeViewport viewport, SeamlessPortalView view)
     {
-        // The portal view covers the screen exactly like the main viewport does, so the texture coordinate
-        // of a point is its position on the screen. Render targets have their origin in the bottom left.
-        var screen = viewport.WorldToLocal(world);
-        var uv = new Vector2(screen.X / size.X, 1f - screen.Y / size.Y);
+        // The portal view covers a part of the screen exactly like the main viewport does, so the texture coordinate
+        // of a point is its position on the screen relative to the view. Render targets have their origin in the bottom left.
+        var local = viewport.WorldToLocal(world) - view.Origin;
+        var size = (Vector2) view.Viewport.Size;
+        var uv = new Vector2(local.X / size.X, 1f - local.Y / size.Y);
 
         _vertices[index] = new DrawVertexUV2D(world, uv);
     }
@@ -177,19 +174,20 @@ public sealed class SeamlessPortalOverlay : Overlay
             return;
 
         // Only the part of the cone on the screen matters.
-        _clipIn.Clear();
-        _clipIn.AddRange(_cone);
-        ClipToBox(args.WorldAABB);
-        if (_clipIn.Count < 3)
+        _clipper.Set(_cone);
+        _clipper.ClipToBox(args.WorldAABB);
+        if (_clipper.Count < 3)
             return;
 
         var (toOther, _) = _portal.GetPortalTransform(portal, linked);
         var (fromOther, _) = _portal.GetPortalTransform(linked, portal);
 
-        var bounds = Box2.FromTwoPoints(Vector2.Transform(_clipIn[0], toOther), Vector2.Transform(_clipIn[0], toOther));
-        foreach (var point in _clipIn)
+        var points = _clipper.Points;
+        var first = Vector2.Transform(points[0], toOther);
+        var bounds = new Box2(first, first);
+        for (var i = 1; i < points.Count; i++)
         {
-            bounds = bounds.ExtendToContain(Vector2.Transform(point, toOther));
+            bounds = bounds.ExtendToContain(Vector2.Transform(points[i], toOther));
         }
 
         var apex = Vector2.Transform(cone.ToWorld(cone.Apex), toOther);
@@ -286,7 +284,7 @@ public sealed class SeamlessPortalOverlay : Overlay
         var center = (_corners[0] + _corners[2]) / 2f;
 
         // The eye inside of a wall doesn't get to see anything special.
-        if (PointInQuad(source, _corners))
+        if (SeamlessPortalClipper.PointInQuad(source, _corners))
             return;
 
         for (var i = 0; i < 4; i++)
@@ -328,115 +326,19 @@ public sealed class SeamlessPortalOverlay : Overlay
 
     private void FillClipped(DrawingHandleWorld handle, Vector2[] polygon, Color color)
     {
-        _clipIn.Clear();
-        _clipIn.AddRange(polygon);
-        ClipToConvex(_cone);
+        _clipper.Set(polygon);
+        _clipper.ClipToConvex(_cone);
 
-        if (_clipIn.Count < 3)
+        var count = _clipper.Count;
+        if (count < 3)
             return;
 
         // No stackalloc, the content sandbox doesn't allow it.
-        if (_fillPoints.Length < _clipIn.Count)
-            _fillPoints = new Vector2[_clipIn.Count * 2];
+        if (_fillPoints.Length < count)
+            _fillPoints = new Vector2[count * 2];
 
-        _clipIn.CopyTo(_fillPoints);
-        handle.DrawPrimitives(DrawPrimitiveTopology.TriangleFan, new ReadOnlySpan<Vector2>(_fillPoints, 0, _clipIn.Count), color);
-    }
-
-    #endregion
-
-    #region Clipping
-
-    /// <summary>
-    /// Sutherland–Hodgman: clips <see cref="_clipIn"/> by a convex polygon, the result is left in <see cref="_clipIn"/>.
-    /// </summary>
-    private void ClipToConvex(Vector2[] clip)
-    {
-        // Winding of the clip polygon, so "inside" is known for every edge.
-        var area = 0f;
-        for (var i = 0; i < clip.Length; i++)
-        {
-            var a = clip[i];
-            var b = clip[(i + 1) % clip.Length];
-            area += a.X * b.Y - b.X * a.Y;
-        }
-
-        var winding = area >= 0f ? 1f : -1f;
-
-        for (var i = 0; i < clip.Length && _clipIn.Count > 0; i++)
-        {
-            ClipByEdge(clip[i], clip[(i + 1) % clip.Length], winding);
-        }
-    }
-
-    private void ClipToBox(Box2 box)
-    {
-        _boxCorners[0] = box.BottomLeft;
-        _boxCorners[1] = box.BottomRight;
-        _boxCorners[2] = box.TopRight;
-        _boxCorners[3] = box.TopLeft;
-
-        for (var i = 0; i < 4 && _clipIn.Count > 0; i++)
-        {
-            ClipByEdge(_boxCorners[i], _boxCorners[(i + 1) % 4], 1f);
-        }
-    }
-
-    private void ClipByEdge(Vector2 a, Vector2 b, float winding)
-    {
-        _clipOut.Clear();
-
-        for (var i = 0; i < _clipIn.Count; i++)
-        {
-            var cur = _clipIn[i];
-            var prev = _clipIn[(i + _clipIn.Count - 1) % _clipIn.Count];
-            var curSide = Cross(b - a, cur - a) * winding;
-            var prevSide = Cross(b - a, prev - a) * winding;
-
-            if (curSide >= 0f)
-            {
-                if (prevSide < 0f)
-                    _clipOut.Add(Intersect(prev, cur, prevSide, curSide));
-
-                _clipOut.Add(cur);
-            }
-            else if (prevSide >= 0f)
-            {
-                _clipOut.Add(Intersect(prev, cur, prevSide, curSide));
-            }
-        }
-
-        _clipIn.Clear();
-        _clipIn.AddRange(_clipOut);
-    }
-
-    private static Vector2 Intersect(Vector2 from, Vector2 to, float fromSide, float toSide)
-    {
-        var t = fromSide / (fromSide - toSide);
-        return from + (to - from) * t;
-    }
-
-    private static float Cross(Vector2 a, Vector2 b)
-    {
-        return a.X * b.Y - a.Y * b.X;
-    }
-
-    private static bool PointInQuad(Vector2 point, Vector2[] quad)
-    {
-        var sign = 0f;
-        for (var i = 0; i < 4; i++)
-        {
-            var cross = Cross(quad[(i + 1) % 4] - quad[i], point - quad[i]);
-            if (MathF.Abs(cross) < 0.0001f)
-                continue;
-
-            if (sign == 0f)
-                sign = MathF.Sign(cross);
-            else if (MathF.Sign(cross) != sign)
-                return false;
-        }
-
-        return true;
+        _clipper.CopyTo(_fillPoints);
+        handle.DrawPrimitives(DrawPrimitiveTopology.TriangleFan, new ReadOnlySpan<Vector2>(_fillPoints, 0, count), color);
     }
 
     #endregion
@@ -456,13 +358,12 @@ public sealed class SeamlessPortalOverlay : Overlay
             if (xform.MapID != args.MapId
                 || !sprite.Visible
                 || traveler.Portal is not { } portalUid
-                || !_portal.Views.ContainsKey(portalUid)
-                || !_entManager.TryGetComponent(portalUid, out SeamlessPortalComponent? portal))
+                || !_portal.Views.TryGetValue(portalUid, out var view))
                 continue;
 
             // Only what is on the same side as the eye can stick into the view through the opening,
             // whatever is on the other side is somewhere else as far as the eye is concerned.
-            var cone = _portal.GetViewCone((portalUid, portal), eyeCenter, reach);
+            var cone = view.Cone;
             var (pos, rot) = _transform.GetWorldPositionRotation(xform);
             var local = cone.ToLocal(pos);
             if (MathF.Sign(cone.Side) != traveler.Side || MathF.Abs(local.Y) > 1f)

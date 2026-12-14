@@ -533,8 +533,7 @@
 
 - type: construction
   id: AnCoAirlock
-  name: каркас шлюза АнКо
-  graph: AnCoAirlock
+  name: construction-an-co-airlock-name
   startNode: start
   targetNode: airlockAnCoAirlock
   category: construction-category-structures
@@ -547,8 +546,7 @@
 
 - type: construction
   id: AnCoAirlockGlass
-  name: каркас стеклянного шлюза АнКо
-  graph: AnCoAirlock
+  name: construction-an-co-airlock-glass-name
   startNode: start
   targetNode: airlockAnCoAirlockGlass
   category: construction-category-structures
@@ -561,8 +559,7 @@
 
 - type: construction
   id: AnCoAirlockGlassOpen
-  name: каркас открытого стеклянного шлюза АнКо
-  graph: AnCoAirlock
+  name: construction-an-co-airlock-glass-open-name
   startNode: start
   targetNode: airlockAnCoAirlockGlassOpen
   category: construction-category-structures
@@ -575,8 +572,7 @@
 
 - type: construction
   id: AnCoAirlockShuttle
-  name: каркас стыковочного шлюза АнКо
-  graph: AnCoAirlock
+  name: construction-an-co-airlock-shuttle-name
   startNode: start
   targetNode: airlockAnCoAirlockShuttle
   category: construction-category-structures
@@ -589,8 +585,7 @@
 
 - type: construction
   id: AnCoAirlockGlassShuttle
-  name: каркас стеклянного стыковочного шлюза АнКо
-  graph: AnCoAirlock
+  name: construction-an-co-airlock-glass-shuttle-name
   startNode: start
   targetNode: airlockAnCoAirlockGlassShuttle
   category: construction-category-structures

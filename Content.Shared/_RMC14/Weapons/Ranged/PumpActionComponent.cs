@@ -11,7 +11,7 @@ public sealed partial class PumpActionComponent : Component
     public bool Pumped;
 
     [DataField, AutoNetworkedField]
-    public SoundSpecifier? Sound = new SoundPathSpecifier("/Audio/Corvax/Weapons/Guns/Cock/shotgun_cock.ogg");
+    public SoundSpecifier? Sound = new SoundPathSpecifier("/Audio/Weapons/Guns64/Shotguns/trenchgun_pump.ogg");
 
     [DataField, AutoNetworkedField]
     public LocId Examine = "cm-gun-pump-examine";

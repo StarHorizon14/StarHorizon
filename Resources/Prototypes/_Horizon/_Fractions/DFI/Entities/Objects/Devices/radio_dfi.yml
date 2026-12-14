@@ -1,6 +1,6 @@
 - type: radioChannel
   id: DFI
-  name: DFI
+  name: radio-channel-dfi-name
   keycode: 'в'
   frequency: 1488
   color: "#9999FF"

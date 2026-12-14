@@ -39,7 +39,7 @@
 - type: gameMap
   id: AsperL
   mapName: 'NRZN Asper L'
-  mapPath: /Uploaded/Ophiophagus/Nfsd/asper-l.yml
+  mapPath: /Maps/_Horizon/Shuttles/Shipyard/Nfsd/asper-l.yml
   minPlayers: 0
   stations:
     AsperL:

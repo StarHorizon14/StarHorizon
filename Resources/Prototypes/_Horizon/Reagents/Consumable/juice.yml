@@ -1,26 +1,26 @@
 - type: reagent
   id: JuiceBerriesbluespace
-  name: сок блюспейсинки
+  name: reagent-juice-berriesbluespace-name
   parent: BaseJuice
-  desc: вращающийся, как сингулярность
+  desc: reagent-juice-berriesbluespace-desc
   physicalDesc: reagent-physical-desc-starry
   flavor: singulo
   color: "#3d85c6"
 
 - type: reagent
   id: JuiceBerriesdeath
-  name: сок смертовицы
+  name: reagent-juice-berriesdeath-name
   parent: BaseJuice
-  desc: смертельно растекающийся
+  desc: reagent-juice-berriesdeath-desc
   physicalDesc: reagent-physical-desc-enigmatic
   flavor: chaos
   color: "#D4D8EB"
 
 - type: reagent
   id: JuiceBerriesice
-  name: сок ледовицы
+  name: reagent-juice-berriesice-name
   parent: BaseJuice
-  desc: замораживающий, как стужа
+  desc: reagent-juice-berriesice-desc
   physicalDesc: reagent-physical-desc-cold
   flavor: cold
   color: "#D4D8EB"
@@ -40,9 +40,9 @@
 
 - type: reagent
   id: JuiceBerriesflame
-  name: сок тепловицы
+  name: reagent-juice-berriesflame-name
   parent: BaseJuice
-  desc: смертельно пламенный
+  desc: reagent-juice-berriesflame-desc
   physicalDesc: reagent-physical-desc-burning
   flavor: bee
   color: "#f44336"

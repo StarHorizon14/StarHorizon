@@ -73,8 +73,7 @@
     atmosTemperatureTransferEfficiency: 0.05
   - type: KillOnOverheat
   - type: Deathgasp
-    prototype: SiliconDeathgasp
-    needsCritical: false
+    prototype: DefaultDeathgasp
   - type: MobState
     allowedStates:
     - Alive
@@ -149,7 +148,7 @@
       Female: FemaleIPC
       Unsexed: MaleIPC
   - type: BodyEmotes
-    soundsId: IPCBodyEmotes
+    soundsId: GeneralBodyEmotes
   - type: MeleeWeapon
     hidden: true
     soundHit:
@@ -160,11 +159,6 @@
     damage:
       types:
         Blunt: 6
-    heavyRateModifier: 1
-    heavyDamageBaseModifier: 1
-    heavyPartDamageMultiplier: 1
-    heavyStaminaCost: 0
-    maxTargets: 1
   - type: MobPrice
     price: 1500
     deathPenalty: 0.01

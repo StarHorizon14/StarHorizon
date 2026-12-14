@@ -20,7 +20,7 @@
 
 - type: radioChannel
   id: IHPRadion
-  name: IHP
+  name: radio-channel-ihp-radion-name
   keycode: 'л'
   frequency: 1671
   color: "#8a42a0"
@@ -339,11 +339,11 @@
     - type: ItemActionGrant
       actions:
       - ActionGravityJump
+      activeIfWorn: true
     - type: PointLight
       radius: 3.5
       energy: 1.6
       color: "#b030ebc5"
-    activeIfWorn: true
   - type: PowerCellDraw
     drawRate: 3.5
   - type: ToggleCellDraw
@@ -421,11 +421,11 @@
     - type: ItemActionGrant
       actions:
       - ActionGravityJump
+      activeIfWorn: true
     - type: PointLight
       radius: 3.5
       energy: 1.6
       color: "#b030ebc5"
-    activeIfWorn: true
   - type: PowerCellDraw
     drawRate: 3.5
   - type: ToggleCellDraw
@@ -517,6 +517,7 @@
     - type: ItemActionGrant
       actions:
       - ActionGravityJump
+      activeIfWorn: true
     - type: PointLight
       radius: 3.5
       energy: 1.6
@@ -525,7 +526,6 @@
       action: ActionExowoycehBullet
       gunProto: IHPGun
 
-    activeIfWorn: true
   - type: PowerCellDraw
     drawRate: 3.5
   - type: ToggleCellDraw

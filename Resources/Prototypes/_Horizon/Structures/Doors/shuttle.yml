@@ -41,7 +41,7 @@
     bumpOpen: false
     clickOpen: false
     canCrush: false
-    CanPry: false
+    canPry: false
     openSound:
       path: /Audio/Machines/airlock_open.ogg
     closeSound:

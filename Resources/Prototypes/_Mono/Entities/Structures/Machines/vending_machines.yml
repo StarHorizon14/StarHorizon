@@ -4,6 +4,6 @@
   suffix: POI, PMC
   components:
   - type: VendingMachine
-    pack: WeaponryWorksVendPOIMercInventory
+    pack: WeaponryWorksVendPOIInventory
   - type: AccessReader
     access: [["Mercenary"], ["Security"]]

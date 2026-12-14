@@ -35,7 +35,7 @@
           data: 4
 
       - tag: GygaxCentralControlModule
-        name: gygax central control module
+        name: construction-graph-gygax-name-2
         icon:
           sprite: "Objects/Misc/module.rsi"
           state: "mainboard"
@@ -52,7 +52,7 @@
           data: 6
 
       - tag: GygaxPeripheralsControlModule
-        name: gygax peripherals control module
+        name: construction-graph-gygax-name-3
         icon:
           sprite: "Objects/Misc/module.rsi"
           state: id_mod
@@ -72,7 +72,7 @@
 #currently mechs don't support upgrading. add them back in once that's squared away.
 
       - component: PowerCell
-        name: power cell
+        name: construction-graph-gygax-name-4
         store: battery-container
         icon:
           sprite: Objects/Power/power_cells.rsi
@@ -90,7 +90,7 @@
           data: 14
 
       - tag: CapacitorStockPart
-        name: capacitor stock part
+        name: construction-graph-gygax-name-5
         icon:
           sprite: "Objects/Misc/stock_parts.rsi"
           state: capacitor
@@ -128,7 +128,7 @@
           data: 21
 
       - tag: GygaxArmor
-        name: gygax armor plates
+        name: construction-graph-gygax-name
         icon:
           sprite: "_Horizon/Objects/Specific/Mech/gygax_construction.rsi"
           state: gygax_armor
