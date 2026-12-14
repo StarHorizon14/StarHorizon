@@ -45,5 +45,6 @@ public sealed partial class ShuttleConsoleWindow
         }
 
         HorizonConsoleStyle.Keys(this);
+        HorizonConsoleStyle.Frame(this);
     }
 }

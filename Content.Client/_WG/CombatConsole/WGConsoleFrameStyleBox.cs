@@ -25,6 +25,13 @@ public sealed class WGConsoleFrameStyleBox : StyleBox
             WGConsoleDigital.Panel(handle, box, uiScale, _bezel ? skin.Ink : skin.Glass, skin.Edge);
             return;
         }
+        // StarHorizon: a housing is a card, anything else the recess inside one.
+        if (WGInstrumentTheme.Flat)
+        {
+            handle.DrawRect(box, _bezel ? skin.Ink : _housing ? skin.GlassRaised : skin.Glass);
+            handle.DrawRect(box, skin.Edge, false);
+            return;
+        }
         if (!_housing)
         {
             WGConsoleMetal.Bevel(handle, box, uiScale, skin.Glass, skin.EdgeLight, true);

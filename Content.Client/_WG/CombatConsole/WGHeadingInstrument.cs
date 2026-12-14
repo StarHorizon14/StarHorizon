@@ -66,9 +66,17 @@ public sealed class WGHeadingInstrument : Control
         var side = bounds.Width;
         var scale = side / 176;
         var origin = bounds.TopLeft;
-        WGConsoleMetal.MetalPanel(handle, bounds, UIScale, skin.EdgeSoft);
-        foreach (var point in ScrewPoints)
-            WGConsoleMetal.Screw(handle, origin + point * scale, 3.4f * scale, skin.TextMuted);
+        if (WGInstrumentTheme.Flat) // StarHorizon
+        {
+            handle.DrawRect(bounds, skin.GlassRaised);
+            handle.DrawRect(bounds, skin.Edge, false);
+        }
+        else
+        {
+            WGConsoleMetal.MetalPanel(handle, bounds, UIScale, skin.EdgeSoft);
+            foreach (var point in ScrewPoints)
+                WGConsoleMetal.Screw(handle, origin + point * scale, 3.4f * scale, skin.TextMuted);
+        }
 
         var center = origin + new Vector2(side / 2);
         var radius = side * 0.435f;

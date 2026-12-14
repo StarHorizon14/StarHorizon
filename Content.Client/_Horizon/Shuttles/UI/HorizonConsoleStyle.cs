@@ -1,5 +1,7 @@
 using System.Linq;
 using Content.Client._WG.CombatConsole;
+using Content.Client._WG.Stylesheets;
+using Content.Client.UserInterface.Controls;
 using Robust.Client.Graphics;
 using Robust.Client.UserInterface;
 using Robust.Client.UserInterface.Controls;
@@ -7,16 +9,46 @@ using Robust.Client.UserInterface.Controls;
 namespace Content.Client._Horizon.Shuttles.UI;
 
 /// <summary>
-/// The look of the ship consoles: the flat dark cards of the map page, with the instrument console's iron keys and
-/// their click sounds.
+/// The look of the ship consoles: flat warm graphite cards, laid out like the map page, with the instrument console's
+/// iron keys and their click sounds.
 /// </summary>
 public static class HorizonConsoleStyle
 {
-    private static readonly Color CardFill = Color.FromHex("#0E1218");
-    private static readonly Color CardEdge = Color.FromHex("#2A3344");
-    private static readonly Color CaptionColor = Color.FromHex("#7E8BA0");
-    private static readonly Color TextColor = Color.FromHex("#C5CEDB");
-    private static readonly Color MutedColor = Color.FromHex("#8A96A8");
+    // The warm graphite of the retro skin, whichever skin the player picked.
+    private static Color PageFill => WolfgateSkins.Retro.Glass;
+    private static Color CardFill => WolfgateSkins.Retro.GlassRaised;
+    private static Color CardEdge => WolfgateSkins.Retro.Edge;
+    private static Color CaptionColor => WolfgateSkins.Retro.TextMuted;
+    public static Color TextColor => WolfgateSkins.Retro.Text;
+    private static Color MutedColor => WolfgateSkins.Retro.TextMuted;
+
+    /// <summary>Paints a window's own frame and title bar to match its cards.</summary>
+    public static void Frame(FancyWindow window)
+    {
+        foreach (var control in WindowParts(window))
+        {
+            if (control is not PanelContainer panel)
+                continue;
+            if (panel.HasStyleClass("AngleRect"))
+                panel.PanelOverride = new StyleBoxFlat { BackgroundColor = PageFill, BorderColor = CardEdge, BorderThickness = new Thickness(1) };
+            else if (panel.HasStyleClass("WindowHeadingBackground"))
+                panel.PanelOverride = new StyleBoxFlat { BackgroundColor = CardFill };
+            else if (panel.HasStyleClass("LowDivider"))
+                panel.PanelOverride = new StyleBoxFlat { BackgroundColor = CardEdge, ContentMarginTopOverride = 1 };
+        }
+    }
+
+    private static IEnumerable<Control> WindowParts(Control root)
+    {
+        foreach (var child in root.Children)
+        {
+            yield return child;
+            foreach (var inner in WindowParts(child))
+            {
+                yield return inner;
+            }
+        }
+    }
 
     public static StyleBoxFlat CardBox(int horizontal = 8, int vertical = 5)
     {
