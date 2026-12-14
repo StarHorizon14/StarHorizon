@@ -534,6 +534,7 @@
 - type: construction
   id: AnCoAirlock
   name: construction-an-co-airlock-name
+  graph: AnCoAirlock
   startNode: start
   targetNode: airlockAnCoAirlock
   category: construction-category-structures
@@ -547,6 +548,7 @@
 - type: construction
   id: AnCoAirlockGlass
   name: construction-an-co-airlock-glass-name
+  graph: AnCoAirlock
   startNode: start
   targetNode: airlockAnCoAirlockGlass
   category: construction-category-structures
@@ -560,6 +562,7 @@
 - type: construction
   id: AnCoAirlockGlassOpen
   name: construction-an-co-airlock-glass-open-name
+  graph: AnCoAirlock
   startNode: start
   targetNode: airlockAnCoAirlockGlassOpen
   category: construction-category-structures
@@ -573,6 +576,7 @@
 - type: construction
   id: AnCoAirlockShuttle
   name: construction-an-co-airlock-shuttle-name
+  graph: AnCoAirlock
   startNode: start
   targetNode: airlockAnCoAirlockShuttle
   category: construction-category-structures
@@ -586,6 +590,7 @@
 - type: construction
   id: AnCoAirlockGlassShuttle
   name: construction-an-co-airlock-glass-shuttle-name
+  graph: AnCoAirlock
   startNode: start
   targetNode: airlockAnCoAirlockGlassShuttle
   category: construction-category-structures
