@@ -112,7 +112,7 @@
     # No roles list: it would keep only the roles it names, and drop the captain and guards.
     captain: true
     engineer: true
-    deckhands: 1
+    deckhands: 3
     guards: 2
     hunt: true
     evades: false

@@ -161,6 +161,8 @@ public sealed partial class WGCrewWorkSystem : EntitySystem
     /// <summary>Assigns the next job, returning a localized status key suffix or complete.</summary>
     public string Advance(EntityUid grid, string group, WGCrewObjectiveKind kind, EntityUid source)
     {
+        var busy = false;
+        var fetching = 0;
         foreach (var (worker, job) in _jobs.ToArray())
         {
             if (job.Grid != grid || job.Group != group)
@@ -171,21 +173,32 @@ public sealed partial class WGCrewWorkSystem : EntitySystem
                 continue;
             }
             if (!job.Failed)
-                return "working";
+            {
+                busy = true;
+                if (!job.Returning)
+                    fetching++;
+                continue;
+            }
             Release(worker, job);
         }
 
-        // A raid that has taken enough, run long enough or lost its prey takes what it has and goes.
+        // StarHorizon: a raid sends every free hand at once; other orders still take one job at a time.
+        if (busy && kind != WGCrewObjectiveKind.Loot)
+            return "working";
+
+        // A raid that has taken enough, run long enough, keeps failing or lost its prey takes what it has and goes.
         LootState? raid = null;
         if (kind == WGCrewObjectiveKind.Loot)
         {
             raid = RaidFor(grid, group);
-            if (TerminatingOrDeleted(source) || raid.Taken >= LootLimit || _timing.CurTime - raid.Started >= LootTime)
-                return Complete(grid, group);
+            if (TerminatingOrDeleted(source) || raid.Limit > 0 && raid.Taken >= raid.Limit
+                || raid.Failures >= LootFailureLimit || _timing.CurTime - raid.Started >= LootTime)
+                return busy ? "working" : Complete(grid, group);
         }
 
         _workers.Clear();
         var handsLeft = false;
+        var hands = 0;
         var crewQuery = EntityQueryEnumerator<WGCrewComponent, TransformComponent>();
         while (crewQuery.MoveNext(out var uid, out var crew, out var xform))
         {
@@ -195,13 +208,18 @@ public sealed partial class WGCrewWorkSystem : EntitySystem
             if (crew.Group != group || !worksHere || !_mobs.IsAlive(uid) || HasComp<ActorComponent>(uid))
                 continue;
             handsLeft = true;
-            if (xform.GridUid == grid && (crew.Post?.EntityId ?? xform.GridUid) == grid
+            hands++;
+            if (!_jobs.ContainsKey(uid) && xform.GridUid == grid && (crew.Post?.EntityId ?? xform.GridUid) == grid
                 && crew.Duty == WGCrewDuties.Guard && !_weapons.HasLiveThreat(uid)
                 && !EntityManager.System<WGCrewShelterSystem>().IsSheltering(uid))
                 _workers.Add(uid);
         }
+        if (raid != null)
+            raid.Limit = Math.Max(raid.Limit, hands * LootPerHand);
         if (_workers.Count == 0)
         {
+            if (busy)
+                return "working";
             if (raid == null)
                 return "no-worker";
             // Hands still on the prey are waited for a while; with none left alive the raid is over.
@@ -276,15 +294,22 @@ public sealed partial class WGCrewWorkSystem : EntitySystem
         // A raid takes a few things worth having and goes; it does not wait on what it gave up on.
         if (raid != null)
         {
-            if (FindLoot(source, mob, skipped) is not { } loot)
-                return Complete(grid, group);
+            foreach (var looter in _workers)
+            {
+                if (raid.Taken + fetching >= raid.Limit || FindLoot(source, looter, skipped) is not { } loot)
+                    break;
 
-            raid.Stash ??= Stash(grid);
-            if (raid.Stash.Count > 0)
-                home = raid.Stash[raid.Assigned % raid.Stash.Count];
-            raid.Assigned++;
-            _jobs[mob] = new Job(grid, group, kind, loot, home, null, _timing.CurTime);
-            return "working";
+                var stow = Comp<WGCrewComponent>(looter).Post ?? Transform(looter).Coordinates;
+                raid.Stash ??= Stash(grid);
+                if (raid.Stash.Count > 0)
+                    stow = raid.Stash[raid.Assigned % raid.Stash.Count];
+                raid.Assigned++;
+                _jobs[looter] = new Job(grid, group, kind, loot, stow, null, _timing.CurTime);
+                busy = true;
+                fetching++;
+            }
+
+            return busy ? "working" : Complete(grid, group);
         }
         var items = Transform(source).ChildEnumerator;
         while (items.MoveNext(out var item))
@@ -313,8 +338,14 @@ public sealed partial class WGCrewWorkSystem : EntitySystem
         return blocked ? "work-blocked" : Complete(grid, group);
     }
 
-    /// <summary>How many things a looting crew carries off before it has enough.</summary>
-    private const int LootLimit = 4;
+    /// <summary>How many things a looting crew carries off before it has enough, for each hand it has.</summary>
+    private const int LootPerHand = 4;
+
+    /// <summary>
+    /// Targets given up on in a row before a raid stops trying: a sealed door or a walled-off hold would otherwise be
+    /// tried once for everything behind it.
+    /// </summary>
+    private const int LootFailureLimit = 4;
 
     /// <summary>How long a raid keeps sending hands out, and how long it waits for one to be free.</summary>
     private static readonly TimeSpan LootTime = TimeSpan.FromMinutes(3);
@@ -368,6 +399,8 @@ public sealed partial class WGCrewWorkSystem : EntitySystem
     {
         if (job.Blame)
         {
+            if (job.Kind == WGCrewObjectiveKind.Loot && _looted.TryGetValue((job.Grid, job.Group), out var raid))
+                raid.Failures++;
             var skipped = SkippedFor(job.Grid, job.Group, job.Kind);
             if (job.SrdCoordinates is { } at)
                 skipped.Coordinates.Add(at);
@@ -713,7 +746,10 @@ public sealed partial class WGCrewWorkSystem : EntitySystem
         // The way home has its own time limit.
         job.Started = _timing.CurTime;
         if (job.Kind == WGCrewObjectiveKind.Loot && _looted.TryGetValue((job.Grid, job.Group), out var raid))
+        {
             raid.Taken++;
+            raid.Failures = 0;
+        }
         return true;
     }
 
@@ -827,7 +863,7 @@ public sealed partial class WGCrewWorkSystem : EntitySystem
             ports.Add(_maps.TileIndicesFor(grid, map, Transform(dock).Coordinates));
         }
 
-        foreach (var tile in _planner.CargoTiles(grid, LootLimit))
+        foreach (var tile in _planner.CargoTiles(grid, LootPerHand))
         {
             var at = _maps.TileIndicesFor(grid, map, tile);
             if (ports.TrueForAll(port => Chebyshev(port, at) >= StashClearance))
@@ -882,6 +918,8 @@ public sealed partial class WGCrewWorkSystem : EntitySystem
     {
         public readonly TimeSpan Started = started;
         public int Taken;
+        public int Limit;
+        public int Failures;
         public int Assigned;
         public TimeSpan? IdleSince;
         public List<EntityCoordinates>? Stash;

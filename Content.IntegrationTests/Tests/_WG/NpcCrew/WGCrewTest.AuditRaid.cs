@@ -1,4 +1,5 @@
 #nullable enable
+using System.Linq;
 using System.Numerics;
 using Content.Server._WG.NpcCrew.Systems;
 using Content.Server.NPC.HTN;
@@ -120,6 +121,35 @@ public sealed partial class WGCrewTest
             Server.System<MobStateSystem>().ChangeMobState(away, MobState.Dead);
             Assert.That(work.Advance(deck, "away", WGCrewObjectiveKind.Loot, source), Is.EqualTo("complete"),
                 "With no hand left alive the raid takes what it has.");
+        });
+    }
+
+    /// <summary>Every free deckhand is sent at once, each after a different thing.</summary>
+    [Test]
+    public async Task EveryFreeHandLootsAtOnce()
+    {
+        var deck = await CreateDeck(new Vector2(6, 0), 5, gravity: true);
+        var source = await CreateDeck(new Vector2(24, 0), 5, gravity: true);
+        await Server.WaitAssertion(() =>
+        {
+            var work = Server.System<WGCrewWorkSystem>();
+            var crewSystem = Server.System<WGCrewSystem>();
+            var crew = new[] { 1.5f, 2.5f, 3.5f }.Select(x =>
+            {
+                var hand = crewSystem.SpawnCrewman(WGCrewRoles.Deckhand,
+                    new EntityCoordinates(deck, new Vector2(x, 2.5f)), "gang")!.Value;
+                SEntMan.GetComponent<HTNComponent>(hand).Enabled = false;
+                SEntMan.SpawnAtPosition("WGTestLootValuable", new EntityCoordinates(source, new Vector2(x, 2.5f)));
+                return hand;
+            }).ToList();
+
+            Assert.That(work.Advance(deck, "gang", WGCrewObjectiveKind.Loot, source), Is.EqualTo("working"));
+            var targets = crew.Select(hand =>
+            {
+                Assert.That(work.Destination(hand, out var at), Is.True, "A free hand was left standing.");
+                return at.Position;
+            }).ToList();
+            Assert.That(targets.Distinct().Count(), Is.EqualTo(3), "Two hands went for the same thing.");
         });
     }
 
