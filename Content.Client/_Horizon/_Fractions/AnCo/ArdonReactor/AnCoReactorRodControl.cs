@@ -19,7 +19,7 @@ public sealed class AnCoReactorRodControl : Control
     // Лоток 12x20 (стержень выступает над ним), спрайт стержня 32x32, сам стержень 6x20 с (13,6).
     private static readonly Vector2 Frame = new(12, 20);
     private static readonly UIBox2 RodRegion = new(13, 6, 19, 17);
-    private const float Scale = 2f;
+    private const float Scale = 3f;
 
     private const string TexturePath = "/Textures/_Horizon/_Fractions/AnCo/Interface/ArdonReactor/";
 
@@ -31,7 +31,7 @@ public sealed class AnCoReactorRodControl : Control
 
     public AnCoReactorRodControl()
     {
-        MinSize = new Vector2(Frame.X * 3, 118);
+        MinSize = new Vector2(Frame.X * 3, Frame.Y * 3 + LabelHeight);
         var cache = IoCManager.Resolve<IResourceCache>();
         _rod = cache.GetResource<TextureResource>("/Textures/_Horizon/_Fractions/AnCo/Objects/Materials/ardon_rod.rsi/icon.png");
         _empty = cache.GetResource<TextureResource>(TexturePath + "rod_empty.png");

@@ -25,7 +25,7 @@ public sealed class AnCoReactorSliderControl : Control
     private const int HandleWidth = 9;
     private const int HandleHeight = 5;
     private const float HandleMargin = 4f; // Запас сверху и снизу, пикселей спрайта.
-    private const float BaseScale = 2f;
+    private const float BaseScale = 3f;
     private const float SendInterval = 0.06f;
     private const float HoldTime = 0.6f;
 

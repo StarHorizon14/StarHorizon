@@ -3,8 +3,8 @@
                       xmlns:hack="clr-namespace:Content.Client._Horizon._Fractions.AnCo.WeaponCaseHack"
                       xmlns:reactor="clr-namespace:Content.Client._Horizon._Fractions.AnCo.ArdonReactor"
                       Title="{Loc 'anco-ardon-reactor-window-title'}"
-                      MinSize="560 760"
-                      SetSize="560 760">
+                      MinSize="620 840"
+                      SetSize="620 840">
     <Control>
         <!-- Чёрный фон консоли на всё содержимое -->
         <PanelContainer Name="BackgroundPanel" />

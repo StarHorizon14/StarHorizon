@@ -64,7 +64,7 @@ public sealed partial class AnCoArdonReactorWindow : FancyWindow
             var sliders = new BoxContainer
             {
                 Orientation = BoxContainer.LayoutOrientation.Horizontal,
-                SeparationOverride = 4,
+                SeparationOverride = 6,
                 VerticalAlignment = VAlignment.Center,
             };
 
