@@ -12,21 +12,34 @@ public static class AnCoArdonReactorModel
     /// <summary>Сколько авторежим добавляет к выработке, когда сеть забирает всё.</summary>
     public const float AutoSaturatedBoost = 1.25f;
 
-    /// <summary>Сколько хладагента реально касается стержня.</summary>
+    /// <summary>Коэффициент регулятора авторежима: тепловыделение на единицу ошибки нагрева.</summary>
+    public const float AutoGain = 4f;
+
+    /// <summary>Сколько хладагента реально касается стержня: c * o (текущий уровень, не уставка).</summary>
     public static float Cooling(AnCoReactorRod rod, bool hasCoolant)
     {
-        return hasCoolant ? Math.Clamp(rod.Coolant, 0f, 1f) * Math.Clamp(rod.Openness, 0f, 1f) : 0f;
+        return hasCoolant ? Math.Clamp(rod.CoolantLevel, 0f, 1f) * Math.Clamp(rod.Openness, 0f, 1f) : 0f;
     }
 
-    /// <summary>Активность, к которой стремится стержень при текущих ползунках.</summary>
-    public static float TargetActivity(AnCoReactorRod rod, AnCoReactorSettings s, bool hasCoolant)
+    /// <summary>
+    /// Тепловыделение стержня по формуле t = a - c * o, в диапазоне -1..1 (в процентах: t = (a - c*o) * 100).
+    /// Положительное - стержень греется, отрицательное - остывает, ноль - температура держится.
+    /// </summary>
+    public static float HeatBalance(AnCoReactorRod rod, bool hasCoolant)
     {
-        return Math.Clamp(rod.Decay, 0f, 1f) * (1f - s.DampFactor * Cooling(rod, hasCoolant));
+        return Math.Clamp(rod.Decay, 0f, 1f) - Cooling(rod, hasCoolant);
+    }
+
+    /// <summary>Нормированный нагрев стержня 0..1: 0 - комнатная, 1 - порог предупреждения.</summary>
+    public static float HeatFraction(AnCoReactorRod rod, AnCoReactorSettings s)
+    {
+        var range = MathF.Max(1f, s.WarningTemperature - s.AmbientTemperature);
+        return Math.Clamp((rod.Temperature - s.AmbientTemperature) / range, 0f, 1f);
     }
 
     /// <summary>
     /// Разжигает стержни после того, как реактор набрал энергию розжига.
-    /// Возвращает количество стержней, в которых пошёл распад.
+    /// Стержень разгорается, только если t = a - c*o положительно. Возвращает число разгоревшихся стержней.
     /// </summary>
     public static int Ignite(AnCoReactorRod[] rods, AnCoReactorSettings s, bool hasCoolant)
     {
@@ -36,19 +49,19 @@ public static class AnCoArdonReactorModel
             if (!rod.Present)
                 continue;
 
-            rod.Activity = TargetActivity(rod, s, hasCoolant);
-            rod.Active = rod.Activity >= s.QuenchThreshold;
+            rod.Active = HeatBalance(rod, hasCoolant) >= s.QuenchThreshold;
+            rod.Activity = HeatFraction(rod, s);
             if (rod.Active)
                 count++;
-            else
-                rod.Activity = 0f;
         }
 
         return count;
     }
 
     /// <summary>
-    /// Один шаг стержня: распад, затухание, нагрев и охлаждение.
+    /// Один шаг стержня. Открытость действует сразу, фактический уровень хладагента
+    /// догоняет уставку на <see cref="AnCoReactorSettings.CoolantChangeRate"/> в секунду.
+    /// Температура стержня меняется на t * HeatRate в секунду, выработка зависит от температуры.
     /// Возвращает израсходованный хладагент (ед).
     /// </summary>
     public static float StepRod(AnCoReactorRod rod, AnCoReactorSettings s, bool hasCoolant, float dt)
@@ -57,19 +70,28 @@ public static class AnCoArdonReactorModel
         {
             rod.Active = false;
             rod.Activity = 0f;
+            rod.CoolantLevel = rod.Coolant;
             rod.Temperature = s.AmbientTemperature;
             return 0f;
         }
+
+        // Хладагент: уровень тянется к уставке с постоянной скоростью.
+        var maxStep = s.CoolantChangeRate * dt;
+        rod.CoolantLevel += Math.Clamp(rod.Coolant - rod.CoolantLevel, -maxStep, maxStep);
+        rod.CoolantLevel = Math.Clamp(rod.CoolantLevel, 0f, 1f);
 
         var k = Cooling(rod, hasCoolant);
 
         if (rod.Active)
         {
-            var target = TargetActivity(rod, s, hasCoolant);
-            rod.Activity += (target - rod.Activity) * MathF.Min(1f, s.ResponseRate * dt);
+            var t = HeatBalance(rod, hasCoolant);
+            rod.Temperature += t * s.HeatRate * dt;
+            rod.Temperature -= s.PassiveCoolRate * (rod.Temperature - s.AmbientTemperature) * dt;
+            rod.Temperature = MathF.Max(rod.Temperature, s.AmbientTemperature);
+            rod.Activity = HeatFraction(rod, s);
 
-            // Хладагент задавил слабый распад - стержень затух.
-            if (rod.Activity < s.QuenchThreshold)
+            // Остыл до комнатной и ничто не греет - стержень затух.
+            if (rod.Activity < s.QuenchThreshold && t <= 0f)
             {
                 rod.Active = false;
                 rod.Activity = 0f;
@@ -77,13 +99,12 @@ public static class AnCoArdonReactorModel
         }
         else
         {
+            // Неактивный стержень остывает сам и хладагентом.
+            var coolRate = s.PassiveCoolRate + k * s.CoolRate;
+            rod.Temperature -= coolRate * (rod.Temperature - s.AmbientTemperature) * dt;
+            rod.Temperature = MathF.Max(rod.Temperature, s.AmbientTemperature);
             rod.Activity = 0f;
         }
-
-        var heat = rod.Activity * s.HeatRate;
-        var coolRate = s.PassiveCoolRate + k * s.CoolRate;
-        rod.Temperature += (heat - coolRate * (rod.Temperature - s.AmbientTemperature)) * dt;
-        rod.Temperature = MathF.Max(rod.Temperature, s.AmbientTemperature);
 
         return rod.Active ? k * s.CoolantPerSecond * dt : 0f;
     }
@@ -162,8 +183,10 @@ public static class AnCoArdonReactorModel
     }
 
     /// <summary>
-    /// Авторежим: подбирает ползунки активных стержней так, чтобы выработать <paramref name="desiredPower"/>
-    /// и удержать температуру ниже безопасной. Без хладагента безопасный распад слишком мал - реактор затухает.
+    /// Авторежим: ведёт температуру каждого активного стержня к значению, дающему <paramref name="desiredPower"/>,
+    /// не выше безопасной. Целевое тепловыделение t считается пропорционально ошибке температуры;
+    /// t &gt; 0 набирается активностью (хладагент 0), t &lt; 0 - хладагентом (активность 0), открытость 1.
+    /// Без хладагента остывание только пассивное, поэтому реактор просто держит безопасную температуру.
     /// </summary>
     public static void Auto(AnCoReactorRod[] rods, AnCoReactorSettings s, bool hasCoolant, float desiredPower)
     {
@@ -171,11 +194,9 @@ public static class AnCoArdonReactorModel
         if (active == 0)
             return;
 
-        var safeTemperature = s.WarningTemperature * s.AutoSafeFraction;
-        var safeDelta = MathF.Max(1f, safeTemperature - s.AmbientTemperature);
-        var minActivity = s.QuenchThreshold * 2f;
-
-        var activity = Math.Clamp(desiredPower / (active * s.PowerPerRod), minActivity, 1f);
+        var safeFraction = Math.Clamp(s.AutoSafeFraction, 0f, 1f);
+        var minFraction = s.QuenchThreshold * 2f;
+        var fraction = Math.Clamp(desiredPower / (active * s.PowerPerRod), minFraction, safeFraction);
 
         foreach (var rod in rods)
         {
@@ -184,30 +205,19 @@ public static class AnCoArdonReactorModel
 
             rod.Openness = 1f;
 
-            float k;
-            var a = activity;
-            if (hasCoolant)
+            var error = fraction - HeatFraction(rod, s);
+            var t = Math.Clamp(error * AutoGain, -1f, 1f);
+
+            if (t >= 0f || !hasCoolant)
             {
-                // Равновесие: a * HeatRate = (Passive + k * CoolRate) * dT
-                a = MathF.Min(a, (s.PassiveCoolRate + s.CoolRate) * safeDelta / s.HeatRate);
-                var needed = a * s.HeatRate / safeDelta;
-                k = Math.Clamp((needed - s.PassiveCoolRate) / s.CoolRate, 0.1f, 1f);
+                rod.Decay = MathF.Max(t, 0f);
+                rod.Coolant = 0f;
             }
             else
             {
-                a = MathF.Min(a, s.PassiveCoolRate * safeDelta / s.HeatRate);
-                k = 0f;
+                rod.Decay = 0f;
+                rod.Coolant = -t;
             }
-
-            rod.Coolant = hasCoolant ? k : 1f;
-
-            var decay = a / MathF.Max(0.01f, 1f - s.DampFactor * k);
-
-            // Стержень уже перегрет - сбрасываем распад, пока не остынет.
-            if (rod.Temperature > safeTemperature)
-                decay *= 0.5f;
-
-            rod.Decay = Math.Clamp(decay, 0f, 1f);
         }
     }
 }

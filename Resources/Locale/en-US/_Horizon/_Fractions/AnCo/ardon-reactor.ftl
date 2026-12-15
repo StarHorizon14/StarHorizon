@@ -19,7 +19,7 @@ anco-ardon-reactor-rod-empty = EMPTY
 anco-ardon-reactor-rod-temp = {$temp} K
 
 anco-ardon-reactor-slider-coolant = Coolant amount
-anco-ardon-reactor-slider-decay = Decay level
+anco-ardon-reactor-slider-decay = Activity
 anco-ardon-reactor-slider-openness = Openness
 
 anco-ardon-reactor-button-start = START

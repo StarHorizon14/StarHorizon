@@ -19,7 +19,7 @@ anco-ardon-reactor-rod-empty = ПУСТО
 anco-ardon-reactor-rod-temp = {$temp} K
 
 anco-ardon-reactor-slider-coolant = Количество хладагента
-anco-ardon-reactor-slider-decay = Уровень распада
+anco-ardon-reactor-slider-decay = Активность
 anco-ardon-reactor-slider-openness = Открытость
 
 anco-ardon-reactor-button-start = ЗАПУСК

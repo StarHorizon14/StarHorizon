@@ -67,11 +67,15 @@ public sealed partial class AnCoReactorSettings
     [DataField]
     public float IgnitionTime = 10f;
 
-    /// <summary>Нагрев стержня при активности 1, К/с.</summary>
+    /// <summary>Нагрев стержня при t = 1 (т.е. 100%), К/с. Для t = (a - c*o) нагрев = t * HeatRate.</summary>
     [DataField]
-    public float HeatRate = 40f;
+    public float HeatRate = 10f;
 
-    /// <summary>Доля избыточной температуры, снимаемая за секунду при полном контакте с хладагентом.</summary>
+    /// <summary>Скорость изменения уровня хладагента, доля в секунду (0.1 = 10% в секунду).</summary>
+    [DataField]
+    public float CoolantChangeRate = 0.1f;
+
+    /// <summary>Остывание выключенного стержня хладагентом (доля избыточной температуры в секунду).</summary>
     [DataField]
     public float CoolRate = 0.08f;
 
@@ -79,15 +83,7 @@ public sealed partial class AnCoReactorSettings
     [DataField]
     public float PassiveCoolRate = 0.005f;
 
-    /// <summary>Насколько полный контакт с хладагентом гасит распад (0..1).</summary>
-    [DataField]
-    public float DampFactor = 0.5f;
-
-    /// <summary>Скорость, с которой активность стержня тянется к целевой, 1/с.</summary>
-    [DataField]
-    public float ResponseRate = 0.5f;
-
-    /// <summary>Активность, ниже которой распад затухает.</summary>
+    /// <summary>Нагрев (0..1), ниже которого стержень затухает.</summary>
     [DataField]
     public float QuenchThreshold = 0.05f;
 
@@ -119,16 +115,19 @@ public sealed partial class AnCoReactorRod
     [DataField] public bool Present;
     [DataField] public bool Active;
 
-    /// <summary>Количество хладагента 0..1.</summary>
+    /// <summary>Уставка хладагента c (0..1). Фактический уровень <see cref="CoolantLevel"/> догоняет её со временем.</summary>
     [DataField] public float Coolant = 1f;
 
-    /// <summary>Уровень распада 0..1.</summary>
+    /// <summary>Фактический уровень хладагента 0..1.</summary>
+    [DataField] public float CoolantLevel = 1f;
+
+    /// <summary>Активность a (0..1).</summary>
     [DataField] public float Decay;
 
-    /// <summary>Открытость (контакт хладагента со стержнем) 0..1.</summary>
+    /// <summary>Открытость o стержня (0..1), меняется мгновенно.</summary>
     [DataField] public float Openness = 1f;
 
-    /// <summary>Фактическая активность распада.</summary>
+    /// <summary>Нагрев стержня 0..1 (0 - комнатная, 1 - порог предупреждения); от него зависит выработка.</summary>
     [DataField] public float Activity;
 
     [DataField] public float Temperature = 293.15f;
@@ -140,6 +139,7 @@ public sealed partial class AnCoReactorRod
             Present = Present,
             Active = Active,
             Coolant = Coolant,
+            CoolantLevel = CoolantLevel,
             Decay = Decay,
             Openness = Openness,
             Activity = Activity,
