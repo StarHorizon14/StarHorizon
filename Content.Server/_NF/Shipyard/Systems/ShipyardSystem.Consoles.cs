@@ -541,7 +541,7 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
         if (!voucherUsed)
         {
             if (!component.IgnoreBaseSaleRate)
-                bill = (int)(bill * _baseSaleRate);
+                bill = (int)(bill * SaleRateOf(component));
 
             int originalBill = bill;
             foreach (var (account, taxCoeff) in component.TaxAccounts)
@@ -1166,7 +1166,13 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
         if (console.Comp.IgnoreBaseSaleRate)
             return taxRate;
         else
-            return _baseSaleRate * taxRate;
+            return SaleRateOf(console.Comp) * taxRate;
+    }
+
+    /// <summary>StarHorizon: the console's own rate, or the server-wide one.</summary>
+    private float SaleRateOf(ShipyardConsoleComponent console)
+    {
+        return console.SaleRate is { } own ? Math.Clamp(own, 0f, 1f) : _baseSaleRate;
     }
 
     private int CalculateShipResaleValue(Entity<ShipyardConsoleComponent?> console, int baseAppraisal)
@@ -1176,7 +1182,7 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
 
         int resaleValue = baseAppraisal;
         if (!console.Comp.IgnoreBaseSaleRate)
-            resaleValue = (int)(_baseSaleRate * resaleValue);
+            resaleValue = (int)(SaleRateOf(console.Comp) * resaleValue);
 
         resaleValue -= CalculateTotalSalesTax(console.Comp, resaleValue);
         return resaleValue;

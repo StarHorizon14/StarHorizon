@@ -9,6 +9,7 @@ using Content.Shared._NF.Shipyard.Components;
 using Content.Shared._NF.Shipyard.Prototypes;
 using Content.Shared.Database;
 using Content.Shared.Ghost;
+using Content.Shared.Tag;
 using Robust.Shared.EntitySerialization.Systems;
 using Robust.Shared.Map;
 using Robust.Shared.Player;
@@ -27,6 +28,7 @@ public sealed partial class AdminVesselSpawnSystem : EntitySystem
     [Dependency] private ShipyardSystem _shipyard = default!;
     [Dependency] private ShipRepairSystem _shipRepair = default!;
     [Dependency] private WGShipAccessServerSystem _shipAccess = default!;
+    [Dependency] private TagSystem _tags = default!;
 
     /// <summary>
     /// Loads the vessel's grid at a world position and applies the prototype's extra components.
@@ -56,6 +58,16 @@ public sealed partial class AdminVesselSpawnSystem : EntitySystem
         // This path raises no purchase event: the shipyard's repair snapshot has to be taken here too, or an SRD has
         // nothing to rebuild the vessel from.
         _shipRepair.GenerateRepairData(gridUid.Value);
+
+        // StarHorizon: and the marks a purchase puts on the hull (ShipyardSystem.Consoles), so traders, used-ship sales and
+        // cleanup see a spawned ship as they see a bought one.
+        EnsureComp<Content.Shared._Mono.Ships.Components.VesselComponent>(gridUid.Value).VesselId = vessel.ID;
+        if (vessel.Tags.Count > 0)
+        {
+            EnsureComp<TagComponent>(gridUid.Value);
+            _tags.TryAddTags(gridUid.Value, vessel.Tags);
+        }
+        EnsureComp<Content.Server.StationEvents.Components.LinkedLifecycleGridParentComponent>(gridUid.Value);
 
         if (createStation && _shipyard.TryCreateVesselStation(gridUid.Value, vessel) is { } station)
             _metaData.SetEntityName(gridUid.Value, Name(station));

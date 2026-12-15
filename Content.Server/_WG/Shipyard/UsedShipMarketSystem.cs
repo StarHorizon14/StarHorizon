@@ -228,8 +228,7 @@ public sealed partial class UsedShipMarketSystem : EntitySystem
 
     private void OnShipSold(ref ShipSoldEvent args)
     {
-        if (!HasComp<UsedShipMarketComponent>(args.Station))
-            return;
+        var marked = HasComp<UsedShipMarketComponent>(args.Station);
 
         var markup = DefaultMarkup;
         var delay = DefaultRelistDelay;
@@ -243,8 +242,12 @@ public sealed partial class UsedShipMarketSystem : EntitySystem
 
             markup = salesman.UsedShipMarkup;
             delay = salesman.RelistDelay;
+            marked = true; // StarHorizon: a station with a salesman has a lot, whether or not its map carries the marker
             break;
         }
+
+        if (!marked)
+            return;
 
         TryCapture(args.Shuttle, args.Console, args.Appraisal, markup, delay, out _);
     }

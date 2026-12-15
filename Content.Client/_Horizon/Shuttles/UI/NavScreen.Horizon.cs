@@ -1,3 +1,4 @@
+using System.Linq;
 using System.Numerics;
 using Content.Client._Horizon.Shuttles.UI;
 using Content.Client._WG.Cockpit;
@@ -40,6 +41,8 @@ public sealed partial class NavScreen
         if (radarArea is LayoutContainer layers)
             LayoutContainer.SetAnchorAndMarginPreset(NavRadar, LayoutContainer.LayoutPreset.Wide);
 
+        HzRefitWeapons();
+
         var page = new BoxContainer { HorizontalExpand = true, VerticalExpand = true, SeparationOverride = 9 };
         foreach (var part in new Control[] { WeaponsPanel, radarArea, column })
         {
@@ -57,5 +60,34 @@ public sealed partial class NavScreen
         frame.AddChild(page);
         AddChild(frame);
         HorizonConsoleStyle.Keys(this);
+    }
+
+    /// <summary>Replaces the gunnery panel's striped, hard-coded housings with the same cards as the other column.</summary>
+    private void HzRefitWeapons()
+    {
+        // The list takes whatever height the cards above it leave.
+        var list = (ScrollContainer) ControllablesBox.Parent!;
+        list.VerticalExpand = true;
+
+        ServerStatus.HorizontalAlignment = HAlignment.Center;
+        foreach (var button in new[] { RefreshButton, SelectAllButton, UnselectAllButton, SelectBallisticButton, SelectEnergyButton, SelectMissileButton })
+        {
+            button.Margin = new Thickness(0);
+        }
+
+        // One key per row: side by side their captions do not fit.
+        var server = HorizonConsoleStyle.Card(null, ServerStatus, RefreshButton);
+        var select = HorizonConsoleStyle.Card("gunnery-guns", SelectAllButton, UnselectAllButton,
+            SelectBallisticButton, SelectEnergyButton, SelectMissileButton);
+        var weapons = HorizonConsoleStyle.Card(null, list);
+        weapons.VerticalExpand = true;
+        weapons.Children.First().VerticalExpand = true;
+
+        WeaponsPanel.RemoveAllChildren();
+        WeaponsPanel.Margin = new Thickness(0);
+        WeaponsPanel.SeparationOverride = 5;
+        WeaponsPanel.AddChild(server);
+        WeaponsPanel.AddChild(select);
+        WeaponsPanel.AddChild(weapons);
     }
 }

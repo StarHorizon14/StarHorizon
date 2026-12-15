@@ -235,6 +235,28 @@ public static class WGInstrumentTheme
         return layers;
     }
 
+    /// <summary>Gives a slider the console's track, grabber and detent sound.</summary>
+    public static void StyleSlider(Slider slider)
+    {
+        if (Flat) // StarHorizon: a thin track and a narrow key that fit the helm's 16 px rows
+        {
+            slider.BackgroundStyleBoxOverride = new WGSliderBarStyleBox(Muted.WithAlpha(0.45f), 4);
+            slider.ForegroundStyleBoxOverride = new StyleBoxEmpty();
+            slider.FillStyleBoxOverride = new WGSliderBarStyleBox(Accent, 4);
+            slider.GrabberStyleBoxOverride = new WGSliderBarStyleBox(Cream, 14, 8);
+            slider.MinHeight = 16;
+        }
+        else
+        {
+            slider.BackgroundStyleBoxOverride = Face(Ink, Muted, 0);
+            slider.ForegroundStyleBoxOverride = Face(Color.Transparent, Color.Transparent, 0);
+            slider.FillStyleBoxOverride = Face(Accent.WithAlpha(0.25f), Color.Transparent, 0);
+            slider.GrabberStyleBoxOverride = new WGKnobStyleBox();
+            slider.MinHeight = 28;
+        }
+        WGConsoleAudio.Watch(slider);
+    }
+
     /// <summary>Applies the instrument palette to existing bound controls.</summary>
     public static void Apply(Control root, WolfgateSkin? previous = null)
     {
@@ -242,13 +264,7 @@ public static class WGInstrumentTheme
             return;
         if (root is Slider slider)
         {
-            slider.BackgroundStyleBoxOverride = Face(Ink, Muted, 0);
-            slider.ForegroundStyleBoxOverride = Face(Color.Transparent, Color.Transparent, 0);
-            slider.FillStyleBoxOverride = Face(Accent.WithAlpha(0.25f), Color.Transparent, 0);
-            slider.GrabberStyleBoxOverride = new WGKnobStyleBox();
-            slider.MinHeight = 28;
-            slider.OnReleased -= WGConsoleAudio.Release;
-            slider.OnReleased += WGConsoleAudio.Release;
+            StyleSlider(slider);
             return;
         }
         if (root is ProgressBar progress)
