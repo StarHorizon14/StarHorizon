@@ -5,6 +5,7 @@ using Robust.Client.UserInterface.Controls;
 using Robust.Shared.Audio;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Player;
+using Robust.Shared.Random;
 using Robust.Shared.Timing;
 
 namespace Content.Client._WG.CombatConsole;
@@ -15,6 +16,8 @@ public sealed partial class WGConsoleAudio : EntitySystem
     [Dependency] private AudioSystem _audio = default!;
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private IConfigurationManager _configuration = default!;
+    [Dependency] private IRobustRandom _random = default!; // StarHorizon
+    private TimeSpan _nextDetent; // StarHorizon
     private TimeSpan _nextWarning;
     private readonly WGDetentThrottle _bearing = new();
 
@@ -27,8 +30,35 @@ public sealed partial class WGConsoleAudio : EntitySystem
         IoCManager.Resolve<IEntityManager>().System<WGConsoleAudio>().Play(cue);
     }
 
-    /// <summary>Gives a range adjustment a single detent sound on release.</summary>
-    public static void Release(Slider slider) => IoCManager.Resolve<IEntityManager>().System<WGConsoleAudio>().Play("selector");
+    // StarHorizon START: sliders click as they move, like the volume knob of the ANCO console site
+    private static readonly TimeSpan DetentGap = TimeSpan.FromMilliseconds(45);
+
+    /// <summary>Clicks along while the player grabs or drags the slider; safe to call again on the same slider.</summary>
+    public static void Watch(Slider slider)
+    {
+        slider.OnGrabbed -= Detent;
+        slider.OnGrabbed += Detent;
+        slider.OnValueChanged -= Moved;
+        slider.OnValueChanged += Moved;
+    }
+
+    private static void Moved(Robust.Client.UserInterface.Controls.Range range)
+    {
+        // Values set by the server or a number box stay silent.
+        if (range is Slider { Grabbed: true } slider)
+            Detent(slider);
+    }
+
+    private static void Detent(Slider slider) => IoCManager.Resolve<IEntityManager>().System<WGConsoleAudio>().Tick();
+
+    private void Tick()
+    {
+        if (_timing.RealTime < _nextDetent)
+            return;
+        _nextDetent = _timing.RealTime + DetentGap;
+        Play($"/Audio/_Horizon/Interface/Console/knob_tick{_random.Next(1, 5)}.ogg", -8f);
+    }
+    // StarHorizon END
 
     /// <summary>Plays short rotary detents without overlapping during continuous bearing drags.</summary>
     public void TurnBearing()
@@ -46,13 +76,15 @@ public sealed partial class WGConsoleAudio : EntitySystem
         Play("warning");
     }
 
-    private void Play(string cue)
+    private void Play(string cue) => Play($"/Audio/_WG/CombatConsole/Retro/{cue}.ogg", -12f);
+
+    private void Play(string path, float volume) // StarHorizon: any cue file
     {
         var gain = _configuration.GetCVar(CCVars.InterfaceVolume);
         if (gain <= 0)
             return;
-        _audio.PlayGlobal(new ResolvedPathSpecifier($"/Audio/_WG/CombatConsole/Retro/{cue}.ogg"), Filter.Local(), false,
-            AudioParams.Default.WithVolume(-12f + SharedAudioSystem.GainToVolume(gain)));
+        _audio.PlayGlobal(new ResolvedPathSpecifier(path), Filter.Local(), false,
+            AudioParams.Default.WithVolume(volume + SharedAudioSystem.GainToVolume(gain)));
     }
 }
 

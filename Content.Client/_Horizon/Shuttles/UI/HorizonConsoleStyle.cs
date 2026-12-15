@@ -105,7 +105,7 @@ public static class HorizonConsoleStyle
     }
 
     /// <summary>
-    /// Turns every captioned button under the control into an iron key and gives sliders their detent sound, including
+    /// Turns every captioned button under the control into an iron key and gives sliders their look and sound, including
     /// those added later.
     /// </summary>
     public static void Keys(Control root)
@@ -119,8 +119,7 @@ public static class HorizonConsoleStyle
                 WGInstrumentTheme.Switch(check);
                 return;
             case Slider slider:
-                slider.OnReleased -= WGConsoleAudio.Release;
-                slider.OnReleased += WGConsoleAudio.Release;
+                WGInstrumentTheme.StyleSlider(slider);
                 return;
         }
 

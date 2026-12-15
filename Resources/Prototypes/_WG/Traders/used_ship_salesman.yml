@@ -52,6 +52,6 @@
   - type: Trader
     dialogue: WGTraderUsedShipsDialogue
   - type: TraderUsedShips
-    console: ComputerShipyard
+    console: ComputerShipyardUsedLot
     usedShipMarkup: 0.05
     relistDelay: 60

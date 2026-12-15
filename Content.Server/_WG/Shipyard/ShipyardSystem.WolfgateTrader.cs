@@ -377,7 +377,7 @@ public sealed partial class ShipyardSystem
         if (TryComp<ShipyardConsoleComponent>(console, out var comp) && comp.IgnoreBaseSaleRate)
             return appraisal;
 
-        return (int) (appraisal * _baseSaleRate);
+        return (int) (appraisal * (TryComp<ShipyardConsoleComponent>(console, out var own) ? SaleRateOf(own) : _baseSaleRate));
     }
 
     /// <summary>

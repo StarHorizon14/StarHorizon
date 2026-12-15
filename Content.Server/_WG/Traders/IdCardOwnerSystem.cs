@@ -70,12 +70,23 @@ public sealed partial class IdCardOwnerSystem : EntitySystem
     /// </summary>
     public bool IsOwnedBy(EntityUid idCard, EntityUid mob)
     {
-        if (!TryComp<IdCardOwnerComponent>(idCard, out var owner))
-            return false;
-
         if (!TryComp<ActorComponent>(mob, out var actor))
             return false;
 
-        return actor.PlayerSession.UserId == owner.UserId;
+        if (TryComp<IdCardOwnerComponent>(idCard, out var owner))
+            return actor.PlayerSession.UserId == owner.UserId;
+
+        // StarHorizon: a card that never went through a spawn (an admin-spawned character, a re-issued card, a round that
+        // began before the stamp existed) has no owner. It still names its holder, and a card made out to this very
+        // character is theirs: stamp it, so the next check is the plain one.
+        if (TryComp<IdCardComponent>(idCard, out var card)
+            && !string.IsNullOrWhiteSpace(card.FullName)
+            && string.Equals(card.FullName, Name(mob), StringComparison.OrdinalIgnoreCase))
+        {
+            Stamp(idCard, mob);
+            return true;
+        }
+
+        return false;
     }
 }

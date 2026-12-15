@@ -11,6 +11,7 @@ using Content.Shared.Clothing.Components;
 using Content.Shared.Damage;
 using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Interaction;
+using Content.Shared.Materials;
 using Content.Shared.Maps;
 using Content.Shared.Mobs.Systems;
 using Content.Shared.Mobs.Components;
@@ -22,6 +23,7 @@ using Content.Shared.Stacks;
 using Content.Shared.Tag;
 using Content.Shared.Tools.Components;
 using Content.Shared.Tools.Systems;
+using Content.Shared.Weapons.Melee;
 using Content.Shared.Weapons.Ranged.Components;
 using Robust.Shared.Map;
 using Robust.Shared.Map.Components;
@@ -66,6 +68,13 @@ public sealed partial class WGCrewWorkSystem : EntitySystem
 
     /// <summary>How long a worker free to work may get no nearer to where he is walking before the target is given up.</summary>
     private static readonly TimeSpan NoProgress = TimeSpan.FromSeconds(10);
+
+    /// <summary>Waypoint changes in a row, with no ground gained, that still count as progress.</summary>
+    private const int WaypointFlips = 3;
+
+    /// <summary>How near a docking port a crewman counts as in the airlock, and how near as queuing for it.</summary>
+    private const float CrossingZone = 1.6f;
+    private const float CrossingQueue = 4f;
 
     /// <summary>How close the HTN walks a worker to his destination; the work operator's MoveTo uses InteractRange.</summary>
     private const float Reach = SharedInteractionSystem.InteractionRange;
@@ -358,6 +367,9 @@ public sealed partial class WGCrewWorkSystem : EntitySystem
     private const double LootFloor = 50;
     private const double ClothingFloor = 250;
 
+    /// <summary>StarHorizon: damage per hit above which a melee item counts as a weapon rather than a tool or a toy.</summary>
+    private const double MeleeWeaponFloor = 15;
+
     /// <summary>How many tiles clear of every docking port loot is put down.</summary>
     private const int StashClearance = 3;
 
@@ -464,11 +476,17 @@ public sealed partial class WGCrewWorkSystem : EntitySystem
         var newWaypoint = job.Waypoint is not { } last || !SamePlace(last, waypoint);
         // At the leg's end and able to act on it: working, not stuck.
         var working = waypoint.Equals(leg) && distance <= Reach + 0.1f && CanAct(worker, job, leg);
-        if (newWaypoint || working || distance < job.Best - 0.5f
+        // StarHorizon: a waypoint that keeps flipping between a port and the far side of it, as a crewman jostled in an
+        // airlock does, is not progress; only the first few changes count.
+        if (newWaypoint)
+            job.Flips++;
+        if (job.Waiting || newWaypoint && job.Flips <= WaypointFlips || working || distance < job.Best - 0.5f
             || steps >= 0 && job.Steps >= 0 && steps < job.Steps)
         {
             job.ProgressAt = now;
             job.Best = newWaypoint ? distance : MathF.Min(job.Best, distance);
+            if (!newWaypoint && !job.Waiting)
+                job.Flips = 0;
         }
 
         job.Waypoint = waypoint;
@@ -588,11 +606,22 @@ public sealed partial class WGCrewWorkSystem : EntitySystem
             theirs = mate;
         }
 
+        if (_jobs.TryGetValue(mob, out var crossing))
+            crossing.Waiting = false;
         if (ours is not { } port || theirs is not { } other)
             return destination;
         // Walk to this side's port first.
         if (best > (reach + 0.5f) * (reach + 0.5f))
+        {
+            // StarHorizon: an airlock is one tile wide; crewmen meeting in it would block each other for good, so one
+            // goes through while the rest wait where they stand.
+            if (crossing != null && CrossingBusy(mob, port, other))
+            {
+                crossing.Waiting = true;
+                return Transform(mob).Coordinates;
+            }
             return Transform(port).Coordinates;
+        }
 
         // Then across: far enough past the other port that arriving there means standing on the other grid.
         var from = _transform.GetWorldPosition(port);
@@ -602,6 +631,31 @@ public sealed partial class WGCrewWorkSystem : EntitySystem
             return Transform(other).Coordinates;
         var inside = to + Vector2.Normalize(axis) * reach;
         return _transform.ToCoordinates(there, new MapCoordinates(inside, Transform(there).MapID));
+    }
+
+    /// <summary>
+    /// Whether another worker is in, or nearer to and ahead in line for, the airlock a worker is walking to. Ties go
+    /// to the lower entity id, so two workers meeting at the same port never both wait.
+    /// </summary>
+    private bool CrossingBusy(EntityUid mob, EntityUid port, EntityUid other)
+    {
+        var here = _transform.GetWorldPosition(port);
+        var there = _transform.GetWorldPosition(other);
+        var own = _transform.GetWorldPosition(mob);
+        foreach (var (worker, job) in _jobs)
+        {
+            if (worker == mob || job.Failed || TerminatingOrDeleted(worker))
+                continue;
+            var at = _transform.GetWorldPosition(worker);
+            var distance = MathF.Min((at - here).Length(), (at - there).Length());
+            if (distance <= CrossingZone)
+                return true;
+            if (distance <= CrossingQueue && distance < MathF.Min((own - here).Length(), (own - there).Length())
+                && !job.Waiting)
+                return true;
+        }
+
+        return false;
     }
 
     /// <summary>The current leg's destination, failing the job when its time or the worker's air runs out.</summary>
@@ -774,7 +828,8 @@ public sealed partial class WGCrewWorkSystem : EntitySystem
 
     /// <summary>
     /// The most valuable thing aboard a ship worth stealing: loose on the deck or in a locker or crate, not given up
-    /// on, and not standing in bad air when the looter is in good air.
+    /// on, and not standing in bad air when the looter is in good air. StarHorizon: prices here are poor, so the kind
+    /// of thing comes first (see <see cref="LootTier"/>) and the price only ranks within a kind.
     /// </summary>
     private EntityUid? FindLoot(EntityUid source, EntityUid looter, Skipped skipped)
     {
@@ -807,20 +862,22 @@ public sealed partial class WGCrewWorkSystem : EntitySystem
         }
 
         var inAir = InSafeAir(looter);
-        var worth = new List<(EntityUid Item, EntityUid Place, double Price)>();
+        var worth = new List<(EntityUid Item, EntityUid Place, int Tier, double Price)>();
         foreach (var (item, place) in _lootCandidates)
         {
             if (Claimed(item) || skipped.Entities.Contains(item) || inAir && !InSafeAir(place))
                 continue;
             var price = _pricing.GetPrice(item);
-            if (IsClutter(item, price))
+            var tier = LootTier(item);
+            if (IsClutter(item, price, tier))
                 continue;
-            worth.Add((item, place, price));
+            worth.Add((item, place, tier, price));
         }
 
-        // The dearest thing he can get to: something walled in or crammed in where nobody can stand is passed over.
-        worth.Sort((a, b) => b.Price.CompareTo(a.Price));
-        foreach (var (item, place, _) in worth)
+        // The best kind first, the dearest within it: something walled in or crammed in where nobody can stand is
+        // passed over.
+        worth.Sort((a, b) => a.Tier != b.Tier ? a.Tier.CompareTo(b.Tier) : b.Price.CompareTo(a.Price));
+        foreach (var (item, place, _, _) in worth)
         {
             if (HasStandingRoom(place))
                 return item;
@@ -829,11 +886,24 @@ public sealed partial class WGCrewWorkSystem : EntitySystem
         return null;
     }
 
-    /// <summary>Bedding, trash, cheap clothes and anything else not worth carrying off.</summary>
-    private bool IsClutter(EntityUid item, double price)
+    /// <summary>
+    /// StarHorizon: what a raid reaches for first. 0 is a weapon (a gun, or a melee weapon that hits properly), 1 is
+    /// a material (anything with <see cref="MaterialComponent"/>), 2 is whatever else is worth the trip.
+    /// </summary>
+    private int LootTier(EntityUid item)
     {
-        return price < LootFloor || _tags.HasAnyTag(item, BedsheetTag, TrashTag)
-            || price < ClothingFloor && HasComp<ClothingComponent>(item);
+        if (HasComp<GunComponent>(item)
+            || TryComp<MeleeWeaponComponent>(item, out var melee) && melee.Damage.GetTotal() > MeleeWeaponFloor)
+            return 0;
+        return HasComp<MaterialComponent>(item) ? 1 : 2;
+    }
+
+    /// <summary>Bedding, trash, cheap clothes and anything else not worth carrying off; weapons and materials are taken whatever the price says.</summary>
+    private bool IsClutter(EntityUid item, double price, int tier)
+    {
+        if (_tags.HasAnyTag(item, BedsheetTag, TrashTag))
+            return true;
+        return tier == 2 && (price < LootFloor || price < ClothingFloor && HasComp<ClothingComponent>(item));
     }
 
     /// <summary>Whether the air where something stands can be breathed without a suit, or he is immune to bad air.</summary>
@@ -959,5 +1029,9 @@ public sealed partial class WGCrewWorkSystem : EntitySystem
         public float Best = float.MaxValue;
         public int Steps = -1;
         public TimeSpan ProgressAt;
+
+        /// <summary>Waypoint changes since the worker last gained ground, and whether he is waiting his turn at an airlock.</summary>
+        public int Flips;
+        public bool Waiting;
     }
 }

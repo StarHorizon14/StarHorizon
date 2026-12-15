@@ -157,3 +157,24 @@ public sealed class WGKnobStyleBox : StyleBox
         WGConsoleDigital.Dot(handle, hub, uiScale, palette.Ink, ref _vertices);
     }
 }
+
+/// <summary>StarHorizon: a flat bar centred in a slider's height, used for its track, fill and grabber.</summary>
+public sealed class WGSliderBarStyleBox : StyleBox
+{
+    private readonly Color _color;
+    private readonly float _height;
+
+    public WGSliderBarStyleBox(Color color, float height, float width = 0)
+    {
+        _color = color;
+        _height = height;
+        SetContentMarginOverride(Margin.Horizontal, width / 2);
+    }
+
+    protected override void DoDraw(DrawingHandleScreen handle, UIBox2 box, float uiScale)
+    {
+        var height = MathF.Min(box.Height, _height * uiScale);
+        var top = box.Top + (box.Height - height) / 2;
+        handle.DrawRect(new UIBox2(box.Left, top, box.Right, top + height), _color);
+    }
+}
