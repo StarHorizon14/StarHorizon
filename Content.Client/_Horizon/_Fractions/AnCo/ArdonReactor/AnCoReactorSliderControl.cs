@@ -2,6 +2,7 @@ using System.Numerics;
 using Content.Client._Horizon._Fractions.AnCo.WeaponCaseHack;
 using Content.Shared._Horizon._Fractions.AnCo.ArdonReactor;
 using Robust.Client.Graphics;
+using Robust.Client.ResourceManagement;
 using Robust.Client.UserInterface;
 using Robust.Shared.Input;
 using Robust.Shared.Timing;
@@ -9,15 +10,22 @@ using Robust.Shared.Timing;
 namespace Content.Client._Horizon._Fractions.AnCo.ArdonReactor;
 
 /// <summary>
-/// Вертикальный ползунок в стиле консоли АнКо: иконка сверху, рамка, стрелки ↑↓ и красный бегунок.
+/// Вертикальный ползунок в стиле макета: плитка-иконка, под ней металлическая трубка и красный бегунок.
 /// Значение 0..1, тянется мышью; пока ползунок тянут, состояние с сервера его не трогает.
+/// Размеры в пикселях спрайтов, рисуется целым кратным масштабом.
 /// </summary>
 public sealed class AnCoReactorSliderControl : Control
 {
-    private const float IconSize = 16f;
-    private const float IconGap = 4f;
-    private const float TrackPadding = 14f;
-    private const float HandleHeight = 6f;
+    private const string TexturePath = "/Textures/_Horizon/_Fractions/AnCo/Interface/ArdonReactor/";
+
+    // Размеры спрайтов.
+    private const int TileSize = 13;
+    private const int TileGap = 2;
+    private const int TrackHeight = 50;
+    private const int HandleWidth = 9;
+    private const int HandleHeight = 5;
+    private const float HandleMargin = 4f; // Запас сверху и снизу, пикселей спрайта.
+    private const float BaseScale = 2f;
     private const float SendInterval = 0.15f;
 
     public readonly AnCoReactorSlider Kind;
@@ -31,13 +39,27 @@ public sealed class AnCoReactorSliderControl : Control
 
     public bool Dragging { get; private set; }
 
+    private readonly Texture _track;
+    private readonly Texture _handle;
+    private readonly Texture _icon;
+
     private float _sendTimer;
     private bool _pending;
 
     public AnCoReactorSliderControl(AnCoReactorSlider kind)
     {
         Kind = kind;
-        MinSize = new Vector2(24, 118);
+        var cache = IoCManager.Resolve<IResourceCache>();
+        _track = cache.GetResource<TextureResource>(TexturePath + "slider_track.png");
+        _handle = cache.GetResource<TextureResource>(TexturePath + "slider_handle.png");
+        _icon = cache.GetResource<TextureResource>(TexturePath + kind switch
+        {
+            AnCoReactorSlider.Coolant => "icon_coolant.png",
+            AnCoReactorSlider.Decay => "icon_activity.png",
+            _ => "icon_openness.png",
+        });
+
+        MinSize = new Vector2(TileSize, TileSize + TileGap + TrackHeight) * BaseScale;
         MouseFilter = MouseFilterMode.Stop;
         ToolTip = Loc.GetString(kind switch
         {
@@ -99,10 +121,14 @@ public sealed class AnCoReactorSliderControl : Control
             Flush();
     }
 
+    /// <summary>Виртуальных пикселей в одном пикселе спрайта.</summary>
+    private float Unit => BaseScale;
+
     private void SetFromPosition(float y)
     {
-        var top = IconSize + IconGap + TrackPadding;
-        var bottom = Size.Y - TrackPadding;
+        var trackTop = (TileSize + TileGap) * Unit;
+        var top = trackTop + HandleMargin * Unit + HandleHeight * Unit / 2f;
+        var bottom = trackTop + (TrackHeight - HandleMargin) * Unit - HandleHeight * Unit / 2f;
         if (bottom <= top)
             return;
 
@@ -128,80 +154,26 @@ public sealed class AnCoReactorSliderControl : Control
     {
         base.Draw(handle);
 
-        var scale = UIScale;
-        var w = PixelSize.X;
-        var h = PixelSize.Y;
+        // Целый масштаб в физических пикселях, чтобы пиксель-арт не мылился.
+        var f = MathF.Max(1f, MathF.Round(BaseScale * UIScale));
+        var width = TileSize * f;
+        var left = MathF.Floor((PixelSize.X - width) / 2f);
 
-        var line = Disabled ? AnCoConsoleTheme.Muted : AnCoConsoleTheme.Heading;
-        var accent = Disabled ? AnCoConsoleTheme.Disabled : AnCoConsoleTheme.Heading;
-        var handleColor = Disabled ? AnCoConsoleTheme.Disabled : (Dragging ? AnCoConsoleTheme.Accent : AnCoConsoleTheme.Heading);
+        var tint = Disabled ? Color.White.WithAlpha(0.45f) : Color.White;
+        var handleTint = Dragging ? AnCoConsoleTheme.Accent : Color.White;
+        if (Disabled)
+            handleTint = Color.White.WithAlpha(0.45f);
 
-        // Иконка над ползунком.
-        var iconBox = UIBox2.FromDimensions(new Vector2((w - IconSize * scale) / 2f, 0), new Vector2(IconSize * scale, IconSize * scale));
-        DrawIcon(handle, iconBox, accent);
+        handle.DrawTextureRect(_icon, UIBox2.FromDimensions(new Vector2(left, 0), new Vector2(width, TileSize * f)), tint);
 
-        // Рамка ползунка.
-        var trackTop = (IconSize + IconGap) * scale;
-        var track = new UIBox2(0, trackTop, w, h);
-        handle.DrawRect(track, AnCoConsoleTheme.MapBackground);
-        handle.DrawRect(track, AnCoConsoleTheme.Border, false);
+        var trackTop = (TileSize + TileGap) * f;
+        handle.DrawTextureRect(_track, UIBox2.FromDimensions(new Vector2(left, trackTop), new Vector2(width, TrackHeight * f)), tint);
 
-        var cx = w / 2f;
-        var pad = TrackPadding * scale;
-
-        // Тонкая направляющая и стрелки ↑ ↓.
-        handle.DrawLine(new Vector2(cx, trackTop + pad), new Vector2(cx, h - pad), line);
-        DrawArrow(handle, new Vector2(cx, trackTop + 4 * scale), true, scale, line);
-        DrawArrow(handle, new Vector2(cx, h - 4 * scale), false, scale, line);
-
-        // Бегунок.
-        var y = trackTop + pad + (1f - Value) * (h - trackTop - pad * 2);
-        var hw = MathF.Min(w * 0.4f, 9 * scale);
-        var hh = HandleHeight * scale / 2f;
-        handle.DrawRect(new UIBox2(cx - hw, y - hh, cx + hw, y + hh), handleColor);
-    }
-
-    private static void DrawArrow(DrawingHandleScreen handle, Vector2 tip, bool up, float scale, Color color)
-    {
-        var dy = (up ? 4f : -4f) * scale;
-        var dx = 3f * scale;
-        handle.DrawLine(tip, tip + new Vector2(-dx, dy), color);
-        handle.DrawLine(tip, tip + new Vector2(dx, dy), color);
-        handle.DrawLine(tip, tip + new Vector2(0, dy * 2), color);
-    }
-
-    private void DrawIcon(DrawingHandleScreen handle, UIBox2 box, Color color)
-    {
-        Vector2 P(float x, float y) => box.TopLeft + new Vector2(x * box.Width, y * box.Height);
-
-        switch (Kind)
-        {
-            case AnCoReactorSlider.Coolant:
-                // Капля.
-                Strip(handle, color,
-                    P(0.5f, 0f), P(0.72f, 0.45f), P(0.78f, 0.7f), P(0.65f, 0.92f),
-                    P(0.5f, 1f), P(0.35f, 0.92f), P(0.22f, 0.7f), P(0.28f, 0.45f), P(0.5f, 0f));
-                break;
-            case AnCoReactorSlider.Decay:
-                // Молния.
-                Strip(handle, color,
-                    P(0.62f, 0f), P(0.25f, 0.55f), P(0.5f, 0.55f), P(0.38f, 1f),
-                    P(0.78f, 0.42f), P(0.52f, 0.42f), P(0.62f, 0f));
-                break;
-            default:
-                // Стрелка вверх и приоткрытая створка.
-                Strip(handle, color, P(0.25f, 1f), P(0.25f, 0.05f));
-                Strip(handle, color, P(0.08f, 0.25f), P(0.25f, 0.05f), P(0.42f, 0.25f));
-                Strip(handle, color, P(0.55f, 0.35f), P(0.55f, 1f), P(0.92f, 1f), P(0.92f, 0.2f), P(0.7f, 0.2f));
-                break;
-        }
-    }
-
-    private static void Strip(DrawingHandleScreen handle, Color color, params Vector2[] points)
-    {
-        for (var i = 1; i < points.Length; i++)
-        {
-            handle.DrawLine(points[i - 1], points[i], color);
-        }
+        // Бегунок ходит по трубке от верхнего до нижнего упора.
+        var travel = TrackHeight - HandleHeight - HandleMargin * 2f;
+        var y = trackTop + (HandleMargin + (1f - Value) * travel) * f;
+        y = MathF.Round(y / f) * f;
+        var hx = left + (TileSize - HandleWidth) / 2f * f;
+        handle.DrawTextureRect(_handle, UIBox2.FromDimensions(new Vector2(MathF.Floor(hx), y), new Vector2(HandleWidth * f, HandleHeight * f)), handleTint);
     }
 }

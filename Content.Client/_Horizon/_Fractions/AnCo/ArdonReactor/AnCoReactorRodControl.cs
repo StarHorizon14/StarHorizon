@@ -1,8 +1,8 @@
 using System.Numerics;
 using Content.Client._Horizon._Fractions.AnCo.WeaponCaseHack;
 using Content.Shared._Horizon._Fractions.AnCo.ArdonReactor;
-using Robust.Client.GameObjects;
 using Robust.Client.Graphics;
+using Robust.Client.ResourceManagement;
 using Robust.Client.UserInterface;
 using Robust.Shared.Utility;
 
@@ -14,9 +14,6 @@ namespace Content.Client._Horizon._Fractions.AnCo.ArdonReactor;
 /// </summary>
 public sealed class AnCoReactorRodControl : Control
 {
-    private static readonly SpriteSpecifier RodSprite =
-        new SpriteSpecifier.Rsi(new ResPath("/Textures/_Horizon/_Fractions/AnCo/Objects/Materials/ardon_rod.rsi"), "icon");
-
     private const float LabelHeight = 16f;
 
     private readonly Texture _texture;
@@ -27,7 +24,8 @@ public sealed class AnCoReactorRodControl : Control
     public AnCoReactorRodControl()
     {
         MinSize = new Vector2(72, 118);
-        _texture = IoCManager.Resolve<IEntityManager>().System<SpriteSystem>().Frame0(RodSprite);
+        _texture = IoCManager.Resolve<IResourceCache>()
+            .GetResource<TextureResource>("/Textures/_Horizon/_Fractions/AnCo/Interface/ArdonReactor/rod_socket.png");
     }
 
     public void Update(AnCoReactorRod rod, float warningTemperature)
@@ -57,25 +55,24 @@ public sealed class AnCoReactorRodControl : Control
         var pos = (area - size) / 2f;
         var box = UIBox2.FromDimensions(pos, size);
 
-        Color modulate;
-        if (_rod is not { Present: true } rod)
-        {
-            modulate = Color.White.WithAlpha(0.12f);
-        }
-        else if (rod.Active)
-        {
-            // Активный стержень пульсирует тем быстрее, чем выше распад, и белеет при перегреве.
-            var pulse = 0.85f + 0.15f * MathF.Sin(_time * (2f + rod.Activity * 6f));
-            var heat = Math.Clamp((rod.Temperature - 293.15f) / MathF.Max(1f, _warning - 293.15f), 0f, 1f);
-            modulate = Color.InterpolateBetween(Color.White, AnCoConsoleTheme.Warning, heat * 0.6f);
-            modulate = new Color(modulate.R * pulse, modulate.G * pulse, modulate.B * pulse);
-        }
-        else
-        {
-            modulate = Color.White.WithAlpha(0.5f);
-        }
+        // Гнездо всегда видно; вставленный стержень рисуется поверх красным.
+        handle.DrawTextureRect(_texture, box, Color.White);
 
-        handle.DrawTextureRect(_texture, box, modulate);
+        if (_rod is { Present: true } rod)
+        {
+            var heat = Math.Clamp((rod.Temperature - 293.15f) / MathF.Max(1f, _warning - 293.15f), 0f, 1f);
+            var baseColor = Color.InterpolateBetween(AnCoConsoleTheme.Heading, AnCoConsoleTheme.Warning, heat * 0.7f);
+            var pulse = rod.Active ? 0.85f + 0.15f * MathF.Sin(_time * (2f + rod.Activity * 6f)) : 0.55f;
+            var body = new Color(baseColor.R * pulse, baseColor.G * pulse, baseColor.B * pulse);
+            var head = Color.InterpolateBetween(body, Color.White, 0.35f);
+
+            // Координаты в пикселях спрайта гнезда (12x14).
+            UIBox2 R(float x1, float y1, float x2, float y2) =>
+                new(box.Left + x1 * factor, box.Top + y1 * factor, box.Left + x2 * factor, box.Top + y2 * factor);
+
+            handle.DrawRect(R(4, 4, 8, 10), body);
+            handle.DrawRect(R(4, 1, 8, 4), head);
+        }
 
         // Подпись под стержнем.
         var font = AnCoConsoleTheme.Mono(11);
