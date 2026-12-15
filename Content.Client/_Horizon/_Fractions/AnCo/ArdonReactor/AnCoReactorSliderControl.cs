@@ -26,7 +26,8 @@ public sealed class AnCoReactorSliderControl : Control
     private const int HandleHeight = 5;
     private const float HandleMargin = 4f; // Запас сверху и снизу, пикселей спрайта.
     private const float BaseScale = 2f;
-    private const float SendInterval = 0.15f;
+    private const float SendInterval = 0.06f;
+    private const float HoldTime = 0.6f;
 
     public readonly AnCoReactorSlider Kind;
 
@@ -42,6 +43,10 @@ public sealed class AnCoReactorSliderControl : Control
     private readonly Texture _track;
     private readonly Texture _handle;
     private readonly Texture _icon;
+
+    // После отпускания держим локальное значение, пока сервер не подтвердит его (или не выйдет время),
+    // иначе устаревшее состояние с сервера дёргает бегунок назад.
+    private float _holdTimer;
 
     private float _sendTimer;
     private bool _pending;
@@ -74,7 +79,12 @@ public sealed class AnCoReactorSliderControl : Control
         if (Dragging)
             return;
 
-        Value = Math.Clamp(value, 0f, 1f);
+        value = Math.Clamp(value, 0f, 1f);
+        if (_holdTimer > 0f && MathF.Abs(value - Value) > 0.02f)
+            return;
+
+        _holdTimer = 0f;
+        Value = value;
     }
 
     protected override void KeyBindDown(GUIBoundKeyEventArgs args)
@@ -98,11 +108,15 @@ public sealed class AnCoReactorSliderControl : Control
 
         Dragging = false;
         Flush();
+        _holdTimer = HoldTime;
     }
 
     protected override void FrameUpdate(FrameEventArgs args)
     {
         base.FrameUpdate(args);
+
+        if (_holdTimer > 0f)
+            _holdTimer -= args.DeltaSeconds;
 
         if (!Dragging)
             return;
@@ -172,7 +186,7 @@ public sealed class AnCoReactorSliderControl : Control
         // Бегунок ходит по трубке от верхнего до нижнего упора.
         var travel = TrackHeight - HandleHeight - HandleMargin * 2f;
         var y = trackTop + (HandleMargin + (1f - Value) * travel) * f;
-        y = MathF.Round(y / f) * f;
+        y = MathF.Round(y);
         var hx = left + (TileSize - HandleWidth) / 2f * f;
         handle.DrawTextureRect(_handle, UIBox2.FromDimensions(new Vector2(MathF.Floor(hx), y), new Vector2(HandleWidth * f, HandleHeight * f)), handleTint);
     }

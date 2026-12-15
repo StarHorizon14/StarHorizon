@@ -64,7 +64,7 @@ public sealed partial class AnCoArdonReactorWindow : FancyWindow
             var sliders = new BoxContainer
             {
                 Orientation = BoxContainer.LayoutOrientation.Horizontal,
-                SeparationOverride = 6,
+                SeparationOverride = 4,
                 VerticalAlignment = VAlignment.Center,
             };
 
@@ -79,24 +79,28 @@ public sealed partial class AnCoArdonReactorWindow : FancyWindow
 
             _rods[i] = new AnCoReactorRodControl { VerticalAlignment = VAlignment.Center };
 
+            // Ползунки у внешнего края, стержень у центра - как на макете.
             var cell = new BoxContainer
             {
                 Orientation = BoxContainer.LayoutOrientation.Horizontal,
-                SeparationOverride = 10,
                 Margin = new Thickness(12, 8),
                 HorizontalExpand = true,
                 VerticalExpand = true,
-                HorizontalAlignment = leftColumn ? HAlignment.Left : HAlignment.Right,
             };
+
+            var spacer = new Control { HorizontalExpand = true, MinWidth = 24 };
+            _rods[i].Margin = leftColumn ? new Thickness(0, 0, 12, 0) : new Thickness(12, 0, 0, 0);
 
             if (leftColumn)
             {
                 cell.AddChild(sliders);
+                cell.AddChild(spacer);
                 cell.AddChild(_rods[i]);
             }
             else
             {
                 cell.AddChild(_rods[i]);
+                cell.AddChild(spacer);
                 cell.AddChild(sliders);
             }
 

@@ -50,7 +50,7 @@
             <!-- Стержни 2x2 с ползунками -->
             <PanelContainer Name="RodPanel" HorizontalExpand="True" VerticalExpand="True">
                 <GridContainer Name="RodGrid" Columns="2" HorizontalExpand="True" VerticalExpand="True"
-                               HorizontalAlignment="Center" VerticalAlignment="Center" Margin="10" />
+                               VerticalAlignment="Center" Margin="10" />
             </PanelContainer>
 
             <Control MinHeight="10" />
