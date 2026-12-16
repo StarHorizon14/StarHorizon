@@ -42,13 +42,14 @@
 | ShipCombat | 2 | 2 | 0 | 0 |
 | ShipMissiles | 2 | 2 | 0 | 0 |
 | ShipPa | 26 | 26 | 0 | 0 |
+| Shuttles | 1 | 1 | 0 | 0 |
 | ShipPreview | 1 | 1 | 0 | 0 |
 | ShipRepair | 1 | 1 | 0 | 0 |
 | Shipyard | 12 | 12 | 0 | 0 |
 | Tether | 32 | 32 | 0 | 0 |
 | TractorBeam | 54 | 54 | 0 | 0 |
 | Warheads | 7 | 7 | 0 | 0 |
-| **Всего** | **672** | **672** | **0** | **0** |
+| **Всего** | **673** | **673** | **0** | **0** |
 
 ## NpcCrew
 
@@ -933,3 +934,9 @@
 | | Тест | Время, с | Ошибка |
 |---|---|---|---|
 | ✅ | ShipSquatterTest.OnlyOnABiomeMapAndOnlyWhenTurnedOn | 3 |  |
+
+## Shuttles
+
+| | Тест | Время, с | Ошибка |
+|---|---|---|---|
+| ✅ | ShipTelemetryTest.HullGaugesShowTheServerSweep | 1 |  |

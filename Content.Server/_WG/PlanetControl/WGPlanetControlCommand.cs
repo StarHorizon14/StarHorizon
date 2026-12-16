@@ -3,10 +3,13 @@ using System.Linq;
 using Content.Server.Administration;
 using Content.Server.Atmos.Components;
 using Content.Server.Atmos.EntitySystems;
+using Content.Server.GameTicking;
+using Content.Server.Light.EntitySystems;
 using Content.Server.Weather;
 using Content.Shared.Atmos;
 using Content.Shared.Administration;
 using Content.Shared.Gravity;
+using Content.Shared.Light.Components;
 using Content.Shared.Parallax.Biomes;
 using Content.Shared.Weather;
 using Robust.Shared.Console;
@@ -30,6 +33,9 @@ public sealed partial class WGPlanetControlCommand : LocalizedEntityCommands
     [Dependency] private SharedMapSystem _maps = default!;
     [Dependency] private WeatherSystem _weather = default!;
     [Dependency] private AtmosphereSystem _atmosphere = default!;
+    [Dependency] private LightCycleSystem _lightCycle = default!;
+    [Dependency] private GameTicker _ticker = default!;
+    [Dependency] private MetaDataSystem _metadata = default!;
 
     public const float MinTemperature = 1f;
     public const float MaxTemperature = 2000f;
@@ -62,8 +68,14 @@ public sealed partial class WGPlanetControlCommand : LocalizedEntityCommands
             case "light":
                 if (args.Length != 3 || !Color.TryParse(args[2], out var color))
                     break;
+                HoldLight(planet, color);
                 _maps.SetAmbientLight(new MapId(id), color);
                 shell.WriteLine(Loc.GetString("cmd-wg_planetcontrol-light", ("color", color.ToHex())));
+                return;
+            case "time":
+                if (args.Length != 3 || !TryParseTime(args[2], out var phase))
+                    break;
+                SetTime(shell, planet, phase);
                 return;
             case "temperature":
                 if (args.Length != 3 || !float.TryParse(args[2], NumberStyles.Float, CultureInfo.InvariantCulture, out var kelvin))
@@ -122,6 +134,81 @@ public sealed partial class WGPlanetControlCommand : LocalizedEntityCommands
         shell.WriteLine(Loc.GetString("cmd-wg_planetcontrol-weather", ("id", weather.ID), ("seconds", (int) seconds)));
     }
 
+    /// <summary>A named time of day, or its share of the whole day: 0 is midnight, 0.5 noon.</summary>
+    public static bool TryParseTime(string text, out float phase)
+    {
+        switch (text)
+        {
+            case "midnight":
+                phase = 0f;
+                return true;
+            case "dawn":
+                phase = 0.27f;
+                return true;
+            case "noon":
+                phase = 0.5f;
+                return true;
+            case "dusk":
+                phase = 0.73f;
+                return true;
+        }
+
+        return float.TryParse(text, NumberStyles.Float, CultureInfo.InvariantCulture, out phase) && phase is >= 0f and < 1f;
+    }
+
+    /// <summary>
+    /// A planet with a day cycle has its light recomputed from the cycle every frame, so the time of day is set by
+    /// turning the cycle and its shadows, not by painting the light.
+    /// </summary>
+    private void SetTime(IConsoleShell shell, EntityUid map, float phase)
+    {
+        if (!EntityManager.TryGetComponent(map, out LightCycleComponent? cycle))
+        {
+            shell.WriteError(Loc.GetString("cmd-wg_planetcontrol-no-cycle"));
+            return;
+        }
+
+        if (EntityManager.TryGetComponent(map, out WGPlanetHeldLightComponent? held))
+        {
+            cycle.OriginalColor = held.Original;
+            EntityManager.RemoveComponent<WGPlanetHeldLightComponent>(map);
+        }
+
+        // The same clock the client reads the cycle by.
+        var elapsed = _timing.CurTime - _ticker.RoundStartTimeSpan - _metadata.GetPauseTime(map);
+        cycle.Enabled = true;
+        _lightCycle.SetOffset((map, cycle), Offset(cycle.Duration, phase, elapsed));
+
+        if (EntityManager.TryGetComponent(map, out SunShadowCycleComponent? shadows))
+        {
+            shadows.Offset = Offset(shadows.Duration, phase, elapsed);
+            EntityManager.Dirty(map, shadows);
+        }
+
+        shell.WriteLine(Loc.GetString("cmd-wg_planetcontrol-time"));
+    }
+
+    /// <summary>The offset that puts a cycle at the phase now; never negative.</summary>
+    private static TimeSpan Offset(TimeSpan duration, float phase, TimeSpan elapsed)
+    {
+        var ticks = (long) (duration.Ticks * (double) phase) - elapsed.Ticks;
+        return TimeSpan.FromTicks((ticks % duration.Ticks + duration.Ticks) % duration.Ticks);
+    }
+
+    /// <summary>Stops the day cycle on a colour of the admin's choosing, remembering the planet's own.</summary>
+    private void HoldLight(EntityUid map, Color color)
+    {
+        if (!EntityManager.TryGetComponent(map, out LightCycleComponent? cycle))
+            return;
+
+        if (!EntityManager.HasComponent<WGPlanetHeldLightComponent>(map))
+            EntityManager.AddComponent<WGPlanetHeldLightComponent>(map).Original = cycle.OriginalColor;
+
+        cycle.OriginalColor = color;
+        cycle.Enabled = false;
+        EntityManager.Dirty(map, cycle);
+    }
+
     private void SetTemperature(IConsoleShell shell, EntityUid map, float kelvin)
     {
         if (!EntityManager.TryGetComponent(map, out MapAtmosphereComponent? atmosphere) || atmosphere.Space)
@@ -160,7 +247,7 @@ public sealed partial class WGPlanetControlCommand : LocalizedEntityCommands
         switch (args.Length)
         {
             case 1:
-                return CompletionResult.FromOptions(new[] { "list", "weather", "light", "temperature", "gravity" });
+                return CompletionResult.FromOptions(new[] { "list", "weather", "light", "time", "temperature", "gravity" });
             case 2:
                 var maps = new List<CompletionOption>();
                 var query = EntityManager.AllEntityQueryEnumerator<BiomeComponent, MapComponent>();
@@ -169,6 +256,8 @@ public sealed partial class WGPlanetControlCommand : LocalizedEntityCommands
                 return CompletionResult.FromHintOptions(maps, Loc.GetString("cmd-wg_planetcontrol-hint-map"));
             case 3 when args[0] == "weather":
                 return CompletionResult.FromOptions(_prototypes.EnumeratePrototypes<WeatherPrototype>().Select(p => p.ID).Append("clear"));
+            case 3 when args[0] == "time":
+                return CompletionResult.FromOptions(new[] { "dawn", "noon", "dusk", "midnight" });
             case 3 when args[0] == "gravity":
                 return CompletionResult.FromOptions(new[] { "on", "off" });
             default:

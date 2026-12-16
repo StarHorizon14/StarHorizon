@@ -42,6 +42,16 @@ public sealed partial class WGAnnouncementChip : PanelContainer
         TagPanel.PanelOverride = _tag;
     }
 
+    /// <summary>The message shown, without markup.</summary>
+    public string Caption { get; private set; } = string.Empty;
+
+    /// <summary>Drives the countdown from the owner's own clock instead of <see cref="Tick"/>.</summary>
+    public void SetRemaining(float seconds)
+    {
+        _elapsed = _duration - seconds;
+        Tick(0f);
+    }
+
     /// <summary>Fills the chip from an event and restarts its timer.</summary>
     public void Set(WGAnnouncementChipEvent chip)
     {
@@ -62,6 +72,7 @@ public sealed partial class WGAnnouncementChip : PanelContainer
         text.Pop();
         TextLabel.SetMessage(text);
 
+        Caption = chip.Text;
         SenderLabel.Text = chip.Sender;
         SenderLabel.Visible = chip.Sender.Length > 0;
         TimerLabel.FontColorOverride = color;

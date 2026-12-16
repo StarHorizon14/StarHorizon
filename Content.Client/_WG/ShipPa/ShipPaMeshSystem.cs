@@ -1,3 +1,5 @@
+using Content.Client._WG.Announcements;
+using Content.Shared._WG.Announcements;
 // WG-PORT(ShuttleCamera): using Content.Client._WG.Shuttles.Systems;
 using System.Numerics;
 using Content.Shared._WG.ShipPa;
@@ -50,9 +52,9 @@ public sealed partial class ShipPaMeshSystem : EntitySystem
     private readonly Queue<int> _captionOrder = new();
     private Candidate? _selected;
     private float _selectionRemaining;
-    private Label? _subtitle;
-    private PanelContainer? _subtitlePanel;
+    private WGAnnouncementChip? _subtitle;
     private TimeSpan _subtitleUntil;
+    private const float CaptionSeconds = 8f;
     private int _subtitlePriority;
     private string? _lastCaption;
     private TimeSpan _lastCaptionAt;
@@ -80,10 +82,9 @@ public sealed partial class ShipPaMeshSystem : EntitySystem
     {
         _shuttingDown = true;
         StopVoices();
-        if (_subtitlePanel is { Disposed: false })
-            _subtitlePanel.Orphan();
+        if (_subtitle is { Disposed: false })
+            _subtitle.Orphan();
 
-        _subtitlePanel = null;
         _subtitle = null;
         base.Shutdown();
     }
@@ -99,8 +100,8 @@ public sealed partial class ShipPaMeshSystem : EntitySystem
         _captionOrder.Clear();
         _lastCaption = null;
         _subtitleUntil = TimeSpan.Zero;
-        if (_subtitlePanel != null)
-            _subtitlePanel.Visible = false;
+        if (_subtitle != null)
+            _subtitle.Visible = false;
     }
 
     /// <summary>Release may arrive before the grid's replicated stop; prevent that old state restarting it.</summary>
@@ -155,11 +156,11 @@ public sealed partial class ShipPaMeshSystem : EntitySystem
             Apply(voice, audio);
         }
 
-        if (_subtitlePanel != null)
+        if (_subtitle != null)
         {
             var remaining = (float) (_subtitleUntil - _timing.RealTime).TotalSeconds;
-            _subtitlePanel.Visible = remaining > 0f;
-            _subtitlePanel.Modulate = new Color(1f, 1f, 1f, Math.Clamp(remaining, 0f, 1f));
+            _subtitle.Visible = remaining > 0f;
+            _subtitle.SetRemaining(remaining);
         }
     }
 
@@ -420,61 +421,36 @@ public sealed partial class ShipPaMeshSystem : EntitySystem
 
         if (_subtitle == null)
         {
-            _subtitle = new Label
-            {
-                HorizontalAlignment = Control.HAlignment.Center,
-                VerticalAlignment = Control.VAlignment.Top,
-                MouseFilter = Control.MouseFilterMode.Ignore,
-                FontColorShadowOverride = Color.Black,
-                ShadowOffsetXOverride = 1,
-                ShadowOffsetYOverride = 1,
-            };
-            var glass = new StyleBoxFlat
-            {
-                BackgroundColor = new Color(0.06f, 0.10f, 0.14f, 0.55f),
-                BorderColor = new Color(0.65f, 0.85f, 1f, 0.55f),
-                BorderThickness = new Thickness(1),
-            };
-            glass.SetContentMarginOverride(StyleBox.Margin.Horizontal, 16);
-            glass.SetContentMarginOverride(StyleBox.Margin.Vertical, 8);
-            _subtitlePanel = new PanelContainer
+            _subtitle = new WGAnnouncementChip
             {
                 Name = "ShipPaSubtitle",
-                PanelOverride = glass,
                 Margin = new Thickness(12, 72, 12, 0),
-                MouseFilter = Control.MouseFilterMode.Ignore,
             };
-            _subtitlePanel.AddChild(_subtitle);
-            LayoutContainer.SetAnchorPreset(_subtitlePanel, LayoutContainer.LayoutPreset.CenterTop);
-            LayoutContainer.SetGrowHorizontal(_subtitlePanel, LayoutContainer.GrowDirection.Both);
-            _ui.PopupRoot.AddChild(_subtitlePanel);
+            _subtitle.Dismissed += _ => _subtitleUntil = TimeSpan.Zero;
+            LayoutContainer.SetAnchorPreset(_subtitle, LayoutContainer.LayoutPreset.CenterTop);
+            LayoutContainer.SetGrowHorizontal(_subtitle, LayoutContainer.GrowDirection.Both);
+            _ui.PopupRoot.AddChild(_subtitle);
         }
 
-        // Label uses plain text, so a fetched title cannot inject UI markup.
-        var title = Loc.GetString("ship-pa-subtitle-title", ("ship", Name(grid)));
-        _subtitle.Text = title + "\n" + WrapCaption(broadcast.Caption!);
-        _subtitle.FontColorOverride = broadcast.Color;
+        // The chip adds its text unparsed, so a fetched title cannot inject UI markup.
+        _subtitle.Set(new WGAnnouncementChipEvent
+        {
+            Level = WGAnnounceChipLevel.Custom,
+            Accent = broadcast.Color,
+            Title = Loc.GetString("wg-announce-chip-tag-advisory"),
+            Text = ShortCaption(broadcast.Caption!),
+            Sender = Loc.GetString("ship-pa-subtitle-title", ("ship", Name(grid))),
+            Duration = CaptionSeconds,
+        });
         _subtitlePriority = broadcast.Priority;
-        _subtitleUntil = _timing.RealTime + TimeSpan.FromSeconds(8);
+        _subtitleUntil = _timing.RealTime + TimeSpan.FromSeconds(CaptionSeconds);
     }
 
-    private static string WrapCaption(string text)
+    private static string ShortCaption(string text)
     {
-        // Keep the transparent subtitle compact even for long announcement text or URL-like titles.
+        // Keep the strip compact even for long announcement text or URL-like titles.
         text = text.Replace('\n', ' ').Replace('\r', ' ');
-        if (text.Length > 240)
-            text = text[..237] + "...";
-        var lines = new List<string>();
-        while (text.Length > 64)
-        {
-            var split = text.LastIndexOf(' ', 64, 64);
-            if (split <= 0)
-                split = 64;
-            lines.Add(text[..split]);
-            text = text[split..].TrimStart();
-        }
-        lines.Add(text);
-        return string.Join("\n", lines);
+        return text.Length > 240 ? text[..237] + "..." : text;
     }
 
     private void StopVoice(Voice voice)

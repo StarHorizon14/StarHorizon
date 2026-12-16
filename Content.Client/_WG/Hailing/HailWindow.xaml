@@ -6,7 +6,7 @@
                       SetSize="380 540">
     <BoxContainer Orientation="Vertical" Margin="8" SeparationOverride="6">
         <hail:HailScreen Name="Viewscreen" MinSize="0 176"/>
-        <Label Name="StatusLabel" ClipText="True" MinSize="0 23" FontColorOverride="#00ff2a"/>
+        <Label Name="StatusLabel" ClipText="True" MinSize="0 23"/>
 
         <!-- Nobody on the line: the ships in range -->
         <BoxContainer Name="ContactsBox" Orientation="Vertical" VerticalExpand="True" SeparationOverride="4">

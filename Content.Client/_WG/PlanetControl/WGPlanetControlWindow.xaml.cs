@@ -54,10 +54,10 @@ public sealed partial class WGPlanetControlWindow : DefaultWindow
         RefreshButton.OnPressed += _ => Refresh();
 
         LightButton.OnPressed += _ => Run("light", LightEdit.Text.Trim());
-        DawnButton.OnPressed += _ => Run("light", "#D98F6B");
-        NoonButton.OnPressed += _ => Run("light", "#F2E6C8");
-        DuskButton.OnPressed += _ => Run("light", "#B8576B");
-        MidnightButton.OnPressed += _ => Run("light", "#1A2038");
+        DawnButton.OnPressed += _ => Run("time", "dawn");
+        NoonButton.OnPressed += _ => Run("time", "noon");
+        DuskButton.OnPressed += _ => Run("time", "dusk");
+        MidnightButton.OnPressed += _ => Run("time", "midnight");
         WeatherButton.OnPressed += _ =>
         {
             var weather = _weathers[WeatherOption.SelectedId];

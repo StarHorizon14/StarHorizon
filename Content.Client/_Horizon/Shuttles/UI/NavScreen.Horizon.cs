@@ -19,7 +19,6 @@ public sealed partial class NavScreen
         NavDisplayLabel.ClipText = true;
         ReadonlyDisplay.Margin = IffSearchBox.Margin = MaximumIFFDistanceBox.Margin = new Thickness(0);
         MaximumShuttleSpeedBox.Margin = new Thickness(0);
-        NetworkPortsPanel.Margin = new Thickness(0);
 
         HorizonConsoleStyle.NoRocker(DampenerOff, DampenerOn, AnchorOn, TargetShow,
             ServiceFlagServices, ServiceFlagTrade, ServiceFlagSocial);
@@ -31,8 +30,7 @@ public sealed partial class NavScreen
             HorizonConsoleStyle.Card(null, DampenerModeButtons, LandingToggle),
             HorizonConsoleStyle.Card(null, MaximumShuttleSpeedBox),
             HorizonConsoleStyle.Card(null, TargetCoordsBox, IffSearchBox, MaximumIFFDistanceBox),
-            HorizonConsoleStyle.Card(null, NetworkPortsPanel),
-            HorizonConsoleStyle.Card(null, cockpit));
+            HzPortsCard());
         column.Name = "HzNavColumn";
 
         var radarArea = NavRadar.Parent!;
@@ -41,7 +39,7 @@ public sealed partial class NavScreen
         if (radarArea is LayoutContainer layers)
             LayoutContainer.SetAnchorAndMarginPreset(NavRadar, LayoutContainer.LayoutPreset.Wide);
 
-        HzRefitWeapons();
+        HzRefitWeapons(cockpit);
 
         var page = new BoxContainer { HorizontalExpand = true, VerticalExpand = true, SeparationOverride = 9 };
         foreach (var part in new Control[] { WeaponsPanel, radarArea, column })
@@ -63,7 +61,24 @@ public sealed partial class NavScreen
     }
 
     /// <summary>Replaces the gunnery panel's striped, hard-coded housings with the same cards as the other column.</summary>
-    private void HzRefitWeapons()
+    /// <summary>The network port keys, three across the column, wide enough to read.</summary>
+    private Control HzPortsCard()
+    {
+        foreach (var port in NetworkPortsBox.Children.OfType<Button>())
+        {
+            port.SetWidth = float.NaN;
+            port.MinWidth = 80;
+            port.HorizontalExpand = true;
+            port.ClipText = true;
+        }
+
+        NetworkPortsBox.Margin = new Thickness(0);
+        NetworkPortsBox.HorizontalAlignment = HAlignment.Stretch;
+        NetworkPortsBox.HorizontalExpand = true;
+        return HorizonConsoleStyle.Card("shuttle-console-network-ports", NetworkPortsBox);
+    }
+
+    private void HzRefitWeapons(Button cockpit)
     {
         // The list takes whatever height the cards above it leave.
         var list = (ScrollContainer) ControllablesBox.Parent!;
@@ -89,5 +104,7 @@ public sealed partial class NavScreen
         WeaponsPanel.AddChild(server);
         WeaponsPanel.AddChild(select);
         WeaponsPanel.AddChild(weapons);
+        // The cockpit is entered from the gunnery column, under the guns.
+        WeaponsPanel.AddChild(HorizonConsoleStyle.Card(null, cockpit));
     }
 }

@@ -2,6 +2,9 @@
 using Content.IntegrationTests.Tests.Interaction;
 using Content.Server._Horizon.Planet;
 using Content.Server.Atmos.Components;
+using Content.Server.GameTicking;
+using Content.Shared.Light.Components;
+using Content.Shared.Light.EntitySystems;
 using Content.Shared.Gravity;
 using Content.Shared.Weather;
 using Robust.Shared.Console;
@@ -20,6 +23,27 @@ public sealed class WGPlanetControlTest : InteractionTest
     private async Task Run(string command)
     {
         await Server.WaitPost(() => Server.ResolveDependency<IConsoleHost>().ExecuteCommand(command));
+    }
+
+    /// <summary>Sets the time of day and reads how bright the planet then is.</summary>
+    private async Task<float> LightAt(MapId map, string time)
+    {
+        await Run($"wg_planetcontrol time {(int) map} {time}");
+
+        var brightness = 0f;
+        await Server.WaitAssertion(() =>
+        {
+            var uid = SEntMan.System<Robust.Shared.GameObjects.SharedMapSystem>().GetMapOrInvalid(map);
+            var cycle = SEntMan.GetComponent<LightCycleComponent>(uid);
+            Assert.That(cycle.Enabled, Is.True, "A time of day lets the cycle run again after a held colour.");
+
+            var ticker = SEntMan.System<GameTicker>();
+            var seconds = (float) (Server.Timing.CurTime + cycle.Offset - ticker.RoundStartTimeSpan).TotalSeconds;
+            var color = SharedLightCycleSystem.GetColor((uid, cycle), cycle.OriginalColor, seconds);
+            brightness = color.R + color.G + color.B;
+        });
+
+        return brightness;
     }
 
     [Test]
@@ -49,6 +73,11 @@ public sealed class WGPlanetControlTest : InteractionTest
             Assert.That(SEntMan.GetComponent<GravityComponent>(uid).Enabled, Is.False);
             Assert.That(SEntMan.GetComponent<WeatherComponent>(uid).Weather, Is.Not.Empty);
         });
+
+        // Noon is far brighter than midnight, by the same curve the client draws with.
+        var noon = await LightAt(map, "noon");
+        var midnight = await LightAt(map, "midnight");
+        Assert.That(noon, Is.GreaterThan(midnight + 0.2f));
 
         await Run($"wg_planetcontrol gravity {id} on");
         await Run($"wg_planetcontrol weather {id} clear");
