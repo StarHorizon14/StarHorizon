@@ -19,13 +19,11 @@ namespace Content.Client._WG.CombatConsole;
 public static class WGInstrumentTheme
 {
     /// <summary>Uses the same authoritative palette as the player's Wolfgate UI style, read from the CVar outside a session.</summary>
-    public static WolfgateSkin Skin => IoCManager.Resolve<IEntityManager>().TrySystem(out WGConsoleThemeSystem? theme)
-        ? theme.Skin
-        : WolfgateSkins.Get(IoCManager.Resolve<IConfigurationManager>().GetCVar(WolfgateCVars.UiStyle));
-    /// <summary>Futurist instruments replace physical chrome with luminous digital geometry.</summary>
-    public static bool Digital => Skin == WolfgateSkins.Futurist;
+    public static WolfgateSkin Skin => WolfgateSkins.Retro; // StarHorizon: graphite whatever the player's UI style
+    /// <summary>StarHorizon: there is no second instrument skin.</summary>
+    public static bool Digital => false;
     /// <summary>StarHorizon: consoles and the cockpit are flat graphite cards, without metal, fasteners or glare.</summary>
-    public static bool Flat => !Digital;
+    public static bool Flat => true;
     public static Color Accent => Skin.Accent;
     public static Color Ink => Skin.Ink;
     public static Color Cream => Skin.Text;
@@ -313,7 +311,7 @@ public static class WGInstrumentTheme
     }
 }
 
-/// <summary>Draws the worn instrument housing with recessed edges and corner fasteners.</summary>
+/// <summary>A console card.</summary>
 public sealed class WGInstrumentPanel : PanelContainer
 {
     /// <summary>StarHorizon: drawn as a plain card, without fasteners.</summary>
@@ -328,54 +326,22 @@ public sealed class WGInstrumentPanel : PanelContainer
     {
         PanelOverride = new WGConsoleFrameStyleBox(padding, housing: true);
     }
-
-    protected override void Draw(DrawingHandleScreen handle)
-    {
-        base.Draw(handle);
-        if (Flat || WGInstrumentTheme.Flat || WGInstrumentTheme.Digital)
-            return;
-        var size = PixelSize;
-        var inset = 5 * UIScale;
-        var metal = WGInstrumentTheme.Skin.EdgeLight;
-        var radius = 2.5f * UIScale;
-        WGConsoleMetal.Screw(handle, new Vector2(inset, inset), radius, metal);
-        WGConsoleMetal.Screw(handle, new Vector2(size.X - inset, inset), radius, metal);
-        WGConsoleMetal.Screw(handle, new Vector2(inset, size.Y - inset), radius, metal);
-        WGConsoleMetal.Screw(handle, new Vector2(size.X - inset, size.Y - inset), radius, metal);
-    }
 }
 
-/// <summary>Frames a live radar with a recessed metal display bezel.</summary>
+/// <summary>The frame round a live radar.</summary>
 public sealed class WGScreenBezel : PanelContainer
 {
     public WGScreenBezel()
     {
-        PanelOverride = new WGConsoleFrameStyleBox(22, housing: true, bezel: true);
+        PanelOverride = new WGConsoleFrameStyleBox(4, bezel: true);
     }
 }
 
-/// <summary>Adds a smooth glass sheen and edge ticks without intercepting radar input.</summary>
+/// <summary>StarHorizon: an empty layer; the consoles have no glass.</summary>
 public sealed class WGCrtGlass : Control
 {
     public WGCrtGlass()
     {
         MouseFilter = MouseFilterMode.Ignore;
-    }
-
-    protected override void Draw(DrawingHandleScreen handle)
-    {
-        var size = PixelSize;
-        WGInstrumentGlass.Window(handle, new UIBox2(Vector2.Zero, size), UIScale);
-        if (WGInstrumentTheme.Digital)
-        {
-            var skin = WGInstrumentTheme.Skin;
-            handle.DrawRect(new UIBox2(Vector2.Zero, size), skin.Accent.WithAlpha(0.004f));
-            handle.DrawRect(new UIBox2(Vector2.Zero, size), skin.EdgeLight, false);
-            return;
-        }
-        handle.DrawRect(new UIBox2(Vector2.Zero, size), WGInstrumentTheme.Accent.WithAlpha(0.004f));
-        for (var x = 12; x < size.X - 12; x += 20)
-            handle.DrawLine(new Vector2(x, 0), new Vector2(x, 4), WGInstrumentTheme.Accent.WithAlpha(0.4f));
-        handle.DrawRect(new UIBox2(Vector2.Zero, size), WGInstrumentTheme.Accent.WithAlpha(0.3f), false);
     }
 }

@@ -6,7 +6,7 @@
 
 | Раздел | Всего | ✅ | ❌ | ⬜ |
 |---|---|---|---|---|
-| NpcCrew (ИИ) | 163 | 163 | 0 | 0 |
+| NpcCrew (ИИ) | 167 | 167 | 0 | 0 |
 | NpcVehicleCrew (ИИ) | 10 | 10 | 0 | 0 |
 | NpcIntents (ИИ) | 9 | 9 | 0 | 0 |
 | NpcNav (ИИ) | 1 | 1 | 0 | 0 |
@@ -84,6 +84,7 @@
 | ✅ | WGCrewTest.LootCompletesWhenTheRaidCannotGoOn | 51 |  |
 | ✅ | WGCrewTest.LootIsStowedClearOfTheAirlock | 53 |  |
 | ✅ | WGCrewTest.EveryFreeHandLootsAtOnce | 196 |  |
+| ✅ | WGCrewTest.EngineerFuelsUraniumGenerators (4 случая) | — | проходил в копии дерева, 4/4 |
 | ✅ | WGCrewTest.AttackOnOneCrewmanIsAnsweredByTheCrewsFighters | 46 |  |
 | ✅ | WGCrewTest.WarnedStrangerWhoStaysIsTakenOn | 45 |  |
 | ✅ | WGCrewTest.DeadBoarderNoLongerCountsAboardThePrey | 45 |  |

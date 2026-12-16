@@ -1,8 +1,7 @@
 using System.Numerics;
+using Content.Client._Horizon.Shuttles.UI;
 using Content.Client._WG.CombatConsole;
-using Content.Client.Resources;
 using Robust.Client.Graphics;
-using Robust.Client.ResourceManagement;
 using Robust.Client.UserInterface;
 
 namespace Content.Client._WG.Drydock;
@@ -11,7 +10,7 @@ namespace Content.Client._WG.Drydock;
 public readonly record struct WGDrydockReadoutRow(string Name, string Amount, Color? Tint = null);
 
 /// <summary>
-/// A recessed glass readout: a large figure over its caption, in a line a caption beside a figure, or a caption over a
+/// A flat readout card: a large figure over its caption, in a line a caption beside a figure, or a caption over a
 /// list of rows.
 /// </summary>
 public sealed class WGDrydockReadout : Control
@@ -54,8 +53,7 @@ public sealed class WGDrydockReadout : Control
         SetHeight = counter ? 58 : LineHeight;
         MinWidth = 64;
         MouseFilter = MouseFilterMode.Ignore;
-        var bold = IoCManager.Resolve<IResourceCache>().GetResource<FontResource>("/Fonts/RobotoMono/RobotoMono-Bold.ttf");
-        _digits = new VectorFont(bold, counter ? 24 : 14);
+        _digits = HzFlat.Font(counter ? 20 : 12, true);
     }
 
     protected override void Draw(DrawingHandleScreen handle)
@@ -64,16 +62,13 @@ public sealed class WGDrydockReadout : Control
         var skin = WGInstrumentTheme.Skin;
         if (_fontSkin != skin.Id)
         {
-            _small = IoCManager.Resolve<IResourceCache>().GetFont(skin.MenuFonts, 9);
-            _row = IoCManager.Resolve<IResourceCache>().GetFont(skin.MenuFonts, 11);
+            _small = HzFlat.Font(9);
+            _row = HzFlat.Font(10);
             _fontSkin = skin.Id;
         }
 
         var bounds = PixelSizeBox;
-        if (WGInstrumentTheme.Digital)
-            WGConsoleDigital.Panel(handle, bounds, UIScale, skin.Glass, skin.EdgeSoft, brackets: false, corner: 4);
-        else
-            WGConsoleMetal.Bevel(handle, bounds, UIScale, skin.Ink, skin.EdgeLight, inset: true);
+        HzFlat.Card(handle, bounds);
 
         var color = Lit ? Tint ?? skin.Accent : skin.TextMuted;
         var inset = 5 * UIScale;
@@ -98,9 +93,6 @@ public sealed class WGDrydockReadout : Control
             var figure = new UIBox2(captionWidth, 4 * UIScale, PixelWidth - inset - 2 * UIScale, PixelHeight - 4 * UIScale);
             Right(handle, _digits, Value, figure, color);
         }
-
-        if (!WGInstrumentTheme.Digital)
-            WGInstrumentGlass.Window(handle, bounds, UIScale);
     }
 
     /// <summary>

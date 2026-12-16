@@ -9,14 +9,12 @@ namespace Content.Client._WG.Shuttles.UI;
 
 public sealed partial class ShipScreen
 {
-    /// <summary>Shares of the page width taken by the hull plot, the telemetry bank and the announcement column.</summary>
-    private const float WgPlotShare = 0.43f;
-    private const float WgStatusShare = 0.27f;
-    private const float WgSideShare = 0.3f;
+    /// <summary>StarHorizon: the width of the card column beside the hull plot.</summary>
+    private const float WgColumnWidth = 360;
 
     private ShipStatusSummary? _wgHull;
     private int? _wgTileCount;
-    /// <summary>Gives the hull plot the widest column, with telemetry beside it and the announcements and overlay toggles stacked at the right.</summary>
+    /// <summary>StarHorizon: lays the page out like the map page: the hull plot, and beside it one column of cards.</summary>
     public void WgRefitInstruments()
     {
         var mapControls = ShipView.WgDetachInstrumentToolbar();
@@ -42,7 +40,6 @@ public sealed partial class ShipScreen
         var plot = Column(Scope("wg-console-hull-scope", ShipView, new Vector2(208, 150)), mapControls, NoDataLabel);
         plot.Name = "WgHullPlot";
         plot.HorizontalExpand = plot.VerticalExpand = true;
-        plot.SizeFlagsStretchRatio = WgPlotShare;
         NoDataLabel.HorizontalAlignment = HAlignment.Center;
         NoDataLabel.VerticalExpand = false;
         var telemetry = ShipNameLabel.Parent!;
@@ -53,7 +50,7 @@ public sealed partial class ShipScreen
                 value.ClipText = true;
         }
         telemetry.Visible = false;
-        var gauges = new GridContainer { Columns = 2, HorizontalExpand = true, VerticalExpand = true };
+        var gauges = new GridContainer { Columns = 3, HorizontalExpand = true };
         foreach (var gauge in new[]
         {
             new WGGlassGauge("wg-gauge-hull", () => WGGaugeReading.Number(_wgHull?.WorstIntegrity * 100, 0, 100,
@@ -67,23 +64,22 @@ public sealed partial class ShipScreen
         })
         {
             gauge.SetHeight = float.NaN;
-            gauge.MinHeight = 110;
-            gauge.VerticalExpand = true;
+            gauge.MinHeight = 44;
             gauges.AddChild(gauge);
         }
         var hull = Column(new WGGlassReadout(ShipNameLabel), TruncatedLabel, gauges, telemetry);
-        hull.VerticalExpand = true;
-        var status = Panel("wg-console-hull-status", hull, true);
+        var status = Panel("wg-console-hull-status", hull, false, 8, 4);
         status.Name = "WgHullStatus";
-        status.SizeFlagsStretchRatio = WgStatusShare;
         AlarmPanel.WgRefitInstruments();
-        var announcements = Panel("wg-console-hull-announcements", AlarmPanel, true, 8, 4);
+        var announcements = Panel("wg-console-hull-announcements", AlarmPanel, false, 8, 4);
         announcements.Name = "WgHullAnnouncements";
-        var side = Column(announcements, overlays);
-        side.Name = "WgHullSide";
-        side.HorizontalExpand = side.VerticalExpand = true;
-        side.SizeFlagsStretchRatio = WgSideShare;
-        var workspace = Row(plot, status, side);
+        var cards = Column(status, announcements, overlays);
+        cards.Name = "WgHullSide";
+        cards.HorizontalExpand = true;
+        var side = Scroll(cards);
+        side.HorizontalExpand = false;
+        side.SetWidth = WgColumnWidth;
+        var workspace = Row(plot, side);
         workspace.VerticalExpand = true;
         workspace.SeparationOverride = 8;
         RemoveAllChildren();

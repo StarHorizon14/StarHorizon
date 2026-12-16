@@ -77,7 +77,7 @@ public sealed partial class WGCockpitFuelLamp : Control
         var lit = IsLit(reading, _timing.RealTime);
         var lens = Lens(skin, reading);
         var inner = WGConsoleAnnunciator.Face(handle, PixelSizeBox, UIScale, lens, lit);
-        var color = lit ? WGInstrumentTheme.Digital ? lens : skin.Ink : skin.TextMuted;
+        var color = lit ? skin.Ink : skin.TextMuted;
         var legend = new UIBox2(inner.TopLeft + new Vector2(3 * UIScale),
             inner.BottomRight - new Vector2(3 * UIScale));
         var split = legend.Top + legend.Height * 0.44f;

@@ -93,6 +93,9 @@ public sealed partial class HailWindow : FancyWindow
             Apply(null);
         };
 
+        // StarHorizon: the console look; the offer key gets its caption later, so it is switched by hand.
+        Content.Client._Horizon.Shuttles.UI.HorizonConsoleStyle.Dress(this);
+        Content.Client._WG.CombatConsole.WGInstrumentTheme.Switch(OfferButton);
         Apply(null);
     }
 

@@ -1,4 +1,5 @@
 using System.Numerics;
+using Content.Client._Horizon.Shuttles.UI;
 using Content.Client._WG.CombatConsole;
 using Robust.Client.Graphics;
 using Robust.Client.ResourceManagement;
@@ -73,19 +74,15 @@ public sealed class WGCockpitCoordinates : Control
     {
         base.Draw(handle);
         var skin = WGInstrumentTheme.Skin;
-        var digital = WGInstrumentTheme.Digital;
         var bounds = PixelSizeBox;
-        if (digital)
-            WGConsoleDigital.Panel(handle, bounds, UIScale, skin.Glass, skin.EdgeSoft);
-        else
-            handle.DrawRect(bounds, skin.Glass);
+        HzFlat.Card(handle, bounds);
 
         var inset = 4 * UIScale;
         var width = MathF.Max(0, PixelWidth - 2 * inset);
         var y = WGGaugeScale.StripOffset(PixelHeight, 44 * UIScale);
         WGInstrumentText.DrawFitted(handle, _small, _caption,
             UIBox2.FromDimensions(new Vector2(inset, y + 2 * UIScale), new Vector2(width, 12 * UIScale)),
-            UIScale, digital ? skin.TextMuted : skin.Text);
+            UIScale, skin.TextMuted);
 
         var top = y + 15 * UIScale;
         var height = 27 * UIScale;
@@ -107,7 +104,5 @@ public sealed class WGCockpitCoordinates : Control
             handle.DrawLine(new Vector2(PixelWidth / 2f, top + 3 * UIScale),
                 new Vector2(PixelWidth / 2f, top + height - 3 * UIScale), skin.EdgeSoft);
         }
-        if (!digital)
-            WGInstrumentGlass.Window(handle, bounds, UIScale);
     }
 }

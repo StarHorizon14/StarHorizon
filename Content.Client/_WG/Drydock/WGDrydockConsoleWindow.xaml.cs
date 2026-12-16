@@ -175,6 +175,7 @@ public sealed partial class WGDrydockConsoleWindow : FancyWindow
         Body.AddChild(_moduleDrawer);
         Install(this);
         WindowTitle.FontColorOverride = Accent;
+        Content.Client._Horizon.Shuttles.UI.HorizonConsoleStyle.Dress(this); // StarHorizon
     }
 
     /// <summary>

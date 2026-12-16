@@ -36,23 +36,6 @@ public sealed class WGConsoleStyleBox : StyleBox
         var skin = WGInstrumentTheme.Skin;
         var pressed = _disabledSwitch?.Pressed ?? _pressed;
         var accent = _danger ? skin.Danger : skin.Accent;
-        if (WGInstrumentTheme.Digital)
-        {
-            var fill = _disabled ? skin.ButtonDisabled : pressed ? skin.ButtonPressed :
-                _hover ? skin.ButtonHovered : skin.ButtonDefault;
-            // A key shows its state with fill and one outline: quiet at rest, lit on hover, accent when on.
-            var edge = _disabled ? skin.EdgeSoft : pressed || _danger ? accent : _hover ? skin.EdgeLight : skin.EdgeSoft;
-            WGConsoleDigital.Panel(handle, box, uiScale, fill, edge, brackets: false, corner: 4);
-            if (_toggle)
-            {
-                var center = new Vector2(box.Left + 17 * uiScale, box.Top + box.Height / 2);
-                handle.DrawCircle(center, 5 * uiScale, pressed ? accent : skin.EdgeLight, false);
-                if (pressed)
-                    handle.DrawCircle(center, 2 * uiScale, accent);
-            }
-            return;
-        }
-
         if (box.Width < 6 * uiScale || box.Height < 6 * uiScale)
             return;
         var metal = _disabled ? skin.EdgeSoft : _hover ? skin.TextMuted : skin.EdgeLight;
@@ -123,16 +106,6 @@ public sealed class WGKnobStyleBox : StyleBox
     {
         var side = Math.Min(box.Width, box.Height);
         var origin = box.TopLeft + (box.Size - new Vector2(side)) / 2;
-        if (WGInstrumentTheme.Digital)
-        {
-            var center = origin + new Vector2(side / 2);
-            var skin = WGInstrumentTheme.Skin;
-            handle.DrawRect(UIBox2.FromDimensions(center - new Vector2(3, side / (2 * uiScale)) * uiScale,
-                new Vector2(6 * uiScale, side)), skin.Accent.WithAlpha(0.15f));
-            handle.DrawLine(center - new Vector2(0, side / 2), center + new Vector2(0, side / 2), skin.Accent);
-            handle.DrawCircle(center, 3 * uiScale, skin.Accent);
-            return;
-        }
         if (side < 4 * uiScale)
             return;
         var palette = WGInstrumentTheme.Skin;

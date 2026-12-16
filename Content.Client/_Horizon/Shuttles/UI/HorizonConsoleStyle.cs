@@ -22,16 +22,24 @@ public static class HorizonConsoleStyle
     public static Color TextColor => WolfgateSkins.Retro.Text;
     private static Color MutedColor => WolfgateSkins.Retro.TextMuted;
 
+    /// <summary>Gives a whole console window the look: flat cards, iron keys and a graphite frame.</summary>
+    public static void Dress(Control window)
+    {
+        Flatten(window);
+        Keys(window);
+        Frame(window);
+    }
+
     /// <summary>Paints a window's own frame and title bar to match its cards.</summary>
-    public static void Frame(FancyWindow window)
+    public static void Frame(Control window)
     {
         foreach (var control in WindowParts(window))
         {
             if (control is not PanelContainer panel)
                 continue;
-            if (panel.HasStyleClass("AngleRect"))
+            if (panel.HasStyleClass("AngleRect") || panel.HasStyleClass("windowPanel"))
                 panel.PanelOverride = new StyleBoxFlat { BackgroundColor = PageFill, BorderColor = CardEdge, BorderThickness = new Thickness(1) };
-            else if (panel.HasStyleClass("WindowHeadingBackground"))
+            else if (panel.HasStyleClass("WindowHeadingBackground") || panel.HasStyleClass("windowHeader"))
                 panel.PanelOverride = new StyleBoxFlat { BackgroundColor = CardFill };
             else if (panel.HasStyleClass("LowDivider"))
                 panel.PanelOverride = new StyleBoxFlat { BackgroundColor = CardEdge, ContentMarginTopOverride = 1 };
@@ -55,6 +63,14 @@ public static class HorizonConsoleStyle
         var box = new StyleBoxFlat { BackgroundColor = CardFill, BorderColor = CardEdge, BorderThickness = new Thickness(1) };
         box.SetContentMarginOverride(StyleBox.Margin.Horizontal, horizontal);
         box.SetContentMarginOverride(StyleBox.Margin.Vertical, vertical);
+        return box;
+    }
+
+    /// <summary>A sunken face for text fields, logs and bars.</summary>
+    private static StyleBoxFlat InputBox(int padding = 5)
+    {
+        var box = new StyleBoxFlat { BackgroundColor = PageFill, BorderColor = CardEdge, BorderThickness = new Thickness(1) };
+        box.SetContentMarginOverride(StyleBox.Margin.All, padding);
         return box;
     }
 
@@ -120,6 +136,19 @@ public static class HorizonConsoleStyle
                 return;
             case Slider slider:
                 WGInstrumentTheme.StyleSlider(slider);
+                return;
+            case OptionButton option:
+                option.StyleBoxOverride = new WGConsoleStyleBox("button_up", false, false, compact: true);
+                return;
+            case LineEdit input:
+                input.StyleBoxOverride = InputBox();
+                return;
+            case OutputPanel output:
+                output.StyleBoxOverride = InputBox();
+                break;
+            case ProgressBar progress:
+                progress.BackgroundStyleBoxOverride = InputBox(1);
+                progress.ForegroundStyleBoxOverride = new StyleBoxFlat { BackgroundColor = WolfgateSkins.Retro.Accent };
                 return;
         }
 
