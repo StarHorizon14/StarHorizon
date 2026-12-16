@@ -27,6 +27,7 @@ public sealed partial class ShipAccessKeypadWindow : DefaultWindow
         Keys.AddChild(Key("0", Digit(0)));
         Keys.AddChild(Key(Loc.GetString("ship-access-keypad-enter"), Submit));
         UpdateLabel();
+        Content.Client._Horizon.Shuttles.UI.HorizonConsoleStyle.Dress(this); // StarHorizon
     }
 
     private static Button Key(string text, Action pressed)

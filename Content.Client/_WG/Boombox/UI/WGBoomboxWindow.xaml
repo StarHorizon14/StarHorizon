@@ -10,15 +10,6 @@
             <gfx:StyleBoxFlat BackgroundColor="#26252b" BorderColor="#9a9aa3" BorderThickness="3" />
         </PanelContainer.PanelOverride>
         <BoxContainer Orientation="Vertical" Margin="10">
-            <!-- Handle and brand plate -->
-            <PanelContainer HorizontalAlignment="Center" MinWidth="240">
-                <PanelContainer.PanelOverride>
-                    <gfx:StyleBoxFlat BackgroundColor="#3a3940" BorderColor="#c8c8d0" BorderThickness="1" />
-                </PanelContainer.PanelOverride>
-                <Label Name="BrandLabel" Text="{Loc 'wg-boombox-brand'}" Align="Center" Margin="8 2"
-                       FontColorOverride="#e8c25a" />
-            </PanelContainer>
-
             <!-- Deck: speaker, display and keys, speaker -->
             <BoxContainer Orientation="Horizontal" Margin="0 8" SeparationOverride="10">
                 <ui:WGBoomboxSpeaker Name="LeftSpeaker" VerticalAlignment="Center" />

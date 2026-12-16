@@ -1,6 +1,7 @@
 using System.Globalization;
 using System.Linq;
 using System.Numerics;
+using Content.Client._Horizon.Shuttles.UI;
 using Content.Client.UserInterface.Controls;
 using Content.Shared._WG.NpcCrew;
 using Content.Shared._WG.ShipCommand;
@@ -32,6 +33,8 @@ public sealed class WGShipConsoleWindow : FancyWindow
 
     private readonly Label _header;
     private readonly TabContainer _tabs;
+    private readonly BoxContainer _tabKeys;
+    private readonly ButtonGroup _tabGroup = new();
     private readonly BoxContainer _zones;
     private readonly BoxContainer _people;
     private readonly BoxContainer _prices;
@@ -79,7 +82,10 @@ public sealed class WGShipConsoleWindow : FancyWindow
         top.AddChild(Btn("wg-ship-console-refresh", () => Send(new WGShipConsoleRefreshMessage())));
         root.AddChild(top);
 
-        _tabs = new TabContainer { VerticalExpand = true };
+        // StarHorizon: the tabs are picked with a row of iron keys, like the helm's pages.
+        _tabKeys = new BoxContainer { SeparationOverride = 4, Margin = new Thickness(0, 0, 0, 6) };
+        root.AddChild(_tabKeys);
+        _tabs = new TabContainer { VerticalExpand = true, TabsVisible = false };
         root.AddChild(_tabs);
 
         _zones = Page("wg-ship-console-tab-zones", null);
@@ -141,6 +147,8 @@ public sealed class WGShipConsoleWindow : FancyWindow
         _logPage = _tabs.GetChild(_tabs.ChildCount - 1);
 
         UpdateRuleForm();
+        HorizonConsoleStyle.Dress(this); // StarHorizon
+        _tabs.PanelStyleBoxOverride = HorizonConsoleStyle.CardBox();
     }
 
     #region Building blocks
@@ -163,6 +171,18 @@ public sealed class WGShipConsoleWindow : FancyWindow
         scroll.AddChild(inner);
         _tabs.AddChild(scroll);
         TabContainer.SetTabTitle(scroll, Loc.GetString(title));
+
+        var index = _tabs.ChildCount - 1;
+        var key = new Button
+        {
+            Text = Loc.GetString(title),
+            ToggleMode = true,
+            Group = _tabGroup,
+            Pressed = index == 0,
+            HorizontalExpand = true,
+        };
+        key.OnPressed += _ => _tabs.CurrentTab = index;
+        _tabKeys.AddChild(key);
         return body;
     }
 
@@ -213,6 +233,7 @@ public sealed class WGShipConsoleWindow : FancyWindow
         {
             var button = new Button
             {
+                StyleClasses = { "WgNoRocker" },
                 Text = label(value),
                 ToggleMode = true,
                 Pressed = EqualityComparer<T>.Default.Equals(value, current),
@@ -251,13 +272,13 @@ public sealed class WGShipConsoleWindow : FancyWindow
         if (!state.Commanded)
         {
             _header.Text = Loc.GetString("wg-ship-console-not-commanded");
-            _tabs.Visible = false;
+            _tabs.Visible = _tabKeys.Visible = false;
             return;
         }
 
         _header.Text = Loc.GetString("wg-ship-console-header", ("ship", state.Ship), ("standing", Standing(state.Authority)),
             ("mode", Loc.GetString(state.CanConfigure ? "wg-ship-console-mode-configure" : "wg-ship-console-mode-view")));
-        _tabs.Visible = state.CanView;
+        _tabs.Visible = _tabKeys.Visible = state.CanView;
         if (!state.CanView)
         {
             _header.Text = Loc.GetString("wg-ship-console-not-cleared-header", ("ship", state.Ship));
@@ -265,6 +286,7 @@ public sealed class WGShipConsoleWindow : FancyWindow
         }
 
         TabContainer.SetTabVisible(_logPage, state.CanSeeLog);
+        _tabKeys.GetChild(_logPage.GetPositionInParent()).Visible = state.CanSeeLog;
         RebuildZones(state);
         RebuildPeople(state);
         RebuildPrices(state);

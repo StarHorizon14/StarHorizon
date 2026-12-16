@@ -12,7 +12,6 @@ wg-boombox-examine-playing = Играет [color=violet]{$title}[/color].
 wg-boombox-examine-fetching = Загружает трек.
 
 wg-boombox-window-title = Магнитофон
-wg-boombox-brand = WOLFBLASTER 3000
 wg-boombox-idle = НЕТ КАССЕТЫ
 wg-boombox-loading = ЗАГРУЗКА...
 wg-boombox-reading-playlist = ЧИТАЮ ПЛЕЙЛИСТ...

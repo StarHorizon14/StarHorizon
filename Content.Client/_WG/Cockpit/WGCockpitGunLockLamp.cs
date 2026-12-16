@@ -72,7 +72,7 @@ public sealed partial class WGCockpitGunLockLamp : Control
         // A lock is a fault and shows red; a vent or a heat hold clears itself and shows amber.
         var lamp = _shown.Seconds > 0 ? skin.Danger : skin.Caution;
         var inner = WGConsoleAnnunciator.Face(handle, PixelSizeBox, UIScale, lamp, lit);
-        var color = lit ? WGInstrumentTheme.Digital ? lamp : skin.Ink : skin.Text;
+        var color = lit ? skin.Ink : skin.Text;
         var scale = WGInstrumentText.FitScale(handle, _font, _caption, UIScale, inner.Width - 8 * UIScale, inner.Height - 4 * UIScale);
         if (scale == 0)
             return;

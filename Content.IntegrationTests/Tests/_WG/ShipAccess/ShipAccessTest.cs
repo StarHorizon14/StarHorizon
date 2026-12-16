@@ -839,7 +839,10 @@ public sealed class ShipAccessTest
                         Find<WGWrappedLabel>(access, "CodeAlertLabel").Text = Loc.GetString("ship-access-code-alert", ("misses", 3), ("locked", 1));
                         helm.SetSize = size;
                         foreach (var control in Tree(helm))
+                        {
                             control.InvalidateMeasure();
+                            control.InvalidateArrange(); // StarHorizon: the card column keeps its size, so its rows are re-laid only when asked
+                        }
                         helm.Measure(size);
                         helm.Arrange(UIBox2.FromDimensions(Vector2.Zero, size));
                         foreach (var name in state)

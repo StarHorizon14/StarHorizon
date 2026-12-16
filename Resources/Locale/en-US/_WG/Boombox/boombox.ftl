@@ -15,7 +15,6 @@ wg-boombox-examine-playing = It's playing [color=violet]{$title}[/color].
 wg-boombox-examine-fetching = It's loading a track.
 
 wg-boombox-window-title = Boombox
-wg-boombox-brand = WOLFBLASTER 3000
 wg-boombox-idle = NO TAPE
 wg-boombox-loading = LOADING...
 wg-boombox-reading-playlist = READING PLAYLIST...

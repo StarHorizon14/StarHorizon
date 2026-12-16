@@ -9,7 +9,7 @@ namespace Content.Client._WG.CombatConsole;
 public sealed class WGShipAccessLayout : Control
 {
     /// <summary>The page lays out in columns from this size; below it the details scroll.</summary>
-    public const float WideMinWidth = 900;
+    public const float WideMinWidth = float.PositiveInfinity; // StarHorizon: one column beside the diagram, as on the map page
     public const float WideMinHeight = 400;
     private const float Gap = 8;
     private const float ControlColumnWidth = 248;
@@ -111,7 +111,7 @@ public sealed class WGShipAccessLayout : Control
         }
         if (size.X >= 680)
         {
-            var plotWidth = Math.Max(0, size.X - Gap) * 0.52f;
+            var plotWidth = Math.Max(0, size.X - Gap - 360); // StarHorizon: a fixed card column
             Place(_plot, UIBox2.FromDimensions(Vector2.Zero, new Vector2(plotWidth, size.Y)));
             Place(_details, UIBox2.FromDimensions(new Vector2(plotWidth + Gap, 0), new Vector2(Math.Max(0, size.X - plotWidth - Gap), size.Y)));
             return;

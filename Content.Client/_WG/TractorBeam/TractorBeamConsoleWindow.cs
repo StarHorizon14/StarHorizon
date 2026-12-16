@@ -165,6 +165,7 @@ public sealed class TractorBeamConsoleWindow : DefaultWindow
             if (_selectedEmitter is { } emitter)
                 OnAutoCatch?.Invoke(emitter, args.Pressed);
         };
+        Content.Client._Horizon.Shuttles.UI.HorizonConsoleStyle.Dress(this); // StarHorizon
         RefreshDetails();
     }
 

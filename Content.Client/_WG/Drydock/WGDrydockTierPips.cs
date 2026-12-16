@@ -65,7 +65,7 @@ public sealed class WGDrydockTierPips : Control
             var lit = Lit && i < Tier;
             var color = i == count - 1 ? skin.Good : skin.Accent;
             var inner = WGConsoleAnnunciator.Face(handle, box, UIScale, color, lit);
-            var text = lit ? WGInstrumentTheme.Digital ? color : skin.Ink : skin.TextMuted;
+            var text = lit ? skin.Ink : skin.TextMuted;
             var numeral = i == 0 && Label != null ? Label : Numerals[i + 1];
             var scale = WGInstrumentText.FitScale(handle, _font!, numeral, UIScale, inner.Width - 2 * UIScale, inner.Height);
             if (scale == 0)
