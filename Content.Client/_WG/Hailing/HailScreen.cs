@@ -16,10 +16,11 @@ public sealed class HailScreen : Control
     /// <summary>Big enough that the screen only has room for the head and chest.</summary>
     private const float SpriteScale = 8f;
 
-    private static readonly Color BackColor = Color.FromHex("#06140f");
-    private static readonly Color BorderColor = Color.FromHex("#1f5c3a");
-    private static readonly Color TextColor = Color.FromHex("#00ff2a");
-    private static readonly Color FeedTint = Color.FromHex("#d8ffe6");
+    // StarHorizon: the console's graphite instead of a green tube.
+    private static readonly Color BackColor = Content.Client._WG.Stylesheets.WolfgateSkins.Retro.GlassRaised;
+    private static readonly Color BorderColor = Content.Client._WG.Stylesheets.WolfgateSkins.Retro.Edge;
+    private static readonly Color TextColor = Content.Client._WG.Stylesheets.WolfgateSkins.Retro.Text;
+    private static readonly Color FeedTint = Color.White;
 
     private readonly SpriteView _view;
     private readonly Noise _noise;

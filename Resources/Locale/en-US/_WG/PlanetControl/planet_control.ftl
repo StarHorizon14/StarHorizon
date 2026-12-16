@@ -18,7 +18,7 @@ wg-planet-control-gravity-off = Off
 wg-planet-control-status = Light {$light}, weather: {$weather}, gravity: {$gravity}
 
 cmd-wg_planetcontrol-desc = Changes a planet's weather, light, air temperature and gravity.
-cmd-wg_planetcontrol-help = Usage: wg_planetcontrol list | weather <map> <id|clear> [seconds] | light <map> <#rrggbb> | temperature <map> <kelvin> | gravity <map> <on|off>
+cmd-wg_planetcontrol-help = Usage: wg_planetcontrol list | weather <map> <id|clear> [seconds] | light <map> <#rrggbb> | time <map> <dawn|noon|dusk|midnight|0..1> | temperature <map> <kelvin> | gravity <map> <on|off>
 cmd-wg_planetcontrol-hint-map = <map id>
 cmd-wg_planetcontrol-no-planet = That is not a map with a biome. "wg_planetcontrol list" shows the planets.
 cmd-wg_planetcontrol-none = No planets.
@@ -26,6 +26,8 @@ cmd-wg_planetcontrol-light = Light set to {$color}.
 cmd-wg_planetcontrol-weather = Weather {$id} for {$seconds} s.
 cmd-wg_planetcontrol-weather-clear = Weather cleared.
 cmd-wg_planetcontrol-weather-unknown = No weather "{$id}".
+cmd-wg_planetcontrol-time = Time of day set.
+cmd-wg_planetcontrol-no-cycle = This planet has no day cycle.
 cmd-wg_planetcontrol-no-air = This map has no air of its own, so there is no temperature to set.
 cmd-wg_planetcontrol-temperature = Air temperature set to {$kelvin} K.
 cmd-wg_planetcontrol-gravity-on = Gravity on.

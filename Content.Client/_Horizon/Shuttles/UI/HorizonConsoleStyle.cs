@@ -37,12 +37,24 @@ public static class HorizonConsoleStyle
         {
             if (control is not PanelContainer panel)
                 continue;
+            StyleBoxFlat box;
             if (panel.HasStyleClass("AngleRect") || panel.HasStyleClass("windowPanel"))
-                panel.PanelOverride = new StyleBoxFlat { BackgroundColor = PageFill, BorderColor = CardEdge, BorderThickness = new Thickness(1) };
+            {
+                // The window's own background is the page; the same class further in boxes a list.
+                box = panel.Parent == window
+                    ? new StyleBoxFlat { BackgroundColor = PageFill, BorderColor = CardEdge, BorderThickness = new Thickness(1) }
+                    : CardBox(4, 4);
+            }
             else if (panel.HasStyleClass("WindowHeadingBackground") || panel.HasStyleClass("windowHeader"))
-                panel.PanelOverride = new StyleBoxFlat { BackgroundColor = CardFill };
+                box = new StyleBoxFlat { BackgroundColor = CardFill };
             else if (panel.HasStyleClass("LowDivider"))
-                panel.PanelOverride = new StyleBoxFlat { BackgroundColor = CardEdge, ContentMarginTopOverride = 1 };
+                box = new StyleBoxFlat { BackgroundColor = CardEdge, ContentMarginTopOverride = 1 };
+            else
+                continue;
+
+            panel.PanelOverride = box;
+            // The stock style tints these panels nearly black, which would darken our colours too.
+            panel.ModulateSelfOverride = Color.White;
         }
     }
 
@@ -129,10 +141,19 @@ public static class HorizonConsoleStyle
         switch (root)
         {
             case Button { Text: { Length: > 0 } } button:
+                // A key clips its caption by default, which lets an auto-sized one shrink to nothing.
+                var clip = button.ClipText;
                 WGInstrumentTheme.Switch(button);
+                button.ClipText = clip;
                 return;
             case CheckBox check:
+                var clipCheck = check.ClipText;
                 WGInstrumentTheme.Switch(check);
+                check.ClipText = clipCheck;
+                return;
+            case CollapsibleHeading heading:
+                heading.RemoveStyleClass(ContainerButton.StyleClassButton);
+                heading.StyleBoxOverride = new WGConsoleStyleBox("button_up", false, false, compact: true);
                 return;
             case Slider slider:
                 WGInstrumentTheme.StyleSlider(slider);
@@ -141,7 +162,11 @@ public static class HorizonConsoleStyle
                 option.StyleBoxOverride = new WGConsoleStyleBox("button_up", false, false, compact: true);
                 return;
             case LineEdit input:
-                input.StyleBoxOverride = InputBox();
+                var field = InputBox();
+                // A number box shares a slider's low row: no vertical padding to cut the digits.
+                if (input.Parent is SpinBox)
+                    field.SetContentMarginOverride(StyleBox.Margin.Vertical, 1);
+                input.StyleBoxOverride = field;
                 return;
             case OutputPanel output:
                 output.StyleBoxOverride = InputBox();

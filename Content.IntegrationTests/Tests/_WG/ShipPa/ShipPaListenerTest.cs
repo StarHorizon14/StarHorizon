@@ -187,10 +187,10 @@ public sealed class ShipPaListenerTest
             pa.FrameUpdate(0.3f);
             Assert.That(Voices(em), Is.Empty, "An asset that has not arrived must not create a fallback sound.");
 
-            var earlySubtitle = client.ResolveDependency<IUserInterfaceManager>().PopupRoot.Children.OfType<PanelContainer>()
-                .Where(p => p.Name == "ShipPaSubtitle").SelectMany(p => p.Children).OfType<Label>()
-                .Single(l => l.Text != null && l.Text.Contains("Test announcement"));
-            Assert.That(earlySubtitle.Parent!.Visible, Is.True, "Grid captions must not need audible speakers or completed downloads.");
+            var earlySubtitle = client.ResolveDependency<IUserInterfaceManager>().PopupRoot.Children
+                .OfType<Content.Client._WG.Announcements.WGAnnouncementChip>()
+                .Single(c => c.Name == "ShipPaSubtitle" && c.Caption.Contains("Test announcement"));
+            Assert.That(earlySubtitle.Visible, Is.True, "Grid captions must not need audible speakers or completed downloads.");
             foreach (var speaker in speakers)
                 speaker.Enabled = true;
 
@@ -198,10 +198,10 @@ public sealed class ShipPaListenerTest
             InternetSoundResources.For(resources).Store(id, bytes);
             pa.FrameUpdate(0.3f);
             Assert.That(Voices(em), Has.Count.EqualTo(1));
-            var subtitle = client.ResolveDependency<IUserInterfaceManager>().PopupRoot.Children.OfType<PanelContainer>()
-                .Where(p => p.Name == "ShipPaSubtitle").SelectMany(p => p.Children).OfType<Label>()
-                .Single(l => l.Text != null && l.Text.Contains("Test announcement"));
-            Assert.That(subtitle.Parent!.Visible, Is.True);
+            var subtitle = client.ResolveDependency<IUserInterfaceManager>().PopupRoot.Children
+                .OfType<Content.Client._WG.Announcements.WGAnnouncementChip>()
+                .Single(c => c.Name == "ShipPaSubtitle" && c.Caption.Contains("Test announcement"));
+            Assert.That(subtitle.Visible, Is.True);
         });
 
         // Release deliberately arrives while the old broadcast still exists on both ends.
@@ -297,14 +297,15 @@ public sealed class ShipPaListenerTest
             state.Broadcasts.Add(new ShipPaBroadcast { Id = 9301, Caption = "Urgent warning", Priority = 40, Loop = true });
             state.Broadcasts.Add(new ShipPaBroadcast { Id = 9302, Caption = "Song title", Priority = 10, Loop = true });
             pa.FrameUpdate(0.11f);
-            var label = client.ResolveDependency<IUserInterfaceManager>().PopupRoot.Children.OfType<PanelContainer>()
-                .Single(p => p.Name == "ShipPaSubtitle").Children.OfType<Label>().Single();
-            Assert.That(label.Text, Does.Contain("Urgent warning"));
+            var label = client.ResolveDependency<IUserInterfaceManager>().PopupRoot.Children
+                .OfType<Content.Client._WG.Announcements.WGAnnouncementChip>()
+                .Single(c => c.Name == "ShipPaSubtitle");
+            Assert.That(label.Caption, Does.Contain("Urgent warning"));
             pa.FrameUpdate(0.11f);
-            Assert.That(label.Text, Does.Contain("Urgent warning"), "An unseen song must not displace an urgent caption on the next selection.");
+            Assert.That(label.Caption, Does.Contain("Urgent warning"), "An unseen song must not displace an urgent caption on the next selection.");
             state.Broadcasts.Add(new ShipPaBroadcast { Id = 9303, Caption = "Collision imminent", Priority = 60, Loop = true });
             pa.FrameUpdate(0.11f);
-            Assert.That(label.Text, Does.Contain("Collision imminent"));
+            Assert.That(label.Caption, Does.Contain("Collision imminent"));
 
             var other = client.System<SharedMapSystem>().CreateGridEntity(mapId);
             em.System<SharedTransformSystem>().SetWorldPosition(other.Owner, new Vector2(20, 0));
@@ -313,7 +314,7 @@ public sealed class ShipPaListenerTest
                 { Id = 9304, Caption = "Other ship", Priority = 10, Loop = true });
             eye.Position = new MapCoordinates(new Vector2(20.5f, 0.5f), mapId);
             pa.FrameUpdate(0.11f);
-            Assert.That(label.Text, Does.Contain("Other ship"), "Changing ships must release the previous caption's priority.");
+            Assert.That(label.Caption, Does.Contain("Other ship"), "Changing ships must release the previous caption's priority.");
         });
         await pair.CleanReturnAsync();
     }

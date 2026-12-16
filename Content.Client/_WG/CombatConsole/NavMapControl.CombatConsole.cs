@@ -14,7 +14,7 @@ public partial class NavMapControl
         _zoom.VerticalAlignment = VAlignment.Center;
         _beacons.HorizontalAlignment = HAlignment.Stretch;
         _recenter.HorizontalExpand = false;
-        _recenter.MinWidth = 90;
+        _recenter.MinWidth = 140; // StarHorizon: wide enough for the Russian caption
         RemoveAllChildren();
         return controls;
     }
