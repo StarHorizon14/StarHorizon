@@ -44,6 +44,7 @@
         Blunt: 5
     soundHit:
       collection: MetalThud
+  - type: Climbable # Horizon: closets can be climbed onto
   - type: InteractionOutline
   - type: Physics
   - type: Fixtures
