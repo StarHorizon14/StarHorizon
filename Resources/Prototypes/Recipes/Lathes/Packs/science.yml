@@ -136,4 +136,5 @@
   - GyroscopeMachineCircuitboard
   - MiniGravityGeneratorCircuitboard
   - WGMobileDrydockCraneMachineCircuitboard # WOLFGATE(Drydock): extra cranes for ships sold with a mobile drydock
+  - WGPartsSiloMachineCircuitboard # WOLFGATE(Lathe): the parts silo the cranes draw refit parts from
   - AdvancedRadarConsoleCircuitboard # Horizon

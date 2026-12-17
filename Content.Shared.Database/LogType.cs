@@ -533,4 +533,9 @@ public enum LogType
     /// <summary>A commanded ship's price rules were changed.</summary>
     WGShipServiceRules = 12493,
     // WOLFGATE END
+
+    // WOLFGATE(ShipAdmin) START: Shipmaster actions on ships
+    /// <summary>A staff member used Shipmaster on a ship.</summary>
+    WGShipAdmin = 12494,
+    // WOLFGATE END
 }

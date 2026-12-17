@@ -137,7 +137,16 @@
       - RawMaterial
       - Ingot
   - type: OreSiloClient
-  # WG-PORT(FabricationSilo): a parts and chemical silo link was here; the silos are not ported.
+  # Links a parts silo, whose machine parts stand in for refit materials. The silo then accepts every machine part,
+  # board and salvaged hardware flatpack, so a break stores what it strips.
+  - type: FabricationSiloClient
+    parts:
+      components:
+      - MachinePart
+      - MachineBoard
+      - ComputerBoard
+      tags:
+      - WGSalvagedHardware
   # Medium-voltage draw, for a ship's MV network.
   - type: PowerConsumer
     voltage: Medium

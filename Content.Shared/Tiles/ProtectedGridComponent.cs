@@ -7,7 +7,7 @@ namespace Content.Shared.Tiles;
 /// Prevents floor tile updates when attached to a grid.
 /// </summary>
 [RegisterComponent, NetworkedComponent, AutoGenerateComponentState]
-[Access(typeof(ProtectedGridSystem))]
+[Access(typeof(ProtectedGridSystem), Other = AccessPermissions.ReadWrite)] // WOLFGATE(ShipAdmin): Shipmaster's blast protection switch writes it
 public sealed partial class ProtectedGridComponent : Component
 {
     /// <summary>
