@@ -1,4 +1,4 @@
-# WolfgateColorPicker and WolfgateColorPopup
+# Color picker and color popup
 wg-color-custom = Custom
 wg-color-red = R
 wg-color-green = G

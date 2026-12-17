@@ -1,7 +1,7 @@
 wg-cockpit-enter = Enter Cockpit
 wg-cockpit-exit = Exit Cockpit
 wg-cockpit-seat-required = Buckle into a seat on this ship while operating its helm.
-wg-cockpit-title = WOLFGATE / COCKPIT
+wg-cockpit-title = COCKPIT
 wg-cockpit-mfd = MFD
 wg-cockpit-comms = COMMUNICATIONS
 wg-cockpit-flight = FLIGHT CONTROL

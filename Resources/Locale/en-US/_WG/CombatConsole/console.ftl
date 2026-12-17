@@ -1,5 +1,5 @@
-wg-console-fire-title = WOLFGATE / FIRE CONTROL
-wg-console-helm-title = WOLFGATE / FLIGHT DECK
+wg-console-fire-title = FIRE CONTROL
+wg-console-helm-title = FLIGHT DECK
 wg-console-fire-scope = TACTICAL PLOT / FIRE DIRECTOR
 wg-console-ballistic = KINETIC
 wg-console-energy = ENERGY

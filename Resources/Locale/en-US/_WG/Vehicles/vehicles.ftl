@@ -16,6 +16,6 @@ ent-WGVehicleTestChassis = test vehicle chassis
 ent-WGVehicleTestPusher = test vehicle pusher
     .desc = The test chassis, strong enough to shove other vehicles.
 
-# StarHorizon: the HUD gauges, from the CombatConsole strings Wolfgate shares with its ship consoles.
+# StarHorizon: the HUD gauges, from the CombatConsole strings shared with the ship consoles.
 wg-vehicle-gauge-value = {$value} {$unit}
 wg-vehicle-gauge-offline = NO SIGNAL

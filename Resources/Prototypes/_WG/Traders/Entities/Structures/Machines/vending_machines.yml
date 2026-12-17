@@ -3,8 +3,8 @@
   # WOLFGATE(Traders): VendingMachineCredit in Wolfgate (Mono CreditReceiver)
   parent: [BaseStructureDisableToolUse, BaseStructureIndestructible, VendingMachine]
   id: WGVendingMachineWolfgate
-  name: Wolfgate Vending Machine
-  description: Stocks everything that carries the Wolfgate name.
+  name: General Goods Vending Machine
+  description: Stocks a little of everything made in the sector.
   components:
   - type: VendingMachine
     pack: WGWolfgateVendInventory

@@ -1,4 +1,4 @@
-# NPC-торговцы Caelestinus Central (Docs/Wolfgate/Traders/plan.md)
+# NPC-торговцы Caelestinus Central
 
 ## Ото Кесслер — снаряжение для ВКД (astro_trader.yml)
 trader-astro-greeting = Снаряжаемся или улетаем?

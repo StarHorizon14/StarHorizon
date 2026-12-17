@@ -1,4 +1,4 @@
-# Wolfgate admin: ask players to be test subjects
+# Admin: ask players to be test subjects
 
 ## testdummies command
 cmd-testdummies-desc = Opens the test dummy window, which asks players whether they will be tested on and lists who said yes. "testdummies list" prints the list.
