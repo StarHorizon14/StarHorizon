@@ -90,7 +90,7 @@ namespace Content.Client.Launcher
 
         private void CopyButtonDisconnectedPressed(BaseButton.ButtonEventArgs args)
         {
-            CopyText(DisconnectReason.Text);
+            CopyText(DisconnectReason.GetFormattedMessage()?.ToString()); // Horizon: plain text, not escaped markup
         }
 
         private void CopyText(string? text)
@@ -193,7 +193,7 @@ namespace Content.Client.Launcher
             Disconnected.Visible = page == LauncherConnecting.Page.Disconnected;
 
             if (page == LauncherConnecting.Page.Disconnected)
-                DisconnectReason.Text = _state.LastDisconnectReason;
+                DisconnectReason.SetMessage(_state.LastDisconnectReason ?? string.Empty); // Horizon: wraps, and the reason is plain text
         }
 
         private void ConnectionStateChanged(ClientConnectionState state)
