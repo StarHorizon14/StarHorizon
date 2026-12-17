@@ -459,10 +459,19 @@ public sealed partial class WolfgateSpawnPanel : BoxContainer
         }
     }
 
+    private void ReleaseSearchFocus()
+    {
+        if (SearchBar.HasKeyboardFocus())
+            SearchBar.ReleaseKeyboardFocus();
+    }
+
     private void OnTilePressed(WolfgateSpawnTile tile)
     {
         if (tile.Entry is not { } entry)
             return;
+
+        // StarHorizon: a search box that keeps keyboard focus swallows the right click that cancels placement.
+        ReleaseSearchFocus();
 
         if (_selectedId == entry.Id)
         {
@@ -484,6 +493,8 @@ public sealed partial class WolfgateSpawnPanel : BoxContainer
     {
         if (_results.Count == 0)
             return;
+
+        ReleaseSearchFocus(); // StarHorizon: see OnTilePressed
 
         var entry = _results[0];
         _selectedId = entry.Id;
