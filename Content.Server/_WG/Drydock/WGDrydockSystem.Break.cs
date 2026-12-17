@@ -688,7 +688,7 @@ public sealed partial class WGDrydockSystem
 
         LiftTiles(job);
         if (!TerminatingOrDeleted(ship))
-            QueueDel(ship); // WG-PORT(Performance): Wolfgate spread a grid's deletion over ticks (WGGridDeleteSystem)
+            EntityManager.System<Content.Server._WG.Performance.WGGridDeleteSystem>().QueueDel(ship);
     }
 
     /// <summary>Lifts a break's finished tiles in one change.</summary>
@@ -763,7 +763,9 @@ public sealed partial class WGDrydockSystem
         _flatpack.SetupSalvagedFlatpack(pack, proto.ID,
             Loc.GetString("drydock-salvaged-flatpack-name", ("name", proto.Name)),
             Loc.GetString("drydock-salvaged-flatpack-description", ("name", proto.Name)));
-        // WG-PORT(FabricationSilo): the flatpack stays where it was dropped; a parts silo would have taken it
+
+        if (crane.Valid)
+            _fabricationSilo.ReturnPart(crane, pack);
     }
 
     /// <summary>
@@ -790,7 +792,8 @@ public sealed partial class WGDrydockSystem
                 if (HasComp<MaterialComponent>(part))
                     continue;
 
-                _container.Remove(part, container, destination: drop); // WG-PORT(FabricationSilo): left where dropped
+                if (_container.Remove(part, container, destination: drop) && crane.Valid)
+                    _fabricationSilo.ReturnPart(crane, part);
             }
         }
     }
