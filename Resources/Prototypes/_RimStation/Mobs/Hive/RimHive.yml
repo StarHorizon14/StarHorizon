@@ -1,0 +1,230 @@
+﻿- type: entity
+  name: мегаскарабей
+  id: MobMegascarab
+  suffix: RimStation
+  parent: SimpleSpaceMobBase
+  description: Большой генно-модифицированный жук. Когда-то они были рабочей кастой искусственной экосистемы инсектоидов, специально выведенной для борьбы с вторжением механоидов. Теперь их обычно видят без более смертоносных инсектоидных собратьев. Тем не менее, размер и твердый панцирь делают их опасными противниками в бою.
+  components:
+  - type: InputMover
+  - type: MobMover
+  - type: HTN
+    rootTask:
+      task: SimpleHostileCompound
+  - type: Damageable
+    damageModifierSet: Skeleton
+  - type: Injurable
+    damageContainer: Biological
+  - type: ExplosionResistance
+    damageCoefficient: 0.4
+  - type: NpcFactionMember
+    factions:
+    - SimpleHostile
+  - type: Sprite
+    drawdepth: Mobs
+    layers:
+    - map: ["enum.DamageStateVisualLayers.Base"]
+      state: alive
+      color: "#966E31"
+      sprite: _RimStation/Mobs/megascarab.rsi
+      scale: 0.33, 0.33
+  - type: Physics
+  - type: MovementSpeedModifier
+    baseWalkSpeed : 2
+    baseSprintSpeed : 4
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.20
+        density: 20
+        mask:
+        - SmallMobMask
+        layer:
+        - SmallMobLayer
+  - type: MobState
+    allowedStates:
+      - Alive
+      - Dead
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      30: Dead
+  - type: Stamina
+    baseCritThreshold: 10
+  - type: MovementAlwaysTouching
+  - type: DamageStateVisuals
+    states:
+      Alive:
+        Base: alive
+      Dead:
+        Base: dead
+  - type: Butcherable
+    spawned:
+    - id: FoodMeatXeno
+      amount: 1
+  - type: Bloodstream
+    bloodReferenceSolution:
+      reagents:
+      - ReagentId: Blood
+        Quantity: 50
+  - type: CombatMode
+  - type: MeleeWeapon
+    soundHit:
+        path: /Audio/Effects/bite.ogg
+    angle: 0
+    animation: WeaponArcBite
+    damage:
+      types:
+        Piercing: 3
+  - type: SolutionManager
+    solutions:
+    - SolutionVenomMegascarab
+  - type: MeleeChemicalInjector
+    solution: melee
+  - type: ReplacementAccent
+    accent: genericAggressive
+  - type: Speech
+    speechVerb: SmallMob
+  - type: NonSpreaderZombie
+
+- type: entity
+  name: мегапаук
+  parent: MobXeno
+  suffix: RimStation
+  id: MobMegaspider
+  description: Мегапаук - агрессивное существо, которое обитает в пещерах. Не являясь на самом деле пауком, мегапаук - генно-модифицированное насекомое размером с медведя, созданное для тяжёлой работы и боя. Толстая хитиновая броня хорошо защищает паука, а длинные потрошащие клинки опасны для его врагов
+  components:
+  - type: Sprite
+    drawdepth: Mobs
+    sprite: _RimStation/Mobs/megaspider.rsi
+    scale: 0.48, 0.48
+    offset: 0,0.4
+    layers:
+    - map: ["enum.DamageStateVisualLayers.Base"]
+      state: running
+      color: "#966E31"
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      150: Dead
+  - type: Stamina
+    baseCritThreshold: 150
+  - type: MeleeWeapon
+    damage:
+      types:
+        Piercing: 10
+  - type: MovementSpeedModifier
+    baseSprintSpeed: 3.4
+  - type: SolutionManager
+    solutions:
+    - SolutionVenomMegaspider
+  - type: MeleeChemicalInjector
+    solution: melee
+  - type: Damageable
+    damageModifierSet: Skeleton
+  - type: Injurable
+    damageContainer: Biological
+  - type: SlowOnDamage
+    speedModifierThresholds:
+      65: 0.7
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.45
+        density: 400
+        mask:
+        - MobMask
+        layer:
+        - MobLayer
+
+- type: entity
+  name: спелопеда
+  parent: MobXeno
+  suffix: RimStation
+  id: MobSpelopede
+  description: Генетически модифицированный инсектоид размером с овцу. Средняя каста в улье. Своими клешнями эти жуки как защищают улей, так и выполняют в нём львиную долю работы. Опасны в ближнем бою, но на открытой местности весьма медлительны.
+  components:
+  - type: Sprite
+    drawdepth: Mobs
+    sprite: _RimStation/Mobs/spelopede.rsi
+    scale: 0.35, 0.35
+    offset: 0,0.5
+    layers:
+    - map: ["enum.DamageStateVisualLayers.Base"]
+      state: running
+      color: "#966E31"
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      80: Dead
+  - type: MovementSpeedModifier
+    baseSprintSpeed: 3.8
+  - type: MeleeWeapon
+    damage:
+      types:
+        Piercing: 7
+  - type: SolutionManager
+    solutions:
+    - SolutionVenomSpelopede
+  - type: MeleeChemicalInjector
+    solution: melee
+  - type: Damageable
+    damageModifierSet: Skeleton
+  - type: Injurable
+    damageContainer: Biological
+  - type: SlowOnDamage
+    speedModifierThresholds:
+      50: 0.7
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.45
+        density: 1350
+        mask:
+        - MobMask
+        layer:
+        - MobLayer
+
+- type: entity
+  parent: [SolutionWeapon, SolutionTiny]
+  id: SolutionVenomMegascarab
+  categories: [ HideSpawnMenu ]
+  suffix: RimStation
+  components:
+  - type: Solution
+    solution:
+      maxVol: 5
+      reagents:
+      - ReagentId: Toxin
+        Quantity: 0.7
+
+- type: entity
+  parent: [SolutionWeapon, SolutionTiny]
+  id: SolutionVenomMegaspider
+  categories: [ HideSpawnMenu ]
+  suffix: RimStation
+  components:
+  - type: Solution
+    solution:
+      maxVol: 5
+      reagents:
+      - ReagentId: Toxin
+        Quantity: 1
+
+- type: entity
+  parent: [SolutionWeapon, SolutionTiny]
+  id: SolutionVenomSpelopede
+  categories: [ HideSpawnMenu ]
+  suffix: RimStation
+  components:
+  - type: Solution
+    solution:
+      maxVol: 5
+      reagents:
+      - ReagentId: Toxin
+        Quantity: 0.9

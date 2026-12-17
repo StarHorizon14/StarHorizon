@@ -1,0 +1,32 @@
+﻿- type: constructionGraph
+  id: BedWood
+  start: start
+  graph:
+    - node: start
+      edges:
+        - to: BedWoodDone
+          completed:
+            - !type:SnapToGrid
+              southRotation: true
+          steps:
+            - material: WoodPlank
+              amount: 10
+              doAfter: 15
+
+    - node: BedWoodDone
+      entity: BedWood
+
+- type: construction
+  name: rim-construction-bedwood-name
+  id: BedWood
+  graph: BedWood
+  startNode: start
+  targetNode: BedWoodDone
+  category: construction-category-furniture
+  description: rim-construction-bedwood-desc
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canRotate: false
+  canBuildInImpassable: false
+  conditions:
+    - !type:TileNotBlocked
