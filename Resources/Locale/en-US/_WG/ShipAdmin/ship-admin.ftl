@@ -1,4 +1,4 @@
-# Shipmaster, the Wolfgate admin ship panel
+# Shipmaster, the admin ship panel
 
 ## Opening it
 wg-ship-admin-button = Shipmaster

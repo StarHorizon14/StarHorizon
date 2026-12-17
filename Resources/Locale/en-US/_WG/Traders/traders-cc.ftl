@@ -1,4 +1,4 @@
-# NPC traders added to Caelestinus Central (Docs/Wolfgate/Traders/plan.md)
+# NPC traders added to Caelestinus Central
 
 ## Otho Kessler - EVA outfitter (astro_trader.yml)
 trader-astro-greeting = Suit up or ship out?
@@ -40,10 +40,10 @@ trader-clothes-response-shop = Backpacks, jumpsuits, shoes - plain, sturdy, and 
 trader-clothes-prompt-who = Who are you?
 trader-clothes-response-who = Wilhelmina Farrow. I've dressed half of Caelestinus Central out of the back of this stall - nothing fancy, just clean uniforms and good boots that won't fall apart on shift one.
 
-## John Wolfgate
-trader-wolfgate-greeting = John Wolfgate. Good to see you.
-trader-wolfgate-farewell = Tell them Wolfgate sent you.
+## John Hale
+trader-wolfgate-greeting = John Hale. Good to see you.
+trader-wolfgate-farewell = Tell them John sent you.
 trader-wolfgate-prompt-shop = What have you got for sale?
 trader-wolfgate-response-shop = Only the good stuff. Have a look.
 trader-wolfgate-prompt-who = Who are you?
-trader-wolfgate-response-who = John Wolfgate. My name's on the gate, the station and half the crates in the hold. Anything built under that name ends up on my shelves before it ends up anywhere else.
+trader-wolfgate-response-who = John Hale. My name's on the sign and half the crates in the hold. Anything built around here ends up on my shelves before it ends up anywhere else.

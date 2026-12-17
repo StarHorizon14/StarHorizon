@@ -1,4 +1,4 @@
-# Wolfgate admin internet sounds
+# Admin internet sounds
 
 ## Radio popup
 wg-internet-sound-popup-title = Admin Radio

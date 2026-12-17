@@ -1,4 +1,4 @@
-# NPC-торговцы (Docs/Wolfgate/Traders/plan.md)
+# NPC-торговцы
 
 ## Разговор
 trader-busy = Минутку, пожалуйста.
