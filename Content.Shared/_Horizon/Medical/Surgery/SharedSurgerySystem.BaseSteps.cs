@@ -262,6 +262,8 @@ public abstract partial class SharedSurgerySystem
             BreakOnMove = true,
             DuplicateCondition = DuplicateConditions.SameTarget,
             ForceNet = true,
+            RequireCanInteract = false,
+            DistanceThreshold = null,
         };
         _doAfter.TryStartDoAfter(doAfter);
     }

@@ -5,10 +5,10 @@
   components:
   - type: BallisticAmmoProvider
     mayTransfer: true
-    proto: CartridgeMagnumAP
+    proto: NFCartridgePistol45Piercing
     whitelist:
       tags:
-        - CartridgeMagnum
+        - NFCartridgePistol45
 
 - type: entity
   id: MagazineMagnumPistol
@@ -20,10 +20,10 @@
       - MagazineMagnumPistol
   - type: BallisticAmmoProvider
     mayTransfer: true
-    proto: CartridgeMagnum
+    proto: NFCartridgePistol45
     whitelist:
       tags:
-        - CartridgeMagnum
+        - NFCartridgePistol45
     capacity: 9
   - type: Item
     size: Small

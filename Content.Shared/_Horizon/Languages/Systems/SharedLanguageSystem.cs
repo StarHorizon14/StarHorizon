@@ -88,6 +88,9 @@ public abstract partial class SharedLanguageSystem : EntitySystem
         if (proto.ID == Universal)
             return true;
 
+        if (proto.ID == "GalacticCommon" && !HasComp<LanguageSpeakerComponent>(uid))
+            return true;
+
         if (!GetLanguagesKnowledged(uid, LanguageKnowledge.Understand, out var langs, out _))
             return false;
 

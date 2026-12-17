@@ -120,6 +120,8 @@
         range: 1, 2
     - !type:NestedSelector
       tableId: RandomInstrumentTable
+    - !type:NestedSelector # Horizon
+      tableId: SalvageWeaponWrapsCommon # Horizon
 
 - type: entityTable
   id: SalvageTreasureUncommon
@@ -194,6 +196,10 @@
     # Horizon start
     - id: ClothingBeltCursedKatanaSheathFilled
       weight: 0.005 # Horizon - 5 in 1000
+    - !type:NestedSelector
+      tableId: SalvageArmorPlatesRare
+    - !type:NestedSelector
+      tableId: SalvageWeaponWrapsRare
     - !type:GroupSelector
       children:
       - id: BackmanShotgunWeaponBlueprint
@@ -236,6 +242,10 @@
     # Horizon start
     - id: ClothingBeltCursedKatanaSheathFilled
       weight: 0.01 # Horizon - 1 in 100
+    - !type:NestedSelector
+      tableId: SalvageArmorPlatesLegendary
+    - !type:NestedSelector
+      tableId: SalvageWeaponWrapsLegendary
     - !type:GroupSelector
       children:
       - id: BackmanShotgunWeaponBlueprint
@@ -316,6 +326,8 @@
         weight: 0.1
     - id: ClothingBeltQuiverCrossbowFilledBolt # Frontier
     - id: NFGlowshroom # Frontier
+    - !type:NestedSelector # Horizon
+      tableId: SalvageArmorPlatesUncommon # Horizon
 
 - type: entityTable
   id: SalvageEquipmentRare
@@ -344,6 +356,8 @@
     - id: CrossbowModernHand # Frontier
     - id: NFWeaponHoloflareGun # Frontier
   # Horizon start
+    - !type:NestedSelector
+      tableId: SalvageArmorPlatesRare
     - !type:GroupSelector
       children:
       - id: BackmanAmmoBlueprint
@@ -388,6 +402,8 @@
       - id: BackmanAmmoAdvBlueprint
       - id: BackmanAmmoBlueprint
   # Horizon start
+    - !type:NestedSelector
+      tableId: SalvageArmorPlatesLegendary
     - !type:GroupSelector
       children:
       - id: BackmanShotgunWeaponBlueprint
