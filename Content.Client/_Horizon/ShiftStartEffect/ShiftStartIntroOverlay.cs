@@ -90,11 +90,12 @@ public sealed class ShiftStartIntroOverlay : Overlay
         _typedChars = 0;
         var alpha = Math.Clamp(t / FadeIn, 0f, 1f) * Math.Clamp((Total - t) / (Total - FadeOutAt), 0f, 1f);
         var h = args.ScreenHandle;
-        // Область рисования оверлея может быть выше окна, тогда нижние элементы уходят за экран,
-        // поэтому высоту ограничиваем реальным размером окна.
+        // ViewportBounds — это размер рендер-таргета вьюпорта, он может быть больше окна
+        // (по ширине и по высоте), тогда центр уезжает вправо, а края обрезаются.
+        // Оверлей экранный, поэтому рисуем строго по реальному размеру окна.
         var size = (Vector2) args.ViewportBounds.Size;
         if (_clyde.MainWindow != null)
-            size.Y = MathF.Min(size.Y, _clyde.MainWindow.Size.Y);
+            size = Vector2.Min(size, (Vector2) _clyde.MainWindow.Size);
         var mid = size.X / 2f;
 
         h.DrawRect(new UIBox2(Vector2.Zero, size), Color.Black.WithAlpha(0.88f * alpha));
