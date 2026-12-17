@@ -1,0 +1,37 @@
+﻿- type: entity
+  parent: BaseItem
+  id: Dirt
+  name: земля
+  description: Самая обыкновеная кучка земли.
+  components:
+  - type: Item
+    size: Small
+  - type: Sprite
+    sprite: Objects/Misc/reagent_fillings.rsi
+    state: powderpile
+    color: "#78512b"
+  - type: Construction
+    graph: RimSoil
+    node: start
+    deconstructionTarget: null
+  - type: Tag
+    tags:
+      - DirtCraft
+
+- type: entity
+  parent: BaseItem
+  id: BigDirt
+  name: большая куча земля
+  description: Самая обыкновеная большая куча земли.
+  components:
+  - type: Item
+    size: Normal
+  - type: Sprite
+    sprite: Objects/Misc/reagent_fillings.rsi
+    scale: 1.4, 1.4
+    state: powderpile
+    color: "#78512b"
+  - type: Construction
+    graph: BigSoil
+    node: start
+    deconstructionTarget: null

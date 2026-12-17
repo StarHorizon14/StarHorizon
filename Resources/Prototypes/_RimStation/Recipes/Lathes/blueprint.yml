@@ -1,0 +1,267 @@
+﻿- type: entity
+  parent: BaseItem
+  id: BaseBlueprintRimWorld
+  suffix: RimStation
+  name: Чертёж
+  description: Чертёж какого-то устройства. Его можно изучить в верстаке.
+  abstract: true
+  components:
+  - type: Sprite
+    sprite: Objects/Tools/blueprint.rsi
+    state: icon
+  - type: Item
+    sprite: Objects/Tools/blueprint.rsi
+    size: Normal
+  - type: Blueprint
+  - type: StaticPrice
+    price: 1000
+  - type: Tag
+    tags:
+    - BlueprintWorkbench
+
+- type: entity
+  parent: BaseBlueprintRimWorld
+  id: BlueprintWeaponSniperRimWorld
+  suffix: RimStation, старая винтовка
+  components:
+  - type: Blueprint
+    providedRecipes:
+    - WeaponSniperRimWorld
+
+- type: entity
+  parent: BaseBlueprintRimWorld
+  id: BlueprintWeaponPistolRimWorld
+  suffix: RimStation, пистолет
+  components:
+  - type: Blueprint
+    providedRecipes:
+    - WeaponPistolRimWorld
+
+- type: entity
+  parent: BaseBlueprintRimWorld
+  id: BlueprintWeaponShotgunRimWorld
+  suffix: RimStation, дробовик
+  components:
+  - type: Blueprint
+    providedRecipes:
+    - WeaponShotgunRimWorld
+
+- type: entity
+  parent: BaseBlueprintRimWorld
+  id: BlueprintWeaponRevolverRimWorld
+  suffix: RimStation, револьвер
+  components:
+  - type: Blueprint
+    providedRecipes:
+    - WeaponRevolverRimWorld
+
+- type: entity
+  parent: BaseBlueprintRimWorld
+  id: BlueprintWeaponRifleRimWorld
+  suffix: RimStation, автомат
+  components:
+  - type: Blueprint
+    providedRecipes:
+    - WeaponRifleRimWorld
+
+- type: entity
+  parent: BaseBlueprintRimWorld
+  id: BlueprintWeaponHeavySMGRimWorld
+  suffix: RimStation, ПП
+  components:
+  - type: Blueprint
+    providedRecipes:
+    - WeaponHeavySMGRimWorld
+
+- type: entity
+  parent: BaseBlueprintRimWorld
+  id: BlueprintLaser
+  suffix: RimStation, Лазеры
+  components:
+  - type: Blueprint
+    providedRecipes:
+    - WeaponLaserSvalinn
+    - ShuttleGunSvalinnMachineGunCircuitboard
+
+- type: entity
+  parent: BaseBlueprintRimWorld
+  id: BlueprintBeakerRimWorld
+  suffix: RimStation, хранение жидкостей
+  components:
+  - type: Blueprint
+    providedRecipes:
+    - LargeBeaker
+    - Beaker
+    - Bucket
+    - Syringe
+
+- type: entity
+  parent: BaseBlueprintRimWorld
+  id: BlueprintScannerRimWorld
+  suffix: RimStation, продвинутое сканирование
+  components:
+  - type: Blueprint
+    providedRecipes:
+    - MineralScannerEmpty
+    - HandheldGPSBasic
+
+- type: entity
+  parent: BaseBlueprintRimWorld
+  id: BlueprintDrillRimWorld
+  suffix: RimStation, бур
+  components:
+  - type: Blueprint
+    providedRecipes:
+    - MiningDrill
+
+- type: entity
+  parent: BaseBlueprintRimWorld
+  id: BlueprintInstrumentRimWorld
+  suffix: RimStation, инструментарий
+  components:
+  - type: Blueprint
+    providedRecipes:
+    - UtilityBelt
+    - CrowbarGreen
+    - Wrench
+    - Screwdriver
+    - Wirecutter
+
+- type: entity
+  parent: BaseBlueprintRimWorld
+  id: BlueprintWelderRimWorld
+  suffix: RimStation, продвинутая сварка
+  components:
+  - type: Blueprint
+    providedRecipes:
+    - Welder
+    - ClothingHeadHatWelding
+
+- type: entity
+  parent: BaseBlueprintRimWorld
+  id: BlueprintCleanerRimWorld
+  suffix: RimStation, уборка
+  components:
+  - type: Blueprint
+    providedRecipes:
+    - MopItem
+    - SprayBottleSpaceCleaner
+    - CleanerGrenade
+    - MopBucket
+    - Bucket
+
+- type: entity
+  parent: BaseBlueprintRimWorld
+  id: BlueprintCableRimWorld
+  suffix: RimStation, электрика
+  components:
+  - type: Blueprint
+    providedRecipes:
+    - CableStack
+    - CableMVStack
+    - CableHVStack
+
+- type: entity
+  parent: BaseBlueprintRimWorld
+  id: BlueprintCircuitboardRimWorld
+  suffix: RimStation, платы
+  components:
+  - type: Blueprint
+    providedRecipes:
+    - CutterMachineCircuitboard
+    - BiogeneratorMachineCircuitboard
+    - BiomassReclaimerMachineCircuitboard
+    - SyndicateMicrowaveMachineCircuitboard
+    - PortableGeneratorJrPacmanMachineCircuitboard
+    - ElectricGrillMachineCircuitboard
+    - ReagentGrinderMachineCircuitboard
+    - MassMediaCircuitboard
+    - JukeboxCircuitBoard
+    - UniformPrinterMachineCircuitboard
+    - DawInstrumentMachineCircuitboard
+    - SeedExtractorMachineCircuitboard
+
+- type: entity
+  parent: BaseBlueprintRimWorld
+  id: BlueprintElectronicsRimWorld
+  suffix: RimStation, хранение энергии
+  components:
+  - type: Blueprint
+    providedRecipes:
+    - WallmountSubstationElectronics
+    - CellRechargerCircuitboard
+    - SubstationMachineCircuitboard
+    - APCElectronics
+    - SolarAssemblyFlatpack
+    - SolarTrackerElectronics
+    - PowerCellMedium
+    - PowerCellSmall
+    - SolarControlComputerCircuitboard
+
+- type: entity
+  parent: BaseBlueprintRimWorld
+  id: BlueprintMedicalRimWorld
+  suffix: RimStation, продвинутая медицина
+  components:
+  - type: Blueprint
+    providedRecipes:
+    - MedicalTechFabCircuitboard
+    - CentrifugeMachineCircuitboard
+    - ChemDispenserMachineCircuitboard
+    - StasisBedMachineCircuitboard
+    - ChemMasterMachineCircuitboard
+    - ElectrolysisUnitMachineCircuitboard
+    - HotplateMachineCircuitboard
+
+- type: entity
+  parent: BaseBlueprintRimWorld
+  id: BlueprintPowerCellHighRimWorld
+  suffix: RimStation, продвинутая батарейка
+  components:
+  - type: Blueprint
+    providedRecipes:
+    - PowerCellHigh
+
+- type: entity
+  parent: BaseBlueprintRimWorld
+  id: BlueprintOreProcessorRimWorld
+  suffix: RimStation, продвинутая оброботка
+  components:
+  - type: Blueprint
+    providedRecipes:
+    - OreProcessorMachineCircuitboard
+
+- type: entity
+  parent: BaseBlueprintRimWorld
+  id: BlueprintSignallerRimWorld
+  suffix: RimStation, передача импульсов
+  components:
+  - type: Blueprint
+    providedRecipes:
+    - Multitool
+    - VoiceTrigger
+    - Signaller
+    - SignalTrigger
+    - TimerTrigger
+
+- type: entity
+  parent: BaseBlueprintRimWorld
+  id: BlueprintPayloadRimWorld
+  suffix: RimStation, заряды
+  components:
+  - type: Blueprint
+    providedRecipes:
+    - ExplosivePayload
+    - FlashPayload
+    - ChemicalPayload
+
+- type: entity
+  parent: BaseBlueprintRimWorld
+  id: BlueprintGasRimWorld
+  suffix: RimStation, атмосия
+  components:
+  - type: Blueprint
+    providedRecipes:
+    - CondenserMachineCircuitBoard
+    - GasRecyclerMachineCircuitboard
+    - GasAnalyzer

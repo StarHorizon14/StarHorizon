@@ -1,0 +1,41 @@
+﻿- type: entity
+  id: Workbench
+  suffix: RimStation
+  parent: BaseLatheLube
+  name: верстак
+  description: Верстак на котором можно скравтить очень много предметов! Вот только нужны чертежи...
+  components:
+  - type: Sprite
+    sprite: _RimStation/Structures/workbench.rsi
+    snapCardinals: true
+    layers:
+    - state: icon
+  - type: MaterialStorage
+    whitelist:
+      tags:
+        - Sheet
+        - RawMaterial
+        - Ingot
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.4,-0.4,0.4,0.4"
+        density: 190
+        mask:
+        - MachineMask
+        layer:
+          - MachineLayer
+  - type: Construction
+    graph: WorkbenchFlat
+    node: start
+    deconstructionTarget: null
+  - type: BlueprintReceiver
+    whitelist:
+      tags:
+      - BlueprintWorkbench
+  - type: Lathe
+    idleState: icon
+    staticPacks:
+    - WorkbenchRimStatic

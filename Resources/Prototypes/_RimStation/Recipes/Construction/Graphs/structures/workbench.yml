@@ -1,0 +1,21 @@
+- type: constructionGraph
+  id: WorkbenchFlat
+  start: start
+  graph:
+    - node: start
+      edges:
+        - to: workbenchflat
+          completed:
+            - !type:SpawnPrototype
+              prototype: WorkbenchFlatpack
+              amount: 1
+            - !type:RaiseEvent
+              event: !type:MachineDeconstructedEvent
+              broadcast: false
+            - !type:EmptyAllContainers
+            - !type:DeleteEntity {}
+          steps:
+            - tool: Prying
+              doAfter: 10
+
+    - node: workbenchflat
