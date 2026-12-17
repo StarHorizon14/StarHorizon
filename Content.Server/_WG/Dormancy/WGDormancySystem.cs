@@ -62,6 +62,9 @@ public sealed partial class WGDormancySystem : EntitySystem
         if (!_xformQuery.Resolve(uid, ref xform, false) || xform.MapUid is not { } map || NetworkOf(map) is not { } network)
             return true;
 
+        if (HasComp<Content.Server._Horizon.ExpeditionWaves.ExpeditionWaveMobComponent>(uid)) // Horizon: expedition wave mobs never sleep
+            return true;
+
         Refresh();
 
         return _activeNetworks.Contains(network)

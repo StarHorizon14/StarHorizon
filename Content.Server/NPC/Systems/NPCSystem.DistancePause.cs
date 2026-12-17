@@ -80,6 +80,7 @@ public sealed partial class NPCSystem
         {
             if (HasComp<ActorComponent>(uid)
                 || HasComp<Content.Server._Horizon.Administration.RtsControl.RtsMoveOrderComponent>(uid) // Executing an admin RTS order
+                || HasComp<Content.Server._Horizon.ExpeditionWaves.ExpeditionWaveMobComponent>(uid) // Expedition wave mobs never sleep
                 || TryComp<MindContainerComponent>(uid, out var mind) && mind.HasMind)
                 continue;
 
