@@ -24,6 +24,9 @@ public sealed class PlanetTitleOverlay : Overlay
     private const float CharsPerSecond = 11f;
     private const float Hold = 2.2f;
     private const float FadeOut = 1f;
+    // Центр названия по горизонтали, доля ширины окна.
+    private const float CenterX = 0.55f;
+    private const float EdgeMargin = 24f;
     // Не чаще ~22 щелчков в секунду.
     private const float TypeSoundInterval = 0.045f;
 
@@ -63,11 +66,15 @@ public sealed class PlanetTitleOverlay : Overlay
 
         var size = (Vector2) args.ViewportBounds.Size;
         if (_clyde.MainWindow != null)
-            size.Y = MathF.Min(size.Y, _clyde.MainWindow.Size.Y);
+            size = Vector2.Min(size, (Vector2) _clyde.MainWindow.Size);
 
         var h = args.ScreenHandle;
         var width = h.GetDimensions(_font, Title, 1f).X;
-        h.DrawString(_font, new Vector2(size.X / 2f - width / 2f, size.Y * 0.4f), Title[..typed], Color.White.WithAlpha(alpha));
+        // Название намеренно сдвинуто правее центра (так оно выглядело из-за старого бага с размером вьюпорта),
+        // но не уходит за правый край окна.
+        var x = MathF.Min(size.X * CenterX - width / 2f, size.X - width - EdgeMargin);
+        x = MathF.Max(x, EdgeMargin);
+        h.DrawString(_font, new Vector2(x, size.Y * 0.4f), Title[..typed], Color.White.WithAlpha(alpha));
 
         // Щелчок печати на каждый новый символ.
         _typing.Update();
