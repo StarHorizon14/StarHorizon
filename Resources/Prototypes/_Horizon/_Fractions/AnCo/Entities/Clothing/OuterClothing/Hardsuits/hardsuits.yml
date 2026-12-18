@@ -518,11 +518,3 @@
   - type: HeldSpeedModifier
   - type: ToggleableClothing
     clothingPrototype: ClothingHeadHardsuitCerberus
-  - type: AnCoFactionAccess
-    allowedFactions:
-    - FactionAnCo
-    blacklistedFactions:
-    - FactionDFI
-    - FactionTTI
-    - FactionSIU
-  - type: CatWearable

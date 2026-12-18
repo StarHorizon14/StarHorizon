@@ -70,7 +70,7 @@
       beaker:
         maxVol: 100
         reagents:
-        - ReagentId: AnConanitsMedTierThree
+        - ReagentId: AnConanitsMedTierOne
           Quantity: 100
 
 - type: entity
