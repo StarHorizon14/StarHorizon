@@ -216,3 +216,7 @@ modsuit-shooting-mode-sharpshooter = Sharpshooter mode enabled.
 
 alerts-modsuit-power-name = Suit power
 alerts-modsuit-power-desc = The charge left in your modsuit core. The suit shuts down when it runs out.
+
+fibers-modular = modular
+research-technology-modsuits = Modular Suits
+lathe-category-modsuit = Modsuit

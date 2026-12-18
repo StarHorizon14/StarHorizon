@@ -245,16 +245,13 @@
         doAfter: 3
 
 - type: construction
-  name: harpoon turret
+  name: wg-loc-harpoon-harpoon-turret
   id: WGShipHarpoonTurret
   graph: WGShipHarpoonTurret
   startNode: start
   targetNode: turret
   category: construction-category-structures
-  description: A deck-mounted harpoon launcher for tow cables.
-  icon:
-    sprite: _WG/Tether/harpoon_turret.rsi
-    state: base
+  description: wg-loc-harpoon-a-deck-mounted-harpoon-launcher-for-tow-cables
   objectType: Structure
   placementMode: SnapgridCenter
   canRotate: true

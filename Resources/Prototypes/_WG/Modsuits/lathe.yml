@@ -2,6 +2,10 @@
 
 
 - type: latheCategory
+  id: Modsuit
+  name: lathe-category-modsuit
+
+- type: latheCategory
   id: ModsuitModules
   name: lathe-category-modsuit-modules
 
@@ -162,10 +166,10 @@
   materials:
     Steel: 600
     Glass: 400
-    Uranium: 300
+    Uranium: 600
     Gold: 100
     Plasma: 200
-    UraniumFissile: 300
+    # UraniumFissile: 300
     Diamond: 200
 
 - type: latheRecipe

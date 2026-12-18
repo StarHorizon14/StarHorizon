@@ -17,7 +17,7 @@
     color: "#FFC90C"
   - type: Damageable
     damageModifierSet: Wood
-  - type: Injurable
+  # - type: Injurable
     damageContainer: StructuralInorganic
   - type: Destructible
     thresholds:
@@ -58,7 +58,7 @@
     color: "#FFC90C"
   - type: Damageable
     damageModifierSet: Wood
-  - type: Injurable
+  # - type: Injurable
     damageContainer: StructuralInorganic
   - type: Destructible
     thresholds:
@@ -94,7 +94,7 @@
     state: bonfire
   - type: Damageable
     damageModifierSet: Wood
-  - type: Injurable
+  # - type: Injurable
     damageContainer: StructuralInorganic
   - type: Destructible
     thresholds:

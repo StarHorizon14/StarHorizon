@@ -165,7 +165,7 @@
       onUse: false
       onActivate: false
     - type: Magboots
-      enabledPrefix: null
+      # enabledPrefix: null
     - type: NoSlip
   - type: ModSpeedModule
     walkModifier: 0.85
@@ -220,7 +220,7 @@
       onActivate: false
     - type: Magboots
       requiresGrid: false
-      enabledPrefix: null
+      # enabledPrefix: null
     - type: ComponentToggler
       components:
       - type: NoSlip
@@ -505,7 +505,7 @@
     slot: gloves
     components:
     - type: MeleeWeapon
-      canWideSwing: false
+      # canWideSwing: false
       autoAttack: true
       attackRate: 3
       damage:
@@ -1460,7 +1460,7 @@
     components:
     - type: Stealth
       enabledOnDeath: false
-      enabledOnCrit: false
+      # enabledOnCrit: false
     - type: StealthOnMove
       passiveVisibilityRate: -0.4
       movementVisibilityRate: 0.7

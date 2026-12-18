@@ -48,7 +48,7 @@
     - type: TechnologyDatabase
     - type: Damageable
       damageModifierSet: StructuralMetallic
-    - type: Injurable
+    # - type: Injurable
       damageContainer: StructuralInorganic
     - type: Destructible
       thresholds:

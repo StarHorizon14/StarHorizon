@@ -108,7 +108,7 @@
   description: Этот кроваво-красный нож очень аэродинамичен и удобен для метания, но удачи вам, если вы попытаетесь сразиться с кем-то врукопашную. Кажется он ОЧЕНЬ не прочный и может сломатся в любой момент
   components:
   - type: Damageable
-  - type: Injurable
+  # - type: Injurable
     damageContainer: Inorganic
   - type: Destructible
     thresholds:
@@ -142,7 +142,7 @@
   description: Древнее оружие, используемое и по сей день, благодаря лёгкости проникновения в части тела жертвы. Кажется он очень хлипкий и может сломатся в любой момент
   components:
   - type: Damageable
-  - type: Injurable
+  # - type: Injurable
     damageContainer: Inorganic
   - type: Destructible
     thresholds:
@@ -176,6 +176,8 @@
   name: гадюка
   description: Професиональная гадюка. На ходу создаёт патроны калибра .35 из встроенного самозарядного фабрикатора боеприпасов. Кажется что заканчиваются матерьялы для создания патронов.
   components:
+  - type: ProjectileBatteryAmmoProvider
+    proto: BulletPistol
   - type: TimedDespawn
     lifetime: 599
   - type: SpawnOnDespawn

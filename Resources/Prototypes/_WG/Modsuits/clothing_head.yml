@@ -31,8 +31,8 @@
     tags:
     - WhitelistChameleon
   - type: Armor
-    coverage:
-    - Head
+    # coverage:
+    # - Head
   - type: HideLayerClothing
     slots:
     - Hair

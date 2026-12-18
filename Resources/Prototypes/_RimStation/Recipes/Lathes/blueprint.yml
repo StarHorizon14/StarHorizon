@@ -189,7 +189,7 @@
   - type: Blueprint
     providedRecipes:
     - WallmountSubstationElectronics
-    - CellRechargerCircuitboard
+    # - CellRechargerCircuitboard
     - SubstationMachineCircuitboard
     - APCElectronics
     - SolarAssemblyFlatpack

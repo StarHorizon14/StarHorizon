@@ -22,7 +22,7 @@
   id: WGVehicleSmashTables
   parents:
   - TableBase
-  - N14FreeTableBase
+  # - N14FreeTableBase
   - Rack
 
 # Lockers and wardrobes. The gun safes are safes, and the N14 closets include its safes. A locker with a Lock or an
@@ -34,7 +34,7 @@
   - ClosetBase
   excludeParents:
   - GunSafe
-  - N14ClosetBase
+  # - N14ClosetBase
   blacklist:
     components:
     - Lock
@@ -61,7 +61,7 @@
   id: WGVehicleSmashBarrels
   parents:
   - BaseBarrel
-  - N14BaseBarrel
+  # - N14BaseBarrel
 
 # Beds and couches. An operating table is a machine.
 - type: vehicleSmashRule
@@ -115,18 +115,18 @@
   - BaseStructureDisableAnchoring
   - DisposalUnit
   - MailingUnit
-  - AmmoLoader
-  - AmmoLoaderSmall
-  - BaseRdServerFaction
-  - CentrifugeLathe
-  - DataChitStorageServer
-  - IndustrialFurnaceEconomy
-  - PrecisionAssemblerEconomy
-  - TechDiskPrinter
+  # - AmmoLoader
+  # - AmmoLoaderSmall
+  # - BaseRdServerFaction
+  # - CentrifugeLathe
+  # - DataChitStorageServer
+  # - IndustrialFurnaceEconomy
+  # - PrecisionAssemblerEconomy
+  # - TechDiskPrinter
   - MachineAnomalyGenerator
-  - MachineHeavyFTLDriveConsole
+  # - MachineHeavyFTLDriveConsole
   - ReagentGrinderIndustrial
-  - WGOperationVaultServer # the objective of the vault transfer operation
+  # - WGOperationVaultServer # the objective of the vault transfer operation
   - Recycler
   blacklist:
     components:
@@ -191,8 +191,8 @@
   parents:
   - BaseBarricade
   - InflatableWall
-  excludeParents:
-  - N14WallWoodFrame
+  # excludeParents:
+  # - N14WallWoodFrame
   slowdownBelowWeightClass: Medium
   slowdownMultiplier: 0.5
   slowdownDuration: 0.4
@@ -226,11 +226,11 @@
   - UraniumReinforcedWindowDirectional
   - ShuttleWindow
   - PlastitaniumWindowBase
-  excludeParents:
-  - ReinforcedWindowOutpost
-  - ReinforcedWindowDiagonalOutpost
-  - PlastitaniumWindowOutpost
-  - PlastitaniumWindowDiagonalOutpost
+  # excludeParents:
+  # - ReinforcedWindowOutpost
+  # - ReinforcedWindowDiagonalOutpost
+  # - PlastitaniumWindowOutpost
+  # - PlastitaniumWindowDiagonalOutpost
   damageOnHit: 10000
   minDestroyWeightClass: Medium
 
@@ -261,7 +261,7 @@
   - BaseWindoor
   - AirlockExternal
   - AirlockShuttle
-  - AirlockHeavyGlass
+  # - AirlockHeavyGlass
   blacklist:
     components:
     - Docking
@@ -281,15 +281,15 @@
   parents:
   - AirlockExternal
   - AirlockShuttle
-  excludeParents:
-  - AirlockExternalGlassShuttleMieyoLockedOutpost
-  - AirlockExternalShuttleMieyoLockedOutpost
-  - AirlockGlassShuttleNfsdOutpost
-  - AirlockGlassShuttleOutpost
-  - AirlockGlassShuttleUSSPOutpostLocked
-  - AirlockShuttleNfsdOutpost
-  - AirlockShuttleOutpost
-  - AirlockShuttleUSSPOutpostLocked
+  # excludeParents:
+  # - AirlockExternalGlassShuttleMieyoLockedOutpost
+  # - AirlockExternalShuttleMieyoLockedOutpost
+  # - AirlockGlassShuttleNfsdOutpost
+  # - AirlockGlassShuttleOutpost
+  # - AirlockGlassShuttleUSSPOutpostLocked
+  # - AirlockShuttleNfsdOutpost
+  # - AirlockShuttleOutpost
+  # - AirlockShuttleUSSPOutpostLocked
   damageOnHit: 10000
   requiresDoorUnpowered: true
   minDestroyWeightClass: Medium
@@ -313,8 +313,8 @@
   id: WGVehicleSmashTrees
   parents:
   - BaseTree
-  - BaseTreeCrocus
-  - CrocusStrippedTree
+  # - BaseTreeCrocus
+  # - CrocusStrippedTree
   minDestroyWeightClass: Light
   slowdownBelowWeightClass: Medium
   slowdownMultiplier: 0.5
@@ -326,7 +326,7 @@
   # Ahead of the tree rule the plain stumps inherit: a stump is no tree, and any vehicle drives over it.
   priority: 1
   parents:
-  - CrocusStump
+  # - CrocusStump
   - FloraTreeStump
   - FloraTreeStumpConifer
 
@@ -334,29 +334,29 @@
   id: WGVehicleSmashBoulders
   parents:
   - BaseRock
-  - N14DecorStalagmite1
+  # - N14DecorStalagmite1
   minDestroyWeightClass: Medium
 
-# Sandbags and the like (owner, 2026-10-17: a tank getting stuck on sandbags feels bad). A tank trap is built to stop
-# vehicles and still does.
-- type: vehicleSmashRule
-  id: WGVehicleSmashSandbags
-  parents:
-  - N14BarricadeSandbagSingle
-  - N14BarricadeWindow
-  excludeParents:
-  - N14BarricadeTanktrap
-  slowdownBelowWeightClass: Medium
-  slowdownMultiplier: 0.5
-  slowdownDuration: 0.4
-
+# # Sandbags and the like (owner, 2026-10-17: a tank getting stuck on sandbags feels bad). A tank trap is built to stop
+# # vehicles and still does.
+# - type: vehicleSmashRule
+#   id: WGVehicleSmashSandbags
+#   parents:
+#   - N14BarricadeSandbagSingle
+#   - N14BarricadeWindow
+#   excludeParents:
+#   - N14BarricadeTanktrap
+#   slowdownBelowWeightClass: Medium
+#   slowdownMultiplier: 0.5
+#   slowdownDuration: 0.4
+#
 # Clutter and junk furniture: driven through like a table, a light vehicle slows down.
 - type: vehicleSmashRule
   id: WGVehicleSmashClutter
   parents:
-  - N14DecorFloorPalletStack
-  - N14JunkWoodBase
-  - N14ShelfWood1
+  # - N14DecorFloorPalletStack
+  # - N14JunkWoodBase
+  # - N14ShelfWood1
   - Dresser
   - BaseRailing
   - RMCFenceBroken
@@ -369,7 +369,7 @@
   - PlasticFlapsClear
   - PlasticFlapsOpaque
   - AirlockAssembly
-  - AirlockHeavyAssembly
+  # - AirlockHeavyAssembly
   # Built to take a beating.
   excludeParents:
   - TargetStrange

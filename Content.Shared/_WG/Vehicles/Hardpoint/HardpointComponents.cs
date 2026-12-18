@@ -132,7 +132,7 @@ public sealed partial class HardpointIntegrityComponent : Component
 
     /// <summary>A second quality that repairs like the welder: the nanite applicator.</summary>
     [DataField]
-    public ProtoId<ToolQualityPrototype> AltRepairToolQuality = "Applicating";
+    public ProtoId<ToolQualityPrototype> AltRepairToolQuality = "Welding";
 
     [DataField]
     public ProtoId<ToolQualityPrototype> FrameFinishToolQuality = "Anchoring";

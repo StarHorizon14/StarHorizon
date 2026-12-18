@@ -13,3 +13,6 @@ wg-harpoon-turret-examine-cable = Its tow cable is built into the drum and ties 
 wg-harpoon-turret-examine-fire = Load harpoons by hand, strap in, then switch to combat mode and click to fire. Shots must hit square on to bite.
 wg-harpoon-examine-load = Load it into a harpoon turret. The turret's own cable ties onto it when it bites.
 wg-harpoon-examine-shields = Harpoons pass straight through ship shields.
+
+wg-loc-harpoon-a-deck-mounted-harpoon-launcher-for-tow-cables = A deck-mounted harpoon launcher for tow cables.
+wg-loc-harpoon-harpoon-turret = harpoon turret

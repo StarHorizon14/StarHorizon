@@ -109,5 +109,4 @@
   tiers:
   - price: 1000
     materials:
-      Plasteel: 15
-      Plastitanium: 5
+      Plasteel: 20
