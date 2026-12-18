@@ -1,6 +1,5 @@
 using System.Numerics;
 using Content.Shared._Horizon.ExpeditionHud;
-using Robust.Client.Graphics;
 using Robust.Client.Player;
 using Robust.Shared.Timing;
 
@@ -36,30 +35,16 @@ public sealed class ExpeditionHudView
 }
 
 /// <summary>
-/// Интерфейс экспедиции в стиле Deep Rock Galactic в верхней полосе экрана: таймер по центру, компас слева от него,
-/// задачи справа. Виден, пока игрок на карте экспедиции.
+/// Данные интерфейса экспедиции в стиле Deep Rock Galactic (<see cref="ExpeditionHudControl"/>). Виден, пока игрок
+/// на карте экспедиции.
 /// </summary>
 public sealed class ExpeditionHudSystem : EntitySystem
 {
-    [Dependency] private readonly IOverlayManager _overlays = default!;
     [Dependency] private readonly IPlayerManager _player = default!;
     [Dependency] private readonly IGameTiming _timing = default!;
     [Dependency] private readonly SharedTransformSystem _xform = default!;
 
-    private ExpeditionHudOverlay? _overlay;
     private readonly ExpeditionHudView _view = new();
-
-    public override void Initialize()
-    {
-        _overlay = new ExpeditionHudOverlay(this);
-        _overlays.AddOverlay(_overlay);
-    }
-
-    public override void Shutdown()
-    {
-        if (_overlay != null)
-            _overlays.RemoveOverlay(_overlay);
-    }
 
     /// <summary>Собирает то, что сейчас надо показать. false: интерфейс не виден.</summary>
     public bool TryGetView(out ExpeditionHudView view)
