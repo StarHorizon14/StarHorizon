@@ -77,9 +77,13 @@
     damage:
       types:
         Piercing: 3
-  - type: SolutionManager
+  - type: SolutionContainerManager
     solutions:
-    - SolutionVenomMegascarab
+      melee:
+        maxVol: 5
+        reagents:
+        - ReagentId: Toxin
+          Quantity: 0.7
   - type: MeleeChemicalInjector
     solution: melee
   - type: ReplacementAccent
@@ -116,9 +120,13 @@
         Piercing: 10
   - type: MovementSpeedModifier
     baseSprintSpeed: 3.4
-  - type: SolutionManager
+  - type: SolutionContainerManager
     solutions:
-    - SolutionVenomMegaspider
+      melee:
+        maxVol: 5
+        reagents:
+        - ReagentId: Toxin
+          Quantity: 1
   - type: MeleeChemicalInjector
     solution: melee
   - type: Damageable
@@ -166,9 +174,13 @@
     damage:
       types:
         Piercing: 7
-  - type: SolutionManager
+  - type: SolutionContainerManager
     solutions:
-    - SolutionVenomSpelopede
+      melee:
+        maxVol: 5
+        reagents:
+        - ReagentId: Toxin
+          Quantity: 0.9
   - type: MeleeChemicalInjector
     solution: melee
   - type: Damageable
@@ -189,42 +201,3 @@
         - MobMask
         layer:
         - MobLayer
-
-- type: entity
-  parent: [SolutionWeapon, SolutionTiny]
-  id: SolutionVenomMegascarab
-  categories: [ HideSpawnMenu ]
-  suffix: RimStation
-  components:
-  - type: Solution
-    solution:
-      maxVol: 5
-      reagents:
-      - ReagentId: Toxin
-        Quantity: 0.7
-
-- type: entity
-  parent: [SolutionWeapon, SolutionTiny]
-  id: SolutionVenomMegaspider
-  categories: [ HideSpawnMenu ]
-  suffix: RimStation
-  components:
-  - type: Solution
-    solution:
-      maxVol: 5
-      reagents:
-      - ReagentId: Toxin
-        Quantity: 1
-
-- type: entity
-  parent: [SolutionWeapon, SolutionTiny]
-  id: SolutionVenomSpelopede
-  categories: [ HideSpawnMenu ]
-  suffix: RimStation
-  components:
-  - type: Solution
-    solution:
-      maxVol: 5
-      reagents:
-      - ReagentId: Toxin
-        Quantity: 0.9
