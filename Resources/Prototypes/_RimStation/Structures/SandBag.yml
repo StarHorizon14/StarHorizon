@@ -11,7 +11,7 @@
   - type: InteractionOutline
   - type: Damageable
     damageModifierSet: Metallic
-  - type: Injurable
+  # - type: Injurable
     damageContainer: StructuralInorganic
   - type: Destructible
     thresholds:

@@ -1,14 +1,11 @@
 - type: construction
-  name: tether anchor eye
+  name: wg-loc-anchor-eye-recipe-tether-anchor-eye
   id: WGTetherAnchorEye
   graph: WGTetherAnchorEye
   startNode: start
   targetNode: eye
   category: construction-category-utilities
-  description: A padeye rope or cable can be tied off to. Bolts to any deck tile.
-  icon:
-    sprite: _WG/Tether/anchor_eye.rsi
-    state: icon
+  description: wg-loc-anchor-eye-recipe-a-padeye-rope-or-cable-can-be-tied-off-to-bolts-
   objectType: Structure
   placementMode: SnapgridCenter
   canBuildInImpassable: true

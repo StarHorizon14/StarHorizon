@@ -76,7 +76,7 @@
     sprite: _WG/Vehicles/hardpoints/sppapc.rsi
     state: hj35launcher
   - type: HardpointItem
-    hardpointType: HardpointTypeCannon
+    # hardpointType: HardpointTypeCannon
     vehicleFamily: HardpointVehicleFamilyAPC
     slotType: HardpointSlotTypeCannon
     compatibilityId: HardpointCompatibilitySPPAPC
@@ -372,7 +372,7 @@
     maxShotCurvatureDegrees: 10
   - type: Gun
     projectileSpeed: 53
-    recoil: 0
+    # recoil: 0
     fireRate: 6
     selectedMode: FullAuto
     availableModes:

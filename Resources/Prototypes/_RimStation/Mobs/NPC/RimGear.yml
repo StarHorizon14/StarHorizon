@@ -311,12 +311,12 @@
   id: RaiderMercenary
   equipment:
     jumpsuit: ClothingUniformJumpsuitMercenary
-    shoes: ClothingShoesBootsMercFilled
-    head: ClothingHeadHelmetMerc
-    back: ClothingBackpackMerc
-    belt: ClothingBeltMercWebbing
+    shoes: ClothingShoesBootsMercenaryFilled
+    head: ClothingHeadHelmetMercenary
+    back: ClothingBackpackMercenary
+    belt: ClothingBeltMercenaryWebbing
     ears: ClothingHeadsetGrey
-    outerClothing: ClothingOuterVestWebMerc
+    outerClothing: ClothingOuterVestWebMercenary
     pocket1: WeaponLaserSvalinnRimWorld
   storage:
     back:

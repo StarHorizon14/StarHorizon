@@ -34,7 +34,7 @@
     ui: !type:WGGameHubUi
   - type: Cartridge
     programName: wg-gamehub-program-name
-    size: 8
+    # size: 8
     icon:
       sprite: Structures/Machines/arcade.rsi
       state: icon

@@ -778,15 +778,15 @@
     walkModifier: 1
     sprintModifier: 1
   - type: Armor
-    coverage:
-    - Torso
-    - Torso
-    - Arm
-    - Hand
-    - Leg
-    - Foot
-    - Tail
-    - Other
+    # coverage:
+    # - Torso
+    # - Torso
+    # - Arm
+    # - Hand
+    # - Leg
+    # - Foot
+    # - Tail
+    # - Other
     modifiers:
       coefficients:
         Blunt: 0.85
@@ -926,15 +926,15 @@
   - type: Sprite
     sprite: _Goobstation/Clothing/OuterClothing/Modsuits/mining.rsi
   - type: Armor
-    coverage:
-    - Torso
-    - Torso
-    - Arm
-    - Hand
-    - Leg
-    - Foot
-    - Tail
-    - Other
+    # coverage:
+    # - Torso
+    # - Torso
+    # - Arm
+    # - Hand
+    # - Leg
+    # - Foot
+    # - Tail
+    # - Other
     modifiers:
       coefficients:
         Blunt: 0.8
@@ -1115,13 +1115,13 @@
     walkModifier: 0.95
     sprintModifier: 0.95
   - type: Armor
-    coverage:
-    - Torso
-    - Torso
-    - Arm
-    - Leg
-    - Tail
-    - Other
+    # coverage:
+    # - Torso
+    # - Torso
+    # - Arm
+    # - Leg
+    # - Tail
+    # - Other
     modifiers:
       coefficients:
         Blunt: 0.42
@@ -1162,8 +1162,8 @@
   - type: Sprite
     sprite: _Goobstation/Clothing/OuterClothing/Modsuits/syndicate.rsi
   - type: Armor
-    coverage:
-    - Hand
+    # coverage:
+    # - Hand
     modifiers:
       coefficients:
         Blunt: 0.42
@@ -1183,8 +1183,8 @@
   - type: Sprite
     sprite: _Goobstation/Clothing/OuterClothing/Modsuits/syndicate.rsi
   - type: Armor
-    coverage:
-    - Foot
+    # coverage:
+    # - Foot
     modifiers:
       coefficients:
         Blunt: 0.42
@@ -1326,13 +1326,13 @@
     walkModifier: 1
     sprintModifier: 1
   - type: Armor
-    coverage:
-    - Torso
-    - Torso
-    - Arm
-    - Leg
-    - Tail
-    - Other
+    # coverage:
+    # - Torso
+    # - Torso
+    # - Arm
+    # - Leg
+    # - Tail
+    # - Other
     modifiers:
       coefficients:
         Blunt: 0.52
@@ -1373,8 +1373,8 @@
   - type: Sprite
     sprite: _Goobstation/Clothing/OuterClothing/Modsuits/elite.rsi
   - type: Armor
-    coverage:
-    - Hand
+    # coverage:
+    # - Hand
     modifiers:
       coefficients:
         Blunt: 0.52
@@ -1394,8 +1394,8 @@
   - type: Sprite
     sprite: _Goobstation/Clothing/OuterClothing/Modsuits/elite.rsi
   - type: Armor
-    coverage:
-    - Foot
+    # coverage:
+    # - Foot
     modifiers:
       coefficients:
         Blunt: 0.52

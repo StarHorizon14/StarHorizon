@@ -23,7 +23,7 @@
   - type: GunIgnoreContainerOwnerCollision
   - type: Gun
     projectileSpeed: 53
-    recoil: 0
+    # recoil: 0
     fireRate: 5
     selectedMode: FullAuto
     availableModes:

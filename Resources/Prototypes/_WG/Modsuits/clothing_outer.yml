@@ -73,15 +73,15 @@
   - type: StaminaResistance # StarHorizon: upstream equivalent of Goob StaminaDamageResistance
     damageCoefficient: 0.9
   - type: Armor
-    coverage:
-    - Torso
-    - Torso
-    - Arm
-    - Hand
-    - Leg
-    - Foot
-    - Tail
-    - Other
+    # coverage:
+    # - Torso
+    # - Torso
+    # - Arm
+    # - Hand
+    # - Leg
+    # - Foot
+    # - Tail
+    # - Other
     modifiers:
       coefficients:
         Blunt: 0.85
@@ -143,15 +143,15 @@
   - type: StaminaResistance # StarHorizon: upstream equivalent of Goob StaminaDamageResistance
     damageCoefficient: 0.7
   - type: Armor
-    coverage:
-    - Torso
-    - Torso
-    - Arm
-    - Hand
-    - Leg
-    - Foot
-    - Tail
-    - Other
+    # coverage:
+    # - Torso
+    # - Torso
+    # - Arm
+    # - Hand
+    # - Leg
+    # - Foot
+    # - Tail
+    # - Other
     modifiers:
       coefficients:
         Blunt: 0.6
@@ -213,15 +213,15 @@
   - type: StaminaResistance # StarHorizon: upstream equivalent of Goob StaminaDamageResistance
     damageCoefficient: 0.7
   - type: Armor
-    coverage:
-    - Torso
-    - Torso
-    - Arm
-    - Hand
-    - Leg
-    - Foot
-    - Tail
-    - Other
+    # coverage:
+    # - Torso
+    # - Torso
+    # - Arm
+    # - Hand
+    # - Leg
+    # - Foot
+    # - Tail
+    # - Other
     modifiers:
       coefficients:
         Blunt: 0.5
@@ -279,15 +279,15 @@
   - type: ExplosionResistance
     damageCoefficient: 0.85
   - type: Armor
-    coverage:
-    - Torso
-    - Torso
-    - Arm
-    - Hand
-    - Leg
-    - Foot
-    - Tail
-    - Other
+    # coverage:
+    # - Torso
+    # - Torso
+    # - Arm
+    # - Hand
+    # - Leg
+    # - Foot
+    # - Tail
+    # - Other
     modifiers:
       coefficients:
         Blunt: 0.9
@@ -347,15 +347,15 @@
   - type: ExplosionResistance
     damageCoefficient: 0.35
   - type: Armor
-    coverage:
-    - Torso
-    - Torso
-    - Arm
-    - Hand
-    - Leg
-    - Foot
-    - Tail
-    - Other
+    # coverage:
+    # - Torso
+    # - Torso
+    # - Arm
+    # - Hand
+    # - Leg
+    # - Foot
+    # - Tail
+    # - Other
     modifiers:
       coefficients:
         Blunt: 0.8
@@ -416,15 +416,15 @@
   - type: ExplosionResistance
     damageCoefficient: 0.45
   - type: Armor
-    coverage:
-    - Torso
-    - Torso
-    - Arm
-    - Hand
-    - Leg
-    - Foot
-    - Tail
-    - Other
+    # coverage:
+    # - Torso
+    # - Torso
+    # - Arm
+    # - Hand
+    # - Leg
+    # - Foot
+    # - Tail
+    # - Other
     modifiers:
       coefficients:
         Blunt: 0.8
@@ -483,15 +483,15 @@
   - type: ExplosionResistance
     damageCoefficient: 0.1
   - type: Armor
-    coverage:
-    - Torso
-    - Torso
-    - Arm
-    - Hand
-    - Leg
-    - Foot
-    - Tail
-    - Other
+    # coverage:
+    # - Torso
+    # - Torso
+    # - Arm
+    # - Hand
+    # - Leg
+    # - Foot
+    # - Tail
+    # - Other
     modifiers:
       coefficients:
         Blunt: 0.55
@@ -557,15 +557,15 @@
   - type: ExplosionResistance
     damageCoefficient: 0.5
   - type: Armor
-    coverage:
-    - Torso
-    - Torso
-    - Arm
-    - Hand
-    - Leg
-    - Foot
-    - Tail
-    - Other
+    # coverage:
+    # - Torso
+    # - Torso
+    # - Arm
+    # - Hand
+    # - Leg
+    # - Foot
+    # - Tail
+    # - Other
     modifiers:
       coefficients:
         Blunt: 0.7
@@ -624,15 +624,15 @@
   - type: StaminaResistance # StarHorizon: upstream equivalent of Goob StaminaDamageResistance
     damageCoefficient: 0.7
   - type: Armor
-    coverage:
-    - Torso
-    - Torso
-    - Arm
-    - Hand
-    - Leg
-    - Foot
-    - Tail
-    - Other
+    # coverage:
+    # - Torso
+    # - Torso
+    # - Arm
+    # - Hand
+    # - Leg
+    # - Foot
+    # - Tail
+    # - Other
     modifiers:
       coefficients:
         Blunt: 0.72

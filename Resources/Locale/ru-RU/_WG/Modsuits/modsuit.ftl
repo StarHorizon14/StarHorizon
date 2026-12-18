@@ -215,3 +215,7 @@ modsuit-shooting-mode-sharpshooter = Режим снайпера включён.
 
 alerts-modsuit-power-name = Питание скафандра
 alerts-modsuit-power-desc = Оставшийся заряд ядра вашего модсьюта. Когда он кончится, скафандр отключится.
+
+fibers-modular = модульные
+research-technology-modsuits = Модульные костюмы
+lathe-category-modsuit = Модкостюм

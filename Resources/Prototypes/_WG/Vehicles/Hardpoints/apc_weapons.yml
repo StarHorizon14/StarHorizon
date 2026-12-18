@@ -24,7 +24,7 @@
   - type: GunIgnoreContainerOwnerCollision
   - type: Gun
     projectileSpeed: 53
-    recoil: 0
+    # recoil: 0
     fireRate: 3.3333333
     selectedMode: FullAuto
     availableModes:
@@ -76,7 +76,7 @@
   - type: GunIgnoreContainerOwnerCollision
   - type: Gun
     projectileSpeed: 53
-    recoil: 0
+    # recoil: 0
     fireRate: 2
     selectedMode: FullAuto
     availableModes:
@@ -131,7 +131,7 @@
   - type: GunUseGunOrigin
   - type: GunIgnoreContainerOwnerCollision
   - type: Gun
-    recoil: 0
+    # recoil: 0
     fireRate: 0.5
     projectileSpeed: 20
     selectedMode: SemiAuto

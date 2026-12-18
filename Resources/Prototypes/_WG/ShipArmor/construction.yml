@@ -13,16 +13,16 @@
         amount: 2
       - material: Plasteel
         amount: 6
-      - material: Plastitanium
-        amount: 6
+      # - material: Plastitanium
+      #   amount: 6
     - to: durasteelWallDiagonal
       steps:
       - material: Steel
         amount: 2
       - material: Plasteel
         amount: 3
-      - material: Plastitanium
-        amount: 3
+      # - material: Plastitanium
+      #   amount: 3
 
   - node: girder
     entity: Girder

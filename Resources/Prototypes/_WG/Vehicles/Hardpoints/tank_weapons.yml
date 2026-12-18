@@ -72,7 +72,7 @@
   - type: WGVehicleShootAtFixedPoint
   - type: Gun
     projectileSpeed: 53
-    recoil: 0
+    # recoil: 0
     fireRate: 0.05
     selectedMode: SemiAuto
     availableModes:
@@ -147,7 +147,7 @@
   - type: GunIgnoreContainerOwnerCollision
   - type: Gun
     projectileSpeed: 53
-    recoil: 0
+    # recoil: 0
     fireRate: 1.5
     selectedMode: FullAuto
     availableModes:
@@ -234,7 +234,7 @@
   - type: GunUseGunOrigin
   - type: GunIgnoreContainerOwnerCollision
   - type: Gun
-    recoil: 0
+    # recoil: 0
     fireRate: 1.4286
     projectileSpeed: 50
     selectedMode: FullAuto
@@ -305,7 +305,7 @@
   - type: GunUseGunOrigin
   - type: GunIgnoreContainerOwnerCollision
   - type: Gun
-    recoil: 0
+    # recoil: 0
     fireRate: 0.3333
     projectileSpeed: 18
     minAngle: 10
@@ -380,7 +380,7 @@
   - type: GunUseGunOrigin
   - type: GunIgnoreContainerOwnerCollision
   - type: Gun
-    recoil: 0
+    # recoil: 0
     fireRate: 0.0667 # 15 seconds between shots
     projectileSpeed: 18
     minAngle: 4
@@ -454,7 +454,7 @@
   - type: GunIgnoreContainerOwnerCollision
   - type: Gun
     projectileSpeed: 53
-    recoil: 0
+    # recoil: 0
     fireRate: 3.3333
     minAngle: 3
     maxAngle: 3
@@ -517,7 +517,7 @@
   - type: GunUseGunOrigin
   - type: GunIgnoreContainerOwnerCollision
   - type: Gun
-    recoil: 0
+    # recoil: 0
     fireRate: 0.6
     projectileSpeed: 18
     selectedMode: SemiAuto
@@ -578,7 +578,7 @@
   - type: GunUseGunOrigin
   - type: GunIgnoreContainerOwnerCollision
   - type: Gun
-    recoil: 0
+    # recoil: 0
     fireRate: 0.5
     projectileSpeed: 20
     selectedMode: SemiAuto
@@ -653,7 +653,7 @@
   - type: WGVehicleShootAtFixedPoint
   - type: Gun
     projectileSpeed: 53
-    recoil: 0
+    # recoil: 0
     fireRate: 0.5
     selectedMode: SemiAuto
     availableModes:
@@ -723,7 +723,7 @@
     maxFixedRange: 9
   - type: Gun
     projectileSpeed: 53
-    recoil: 0
+    # recoil: 0
     fireRate: 1
     selectedMode: FullAuto
     availableModes:

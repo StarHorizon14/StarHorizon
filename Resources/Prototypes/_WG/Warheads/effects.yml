@@ -14,7 +14,7 @@
   fireColor: Orange
   texturePath: /Textures/Effects/fire.rsi
   fireStates: 3
-  temperature: 3000
+  # temperature: 3000
 
 - type: shader
   id: WGNuclearBlast

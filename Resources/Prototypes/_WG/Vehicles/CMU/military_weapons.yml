@@ -50,7 +50,7 @@
   - type: GunUseGunOrigin
   - type: GunIgnoreContainerOwnerCollision
   - type: Gun
-    recoil: 0
+    # recoil: 0
     fireRate: 1.6
     projectileSpeed: 50
     selectedMode: FullAuto
@@ -121,7 +121,7 @@
   - type: GunUseGunOrigin
   - type: GunIgnoreContainerOwnerCollision
   - type: Gun
-    recoil: 0
+    # recoil: 0
     fireRate: 0.3
     projectileSpeed: 60
     selectedMode: FullAuto
@@ -202,7 +202,7 @@
   - type: GunUseGunOrigin
   - type: GunIgnoreContainerOwnerCollision
   - type: Gun
-    recoil: 0
+    # recoil: 0
     fireRate: 3.5
     projectileSpeed: 62
     minAngle: 2.3
@@ -275,7 +275,7 @@
   - type: GunUseGunOrigin
   - type: GunIgnoreContainerOwnerCollision
   - type: Gun
-    recoil: 0
+    # recoil: 0
     fireRate: 0.6
     projectileSpeed: 18
     selectedMode: SemiAuto
@@ -343,7 +343,7 @@
   - type: GunUseGunOrigin
   - type: GunIgnoreContainerOwnerCollision
   - type: Gun
-    recoil: 0
+    # recoil: 0
     fireRate: 6.45
     projectileSpeed: 62
     selectedMode: FullAuto

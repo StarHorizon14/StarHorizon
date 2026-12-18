@@ -46,7 +46,7 @@
 
 - type: stack
   id: CMFoldingBarricade
-  name: MB-6 folding barricade
+  name: wg-loc-items-mb-6-folding-barricade
   icon: { sprite: _WG/Barricades/Objects/folding_barricade.rsi, state: folding-1 }
   spawn: CMFoldingBarricade
   maxCount: 3
@@ -110,14 +110,14 @@
 
 - type: stack
   id: CMSandbagEmpty
-  name: empty sandbags
+  name: wg-loc-items-empty-sandbags
   icon: { sprite: _WG/Barricades/Objects/sandbags.rsi, state: sandbag_stack }
   spawn: CMSandbagEmpty
   maxCount: 50
 
 - type: stack
   id: CMSandbagFull
-  name: sandbags
+  name: wg-loc-items-sandbags
   icon: { sprite: _WG/Barricades/Objects/sandbags.rsi, state: sandbag_pile }
   spawn: CMSandbagFull
   maxCount: 50
@@ -216,7 +216,7 @@
 
 - type: stack
   id: BarbedWire
-  name: barbed wire
+  name: wg-loc-items-barbed-wire
   icon: { sprite: _WG/Barricades/Objects/barbed_wire.rsi, state: barbed_wire }
   spawn: BarbedWire1
   maxCount: 20
