@@ -54,6 +54,17 @@
       - material: ArdonSheetStack
         amount: 20
         doAfter: 5
+    - to: assemblyAnCoBlastDoor
+      completed:
+      - !type:SetAnchor
+        value: false
+      steps:
+      - material: KazmieSheetStack
+        amount: 20
+      - material: ArdonSheetStack
+        amount: 5
+        doAfter: 5
+
 
   - node: assemblyAnCoAirlock
     entity: AnCoAirlockAssembly
@@ -200,6 +211,35 @@
       - tool: Welding
         doAfter: 5
 
+  - node: assemblyAnCoBlastDoor
+    entity: AnCoBlastDoorAssembly
+    actions:
+    - !type:SnapToGrid {}
+    - !type:SetAnchor {}
+    edges:
+    - to: wiredAnCoBlastDoor
+      conditions:
+      - !type:EntityAnchored {}
+      steps:
+      - material: ArdonSheetStack
+        amount: 2
+        doAfter: 5
+    - to: start
+      conditions:
+      - !type:EntityAnchored
+        anchored: false
+      completed:
+      - !type:SpawnPrototype
+        prototype: KazmieSheet1
+        amount: 20
+      - !type:SpawnPrototype
+        prototype: ArdonSheet1
+        amount: 5
+      - !type:DeleteEntity {}
+      steps:
+      - tool: Welding
+        doAfter: 5  
+
   - node: wiredAnCoAirlock
     entity: AnCoAirlockAssembly
     edges:
@@ -288,6 +328,7 @@
       steps:
       - tool: Prying
         doAfter: 2.5
+
   - node: wiredAnCoAirlockGlassShuttle
     entity: AnCoAirlockGlassShuttleAssembly
     edges:
@@ -303,6 +344,29 @@
           state: "boardairlock"
         doAfter: 3
     - to: assemblyAnCoAirlockGlassShuttle
+      completed:
+      - !type:SpawnPrototype
+        prototype: ArdonSheet1
+        amount: 2
+      steps:
+      - tool: Prying
+        doAfter: 2.5
+
+  - node: wiredAnCoBlastDoor
+    entity: AnCoBlastDoorAssembly
+    edges:
+    - to: electronicsAnCoBlastDoor
+      conditions:
+      - !type:EntityAnchored {}
+      steps:
+      - tag: AnCoDoorElectronics
+        store: board
+        name: construction-graph-component-door-electronics-circuit-board
+        icon:
+          sprite: "_Horizon/_Fractions/AnCo/Objects/Misc/ciruitboard.rsi"
+          state: "boardairlock"
+        doAfter: 3
+    - to: assemblyAnCoBlastDoor
       completed:
       - !type:SpawnPrototype
         prototype: ArdonSheet1
@@ -396,6 +460,25 @@
       - tool: Screwing
         doAfter: 2.5
     - to: wiredAnCoAirlockGlassShuttle
+      conditions:
+      - !type:EntityAnchored {}
+      completed:
+      - !type:EmptyAllContainers
+        pickup: true
+        emptyAtUser: true
+      steps:
+      - tool: Prying
+        doAfter: 5
+
+  - node: electronicsAnCoBlastDoor
+    edges:
+    - to: airlockAnCoBlastDoor
+      conditions:
+      - !type:EntityAnchored {}
+      steps:
+      - tool: Screwing
+        doAfter: 2.5
+    - to: wiredAnCoBlastDoor
       conditions:
       - !type:EntityAnchored {}
       completed:
@@ -521,6 +604,25 @@
       - tool: Prying
         doAfter: 5
 
+  - node: airlockAnCoBlastDoor
+    entity: AnCoBlastDoor
+    doNotReplaceInheritingEntities: true
+    actions:
+    - !type:SetWiresPanelSecurity
+      wiresAccessible: true
+    edges:
+    - to: wiredAnCoBlastDoor
+      conditions:
+      - !type:EntityAnchored {}
+      - !type:DoorWelded {}
+      completed:
+      - !type:EmptyAllContainers
+        pickup: true
+        emptyAtUser: true
+      steps:
+      - tool: Prying
+        doAfter: 5
+
 - type: construction
   id: AnCoAirlock
   name: construction-an-co-airlock-name
@@ -587,6 +689,18 @@
   canBuildInImpassable: true
   conditions:
     - !type:TileNotBlocked
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canRotate: true
+
+- type: construction
+  id: AnCoBlastDoor
+  name: гермозатвор АнКо
+  graph: AnCoAirlock
+  startNode: start
+  targetNode: airlockAnCoBlastDoor
+  category: construction-category-structures
+  canBuildInImpassable: true
   objectType: Structure
   placementMode: SnapgridCenter
   canRotate: true

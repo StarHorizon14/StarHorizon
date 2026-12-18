@@ -31,6 +31,7 @@
   - AnCoEars
   - AnCoGloves
   - AnCoBackpackItems 
+  - AnCoHandProdavan
   # Contractor
   - ContractorCartridge
   - ContractorImplanter
@@ -50,6 +51,7 @@
   - LumaPlushina
   - EngiPlushin
   - KnightPlushin
+  - LisPlushin
 
 - type: loadout
   id: ReliableContainerAnCoArdon
@@ -106,6 +108,13 @@
   storage:
     back:
     - KnightPlushin
+
+- type: loadout
+  id: LisPlushin
+  price: 5000
+  storage:
+    back:
+    - LisPlushin
 
 - type: loadoutGroup
   id: AnCoGloves
@@ -184,6 +193,8 @@
   id: AnCoEars
   name: loadout-group-an-co-ears-name
   loadouts:
+  - ClothingHeadsetAnCo
+  fallbacks:
   - ClothingHeadsetAnCo
 
 - type: loadout
@@ -463,3 +474,17 @@
   price: 0
   equipment:
     jumpsuit: SkirtAnCo
+
+- type: loadoutGroup
+  id: AnCoHandProdavan
+  name: кейсы
+  loadouts:
+  - AnCoCaseLongFill
+  fallbacks:
+  - AnCoCaseLongFill
+
+- type: loadout
+  id: AnCoCaseLongFill
+  price: 0
+  equipment:
+    jumpsuit: AnCoCaseLongFill

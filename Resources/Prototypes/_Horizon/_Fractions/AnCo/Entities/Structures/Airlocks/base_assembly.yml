@@ -103,3 +103,18 @@
     node: assemblyAnCoAirlockGlassShuttle
   placement:
     mode: SnapgridCenter
+
+- type: entity
+  id: AnCoBlastDoorAssembly
+  parent: AnCoAirlockAssembly
+  name: каркас гермозатвора анко
+  description: Оно открывается из закрывается.. Но чего то не хватает.
+  components:
+  - type: Sprite
+    sprite: _Horizon/_Fractions/AnCo/Structures/Airlocks/blastdoor.rsi
+    state: "assembly"
+  - type: Construction
+    graph: AnCoAirlock
+    node: assemblyAnCoBlastDoor
+  placement:
+    mode: SnapgridCenter

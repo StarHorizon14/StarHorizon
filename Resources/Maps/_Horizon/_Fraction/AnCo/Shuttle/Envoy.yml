@@ -2375,7 +2375,7 @@ entities:
       parent: 279
     - type: Physics
       canCollide: False
-- proto: BenchSofaCorpLeft
+- proto: BenchSofaAnCoLeft
   entities:
   - uid: 230
     components:
@@ -2389,7 +2389,7 @@ entities:
       rot: -1.5707963267948966 rad
       pos: 1.5,-3.5
       parent: 1
-- proto: BenchSofaCorpRight
+- proto: BenchSofaAnCoRight
   entities:
   - uid: 229
     components:

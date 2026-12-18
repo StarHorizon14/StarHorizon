@@ -67,6 +67,43 @@
         type: AnCoWeaponCaseHackBoundUserInterface
 
 - type: entity
+  name: корпоративный кейс АнКо
+  parent: [AnCoWeaponCaseBase, BaseAnCoContraband]
+  id: AnCoCaseLong
+  description: Прочный ящик для безопасности вашего имущества, а не вас.
+  suffix: StarHorizon, AnCo, Long
+  components:
+  - type: Sprite
+    sprite: _Horizon/_Fractions/AnCo/Objects/Storage/Cases/guncaselong.rsi
+  - type: Item
+    sprite: _Horizon/_Fractions/AnCo/Objects/Storage/Cases/guncaselong.rsi
+  - type: Lock
+    locked: true
+  - type: LockedStorage
+  - type: AccessReader
+    access: [[ "AccessAnCoOfficer" ]]
+  - type: UserInterface
+    interfaces:
+      enum.StorageUiKey.Key:
+        type: StorageBoundUserInterface
+      enum.AnCoHackUiKey.Key:
+        type: AnCoWeaponCaseHackBoundUserInterface
+
+- type: entity
+  id: AnCoCaseLongFill
+  parent: AnCoCaseLong
+  suffix: StarHorizon, AnCo, Case, Fill
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: StorageFill
+    contents:
+      - id: RubberStampAnCoMpac
+        amount: 1
+      - id: AnCoUplinkCase
+        amount: 1
+
+
+- type: entity
   name: оружейный кейс АнКо
   parent: [AnCoWeaponCaseBase, BaseAnCoContraband]
   id: AnCoWeaponCaseShort

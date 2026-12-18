@@ -18,6 +18,7 @@
       shader: unshaded
       visible: false
       map: ["enum.AnCoReactorVisualLayers.Working"]
+    drawdepth: Overdoors
   - type: Appearance
   - type: GenericVisualizer
     visuals:
