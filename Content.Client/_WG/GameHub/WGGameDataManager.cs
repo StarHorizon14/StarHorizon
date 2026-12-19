@@ -5,6 +5,7 @@ using Content.Shared._WG.GameHub;
 using Robust.Shared.Asynchronous;
 using Robust.Shared.ContentPack;
 using Robust.Shared.Network;
+using Robust.Shared.Network.Transfer;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Utility;
 
@@ -29,19 +30,15 @@ public sealed partial class WGGameDataManager
     [Dependency] private IPrototypeManager _protos = default!;
     [Dependency] private IResourceManager _resources = default!;
     [Dependency] private ITaskManager _task = default!;
+    [Dependency] private ITransferManager _transfer = default!;
 
     private readonly Dictionary<string, Entry> _entries = new();
     private ISawmill _sawmill = default!;
 
-    // The download coming in from the server: one at a time, its chunks put back in order.
-    private Download? _download;
-    private readonly Dictionary<int, byte[]> _early = new();
-    private int _next;
-
     public void Initialize()
     {
         _sawmill = _log.GetSawmill("gamehub");
-        _net.RegisterNetMessage<MsgWGGameChunk>(OnChunk);
+        _transfer.RegisterTransferMessage(WGGameHubProtocol.TransferKey, OnTransfer);
         _net.RegisterNetMessage<MsgWGGameData>(OnMessage);
     }
 
@@ -94,7 +91,6 @@ public sealed partial class WGGameDataManager
 
     public void BeginDownload(string game)
     {
-        Abort();
         _resources.UserData.CreateDir(Folder);
 
         var entry = GetEntry(game);
@@ -104,9 +100,6 @@ public sealed partial class WGGameDataManager
 
     public void SetFailed(string game)
     {
-        if (_download?.Game == game)
-            Abort();
-
         GetEntry(game).Status = WGGameDataStatus.Failed;
     }
 
@@ -145,78 +138,9 @@ public sealed partial class WGGameDataManager
 
     private static ResPath VersionPath(ResPath data) => data.WithName(string.Concat(data.Filename, ".version"));
 
-    private void OnChunk(MsgWGGameChunk message)
+    private async void OnTransfer(TransferReceivedEvent ev)
     {
-        // Left over from a download that was given up on.
-        if (GetEntry(message.Game).Status != WGGameDataStatus.Downloading || message.Index < _next)
-            return;
-
-        _early[message.Index] = message.Data;
-        try
-        {
-            while (_early.Remove(_next, out var data))
-            {
-                if (_next++ == 0)
-                {
-                    if (data.Length is <= 4 or > WGGameHubProtocol.MaxHeaderBytes + 4)
-                        throw new IOException("Bad game data header.");
-
-                    _download = Open(data.AsSpan(4).ToArray());
-                    continue;
-                }
-
-                if (_download is not { } download || !Write(download, data))
-                    continue;
-
-                Abort(); // closes the file before it is renamed
-                Finish(download.Game, download.Part, download.Target, download.Version, download.Size);
-                return;
-            }
-        }
-        catch (Exception e)
-        {
-            _sawmill.Warning($"Game data download failed: {e.Message}");
-            SetFailed(message.Game);
-            Abort();
-        }
-    }
-
-    // Closes the part file and forgets the chunk order.
-    private void Abort()
-    {
-        _download?.File.Dispose();
-        _download = null;
-        _early.Clear();
-        _next = 0;
-    }
-
-    private Download Open(byte[] header)
-    {
-        using var reader = new BinaryReader(new MemoryStream(header));
-        var game = reader.ReadString();
-        var size = reader.ReadInt64();
-        var version = reader.ReadString();
-
-        var entry = GetEntry(game);
-        var target = DataPath(game);
-        entry.Total = size;
-        Interlocked.Exchange(ref entry.Received, 0);
-
-        var part = target.WithName(string.Concat(target.Filename, ".part"));
-        return new Download(game, size, version, part, target, _resources.UserData.OpenWrite(part));
-    }
-
-    /// <summary>Appends a piece of the file; true once all of it has arrived.</summary>
-    private bool Write(Download download, ReadOnlySpan<byte> data)
-    {
-        var entry = GetEntry(download.Game);
-        var received = Interlocked.Read(ref entry.Received) + data.Length;
-        if (received > download.Size)
-            throw new IOException("Game data is larger than the server said.");
-
-        download.File.Write(data);
-        Interlocked.Exchange(ref entry.Received, received);
-        return received == download.Size;
+        await Receive(ev.DataStream);
     }
 
     /// <summary>Reads one game data stream through to the player's game folder.</summary>
@@ -236,23 +160,37 @@ public sealed partial class WGGameDataManager
             var headerBytes = new byte[headerLength];
             await stream.ReadExactlyAsync(headerBytes);
 
-            var download = Open(headerBytes);
-            game = download.Game;
-            var complete = false;
-            await using (download.File)
+            using var reader = new BinaryReader(new MemoryStream(headerBytes));
+            game = reader.ReadString();
+            var size = reader.ReadInt64();
+            var version = reader.ReadString();
+
+            var entry = GetEntry(game);
+            var target = DataPath(game);
+            entry.Total = size;
+
+            var part = target.WithName(string.Concat(target.Filename, ".part"));
+            await using (var file = _resources.UserData.OpenWrite(part))
             {
                 var chunk = new byte[81920];
+                long received = 0;
                 int read;
                 while ((read = await stream.ReadAsync(chunk)) > 0)
                 {
-                    complete = Write(download, chunk.AsSpan(0, read));
+                    received += read;
+                    if (received > size)
+                        throw new IOException("Game data is larger than the server said.");
+
+                    await file.WriteAsync(chunk.AsMemory(0, read));
+                    Interlocked.Exchange(ref entry.Received, received);
                 }
+
+                if (received != size)
+                    throw new IOException("Game data ended early.");
             }
 
-            if (!complete)
-                throw new IOException("Game data ended early.");
-
-            _task.RunOnMainThread(() => Finish(download.Game, download.Part, download.Target, download.Version, download.Size));
+            var finished = game;
+            _task.RunOnMainThread(() => Finish(finished, part, target, version, size));
         }
         catch (Exception e)
         {
@@ -277,8 +215,6 @@ public sealed partial class WGGameDataManager
         SetManifest(game, size, version);
         GetEntry(game).Status = WGGameDataStatus.Ready;
     }
-
-    private sealed record Download(string Game, long Size, string Version, ResPath Part, ResPath Target, Stream File);
 
     private sealed class Entry
     {

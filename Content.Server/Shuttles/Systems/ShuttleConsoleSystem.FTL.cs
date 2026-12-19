@@ -30,7 +30,7 @@ public sealed partial class ShuttleConsoleSystem
 
     /// <summary>Shuttles with at most this many tiles can always jump, without the nearby-grid check.</summary>
 
-    [Dependency] private readonly IMapManager _ftlMapManager = default!;
+    [Dependency] private readonly SharedMapSystem _ftlMapManager = default!;
     [Dependency] private readonly IConfigurationManager _ftlCfg = default!;
 
     private readonly List<Entity<MapGridComponent>> _ftlProximityGrids = new();

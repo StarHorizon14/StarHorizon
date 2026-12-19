@@ -16,31 +16,6 @@ namespace Content;
 /// </summary>
 public static class WGEngineCompat
 {
-    /// <summary>v295 has the grid query on the map system; v268 keeps it on the map manager.</summary>
-    public static void FindGridsIntersecting(this SharedMapSystem map, MapId mapId, Box2 worldAABB,
-        ref List<Entity<MapGridComponent>> grids, bool approx = IMapManager.Approximate, bool includeMap = IMapManager.IncludeMap)
-    {
-        IoCManager.Resolve<IMapManager>().FindGridsIntersecting(mapId, worldAABB, ref grids, approx, includeMap);
-    }
-
-    /// <inheritdoc cref="FindGridsIntersecting(SharedMapSystem, MapId, Box2, ref List{Entity{MapGridComponent}}, bool, bool)"/>
-    public static void FindGridsIntersecting(this SharedMapSystem map, MapId mapId, Box2Rotated worldBounds,
-        ref List<Entity<MapGridComponent>> grids, bool approx = IMapManager.Approximate, bool includeMap = IMapManager.IncludeMap)
-    {
-        IoCManager.Resolve<IMapManager>().FindGridsIntersecting(mapId, worldBounds, ref grids, approx, includeMap);
-    }
-
-    /// <summary>How many tiles of a grid are not space; v295 counts them, here they are walked.</summary>
-    public static int GetFilledTileCount(this SharedMapSystem map, Entity<MapGridComponent> grid)
-    {
-        var count = 0;
-        var tiles = map.GetAllTilesEnumerator(grid.Owner, grid.Comp);
-        while (tiles.MoveNext(out _))
-            count++;
-
-        return count;
-    }
-
     /// <summary>v295's name for <see cref="EntityPrototype.TryGetComponent{T}(out T, IComponentFactory)"/>.</summary>
     public static bool TryComp<T>(this EntityPrototype proto, [NotNullWhen(true)] out T? component, IComponentFactory factory)
         where T : IComponent, new()

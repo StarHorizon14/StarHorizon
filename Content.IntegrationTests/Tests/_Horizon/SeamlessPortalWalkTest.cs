@@ -278,7 +278,7 @@ public sealed class SeamlessPortalWalkTest : InteractionTest
             else
                 _mapB = MapData.MapId;
 
-            var gridB = MapMan.CreateGridEntity(_mapB);
+            var gridB = SEntMan.System<Robust.Shared.GameObjects.SharedMapSystem>().CreateGridEntity(_mapB);
             _gridB = gridB;
             Transform.SetWorldPositionRotation(gridB, otherMap ? new Vector2(7f, -3f) : new Vector2(60f, 25f), gridBRotation);
 
@@ -521,12 +521,14 @@ internal sealed class TestViewport(Vector2i size) : IClydeViewport
     public long Id => -1;
     public IRenderTexture RenderTarget => null!;
     public IRenderTexture LightRenderTarget => null!;
+    public IRenderTexture FovRenderTarget => null!;
     public IEye? Eye { get; set; }
     public Vector2i Size { get; } = size;
 #pragma warning disable CS0067
     public event Action<ClearCachedViewportResourcesEvent>? ClearCachedResources;
 #pragma warning restore CS0067
     public Color? ClearColor { get; set; }
+    public bool ClearWhenMissingEye { get; set; }
     public Vector2 RenderScale { get; set; } = Vector2.One;
     public bool AutomaticRender { get; set; }
 

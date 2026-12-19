@@ -46,7 +46,6 @@ public sealed partial class GridVehicleMoverSystem : EntitySystem
     [Dependency] private SharedDoorSystem _door = default!;
     [Dependency] private EntityLookupSystem _lookup = default!;
     [Dependency] private SharedMapSystem _map = default!;
-    [Dependency] private IMapManager _mapManager = default!; // StarHorizon: engine v268 finds grids through IMapManager
     [Dependency] private MobStateSystem _mobState = default!;
     [Dependency] private INetManager _net = default!;
     [Dependency] private SharedPhysicsSystem _physics = default!;

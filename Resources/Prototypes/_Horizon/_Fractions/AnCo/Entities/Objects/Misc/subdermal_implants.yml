@@ -32,7 +32,6 @@
   suffix: StarHorizon, AnCo
   description: Телепортирует объект к вам, не знаю почему. БСС?
   components:
-  - type: Timer
   - type: TimedSpawner
     prototypes:
     - ClosetSmallAnCo
@@ -48,7 +47,6 @@
   name: Блюспейс телепортация
   suffix: StarHorizon, AnCo
   components:
-  - type: Timer
   - type: TimedSpawner
     prototypes:
     - ClosetSmallAnCoJobMiliGalax
@@ -64,7 +62,6 @@
   name: Блюспейс телепортация
   suffix: StarHorizon, AnCo
   components:
-  - type: Timer
   - type: TimedSpawner
     prototypes:
     - ClosetSmallAnCoJobStarDust
@@ -80,7 +77,6 @@
   name: Блюспейс телепортация
   suffix: StarHorizon, AnCo
   components:
-  - type: Timer
   - type: TimedSpawner
     prototypes:
     - ClosetSmallAnCoJobSubea

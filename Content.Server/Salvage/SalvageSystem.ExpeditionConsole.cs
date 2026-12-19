@@ -13,7 +13,6 @@ using Content.Shared.Mobs.Components; // Frontier
 using Content.Shared.NPC.Components; // Frontier
 using Content.Shared.NPC; // Frontier
 using Content.Shared.Popups; // Frontier
-using Content.Shared.Station.Components; // Frontier
 using Content.Shared._NF.CCVar; // Frontier
 using Robust.Shared.Map.Components; // Frontier
 using Robust.Shared.Physics.Components; // Frontier

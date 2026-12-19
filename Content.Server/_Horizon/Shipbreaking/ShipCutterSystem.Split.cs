@@ -56,7 +56,7 @@ public sealed partial class ShipCutterSystem
 
     private void SplitOff(EntityUid oldUid, MapGridComponent oldGrid, GridCutsComponent oldCuts, HashSet<Vector2i> moved)
     {
-        var newGrid = MapManager.CreateGridEntity(Transform(oldUid).MapID);
+        var newGrid = MapSystem.CreateGridEntity(Transform(oldUid).MapID);
         var (position, rotation) = TransformSystem.GetWorldPositionRotation(oldUid);
         TransformSystem.SetWorldPositionRotation(newGrid.Owner, position, rotation);
 

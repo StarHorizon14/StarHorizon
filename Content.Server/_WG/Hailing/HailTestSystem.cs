@@ -32,7 +32,7 @@ public sealed partial class HailTestSystem : EntitySystem
     [Dependency] private SharedGodmodeSystem _godmode = default!;
     [Dependency] private SharedHumanoidAppearanceSystem _humanoid = default!;
     [Dependency] private HailingSystem _hailing = default!;
-    [Dependency] private IMapManager _mapManager = default!; // StarHorizon: grids are made through the map manager here
+    [Dependency] private SharedMapSystem _mapManager = default!; // StarHorizon: grids are made through the map manager here
     [Dependency] private Content.Server.Clothing.Systems.OutfitSystem _outfit = default!; // StarHorizon: SetOutfit lives here
 
     private static readonly EntProtoId ConsolePrototype = "ComputerShuttle";

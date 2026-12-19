@@ -19,11 +19,13 @@ public enum MameArcadeStreamKind : byte
 /// </summary>
 public sealed class MsgMameArcadeStream : NetMessage
 {
-    // WG-PORT(Engine): this engine has no per-message sequence channel, so everything here shares one ordered
-    // channel and a large picture can hold up inputs.
+    // Their own channels, so a large picture can't hold up the sound or a 2-player game's inputs.
+    private const int AudioChannel = 14;
+    private const int VideoChannel = 15;
 
     public override MsgGroups MsgGroup => MsgGroups.Command;
     public override NetDeliveryMethod DeliveryMethod => NetDeliveryMethod.ReliableOrdered;
+    public override int SequenceChannel => Kind == MameArcadeStreamKind.Video ? VideoChannel : AudioChannel;
 
     public NetEntity Cabinet;
     public MameArcadeStreamKind Kind;
@@ -50,4 +52,6 @@ public sealed class MsgMameArcadeStream : NetMessage
         buffer.Write(Data.Length);
         buffer.Write(Data);
     }
+
+    public override int EstimateBufferSize() => 9 + Data.Length;
 }

@@ -456,7 +456,7 @@ public sealed class WGObserverPresenceTab : BoxContainer
 
         if (text.Length == 0)
             ChangeMarker(m => m.Color = null);
-        else if (Color.TryFromHex(text) != null)
+        else if (Color.TryFromHex(text, out _))
             ChangeMarker(m => m.Color = text);
         else
             _colour.Text = data.Marker.Color ?? string.Empty;

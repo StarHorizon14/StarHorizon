@@ -695,16 +695,12 @@ public sealed partial class MameArcadeWindow : DefaultWindow
 
     private async void Import()
     {
-        // WG-PORT(Engine): this engine's file dialog gives no file name. Chips are found by checksum across every zip,
-        // so any name serves.
-        var stream = await _dialogs.OpenFile(
+        var (stream, name) = await _dialogs.GetFileAndName(
             new FileDialogFilters(new FileDialogFilters.Group("zip")),
             FileAccess.Read);
 
-        if (stream == null)
+        if (stream == null || name == null)
             return;
-
-        var name = $"import-{DateTime.Now:yyyyMMdd-HHmmss}.zip";
 
         await using (stream)
         {

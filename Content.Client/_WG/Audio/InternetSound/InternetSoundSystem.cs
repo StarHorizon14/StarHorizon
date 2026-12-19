@@ -1,8 +1,8 @@
 using System.IO;
 using System.Linq;
 using System.Numerics;
-using Content.Client.Audio;
 using Content.Client._WG.ShipPa;
+using Content.Client.Audio;
 using Content.Shared._WG.Audio.InternetSound;
 using Content.Shared._WG.CCVar;
 using Content.Shared.CCVar;
@@ -14,6 +14,7 @@ using Robust.Shared.Audio;
 using Robust.Shared.Audio.Components;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Configuration;
+using Robust.Shared.Network.Transfer;
 using Robust.Shared.Player;
 using Robust.Shared.Timing;
 
@@ -27,6 +28,7 @@ namespace Content.Client._WG.Audio.InternetSound;
 /// </summary>
 public sealed partial class InternetSoundSystem : EntitySystem
 {
+    [Dependency] private ITransferManager _transfer = default!;
     [Dependency] private ITaskManager _task = default!;
     [Dependency] private IConfigurationManager _cfg = default!;
     [Dependency] private IClientConsoleHost _console = default!;
@@ -45,17 +47,21 @@ public sealed partial class InternetSoundSystem : EntitySystem
     private static readonly TimeSpan FreeTimeout = TimeSpan.FromSeconds(30);
 
     /// <summary>
-    /// StarHorizon: internet sounds arriving as chunk events, by transfer, until the server closes each one.
-    /// Wolfgate receives them through the engine's ITransferManager, which this engine version doesn't have.
+    /// The transfer key outlives entity systems, which are rebuilt on reconnect, so it routes to the live instance.
     /// </summary>
-    private readonly Dictionary<int, IncomingTransfer> _incoming = new();
+    private static readonly List<WeakReference<ReceiverRegistration>> Receivers = new();
 
-    private sealed class IncomingTransfer
+    private ReceiverRegistration _registration = default!;
+
+    private sealed class ReceiverRegistration
     {
-        public readonly MemoryStream Buffer = new();
-        public Header? Header;
-        public int HeaderLength = -1;
-        public bool Failed;
+        public readonly WeakReference<ITransferManager> Transfer;
+        public InternetSoundSystem? Receiver;
+
+        public ReceiverRegistration(ITransferManager transfer)
+        {
+            Transfer = new WeakReference<ITransferManager>(transfer);
+        }
     }
 
     private sealed record Header(int Id, string Title, string Requester, bool IsPa);
@@ -107,13 +113,39 @@ public sealed partial class InternetSoundSystem : EntitySystem
 
         _resources = InternetSoundResources.For(_resourceCache);
         InitializeReplay();
+        UpdatesBefore.Add(typeof(ShipPaMeshSystem));
 
         // The engine starts new music on its own audio frame; run after it so we can re-pause in the same frame.
         UpdatesAfter.Add(typeof(AudioSystem));
 
-        UpdatesBefore.Add(typeof(ShipPaMeshSystem));
+        lock (Receivers)
+        {
+            ReceiverRegistration? registration = null;
+            for (var i = Receivers.Count - 1; i >= 0; i--)
+            {
+                if (!Receivers[i].TryGetTarget(out var existing) || !existing.Transfer.TryGetTarget(out var transfer))
+                {
+                    Receivers.RemoveAt(i);
+                    continue;
+                }
 
-        SubscribeNetworkEvent<InternetSoundChunkEvent>(OnChunk);
+                if (ReferenceEquals(transfer, _transfer))
+                    registration = existing;
+            }
+
+            if (registration == null)
+            {
+                registration = new ReceiverRegistration(_transfer);
+                // The transfer manager owns this registration through its callback; the static list does not.
+                var route = registration;
+                _transfer.RegisterTransferMessage(InternetSoundProtocol.TransferKey, ev => Route(route, ev));
+                Receivers.Add(new WeakReference<ReceiverRegistration>(registration));
+            }
+
+            _registration = registration;
+            registration.Receiver = this;
+        }
+
         SubscribeNetworkEvent<InternetSoundPlayingEvent>(OnPlaying);
         SubscribeNetworkEvent<InternetSoundReleaseEvent>(OnRelease);
         SubscribeNetworkEvent<InternetSoundStopEvent>(OnStop);
@@ -145,9 +177,11 @@ public sealed partial class InternetSoundSystem : EntitySystem
         _globalStreams.Clear();
         _pendingPlays.Clear();
 
-        foreach (var incoming in _incoming.Values)
-            incoming.Buffer.Dispose();
-        _incoming.Clear();
+        lock (Receivers)
+        {
+            if (_registration.Receiver == this)
+                _registration.Receiver = null;
+        }
     }
 
     public override void FrameUpdate(float frameTime)
@@ -266,74 +300,51 @@ public sealed partial class InternetSoundSystem : EntitySystem
     /// <summary>
     /// Reads the header first so the radio shows while audio is still arriving, then mounts the track and
     /// tells the server it's ready. Nothing plays until the server says so.
-    /// StarHorizon: fed by chunk events in place of Wolfgate's engine transfer stream.
     /// </summary>
-    private void OnChunk(InternetSoundChunkEvent ev)
+    private static async void Route(ReceiverRegistration registration, TransferReceivedEvent ev)
     {
-        if (_shutdown)
-            return;
-
-        if (!_incoming.TryGetValue(ev.Transfer, out var incoming))
-            _incoming[ev.Transfer] = incoming = new IncomingTransfer();
-
-        if (!incoming.Failed && ev.Data.Length > 0)
+        InternetSoundSystem? receiver;
+        lock (Receivers)
         {
-            try
+            receiver = registration.Receiver;
+        }
+
+        Header? header = null;
+        try
+        {
+            await using var stream = ev.DataStream;
+
+            var lengthBytes = new byte[4];
+            await stream.ReadExactlyAsync(lengthBytes);
+            var headerLength = lengthBytes[0] | lengthBytes[1] << 8 | lengthBytes[2] << 16 | lengthBytes[3] << 24;
+            if (headerLength is <= 0 or > InternetSoundProtocol.MaxHeaderBytes)
+                throw new IOException($"Bad internet sound header length {headerLength}.");
+
+            var headerBytes = new byte[headerLength];
+            await stream.ReadExactlyAsync(headerBytes);
+            var loaded = header = ReadHeader(headerBytes);
+            receiver?._task.RunOnMainThread(() => receiver.BeginLoading(loaded));
+
+            // Capped so a bad or oversized transfer can't exhaust client memory.
+            using var buffer = new MemoryStream();
+            var chunk = new byte[81920];
+            int read;
+            while ((read = await stream.ReadAsync(chunk)) > 0)
             {
-                if (incoming.Buffer.Length + ev.Data.Length > InternetSoundProtocol.MaxPayloadBytes + InternetSoundProtocol.MaxHeaderBytes + 4)
+                if (buffer.Length + read > InternetSoundProtocol.MaxPayloadBytes)
                     throw new IOException("Internet sound is larger than the client limit.");
 
-                incoming.Buffer.Write(ev.Data, 0, ev.Data.Length);
-                TryReadHeader(incoming);
+                buffer.Write(chunk, 0, read);
             }
-            catch (Exception e)
-            {
-                incoming.Failed = true;
-                FailLoading(incoming.Header, e);
-            }
+
+            var audio = buffer.ToArray();
+            receiver?._task.RunOnMainThread(() => receiver.FinishLoading(loaded, audio));
         }
-
-        if (!ev.End)
-            return;
-
-        _incoming.Remove(ev.Transfer);
-        using var buffer = incoming.Buffer;
-        if (incoming.Failed)
-            return;
-
-        if (!ev.Complete || incoming.Header is not { } header)
+        catch (Exception e)
         {
-            // The server stopped or replaced the track part way; it tells us about that on its own.
-            if (incoming.Header is { } partial)
-                _loading.Remove(partial.Id);
-            return;
+            var failed = header;
+            receiver?._task.RunOnMainThread(() => receiver.FailLoading(failed, e));
         }
-
-        var start = 4 + incoming.HeaderLength;
-        var audio = buffer.GetBuffer().AsSpan(start, (int) buffer.Length - start).ToArray();
-        FinishLoading(header, audio);
-    }
-
-    /// <summary>Reads the length-prefixed header once enough of the transfer has arrived, and starts loading.</summary>
-    private void TryReadHeader(IncomingTransfer incoming)
-    {
-        if (incoming.Header != null || incoming.Buffer.Length < 4)
-            return;
-
-        var bytes = incoming.Buffer.GetBuffer();
-        if (incoming.HeaderLength < 0)
-        {
-            var length = bytes[0] | bytes[1] << 8 | bytes[2] << 16 | bytes[3] << 24;
-            if (length is <= 0 or > InternetSoundProtocol.MaxHeaderBytes)
-                throw new IOException($"Bad internet sound header length {length}.");
-            incoming.HeaderLength = length;
-        }
-
-        if (incoming.Buffer.Length < 4 + incoming.HeaderLength)
-            return;
-
-        var header = incoming.Header = ReadHeader(bytes.AsSpan(4, incoming.HeaderLength).ToArray());
-        BeginLoading(header);
     }
 
     private static Header ReadHeader(byte[] bytes)

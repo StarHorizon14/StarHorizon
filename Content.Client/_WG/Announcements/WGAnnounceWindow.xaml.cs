@@ -157,8 +157,7 @@ public sealed partial class WGAnnounceWindow : DefaultWindow
 
     private void OnAccentHexChanged(LineEdit.LineEditEventArgs args)
     {
-        // StarHorizon: this engine's TryFromHex returns a nullable colour rather than taking an out parameter.
-        if (Color.TryFromHex(args.Text) is not { } color)
+        if (!Color.TryFromHex(args.Text, out var color))
             return;
 
         SetAccent(color, updateHex: false, updatePicker: true);

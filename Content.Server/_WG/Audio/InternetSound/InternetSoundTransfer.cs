@@ -69,10 +69,6 @@ internal sealed class InternetSoundTransferQueue
                 await stream.WriteAsync(chunk.AsMemory(0, count), cancel);
                 offset += count;
             }
-
-            // StarHorizon: tell the client the chunks it has make up the whole sound.
-            if (stream is InternetSoundChunkStream chunks)
-                chunks.MarkComplete();
         }
         finally
         {

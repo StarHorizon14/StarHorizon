@@ -58,7 +58,7 @@ public sealed class ShipyardPurchaseTest
         {
             // Станция с одним гридом, к которому пристыковываются купленные шаттлы.
             mapSystem.CreateMap(out var mapId);
-            var stationGrid = server.MapMan.CreateGridEntity(mapId);
+            var stationGrid = server.System<SharedMapSystem>().CreateGridEntity(mapId);
             mapSystem.SetTile(stationGrid, Vector2i.Zero, new Tile(1));
             var station = stationSystem.InitializeNewStation(
                 new Content.Shared.Station.StationConfig

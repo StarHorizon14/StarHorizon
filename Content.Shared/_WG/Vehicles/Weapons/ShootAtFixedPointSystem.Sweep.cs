@@ -102,7 +102,7 @@ public sealed partial class ShootAtFixedPointSystem
 
         _grids.Clear();
         _moving.Clear();
-        _mapManager.FindGridsIntersecting(map, Box2.FromTwoPoints(start, end).Enlarged(GridReach), ref _grids, approx: true, includeMap: false);
+        _mapSystem.FindGridsIntersecting(map, Box2.FromTwoPoints(start, end).Enlarged(GridReach), ref _grids, approx: true, includeMap: false);
         foreach (var grid in _grids)
         {
             var velocity = GridPointVelocity(grid, end);

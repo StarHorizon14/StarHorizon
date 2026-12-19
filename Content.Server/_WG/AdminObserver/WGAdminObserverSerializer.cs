@@ -108,7 +108,7 @@ public static class WGAdminObserverSerializer
         marker.Glyph = Clamp(marker.Glyph, WGAdminObserverData.MaxNameLength);
         marker.Shield = Clamp(marker.Shield, WGAdminObserverData.MaxNameLength);
         marker.Aura = Clamp(marker.Aura, WGAdminObserverData.MaxNameLength);
-        if (marker.Color != null && Color.TryFromHex(marker.Color) == null)
+        if (marker.Color != null && !Color.TryFromHex(marker.Color, out _))
             marker.Color = null;
 
         if (data.Kit != null)

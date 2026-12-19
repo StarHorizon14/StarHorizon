@@ -1,5 +1,3 @@
-// WG-PORT(EngineTransfer): Engine v268 has no ITransferManager. Define WG_PORT_ENGINETRANSFER once it is ported.
-#if WG_PORT_ENGINETRANSFER
 #nullable enable
 using System;
 using System.Collections;
@@ -335,4 +333,3 @@ public sealed class ShipPaAudienceTest : InteractionTest
     private static HashSet<INetChannel> Recipients(object track) => (HashSet<INetChannel>) GetField(track, "Recipients")!;
     private static object? GetField(object instance, string name) => instance.GetType().GetField(name, Fields)!.GetValue(instance);
 }
-#endif

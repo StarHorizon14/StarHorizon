@@ -11,11 +11,12 @@ namespace Content.Shared._WG.MameArcade;
 /// </summary>
 public sealed class MsgMameArcadeInput : NetMessage
 {
-    // WG-PORT(Engine): this engine has no per-message sequence channel, so everything here shares one ordered
-    // channel and a large picture can hold up inputs.
+    // Its own channel, so a large reliable message elsewhere can't hold inputs back.
+    private const int Channel = 13;
 
     public override MsgGroups MsgGroup => MsgGroups.Command;
     public override NetDeliveryMethod DeliveryMethod => NetDeliveryMethod.ReliableOrdered;
+    public override int SequenceChannel => Channel;
 
     public NetEntity Cabinet;
     public int FirstFrame;
@@ -72,4 +73,6 @@ public sealed class MsgMameArcadeInput : NetMessage
         buffer.Write(Margin);
         buffer.Write(Delay);
     }
+
+    public override int EstimateBufferSize() => 19 + Inputs.Length * 2;
 }

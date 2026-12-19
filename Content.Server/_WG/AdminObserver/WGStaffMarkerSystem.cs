@@ -126,6 +126,6 @@ public sealed partial class WGStaffMarkerSystem : EntitySystem
         if (!host)
             return WGStaffMarkerComponent.StaffColor;
 
-        return saved != null && Color.TryFromHex(saved) is { A: > 0f } color ? color : WGStaffMarkerComponent.HostColor;
+        return saved != null && Color.TryFromHex(saved, out var savedColor) && savedColor.A > 0f ? savedColor : WGStaffMarkerComponent.HostColor;
     }
 }

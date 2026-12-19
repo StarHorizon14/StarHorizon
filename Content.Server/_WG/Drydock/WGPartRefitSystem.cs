@@ -224,7 +224,7 @@ public sealed partial class WGPartRefitSystem : EntitySystem
         }
 
         if (changed)
-            _construction.RefreshParts(machine, comp);
+            _construction.RefreshParts((machine, comp));
     }
 
     /// <summary>The tier a part rating reaches on a refit line: how many leading tiers it meets.</summary>

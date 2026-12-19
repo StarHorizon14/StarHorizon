@@ -32,8 +32,8 @@ public sealed partial class ShootAtFixedPointSystem : EntitySystem
     public const float AbsoluteMaxFixedRange = 64f;
 
     [Dependency] private SharedBroadphaseSystem _broadphase = default!;
+    [Dependency] private SharedMapSystem _mapSystem = default!;
     [Dependency] private GunAimGuardSystem _aimGuard = default!;
-    [Dependency] private IMapManager _mapManager = default!; // StarHorizon: engine v268 finds grids through IMapManager
     [Dependency] private INetManager _net = default!;
     [Dependency] private SharedPhysicsSystem _physics = default!;
     [Dependency] private SharedProjectileSystem _projectiles = default!;

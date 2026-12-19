@@ -3,16 +3,16 @@ using System.Linq;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
+using Content.Server._WG.ShipPa;
 using Content.Server.Administration.Logs;
 using Content.Server.Administration.Managers;
-using Content.Server._WG.ShipPa;
 using Content.Shared._WG.Audio.InternetSound;
 using Content.Shared._WG.CCVar;
+using Content.Shared._WG.ShipPa;
 using Content.Shared.Administration;
 using Content.Shared.Database;
 using Content.Shared.GameTicking;
 using Content.Shared.Popups;
-using Content.Shared._WG.ShipPa;
 using Robust.Shared.Enums;
 using Robust.Server.Player;
 using Robust.Shared.Asynchronous;
@@ -21,6 +21,7 @@ using Robust.Shared.Audio.Systems;
 using Robust.Shared.Configuration;
 using Robust.Shared.ContentPack;
 using Robust.Shared.Network;
+using Robust.Shared.Network.Transfer;
 using Robust.Shared.Player;
 using Robust.Shared.Timing;
 
@@ -37,6 +38,7 @@ namespace Content.Server._WG.Audio.InternetSound;
 /// </remarks>
 public sealed partial class InternetSoundSystem : EntitySystem
 {
+    [Dependency] private ITransferManager _transfer = default!;
     [Dependency] private IPlayerManager _players = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private ITaskManager _task = default!;
@@ -138,6 +140,7 @@ public sealed partial class InternetSoundSystem : EntitySystem
         _resources = InternetSoundResources.For(_resourceManager);
 
         // Send-only here; clients register the receiving side.
+        _transfer.RegisterTransferMessage(InternetSoundProtocol.TransferKey);
 
         SubscribeNetworkEvent<InternetSoundStateRequestEvent>(OnStateRequest);
         SubscribeNetworkEvent<InternetSoundReadyEvent>(OnClientReady);
@@ -581,6 +584,14 @@ public sealed partial class InternetSoundSystem : EntitySystem
         SendState();
     }
 
+    private void OnTrackFinished(ref ShipPaTrackFinishedEvent ev)
+    {
+        if (ev.Key != TrackKey || !_byGrid.TryGetValue(ev.Grid, out var id) || !_tracks.TryGetValue(id, out var track))
+            return;
+
+        Finish(track);
+    }
+
     /// <summary>
     /// The sound played through to its end on its own.
     /// </summary>
@@ -696,9 +707,6 @@ public sealed partial class InternetSoundSystem : EntitySystem
         }
     }
 
-    /// <summary>StarHorizon: numbers chunk transfers so a client can tell them apart.</summary>
-    private int _wgNextTransfer;
-
     private Task<Stream> OpenTransfer(INetChannel channel, CancellationToken cancel)
     {
         // Queued senders can resume on a worker thread; network connection state belongs to the game thread.
@@ -708,10 +716,7 @@ public sealed partial class InternetSoundSystem : EntitySystem
             try
             {
                 cancel.ThrowIfCancellationRequested();
-                // StarHorizon: no engine transfers here; the audio goes out as ordered chunk events.
-                var transfer = ++_wgNextTransfer;
-                completion.SetResult(new InternetSoundChunkStream(_task.RunOnMainThread,
-                    ev => { if (channel.IsConnected) RaiseNetworkEvent(ev, channel); }, transfer));
+                completion.SetResult(_transfer.StartTransfer(channel, InternetSoundProtocol.TransferKey));
             }
             catch (Exception e)
             {
@@ -768,13 +773,5 @@ public sealed partial class InternetSoundSystem : EntitySystem
         }
 
         return payload.ToArray();
-    }
-
-    private void OnTrackFinished(ref ShipPaTrackFinishedEvent ev)
-    {
-        if (ev.Key != TrackKey || !_byGrid.TryGetValue(ev.Grid, out var id) || !_tracks.TryGetValue(id, out var track))
-            return;
-
-        Finish(track);
     }
 }

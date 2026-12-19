@@ -206,7 +206,7 @@ public sealed class WolfgateColorPopup : Popup
         var text = _hex.Text.Trim();
         if (!text.StartsWith('#'))
             text = "#" + text;
-        if (text.Length != 7 || Color.TryFromHex(text) is not { } color)
+        if (text.Length != 7 || !Color.TryFromHex(text, out var color))
             return;
         SetExact(color, _hex);
     }

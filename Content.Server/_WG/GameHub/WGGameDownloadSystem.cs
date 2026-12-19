@@ -9,6 +9,7 @@ using Robust.Shared.Asynchronous;
 using Robust.Shared.Configuration;
 using Robust.Shared.ContentPack;
 using Robust.Shared.Network;
+using Robust.Shared.Network.Transfer;
 using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
 
@@ -17,12 +18,15 @@ namespace Content.Server._WG.GameHub;
 /// <summary>Streams a game's data to the players who ask for it, at a capped rate.</summary>
 public sealed partial class WGGameDownloadSystem : EntitySystem
 {
+    private const int ChunkSize = 8192;
+
     [Dependency] private IConfigurationManager _cfg = default!;
     [Dependency] private IPlayerManager _players = default!;
     [Dependency] private IServerNetManager _net = default!;
     [Dependency] private IPrototypeManager _protos = default!;
     [Dependency] private IResourceManager _resources = default!;
     [Dependency] private ITaskManager _task = default!;
+    [Dependency] private ITransferManager _transfer = default!;
 
     private readonly Dictionary<string, Task<(long Size, string Version)>> _manifests = new();
     private readonly HashSet<NetUserId> _active = new();
@@ -32,10 +36,10 @@ public sealed partial class WGGameDownloadSystem : EntitySystem
     {
         base.Initialize();
 
+        _transfer.RegisterTransferMessage(WGGameHubProtocol.TransferKey);
         _slots = new SemaphoreSlim(Math.Max(1, _cfg.GetCVar(WGGameHubCVars.MaxDownloads)));
 
         _net.RegisterNetMessage<MsgWGGameData>(OnMessage);
-        _net.RegisterNetMessage<MsgWGGameChunk>();
     }
 
     private void OnMessage(MsgWGGameData message)
@@ -74,7 +78,7 @@ public sealed partial class WGGameDownloadSystem : EntitySystem
     private static MsgWGGameData Failed(string game) => new() { Kind = WGGameDataMessage.DownloadFailed, Game = game };
 
     // The player may have left while the worker read the file.
-    private void SendIfConnected(NetMessage message, INetChannel channel)
+    private void SendIfConnected(MsgWGGameData message, INetChannel channel)
     {
         _task.RunOnMainThread(() =>
         {
@@ -135,22 +139,19 @@ public sealed partial class WGGameDownloadSystem : EntitySystem
             await _slots.WaitAsync();
             acquired = true;
 
+            await using var stream = await OpenTransfer(channel);
             await using var file = _resources.ContentFileRead(game.DataPath);
 
-            var index = 0;
-            SendChunk(channel, game.ID, index++, EncodeHeader(game.ID, size, version));
+            await stream.WriteAsync(EncodeHeader(game.ID, size, version));
 
             var bytesPerSecond = Math.Max(1, _cfg.GetCVar(WGGameHubCVars.DownloadRate)) * 1024L;
-            var chunk = new byte[WGGameHubProtocol.ChunkSize];
+            var chunk = new byte[ChunkSize];
             var timer = Stopwatch.StartNew();
             long sent = 0;
             int read;
             while ((read = await file.ReadAsync(chunk)) > 0)
             {
-                if (!channel.IsConnected)
-                    return;
-
-                SendChunk(channel, game.ID, index++, chunk.AsSpan(0, read).ToArray());
+                await stream.WriteAsync(chunk.AsMemory(0, read));
                 sent += read;
 
                 var ahead = sent * 1000 / bytesPerSecond - timer.ElapsedMilliseconds;
@@ -160,6 +161,7 @@ public sealed partial class WGGameDownloadSystem : EntitySystem
         }
         catch (Exception e)
         {
+            // Usually a client that disconnected mid-download.
             Log.Warning($"Game download to {session.Name} failed: {e.Message}");
             _task.RunOnMainThread(() =>
             {
@@ -176,13 +178,25 @@ public sealed partial class WGGameDownloadSystem : EntitySystem
         }
     }
 
-    // The read loop runs on a worker thread, and the connection belongs to the game thread.
-    private void SendChunk(INetChannel channel, string game, int index, byte[] data)
+    private Task<Stream> OpenTransfer(INetChannel channel)
     {
-        SendIfConnected(new MsgWGGameChunk { Game = game, Index = index, Data = data }, channel);
+        // This can resume on a worker thread, and connection state belongs to the game thread.
+        var completion = new TaskCompletionSource<Stream>(TaskCreationOptions.RunContinuationsAsynchronously);
+        _task.RunOnMainThread(() =>
+        {
+            try
+            {
+                completion.SetResult(_transfer.StartTransfer(channel, WGGameHubProtocol.TransferKey));
+            }
+            catch (Exception e)
+            {
+                completion.SetException(e);
+            }
+        });
+        return completion.Task;
     }
 
-    /// <summary>The first chunk of a download: what the file is.</summary>
+    /// <summary>The bytes that come before a game's data on its transfer stream.</summary>
     public static byte[] EncodeHeader(string game, long size, string version)
     {
         using var body = new MemoryStream();

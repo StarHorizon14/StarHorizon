@@ -69,7 +69,7 @@ public sealed class ExpeditionWavesTest
             mapSystem.SetTiles(map, grid, tiles);
 
             // A landed shuttle with the player beside it.
-            var shuttleGrid = server.Resolve<IMapManager>().CreateGridEntity(mapId);
+            var shuttleGrid = server.System<SharedMapSystem>().CreateGridEntity(mapId);
             shuttle = shuttleGrid.Owner;
             mapSystem.SetTile(shuttleGrid, Vector2i.Zero, plating);
             entMan.EnsureComponent<ShuttleComponent>(shuttle);

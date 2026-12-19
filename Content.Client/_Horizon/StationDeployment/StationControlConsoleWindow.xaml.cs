@@ -209,7 +209,7 @@ public sealed partial class StationControlConsoleWindow : FancyWindow
 
     private void UpdateIffColorPreview(string hex)
     {
-        if (Color.TryFromHex(hex) is { } color)
+        if (Color.TryFromHex(hex, out var color))
             IffColorPreview.PanelOverride = new StyleBoxFlat(color);
     }
 

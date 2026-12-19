@@ -23,7 +23,6 @@ public sealed partial class BarricadeSystem : EntitySystem
     [Dependency] private SharedInteractionSystem _interaction = default!;
     [Dependency] private EntityLookupSystem _lookup = default!;
     [Dependency] private SharedMapSystem _mapSystem = default!;
-    [Dependency] private Robust.Shared.Map.IMapManager _mapManager = default!; // StarHorizon: v268 finds grids through IMapManager
     [Dependency] private INetManager _net = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private SharedStackSystem _stack = default!;
@@ -231,7 +230,7 @@ public sealed partial class BarricadeSystem : EntitySystem
             return;
 
         var coordinates = GetCoordinates(args.Coordinates);
-        if (!_mapManager.TryFindGridAt(_transform.ToMapCoordinates(coordinates), out var gridId, out var gridComp) ||
+        if (!_mapSystem.TryFindGridAt(_transform.ToMapCoordinates(coordinates), out var gridId, out var gridComp) ||
             !_interaction.InRangeUnobstructed(full, coordinates, popup: false) ||
             !_turf.TryGetTileRef(coordinates, out var turf) ||
             !CanBuild(full, (gridId, gridComp), args.User, turf.Value, args.Direction))
@@ -318,7 +317,7 @@ public sealed partial class BarricadeSystem : EntitySystem
     private bool Build(Entity<FullSandbagComponent> full, EntityUid user, EntityCoordinates coordinates, Direction direction, out bool handled)
     {
         handled = false;
-        if (!_mapManager.TryFindGridAt(_transform.ToMapCoordinates(coordinates), out var gridId, out var gridComp) ||
+        if (!_mapSystem.TryFindGridAt(_transform.ToMapCoordinates(coordinates), out var gridId, out var gridComp) ||
             !_turf.TryGetTileRef(coordinates, out var tile))
         {
             return false;
@@ -362,7 +361,7 @@ public sealed partial class BarricadeSystem : EntitySystem
         if (TryComp(tool, out ItemToggleComponent? toggle) && !toggle.Activated)
             return false;
 
-        if (!_mapManager.TryFindGridAt(_transform.ToMapCoordinates(coordinates), out var gridId, out var gridComp))
+        if (!_mapSystem.TryFindGridAt(_transform.ToMapCoordinates(coordinates), out var gridId, out var gridComp))
             return false;
 
         tileRef = _mapSystem.GetTileRef(gridId, gridComp, coordinates);

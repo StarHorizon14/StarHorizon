@@ -41,7 +41,7 @@ public sealed partial class ShipPaMeshSystem : EntitySystem
 
     [Dependency] private IPlayerManager _players = default!;
     [Dependency] private SharedMapSystem _maps = default!;
-    [Dependency] private IMapManager _mapManager = default!; // WOLFGATE(ShipPa): grid lookup in engine v268
+    [Dependency] private SharedMapSystem _mapManager = default!; // WOLFGATE(ShipPa): grid lookup in engine v268
     [Dependency] private IConfigurationManager _cfg = default!;
 
     private float _personalVolume = 1f;

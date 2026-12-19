@@ -20,7 +20,6 @@ namespace Content.Client._Horizon.Mirage;
 public sealed class MirageBorderOverlay : Overlay
 {
     private readonly IEntityManager _entManager;
-    private readonly IMapManager _mapManager;
     private readonly ITileDefinitionManager _tileDefs;
     private readonly IResourceCache _cache;
     private readonly SharedTransformSystem _transform;
@@ -38,7 +37,6 @@ public sealed class MirageBorderOverlay : Overlay
     public MirageBorderOverlay(IEntityManager entManager)
     {
         _entManager = entManager;
-        _mapManager = IoCManager.Resolve<IMapManager>();
         _tileDefs = IoCManager.Resolve<ITileDefinitionManager>();
         _cache = IoCManager.Resolve<IResourceCache>();
         _transform = entManager.System<SharedTransformSystem>();
@@ -91,7 +89,7 @@ public sealed class MirageBorderOverlay : Overlay
         var worldAABB = bounds.CalcBoundingBox();
 
         _grids.Clear();
-        _mapManager.FindGridsIntersecting(mapId, bounds, ref _grids, approx: true, includeMap: true);
+        _map.FindGridsIntersecting(mapId, bounds, ref _grids, approx: true, includeMap: true);
 
         foreach (var grid in _grids)
         {

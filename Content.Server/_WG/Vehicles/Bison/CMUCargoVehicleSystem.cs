@@ -53,7 +53,7 @@ public sealed partial class CMUCargoVehicleSystem : EntitySystem
     [Dependency] private IRobustRandom _random = default!;
     [Dependency] private ThrowingSystem _throwing = default!;
     [Dependency] private AtmosphereSystem _atmos = default!; // StarHorizon: atmos hotspots stand in for ES tile fires
-    [Dependency] private Robust.Shared.Map.IMapManager _mapManager = default!;
+    [Dependency] private Robust.Shared.GameObjects.SharedMapSystem _mapManager = default!;
     [Dependency] private SharedMapSystem _map = default!;
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private SharedTransformSystem _transform = default!;

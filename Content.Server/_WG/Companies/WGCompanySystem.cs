@@ -178,7 +178,7 @@ public sealed partial class WGCompanySystem : EntitySystem
             var company = new Company
             {
                 Id = row.Id, Name = row.Name, Tag = row.Tag, Description = row.Description,
-                Colour = Color.TryFromHex(row.Colour) ?? Color.White, Owner = row.OwnerProfileId, Balance = row.Balance,
+                Colour = Color.TryFromHex(row.Colour, out var rowColour) ? rowColour : Color.White, Owner = row.OwnerProfileId, Balance = row.Balance,
                 Cut = row.Cut, Recruiting = row.Recruiting, Frozen = row.Frozen, ArtLocked = row.ArtLocked,
                 Logo = row.Logo?.Length == WGCompanyPolicy.LogoBytes ? row.Logo : null, LogoVersion = row.LogoVersion, LaunchFee = row.LaunchFee,
                 OpenRank = row.OpenRankId, Private = row.Private,

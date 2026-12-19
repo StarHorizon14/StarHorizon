@@ -81,6 +81,7 @@ public sealed partial class DockingScreen : BoxContainer
             UndockAllRequest.Invoke(dockedPorts);
         }
     }
+    // End Frontier
 
     private void OnView(NetEntity obj)
     {

@@ -20,19 +20,19 @@ namespace Content.Server._WG.Tether.PowerCord;
 [DataDefinition]
 public sealed partial class PowerCordNode : Node
 {
-    // StarHorizon: engine v268 node signature (plain components instead of Entity<T>)
     public override IEnumerable<Node> GetReachableNodes(
-        TransformComponent xform,
+        Entity<TransformComponent> xform,
         EntityQuery<NodeContainerComponent> nodeQuery,
         EntityQuery<TransformComponent> xformQuery,
-        MapGridComponent? grid,
+        Entity<MapGridComponent>? grid,
         IEntityManager entMan)
     {
-        if (!xform.Anchored || grid == null)
+        if (!xform.Comp.Anchored || grid is not { } gridEnt)
             yield break;
 
-        var tile = grid.TileIndicesFor(xform.Coordinates);
-        foreach (var node in NodeHelpers.GetNodesInTile(nodeQuery, grid, tile))
+        var maps = entMan.System<SharedMapSystem>();
+        var tile = maps.TileIndicesFor(gridEnt, xform.Comp.Coordinates);
+        foreach (var node in NodeHelpers.GetNodesInTile(nodeQuery, gridEnt, tile, maps))
         {
             // The voltage filter is applied by GetCompatibleNodes, which drops mismatched groups.
             if (node != this)
@@ -48,7 +48,7 @@ public sealed partial class PowerCordNode : Node
     /// same map and the far clamp names this one back. Anything less is not conductive.
     /// </summary>
     private bool TryGetPartnerNode(
-        TransformComponent xform,
+        Entity<TransformComponent> xform,
         EntityQuery<NodeContainerComponent> nodeQuery,
         EntityQuery<TransformComponent> xformQuery,
         IEntityManager entMan,
@@ -70,7 +70,7 @@ public sealed partial class PowerCordNode : Node
 
         // A cord never bridges two maps: the far hull may have jumped away this tick.
         if (!xformQuery.TryGetComponent(other, out var otherXform) || !otherXform.Anchored ||
-            otherXform.MapID == MapId.Nullspace || otherXform.MapID != xform.MapID)
+            otherXform.MapID == MapId.Nullspace || otherXform.MapID != xform.Comp.MapID)
             return false;
 
         if (!nodeQuery.TryGetComponent(other, out var container) ||

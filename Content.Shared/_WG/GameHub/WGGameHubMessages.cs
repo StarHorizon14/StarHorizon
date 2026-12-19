@@ -4,11 +4,10 @@ using Robust.Shared.Serialization;
 
 namespace Content.Shared._WG.GameHub;
 
-// WG-PORT(EngineTransfer): StarHorizon's engine has no ITransferManager, so game data goes as numbered chunk messages.
-/// <summary>Game data: chunk 0 is a header, the chunks after it are the file.</summary>
+/// <summary>Transfer stream carrying game data: a header, then the file.</summary>
 public static class WGGameHubProtocol
 {
-    public const int ChunkSize = 8192;
+    public const string TransferKey = "WGGameData";
     public const int MaxHeaderBytes = 1024;
 
     /// <summary>Longest sound lump name a client may report.</summary>
@@ -128,33 +127,4 @@ public sealed class WGGameLeaderboardEvent(string game, List<WGGameLeaderboardEn
 {
     public readonly string Game = game;
     public readonly List<WGGameLeaderboardEntry> Entries = entries;
-}
-
-/// <summary>One piece of a game's data. Sent unordered, so it carries its number.</summary>
-public sealed class MsgWGGameChunk : NetMessage
-{
-    public override MsgGroups MsgGroup => MsgGroups.Command;
-
-    public string Game = string.Empty;
-    public int Index;
-    public byte[] Data = Array.Empty<byte>();
-
-    public override void ReadFromBuffer(NetIncomingMessage buffer, IRobustSerializer serializer)
-    {
-        Game = buffer.ReadString();
-        Index = buffer.ReadVariableInt32();
-        var length = buffer.ReadVariableInt32();
-        if (length is < 0 or > WGGameHubProtocol.ChunkSize)
-            throw new InvalidOperationException("Bad game data chunk.");
-
-        Data = buffer.ReadBytes(length);
-    }
-
-    public override void WriteToBuffer(NetOutgoingMessage buffer, IRobustSerializer serializer)
-    {
-        buffer.Write(Game);
-        buffer.WriteVariableInt32(Index);
-        buffer.WriteVariableInt32(Data.Length);
-        buffer.Write(Data);
-    }
 }

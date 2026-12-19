@@ -28,7 +28,7 @@ namespace Content.Server._WG.AiCamp;
 public sealed partial class WGAiCampSystem : EntitySystem
 {
     [Dependency] private IAdminLogManager _adminLog = default!;
-    [Dependency] private IMapManager _mapManager = default!;
+    [Dependency] private SharedMapSystem _mapManager = default!;
     [Dependency] private IPrototypeManager _prototypes = default!;
     [Dependency] private IRobustRandom _random = default!;
     [Dependency] private BiomeSystem _biome = default!;

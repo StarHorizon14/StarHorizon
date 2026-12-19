@@ -2817,7 +2817,7 @@ entities:
       parent: 1
     - type: AtmosPipeColor
       color: '#990000FF'
-  - uid: 294
+  - uid: 304
     components:
     - type: Transform
       rot: 3.141592653589793 rad
@@ -3760,7 +3760,6 @@ entities:
       rot: -1.5707963267948966 rad
       pos: 2.5,4.5
       parent: 1
-    - type: Timer
   - uid: 452
     components:
     - type: Transform

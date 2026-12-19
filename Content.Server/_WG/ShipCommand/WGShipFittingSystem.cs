@@ -257,7 +257,7 @@ public sealed class WGShipFittingSystem : EntitySystem
             _container.Insert(fresh, machine.Comp.PartContainer);
         }
 
-        _construction.RefreshParts(machine, machine.Comp);
+        _construction.RefreshParts(machine);
         return true;
     }
 

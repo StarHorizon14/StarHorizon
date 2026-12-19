@@ -54,7 +54,7 @@ public sealed partial class WGShipAdminSystem
     {
         if (iff.Color != null)
         {
-            if (Color.TryFromHex(iff.Color) is not { } color)
+            if (!Color.TryFromHex(iff.Color, out var color))
             {
                 result = Loc.GetString("wg-ship-admin-result-bad-colour");
                 return false;

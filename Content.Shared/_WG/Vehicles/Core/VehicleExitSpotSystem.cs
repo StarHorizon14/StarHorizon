@@ -48,7 +48,6 @@ public sealed partial class VehicleExitSpotSystem : EntitySystem
 
     [Dependency] private EntityLookupSystem _lookup = default!;
     [Dependency] private SharedMapSystem _map = default!;
-    [Dependency] private IMapManager _mapManager = default!; // StarHorizon: engine v268 finds grids through IMapManager
     [Dependency] private SharedTransformSystem _transform = default!;
 
     private EntityQuery<FixturesComponent> _fixtureQuery; // StarHorizon: v268 cannot inject EntityQuery
@@ -248,7 +247,7 @@ public sealed partial class VehicleExitSpotSystem : EntitySystem
     {
         tile = default;
 
-        if (_mapManager.TryFindGridAt(position, out gridUid, out grid) &&
+        if (_map.TryFindGridAt(position, out gridUid, out grid) &&
             _map.TryGetTileRef(gridUid, grid, position.Position, out tile) &&
             !tile.Tile.IsEmpty)
         {
