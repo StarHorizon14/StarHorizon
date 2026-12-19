@@ -72,7 +72,7 @@ public sealed partial class VehicleTurretInputSystem : EntitySystem
         if (!_turrets.TryGetTurretOrigin(targetUid, out var originCoords))
             return;
 
-        var mousePos = _eye.PixelToMap(_input.MouseScreenPosition);
+        var mousePos = Content.Client.Render3D.Render3DPointer.PixelToMap(_eye, _input.MouseScreenPosition);
         if (mousePos.MapId == MapId.Nullspace)
             return;
 

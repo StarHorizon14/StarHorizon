@@ -94,7 +94,7 @@ public sealed partial class ModSphereInputSystem : EntitySystem
             || _ui.GetUIController<ActionUIController>().SelectingTargetFor != null)
             return false;
 
-        var mouse = _eye.PixelToMap(_input.MouseScreenPosition);
+        var mouse = Content.Client.Render3D.Render3DPointer.PixelToMap(_eye, _input.MouseScreenPosition);
         var position = _transform.GetMapCoordinates(player);
         if (mouse.MapId == MapId.Nullspace || mouse.MapId != position.MapId)
             return false;

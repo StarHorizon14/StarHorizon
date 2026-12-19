@@ -37,7 +37,7 @@ public sealed partial class ShipHarpoonTurretSystem : SharedShipHarpoonTurretSys
             !TryGetEntity(operatorComp.Turret, out var turret))
             return;
 
-        var mouse = _eye.PixelToMap(_input.MouseScreenPosition);
+        var mouse = Content.Client.Render3D.Render3DPointer.PixelToMap(_eye, _input.MouseScreenPosition);
         if (mouse.MapId == MapId.Nullspace)
             return;
 

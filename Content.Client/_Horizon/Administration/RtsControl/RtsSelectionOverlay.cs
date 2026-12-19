@@ -44,7 +44,7 @@ public sealed class RtsSelectionOverlay : Overlay
         // Drag box.
         if (_system.DragStart is { } start && start.MapId == args.MapId)
         {
-            var current = _eye.PixelToMap(_input.MouseScreenPosition);
+            var current = Content.Client.Render3D.Render3DPointer.PixelToMap(_eye, _input.MouseScreenPosition);
             if (current.MapId == args.MapId)
             {
                 var box = new Box2(Vector2.Min(start.Position, current.Position),

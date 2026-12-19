@@ -105,7 +105,7 @@ public sealed partial class ModKinesisInputSystem : EntitySystem
         if (!_input.MouseScreenPosition.IsValid)
             return;
 
-        var mouse = _eye.PixelToMap(_input.MouseScreenPosition);
+        var mouse = Content.Client.Render3D.Render3DPointer.PixelToMap(_eye, _input.MouseScreenPosition);
         if (mouse.MapId == MapId.Nullspace)
             return;
 
