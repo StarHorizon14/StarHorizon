@@ -170,13 +170,6 @@
     path: "/Audio/_DV/Jukebox/superposition-MONO.ogg"
 
 - type: MediaFile
-  id: LoneDigger
-  songName: "Lone Digger"
-  author: "Caravan Palace"
-  soundPath:
-    path: "/Audio/_DV/Jukebox/Caravan_Palace_Lone_Digger-MONO.ogg"
-
-- type: MediaFile
   id: victory
   songName: "Victory"
   author: "Koruu Chan"

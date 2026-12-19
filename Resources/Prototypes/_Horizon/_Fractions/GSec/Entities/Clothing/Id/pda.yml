@@ -14,7 +14,6 @@
       whitelist:
         tags:
         - Write
-    state: pda
   - type: PdaBorderColor
     borderColor: "#37373E"
   - type: FactionClothing
@@ -97,5 +96,4 @@
       whitelist:
         tags:
         - Write
-    state: pda
     id: GSecOfficerID

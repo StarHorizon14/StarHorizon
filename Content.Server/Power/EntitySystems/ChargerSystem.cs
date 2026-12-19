@@ -12,6 +12,7 @@ using Content.Shared.Storage.Components;
 using Robust.Server.Containers;
 using Content.Shared.Whitelist;
 using Content.Server._NF.Power.Components; // Frontier
+using Content.Shared.Inventory; // WOLFGATE(Modsuits)
 
 namespace Content.Server.Power.EntitySystems;
 
@@ -21,6 +22,7 @@ internal sealed partial class ChargerSystem : EntitySystem
     [Dependency] private ContainerSystem _container = default!;
     [Dependency] private PowerCellSystem _powerCell = default!;
     [Dependency] private BatterySystem _battery = default!;
+    [Dependency] private readonly InventorySystem _wgInventory = default!; // WOLFGATE(Modsuits)
     [Dependency] private SharedAppearanceSystem _appearance = default!;
     [Dependency] private EntityWhitelistSystem _whitelistSystem = default!;
 
@@ -377,12 +379,39 @@ internal sealed partial class ChargerSystem : EntitySystem
         if (!TryComp(uid, out component))
         {
             // or by checking for a power cell slot on the inserted entity
-            return _powerCell.TryGetBatteryFromSlot(uid, out batteryUid, out component);
+            // WOLFGATE(Modsuits) START: then a battery worn in the inventory, such as a MODsuit core
+            // return _powerCell.TryGetBatteryFromSlot(uid, out batteryUid, out component);
+            if (_powerCell.TryGetBatteryFromSlot(uid, out batteryUid, out component))
+                return true;
+
+            if (TryComp<InventoryComponent>(uid, out var inventory))
+            {
+                var relayEv = new FindInventoryBatteryEvent();
+                _wgInventory.RelayEvent((uid, inventory), ref relayEv);
+                if (relayEv.FoundBattery is { } found && TryComp(found, out component))
+                {
+                    batteryUid = found;
+                    return true;
+                }
+            }
+
+            return false;
+            // WOLFGATE END
         }
         batteryUid = uid;
         return true;
     }
 }
+
+// WOLFGATE(Modsuits) START: GoobStation inventory battery lookup, so a charger can reach a worn suit's cell.
+[ByRefEvent]
+public record struct FindInventoryBatteryEvent() : IInventoryRelayEvent
+{
+    public SlotFlags TargetSlots { get; } = SlotFlags.WITHOUT_POCKET;
+
+    public EntityUid? FoundBattery { get; set; }
+}
+// WOLFGATE END
 
 [ByRefEvent] // Frontier: Upstream - #28984
 public record struct ChargerUpdateStatusEvent();

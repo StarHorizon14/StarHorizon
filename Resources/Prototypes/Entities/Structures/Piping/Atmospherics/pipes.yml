@@ -7,6 +7,9 @@
   placement:
     mode: SnapgridCenter
   components:
+  - type: ShipRepairable # WOLFGATE(ShipRepair): repairable by crew and the Mono repair tool
+    repairTime: 1
+    repairCost: 1
   - type: Visibility
     layer: 1
   - type: Item

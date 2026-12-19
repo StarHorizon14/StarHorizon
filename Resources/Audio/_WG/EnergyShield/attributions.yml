@@ -1,0 +1,10 @@
+# StarHorizon: only the two sounds the Modsuits port uses.
+- files: ["field_up.ogg"]
+  license: "CC-BY-SA-3.0"
+  copyright: "eshield_recharge.ogg from tgstation (Voltaic Combat Cybernetic Heart), as used by Meridian Rift's energy shields; downmixed to mono and peak-matched for Wolfgate."
+  source: "https://github.com/AphelionDevelopment/Meridian-Rift/blob/master/sound/items/eshield_recharge.ogg"
+
+- files: ["field_down.ogg"]
+  license: "CC-BY-SA-3.0"
+  copyright: "mech_shield_drop.ogg by zxaber for tgstation (PR #45144), as used by Meridian Rift's energy shields; peak-matched for Wolfgate."
+  source: "https://github.com/AphelionDevelopment/Meridian-Rift/blob/master/sound/vehicles/mecha/mech_shield_drop.ogg"

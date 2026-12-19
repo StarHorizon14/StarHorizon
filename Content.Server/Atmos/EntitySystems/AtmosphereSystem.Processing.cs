@@ -159,6 +159,7 @@ namespace Content.Server.Atmos.EntitySystems
                 if (!connected)
                 {
                     RemoveActiveTile(atmos, tile);
+                    WgUnlinkTile(tile); // WOLFGATE(ShipRepair): a trimmed tile must not stay linked to its neighbours
                     atmos.Tiles.Remove(tile.GridIndices);
                 }
             }

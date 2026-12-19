@@ -25,14 +25,14 @@
       path: /Audio/Weapons/Guns/Gunshots/minigun.ogg
   - type: ChamberMagazineAmmoProvider
     soundRack:
-      path: /Audio/_StarHorizon/Weapons/Guns/Barrettm82/barrettm82_cock.ogg
+      path: /Audio/_Horizon/Weapons/Guns/Barrettm82/barrettm82_cock.ogg
   - type: ItemSlots
     slots:
       gun_magazine:
         name: Magazine
         startingItem: MagazineMinigunERT15
-        insertSound: /Audio/_StarHorizon/Weapons/Guns/Barrettm82/barrettm82_magin.ogg #CHANGE
-        ejectSound: /Audio/_StarHorizon/Weapons/Guns/Barrettm82/barrettm82_magout.ogg #CHANGE
+        insertSound: /Audio/_Horizon/Weapons/Guns/Barrettm82/barrettm82_magin.ogg #CHANGE
+        ejectSound: /Audio/_Horizon/Weapons/Guns/Barrettm82/barrettm82_magout.ogg #CHANGE
         priority: 2
         whitelist:
           tags:
@@ -59,7 +59,6 @@
     slots:
     - Back
   - type: Wieldable
-    wieldTime: 4.5
     unwieldOnUse: false
   - type: GunWieldBonus
     minAngle: -10

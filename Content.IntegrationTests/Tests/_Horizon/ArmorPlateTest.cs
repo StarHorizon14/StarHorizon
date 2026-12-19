@@ -219,7 +219,7 @@ public sealed class ArmorPlateTest
 
             // Легендарная: 4 улучшения, каждое > 0.
             Assert.That(rare.Rolled, Is.True);
-            Assert.That(rare.ProtectionBonus + rare.DurabilityBonus + rare.SlowdownReduction, Is.GreaterThan(0.25f));
+            Assert.That(rare.ProtectionBonus + rare.DurabilityBonus, Is.GreaterThan(0.25f));
             Assert.That(plateComp.MaxDurability, Is.EqualTo(100f * (1f + rare.DurabilityBonus)).Within(0.01f));
             Assert.That(ArmorPlateSystem.GetProtectionFactor(plateComp, rare), Is.EqualTo(1f + rare.ProtectionBonus).Within(0.0001f));
         });

@@ -265,7 +265,7 @@ public sealed partial class PricingSystem : EntitySystem
         RaiseLocalEvent(uid, ref ev, true); // Horizon - added broadcast
 
         if (ev.Handled)
-            return ev.Price;
+            return WgBargainPrice(uid, ev.Price); // WOLFGATE(ShipCommand): a bargain resells for no more than was paid
 
         var price = ev.Price;
         //TODO: Add an OpaqueToAppraisal component or similar for blocking the recursive descent into containers, or preventing material pricing.
@@ -281,6 +281,8 @@ public sealed partial class PricingSystem : EntitySystem
         {
             price += GetStaticPrice(uid);
         }
+
+        price = WgBargainPrice(uid, price); // WOLFGATE(ShipCommand): a bargain resells for no more than was paid
 
         if (includeContents && TryComp<ContainerManagerComponent>(uid, out var containers))
         {
@@ -467,6 +469,12 @@ public sealed partial class PricingSystem : EntitySystem
                 afterPredicate?.Invoke(child, subPrice);
             }
         }
+
+        // WOLFGATE(Encounters) START: a claimed hulk is worth a fraction of its parts
+        var wgAppraised = new Content.Server._WG.Encounters.Systems.WGGridAppraisedEvent(grid, price);
+        RaiseLocalEvent(grid, ref wgAppraised);
+        price = wgAppraised.Price;
+        // WOLFGATE END
 
         return price;
     }

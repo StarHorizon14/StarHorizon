@@ -116,7 +116,7 @@
       path: /Audio/_StarHorizon/Items/Toys/nya1.ogg
   - type: MeleeWeapon
     soundHit:
-      path: /Audio/Voice/Felinid/cat_scream2.ogg
+      path: /Audio/Nyanotrasen/Voice/Felinid/cat_scream2.ogg
   - type: PointLight
     netsync: false
     radius: 1.5
@@ -440,7 +440,6 @@
   - type: Item
     size: Small
     sprite: _Horizon/Objects/Fun/voidtoys.rsi
-    state: plushie_voomra
   - type: PointLight
     color: "#8f40ff"
     radius: 1.5
@@ -459,7 +458,6 @@
   - type: Item
     size: Small
     sprite: _Horizon/Objects/Fun/voidtoys.rsi
-    state: plushie_rabbit
 
 - type: entity
   parent: BasePlushie
@@ -618,7 +616,7 @@
     delay: 1.0
   - type: MeleeWeapon
     soundHit:
-      path: /Audio/StarHorizon/Items/Toys/chainsawsound.ogg
+      path: /Audio/_StarHorizon/Items/Toys/chainsawsound.ogg
     damage:
       types:
         Blunt: 0
@@ -641,34 +639,34 @@
   - type: EmitSoundOnUse
     sound:
       collection: MaleYawn
-    params:
-      variation: 0.125
-      pitch: 0.75
+      params:
+        variation: 0.125
+        pitch: 0.75
   - type: EmitSoundOnLand
     sound:
       collection: MaleYawn
-    params:
-      variation: 0.125
-      pitch: 0.75
+      params:
+        variation: 0.125
+        pitch: 0.75
   - type: EmitSoundOnActivate
     sound:
       collection: MaleYawn
-    params:
-      variation: 0.125
-      pitch: 0.75
+      params:
+        variation: 0.125
+        pitch: 0.75
   - type: EmitSoundOnCollide
     sound:
       collection: MaleYawn
-    params:
-      variation: 0.125
-      pitch: 0.75
+      params:
+        variation: 0.125
+        pitch: 0.75
   - type: MeleeWeapon
     wideAnimationRotation: 180
     soundHit:
       collection: MaleYawn
-    params:
-      variation: 0.125
-      pitch: 0.75
+      params:
+        variation: 0.125
+        pitch: 0.75
 
 - type: entity
   parent: BasePlushie
@@ -688,27 +686,27 @@
   - type: EmitSoundOnLand
     sound:
       path: /Audio/_StarHorizon/Items/Toys/plushiescientist.ogg
-    params:
-      variation: 0.125
-      pitch: 0.75
+      params:
+        variation: 0.125
+        pitch: 0.75
   - type: EmitSoundOnActivate
     sound:
       path: /Audio/_StarHorizon/Items/Toys/plushiescientist.ogg
-    params:
-      variation: 0.125
-      pitch: 0.75
+      params:
+        variation: 0.125
+        pitch: 0.75
   - type: EmitSoundOnUse
     sound:
       path: /Audio/_StarHorizon/Items/Toys/plushiescientist.ogg
-    params:
-      variation: 0.125
-      pitch: 0.75
+      params:
+        variation: 0.125
+        pitch: 0.75
   - type: EmitSoundOnCollide
     sound:
       path: /Audio/_StarHorizon/Items/Toys/plushiescientist.ogg
-    params:
-      variation: 0.125
-      pitch: 0.75
+      params:
+        variation: 0.125
+        pitch: 0.75
 
 - type: entity
   parent: BasePlushie
@@ -741,7 +739,6 @@
   - type: Item
     size: Small
     sprite: _StarHorizon/Objects/Fun/dakka.rsi
-    state: icon
 
 - type: entity
   parent: BasePlushie
@@ -758,7 +755,6 @@
   - type: Item
     size: Small
     sprite: _StarHorizon/Objects/Fun/dakka.rsi
-    state: icon2
 
 - type: entity
   parent: BaseItem
@@ -772,7 +768,6 @@
       sprite: Objects/Fun/rubber_hammer.rsi
       state: icon
     - type: WeaponRandom
-      RandomDamageChance: 2E-05
       damageBonus:
           types:
               Blunt: 1000

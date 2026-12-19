@@ -11,7 +11,6 @@
     state: ancobox
   - type: Item
     sprite: _Horizon/_Fractions/AnCo/Objects/Storage/box.rsi
-    state: ancobox
     size: Huge
   - type: SpawnItemsOnUse
     items:
@@ -29,7 +28,6 @@
     state: ancoboxopen
   - type: Item
     sprite: _Horizon/_Fractions/AnCo/Objects/Storage/box.rsi
-    state: ancoboxopen
     size: Huge
 
 #
@@ -45,7 +43,6 @@
     state: ancoboxlongopen
   - type: Item
     sprite: _Horizon/_Fractions/AnCo/Objects/Storage/box.rsi
-    state: ancoboxlongopen
     size: Huge
 
 - type: entity
@@ -61,7 +58,6 @@
     state: ancoboxlong
   - type: Item
     sprite: _Horizon/_Fractions/AnCo/Objects/Storage/box.rsi
-    state: ancoboxlong
     size: Huge
   - type: SpawnItemsOnUse
     items:

@@ -132,7 +132,6 @@
   - type: Pinpointer
     updateTargetName: true
     canRetarget: true
-    setsTarget: true # Frontier: detectable, clearable pinpointers
   - type: StaticPrice # Frontier
     price: 150
 
@@ -205,5 +204,7 @@
   - type: Icon
     state: pinpointer-station
   - type: Pinpointer
-    component: XenoborgMothership
+    whitelist:
+      components:
+      - XenoborgMothership
     targetName: the Mothership

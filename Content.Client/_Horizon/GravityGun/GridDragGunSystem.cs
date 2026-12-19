@@ -1,3 +1,4 @@
+using Robust.Shared.Map.Components;
 using System.Numerics;
 using Content.Shared._Horizon.GravityGun;
 using Content.Shared.Hands.EntitySystems;
@@ -22,7 +23,7 @@ public sealed class GridDragGunSystem : SharedGridDragGunSystem
     [Dependency] private readonly IEyeManager _eyeManager = default!;
     [Dependency] private readonly IGameTiming _gameTiming = default!;
     [Dependency] private readonly IInputManager _inputManager = default!;
-    [Dependency] private readonly IMapManager _mapManager = default!;
+    [Dependency] private readonly SharedMapSystem _mapManager = default!;
     [Dependency] private readonly InputSystem _inputSystem = default!;
     [Dependency] private readonly IPlayerManager _player = default!;
     [Dependency] private readonly EntityLookupSystem _lookup = default!;
@@ -136,7 +137,7 @@ public sealed class GridDragGunSystem : SharedGridDragGunSystem
     {
         foreach (var uid in _lookup.GetEntitiesIntersecting(point, LookupFlags.Dynamic | LookupFlags.Sundries))
         {
-            if (uid == user || !HasComp<ItemComponent>(uid) || _mapManager.IsGrid(uid) || Transform(uid).Anchored ||
+            if (uid == user || !HasComp<ItemComponent>(uid) || HasComp<MapGridComponent>(uid) || Transform(uid).Anchored ||
                 _container.IsEntityInContainer(uid))
                 continue;
 

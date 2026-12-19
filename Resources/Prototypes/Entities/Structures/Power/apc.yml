@@ -202,6 +202,9 @@
   id: APCBasic
   suffix: Basic, 50kJ
   components:
+  - type: ShipRepairable # WOLFGATE(ShipRepair): repairable by crew and the Mono repair tool
+    repairTime: 3
+    repairCost: 10
   - type: Battery
     maxCharge: 50000
     startingCharge: 50000
@@ -213,6 +216,9 @@
   id: APCHighCapacity
   suffix: High Capacity, 100kJ
   components:
+  - type: ShipRepairable # WOLFGATE(ShipRepair): repairable by crew and the Mono repair tool
+    repairTime: 5
+    repairCost: 14
   - type: Battery
     maxCharge: 100000
     startingCharge: 100000
@@ -224,6 +230,9 @@
   id: APCSuperCapacity
   suffix: Super Capacity, 150kJ
   components:
+  - type: ShipRepairable # WOLFGATE(ShipRepair): repairable by crew and the Mono repair tool
+    repairTime: 7
+    repairCost: 17
   - type: Battery
     maxCharge: 150000
     startingCharge: 150000
@@ -235,6 +244,9 @@
   id: APCHyperCapacity
   suffix: Hyper Capacity, 200kJ
   components:
+  - type: ShipRepairable # WOLFGATE(ShipRepair): repairable by crew and the Mono repair tool
+    repairTime: 9
+    repairCost: 20
   - type: Battery
     maxCharge: 200000
     startingCharge: 200000
@@ -244,6 +256,9 @@
   id: APCXenoborg
   suffix: Basic, 50kJ, Xenoborg
   components:
+  - type: ShipRepairable # WOLFGATE(ShipRepair): repairable by crew and the Mono repair tool
+    repairTime: 9
+    repairCost: 20
   - type: Battery
     maxCharge: 50000
     startingCharge: 50000

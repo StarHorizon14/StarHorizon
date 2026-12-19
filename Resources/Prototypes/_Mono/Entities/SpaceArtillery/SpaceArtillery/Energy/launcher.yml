@@ -18,6 +18,9 @@
   parent: BallisticArtillery
   description: Launches magnetically contained balls of plasma at targets. Can be remotely activated, or linked up to a GCS.
   components:
+  - type: ShipRepairable # WOLFGATE(ShipRepair): repairable by crew and the Mono repair tool
+    repairTime: 15
+    repairCost: 60
   - type: StaticPrice
     price: 2000
   - type: Sprite
@@ -85,6 +88,9 @@
   suffix: TSF ONLY, ADS ONLY
   description: A rapidly firing energy weapon, dealing a large amount of damage to its targets. Takes a long time to recharge.
   components:
+  - type: ShipRepairable # WOLFGATE(ShipRepair): repairable by crew and the Mono repair tool
+    repairTime: 25
+    repairCost: 100
   - type: StaticPrice
     price: 4000
   - type: Sprite
@@ -152,6 +158,9 @@
   suffix: TSF ONLY, ADS ONLY
   description: A devastating weapon, usually used for large scale fire support and strategic destruction.
   components:
+  - type: ShipRepairable # WOLFGATE(ShipRepair): repairable by crew and the Mono repair tool
+    repairTime: 60
+    repairCost: 300
   - type: StaticPrice
     price: 50000
   - type: Sprite
@@ -229,6 +238,9 @@
   parent: BallisticArtillery
   description: Uses mechanisms to launch... something. Destroys rock easily.
   components:
+  - type: ShipRepairable # WOLFGATE(ShipRepair): repairable by crew and the Mono repair tool
+    repairTime: 10
+    repairCost: 20
   - type: StaticPrice
     price: 1500
   - type: Sprite
@@ -356,6 +368,9 @@
   suffix: TSF ONLY, ADS ONLY
   description: Aetherion Dynamics' most iconic supercapital battery. Fires enormous ionized gas projectiles that melt through the toughest ship armor. Can be remotely activated or linked to a GCS.
   components:
+  - type: ShipRepairable # WOLFGATE(ShipRepair): repairable by crew and the Mono repair tool
+    repairTime: 45
+    repairCost: 250
   - type: StaticPrice
     price: 50000
   - type: Sprite

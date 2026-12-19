@@ -42,6 +42,14 @@ public sealed partial class EncryptionKeyHolderComponent : Component
     public Container KeyContainer = default!;
     public const string KeyContainerName = "key_slots";
 
+    // WOLFGATE(Cyborgs) START
+    /// <summary>
+    ///     Whether the keys can be examined while they can't be reached.
+    /// </summary>
+    [DataField]
+    public bool ExamineWhileLocked = true;
+    // WOLFGATE END
+
     /// <summary>
     ///     Combined set of radio channels provided by all contained keys.
     /// </summary>

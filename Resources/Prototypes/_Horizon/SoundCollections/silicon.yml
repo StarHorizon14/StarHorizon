@@ -1,0 +1,6 @@
+# Used as the default sound of EmitBuzzWhileDamaged and DeadStartupButton.
+- type: soundCollection
+  id: buzzes
+  files:
+  - /Audio/Machines/buzz-sigh.ogg
+  - /Audio/Machines/buzz-two.ogg

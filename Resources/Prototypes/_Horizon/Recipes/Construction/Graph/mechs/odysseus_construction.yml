@@ -36,7 +36,7 @@
           data: 4
 
       - tag: OdysseusCentralControlModule
-        name: odysseus central control module
+        name: construction-graph-odysseus-name
         icon:
           sprite: "Objects/Misc/module.rsi"
           state: "mainboard"
@@ -53,7 +53,7 @@
           data: 6
 
       - tag: OdysseusPeripheralsControlModule
-        name: odysseus peripherals control module
+        name: construction-graph-odysseus-name-2
         icon:
           sprite: "Objects/Misc/module.rsi"
           state: id_mod
@@ -73,7 +73,7 @@
 #currently mechs don't support upgrading. add them back in once that's squared away.
 
       - component: PowerCell
-        name: power cell
+        name: construction-graph-odysseus-name-3
         store: battery-container
         icon:
           sprite: Objects/Power/power_cells.rsi

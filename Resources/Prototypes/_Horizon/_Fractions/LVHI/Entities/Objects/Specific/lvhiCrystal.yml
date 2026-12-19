@@ -7,7 +7,7 @@
 
 - type: stack
   id: LVHIDiamondCrystal
-  name: "КА"
+  name: stack-lvhi-diamond-crystal-name
   spawn: LVHIDiamondCrystal1
   maxCount: 200
   icon:

@@ -27,8 +27,6 @@
     holidays:
       festive:
       - FestiveSeason
-      pride:
-      - PrideMonth
   - type: GenericVisualizer
     visuals:
       enum.HolidayVisuals.Holiday:
@@ -66,7 +64,7 @@
     radius: 4
     energy: 2.0
     color: "#FF4020"
-    mask: /Textures/Effects/LightMasks/double_cone.png
+    lightMask: ConeDouble
   - type: RotatingLight
     speed: 120
   - type: NavMapBeacon
@@ -159,8 +157,6 @@
     holidays:
       festive:
       - FestiveSeason
-      pride:
-      - PrideMonth
   - type: GenericVisualizer
     visuals:
       enum.HolidayVisuals.Holiday:

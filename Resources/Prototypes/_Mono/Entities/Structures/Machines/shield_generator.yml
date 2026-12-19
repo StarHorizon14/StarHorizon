@@ -24,7 +24,6 @@
         enum.PowerDeviceVisualLayers.Powered:
           True: { visible: true }
           False: { visible: false }
-    snapCardinals: true
   - type: Physics
     bodyType: Static
   - type: Transform
@@ -53,6 +52,9 @@
   parent: ShieldGeneratorBase
   name: MS-100 "Sentinel" Shield Generator
   components:
+  - type: ShipRepairable # WOLFGATE(ShipRepair): repairable by crew and the Mono repair tool
+    repairTime: 20
+    repairCost: 125
   - type: ShipShieldEmitter
     healPerSecond: 300 # Mono
     damageExp: 1.2 # Mono
@@ -81,7 +83,7 @@
     energy: 1.5
     color: "#3399FF"
   - type: Machine
-    board: MachineShieldMS100Circuitboard
+    board: MachineShieldLightCircuitboard
   - type: Construction
     graph: Machine
     node: machine
@@ -101,6 +103,9 @@
   parent: ShieldGeneratorBase
   name: MS-250 "Aegis" Shield Generator
   components:
+  - type: ShipRepairable # WOLFGATE(ShipRepair): repairable by crew and the Mono repair tool
+    repairTime: 25
+    repairCost: 200
   - type: ShipShieldEmitter
     healPerSecond: 1000 # Base is 250
     damageExp: 1.15 # Base is 1.1
@@ -129,7 +134,7 @@
     energy: 1.5
     color: "#9933FF"
   - type: Machine
-    board: MachineShieldMS250Circuitboard
+    board: MachineShieldMediumCircuitboard
   - type: Construction
     graph: Machine
     node: machine
@@ -172,7 +177,6 @@
         enum.PowerDeviceVisualLayers.Powered:
           True: { visible: true }
           False: { visible: false }
-    snapCardinals: true
   - type: Physics
     bodyType: Static
   - type: Transform
@@ -220,7 +224,7 @@
         params:
           pitch: 0.5
   - type: Machine
-    board: MachineShieldMS500Circuitboard
+    board: MachineShieldLargeCircuitboard
   - type: Construction
     graph: Machine
     node: machine

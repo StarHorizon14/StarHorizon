@@ -1612,3 +1612,24 @@
     - !type:BuyerJobCondition
       whitelist:
         - Sheriff
+
+- type: listing
+  id: UplinkSecuritySniper
+  name:  uplink-security-sniper-name
+  description: uplink-security-sniper-desc
+  productEntity: BriefcaseBrownNfsdSniperBundle
+  icon: { sprite: _NF/Objects/Weapons/Guns/Snipers/aspect.rsi, state: base }
+  cost:
+    FrontierUplinkCoin: 8
+  categories:
+  - UplinkSecurityWeapons
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - SecurityUplink
+  - !type:BuyerJobCondition
+    whitelist:
+    - SeniorOfficer
+    - Bailiff
+    - Sheriff

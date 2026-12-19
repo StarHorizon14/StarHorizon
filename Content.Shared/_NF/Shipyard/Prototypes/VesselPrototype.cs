@@ -7,10 +7,10 @@ using Robust.Shared.Utility;
 namespace Content.Shared._NF.Shipyard.Prototypes;
 
 [Prototype]
-public sealed class VesselPrototype : IPrototype, IInheritingPrototype
+public sealed partial class VesselPrototype : IPrototype, IInheritingPrototype
 {
     [IdDataField]
-    public string ID { get; } = default!;
+    public string ID { get; private set; } = default!;
 
     [ParentDataField(typeof(AbstractPrototypeIdArraySerializer<VesselPrototype>))]
     public string[]? Parents { get; private set; }
@@ -101,6 +101,12 @@ public sealed class VesselPrototype : IPrototype, IInheritingPrototype
     [DataField]
     public List<BaseVesselCostModifier> CostModifiers = new();
     // Horizon end
+
+    // WOLFGATE(Shipyard) START: Mono's vessel tags, put on the hull when it is bought
+    /// <summary>Tags the hull gets when it is bought.</summary>
+    [DataField]
+    public HashSet<ProtoId<Content.Shared.Tag.TagPrototype>> Tags = new();
+    // WOLFGATE END
 }
 
 public enum VesselSize : byte

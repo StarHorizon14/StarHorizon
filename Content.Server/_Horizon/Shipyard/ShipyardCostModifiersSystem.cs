@@ -22,8 +22,8 @@ public sealed class ShipyardCostModifierSystem : EntitySystem
         SubscribeLocalEvent<ShipyardEntityPriceMarkerComponent, PriceCalculationEvent>(OnGetEntityCost);
         SubscribeLocalEvent<ShipyardTileAtmosPriceMarkerComponent, PriceCalculationEvent>(OnGetAtmosCost);
         SubscribeLocalEvent<ShipyardGridRequiresNewThrustersComponent, GetAdditionalGridCostEvent>(OnGetThrustersCost);
-        SubscribeLocalEvent<SpipyardGridRequiresRustClearingComponent, MapInitEvent>(OnRustInit);
-        SubscribeLocalEvent<SpipyardGridRequiresRustClearingComponent, GetAdditionalGridCostEvent>(OnGetRustCost);
+        SubscribeLocalEvent<ShipyardGridRequiresRustClearingComponent, MapInitEvent>(OnRustInit);
+        SubscribeLocalEvent<ShipyardGridRequiresRustClearingComponent, GetAdditionalGridCostEvent>(OnGetRustCost);
     }
 
     private void OnGetEntityCost(Entity<ShipyardEntityPriceMarkerComponent> ent, ref PriceCalculationEvent args)
@@ -105,7 +105,7 @@ public sealed class ShipyardCostModifierSystem : EntitySystem
                 break;
         }
     }
-    private void OnRustInit(Entity<SpipyardGridRequiresRustClearingComponent> ent, ref MapInitEvent args)
+    private void OnRustInit(Entity<ShipyardGridRequiresRustClearingComponent> ent, ref MapInitEvent args)
     {
         var ents = Transform(ent.Owner).ChildEnumerator;
 
@@ -116,7 +116,7 @@ public sealed class ShipyardCostModifierSystem : EntitySystem
         }
     }
 
-    private void OnGetRustCost(Entity<SpipyardGridRequiresRustClearingComponent> ent, ref GetAdditionalGridCostEvent args)
+    private void OnGetRustCost(Entity<ShipyardGridRequiresRustClearingComponent> ent, ref GetAdditionalGridCostEvent args)
     {
         if (!TryComp<MapGridComponent>(ent.Owner, out var gridComp))
             return;

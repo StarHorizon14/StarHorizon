@@ -89,7 +89,7 @@ public partial class MapGridControl : LayoutContainer
     // End Frontier
     protected virtual Vector2 MidPointVector => MidPoint; // Lua: alias for code ported from upstream that still uses the old name
     protected int SizeFull => (int) ((UIDisplayRadius + MinimapMargin) * 2 * UIScale);
-    protected int ScaledMinimapRadius => (int) (UIDisplayRadius * UIScale);
+    protected virtual int ScaledMinimapRadius => (int) (UIDisplayRadius * UIScale); // WOLFGATE(ShipAccess): virtual, so the door map can fit the hull to its own shorter side
     // Frontier: Added MapScalingFactor, uses RescaleMap
     protected float MinimapScale => WorldRange != 0 ? (ScaledMinimapRadius / WorldRange) * MapScalingFactor : 0f;
     // End Frontier
@@ -151,6 +151,10 @@ public partial class MapGridControl : LayoutContainer
     {
         base.KeyBindDown(args);
 
+        // WOLFGATE(Cockpit): use the same right-mouse gesture on every cockpit plot.
+        if (WgCockpitControls)
+            return;
+
         if (!Draggable)
             return;
 
@@ -164,6 +168,15 @@ public partial class MapGridControl : LayoutContainer
 
     protected override void KeyBindUp(GUIBoundKeyEventArgs args)
     {
+        // WOLFGATE(Cockpit) START: deliver releases to the borrowed plot's cockpit input handler.
+        if (WgCockpitControls)
+        {
+            base.KeyBindUp(args);
+            if (args.Handled)
+                return;
+        }
+        // WOLFGATE END
+
         if (!Draggable)
             return;
 
@@ -197,6 +210,10 @@ public partial class MapGridControl : LayoutContainer
     protected override void MouseWheel(GUIMouseWheelEventArgs args)
     {
         base.MouseWheel(args);
+
+        // WOLFGATE(Cockpit): map zoom must not also scroll its containing panel.
+        if (WgCockpitControls)
+            args.Handle();
 
         // Use multiplicative zoom for consistent zoom steps
         // Positive delta = zoom in (divide), negative delta = zoom out (multiply)

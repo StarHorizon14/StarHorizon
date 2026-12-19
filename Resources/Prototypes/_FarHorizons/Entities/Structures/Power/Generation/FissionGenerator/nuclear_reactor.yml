@@ -6,6 +6,9 @@
   name: nuclear reactor
   description: A nuclear reactor vessel, with slots for fuel rods and other components. Hey wait, didn't one of these explode once?
   components:
+  - type: ShipRepairable # WOLFGATE(ShipRepair): repairable by crew and the Mono repair tool
+    repairTime: 45
+    repairCost: 200
   - type: Sprite
     sprite: _FarHorizons/Structures/Power/Generation/FissionGenerator/nuclear_reactor.rsi
     layers:
@@ -131,12 +134,6 @@
     radarColor: "#00fa9a"
     scale: 2.5
     shape: diamond
-    gridConfig:
-      color: "#00fa9a"
-      shape: Square
-      respectZoom: true
-      rotate: true
-      bounds: "-2.5,-2.5,2.5,2.5"
 
 # Crew nuclear reactors
 - type: entity
@@ -206,6 +203,9 @@
   parent: NuclearReactorCrew
   name: small nuclear reactor
   components:
+  - type: ShipRepairable # WOLFGATE(ShipRepair): repairable by crew and the Mono repair tool
+    repairTime: 30
+    repairCost: 100
   - type: Sprite
     sprite: _FarHorizons/Structures/Power/Generation/FissionGenerator/small_nuclear_reactor.rsi
   - type: Fixtures
@@ -237,12 +237,6 @@
     radarColor: "#00fa9a"
     scale: 2
     shape: diamond
-    gridConfig:
-      color: "#00fa9a"
-      shape: Square
-      respectZoom: true
-      rotate: true
-      bounds: "-1.5,-1.5,1.5,1.5"
 
 - type: entity
   id: NuclearReactorSmallRandom
@@ -312,12 +306,6 @@
     radarColor: "#00fa9a"
     scale: 1.5
     shape: diamond
-    gridConfig:
-      color: "#00fa9a"
-      shape: Square
-      respectZoom: true
-      rotate: true
-      bounds: "-0.5,-0.5,0.5,0.5"
 
 - type: entity
   id: NuclearReactorMicroRandom

@@ -4,6 +4,9 @@
   name: gas turbine
   description: A large turbine used for generating power using hot gas.
   components:
+  - type: ShipRepairable # WOLFGATE(ShipRepair): repairable by crew and the Mono repair tool
+    repairTime: 30
+    repairCost: 75
   - type: Sprite
     sprite: _FarHorizons/Structures/Power/Generation/FissionGenerator/turbine.rsi
     layers:
@@ -110,18 +113,15 @@
     radarColor: "#b8860b"
     scale: 2
     shape: diamond
-    gridConfig:
-      color: "#b8860b"
-      shape: Square
-      respectZoom: true
-      rotate: true
-      bounds: "-1.5,-1.5,1.5,1.5"
 
 - type: entity
   id: TurbineSmall
   parent: Turbine
   name: small gas turbine
   components:
+  - type: ShipRepairable # WOLFGATE(ShipRepair): repairable by crew and the Mono repair tool
+    repairTime: 20
+    repairCost: 40
   - type: Sprite
     sprite: _FarHorizons/Structures/Power/Generation/FissionGenerator/small_turbine.rsi
     offset: 0, -0.5
@@ -152,12 +152,6 @@
     radarColor: "#b8860b"
     scale: 1.5
     shape: diamond
-    gridConfig:
-      color: "#b8860b"
-      shape: Square
-      respectZoom: true
-      rotate: true
-      bounds: "-1.5,-1.5,1.5,1.5"
 
 # Arrow to indicate flow
 - type: entity

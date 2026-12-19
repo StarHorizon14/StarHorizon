@@ -269,6 +269,12 @@ namespace Content.Server.Carrying
                         * _contests.StaminaContest(carrier, carried)
                         * (_standingState.IsDown(carried) ? 0.5f : 1);
 
+            // WOLFGATE(Modsuits) START: the quick-carry module shortens the pickup
+            var carryEv = new Content.Shared._WG.Modsuits.Modules.ModifyCarryDurationEvent(carried, 1f);
+            RaiseLocalEvent(carrier, ref carryEv);
+            length *= carryEv.Multiplier;
+            // WOLFGATE END
+
             // Frontier: sanitize pickup time duration regardless of CVars - no near-instant pickups.
             var duration = TimeSpan.FromSeconds(
                 float.Clamp(length,

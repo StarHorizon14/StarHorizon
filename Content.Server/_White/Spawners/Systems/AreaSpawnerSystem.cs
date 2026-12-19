@@ -16,7 +16,6 @@ public sealed class AreaSpawnerSystem : EntitySystem
 {
     private readonly ISawmill _sawmill = Logger.GetSawmill("TEST.areaspawner");
     [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly IMapManager _mapManager = default!;
     [Dependency] private readonly IRobustRandom _random = default!;
 
     [Dependency] private readonly MapSystem _map = default!;

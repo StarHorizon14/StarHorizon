@@ -18,8 +18,8 @@ namespace Content.Client.Shuttles.UI;
 public sealed partial class ShuttleDockControl : BaseShuttleControl
 {
     [Dependency] private IGameTiming _timing = default!;
-    [Dependency] private IMapManager _mapManager = default!;
     private readonly DockingSystem _dockSystem;
+    private readonly SharedMapSystem _maps;
     private readonly SharedShuttleSystem _shuttles;
     private readonly SharedTransformSystem _xformSystem;
 
@@ -62,6 +62,7 @@ public sealed partial class ShuttleDockControl : BaseShuttleControl
     {
         RobustXamlLoader.Load(this);
         _dockSystem = EntManager.System<DockingSystem>();
+        _maps = EntManager.System<SharedMapSystem>();
         _shuttles = EntManager.System<SharedShuttleSystem>();
         _xformSystem = EntManager.System<SharedTransformSystem>();
         MinSize = new Vector2(SizeFull, SizeFull);
@@ -125,7 +126,7 @@ public sealed partial class ShuttleDockControl : BaseShuttleControl
         // Draw nearby grids
         var controlBounds = PixelSizeBox;
         _grids.Clear();
-        _mapManager.FindGridsIntersecting(gridXform.MapID, viewBoundsWorld, ref _grids);
+        _maps.FindGridsIntersecting(gridXform.MapID, viewBoundsWorld, ref _grids);
 
         // offset the dotted-line position to the bounds.
         // Frontier: MidpointVector<Midpoint
@@ -328,6 +329,7 @@ public sealed partial class ShuttleDockControl : BaseShuttleControl
         // Draw the dock itself
         handle.DrawRect(ourDock, dockColor.WithAlpha(0.2f));
         handle.DrawRect(ourDock, dockColor, filled: false);
+        WgDrawClampBanner(handle); // WOLFGATE(Encounters): flag a ship held by docking clamps on the plot.
     }
 
     private void HideDocks()
@@ -420,6 +422,7 @@ public sealed partial class ShuttleDockControl : BaseShuttleControl
                             _nextDockChange = _timing.CurTime + DockChangeCooldown;
                             UndockRequest?.Invoke(dock.Entity);
                         };
+                        WgMarkClamped(dock, button); // WOLFGATE(Encounters): a clamped port's undock says so.
                     }
                     else
                     {

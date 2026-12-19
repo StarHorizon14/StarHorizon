@@ -49,6 +49,8 @@ using Content.Shared._Lua.Shipyard.BUIStates;
 using Content.Shared.Stacks;
 using Content.Server._Horizon.SponsorManager;
 using Content.Shared.Roles;
+using Content.Shared.Roles.Jobs;
+using Content.Shared._NF.Roles.Components;
 
 namespace Content.Server._NF.Shipyard.Systems;
 
@@ -71,6 +73,7 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
     [Dependency] private readonly StationRecordsSystem _records = default!;
     [Dependency] private readonly ChatSystem _chat = default!;
     [Dependency] private readonly MindSystem _mind = default!;
+    [Dependency] private readonly SharedJobSystem _jobs = default!; // Horizon
     [Dependency] private readonly ShuttleRecordsSystem _shuttleRecordsSystem = default!;
     [Dependency] private readonly IEntityManager _entityManager = default!;
     [Dependency] private readonly SponsorManager _sponsorManager = default!;
@@ -85,9 +88,35 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
 
     }
 
+    /// <summary>
+    /// Horizon: returns true if the pawn's job (from its mind, or the tracked job on the body) forbids shuttle purchases.
+    /// </summary>
+    public bool IsShipyardPurchaseRestricted(EntityUid user)
+    {
+        if (_mind.TryGetMind(user, out var mindId, out _)
+            && _jobs.MindTryGetJob(mindId, out var mindJob)
+            && mindJob.ShipyardPurchaseRestricted)
+        {
+            return true;
+        }
+
+        if (TryComp<JobTrackingComponent>(user, out var tracking)
+            && tracking.Job is { } trackedJob
+            && _prototypeManager.TryIndex(trackedJob, out var trackedJobProto)
+            && trackedJobProto.ShipyardPurchaseRestricted)
+        {
+            return true;
+        }
+
+        return false;
+    }
+
     private void OnPurchaseMessage(EntityUid shipyardConsoleUid, ShipyardConsoleComponent component, ShipyardConsolePurchaseMessage args)
     {
         if (args.Actor is not { Valid: true } player)
+            return;
+
+        if (WgRefuses(shipyardConsoleUid, player, component)) // WOLFGATE(ShipCommand): a commanded ship's shipyards turn the barred away
             return;
 
         if (component.TargetIdSlot.ContainerSlot?.ContainedEntity is not { Valid: true } targetId)
@@ -113,24 +142,12 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
             return;
         }
 
-        if (idCard is not null)
+        // Horizon: shipyard purchase restriction is checked against the job of the pawn using the console, not the ID card.
+        if (IsShipyardPurchaseRestricted(player))
         {
-            string purchaseJobProtoId = idCard.JobPrototype ?? string.Empty;
-            if (TryComp<StationRecordKeyStorageComponent>(targetId, out var purchaseKeyStorage)
-                && purchaseKeyStorage.Key is { } purchaseRecordKey
-                && _records.TryGetRecord<GeneralStationRecord>(purchaseRecordKey, out var purchaseRecord))
-            {
-                purchaseJobProtoId = purchaseRecord.JobPrototype;
-            }
-
-            if (!string.IsNullOrEmpty(purchaseJobProtoId)
-                && _prototypeManager.TryIndex<JobPrototype>(purchaseJobProtoId, out var purchaseJobPrototype)
-                && purchaseJobPrototype.ShipyardPurchaseRestricted)
-            {
-                ConsolePopup(player, Loc.GetString("comms-console-permission-denied"));
-                PlayDenySound(player, shipyardConsoleUid, component);
-                return;
-            }
+            ConsolePopup(player, Loc.GetString("comms-console-permission-denied"));
+            PlayDenySound(player, shipyardConsoleUid, component);
+            return;
         }
 
         if (component.ParkingConsole) // Lua
@@ -190,6 +207,8 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
         // Keep track of whether or not a voucher was used.
         // TODO: voucher purchase should be done in a separate function.
         bool voucherUsed = false;
+        string? wgRule = null; // WOLFGATE(ShipCommand): the price rule that set what was paid
+        var wgPaid = 0; // WOLFGATE(ShipCommand): what was paid
         if (voucher is not null)
         {
             if (voucher!.RedemptionsLeft <= 0)
@@ -226,12 +245,15 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
                     price = (int)(price * (1 - discountPercent / 100f));
             }
 
+            price = WgQuote(shipyardConsoleUid, player, price, out wgRule); // WOLFGATE(ShipCommand): a commanded ship's price rules
+
             if (!TryPayForVessel(shipyardConsoleUid, component, player, price, out var payError))
             {
                 ConsolePopup(player, Loc.GetString(payError, ("cost", price)));
                 PlayDenySound(player, shipyardConsoleUid, component);
                 return;
             }
+            wgPaid = price; // WOLFGATE(ShipCommand)
             // Horizon end
         }
 
@@ -248,6 +270,11 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
             PlayDenySound(player, shipyardConsoleUid, component);
             return;
         }
+
+        // WOLFGATE(ShipRepair): raised on a bought ship, so its repair state is saved as sold
+        var wgBoughtEv = new Content.Server._NF.Shipyard.ShipBoughtEvent();
+        RaiseLocalEvent(shuttleUid, wgBoughtEv);
+        AddShipAccessToEntities(shuttleUid); // WOLFGATE(ShipAccess): Mono's deed readers on the doors and lockers
         EntityUid? shuttleStation = null;
         // setting up any stations if we have a matching game map prototype to allow late joins directly onto the vessel
         if (_prototypeManager.TryIndex<GameMapPrototype>(vessel.ID, out var stationProto))
@@ -274,9 +301,13 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
 
         var shuttleOwner = Name(player).Trim();
         AssignShuttleDeedProperties((targetId, deedID), shuttleUid, name, shuttleOwner, voucherUsed);
+        deedID.DeedHolder = targetId; // WOLFGATE(Shipyard): Mono's deed holder, read by deed handover and used-ship sales
+        EntityManager.System<Content.Server._WG.Companies.WGCompanySystem>().MarkBoughtShip(shuttleUid, targetId); // WOLFGATE(Companies): a member's ship flies under their company
 
         var deedShuttle = EnsureComp<ShuttleDeedComponent>(shuttleUid);
         AssignShuttleDeedProperties((shuttleUid, deedShuttle), shuttleUid, name, shuttleOwner, voucherUsed);
+        if (voucherUsed) // WOLFGATE(Shipyard): the voucher the ship was bought with
+            deedShuttle.PurchaseVoucherUid = targetId.ToString();
 
         if (!voucherUsed && component.NewJobTitle != null && !HasComp<PreventShipyardTitleOverwriteComponent>(args.Actor))
         {
@@ -318,6 +349,10 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
                 _records.CreateGeneralRecord(shuttleStation.Value, targetId, profile.Name, profile.Age, profile.Species, profile.Gender, $"Captain", fingerprintComponent!.Fingerprint, dnaComponent!.DNA, profile, stationRec!);
             }
         }
+        // WOLFGATE(Shipyard) START: a buying card with no crew record (an agent ID) gets one, so ship doors can be keyed to it
+        else if (shuttleStation != null && CompOrNull<StationRecordKeyStorageComponent>(targetId) is { Key: null })
+            WGCreateBuyerRecord(shuttleStation.Value, targetId, player);
+        // WOLFGATE END
         _records.Synchronize(shuttleStation!.Value);
         _records.Synchronize(station);
 
@@ -340,7 +375,7 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
         {
             // Get the price of the ship
             if (TryComp<ShuttleDeedComponent>(targetId, out var deed))
-                sellValue = (int)_pricing.AppraiseGrid((EntityUid)(deed?.ShuttleUid!), LacksPreserveOnSaleComp);
+                sellValue = _wgShipServices.ResaleValue((EntityUid)(deed?.ShuttleUid!), (int)_pricing.AppraiseGrid((EntityUid)(deed?.ShuttleUid!), LacksPreserveOnSaleComp)); // WOLFGATE(ShipCommand): a bargain resells less its discount
 
             // Adjust for taxes
             sellValue = CalculateShipResaleValue((shipyardConsoleUid, component), sellValue);
@@ -374,6 +409,19 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
             );
         }
 
+        // WOLFGATE(ShipAccess): the vessel it was bought as, which traders and used-ship sales read
+        EnsureComp<Content.Shared._Mono.Ships.Components.VesselComponent>(shuttleUid).VesselId = vessel.ID;
+        // WOLFGATE(Shipyard): Mono's vessel tags on the hull
+        if (vessel.Tags.Count > 0)
+        {
+            EnsureComp<Content.Shared.Tag.TagComponent>(shuttleUid);
+            _tagSystem.TryAddTags(shuttleUid, vessel.Tags);
+        }
+        if (!voucherUsed) // WOLFGATE(ShipCommand): a shipyard's share of the service log, and the bargain mark
+            WgRecordPurchase(shipyardConsoleUid, player, shuttleUid, vessel.ID, vessel.Price, wgPaid, wgRule);
+        // WOLFGATE(ShipAccess): raised once a purchase is done, for ship access, traders and card owners
+        RaiseLocalEvent(new Content.Shared._Mono.Shipyard.ShipyardShuttlePurchaseEvent(shuttleUid, player));
+
         RefreshState(shipyardConsoleUid, bank?.Balance ?? 0, true, name, sellValue, targetId, (ShipyardConsoleUiKey)args.UiKey, voucherUsed);
     }
 
@@ -392,6 +440,16 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
     {
 
         if (args.Actor is not { Valid: true } player)
+            return;
+
+        // WOLFGATE(Traders) START: a trader hosting this console may refuse to buy ships back.
+        var attemptEv = new Content.Server._WG.Shipyard.ShipyardConsoleActionAttemptEvent(player, Content.Server._WG.Shipyard.ShipyardConsoleAction.Sell);
+        RaiseLocalEvent(uid, ref attemptEv);
+        if (attemptEv.Cancelled)
+            return;
+        // WOLFGATE END
+
+        if (WgRefuses(uid, player, component)) // WOLFGATE(ShipCommand): a commanded ship's shipyards turn the barred away
             return;
 
         if (component.TargetIdSlot.ContainerSlot?.ContainedEntity is not { Valid: true } targetId)
@@ -465,6 +523,7 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
             return;
         }
 
+        var wgSoldStation = _station.GetOwningStation(shuttleUid); // WOLFGATE(Shipyard): read before the sale takes the ship apart
         var saleResult = TrySellShuttle(stationUid, shuttleUid, uid, out var bill);
         if (saleResult.Error != ShipyardSaleError.Success)
         {
@@ -491,11 +550,12 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
         _shuttleRecordsSystem.TrySetSaleTime(shuttleNetEntity);
 
         RemComp<ShuttleDeedComponent>(targetId);
+        WGReleaseSoldShipKey(targetId, wgSoldStation); // WOLFGATE(Shipyard): a card keyed to the sold ship's records goes back to having none
 
         if (!voucherUsed)
         {
             if (!component.IgnoreBaseSaleRate)
-                bill = (int)(bill * _baseSaleRate);
+                bill = (int)(bill * SaleRateOf(component));
 
             int originalBill = bill;
             foreach (var (account, taxCoeff) in component.TaxAccounts)
@@ -508,6 +568,12 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
 
             // Horizon: cash-only consoles have no bank account to deposit into, so drop the payout
             // as physical currency next to the console instead.
+            // WOLFGATE(Traders) START: a trader hosting this console pays the cash out on its counter
+            var payoutEv = new Content.Server._WG.Shipyard.ShipyardCashPayoutEvent(player, bill);
+            RaiseLocalEvent(uid, ref payoutEv);
+            if (!payoutEv.Handled)
+            {
+            // WOLFGATE END
             if (component.CashOnly)
             {
                 if (bill > 0 && component.CurrencyStackType != null)
@@ -517,6 +583,7 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
             {
                 _bank.TryBankDeposit(player, bill);
             }
+            } // WOLFGATE(Traders)
 
             PlayConfirmSound(player, uid, component);
         }
@@ -551,8 +618,11 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
             return;
 
         // kind of cursed. We need to update the UI when an Id is entered, but the UI needs to know the player characters bank account.
-        if (!TryComp<ActivatableUIComponent>(uid, out var uiComp) || uiComp.Key == null)
+        // WOLFGATE(Traders) START: a trader hosting this console has no ActivatableUI, so check the key that was opened.
+        // if (!TryComp<ActivatableUIComponent>(uid, out var uiComp) || uiComp.Key == null)
+        if (args.UiKey is not ShipyardConsoleUiKey)
             return;
+        // WOLFGATE END
 
         if (args.Actor is not { Valid: true } player)
             return;
@@ -586,7 +656,7 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
         int sellValue = 0;
         if (deed?.ShuttleUid != null)
         {
-            sellValue = (int)_pricing.AppraiseGrid((EntityUid)(deed?.ShuttleUid!), LacksPreserveOnSaleComp);
+            sellValue = _wgShipServices.ResaleValue((EntityUid)(deed?.ShuttleUid!), (int)_pricing.AppraiseGrid((EntityUid)(deed?.ShuttleUid!), LacksPreserveOnSaleComp)); // WOLFGATE(ShipCommand): a bargain resells less its discount
             sellValue = CalculateShipResaleValue((uid, component), sellValue);
         }
 
@@ -596,6 +666,7 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
 
     private void ConsolePopup(EntityUid uid, string text)
     {
+        LastConsolePopup = text; // WOLFGATE(Traders): hosting traders read back why a sale was refused
         _popup.PopupEntity(text, uid);
     }
 
@@ -658,6 +729,10 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
     private bool TryPayForVessel(EntityUid uid, ShipyardConsoleComponent component, EntityUid player, int price, out LocId error)
     {
         error = "shipyard-console-no-cash";
+
+        // WOLFGATE(Traders): a hosting trader's counter stands in for the cash slot
+        if (WGTryPayHosted(uid, component, player, price, out var hostedPaid, out error))
+            return hostedPaid;
 
         var cashSlotBalance = GetCashSlotBalance(uid, component, out var cashEntity);
 
@@ -745,10 +820,15 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
             return;
 
         // kind of cursed. We need to update the UI when an Id is entered, but the UI needs to know the player characters bank account.
-        if (!TryComp<ActivatableUIComponent>(uid, out var uiComp) || uiComp.Key == null)
+        // WOLFGATE(Traders) START: a trader hosting this console has no ActivatableUI, so fall back to whichever shipyard key is open on it.
+        // if (!TryComp<ActivatableUIComponent>(uid, out var uiComp) || uiComp.Key == null)
+        Enum? key = TryComp<ActivatableUIComponent>(uid, out var uiComp) ? uiComp.Key : null;
+        key ??= GetOpenShipyardKey(uid);
+        if (key == null)
             return;
+        // WOLFGATE END
 
-        var uiUsers = _ui.GetActors(uid, uiComp.Key);
+        var uiUsers = _ui.GetActors(uid, key); // WOLFGATE(Traders)
 
         foreach (var user in uiUsers)
         {
@@ -781,7 +861,7 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
             int sellValue = 0;
             if (deed?.ShuttleUid != null)
             {
-                sellValue = (int)_pricing.AppraiseGrid(deed.ShuttleUid.Value, LacksPreserveOnSaleComp);
+                sellValue = _wgShipServices.ResaleValue(deed.ShuttleUid.Value, (int)_pricing.AppraiseGrid(deed.ShuttleUid.Value, LacksPreserveOnSaleComp)); // WOLFGATE(ShipCommand): a bargain resells less its discount
                 sellValue = CalculateShipResaleValue((uid, component), sellValue);
             }
 
@@ -792,7 +872,7 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
                 fullName,
                 sellValue,
                 targetId,
-                (ShipyardConsoleUiKey)uiComp.Key,
+                (ShipyardConsoleUiKey)key, // WOLFGATE(Traders)
                 voucherUsed);
 
         }
@@ -833,6 +913,13 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
                 var charName = FoundOrganics(child, mobQuery, xformQuery);
                 if (charName != null)
                     return charName;
+
+                // WOLFGATE(Vehicles) START: people inside a parked vehicle stand on its interior map, not under the hull.
+                var interiorSearch = new Content.Server._WG.Vehicles.Safety.ShipyardOrganicsSearchEvent();
+                RaiseLocalEvent(child, ref interiorSearch);
+                if (interiorSearch.Name != null)
+                    return interiorSearch.Name;
+                // WOLFGATE END
             }
         }
 
@@ -995,6 +1082,14 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
                 && cashSlot.HasItem;
         }
 
+        // WOLFGATE(Traders): a hosting trader's counter is the cash slot
+        if (WGTryGetHostedCash(uid, null, out var hostedCash))
+        {
+            hasCashSlot = true;
+            cashSlotBalance = hostedCash;
+            isCashPresent = hostedCash > 0;
+        }
+
         var newState = new ShipyardConsoleInterfaceState(
             balance,
             access,
@@ -1012,6 +1107,7 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
             cashSlotBalance,
             isCashPresent,
             atmosPrototypes: GetAvailableAtmospheres());
+        newState.PriceMultiplier = WgPriceMultiplier(uid, uiKey); // WOLFGATE(ShipCommand): shows what a commanded ship's rules charge
 
         BoundUserInterfaceState state = newState; // Lua
         ExtendUiStateLua(uid, ref state); // Lua
@@ -1084,7 +1180,13 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
         if (console.Comp.IgnoreBaseSaleRate)
             return taxRate;
         else
-            return _baseSaleRate * taxRate;
+            return SaleRateOf(console.Comp) * taxRate;
+    }
+
+    /// <summary>StarHorizon: the console's own rate, or the server-wide one.</summary>
+    private float SaleRateOf(ShipyardConsoleComponent console)
+    {
+        return console.SaleRate is { } own ? Math.Clamp(own, 0f, 1f) : _baseSaleRate;
     }
 
     private int CalculateShipResaleValue(Entity<ShipyardConsoleComponent?> console, int baseAppraisal)
@@ -1094,7 +1196,7 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
 
         int resaleValue = baseAppraisal;
         if (!console.Comp.IgnoreBaseSaleRate)
-            resaleValue = (int)(_baseSaleRate * resaleValue);
+            resaleValue = (int)(SaleRateOf(console.Comp) * resaleValue);
 
         resaleValue -= CalculateTotalSalesTax(console.Comp, resaleValue);
         return resaleValue;
@@ -1218,6 +1320,13 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
     {
         if (args.Actor is not { Valid: true } player)
             return;
+
+        // WOLFGATE(Traders) START: a trader hosting this console may refuse to touch an existing deed.
+        var attemptEv = new Content.Server._WG.Shipyard.ShipyardConsoleActionAttemptEvent(player, Content.Server._WG.Shipyard.ShipyardConsoleAction.UnassignDeed);
+        RaiseLocalEvent(uid, ref attemptEv);
+        if (attemptEv.Cancelled)
+            return;
+        // WOLFGATE END
 
         if (component.TargetIdSlot.ContainerSlot?.ContainedEntity is not { Valid: true } targetId)
         {

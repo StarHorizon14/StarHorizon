@@ -186,6 +186,8 @@ namespace Content.Client.Entry
             _clientPreferencesManager.Initialize();
             _euiManager.Initialize();
             _voteManager.Initialize();
+            IoCManager.Resolve<_WG.GameHub.WGGameDataManager>().Initialize(); // WOLFGATE(GameHub): register the game data transfer
+            IoCManager.Resolve<_WG.MameArcade.MameArcadeNetManager>().Initialize(); // WOLFGATE(MameArcade): register the 2-player input message
             _userInterfaceManager.SetDefaultTheme("SS14DefaultTheme");
             _userInterfaceManager.SetActiveTheme(_configManager.GetCVar(CVars.InterfaceTheme));
             _documentParsingManager.Initialize();

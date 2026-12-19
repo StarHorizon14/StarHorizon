@@ -1,6 +1,6 @@
 - type: radioChannel
   id: LVHIRadio
-  name: LVHI
+  name: radio-channel-lvhi-radio-name
   keycode: 'ъ'
   frequency: 8562
   color: "#e26817"

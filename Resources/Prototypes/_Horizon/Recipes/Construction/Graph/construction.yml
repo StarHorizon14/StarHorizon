@@ -14,7 +14,7 @@
         icon:
           sprite: Objects/Tools/bucket.rsi
           state: icon
-        name: ведро
+        name: construction-graph-floordrain-name
         doAfter: 10
 
   - node: floordrain
@@ -50,7 +50,7 @@
         icon:
           sprite: Objects/Tools/bucket.rsi
           state: icon
-        name: ведро
+        name: construction-graph-sinkrecipe-name
       - material: BluespaceOre
         doAfter: 10
 

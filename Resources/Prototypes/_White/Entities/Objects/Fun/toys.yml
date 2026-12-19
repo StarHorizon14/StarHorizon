@@ -32,7 +32,6 @@
         Blunt: 0
   - type: MeleeWeapon
     hidden: true
-    canHeavyAttack: false
     angle: 0
     damage:
       types:

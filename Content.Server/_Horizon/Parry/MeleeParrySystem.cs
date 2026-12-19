@@ -1,11 +1,13 @@
 using System.Diagnostics.CodeAnalysis;
 using System.Numerics;
 using Content.Server.Popups;
+using Content.Shared._Horizon.Durability;
 using Content.Shared._Horizon.Parry;
 using Content.Shared.Administration.Logs;
 using Content.Shared.Database;
 using Content.Shared.Hands;
 using Content.Shared.Hands.EntitySystems;
+using Content.Shared.Interaction.Components;
 using Content.Shared.Kitchen.Components;
 using Content.Shared.Popups;
 using Content.Shared.Projectiles;
@@ -43,6 +45,7 @@ public sealed class MeleeParrySystem : EntitySystem
     [Dependency] private readonly FixtureSystem _fixtures = default!;
     [Dependency] private readonly SharedHandsSystem _hands = default!;
     [Dependency] private readonly SharedMeleeWeaponSystem _melee = default!;
+    [Dependency] private readonly WeaponWearSystem _wear = default!;
 
     private readonly HashSet<Entity<ProjectileComponent>> _projectiles = new();
     private readonly MeleeParryComponent _defaultParry = new();
@@ -266,6 +269,9 @@ public sealed class MeleeParrySystem : EntitySystem
     /// </summary>
     private void ParryHitscan(Entity<ParryActiveComponent> ent, ref HitScanReflectAttemptEvent args)
     {
+        if (IsWeaponBroken(ent))
+            return;
+
         var userPos = _transform.GetMapCoordinates(ent);
         var dir = GetRicochetDirection(ent, -args.Direction);
 
@@ -273,6 +279,7 @@ public sealed class MeleeParrySystem : EntitySystem
         args.Reflected = true;
 
         PlayEffects(ent, userPos, dir);
+        WearWeapon(ent);
         _adminLog.Add(LogType.BulletHit, LogImpact.Medium,
             $"{ToPrettyString(ent):user} parried a hitscan shot from {ToPrettyString(args.SourceItem):weapon}");
     }
@@ -291,6 +298,10 @@ public sealed class MeleeParrySystem : EntitySystem
 
     private void ParryProjectile(Entity<ParryActiveComponent> user, Entity<ProjectileComponent> proj)
     {
+        // Оружие сломалось на предыдущем отражении этого же взмаха.
+        if (IsWeaponBroken(user))
+            return;
+
         var settings = user.Comp.Settings;
         var physics = Comp<PhysicsComponent>(proj);
         var userVel = _physics.GetMapLinearVelocity(user);
@@ -322,9 +333,27 @@ public sealed class MeleeParrySystem : EntitySystem
             despawn.Lifetime = MathF.Max(despawn.Lifetime, settings.FreezeTime + 3f);
 
         PlayEffects(user, projCoords, dir);
+        WearWeapon(user);
 
         _adminLog.Add(LogType.BulletHit, LogImpact.Medium,
             $"{ToPrettyString(user):user} parried {ToPrettyString(proj):projectile} shot by {ToPrettyString(oldShooter):shooter}");
+    }
+
+    private bool IsWeaponBroken(Entity<ParryActiveComponent> user)
+    {
+        return TryComp<WeaponWearComponent>(user.Comp.Weapon, out var wear) && wear.Broken;
+    }
+
+    /// <summary>
+    /// Каждое отражение изнашивает оружие в <see cref="MeleeParryComponent.WearMultiplier"/> раз сильнее обычного удара.
+    /// </summary>
+    private void WearWeapon(Entity<ParryActiveComponent> user)
+    {
+        var weapon = user.Comp.Weapon;
+        if (weapon == user.Owner || HasComp<UnremoveableComponent>(weapon) || !TryComp<WeaponWearComponent>(weapon, out var wear))
+            return;
+
+        _wear.AddWear((weapon, wear), wear.WearPerUse * user.Comp.Settings.WearMultiplier, user.Owner);
     }
 
     /// <summary>

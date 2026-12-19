@@ -167,3 +167,5 @@ guide-entry-frontier-rule-13 = 13. Command
 # Unlisted entries
 nf-guide-blood-cult-staves = Blood Cult Staff Activation Guide
 nf-guide-wizard-federation-staves = Wizard Staff Activation Guide
+
+guide-entry-shipyard-swordfish = Swordfish

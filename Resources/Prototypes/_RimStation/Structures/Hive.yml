@@ -1,0 +1,97 @@
+﻿- type: entity
+  parent: CarpStatue
+  id: ExplorersLootHive
+  suffix: RimStation, 1lvl
+  name: маленький улей
+  description: Улей гигантских насекомых. В активном состоянии будет плодить как насекомых и новые ульи.
+  components:
+  - type: Sprite
+    scale: 0.28, 0.28
+    sprite: _RimStation/Structures/hive.rsi
+    layers:
+    - state: HiveA
+  - type: PointLight
+    radius: 1.2
+    energy: 1.2
+    color: "#3db83b"
+    castShadows: false
+  - type: TimedSpawner
+    prototypes:
+    - MobSpelopede
+    - MobMegascarab
+    chance: 0.65
+    intervalSeconds: 70
+    minimumEntitiesSpawned: 1
+    maximumEntitiesSpawned: 1
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.3
+        density: 20
+        mask:
+        - MachineMask
+        layer:
+        - MachineLayer
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 160
+      behaviors:
+        - !type:DoActsBehavior
+          acts: [ "Destruction" ]
+    - trigger:
+        !type:DamageTrigger
+        damage: 150
+      behaviors:
+      - !type:DoActsBehavior
+        acts: ["Destruction"]
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          FoodMeatSlime:
+            min: 2
+            max: 10
+
+- type: entity
+  parent: ExplorersLootHive
+  id: ExplorersLootHive2lvl
+  suffix: RimStation, 2lvl
+  name: средний улей
+  components:
+  - type: Sprite
+    scale: 0.31, 0.31
+    sprite: _RimStation/Structures/hive.rsi
+    layers:
+    - state: HiveB
+  - type: TimedSpawner
+    prototypes:
+    - MobMegaspider
+    - MobSpelopede
+    - MobMegascarab
+    chance: 0.70
+    intervalSeconds: 60
+    minimumEntitiesSpawned: 1
+    maximumEntitiesSpawned: 1
+
+- type: entity
+  parent: ExplorersLootHive
+  id: ExplorersLootHive3lvl
+  suffix: RimStation, 3lvl
+  name: большой улей
+  components:
+  - type: Sprite
+    scale: 0.4, 0.4
+    sprite: _RimStation/Structures/hive.rsi
+    layers:
+    - state: HiveC
+  - type: TimedSpawner
+    prototypes:
+    - MobMegaspider
+    - MobSpelopede
+    - MobMegascarab
+    chance: 0.90
+    intervalSeconds: 55
+    minimumEntitiesSpawned: 1
+    maximumEntitiesSpawned: 1

@@ -1,0 +1,107 @@
+# Syndicate drop pod for expedition waves (ExpeditionWavesSystem): a landing mark, the fall, then the pod opens
+# and lets the mobs out. A stand-in until wave pods get the full drop pod.
+- type: entity
+  id: HorizonExpeditionWavePod
+  name: syndicate drop pod
+  description: A spent syndicate drop pod.
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Transform
+    noRot: true
+  - type: Sprite
+    sprite: _Horizon/Structures/ExpeditionWavePod/pod.rsi
+    noRot: true
+    drawdepth: Objects
+    layers:
+    - sprite: _Horizon/Structures/ExpeditionWavePod/marker.rsi
+      state: marker
+      shader: unshaded
+      map: [ "marker" ]
+    - sprite: _Horizon/Structures/ExpeditionWavePod/marker.rsi
+      state: marker_ping
+      shader: unshaded
+      map: [ "markerPing" ]
+    - state: ground
+      map: [ "ground" ]
+      visible: false
+    - state: base-fall-open
+      map: [ "pod" ]
+      visible: false
+    - state: fall-door-close
+      map: [ "door" ]
+      visible: false
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.ExpeditionWavePodVisuals.Stage:
+        marker:
+          Marked: { visible: true }
+          Falling: { visible: true }
+          Landed: { visible: false }
+          Open: { visible: false }
+        markerPing:
+          Marked: { visible: true }
+          Falling: { visible: true }
+          Landed: { visible: false }
+          Open: { visible: false }
+        ground:
+          Marked: { visible: false }
+          Falling: { visible: false }
+          Landed: { visible: true }
+          Open: { visible: true }
+        pod:
+          Marked: { visible: false }
+          Falling: { visible: false }
+          Landed: { visible: true }
+          Open: { visible: true }
+        door:
+          Marked: { visible: false }
+          Falling: { visible: false }
+          Landed: { visible: true }
+          Open: { visible: false }
+  - type: Clickable
+  - type: InteractionOutline
+  - type: PointLight
+    radius: 2.5
+    energy: 1.5
+    color: "#ff3030"
+  - type: ExpeditionWavePod
+
+- type: entity
+  id: HorizonExpeditionWavePodFall
+  name: falling drop pod
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Transform
+    noRot: true
+  - type: Sprite
+    sprite: _Horizon/Structures/ExpeditionWavePod/fall.rsi
+    state: syndicate-landing
+    # The frame's centre is 4.06 tiles above and 1/16 tile left of the pod in the last frame.
+    offset: -0.0625, 4.0625
+    drawdepth: Objects
+    noRot: true
+  - type: TimedDespawn
+    lifetime: 1.81
+  - type: Tag
+    tags:
+    - HideContextMenu
+
+# Wave mobs out of sight of their target walk to it; with no way there they idle until they are dropped again.
+- type: htnCompound
+  id: HorizonExpeditionWaveChaseCompound
+  branches:
+  - tasks:
+    - !type:HTNPrimitiveTask
+      preconditions:
+      - !type:CoordinatesNotInRangePrecondition
+        targetKey: FollowTarget
+        rangeKey: FollowRange
+      operator: !type:MoveToOperator
+        pathfindInPlanning: true
+        targetKey: FollowTarget
+        rangeKey: FollowCloseRange
+        removeKeyOnFinish: false
+  - tasks:
+    - !type:HTNCompoundTask
+      task: IdleCompound

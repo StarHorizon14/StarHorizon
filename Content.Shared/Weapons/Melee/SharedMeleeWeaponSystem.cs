@@ -2,6 +2,7 @@ using Content.Shared._Horizon.Parry; // _Horizon
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using System.Numerics;
+using Content.Shared._WG.Barricades; // WOLFGATE(Barricades)
 using Content.Shared.ActionBlocker;
 using Content.Shared.Actions.Events;
 using Content.Shared.Administration.Components;
@@ -50,7 +51,6 @@ public abstract partial class SharedMeleeWeaponSystem : EntitySystem
 {
     // Horizon
     [Dependency] protected readonly IGameTiming Timing = default!;
-    [Dependency] protected readonly IMapManager MapManager = default!;
     [Dependency] private   readonly INetManager _netMan = default!;
     [Dependency] private   readonly IPrototypeManager _protoManager = default!;
     [Dependency] private   readonly IRobustRandom _random = default!;
@@ -64,11 +64,13 @@ public abstract partial class SharedMeleeWeaponSystem : EntitySystem
     [Dependency] private   readonly SharedAudioSystem _audio = default!;
     [Dependency] protected readonly SharedCombatModeSystem CombatMode = default!;
     [Dependency] protected readonly SharedInteractionSystem Interaction = default!;
+    [Dependency] protected readonly SharedMapSystem Maps = default!;
     [Dependency] private   readonly SharedPhysicsSystem _physics = default!;
     [Dependency] protected readonly SharedPopupSystem PopupSystem = default!;
     [Dependency] protected readonly SharedTransformSystem TransformSystem = default!;
     [Dependency] private   readonly SharedStaminaSystem _stamina = default!;
     [Dependency] private   readonly TagSystem _tagSystem = default!; // cats-shield
+    [Dependency] private   readonly BarricadeMeleeBlockSystem _barricadeMelee = default!; // WOLFGATE(Barricades): melee hits on barricades in the way
 
 	/*
     //Goob - Shove
@@ -447,6 +449,11 @@ public abstract partial class SharedMeleeWeaponSystem : EntitySystem
                     return false;
                 break;
         }
+
+        // WOLFGATE(Barricades) START: a barricade facing the attacker can take the hit instead of the target behind it
+        if (target != null)
+            _barricadeMelee.TryRedirectAttack(user, target.Value, weaponUid, ref attack);
+        // WOLFGATE END
 
         // Windup time checked elsewhere.
         var fireRate = TimeSpan.FromSeconds(1f / GetAttackRate(weaponUid, user, weapon));

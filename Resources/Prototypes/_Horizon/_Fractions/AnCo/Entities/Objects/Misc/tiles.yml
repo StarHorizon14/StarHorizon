@@ -10,8 +10,6 @@
       - state: tech
   - type: Item
     sprite: _Horizon/_Fractions/AnCo/Tiles/tile.rsi
-    layers:
-      - state: tech
   - type: FloorTile
     outputs:
     - FloorKazmieShuttleTech
@@ -33,8 +31,6 @@
       - state: processor
   - type: Item
     sprite: _Horizon/_Fractions/AnCo/Tiles/tile.rsi
-    layers:
-      - state: processor
   - type: FloorTile
     outputs:
     - FloorProcessorArdon

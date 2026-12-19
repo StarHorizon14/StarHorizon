@@ -1,6 +1,6 @@
 - type: radioChannel
   id: AnCoRadio
-  name: AnCo
+  name: radio-channel-an-co-radio-name
   keycode: 'а'
   frequency: 5371
   color: "#F05A5A"

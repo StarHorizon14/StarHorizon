@@ -1,0 +1,24 @@
+# Build costs for structures with no recipe, so the drydock prices their rebuild and salvage. There is no construction
+# recipe for them, so players still can't build them by hand.
+
+- type: constructionGraph
+  id: WGAmeController
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: controller
+      steps:
+      - material: Steel
+        amount: 15
+      - material: Plasteel
+        amount: 10
+      - material: Glass
+        amount: 5
+      - material: Gold
+        amount: 5
+      - material: Uranium
+        amount: 2
+
+  - node: controller
+    entity: AmeController

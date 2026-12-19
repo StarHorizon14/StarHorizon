@@ -95,6 +95,14 @@ public sealed partial class RadarBlipsSystem : EntitySystem
     /// <summary>
     /// Gets the current blips as world positions with their scale, color and shape.
     /// </summary>
+    // WOLFGATE(Cockpit) START: the cockpit's aim lines take each weapon's blip colour
+    public IEnumerable<(NetEntity Entity, Color Color)> WgBlipColors()
+    {
+        foreach (var blip in _blips)
+            yield return (blip.netUid, blip.Color);
+    }
+    // WOLFGATE END
+
     public List<(EntityCoordinates Position, float Scale, Color Color, RadarBlipShape Shape)> GetCurrentBlips()
     {
         // If it's been more than the stale threshold since our last update,

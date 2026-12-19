@@ -313,6 +313,7 @@
     containers:
       board:
       - StationAiCoreElectronics
+  - type: StationRecordKeyStorage # WOLFGATE(ShipAccess): holds the core's ship key, which lets a ship's own AI open its locked doors
   - type: StaticPrice
     price: 5000
 

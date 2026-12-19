@@ -1,0 +1,64 @@
+﻿- type: entity
+  id: PortableAI
+  name: Искуственный интелект
+  suffix: RimStation
+  description: Самый новейший искуственый интелект! На ржавых колёсиках которым уже не 1 год...
+  components:
+  - type: Sprite
+    noRot: true
+    sprite: Mobs/Silicon/station_ai.rsi
+    layers:
+    - state: base
+    - state: ai_empty
+    - state: ai
+      shader: unshaded
+      map: ["screen"]
+  - type: Transform
+    anchored: false
+  - type: Input
+    context: "human"
+  - type: PAI
+  - type: Pullable
+  - type: BlockMovement
+  - type: Examiner
+  - type: IntrinsicRadioReceiver
+  - type: ActiveRadio
+    channels:
+    - Binary
+    - Common
+    - Command
+    - CentCom
+    - Engineering
+    - Medical
+    - Science
+    - Security
+    - Service
+    - Supply
+    - Syndicate
+    globalReceive: true
+  - type: DoAfter
+  - type: Actions
+  - type: TypingIndicator
+    proto: robot
+  - type: Speech
+    speechVerb: Robotic
+    speechSounds: Pai
+  - type: MobState
+    allowedStates:
+      - Alive
+  - type: Appearance
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.3
+        density: 20
+        mask:
+        - MachineMask
+        layer:
+        - MachineLayer
+  - type: Clickable
+  - type: Physics
+    bodyType: Dynamic
+  - type: Anchorable

@@ -21,9 +21,6 @@
     cameraRecoilScalar: 2
     soundGunshot:
       path: /Audio/Weapons/Guns64/Shotguns/sh39.ogg
-  - type: Construction
-    graph: Shotgun39Tactical
-    node: start
 
 - type: entity
   name: XM1014
@@ -32,7 +29,7 @@
   suffix: Backman, Дробовик [Non Lethal]
   components:
   - type: BallisticAmmoProvider
-    proto: ShellShotgunBeanbag
+    proto: NFShellShotgunBeanbag
 
 - type: entity
   name: Zauer

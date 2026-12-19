@@ -42,7 +42,8 @@ public sealed partial class ChatSystem
             _chatManager.ChatMessageToOne(channel,
                                           message,
                                           _language.CanUnderstand(listener, lang) ? wrappedMessage : wrappedLanguageMessage,
-                                          source, entHideChat, session.Channel, author: author);
+                                          channel is ChatChannel.Local or ChatChannel.Emotes ? data.BubbleSource ?? source : source, // WOLFGATE(Vehicles): a listener may see the speech bubble on another entity
+                                          entHideChat, session.Channel, author: author);
         }
 
         _replay.RecordServerMessage(new ChatMessage(channel, message, wrappedMessage, GetNetEntity(source), null, MessageRangeHideChatForReplay((ChatTransmitRange)range)));

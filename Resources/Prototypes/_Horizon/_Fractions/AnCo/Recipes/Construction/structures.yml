@@ -1,6 +1,6 @@
 - type: construction
   id: AnCoWindowArdon
-  name: Ардониевое окно
+  name: construction-an-co-window-ardon-name
   graph: WindowArdon
   startNode: start
   targetNode: ardonwindow
@@ -15,7 +15,7 @@
 
 - type: construction
   id: AnCoWindowArdonDiagonal
-  name: Ардониевое окно (диагональное)
+  name: construction-an-co-window-ardon-diagonal-name
   graph: WindowArdon
   startNode: start
   targetNode: ardonwindowdiagonaly
@@ -29,7 +29,7 @@
 
 - type: construction
   id: AnCoWindowArdonDirectional
-  name: Направленное ардониевое окно
+  name: construction-an-co-window-ardon-directional-name
   graph: WindowArdon
   startNode: start
   targetNode: ardonwindowdirectional
@@ -131,7 +131,7 @@
 
 - type: construction
   id: AnCoWallKazmie
-  name: Казмиевая стена
+  name: construction-an-co-wall-kazmie-name
   graph: WallKazmie
   startNode: start
   targetNode: wallkazmie
@@ -145,7 +145,7 @@
 
 - type: construction
   id: AnCoKazmieWallDiagonal
-  name: Казмиевая стена (диагональное)
+  name: construction-an-co-kazmie-wall-diagonal-name
   graph: WallKazmie
   startNode: start
   targetNode: wallkazmiediagonaly
@@ -219,7 +219,7 @@
 
 - type: construction
   id: AnCoTableKazmie
-  name: Казмиевый стол
+  name: construction-an-co-table-kazmie-name
   graph: TableAnCo
   startNode: start
   targetNode: tablekazmie
@@ -232,7 +232,7 @@
 
 - type: construction
   id: AnCoTableArdon
-  name: Ардониевый стол
+  name: construction-an-co-table-ardon-name
   graph: TableAnCo
   startNode: start
   targetNode: tableardon

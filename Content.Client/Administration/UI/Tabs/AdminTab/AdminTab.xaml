@@ -3,6 +3,12 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:cc="clr-namespace:Content.Client.Administration.UI.CustomControls"
     xmlns:at="clr-namespace:Content.Client.Administration.UI.Tabs.AdminTab"
+    xmlns:vehiclecrew="clr-namespace:Content.Client._WG.NpcVehicleCrew"
+    xmlns:crew="clr-namespace:Content.Client._WG.NpcCrew"
+    xmlns:planetcontrol="clr-namespace:Content.Client._WG.PlanetControl"
+    xmlns:encounters="clr-namespace:Content.Client._WG.Encounters"
+    xmlns:shiftend="clr-namespace:Content.Client._WG.ShiftEnd"
+    xmlns:internet="clr-namespace:Content.Client._WG.Administration.UI.InternetSound"
     Margin="4"
     MinSize="50 50">
     <BoxContainer Orientation="Vertical">
@@ -13,6 +19,8 @@
             <cc:UICommandButton Command="tpto" Text="{Loc admin-player-actions-window-teleport}" WindowType="{x:Type at:TeleportWindow}" />
             <cc:CommandButton Command="permissions" Text="{Loc admin-player-actions-window-permissions}" />
             <cc:CommandButton Command="announceui" Text="{Loc admin-player-actions-window-announce}"/>
+            <cc:CommandButton Command="rpannounce" Text="{Loc wg-announce-button}" /> <!-- WOLFGATE(Announcements) -->
+            <cc:UICommandButton Command="playinternetsound" Text="{Loc wg-admin-tab-internet-sound}" WindowType="{x:Type internet:InternetSoundAdminWindow}" /> <!-- WOLFGATE(Audio) -->
             <cc:UICommandButton Command="callshuttle" Text="{Loc admin-player-actions-window-shuttle}" WindowType="{x:Type at:AdminShuttleWindow}"/>
             <cc:CommandButton Command="adminlogs" Text="{Loc admin-player-actions-window-admin-logs}"/>
             <cc:CommandButton Command="faxui" Text="{Loc admin-player-actions-window-admin-fax}"/>
@@ -20,6 +28,15 @@
             <cc:CommandButton Command="chunkmonitor" Text="{Loc admin-player-actions-window-chunk-monitor}"/> <!-- Lua -->
             <cc:CommandButton Command="adminstats" Text="{Loc admin-player-actions-window-admin-stats}"/> <!-- Lua -->
             <cc:CommandButton Command="timetransferpanel" Text="{Loc admin-player-actions-window-time-transfer}"/> <!-- Goobstation -->
+            <cc:UICommandButton Command="wg_crew" Text="{Loc wg-crew-setup-title}" WindowType="{x:Type crew:WGCrewSetupWindow}" /> <!-- WOLFGATE(NpcCrew) -->
+            <cc:UICommandButton Command="wg_encounter" Text="{Loc wg-encounter-admin-title}" WindowType="{x:Type encounters:WGEncounterWindow}" /> <!-- WOLFGATE(Encounters) -->
+            <cc:CommandButton Command="wg_aicamp" Text="{Loc wg-ai-camp-button}" /> <!-- WOLFGATE(AiCamp) -->
+            <cc:UICommandButton Command="wg_planetcontrol" Text="{Loc wg-admin-tab-planet-control}" WindowType="{x:Type planetcontrol:WGPlanetControlWindow}" /> <!-- WOLFGATE(PlanetControl) -->
+            <cc:UICommandButton Command="wg_vehiclecrew" Text="{Loc wg-vehiclecrew-panel-title}" WindowType="{x:Type vehiclecrew:WGVehicleCrewPanel}" /> <!-- WOLFGATE(NpcVehicleCrew) -->
+            <cc:UICommandButton Command="wg_shiftend" Text="{Loc wg-shift-end-admin-button}" WindowType="{x:Type shiftend:WGShiftEndAdminWindow}" /> <!-- WOLFGATE(ShiftEnd) -->
+            <cc:CommandButton Command="testdummies" Text="{Loc wg-test-dummy-button}" /> <!-- WOLFGATE(TestDummies) -->
+            <cc:CommandButton Command="nukedesigner" Text="{Loc wg-nuke-designer-button}" /> <!-- WOLFGATE(Warheads) -->
+            <cc:CommandButton Command="observerpanel" Text="{Loc wg-admin-tab-observer-panel}" /> <!-- WOLFGATE(AdminObserver) -->
         </GridContainer>
     </BoxContainer>
 </Control>

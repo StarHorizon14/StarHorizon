@@ -150,7 +150,7 @@ public sealed class AutopilotTest
         {
             var mapSys = server.System<SharedMapSystem>();
             var tileDef = server.ResolveDependency<ITileDefinitionManager>()["Plating"];
-            var grid = server.MapMan.CreateGridEntity(mapId);
+            var grid = server.System<Robust.Shared.GameObjects.SharedMapSystem>().CreateGridEntity(mapId);
             obstacle = grid.Owner;
 
             var tiles = new List<(Vector2i, Tile)>();

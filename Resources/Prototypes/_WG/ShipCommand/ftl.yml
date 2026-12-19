@@ -1,0 +1,15 @@
+# WG-PORT(FTL): Mono's FTL drive core (MachineHeavyFTLDriveCore, FTLDrive) is not in StarHorizon.
+# The whole file is commented out; remove the leading "# " to restore it.
+# - type: entity
+#   id: WGFtlDriveUnrestricted
+#   parent: MachineHeavyFTLDriveCore
+#   name: CTLA-X command bluespace core
+#   suffix: Admin
+#   description: A command-grade bluespace core. Its jump range reaches past the edge of the sector and the hull's mass doesn't slow it.
+#   components:
+#   - type: FTLDrive
+#     range: 100000
+#     cooldown: 10
+#     hyperSpaceTime: 10
+#     startupTime: 3
+#     massAffectedDrive: false

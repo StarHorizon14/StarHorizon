@@ -2,7 +2,8 @@
 - type: latheRecipe
   id: GygaxHarness
   result: GygaxHarness
-  category: MechGygax
+  categories:
+  - MechGygax
   completetime: 4
   materials:
     Steel: 2200
@@ -12,7 +13,8 @@
 - type: latheRecipe
   id: GygaxLArm
   result: GygaxLArm
-  category: MechGygax
+  categories:
+  - MechGygax
   completetime: 4
   materials:
     Steel: 900
@@ -21,7 +23,8 @@
 - type: latheRecipe
   id: GygaxLLeg
   result: GygaxLLeg
-  category: MechGygax
+  categories:
+  - MechGygax
   completetime: 4
   materials:
     Steel: 900
@@ -30,7 +33,8 @@
 - type: latheRecipe
   id: GygaxRLeg
   result: GygaxRLeg
-  category: MechGygax
+  categories:
+  - MechGygax
   completetime: 4
   materials:
     Steel: 900
@@ -39,7 +43,8 @@
 - type: latheRecipe
   id: GygaxRArm
   result: GygaxRArm
-  category: MechGygax
+  categories:
+  - MechGygax
   completetime: 4
   materials:
     Steel: 900
@@ -48,7 +53,8 @@
 - type: latheRecipe
   id: GygaxArmorPlates
   result: GygaxArmorPlates
-  category: MechGygax
+  categories:
+  - MechGygax
   completetime: 4
   materials:
     Steel: 1000
@@ -58,7 +64,8 @@
 - type: latheRecipe
   id: GygaxHead
   result: GygaxHead
-  category: MechGygax
+  categories:
+  - MechGygax
   completetime: 4
   materials:
     Steel: 600
@@ -68,7 +75,8 @@
 - type: latheRecipe
   id: GygaxCentralElectronics
   result: GygaxCentralElectronics
-  category: Circuitry
+  categories:
+  - Circuitry
   completetime: 2
   materials:
     Steel: 100
@@ -78,7 +86,8 @@
 - type: latheRecipe
   id: GygaxPeripheralsElectronics
   result: GygaxPeripheralsElectronics
-  category: Circuitry
+  categories:
+  - Circuitry
   completetime: 2
   materials:
     Steel: 100
@@ -89,7 +98,8 @@
 - type: latheRecipe
   id: OdysseusHarness
   result: OdysseusHarness
-  category: MechOdysseus
+  categories:
+  - MechOdysseus
   completetime: 4
   materials:
     Steel: 1800
@@ -97,7 +107,8 @@
 - type: latheRecipe
   id: OdysseusLArm
   result: OdysseusLArm
-  category: MechOdysseus
+  categories:
+  - MechOdysseus
   completetime: 4
   materials:
     Steel: 300
@@ -105,7 +116,8 @@
 - type: latheRecipe
   id: OdysseusLLeg
   result: OdysseusLLeg
-  category: MechOdysseus
+  categories:
+  - MechOdysseus
   completetime: 4
   materials:
     Steel: 300
@@ -113,7 +125,8 @@
 - type: latheRecipe
   id: OdysseusRLeg
   result: OdysseusRLeg
-  category: MechOdysseus
+  categories:
+  - MechOdysseus
   completetime: 4
   materials:
     Steel: 400
@@ -121,7 +134,8 @@
 - type: latheRecipe
   id: OdysseusRArm
   result: OdysseusRArm
-  category: MechOdysseus
+  categories:
+  - MechOdysseus
   completetime: 4
   materials:
     Steel: 400
@@ -129,7 +143,8 @@
 - type: latheRecipe
   id: OdysseusHead
   result: OdysseusHead
-  category: MechOdysseus
+  categories:
+  - MechOdysseus
   completetime: 4
   materials:
     Steel: 300
@@ -138,7 +153,8 @@
 - type: latheRecipe
   id: OdysseusCentralElectronics
   result: OdysseusCentralElectronics
-  category: Circuitry
+  categories:
+  - Circuitry
   completetime: 2
   materials:
     Steel: 100
@@ -148,7 +164,8 @@
 - type: latheRecipe
   id: OdysseusPeripheralsElectronics
   result: OdysseusPeripheralsElectronics
-  category: Circuitry
+  categories:
+  - Circuitry
   completetime: 2
   materials:
     Steel: 100
@@ -160,7 +177,8 @@
 - type: latheRecipe
   id: ClarkeHarness
   result: ClarkeHarness
-  category: MechClarke
+  categories:
+  - MechClarke
   completetime: 4
   materials:
     Steel: 2500
@@ -170,7 +188,8 @@
 - type: latheRecipe
   id: ClarkeLArm
   result: ClarkeLArm
-  category: MechClarke
+  categories:
+  - MechClarke
   completetime: 4
   materials:
     Steel: 700
@@ -178,7 +197,8 @@
 - type: latheRecipe
   id: ClarkeRArm
   result: ClarkeRArm
-  category: MechClarke
+  categories:
+  - MechClarke
   completetime: 4
   materials:
     Steel: 700
@@ -186,7 +206,8 @@
 - type: latheRecipe
   id: ClarkeLTread
   result: ClarkeLTread
-  category: MechClarke
+  categories:
+  - MechClarke
   completetime: 4
   materials:
     Steel: 800
@@ -195,7 +216,8 @@
 - type: latheRecipe
   id: ClarkeRTread
   result: ClarkeRTread
-  category: MechClarke
+  categories:
+  - MechClarke
   completetime: 4
   materials:
     Steel: 800
@@ -204,7 +226,8 @@
 - type: latheRecipe
   id: ClarkeHead
   result: ClarkeHead
-  category: MechClarke
+  categories:
+  - MechClarke
   completetime: 4
   materials:
     Steel: 600
@@ -213,7 +236,8 @@
 - type: latheRecipe
   id: ClarkeCentralElectronics
   result: ClarkeCentralElectronics
-  category: Circuitry
+  categories:
+  - Circuitry
   completetime: 2
   materials:
     Steel: 100
@@ -223,7 +247,8 @@
 - type: latheRecipe
   id: ClarkePeripheralsElectronics
   result: ClarkePeripheralsElectronics
-  category: Circuitry
+  categories:
+  - Circuitry
   completetime: 2
   materials:
     Steel: 100
@@ -235,7 +260,8 @@
 - type: latheRecipe
   id: DurandHarness
   result: DurandHarness
-  category: MechDurand
+  categories:
+  - MechDurand
   completetime: 4
   materials:
     Steel: 2800
@@ -245,7 +271,8 @@
 - type: latheRecipe
   id: DurandLArm
   result: DurandLArm
-  category: MechDurand
+  categories:
+  - MechDurand
   completetime: 4
   materials:
     Steel: 600
@@ -254,7 +281,8 @@
 - type: latheRecipe
   id: DurandLLeg
   result: DurandLLeg
-  category: MechDurand
+  categories:
+  - MechDurand
   completetime: 4
   materials:
     Steel: 600
@@ -263,7 +291,8 @@
 - type: latheRecipe
   id: DurandRLeg
   result: DurandRLeg
-  category: MechDurand
+  categories:
+  - MechDurand
   completetime: 4
   materials:
     Steel: 600
@@ -272,7 +301,8 @@
 - type: latheRecipe
   id: DurandRArm
   result: DurandRArm
-  category: MechDurand
+  categories:
+  - MechDurand
   completetime: 4
   materials:
     Steel: 600
@@ -281,7 +311,8 @@
 - type: latheRecipe
   id: DurandArmorPlates
   result: DurandArmorPlates
-  category: MechDurand
+  categories:
+  - MechDurand
   completetime: 4
   materials:
     Steel: 2000
@@ -291,7 +322,8 @@
 - type: latheRecipe
   id: DurandHead
   result: DurandHead
-  category: MechDurand
+  categories:
+  - MechDurand
   completetime: 4
   materials:
     Steel: 600
@@ -301,7 +333,8 @@
 - type: latheRecipe
   id: DurandCentralElectronics
   result: DurandCentralElectronics
-  category: Circuitry
+  categories:
+  - Circuitry
   completetime: 2
   materials:
     Steel: 300
@@ -311,7 +344,8 @@
 - type: latheRecipe
   id: DurandPeripheralsElectronics
   result: DurandPeripheralsElectronics
-  category: Circuitry
+  categories:
+  - Circuitry
   completetime: 2
   materials:
     Steel: 300
@@ -323,7 +357,8 @@
 - type: latheRecipe
   id: PhazonHarness
   result: PhazonHarness
-  category: MechPhazon
+  categories:
+  - MechPhazon
   completetime: 4
   materials:
     Steel: 3000
@@ -333,7 +368,8 @@
 - type: latheRecipe
   id: PhazonLArm
   result: PhazonLArm
-  category: MechPhazon
+  categories:
+  - MechPhazon
   completetime: 4
   materials:
     Steel: 1100
@@ -342,7 +378,8 @@
 - type: latheRecipe
   id: PhazonLLeg
   result: PhazonLLeg
-  category: MechPhazon
+  categories:
+  - MechPhazon
   completetime: 4
   materials:
     Steel: 1100
@@ -351,7 +388,8 @@
 - type: latheRecipe
   id: PhazonRLeg
   result: PhazonRLeg
-  category: MechPhazon
+  categories:
+  - MechPhazon
   completetime: 4
   materials:
     Steel: 1100
@@ -360,7 +398,8 @@
 - type: latheRecipe
   id: PhazonRArm
   result: PhazonRArm
-  category: MechPhazon
+  categories:
+  - MechPhazon
   completetime: 4
   materials:
     Steel: 1100
@@ -369,7 +408,8 @@
 - type: latheRecipe
   id: PhazonArmorPlates
   result: PhazonArmorPlates
-  category: MechPhazon
+  categories:
+  - MechPhazon
   completetime: 4
   materials:
     Steel: 2000
@@ -379,7 +419,8 @@
 - type: latheRecipe
   id: PhazonHead
   result: PhazonHead
-  category: MechPhazon
+  categories:
+  - MechPhazon
   completetime: 4
   materials:
     Steel: 800
@@ -389,7 +430,8 @@
 - type: latheRecipe
   id: PhazonCentralElectronics
   result: PhazonCentralElectronics
-  category: Circuitry
+  categories:
+  - Circuitry
   completetime: 2
   materials:
     Steel: 300
@@ -399,7 +441,8 @@
 - type: latheRecipe
   id: PhazonPeripheralsElectronics
   result: PhazonPeripheralsElectronics
-  category: Circuitry
+  categories:
+  - Circuitry
   completetime: 2
   materials:
     Steel: 300
@@ -409,7 +452,8 @@
 - type: latheRecipe
   id: PhazonWeaponControlElectronics
   result: PhazonWeaponControlElectronics
-  category: Circuitry
+  categories:
+  - Circuitry
   completetime: 2
   materials:
     Steel: 300
@@ -421,7 +465,8 @@
 - type: latheRecipe
   id: RipleyMk2ModificationKit
   result: RipleyMk2ModificationKit
-  category: Mech
+  categories:
+  - Mech
   completetime: 4
   materials:
     Steel: 1100
@@ -431,7 +476,8 @@
 - type: latheRecipe
   id: MechRipleyAluminizerUpgradeKit
   result: MechRipleyAluminizerUpgradeKit
-  category: Mech
+  categories:
+  - Mech
   completetime: 10
   materials:
     Steel: 1100
@@ -441,7 +487,8 @@
 - type: latheRecipe
   id: MechRipleyCombatUpgradeKit
   result: MechRipleyCombatUpgradeKit
-  category: Mech
+  categories:
+  - Mech
   completetime: 10
   materials:
     Steel: 1100
@@ -451,7 +498,8 @@
 - type: latheRecipe
   id: MechRipleyEarthUpgradeKit
   result: MechRipleyEarthUpgradeKit
-  category: Mech
+  categories:
+  - Mech
   completetime: 10
   materials:
     Steel: 1100
@@ -461,7 +509,8 @@
 - type: latheRecipe
   id: MechRipleyFlamesredUpgradeKit
   result: MechRipleyFlamesredUpgradeKit
-  category: Mech
+  categories:
+  - Mech
   completetime: 10
   materials:
     Steel: 1100
@@ -471,7 +520,8 @@
 - type: latheRecipe
   id: MechRipleyTitanUpgradeKit
   result: MechRipleyTitanUpgradeKit
-  category: Mech
+  categories:
+  - Mech
   completetime: 10
   materials:
     Steel: 1100
@@ -481,7 +531,8 @@
 - type: latheRecipe
   id: MechRipleyZairjahUpgradeKit
   result: MechRipleyZairjahUpgradeKit
-  category: Mech
+  categories:
+  - Mech
   completetime: 10
   materials:
     Steel: 1100
@@ -491,7 +542,8 @@
 - type: latheRecipe
   id: MechRipleyFirefighterUpgradeKit
   result: MechRipleyFirefighterUpgradeKit
-  category: Mech
+  categories:
+  - Mech
   completetime: 10
   materials:
     Steel: 1100
@@ -501,7 +553,8 @@
 - type: latheRecipe
   id: MechRipleyHaulerUpgradeKit
   result: MechRipleyHaulerUpgradeKit
-  category: Mech
+  categories:
+  - Mech
   completetime: 10
   materials:
     Steel: 1100
@@ -511,7 +564,8 @@
 - type: latheRecipe
   id: MechRipleyDeathUpgradeKit
   result: MechRipleyDeathUpgradeKit
-  category: Mech
+  categories:
+  - Mech
   completetime: 10
   materials:
     Steel: 1100
@@ -521,7 +575,8 @@
 - type: latheRecipe
   id: MechClarkeOrangeyUpgradeKit
   result: MechClarkeOrangeyUpgradeKit
-  category: Mech
+  categories:
+  - Mech
   completetime: 10
   materials:
     Steel: 1100
@@ -531,7 +586,8 @@
 - type: latheRecipe
   id: MechClarkeSpiderUpgradeKit
   result: MechClarkeSpiderUpgradeKit
-  category: Mech
+  categories:
+  - Mech
   completetime: 10
   materials:
     Steel: 1100
@@ -541,7 +597,8 @@
 - type: latheRecipe
   id: MechHarsonUpgradeKit
   result: MechHarsonUpgradeKit
-  category: Mech
+  categories:
+  - Mech
   completetime: 10
   materials:
     Steel: 1000
@@ -551,7 +608,8 @@
 - type: latheRecipe
   id: MechHarsonSpiderUpgradeKit
   result: MechHarsonSpiderUpgradeKit
-  category: Mech
+  categories:
+  - Mech
   completetime: 10
   materials:
     Steel: 1000
@@ -561,7 +619,8 @@
 - type: latheRecipe
   id: MechDurDollhouseUpgradeKit
   result: MechDurDollhouseUpgradeKit
-  category: Mech
+  categories:
+  - Mech
   completetime: 10
   materials:
     Steel: 2200
@@ -571,7 +630,8 @@
 - type: latheRecipe
   id: MechDurExecutorUpgradeKit
   result: MechDurExecutorUpgradeKit
-  category: Mech
+  categories:
+  - Mech
   completetime: 10
   materials:
     Steel: 2200
@@ -581,7 +641,8 @@
 - type: latheRecipe
   id: MechDurShireUpgradeKit
   result: MechDurShireUpgradeKit
-  category: Mech
+  categories:
+  - Mech
   completetime: 10
   materials:
     Steel: 2200
@@ -591,7 +652,8 @@
 - type: latheRecipe
   id: MechDurUnathiUpgradeKit
   result: MechDurUnathiUpgradeKit
-  category: Mech
+  categories:
+  - Mech
   completetime: 10
   materials:
     Steel: 2200
@@ -601,7 +663,8 @@
 - type: latheRecipe
   id: MechOdysseusHermesUpgradeKit
   result: MechOdysseusHermesUpgradeKit
-  category: Mech
+  categories:
+  - Mech
   completetime: 10
   materials:
     Steel: 1100
@@ -611,7 +674,8 @@
 - type: latheRecipe
   id: MechOdysseusMurdyUpgradeKit
   result: MechOdysseusMurdyUpgradeKit
-  category: Mech
+  categories:
+  - Mech
   completetime: 10
   materials:
     Steel: 1100
@@ -621,7 +685,8 @@
 - type: latheRecipe
   id: MechGygaxGreyUpgradeKit
   result: MechGygaxGreyUpgradeKit
-  category: Mech
+  categories:
+  - Mech
   completetime: 10
   materials:
     Steel: 1700
@@ -631,7 +696,8 @@
 - type: latheRecipe
   id: MechGygaxMedUpgradeKit
   result: MechGygaxMedUpgradeKit
-  category: Mech
+  categories:
+  - Mech
   completetime: 10
   materials:
     Steel: 1700
@@ -641,7 +707,8 @@
 - type: latheRecipe
   id: MechGygaxPobedaUpgradeKit
   result: MechGygaxPobedaUpgradeKit
-  category: Mech
+  categories:
+  - Mech
   completetime: 10
   materials:
     Steel: 1700
@@ -651,7 +718,8 @@
 - type: latheRecipe
   id: MechGygaxOrangeUpgradeKit
   result: MechGygaxOrangeUpgradeKit
-  category: Mech
+  categories:
+  - Mech
   completetime: 10
   materials:
     Steel: 1700
@@ -661,7 +729,8 @@
 - type: latheRecipe
   id: MechGygaxRecitenceUpgradeKit
   result: MechGygaxRecitenceUpgradeKit
-  category: Mech
+  categories:
+  - Mech
   completetime: 10
   materials:
     Steel: 1700
@@ -671,7 +740,8 @@
 - type: latheRecipe
   id: MechPhazonBlancoUpgradeKit
   result: MechPhazonBlancoUpgradeKit
-  category: Mech
+  categories:
+  - Mech
   completetime: 10
   materials:
     Steel: 2800
@@ -681,7 +751,8 @@
 - type: latheRecipe
   id: MechPhazonImperionUpgradeKit
   result: MechPhazonImperionUpgradeKit
-  category: Mech
+  categories:
+  - Mech
   completetime: 10
   materials:
     Steel: 2800
@@ -691,7 +762,8 @@
 - type: latheRecipe
   id: MechPhazonJanusUpgradeKit
   result: MechPhazonJanusUpgradeKit
-  category: Mech
+  categories:
+  - Mech
   completetime: 10
   materials:
     Steel: 2800
@@ -701,7 +773,8 @@
 - type: latheRecipe
   id: MechPhazonPlazmusUpgradeKit
   result: MechPhazonPlazmusUpgradeKit
-  category: Mech
+  categories:
+  - Mech
   completetime: 10
   materials:
     Steel: 2800
@@ -713,7 +786,8 @@
 - type: latheRecipe
   id: MechEquipmentHumanGrabber
   result: MechEquipmentHumanGrabber
-  category: Mech
+  categories:
+  - Mech
   completetime: 3
   materials:
     Steel: 600
@@ -721,7 +795,8 @@
 - type: latheRecipe
   id: MechEquipmentHumanSleeper
   result: MechEquipmentHumanSleeper
-  category: Mech
+  categories:
+  - Mech
   completetime: 3
   materials:
     Steel: 300
@@ -730,7 +805,8 @@
 - type: latheRecipe
   id: MechWeaponCutter
   result: MechWeaponCutter
-  category: Mech
+  categories:
+  - Mech
   completetime: 3
   materials:
     Steel: 600
@@ -740,7 +816,8 @@
 - type: latheRecipe
   id: MechEquipmentJet
   result: MechEquipmentJet
-  category: Mech
+  categories:
+  - Mech
   completetime: 3
   materials:
     Steel: 600
@@ -750,7 +827,8 @@
 - type: latheRecipe
   id: MechEquipmentRCD
   result: MechEquipmentRCD
-  category: Mech
+  categories:
+  - Mech
   completetime: 3
   materials:
     Steel: 600
@@ -760,7 +838,8 @@
 - type: latheRecipe
   id: MechEquipmentWire
   result: MechEquipmentWire
-  category: Mech
+  categories:
+  - Mech
   completetime: 3
   materials:
     Steel: 600
@@ -770,7 +849,8 @@
 - type: latheRecipe
   id: MechEquipmentArmorRange
   result: MechEquipmentArmorRange
-  category: Mech
+  categories:
+  - Mech
   completetime: 3
   materials:
     Steel: 1100
@@ -779,7 +859,8 @@
 - type: latheRecipe
   id: MechEquipmentArmorMelee
   result: MechEquipmentArmorMelee
-  category: Mech
+  categories:
+  - Mech
   completetime: 3
   materials:
     Steel: 1100
@@ -788,7 +869,8 @@
 - type: latheRecipe
   id: MechEquipmentDrill
   result: MechEquipmentDrill
-  category: Mech
+  categories:
+  - Mech
   completetime: 3
   materials:
     Steel: 600
@@ -796,7 +878,8 @@
 - type: latheRecipe
   id: MechEquipmentDiamondDrill
   result: MechEquipmentDiamondDrill
-  category: Mech
+  categories:
+  - Mech
   completetime: 3
   materials:
     Steel: 600
@@ -805,7 +888,8 @@
 - type: latheRecipe
   id: MechGunMedigunRed
   result: MechGunMedigunRed
-  category: Mech
+  categories:
+  - Mech
   completetime: 4
   materials:
     Steel: 1000
@@ -816,7 +900,8 @@
 - type: latheRecipe
   id: MechGunMedigunYellow
   result: MechGunMedigunYellow
-  category: Mech
+  categories:
+  - Mech
   completetime: 4
   materials:
     Steel: 1000
@@ -827,7 +912,8 @@
 - type: latheRecipe
   id: MechGunMedigunGreen
   result: MechGunMedigunGreen
-  category: Mech
+  categories:
+  - Mech
   completetime: 4
   materials:
     Steel: 1000
@@ -838,7 +924,8 @@
 - type: latheRecipe
   id: MechGunMedigunBlue
   result: MechGunMedigunBlue
-  category: Mech
+  categories:
+  - Mech
   completetime: 4
   materials:
     Steel: 1000
@@ -849,7 +936,8 @@
 - type: latheRecipe
   id: MechGunSyringeBasic
   result: MechGunSyringeBasic
-  category: Mech
+  categories:
+  - Mech
   completetime: 4
   materials:
     Steel: 1000
@@ -860,7 +948,8 @@
 - type: latheRecipe
   id: MechGunSyringeAdvanced
   result: MechGunSyringeAdvanced
-  category: Mech
+  categories:
+  - Mech
   completetime: 4
   materials:
     Steel: 1000
@@ -871,7 +960,8 @@
 - type: latheRecipe
   id: MechGunSyringeCombat
   result: MechGunSyringeCombat
-  category: Mech
+  categories:
+  - Mech
   completetime: 4
   materials:
     Steel: 1000
@@ -884,7 +974,8 @@
 - type: latheRecipe
   id: MechGunLaser
   result: MechGunLaser
-  category: Mech
+  categories:
+  - Mech
   completetime: 4
   materials:
     Steel: 600
@@ -892,7 +983,8 @@
 - type: latheRecipe
   id: MechGunDisabler
   result: MechGunDisabler
-  category: Mech
+  categories:
+  - Mech
   completetime: 4
   materials:
     Steel: 600
@@ -900,7 +992,8 @@
 - type: latheRecipe
   id: MechGunHeavyLaser
   result: MechGunHeavyLaser
-  category: Mech
+  categories:
+  - Mech
   completetime: 4
   materials:
     Steel: 600
@@ -910,7 +1003,8 @@
 - type: latheRecipe
   id: MechGunTeslaCannon
   result: MechGunTeslaCannon
-  category: Mech
+  categories:
+  - Mech
   completetime: 4
   materials:
     Steel: 1100
@@ -919,7 +1013,8 @@
 - type: latheRecipe
   id: MechGunScattershot
   result: MechGunScattershot
-  category: Mech
+  categories:
+  - Mech
   completetime: 4
   materials:
     Steel: 600
@@ -927,7 +1022,8 @@
 - type: latheRecipe
   id: MechGunAutocannonUAC2
   result: MechGunAutocannonUAC2
-  category: Mech
+  categories:
+  - Mech
   completetime: 4
   materials:
     Steel: 600
@@ -935,7 +1031,8 @@
 - type: latheRecipe
   id: MechGunCarbineHades
   result: MechGunCarbineHades
-  category: Mech
+  categories:
+  - Mech
   completetime: 4
   materials:
     Steel: 600
@@ -943,7 +1040,8 @@
 - type: latheRecipe
   id: MechGunAntiMatterRifle
   result: MechGunAntiMatterRifle
-  category: Mech
+  categories:
+  - Mech
   completetime: 4
   materials:
     Steel: 600
@@ -953,7 +1051,8 @@
 - type: latheRecipe
   id: MechGunGrenade
   result: MechGunGrenade
-  category: Mech
+  categories:
+  - Mech
   completetime: 4
   materials:
     Steel: 1100
@@ -962,7 +1061,8 @@
 - type: latheRecipe
   id: MechGunMissileSRM8Frag
   result: MechGunMissileSRM8Frag
-  category: Mech
+  categories:
+  - Mech
   completetime: 4
   materials:
     Steel: 1100
@@ -972,7 +1072,8 @@
 - type: latheRecipe
   id: MechGunMissileSRM8Ignite
   result: MechGunMissileSRM8Ignite
-  category: Mech
+  categories:
+  - Mech
   completetime: 4
   materials:
     Steel: 1100
@@ -982,7 +1083,8 @@
 - type: latheRecipe
   id: MechGunMissileLRM6
   result: MechGunMissileLRM6
-  category: Mech
+  categories:
+  - Mech
   completetime: 4
   materials:
     Steel: 1100
@@ -992,7 +1094,8 @@
 - type: latheRecipe
   id: MechGunPKA
   result: MechGunPKA
-  category: Mech
+  categories:
+  - Mech
   completetime: 4
   materials:
     Steel: 600
@@ -1000,7 +1103,8 @@
 - type: latheRecipe
   id: MechGunPKAHeavy
   result: MechGunPKAHeavy
-  category: Mech
+  categories:
+  - Mech
   completetime: 4
   materials:
     Steel: 600
@@ -1009,7 +1113,8 @@
 - type: latheRecipe
   id: BoxAmmoAC2Ultra
   result: BoxAmmoAC2Ultra
-  category: Mech
+  categories:
+  - Mech
   completetime: 1
   materials:
     Steel: 300
@@ -1017,7 +1122,8 @@
 - type: latheRecipe
   id: BoxAmmoScattershot
   result: BoxAmmoScattershot
-  category: Mech
+  categories:
+  - Mech
   completetime: 1
   materials:
     Steel: 300
@@ -1025,7 +1131,8 @@
 - type: latheRecipe
   id: BoxAmmoHades
   result: BoxAmmoHades
-  category: Mech
+  categories:
+  - Mech
   completetime: 1
   materials:
     Steel: 300
@@ -1033,7 +1140,8 @@
 - type: latheRecipe
   id: BoxAmmoSniper
   result: BoxAmmoSniper
-  category: Mech
+  categories:
+  - Mech
   completetime: 1
   materials:
     Steel: 300
@@ -1041,7 +1149,8 @@
 - type: latheRecipe
   id: BoxAmmoGranade
   result: BoxAmmoGranade
-  category: Mech
+  categories:
+  - Mech
   completetime: 1
   materials:
     Steel: 300
@@ -1049,7 +1158,8 @@
 - type: latheRecipe
   id: BoxPlasmaBox
   result: BoxPlasmaBox
-  category: Mech
+  categories:
+  - Mech
   completetime: 1
   materials:
     Plasma: 300
@@ -1057,7 +1167,8 @@
 - type: latheRecipe
   id: BoxChemBox
   result: BoxChemBox
-  category: Mech
+  categories:
+  - Mech
   completetime: 1
   materials:
     Steel: 500
@@ -1067,7 +1178,8 @@
 - type: latheRecipe
   id: MechGunXRayRifle
   result: MechGunXRayRifle
-  category: Mech
+  categories:
+  - Mech
   completetime: 4
   materials:
     Steel: 500
@@ -1078,7 +1190,8 @@
 - type: latheRecipe
   id: MechGunCryo
   result: MechGunCryo
-  category: Mech
+  categories:
+  - Mech
   completetime: 4
   materials:
     Steel: 500
@@ -1089,7 +1202,8 @@
 - type: latheRecipe
   id: MechGunPyro
   result: MechGunPyro
-  category: Mech
+  categories:
+  - Mech
   completetime: 4
   materials:
     Steel: 500
@@ -1100,7 +1214,8 @@
 - type: latheRecipe
   id: MechGunHeavyPulseRifle
   result: MechGunHeavyPulseRifle
-  category: Mech
+  categories:
+  - Mech
   completetime: 4
   materials:
     Steel: 2000
@@ -1110,7 +1225,8 @@
 - type: latheRecipe
   id: MechWeaponSword
   result: MechWeaponSword
-  category: Mech
+  categories:
+  - Mech
   completetime: 4
   materials:
     Steel: 1000
@@ -1120,7 +1236,8 @@
 - type: latheRecipe
   id: MechWeaponSpear
   result: MechWeaponSpear
-  category: Mech
+  categories:
+  - Mech
   completetime: 4
   materials:
     Steel: 1000
@@ -1130,7 +1247,8 @@
 - type: latheRecipe
   id: MechWeaponClaws
   result: MechWeaponClaws
-  category: Mech
+  categories:
+  - Mech
   completetime: 4
   materials:
     Steel: 1000
@@ -1140,7 +1258,8 @@
 - type: latheRecipe
   id: MechWeaponWarhammer
   result: MechWeaponWarhammer
-  category: Mech
+  categories:
+  - Mech
   completetime: 4
   materials:
     Steel: 1000
@@ -1150,7 +1269,8 @@
 - type: latheRecipe
   id: MechReactorPlasma
   result: MechReactorPlasma
-  category: Mech
+  categories:
+  - Mech
   completetime: 10
   materials:
     Steel: 500
@@ -1162,7 +1282,8 @@
 - type: latheRecipe
   id: MechReactorUranium
   result: MechReactorUranium
-  category: Mech
+  categories:
+  - Mech
   completetime: 10
   materials:
     Steel: 1000
@@ -1174,7 +1295,8 @@
 - type: latheRecipe
   id: MechReactorTesla
   result: MechReactorTesla
-  category: Mech
+  categories:
+  - Mech
   completetime: 10
   materials:
     Steel: 2000

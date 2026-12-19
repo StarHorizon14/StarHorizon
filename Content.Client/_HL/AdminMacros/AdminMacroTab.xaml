@@ -1,0 +1,32 @@
+<Control xmlns="https://spacestation14.io"
+         xmlns:gfx="clr-namespace:Robust.Client.Graphics;assembly=Robust.Client"
+         xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
+         Margin="4">
+    <BoxContainer Orientation="Vertical" SeparationOverride="6">
+        <Label Text="{Loc hl-admin-macros-desc}" StyleClasses="LabelSubText" />
+        <BoxContainer Orientation="Horizontal" SeparationOverride="8" VerticalExpand="True">
+            <ItemList Name="MacroList" MinSize="220 160" VerticalExpand="True" />
+            <BoxContainer Orientation="Vertical" SeparationOverride="6" HorizontalExpand="True">
+                <BoxContainer Orientation="Horizontal" SeparationOverride="6">
+                    <Label Text="{Loc hl-admin-macros-name}" MinWidth="90" />
+                    <LineEdit Name="MacroName" HorizontalExpand="True" PlaceHolder="{Loc hl-admin-macros-name-placeholder}" />
+                </BoxContainer>
+                <Label Text="{Loc hl-admin-macros-command}" />
+                <PanelContainer MinHeight="96" VerticalExpand="True">
+                    <PanelContainer.PanelOverride>
+                        <gfx:StyleBoxFlat BackgroundColor="#14171A" BorderThickness="1" BorderColor="#5A6572" />
+                    </PanelContainer.PanelOverride>
+                    <TextEdit Name="MacroCommand" Margin="4" />
+                </PanelContainer>
+                <BoxContainer Orientation="Horizontal" SeparationOverride="6">
+                    <Button Name="RunButton" Text="{Loc hl-admin-macros-run}" ToolTip="{Loc hl-admin-macros-run-tooltip}" />
+                    <Button Name="SaveButton" Text="{Loc hl-admin-macros-save}" ToolTip="{Loc hl-admin-macros-save-tooltip}" />
+                    <Button Name="LibraryButton" Text="{Loc hl-admin-macros-library}" ToolTip="{Loc hl-admin-macros-library-tooltip}" />
+                    <Control HorizontalExpand="True" />
+                    <controls:ConfirmButton Name="DeleteButton" Text="{Loc hl-admin-macros-delete}" ConfirmationText="{Loc admin-player-actions-confirm}" />
+                </BoxContainer>
+                <Label Text="{Loc hl-admin-macros-note}" StyleClasses="LabelSubText" />
+            </BoxContainer>
+        </BoxContainer>
+    </BoxContainer>
+</Control>

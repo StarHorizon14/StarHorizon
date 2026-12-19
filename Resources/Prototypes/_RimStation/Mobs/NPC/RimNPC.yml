@@ -1,0 +1,290 @@
+﻿# НПС
+
+- type: entity
+  name: рейдер
+  parent: MobSalvager
+  id: MobRaider1lvl
+  suffix: RimStation
+  components:
+    - type: Loadout
+      prototypes:
+        - Raider
+
+- type: entity
+  name: рейдер медик
+  parent: MobRaider1lvl
+  id: MobRaiderMedic
+  suffix: RimStation
+  components:
+    - type: Loadout
+      prototypes:
+        - RaiderMedic
+
+- type: entity
+  name: рейдер пожарник
+  parent: MobRaider1lvl
+  id: MobRaiderFire
+  suffix: RimStation
+  components:
+    - type: Loadout
+      prototypes:
+        - RaiderFire
+
+- type: entity
+  name: гладиатор
+  parent: MobRaider1lvl
+  id: MobRaiderGladiator
+  suffix: RimStation, желательно управлять
+  components:
+    - type: Loadout
+      prototypes:
+        - RaiderGladiator
+    - type: AutoImplant
+      implants:
+      - DeathAcidifierImplant
+
+- type: entity
+  name: рейдер ударник
+  parent: MobRaider1lvl
+  id: MobRaiderHrammer
+  suffix: RimStation
+  components:
+    - type: Loadout
+      prototypes:
+        - RaiderHrammer
+
+- type: entity
+  name: рейдер с оружием
+  parent: MobRaider1lvl
+  id: MobRaiderDal
+  suffix: RimStation
+  components:
+    - type: Loadout
+      prototypes:
+        - Raiderdal
+
+- type: entity
+  name: рейдер
+  parent: MobRaider1lvl
+  id: MobRaiderBomg
+  suffix: RimStation
+  components:
+    - type: Loadout
+      prototypes:
+        - RaiderBomg
+
+- type: entity
+  name: рейдер рыцарь
+  parent: MobRaider1lvl
+  id: MobRaiderKnight
+  suffix: RimStation, желательно управлять
+  components:
+    - type: Loadout
+      prototypes:
+        - RaiderKnight
+    - type: AutoImplant
+      implants:
+      - DeathAcidifierImplant
+
+- type: entity
+  name: рейдер бронированный культист
+  parent: MobRaider1lvl
+  id: MobRaiderArmorCult
+  suffix: RimStation, желательно управлять
+  components:
+    - type: Loadout
+      prototypes:
+        - RaiderArmorCult
+    - type: AutoImplant
+      implants:
+      - DeathAcidifierImplant
+
+- type: entity
+  name: рейдер культист
+  parent: MobRaider1lvl
+  id: MobRaiderCult
+  suffix: RimStation
+  components:
+    - type: Loadout
+      prototypes:
+        - RaiderCult
+    - type: AutoImplant
+      implants:
+      - DeathAcidifierImplant
+
+- type: entity
+  name: рейдер нинзя
+  parent: MobRaider1lvl
+  id: MobRaiderNinja
+  suffix: RimStation, нужно управлять
+  components:
+    - type: Loadout
+      prototypes:
+        - RaiderNinja
+    - type: AutoImplant
+      implants:
+      - DeathAcidifierImplant
+
+- type: entity
+  name: рейдер в зелёном
+  parent: MobRaider1lvl
+  id: MobRaiderGreen
+  suffix: RimStation
+  components:
+    - type: Loadout
+      prototypes:
+        - RaiderGreen
+
+- type: entity
+  name: рейдер вор
+  parent: MobRaider1lvl
+  id: MobRaiderBlackThief
+  suffix: RimStation, нужно управлять
+  components:
+    - type: Loadout
+      prototypes:
+        - RaiderBlackThief
+
+- type: entity
+  name: фиолетовый рейдер?
+  parent: MobRaider1lvl
+  id: MobRaiderPurple
+  suffix: RimStation
+  components:
+    - type: Loadout
+      prototypes:
+        - RaiderPurple
+
+- type: entity
+  name: рейдер повар
+  parent: MobRaider1lvl
+  id: MobRaiderChef
+  suffix: RimStation
+  components:
+    - type: Loadout
+      prototypes:
+        - RaiderChef
+
+- type: entity
+  name: рейдер шахтёр
+  parent: MobRaider1lvl
+  id: MobRaiderMiner
+  suffix: RimStation, нужно управлять
+  components:
+    - type: Loadout
+      prototypes:
+        - RaiderMiner
+
+- type: entity
+  name: рейдер наёмник
+  parent: MobRaider1lvl
+  id: MobRaiderMercenary
+  suffix: RimStation, нужно управлять
+  components:
+    - type: Loadout
+      prototypes:
+        - RaiderMercenary
+
+- type: entity
+  name: рейдер учёный
+  parent: MobRaider1lvl
+  id: MobRaiderRND
+  suffix: RimStation
+  components:
+    - type: Loadout
+      prototypes:
+        - RaiderRND
+
+- type: entity
+  name: рейдер пират
+  parent: MobRaider1lvl
+  id: MobRaiderPirate
+  suffix: RimStation
+  components:
+    - type: Loadout
+      prototypes:
+        - RaiderPirate
+
+- type: entity
+  name: рейдер метатель
+  parent: MobRaider1lvl
+  id: MobRaiderThrower
+  suffix: RimStation, нужно управлять
+  components:
+    - type: Loadout
+      prototypes:
+        - RaiderThrower
+
+- type: entity
+  name: рейдер огнемётчик
+  parent: MobRaider1lvl
+  id: MobRaiderFirer
+  suffix: RimStation, нужно управлять, требуется дороботка
+  components:
+    - type: Loadout
+      prototypes:
+        - RaiderFirer
+    - type: AutoImplant
+      implants:
+      - DeathAcidifierImplant
+
+- type: entity
+  name: рейдер заключёный
+  parent: MobRaider1lvl
+  id: RaiderPrisoner
+  suffix: RimStation, желательно управлять
+  components:
+    - type: Loadout
+      prototypes:
+        - RaiderPrisoner
+
+- type: entity
+  name: рейдер ковбой
+  parent: MobRaider1lvl
+  id: MobRaiderСowboy
+  suffix: RimStation, желательно управлять
+  components:
+    - type: Loadout
+      prototypes:
+        - RaiderСowboy
+
+#Боссы
+
+- type: entity
+  name: лидер рейдеров
+  parent: MobRaider1lvl
+  id: MobRaiderLeader
+  suffix: RimStation, Босс, нужно управлять
+  components:
+    - type: Loadout
+      prototypes:
+        - RaiderLeader
+    - type: AutoImplant
+      implants:
+      - DeathAcidifierImplant
+
+- type: entity
+  name: рейдер джагернаут
+  parent: MobRaider1lvl
+  id: MobRaiderJuggernaut
+  suffix: RimStation, Босс, нужно управлять
+  components:
+    - type: Loadout
+      prototypes:
+        - RaiderJuggernaut
+    - type: AutoImplant
+      implants:
+      - DeathAcidifierImplant
+
+- type: entity
+  name: рейдер снайпер
+  parent: MobRaider1lvl
+  id: MobRaiderSniper
+  suffix: RimStation, Босс, нужно управлять, Только администратор, как то пиздато бафнуть
+  components:
+    - type: Loadout
+      prototypes:
+        - RaiderSniper
+    - type: AutoImplant
+      implants:
+      - DeathAcidifierImplant

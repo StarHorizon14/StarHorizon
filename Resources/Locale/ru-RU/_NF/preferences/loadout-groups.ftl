@@ -25,3 +25,11 @@ loadout-group-contractor-implanter = импланты
 loadout-group-contractor-bureaucracy = бюрократия
 # Syndicate (Horizon)
 loadout-group-syndicate-pda = КПК Синдиката
+loadout-group-contractor-support-pets = питомцы поддержки
+loadout-group-syndicate-backpack = рюкзаки Синдиката
+loadout-group-syndicate-ears = гарнитуры Синдиката
+loadout-group-syndicate-face = маски Синдиката
+loadout-group-syndicate-head = головные уборы Синдиката
+loadout-group-syndicate-jumpsuit = униформа Синдиката
+loadout-group-syndicate-outerclothing = верхняя одежда Синдиката
+loadout-group-syndicate-shoes = обувь Синдиката

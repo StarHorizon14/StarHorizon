@@ -76,3 +76,23 @@
   #   - id: Medicine
   #   - id: Poison
   #   - id: Narcotic
+
+# Horizon: brain organ for the IPC body (PositronicBrain is a robotics item, not an organ).
+- type: entity
+  id: OrganIPCBrain
+  parent: [BaseIPCOrgan, BaseOrganBrain]
+  name: positronic brain
+  description: An artificial brain capable of spontaneous neural activity.
+  components:
+  - type: Sprite
+    sprite: Objects/Specific/Robotics/mmi.rsi
+    state: posibrain
+  - type: Input
+    context: "ghost"
+  - type: Brain
+  - type: InputMover
+  - type: Examiner
+  - type: BlockMovement
+    blockInteraction: false
+  - type: Item
+    size: Small

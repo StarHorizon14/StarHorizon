@@ -23,6 +23,7 @@ public sealed partial class AdminMenuWindow : DefaultWindow
         MasterTabContainer.SetTabTitle((int) TabIndex.PanicBunker, Loc.GetString("admin-menu-panic-bunker-tab"));
         MasterTabContainer.SetTabTitle((int) TabIndex.Players, Loc.GetString("admin-menu-players-tab"));
         MasterTabContainer.SetTabTitle((int) TabIndex.Objects, Loc.GetString("admin-menu-objects-tab"));
+        MasterTabContainer.SetTabTitle((int) TabIndex.Macros, Loc.GetString("hl-admin-macros-tab")); // HARDLIGHT(AdminMacros)
         MasterTabContainer.OnTabChanged += OnTabChanged;
     }
 
@@ -50,5 +51,6 @@ public sealed partial class AdminMenuWindow : DefaultWindow
         PanicBunker,
         Players,
         Objects,
+        Macros, // HARDLIGHT(AdminMacros)
     }
 }

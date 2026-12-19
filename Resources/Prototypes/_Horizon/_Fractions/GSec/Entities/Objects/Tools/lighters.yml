@@ -28,8 +28,6 @@
     fuelConsumption: 0.005
     fuelLitCost: 0.01
     tankSafe: true
-  - type: StealTarget
-    stealGroup: FlippoGSecLighter
   - type: StaticPrice
     price: 700
 
@@ -63,7 +61,5 @@
     fuelConsumption: 0.005
     fuelLitCost: 0.01
     tankSafe: true
-  - type: StealTarget
-    stealGroup: FlippoGSecLighter
   - type: StaticPrice
     price: 900

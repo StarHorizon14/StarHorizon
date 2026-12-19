@@ -1,0 +1,11 @@
+- type: construction
+  name: wg-loc-anchor-eye-recipe-tether-anchor-eye
+  id: WGTetherAnchorEye
+  graph: WGTetherAnchorEye
+  startNode: start
+  targetNode: eye
+  category: construction-category-utilities
+  description: wg-loc-anchor-eye-recipe-a-padeye-rope-or-cable-can-be-tied-off-to-bolts-
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: true

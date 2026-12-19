@@ -1,0 +1,23 @@
+﻿#Амуниция
+
+- type: entity
+  id: BulletMinigunRimWorld
+  name: пуля из минигана (.5 пуля)
+  parent: BulletHeavyRifle
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Projectile
+    damage:
+      types:
+        Piercing: 3
+
+- type: entity
+  id: BulletLightRifleRimWorld
+  name: пуля из винтовки (.25 пуля)
+  parent: BaseBullet
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Projectile
+    damage:
+      types:
+        Piercing: 21

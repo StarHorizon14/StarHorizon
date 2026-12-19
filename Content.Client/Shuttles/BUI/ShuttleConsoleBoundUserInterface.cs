@@ -54,6 +54,11 @@ public sealed partial class ShuttleConsoleBoundUserInterface : BoundUserInterfac
         { SendMessage(new ShuttleConsoleRefreshFireControlMessage()); };
         // End Lua
         NfOpen(); // Frontier
+        WgAccessOpen(); // WOLFGATE(ShipAccess)
+        WgHailOpen(); // WOLFGATE(Hailing): the hail window and its requests
+        WgShipOpen(); // WOLFGATE(Shuttles): the ship tab
+        WgBoardingOpen(); // WOLFGATE(BoardingAction): the banner's release button
+        WgCockpitAutoEnter(); // WOLFGATE(Cockpit): enter the cockpit by itself when the helm opens while buckled.
         // Horizon: landing pads
         _window.NavContainer.OnLandingRequest += land =>
         {
@@ -73,11 +78,13 @@ public sealed partial class ShuttleConsoleBoundUserInterface : BoundUserInterfac
         });
     }
 
+
+    // Frontier
     private void OnUndockAllRequest(List<NetEntity> dockEntities)
     {
         SendMessage(new UndockAllRequestMessage(dockEntities));
     }
-// Horizon
+    // End Frontier
 
     private void OnUndockRequest(NetEntity entity)
     {
@@ -131,5 +138,6 @@ public sealed partial class ShuttleConsoleBoundUserInterface : BoundUserInterfac
             return;
 
         _window?.UpdateState(Owner, cState);
+        _window?.WgUpdateCockpitAutopilot(cState.CockpitAutopilotActive); // WOLFGATE(Cockpit)
     }
 }

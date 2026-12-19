@@ -1,7 +1,7 @@
 - type: department
   id: GSecDepartment
-  name: Отдел Горлекс
-  description: Контракт превыше всего
+  name: department-g-sec-department-name
+  description: department-g-sec-department-description
   color: "#35DB9E"
   weight: -100
   roles:

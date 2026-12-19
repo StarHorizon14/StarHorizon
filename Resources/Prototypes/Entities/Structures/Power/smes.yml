@@ -125,6 +125,9 @@
   id: SMESBasic
   suffix: Basic, 8MJ
   components:
+  - type: ShipRepairable # WOLFGATE(ShipRepair): repairable by crew and the Mono repair tool
+    repairTime: 6
+    repairCost: 20
   - type: Battery
     maxCharge: 8000000
     startingCharge: 8000000
@@ -144,6 +147,9 @@
   name: advanced SMES
   description: An even-higher-capacity superconducting magnetic energy storage (SMES) unit.
   components:
+  - type: ShipRepairable # WOLFGATE(ShipRepair): repairable by crew and the Mono repair tool
+    repairTime: 8
+    repairCost: 35
   - type: Sprite
     sprite: Structures/Power/smes.rsi
     snapCardinals: true

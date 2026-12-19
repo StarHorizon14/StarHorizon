@@ -31,7 +31,7 @@ namespace Content.Client.Shuttles.UI;
 public partial class ShuttleNavControl : BaseShuttleControl // Mono
 {
     // Horizon
-    [Dependency] private readonly IMapManager _mapManager = default!;
+    private readonly SharedMapSystem _maps;
     [Dependency] private readonly IUserInterfaceManager _uiManager = default!;
     protected override bool AllowResize => true; // Lua
     protected override bool ScaleWithControlSize => true; // Lua
@@ -168,6 +168,7 @@ public partial class ShuttleNavControl : BaseShuttleControl // Mono
     public ShuttleNavControl(float minRange, float maxRange, float range) : base(minRange, maxRange, range) // Mono
     {
         RobustXamlLoader.Load(this);
+        _maps = EntManager.System<SharedMapSystem>();
         _shuttles = EntManager.System<SharedShuttleSystem>();
         _transform = EntManager.System<SharedTransformSystem>();
         _station = EntManager.System<StationSystem>(); // Frontier
@@ -182,6 +183,7 @@ public partial class ShuttleNavControl : BaseShuttleControl // Mono
     protected virtual bool ShowRadarPositionMarker => true; // Lua
     public void SetMatrix(EntityCoordinates? coordinates, Angle? angle)
     {
+        _wgRadarOrigin = coordinates; // WOLFGATE(Vehicles): the scanner marks the moving origin even while panned
         if (_wasPanned) // Mono hack
             return;
 
@@ -284,7 +286,7 @@ public partial class ShuttleNavControl : BaseShuttleControl // Mono
         Reset
     }
 
-    public sealed class RadarModeButton : BaseButton
+    public sealed partial class RadarModeButton : BaseButton // WOLFGATE(CombatConsole): partial
     {
         private readonly RadarModeButtonIcon _icon;
 
@@ -303,6 +305,10 @@ public partial class ShuttleNavControl : BaseShuttleControl // Mono
 
         protected override void Draw(DrawingHandleScreen handle)
         {
+            // WOLFGATE(CombatConsole) START: instrument scopes draw these buttons with the console palette.
+            if (WgDrawInstrument(handle))
+                return;
+            // WOLFGATE END
             var alpha = DrawMode switch
             {
                 DrawModeEnum.Pressed => 0.62f,
@@ -421,6 +427,10 @@ public partial class ShuttleNavControl : BaseShuttleControl // Mono
     {
         base.KeyBindUp(args);
 
+        // WOLFGATE(Cockpit): a cockpit aim handler owns its consumed click through release.
+        if (args.Handled)
+            return;
+
         // Frontier: Clicking coordinates
         if (args.Function != EngineKeyFunctions.UIClick)
             return;
@@ -530,9 +540,12 @@ public partial class ShuttleNavControl : BaseShuttleControl // Mono
 
         // Draw shields
         DrawShields(handle, xform, worldToShuttle);
+        DrawCrewGroups(handle, xform, worldToShuttle * shuttleToView); // WOLFGATE(NpcCrew): Admin tags and battlegroup lines for NPC-crewed ships.
+        DrawEncounterMarkers(handle, xform, worldToShuttle * shuttleToView); // WOLFGATE(Encounters): Sector markers for visible encounters.
 
         // Horizon: the radius that must be clear around the shuttle while FTL concentration shrinks it
         DrawFtlConcentration(handle, xform, worldToShuttle, shuttleToView);
+        DrawWgVehicleScanner(handle, worldToShuttle * shuttleToView); // WOLFGATE(Vehicles): a vehicle scanner marks the vehicle and its position.
 
         // Horizon: stars and black holes at their real size, and expedition planets as discs
         _sectorIcons.DrawNavBodies(
@@ -593,7 +606,7 @@ public partial class ShuttleNavControl : BaseShuttleControl // Mono
         var viewAABB = viewBounds.CalcBoundingBox();
 
         _grids.Clear();
-        _mapManager.FindGridsIntersecting(xform.MapID, new Box2(mapPos.Position - MaxRadarRangeVector, mapPos.Position + MaxRadarRangeVector), ref _grids, approx: true, includeMap: false);
+        _maps.FindGridsIntersecting(xform.MapID, new Box2(mapPos.Position - MaxRadarRangeVector, mapPos.Position + MaxRadarRangeVector), ref _grids, approx: true, includeMap: false);
 
         // Horizon: landing pads. Grids are drawn in a fixed order, so a shuttle sitting on another grid's
         // landing pad is drawn on top of that grid, and our own grid takes its place in that order

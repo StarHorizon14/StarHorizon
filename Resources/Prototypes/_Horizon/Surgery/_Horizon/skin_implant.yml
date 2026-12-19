@@ -20,7 +20,6 @@
     state: skin_implant
   - type: FunctionalOrgan
     armor:
-      modifiers:
       coefficients:
         Slash: 0.75
         Piercing: 0.75
@@ -37,7 +36,6 @@
   - type: FunctionalOrgan
     speed: -0.1
     armor:
-      modifiers:
       coefficients:
         Slash: 0.65
         Piercing: 0.65
@@ -55,7 +53,6 @@
     state: skin_implant
   - type: FunctionalOrgan
     armor:
-      modifiers:
       coefficients:
         Cold: 0.85
         Heat: 0.85
@@ -71,7 +68,6 @@
     state: skin_implant
   - type: FunctionalOrgan
     armor:
-      modifiers:
       coefficients:
         Cold: 0.75
         Heat: 0.75
@@ -89,6 +85,5 @@
     state: skin_implant
   - type: FunctionalOrgan
     armor:
-      modifiers:
       coefficients:
         Radiation: 0.2

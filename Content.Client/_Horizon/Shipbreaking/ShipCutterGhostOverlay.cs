@@ -26,7 +26,6 @@ public sealed class ShipCutterGhostOverlay : Overlay
 
     [Dependency] private readonly IEyeManager _eye = default!;
     [Dependency] private readonly IInputManager _input = default!;
-    [Dependency] private readonly IMapManager _mapManager = default!;
     [Dependency] private readonly IPlayerManager _player = default!;
     [Dependency] private readonly IGameTiming _timing = default!;
 
@@ -108,7 +107,7 @@ public sealed class ShipCutterGhostOverlay : Overlay
 
     private void DrawWelding(DrawingHandleWorld handle, ShipCutterComponent cutterTool, SeamWelderComponent welder, MapCoordinates mapPos)
     {
-        if (_mapManager.TryFindGridAt(mapPos, out var gridUnder, out _) && !_cutter.AllowedGrid(cutterTool, gridUnder))
+        if (_map.TryFindGridAt(mapPos, out var gridUnder, out _) && !_cutter.AllowedGrid(cutterTool, gridUnder))
             return;
 
         if (_cutter.TryGetSeam(mapPos, welder.SeamTolerance, out var sealGrid, out var sealGridComp, out var sealTile, out var sealEdge) &&

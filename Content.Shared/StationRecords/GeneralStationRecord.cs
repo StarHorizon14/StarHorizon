@@ -6,8 +6,9 @@ namespace Content.Shared.StationRecords;
 /// <summary>
 ///     General station record. Indicates the crewmember's name and job.
 /// </summary>
+[DataDefinition]
 [Serializable, NetSerializable]
-public sealed record GeneralStationRecord
+public sealed partial record GeneralStationRecord
 {
     /// <summary>
     ///     Name tied to this station record.
@@ -35,6 +36,11 @@ public sealed record GeneralStationRecord
 
     [DataField]
     public string JobPrototype = string.Empty;
+
+    // WOLFGATE(Companies) START: the holder's company rank, whose custom job icon screens show instead of JobIcon
+    [DataField]
+    public int WGCompanyRank;
+    // WOLFGATE END
 
     /// <summary>
     ///     Species tied to this station record.

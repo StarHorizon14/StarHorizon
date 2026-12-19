@@ -1,0 +1,16 @@
+fabrication-silo-title = Fabrication silo
+fabrication-silo-parts = Parts silo
+fabrication-silo-machines = Supply connections
+fabrication-silo-components = Stored components
+fabrication-silo-search = Search stored supplies
+fabrication-silo-parts-hint = Insert machine parts and boards by using them on the silo, or dump a bag of them into it. Select a crane below to link or unlink it.
+fabrication-silo-part-stock = {$name} ×{$count}
+fabrication-silo-part-rejected = The silo only takes machine parts, boards and salvaged hardware.
+fabrication-silo-full = The parts silo is full.
+fabrication-silo-insertion-failed = The silo could not accept these contents.
+fabrication-silo-dump-verb = Load components into {$silo}
+fabrication-silo-parts-left = Items that are not fabrication components stay in the container.
+fabrication-silo-no-machines = No machines available. Machines must be on the same grid, within {$range} metres, and not linked to another silo of this type.
+fabrication-silo-eject = Eject
+fabrication-silo-eject-hint = Eject one stored item or physical stack from this group.
+fabrication-silo-empty = No matching supplies stored.

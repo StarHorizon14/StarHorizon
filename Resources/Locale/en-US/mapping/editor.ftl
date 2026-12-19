@@ -5,3 +5,5 @@ mapping-decals = Decals
 mapping-replace = Replace
 mapping-erase-entity = Erase Entity
 mapping-erase-decal = Erase Decal
+
+# WOLFGATE(Spawning)

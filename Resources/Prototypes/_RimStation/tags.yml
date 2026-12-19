@@ -1,0 +1,14 @@
+# Теги и качества инструментов режима RimStation
+
+- type: Tag
+  id: DirtCraft
+
+# RIMSTATION(Tags): the Digging tool quality already exists in this fork (_NF/tool_qualities.yml), so it is not redefined.
+
+- type: Tag
+  id: BlueprintWorkbench
+
+# RIMSTATION(Tags): SpeedLoaderRifle already exists in this fork.
+
+- type: Tag
+  id: CartridgeLightRifleRimWorld

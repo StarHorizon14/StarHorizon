@@ -326,3 +326,12 @@
     shipyardChannel: CentCom
     newAccessLevels: [CentralCommand]
   - type: BindToStation
+
+# StarHorizon: the console Benny Sokolov, the used ship salesman, buys under: 80% of the appraisal.
+- type: entity
+  parent: ComputerShipyard
+  id: ComputerShipyardUsedLot
+  suffix: Used lot, 80%
+  components:
+  - type: ShipyardConsole
+    saleRate: 0.8

@@ -146,10 +146,11 @@
       collection: FelinidGrowls
     Purr:
       collection: FelinidPurrs
-    Blink: # Frontier, from Imp
+    Blink:
       collection: Blinks
       params:
         volume: -3
+        variation: 0.125
 
 - type: emoteSounds
   id: NfsdCat
@@ -170,10 +171,11 @@
       collection: FelinidGrowls
     Purr:
       collection: FelinidPurrs
-    Blink: # Frontier, from Imp
+    Blink:
       collection: Blinks
       params:
         volume: -3
+        variation: 0.125
 
 - type: emoteSounds
   id: SlimeCat
@@ -200,10 +202,11 @@
       collection: FelinidGrowls
     Purr:
       collection: FelinidPurrs
-    Blink: # Frontier, from Imp
+    Blink:
       collection: Blinks
       params:
         volume: -3
+        variation: 0.125
 
 - type: emoteSounds
   id: CatMistake
@@ -224,10 +227,11 @@
       collection: FelinidGrowls
     Purr:
       collection: FelinidPurrs
-    Blink: # Frontier, from Imp
+    Blink:
       collection: Blinks
       params:
         volume: -3
+        variation: 0.125
 
 - type: emoteSounds
   id: Dog
@@ -330,3 +334,26 @@
       collection: GoblinGasp
     DefaultDeathgasp:
       collection: AvzagDeathGasp
+
+- type: emoteSounds
+  id: HarpyBodyEmotes
+  sounds:
+    Flap:
+      path: /Audio/Voice/Moth/moth_flap.ogg
+    Clap:
+      collection: Claps
+    ClapSingle:
+      collection: ClapSingle
+    Snap:
+      collection: Snaps
+      params:
+        volume: -6
+    Salute:
+      collection: Salutes
+    Blink:
+      collection: Blinks
+      params:
+        volume: -3
+        variation: 0.125
+    Crack:
+      collection: Cracks

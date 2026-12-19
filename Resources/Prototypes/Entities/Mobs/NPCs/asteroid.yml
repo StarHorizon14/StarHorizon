@@ -397,7 +397,7 @@
     rechargeCooldown: 0
     rechargeSound: null
   - type: BasicEntityAmmoProvider
-    proto: BasiliskRay
+    proto: HorizonBasiliskRay # Horizon
     capacity: 1
     count: 1
   - type: Bloodstream

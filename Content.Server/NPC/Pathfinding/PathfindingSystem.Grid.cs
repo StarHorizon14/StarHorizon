@@ -292,6 +292,10 @@ public sealed partial class PathfindingSystem
         {
             var aabb = _lookup.GetAABBNoContainer(ev.Sender, ev.NewPosition.Position, ev.NewRotation);
             DirtyChunkArea(gridUid.Value, aabb);
+            // WOLFGATE(Vehicles) START: a vehicle leaving a chunk frees the tiles its hull blocked there
+            if (oldGridUid == gridUid && WgCoversTiles(ev.Sender))
+                DirtyChunkArea(gridUid.Value, _lookup.GetAABBNoContainer(ev.Sender, ev.OldPosition.Position, ev.OldRotation));
+            // WOLFGATE END
         }
     }
 
@@ -444,7 +448,7 @@ public sealed partial class PathfindingSystem
                     var xform = _xformQuery.GetComponent(ent);
 
                     if (xform.ParentUid != grid.Owner ||
-                        _maps.LocalToTile(grid.Owner, grid.Comp, xform.Coordinates) != tilePos)
+                        _maps.LocalToTile(grid.Owner, grid.Comp, xform.Coordinates) != tilePos && !WgCoversTiles(ent)) // WOLFGATE(Vehicles): a vehicle blocks every tile under its hull
                     {
                         continue;
                     }
@@ -464,6 +468,10 @@ public sealed partial class PathfindingSystem
                         var collisionMask = 0x0;
                         var collisionLayer = 0x0;
                         var damage = 0f;
+                        // WOLFGATE(NpcCrew): whether only loose crates block this point
+                        var movable = (bool?) null;
+                        // WOLFGATE(NpcNav): door, access and climb flags belong to the points an entity covers, not every later point in the tile
+                        flags = tile.Tile.IsEmpty ? PathfindingBreadcrumbFlag.Space : PathfindingBreadcrumbFlag.None;
 
                         foreach (var ent in tileEntities)
                         {
@@ -479,6 +487,15 @@ public sealed partial class PathfindingSystem
                                     (collisionMask & fixture.CollisionMask) == fixture.CollisionMask &&
                                     (collisionLayer & fixture.CollisionLayer) == fixture.CollisionLayer)
                                 {
+                                    continue;
+                                }
+
+                                // WOLFGATE(NpcNav): a fixture thinner than a sample cell can miss every sample point, so it blocks the cells it overlaps
+                                if (WgThinFixtureBlocks(fixture, localPos))
+                                {
+                                    collisionLayer |= fixture.CollisionLayer;
+                                    collisionMask |= fixture.CollisionMask;
+                                    colliding = true;
                                     continue;
                                 }
 
@@ -513,6 +530,9 @@ public sealed partial class PathfindingSystem
                             if (!colliding)
                                 continue;
 
+                            // WOLFGATE(NpcCrew): one solid thing that is not a loose crate rules out shoving
+                            movable = (movable ?? true) && _xformQuery.TryGetComponent(ent, out var wgXform) && IsShovable(ent, wgXform);
+
                             if (_accessQuery.HasComponent(ent))
                             {
                                 flags |= PathfindingBreadcrumbFlag.Access;
@@ -542,10 +562,16 @@ public sealed partial class PathfindingSystem
                         }
                         */
 
+                        // WOLFGATE(NpcCrew) START: mark points held only by loose crates; flags carry over between points, this must not
+                        var pointFlags = movable == true ? flags | PathfindingBreadcrumbFlag.Movable : flags;
+                        // WOLFGATE END
+
                         var crumb = new PathfindingBreadcrumb()
                         {
                             Coordinates = new Vector2i(xOffset, yOffset),
-                            Data = new PathfindingData(flags, collisionLayer, collisionMask, damage),
+                            // WOLFGATE(NpcCrew): per-point flags
+                            // Data = new PathfindingData(flags, collisionLayer, collisionMask, damage),
+                            Data = new PathfindingData(pointFlags, collisionLayer, collisionMask, damage),
                         };
 
                         points[xOffset, yOffset] = crumb;

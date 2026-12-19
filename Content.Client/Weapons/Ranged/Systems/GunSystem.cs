@@ -24,6 +24,7 @@ using Robust.Shared.Prototypes;
 using Robust.Shared.Utility;
 using SharedGunSystem = Content.Shared.Weapons.Ranged.Systems.SharedGunSystem;
 using TimedDespawnComponent = Robust.Shared.Spawners.TimedDespawnComponent;
+using GunUseGunOriginComponent = Content.Shared._WG.Vehicles.Weapons.GunUseGunOriginComponent; // WOLFGATE(Vehicles)
 
 namespace Content.Client.Weapons.Ranged.Systems;
 
@@ -196,7 +197,8 @@ public sealed partial class GunSystem : SharedGunSystem
         }
 
         // Define target coordinates relative to gun entity, so that network latency on moving grids doesn't fuck up the target location.
-        var coordinates = TransformSystem.ToCoordinates(entity, mousePos);
+        // WOLFGATE(Vehicles): an operator on another map aims relative to the grid under the gun, which is on the map the cursor is over
+        var coordinates = GetAimCoordinates(gunUid, entity, mousePos);
 
         NetEntity? target = null;
         if (_state.CurrentState is GameplayStateBase screen)
@@ -354,11 +356,20 @@ public sealed partial class GunSystem : SharedGunSystem
         var ent = Spawn(message.Prototype, coordinates);
         TransformSystem.SetWorldRotationNoLerp(ent, message.Angle);
 
+        // WOLFGATE(Vehicles) START: a mounted gun's flash follows the gun at its muzzle, not an operator on another map
+        Vector2? mountedFlashOffset = null;
+        if (HasComp<GunUseGunOriginComponent>(gunUid))
+        {
+            tracked = gunUid;
+            mountedFlashOffset = GetMountedFlashOffset(gunUid, gunXform, message.Angle);
+        }
+        // WOLFGATE END
+
         if (tracked != null)
         {
             var track = EnsureComp<TrackUserComponent>(ent);
             track.User = tracked;
-            track.Offset = Vector2.UnitX / 2f;
+            track.Offset = mountedFlashOffset ?? Vector2.UnitX / 2f; // WOLFGATE(Vehicles): at the muzzle of a mounted gun
         }
 
         var lifetime = 0.4f;

@@ -15,7 +15,7 @@
 
  - type: technology
    id: MilitaryAmmonation
-   name: Военные боеприпасы
+   name: research-technology-military-ammonation
    entityIcon: MagazinePacketPistol50AE
    discipline: NFArsenalNfsd
    tier: 3
@@ -60,7 +60,7 @@
 
  - type: technology
    id: MilitaryAmmonationAdvanced
-   name: Продвинутые военные боеприпасы
+   name: research-technology-military-ammonation-advanced
    entityIcon: MagazineBoxRifle556UEG
    discipline: NFArsenalNfsd
    tier: 3
@@ -90,7 +90,7 @@
 
  - type: technology
    id: MilitaryGunsmith
-   name: Военное оружие самообороны
+   name: research-technology-military-gunsmith
    entityIcon: WeaponPistolG22
    discipline: NFArsenalNfsd
    tier: 3
@@ -107,7 +107,7 @@
 
  - type: technology
    id: MilitaryGunsmithSMG
-   name: Военные ПП
+   name: research-technology-military-gunsmith-smg
    entityIcon: WeaponSubMachineGunP90
    discipline: NFArsenalNfsd
    tier: 3
@@ -123,7 +123,7 @@
 
  - type: technology
    id: MilitaryGunsmithShotgun
-   name: Военные дробовики
+   name: research-technology-military-gunsmith-shotgun
    entityIcon: WeaponShotgun12
    discipline: NFArsenalNfsd
    tier: 3
@@ -137,7 +137,7 @@
 
  - type: technology
    id: MilitaryGunsmithRifle
-   name: Военные штурмовые винтовки
+   name: research-technology-military-gunsmith-rifle
    entityIcon: WeaponRifleSCARAB
    discipline: NFArsenalNfsd
    tier: 3
@@ -155,7 +155,7 @@
 
  - type: technology
    id: MilitaryGunsmithSniperRifle
-   name: Военные снайперские винтовки
+   name: research-technology-military-gunsmith-sniper-rifle
    entityIcon: WeaponSniperRemington700
    discipline: NFArsenalNfsd
    tier: 3

@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "RimWorld",
+  "size": {
+    "x": 128,
+    "y": 128
+  },
+  "states": [
+    {
+      "name": "HiveA"
+    },
+    {
+      "name": "HiveB"
+    },
+    {
+      "name": "HiveC"
+    }
+  ]
+}
