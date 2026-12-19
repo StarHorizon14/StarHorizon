@@ -35,7 +35,7 @@
     radius: 7
     offset: "0,0.5"
     color: "#ECFFFF"
-    mask: /Textures/_WG/Streets/Effects/LightMasks/quad_cone.png # WG-PORT(Engine): lightMask ConeQuad
+    lightMask: ConeQuad
   - type: Destructible
     thresholds:
     - trigger:
