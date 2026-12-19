@@ -265,13 +265,46 @@ public sealed class SeamlessPortalOverlay : Overlay
             return false;
 
         var matrix = _transform.GetWorldMatrix(xform);
-        var box = occluder.Comp.BoundingBox;
+        var box = occluder.Comp.LocalBounds; // engine 287: occluders are polygons, use their bounds
 
         _corners[0] = Vector2.Transform(box.TopLeft, matrix);
         _corners[1] = Vector2.Transform(box.TopRight, matrix);
         _corners[2] = Vector2.Transform(box.BottomRight, matrix);
         _corners[3] = _corners[0] + _corners[2] - _corners[1];
         return true;
+    }
+
+    /// <summary>
+    /// Engine 287: <see cref="OccluderComponent.OccludingEdges"/> has one bit per polygon edge, in the order the
+    /// engine walks the polygon (clockwise). Finds the edge from <paramref name="a"/> to <paramref name="b"/>
+    /// (local space) and says if it is shared with a neighboring occluder.
+    /// </summary>
+    private static bool IsSharedEdge(OccluderComponent occluder, Vector2 a, Vector2 b)
+    {
+        var polygon = occluder.Polygon;
+        var n = polygon.Length;
+        if (n < 3)
+            return false;
+
+        var area = 0f;
+        for (var i = 0; i < n; i++)
+        {
+            var j = (i + 1) % n;
+            area += polygon[i].X * polygon[j].Y - polygon[i].Y * polygon[j].X;
+        }
+
+        var clockwise = area < 0f;
+        for (var i = 0; i < n; i++)
+        {
+            var p = polygon[clockwise ? i : n - 1 - i];
+            var q = polygon[clockwise ? (i + 1) % n : n - 1 - (i + 1) % n];
+            var match = (p - a).LengthSquared() < 1e-6f && (q - b).LengthSquared() < 1e-6f
+                        || (p - b).LengthSquared() < 1e-6f && (q - a).LengthSquared() < 1e-6f;
+            if (match)
+                return (occluder.OccludingEdges & (1 << i)) != 0;
+        }
+
+        return false;
     }
 
     /// <summary>
@@ -287,18 +320,19 @@ public sealed class SeamlessPortalOverlay : Overlay
         if (SeamlessPortalClipper.PointInQuad(source, _corners))
             return;
 
+        var box = occluder.LocalBounds;
         for (var i = 0; i < 4; i++)
         {
-            // North, east, south, west.
-            var dir = i switch
+            // North, east, south, west: the same corner order as GetCorners.
+            var (a, b) = i switch
             {
-                0 => OccluderComponent.OccluderDir.North,
-                1 => OccluderComponent.OccluderDir.East,
-                2 => OccluderComponent.OccluderDir.South,
-                _ => OccluderComponent.OccluderDir.West,
+                0 => (box.TopLeft, box.TopRight),
+                1 => (box.TopRight, box.BottomRight),
+                2 => (box.BottomRight, box.BottomLeft),
+                _ => (box.BottomLeft, box.TopLeft),
             };
 
-            if ((occluder.Occluding & dir) != 0)
+            if (IsSharedEdge(occluder, a, b))
                 continue;
 
             var p = _corners[i];

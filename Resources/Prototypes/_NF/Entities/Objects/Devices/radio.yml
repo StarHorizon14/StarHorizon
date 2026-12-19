@@ -26,10 +26,10 @@
   # Nuclear-14-Start
   # Horizon
   - type: ActivatableUI
-    key: enum.Content.Shared._NF.Radio.HandheldRadioUiKey.Key
+    key: enum.NFHandheldRadioUiKey.Key
   - type: UserInterface
     interfaces:
-      enum.Content.Shared._NF.Radio.HandheldRadioUiKey.Key:
+      enum.NFHandheldRadioUiKey.Key:
         type: NFHandheldRadioBoundUserInterface
   # Nuclear-14-End
   - type: Appearance
