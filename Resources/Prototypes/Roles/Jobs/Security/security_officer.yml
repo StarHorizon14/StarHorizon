@@ -37,7 +37,7 @@
     back:
     - Flash
     - NFMagazinePistol35 # Frontier: MagazinePistol<NFMagazinePistol35
-    - MagazinePistol
+    # - MagazinePistol # Horizon: ignored by Frontier, NF magazine is above
 
 - type: chameleonOutfit
   id: SecurityOfficerChameleonOutfit

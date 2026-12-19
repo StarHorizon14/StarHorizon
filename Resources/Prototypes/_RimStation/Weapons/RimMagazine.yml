@@ -44,7 +44,7 @@
   parent: BaseMagazineShotgun
   components:
   - type: BallisticAmmoProvider
-    proto: ShellShotgunImprovised
+    proto: NFShellShotgunImprovised # Horizon: NF ammo
   - type: Sprite
     layers:
     - state: slug
