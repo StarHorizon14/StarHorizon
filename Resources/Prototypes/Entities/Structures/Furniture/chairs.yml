@@ -6,6 +6,7 @@
   placement:
     mode: PlaceFree
   components:
+  - type: WGCockpitSeat # WOLFGATE(Cockpit): allow every seat family to host the buckled piloting HUD.
   - type: Animateable
   - type: Clickable
   - type: InteractionOutline
@@ -69,6 +70,9 @@
   placement:
     mode: SnapgridCenter
   components:
+  - type: ShipRepairable # WOLFGATE(ShipRepair): repairable by crew and the Mono repair tool
+    repairTime: 1
+    repairCost: 1
   - type: Physics
     bodyType: Static
   - type: Transform

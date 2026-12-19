@@ -1,0 +1,12 @@
+# WG-PORT(Mono): the tiered hull modifiers (WallT2..T4 tags, POI shields) are not ported, SH lacks those tags and prototypes.
+- type: gridModifier
+  id: DamagedThrusters
+  modifiers:
+  - !type:GridModEntityReplace
+    comp: Thruster
+    data:
+    - chance: 0.25
+      whitelist:
+        components:
+        - Thruster
+      replaceWith: MachineFrameDestroyed

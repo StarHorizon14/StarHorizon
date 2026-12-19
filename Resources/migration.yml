@@ -715,3 +715,14 @@ FoodDonutJellySlugcat: FoodDonutJellyScurret
 # 2025-08-11
 ClothingUniformJumpsuitChiefEngineerNT: ClothingUniformJumpsuitChiefEngineer
 ClothingUniformJumpsuitParamedicNT: ClothingUniformJumpsuitParamedic
+
+# 2026-12-07 WOLFGATE(Barricades): StarHorizon RMC barricades replaced by the Wolfgate Barricades module
+BarricadeMetal: CMBarricadeMetal
+BarricadeBurn: CMBarricadeBurn
+BarricadeBrute: CMBarricadeBrute
+BarricadeExplosive: CMBarricadeExplosive
+BarricadeSandbag: CMBarricadeSandbag
+BarricadeTurnstile: CMBarricadeTurnstile
+BarricadeTurnstileMed: CMBarricadeTurnstileMed
+BarricadeMetalDoor: CMBarricadeMetalDoor
+BarricadePlasteelDoor: CMBarricadePlasteelDoor

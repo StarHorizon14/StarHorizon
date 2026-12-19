@@ -288,6 +288,8 @@ namespace Content.Server.VendingMachines
 
             _contraband.ClearContrabandValue(ent); // Frontier
 
+            WgShipCommandMarkVended(uid, ent); // WOLFGATE(ShipCommand): a vend sold below its usual price resells for no more than was paid
+
             if (vendComponent.ThrowNextItem)
             {
                 var range = vendComponent.NonLimitedEjectRange;
@@ -390,6 +392,9 @@ namespace Content.Server.VendingMachines
             if (!PrototypeManager.TryIndex<EntityPrototype>(itemId, out var proto))
                 return;
 
+            if (WgShipCommandRefuses(uid, sender, component)) // WOLFGATE(ShipCommand): a commanded ship's vendors turn the barred away
+                return; // WOLFGATE(ShipCommand)
+
             var price = _pricing.GetEstimatedPrice(proto);
             // Somewhere deep in the code of pricing, a hardcoded 20 dollar value exists for anything without
             // a staticprice component for some god forsaken reason, and I cant find it or think of another way to
@@ -408,6 +413,7 @@ namespace Content.Server.VendingMachines
             var priceVend = _pricing.GetEstimatedVendPrice(proto);
             if (priceVend > 0.0) // if vending price exists, overwrite it.
                 totalPrice = (int)priceVend;
+            totalPrice = WgShipCommandPrice(uid, sender, totalPrice); // WOLFGATE(ShipCommand): a commanded ship's price rules
 
             if (IsAuthorized(uid, sender, component))
             {
@@ -466,6 +472,7 @@ namespace Content.Server.VendingMachines
 
                     _adminLogger.Add(LogType.Action, LogImpact.Low,
                         $"{ToPrettyString(sender):user} bought from [vendingMachine:{ToPrettyString(uid)}, product:{proto.Name}, cost:{totalPrice},  with ${cashSlotBalance} in the cash slot and ${bankBalance} in the bank.");
+                    WgShipCommandRecord(uid, sender, proto, totalPrice); // WOLFGATE(ShipCommand): logged as service use aboard a commanded ship, a bargain held for the item
                 }
             }
         }

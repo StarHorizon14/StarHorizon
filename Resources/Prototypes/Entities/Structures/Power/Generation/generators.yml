@@ -172,6 +172,9 @@
   id: GeneratorWallmountBasic
   suffix: Basic, 3kW
   components:
+  - type: ShipRepairable # WOLFGATE(ShipRepair): repairable by crew and the Mono repair tool
+    repairTime: 3
+    repairCost: 6
   - type: PowerSupplier
     supplyRate: 3000
   - type: Construction
@@ -193,6 +196,9 @@
   description: An auxiliary power unit for a shuttle - 6kW.
   suffix: APU, 6kW
   components:
+  - type: ShipRepairable # WOLFGATE(ShipRepair): repairable by crew and the Mono repair tool
+    repairTime: 6
+    repairCost: 12
   - type: PowerSupplier
     supplyRate: 6000
   - type: Construction
@@ -219,6 +225,9 @@
   description: A Radioisotope Thermoelectric Generator for long term power.
   suffix: 10kW
   components:
+  - type: ShipRepairable # WOLFGATE(ShipRepair): repairable by crew and the Mono repair tool
+    repairTime: 10
+    repairCost: 20
   - type: PowerSupplier
     supplyRate: 10000 # supposed to be low power at no fuel cost to power derelicts
   - type: Sprite
@@ -269,6 +278,10 @@
   description: A Radioisotope Thermoelectric Generator for long term power. This one has damaged shielding.
   suffix: 10kW
   components:
+  - type: ShipRepairable # WOLFGATE(ShipRepair): repairable by crew and the Mono repair tool
+    repairTo: GeneratorRTG
+    repairTime: 10
+    repairCost: 20
   - type: PowerSupplier
     supplyRate: 10000
   - type: Sprite

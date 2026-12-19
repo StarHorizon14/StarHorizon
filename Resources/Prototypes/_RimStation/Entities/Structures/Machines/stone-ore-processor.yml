@@ -1,0 +1,164 @@
+- type: entity
+  parent: BaseStructureDynamic
+  id: StoneOreProcessor
+  name: стальная печь
+  description: Он производит листы и слитки из руд.
+  components:
+    - type: Sprite
+      sprite: _RimStation/Structures/stone-ore-processor.rsi
+      layers:
+        - state: ore
+          map: ["enum.LatheVisualLayers.IsRunning"]
+    - type: MaterialStorage
+      ignoreColor: true
+      whitelist:
+        tags:
+          - Ore
+    - type: Lathe
+      idleState: ore
+      runningState: smoke
+      defaultProductionAmount: 1
+      staticPacks:
+        - StoneOreProcessorRimStatic
+    - type: ActivatableUI
+      key: enum.LatheUiKey.Key
+    - type: UserInterface
+      interfaces:
+        enum.LatheUiKey.Key:
+          type: LatheBoundUserInterface
+        enum.ResearchClientUiKey.Key:
+          type: ResearchClientBoundUserInterface
+    - type: Appearance
+    - type: Fixtures
+      fixtures:
+        fix1:
+          shape:
+            !type:PhysShapeAabb
+            bounds: "-0.4,-0.4,0.4,0.4"
+          density: 190
+          mask:
+          - MachineMask
+          layer:
+            - MachineLayer
+    - type: Transform
+      anchored: true
+      noRot: true
+    - type: Pullable
+    - type: ResearchClient
+    - type: TechnologyDatabase
+    - type: Damageable
+      damageModifierSet: StructuralMetallic
+    # - type: Injurable
+      damageContainer: StructuralInorganic
+    - type: Destructible
+      thresholds:
+      - trigger:
+          !type:DamageTrigger
+          damage: 50
+        behaviors:
+          - !type:DoActsBehavior
+            acts: [ "Destruction" ]
+          - !type:PlaySoundBehavior
+            sound:
+              collection: MetalBreak
+          - !type:SpawnEntitiesBehavior
+            spawn:
+              SteelOre1:
+                min: 1
+                max: 15
+    - type: InteractionOutline
+    - type: Construction
+      graph: StoneOreProcessor
+      node: StoneOreProcessorDone
+
+- type: latheRecipe
+  id: StoneSheetSteel
+  result: SheetSteel1
+  completetime: 1
+  materials:
+    RawIron: 200
+    Coal: 200
+
+- type: latheRecipe
+  id: StoneSheetGlass1
+  result: SheetGlass1
+  completetime: 1
+  materials:
+    RawQuartz: 200
+    Coal: 200
+
+- type: latheRecipe
+  id: StoneSheetRGlass
+  result: SheetRGlass1
+  completetime: 1
+  materials:
+    RawQuartz: 200
+    RawIron: 100
+    Coal: 200
+
+- type: latheRecipe
+  id: StoneSheetPGlass1
+  result: SheetPGlass1
+  completetime: 1
+  materials:
+    RawQuartz: 200
+    RawPlasma: 200
+    Coal: 200
+
+- type: latheRecipe
+  id: StoneSheetRPGlass1
+  result: SheetRPGlass1
+  completetime: 1
+  materials:
+    RawQuartz: 200
+    RawPlasma: 200
+    RawIron: 100
+    Coal: 200
+
+- type: latheRecipe
+  id: StoneSheetPlasma1
+  result: SheetPlasma1
+  completetime: 1
+  materials:
+    RawPlasma: 200
+    Coal: 200
+
+- type: latheRecipe
+  id: StoneMaterialDiamond
+  result: MaterialDiamond1
+  completetime: 1
+  materials:
+    RawDiamond: 200
+    Coal: 200
+
+- type: latheRecipe
+  id: StoneSheetUranium1
+  result: SheetUranium1
+  completetime: 1
+  materials:
+    RawUranium: 200
+    Coal: 200
+
+- type: latheRecipe
+  id: StoneIngotGold1
+  result: IngotGold1
+  completetime: 1
+  materials:
+    RawGold: 200
+    Coal: 200
+
+- type: latheRecipe
+  id: StoneIngotSilver1
+  result: IngotSilver1
+  completetime: 1
+  materials:
+    RawSilver: 200
+    Coal: 200
+
+- type: latheRecipe
+  id: StoneMaterialBananium1
+  result: MaterialBananium1
+  completetime: 1
+  materials:
+    RawBananium: 200
+    Coal: 200

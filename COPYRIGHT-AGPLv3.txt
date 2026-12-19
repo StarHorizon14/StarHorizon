@@ -40,4 +40,8 @@ White Dream
 
 Copyright (C) WWhite Dream Project 2024-2025
 
+Wolfgate
+
+Copyright (C) Wolfgate contributors 2024-2026
+
 For license terms, refer to LEGAL.md.

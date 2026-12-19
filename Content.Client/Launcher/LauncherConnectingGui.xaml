@@ -56,7 +56,7 @@
                     </BoxContainer>
                     <BoxContainer Orientation="Vertical" Name="Disconnected" Visible="False" SeparationOverride="10">
                         <Label Text="{Loc 'connecting-disconnected'}" Align="Center" />
-                        <Label Name="DisconnectReason" Align="Center" />
+                        <RichTextLabel Name="DisconnectReason" /> <!-- Horizon: a Label doesn't wrap, long ban reasons spilled out of the window -->
                         <BoxContainer Orientation="Horizontal" Align="Center" VerticalAlignment="Bottom">
                             <Button Name="ReconnectButton"
                                     Text="{Loc 'connecting-reconnect'}"

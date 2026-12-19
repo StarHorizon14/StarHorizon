@@ -1,0 +1,17 @@
+cmd-manifest-desc = Делает вашего админ-наблюдателя видимым для игроков в виде пресета аватара. Без пресета используется основной.
+cmd-manifest-help = Использование: {$command} [название пресета]
+cmd-unmanifest-desc = Снова скрывает вашего админ-наблюдателя от игроков.
+cmd-unmanifest-help = Использование: {$command}
+wg-observer-action-manifest-name = Проявиться
+wg-observer-action-manifest-desc = Стать видимым для игроков в выбранном аватаре. Повторное использование скрывает.
+ent-WGActionManifest = { wg-observer-action-manifest-name }
+    .desc = { wg-observer-action-manifest-desc }
+wg-observer-entry-bluespace = Блюспейс
+wg-observer-entry-pod = Капсула
+wg-observer-entry-silent = Бесшумно
+wg-observer-manifest-done = Игроки теперь видят вас как {$name}.
+wg-observer-manifest-hidden = Вы снова призрак.
+wg-observer-manifest-no-permission = Вы недостаточно круты, чтобы проявляться.
+wg-observer-manifest-not-observer = Проявляться может только админ-наблюдатель.
+wg-observer-manifest-unknown-preset = У вас нет пресета аватара «{$name}».
+wg-observer-manifest-not-manifested = Вы уже скрыты.

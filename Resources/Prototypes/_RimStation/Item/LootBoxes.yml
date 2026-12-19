@@ -1,0 +1,260 @@
+﻿- type: entity
+  parent: BaseItem
+  id: SatchelScienceGiftBox
+  name: сумка с платами
+  description: Лут боксы? Тут? Хорошо что хотя бы ключи от них бесплатные...
+  suffix: RimStation, Лут с рейдера учёного
+  components:
+  - type: Sprite
+    sprite: Clothing/Back/Satchels/science.rsi
+    state: icon
+  - type: Item
+    size: Normal
+  - type: Clothing
+    quickEquip: false
+    slots:
+    - back
+  - type: SpawnItemsOnUse
+    items:
+    - id: RandomElectronicsRimWorld
+      prob: 0.7
+      amount: 2
+    - id: RandomElectronicsRimWorld
+      amount: 3
+      prob: 0.4
+    - id: RandomElectronicsRimWorld
+      amount: 4
+      prob: 0.2
+    - id: RandomElectronicsRimWorld
+      amount: 5
+      prob: 0.03
+    sound:
+      path: /Audio/Items/jumpsuit_equip.ogg
+
+- type: entity
+  parent: BaseItem
+  id: SatchelEngineeringGiftBox
+  name: сумка с матерьялами
+  description: Лут боксы? Тут? Хорошо что хотя бы ключи от них бесплатные...
+  suffix: RimStation, Лут
+  components:
+  - type: Sprite
+    sprite: Clothing/Back/Satchels/engineering.rsi
+    state: icon
+  - type: Item
+    size: Normal
+  - type: Clothing
+    quickEquip: false
+    slots:
+    - back
+  - type: SpawnItemsOnUse
+    items:
+    - id: SheetSteel10
+      prob: 1
+      amount: 1
+    - id: SheetGlass10
+      amount: 1
+      prob: 1
+    - id: SheetPlastic10
+      amount: 1
+      prob: 0.5
+    - id: SheetSteel10
+      prob: 0.3
+      amount: 1
+    - id: SheetGlass10
+      amount: 1
+      prob: 0.3
+    - id: MaterialWoodPlank1
+      amount: 20
+      prob: 0.5
+    - id: PartRodMetal10
+      amount: 2
+      prob: 0.5
+    - id: MaterialCloth10
+      amount: 2
+      prob: 0.5
+    - id: SheetPlasma10
+      amount: 1
+      prob: 0.2
+    - id: SheetUranium1
+      amount: 10
+      prob: 0.1
+    sound:
+      path: /Audio/Items/jumpsuit_equip.ogg
+
+- type: entity
+  parent: BaseItem
+  id: SatchelEngineering2GiftBox
+  name: сумка с электроникой
+  description: Лут боксы? Тут? Хорошо что хотя бы ключи от них бесплатные...
+  suffix: RimStation, Лут
+  components:
+  - type: Sprite
+    sprite: Clothing/Back/Satchels/engineering.rsi
+    state: icon
+  - type: Item
+    size: Normal
+  - type: Clothing
+    quickEquip: false
+    slots:
+    - back
+  - type: SpawnItemsOnUse
+    items:
+    - id: MicroManipulatorStockPart
+      prob: 1
+      amount: 1
+    - id: MicroManipulatorStockPart
+      prob: 0.3
+      amount: 1
+    - id: CableHVStack10
+      prob: 0.3
+      amount: 1
+    - id: CableApcStack10
+      prob: 0.3
+      amount: 1
+    - id: CableMVStack10
+      prob: 0.3
+      amount: 1
+    sound:
+      path: /Audio/Items/jumpsuit_equip.ogg
+
+- type: entity
+  parent: BaseItem
+  id: RimBox
+  name: Аварийный набор
+  description: Аварийный набор с вещями для начального выживания
+  suffix: RimStation, Аварийный набор
+  components:
+  - type: Sprite
+    sprite: Objects/Storage/boxes.rsi
+    state: boxwidetoy
+  - type: Item
+    size: Normal
+  - type: SpawnItemsOnUse
+    items:
+    - id: WorkbenchFlatpack
+      amount: 1
+      prob: 1
+    - id: SteelOre1
+      amount: 30
+    - id: Shovel
+      amount: 2
+      prob: 1
+    - id: Pickaxe
+      amount: 2
+    - id: SheetSteel10
+      amount: 3
+    - id: MaterialWoodPlank10
+      amount: 3
+    - id: Coal1
+      amount: 30
+    - id: ClothingBeltPlantGiftBox
+      amount: 1
+    sound:
+      path: /Audio/Items/jumpsuit_equip.ogg
+
+- type: entity
+  id: ClothingBeltPlantGiftBox
+  name: пояс с ботаническими инструментами
+  suffix: RimStation
+  components:
+  - type: Sprite
+    sprite: Clothing/Belt/plant.rsi
+    layers:
+    - state: icon
+  - type: Item
+    size: Normal
+  - type: SpawnItemsOnUse
+    items:
+    - id: HydroponicsToolMiniHoe
+      amount: 1
+    - id: HydroponicsToolSpade
+      amount: 1
+    - id: HydroponicsToolClippers
+      amount: 1
+    - id: HydroponicsToolHatchet
+      amount: 1
+    - id: AloeSeeds
+      amount: 1
+      prob: 1
+    - id: GalaxythistleSeeds
+      amount: 1
+      prob: 1
+    - id: PoppySeeds
+      amount: 1
+      prob: 1
+    - id: WheatSeeds
+      amount: 1
+      prob: 1
+    - id: DiseaseSwab
+      amount: 1
+      prob: 1
+    - id: ClothingHeadHatTrucker
+      amount: 1
+      prob: 1
+    - id: ClothingUniformOveralls
+      amount: 1
+      prob: 1
+    - id: BoxAgrichem
+      amount: 1
+      prob: 1
+
+- type: entity
+  parent: MarkerBase
+  id: RandomElectronicsRimWorld
+  name: Случайная электроника
+  suffix: RimStation
+  components:
+  - type: Sprite
+    layers:
+    - state: red
+    - sprite: Objects/Misc/module.rsi
+      state: boris  
+  - type: RandomSpawner
+    prototypes:
+    - AirAlarmElectronics
+    - FireAlarmElectronics
+    - DoorElectronics
+    - FirelockElectronics
+    - IntercomElectronics
+    - APCElectronics
+    - SignalTimerElectronics
+    - APECircuitboard
+    - SMESMachineCircuitboard
+    - SubstationMachineCircuitboard
+    - ArtifactAnalyzerMachineCircuitboard
+    - TelecomServerCircuitboard
+    - AnalysisComputerCircuitboard
+    - BlockGameArcadeComputerCircuitboard
+    - SpaceVillainArcadeComputerCircuitboard
+    - VaccinatorMachineCircuitboard
+    - HydroponicsTrayMachineCircuitboard
+    - DiagnoserMachineCircuitboard
+    - CellRechargerCircuitboard
+    - WeaponCapacitorRechargerCircuitboard
+    - ReagentGrinderMachineCircuitboard
+    - ComputerMassMediaCircuitboard
+    - CondenserMachineCircuitBoard
+    - BiogeneratorMachineCircuitboard
+    - SheetifierMachineCircuitboard
+    - SyndicateMicrowaveMachineCircuitboard
+    - JukeboxCircuitBoard
+    - CentrifugeMachineCircuitboard
+    - BiomassReclaimerMachineCircuitboard
+    - PortableGeneratorJrPacmanMachineCircuitboard
+    - UniformPrinterMachineCircuitboard
+    - BoozeDispenserMachineCircuitboard
+    - SodaDispenserMachineCircuitboard
+    - CutterMachineCircuitboard
+    - ComputerTelevisionCircuitboard
+    - DawInstrumentMachineCircuitboard
+    - SeedExtractorMachineCircuitboard
+    - ElectricGrillMachineCircuitboard
+    - ElectrolysisUnitMachineCircuitboard
+    - HotplateMachineCircuitboard
+    - EmitterCircuitboard
+    chance: 0.95
+    rarePrototypes:
+    - ShuttleGunSvalinnMachineGunCircuitboard #увыыыы)
+    rareChance: 0.05
+

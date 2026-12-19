@@ -5,6 +5,9 @@
   placement:
     mode: SnapgridCenter
   components:
+  - type: ShipRepairable # WOLFGATE(ShipRepair): repairable by crew and the Mono repair tool
+    repairTime: 15
+    repairCost: 50
   - type: Clickable
   - type: InteractionOutline
   - type: Sprite
@@ -103,6 +106,10 @@
   - type: ContainerContainer
     containers:
       fuelSlot: !type:ContainerSlot
+  # WOLFGATE(Drydock): build cost the drydock prices the controller's rebuild and salvage from
+  - type: Construction
+    graph: WGAmeController
+    node: controller
   - type: GuideHelp
     guides:
     - AME
@@ -133,6 +140,9 @@
   placement:
     mode: SnapgridCenter
   components:
+  - type: ShipRepairable # WOLFGATE(ShipRepair): repairable by crew and the Mono repair tool
+    repairTime: 4
+    repairCost: 15
   - type: Clickable
   - type: InteractionOutline
   - type: Sprite

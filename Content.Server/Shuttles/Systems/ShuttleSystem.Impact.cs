@@ -162,6 +162,9 @@ public sealed partial class ShuttleSystem
             if (ourTiles == 0 || otherTiles == 0)
                 continue;
 
+            var wgCollision = new Content.Server._WG.NpcCrew.WGShipCollisionEvent(args.OurEntity, args.OtherEntity, ourVelocity.Length(), otherVelocity.Length(), jungleDiff); // WOLFGATE(NpcCrew): crews take a ramming for an attack
+            RaiseLocalEvent(ref wgCollision); // WOLFGATE(NpcCrew)
+
             Log.Info($"Shuttle impact of {ToPrettyString(args.OurEntity)} with {ToPrettyString(args.OtherEntity)}; our mass: {ourMass}, other: {otherMass}, velocity {jungleDiff}, impact point {worldPoint}");
 
             // E = MV^2/2
@@ -385,7 +388,7 @@ public sealed partial class ShuttleSystem
                 if (_dmgQuery.TryComp(localEnt, out var damageable))
                 {
                     // Apply damage scaled by distance but capped to prevent gibbing
-                    var scaledDamage = tileData.Energy * _damageMultiplier;
+                    var scaledDamage = tileData.Energy * _damageMultiplier * VehicleHullMultiplier(localEnt); // WOLFGATE(Vehicles): a hull hitting a vehicle hurts it more
                     damageSpec.DamageDict["Blunt"] = scaledDamage;
                     damageSpec.DamageDict["Structural"] = scaledDamage * _structuralDamage;
 

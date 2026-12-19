@@ -461,7 +461,7 @@ public sealed partial class MapScreen : BoxContainer
             heading.HorizontalAlignment = HAlignment.Stretch;
             heading.Label.HorizontalAlignment = HAlignment.Center;
             heading.Label.HorizontalExpand = true;
-            heading.Label.FontColorOverride = Color.FromHex("#C5CEDB");
+            heading.Label.FontColorOverride = Color.FromHex("#EDE6D2");
             heading.Label.FontOverride = _mapObjectFont;
             heading.Label.AddStyleClass(StyleNano.StyleClassLabelSmall);
             heading.HorizontalExpand = true;
@@ -554,6 +554,8 @@ public sealed partial class MapScreen : BoxContainer
 
                 _pendingMapObjects.Add((mapComp.MapId, beacon));
             }
+
+            WgAddEncounters(mapComp.MapId, mapUid); // WOLFGATE(Encounters): list encounters among the sector objects
 
             HyperspaceDestinations.AddChild(mapButton);
 
@@ -654,7 +656,7 @@ public sealed partial class MapScreen : BoxContainer
         gridButton.AddStyleClass("ButtonSquare");
 
         gridButton.Label.ClipText = true; // Frontier
-        gridButton.Label.FontColorOverride = Color.FromHex("#C5CEDB");
+        gridButton.Label.FontColorOverride = Color.FromHex("#EDE6D2");
         gridButton.Label.FontOverride = _mapObjectFont;
 
         var iconControl = CreateMapObjectIcon(mapObj);
@@ -780,7 +782,7 @@ public sealed partial class MapScreen : BoxContainer
             return new MapObjectIconControl(MapObjectIconShape.Triangle, Color.FromHex("#F0C674"), true);
         }
 
-        return new MapObjectIconControl(MapObjectIconShape.Hexagon, Color.FromHex("#8A96A8"), false);
+        return new MapObjectIconControl(MapObjectIconShape.Hexagon, Color.FromHex("#A39E8C"), false);
     }
 
     private bool IsStationMapObject(GridMapObject grid)
@@ -928,7 +930,7 @@ public sealed partial class MapScreen : BoxContainer
             base.Draw(handle);
 
             var center = new Vector2(PixelWidth * 0.5f, PixelHeight * 0.5f);
-            var color = Color.FromHex("#C5CEDB");
+            var color = Color.FromHex("#EDE6D2");
             const float radius = 3.5f;
             const float outer = 6f;
 

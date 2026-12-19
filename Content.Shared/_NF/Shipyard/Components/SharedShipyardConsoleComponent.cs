@@ -110,6 +110,12 @@ public sealed partial class ShipyardConsoleComponent : Component
     public bool IgnoreBaseSaleRate;
 
     /// <summary>
+    /// StarHorizon: this console's own sale rate (0.8 = 80%) in place of the server-wide base rate. Unset uses the base rate.
+    /// </summary>
+    [DataField]
+    public float? SaleRate;
+
+    /// <summary>
     /// The time at which the console will be able to play the deny sound.
     /// </summary>
     [DataField(customTypeSerializer: typeof(TimeOffsetSerializer)), AutoPausedField]

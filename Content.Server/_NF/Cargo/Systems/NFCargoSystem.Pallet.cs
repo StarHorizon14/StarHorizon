@@ -341,6 +341,9 @@ public sealed partial class NFCargoSystem
             return;
         }
 
+        if (WgShipRefuses(ent, args.Actor)) // WOLFGATE(ShipCommand): a commanded ship's sale pallets don't buy from the barred
+            return; // WOLFGATE(ShipCommand)
+
         if (!SellPallets(ent, gridUid, args.Actor, out var price, out var noMultiplierPrice, out Dictionary<string, double> additionalCurrency)) // Horizon - добавил поле actor
             return;
 
@@ -350,6 +353,7 @@ public sealed partial class NFCargoSystem
             price *= priceMod.Mod;
         }
         price += noMultiplierPrice;
+        price = EntityManager.System<Content.Server._WG.Companies.WGCompanySystem>().TakeCut(args.Actor, (int) price, "cargo"); // WOLFGATE(Companies): the seller's company takes its cut
 
         var stackPrototype = _proto.Index(ent.Comp.CashType);
         var stackUid = _stack.Spawn((int)price, stackPrototype, args.Actor.ToCoordinates());

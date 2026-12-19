@@ -58,6 +58,7 @@ shipyard-console-parking-status-parked = Статус: запаркован
 shipyard-console-parking-status-active = Статус: активен
 shipyard-console-deed-label-none = Нет
 shipyard-console-guidebook = Руководство
+shipyard-console-preview = Предпросмотр
 # Keep these in enum order for ease of validation.
 shipyard-console-category-All = ВСЕ
 shipyard-console-category-Micro = Миниатюрные

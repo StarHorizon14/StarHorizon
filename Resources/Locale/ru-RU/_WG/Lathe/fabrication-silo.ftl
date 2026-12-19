@@ -1,0 +1,16 @@
+fabrication-silo-title = Силос деталей
+fabrication-silo-parts = Силос деталей
+fabrication-silo-machines = Подключения
+fabrication-silo-components = Запас деталей
+fabrication-silo-search = Поиск по запасу
+fabrication-silo-parts-hint = Кладите машинные детали и платы, используя их на силосе, или высыпайте из сумки. Ниже выберите кран, чтобы подключить или отключить его.
+fabrication-silo-part-stock = {$name} ×{$count}
+fabrication-silo-part-rejected = Силос принимает только машинные детали, платы и снятое с корпуса оборудование.
+fabrication-silo-full = Силос деталей заполнен.
+fabrication-silo-insertion-failed = Силос не смог принять это.
+fabrication-silo-dump-verb = Загрузить детали в {$silo}
+fabrication-silo-parts-left = То, что не является деталями, осталось в ёмкости.
+fabrication-silo-no-machines = Нет доступных устройств. Они должны быть на том же корабле, не дальше {$range} м и не подключены к другому силосу деталей.
+fabrication-silo-eject = Извлечь
+fabrication-silo-eject-hint = Извлечь один предмет или стопку из этой группы.
+fabrication-silo-empty = Подходящих деталей нет.

@@ -34,9 +34,10 @@
             StyleClasses="LabelSubText"
             MinWidth="130"
             HorizontalAlignment="Right" /> <!-- 130 px: approximate width of "Purchase"-->
-        <Button Name="Guidebook"
+        <!-- WOLFGATE(ShipPreview): the manual button moved into the preview window -->
+        <Button Name="Preview"
             Access="Public"
-            Text="{Loc 'shipyard-console-guidebook'}"
+            Text="{Loc 'shipyard-console-preview'}"
             StyleClasses="LabelSubText"
             Margin="0 0 12 0"
             HorizontalAlignment="Right" /> <!-- Left margin only -->

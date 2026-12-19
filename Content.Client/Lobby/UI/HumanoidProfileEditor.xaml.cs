@@ -593,6 +593,7 @@ namespace Content.Client.Lobby.UI
             };
 
             SpeciesInfoButton.OnPressed += OnSpeciesInfoButtonPressed;
+            InitializeCompanyCard(); // WOLFGATE(Companies)
 
             UpdateSpeciesGuidebookIcon();
             ReloadPreview(); // _Horizon
@@ -949,6 +950,7 @@ namespace Content.Client.Lobby.UI
             CharacterSlot = slot;
             IsDirty = false;
             JobOverride = null;
+            UpdateCompanyCard(); // WOLFGATE(Companies)
 
             UpdateNameEdit();
             UpdateFlavorTextEdit();

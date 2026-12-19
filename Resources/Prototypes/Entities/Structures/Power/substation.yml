@@ -228,6 +228,9 @@
   id: SubstationBasic
   suffix: Basic, 2.5MJ
   components:
+  - type: ShipRepairable # WOLFGATE(ShipRepair): repairable by crew and the Mono repair tool
+    repairTime: 6
+    repairCost: 20
   - type: Battery
     maxCharge: 2500000
     startingCharge: 2500000
@@ -245,6 +248,9 @@
   id: SubstationWallBasic
   suffix: Basic, 2MJ
   components:
+  - type: ShipRepairable # WOLFGATE(ShipRepair): repairable by crew and the Mono repair tool
+    repairTime: 5
+    repairCost: 16
   - type: Battery
     maxCharge: 2000000
     startingCharge: 2000000

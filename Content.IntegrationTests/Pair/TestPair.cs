@@ -100,6 +100,11 @@ public sealed partial class TestPair : RobustIntegrationTest.TestPair
     {
         var opts = base.ServerOptions();
 
+        // WOLFGATE START: server-only test cvars
+        foreach (var (cvar, value) in PoolManager.ServerTestCvars)
+            opts.CVarOverrides[cvar] = value;
+        // WOLFGATE END
+
         opts.LoadTestAssembly = false;
         opts.ContentStart = true;
         opts.Options = new()

@@ -4,6 +4,9 @@
   name: rack
   description: A rack for storing things on.
   components:
+  - type: ShipRepairable # WOLFGATE(ShipRepair): repairable by crew and the Mono repair tool
+    repairTime: 1
+    repairCost: 1
   - type: MeleeSound
     soundGroups:
       Brute:

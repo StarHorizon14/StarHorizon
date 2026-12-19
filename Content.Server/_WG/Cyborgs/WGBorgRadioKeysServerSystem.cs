@@ -1,0 +1,139 @@
+using Content.Server.Radio.Components; // StarHorizon: where this fork keeps it
+using System.Linq;
+using Content.Server._CorvaxNext.Silicons.Borgs;
+using Content.Server.Radio; // StarHorizon: IntrinsicRadioKeySystem lives here, not in Einstein Engines
+using Content.Shared._CorvaxNext.Silicons.Borgs;
+using Content.Shared._CorvaxNext.Silicons.Borgs.Components;
+// using Content.Shared._WG.BorgSkins; // WG-PORT(BorgSkins)
+using Content.Shared._WG.Cyborgs;
+using Content.Shared.Radio;
+using Content.Shared.Radio.Components;
+using Robust.Shared.Prototypes;
+
+namespace Content.Server._WG.Cyborgs;
+
+/// <summary>
+/// Gives a cyborg its built-in channels plus its keys' channels, where the stock key path leaves only the keys'.
+/// </summary>
+public sealed class WGBorgRadioKeysServerSystem : EntitySystem
+{
+    public override void Initialize()
+    {
+        base.Initialize();
+        SubscribeLocalEvent<WGBorgRadioKeysComponent, ComponentInit>(OnInit);
+        SubscribeLocalEvent<WGBorgRadioKeysComponent, EncryptionChannelsChangedEvent>(OnKeysChanged,
+            after: new[] { typeof(IntrinsicRadioKeySystem) });
+        // SubscribeLocalEvent<WGBorgRadioKeysComponent, WGBorgSubtypeSelectedEvent>(OnTypeSelected); // WG-PORT(BorgSkins)
+        SubscribeLocalEvent<WGBorgRadioKeysComponent, ReturnMindIntoAiEvent>(OnAiReturned,
+            after: new[] { typeof(AiRemoteControlSystem) });
+    }
+
+    /// <summary>
+    /// Gives a cyborg an AI has just let go its own channels back, where the AI's would otherwise stay. Does nothing
+    /// unless an AI took control and has since gone, so a repeat can't apply stale channels.
+    /// </summary>
+    public void RestoreAfterAi(EntityUid uid)
+    {
+        if (!TryComp<WGBorgRadioKeysComponent>(uid, out var comp)
+            || !TryComp<AiRemoteControllerComponent>(uid, out var remote)
+            || remote.AiHolder != null
+            || remote.PreviouslyTransmitterChannels == null && remote.PreviouslyActiveRadioChannels == null)
+            return;
+
+        // Taking control saves them afresh, so they are spent once restored.
+        remote.PreviouslyTransmitterChannels = null;
+        remote.PreviouslyActiveRadioChannels = null;
+
+        if (TryComp<EncryptionKeyHolderComponent>(uid, out var keys))
+            Apply((uid, comp), keys);
+    }
+
+    // The back-to-AI action moves the mind out but restores no channels; only removing the controller does.
+    private void OnAiReturned(Entity<WGBorgRadioKeysComponent> ent, ref ReturnMindIntoAiEvent args)
+    {
+        RestoreAfterAi(ent);
+    }
+
+    // Init runs before any startup, so this reads the prototype's channels before the key holder's startup clears them.
+    private void OnInit(Entity<WGBorgRadioKeysComponent> ent, ref ComponentInit args)
+    {
+        if (TryComp<IntrinsicRadioTransmitterComponent>(ent, out var transmitter))
+            ent.Comp.BaseTransmit = new(transmitter.Channels);
+
+        if (TryComp<ActiveRadioComponent>(ent, out var receiver))
+            ent.Comp.BaseReceive = new(receiver.Channels);
+    }
+
+    private void OnKeysChanged(Entity<WGBorgRadioKeysComponent> ent, ref EncryptionChannelsChangedEvent args)
+    {
+        Apply(ent, args.Component);
+    }
+
+    // Picking a type has just set the type's channels, saved aside instead if an AI is driving the cyborg.
+    // WG-PORT(BorgSkins): raised by Wolfgate's borg subtypes; kept for when they are ported.
+    private void OnTypeSelected(Entity<WGBorgRadioKeysComponent> ent)
+    {
+        var ai = DrivingAi(ent);
+
+        if (TryComp<IntrinsicRadioTransmitterComponent>(ent, out var transmitter))
+            ent.Comp.BaseTransmit = ai?.PreviouslyTransmitterChannels is { } savedTransmit ? ToSet(savedTransmit) : new(transmitter.Channels);
+
+        if (TryComp<ActiveRadioComponent>(ent, out var receiver))
+            ent.Comp.BaseReceive = ai?.PreviouslyActiveRadioChannels is { } savedReceive ? ToSet(savedReceive) : new(receiver.Channels);
+
+        if (TryComp<EncryptionKeyHolderComponent>(ent, out var keys))
+            Apply(ent, keys);
+    }
+
+    private void Apply(Entity<WGBorgRadioKeysComponent> ent, EncryptionKeyHolderComponent keys)
+    {
+        var ai = DrivingAi(ent);
+
+        if (TryComp<IntrinsicRadioTransmitterComponent>(ent, out var transmitter))
+        {
+            var own = Merge(ent.Comp.BaseTransmit, keys.Channels);
+            transmitter.Channels = own;
+
+            // A driving AI keeps its own channels, and the cyborg's come back when it leaves.
+            if (ai != null)
+            {
+                ai.PreviouslyTransmitterChannels = own.ToArray();
+                if (TryComp<IntrinsicRadioTransmitterComponent>(ai.AiHolder, out var aiTransmitter))
+                    transmitter.Channels = new(aiTransmitter.Channels);
+            }
+        }
+
+        if (TryComp<ActiveRadioComponent>(ent, out var receiver))
+        {
+            var own = Merge(ent.Comp.BaseReceive, keys.Channels);
+            receiver.Channels = own;
+
+            if (ai != null)
+            {
+                ai.PreviouslyActiveRadioChannels = own.ToArray();
+                if (TryComp<ActiveRadioComponent>(ai.AiHolder, out var aiReceiver))
+                    receiver.Channels = new(aiReceiver.Channels);
+            }
+        }
+    }
+
+    private AiRemoteControllerComponent? DrivingAi(EntityUid uid)
+    {
+        return TryComp<AiRemoteControllerComponent>(uid, out var remote) && remote.AiHolder != null ? remote : null;
+    }
+
+    // StarHorizon: radio channels are plain strings in this fork's radio components.
+    private static HashSet<string> Merge(HashSet<string> builtIn, HashSet<string> keys)
+    {
+        var channels = new HashSet<string>(builtIn);
+        foreach (var key in keys)
+            channels.Add(key);
+
+        return channels;
+    }
+
+    private static HashSet<string> ToSet(string[] channels)
+    {
+        return channels.ToHashSet();
+    }
+}

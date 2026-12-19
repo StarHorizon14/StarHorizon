@@ -842,6 +842,7 @@
   - ContractorSaxophoneInstrument
   - ContractorSuperSynthesizerInstrument # Horizon
   - ContractorAcousticGuitarInstrument
+  - WGBoombox # WOLFGATE(Boombox): portable internet speaker.
   - ContractorPonderingOrb
   - ContractorPlushieRGBee
   - ContractorMysterySpaceBladeBox

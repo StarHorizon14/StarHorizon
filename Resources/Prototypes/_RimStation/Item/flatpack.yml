@@ -1,0 +1,12 @@
+﻿- type: entity
+  parent: BaseFlatpack
+  id: WorkbenchFlatpack
+  suffix: RimStation
+  name: Запакованый верстак
+  description: Запакованый верстак. Увы
+  components:
+  - type: Sprite
+    layers:
+    - state: fax-machine
+  - type: Flatpack
+    entity: Workbench

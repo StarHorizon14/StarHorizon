@@ -67,7 +67,6 @@ public sealed class ConsoleEntityPickerOverlay : Overlay
         if (_entManager.TryGetComponent(uid, out MapGridComponent? grid))
         {
             handle.SetTransform(_xform.GetWorldMatrix(xform));
-            handle.DrawRect(grid.LocalAABB, HighlightColor.WithAlpha(0.12f));
             handle.DrawRect(grid.LocalAABB, HighlightColor.WithAlpha(0.9f), false);
             handle.SetTransform(Matrix3x2.Identity);
             return;

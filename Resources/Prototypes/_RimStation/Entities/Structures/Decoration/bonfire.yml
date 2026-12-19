@@ -1,0 +1,110 @@
+- type: entity
+  id: BonfireEvent
+  parent: BaseStructure
+  name: костёр
+  suffix: RimStation
+  description: Что может быть лучше, чем поздний вечер под небом с гитарой и друзьями?
+  components:
+  - type: Sprite
+    noRot: true
+    sprite: Structures/Decoration/bonfire.rsi
+    layers:
+      - state: bonfire
+      - state: burning
+  - type: PointLight
+    radius: 5
+    energy: 3
+    color: "#FFC90C"
+  - type: Damageable
+    damageModifierSet: Wood
+  # - type: Injurable
+    damageContainer: StructuralInorganic
+  - type: Destructible
+    thresholds:
+      - trigger:
+          !type:DamageTrigger
+          damage: 50
+        behaviors:
+        - !type:DoActsBehavior
+          acts: [ "Destruction" ]
+  - type: AmbientSound
+    volume: -5
+    range: 5
+    sound:
+      path: /Audio/Ambience/Objects/fireplace.ogg
+  - type: AlwaysHot
+  - type: TimedDespawn
+    lifetime: 300
+  - type: SpawnOnDespawn
+    prototype: BonfireEventHalfOff
+  - type: Construction
+    graph: BonfireEvent
+    node: BonfireDone
+  - type: InteractionOutline
+
+- type: entity
+  id: BonfireEventHalfOff
+  parent: BaseStructure
+  name: затухающий костёр
+  description: Похоже, этот огонь начинает угасать.
+  suffix: RimStation
+  components:
+  - type: Sprite
+    sprite: Structures/Decoration/bonfire.rsi
+    state: bonfire_extinguished
+  - type: PointLight
+    radius: 3
+    energy: 2
+    color: "#FFC90C"
+  - type: Damageable
+    damageModifierSet: Wood
+  # - type: Injurable
+    damageContainer: StructuralInorganic
+  - type: Destructible
+    thresholds:
+      - trigger:
+          !type:DamageTrigger
+          damage: 50
+        behaviors:
+        - !type:DoActsBehavior
+          acts: [ "Destruction" ]
+  - type: TimedDespawn
+    lifetime: 120
+  - type: SpawnOnDespawn
+    prototype: BonfireEventOff
+  - type: Construction
+    graph: BonfireEvent
+    node: Reload
+  - type: AmbientSound
+    volume: -5
+    range: 5
+    sound:
+      path: /Audio/Ambience/Objects/fireplace.ogg
+  - type: InteractionOutline
+
+- type: entity
+  id: BonfireEventOff
+  parent: BaseStructure
+  name: потухший костёр
+  suffix: RimStation
+  description: Этот огонь затух, похоже он бесполезен.
+  components:
+  - type: Sprite
+    sprite: Structures/Decoration/bonfire.rsi
+    state: bonfire
+  - type: Damageable
+    damageModifierSet: Wood
+  # - type: Injurable
+    damageContainer: StructuralInorganic
+  - type: Destructible
+    thresholds:
+      - trigger:
+          !type:DamageTrigger
+          damage: 50
+        behaviors:
+        - !type:DoActsBehavior
+          acts: [ "Destruction" ]
+  - type: Construction
+    graph: BonfireEvent
+    node: ReloadTwo
+  - type: InteractionOutline

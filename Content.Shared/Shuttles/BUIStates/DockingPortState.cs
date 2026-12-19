@@ -37,4 +37,6 @@ public sealed class DockingPortState
     public DockType DockType;
     // End Frontier
 
+    public NetEntity? WgClampedBy; // WOLFGATE(Encounters): the raider grid whose docking clamps hold this port's joint.
+
 }

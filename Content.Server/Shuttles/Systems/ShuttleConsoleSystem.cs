@@ -189,6 +189,10 @@ public sealed partial class ShuttleConsoleSystem : SharedShuttleConsoleSystem
 
     private bool TryPilot(EntityUid user, EntityUid uid)
     {
+        // WOLFGATE(ShipCommand): a helm kept for officers refuses anyone else.
+        if (!WgOfficersAllowPilot(user, uid))
+            return false;
+
         if (!_tags.HasTag(user, CanPilotTag) ||
             !TryComp<ShuttleConsoleComponent>(uid, out var component) ||
             !this.IsPowered(uid, EntityManager) ||
@@ -267,7 +271,8 @@ public sealed partial class ShuttleConsoleSystem : SharedShuttleConsoleSystem
                 Color = comp.RadarColor,
                 HighlightedColor = comp.HighlightedRadarColor,
                 RadarColor = comp.RadarColor,
-                HighlightedRadarColor = comp.HighlightedRadarColor
+                HighlightedRadarColor = comp.HighlightedRadarColor,
+                WgClampedBy = WgClampedBy((uid, comp)), // WOLFGATE(Encounters): docking screens show clamped ports.
             };
 
             gridDocks.Add(state);
@@ -328,7 +333,12 @@ public sealed partial class ShuttleConsoleSystem : SharedShuttleConsoleSystem
                 fcControllables = list.ToArray();
             }
             // End Lua
-            _ui.SetUiState(consoleUid, ShuttleConsoleUiKey.Key, new ShuttleBoundUserInterfaceState(navState, mapState, dockState, consoleComp.Broken, fcConnected, fcControllables)); // Horizon + Lua
+            _ui.SetUiState(consoleUid, ShuttleConsoleUiKey.Key, new ShuttleBoundUserInterfaceState(navState, mapState, dockState, consoleComp.Broken, fcConnected, fcControllables)
+            {
+                TractorSources = GetTractorCaptureSources(shuttleGridUid), // WOLFGATE(TractorBeam)
+                Boarding = GetWgBoardingState(shuttleGridUid), // WOLFGATE(BoardingAction): hacks and disruption, for the helm banner.
+                CockpitAutopilotActive = GetWgCockpitAutopilotStatus(consoleUid), // WOLFGATE(Cockpit)
+            }); // Horizon + Lua
         }
     }
 
@@ -358,6 +368,8 @@ public sealed partial class ShuttleConsoleSystem : SharedShuttleConsoleSystem
     public override void Update(float frameTime)
     {
         base.Update(frameTime);
+        UpdateTractorCaptureWarnings(frameTime); // WOLFGATE(TractorBeam)
+        UpdateWgCockpitStatuses(frameTime); // WOLFGATE(Cockpit): keep autopilot lamps current while any helm page is open.
 
         var toRemove = new ValueList<(EntityUid, PilotComponent)>();
         var query = EntityQueryEnumerator<PilotComponent>();
@@ -408,6 +420,8 @@ public sealed partial class ShuttleConsoleSystem : SharedShuttleConsoleSystem
         ActionBlockerSystem.UpdateCanMove(entity);
         pilotComponent.Position = Comp<TransformComponent>(entity).Coordinates;
         Dirty(entity, pilotComponent);
+
+        EntityManager.System<Content.Server._WG.Shuttles.Systems.ShipStatusSystem>().ObserveHull(uid); // WOLFGATE(Shuttles): capture hull condition before piloting can damage it
     }
 
     public void RemovePilot(EntityUid pilotUid, PilotComponent pilotComponent)

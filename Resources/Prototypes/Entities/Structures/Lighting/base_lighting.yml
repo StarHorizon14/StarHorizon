@@ -10,6 +10,9 @@
   description: "An always powered light."
   suffix: Always powered
   components:
+  - type: ShipRepairable # WOLFGATE(ShipRepair): repairable by crew and the Mono repair tool
+    repairTime: 1
+    repairCost: 2
   - type: BloomLightMask # Bluedge
     lightMasks:
     - sprite: "_Bluedge/BloomLight/Masks/lightmask_lamp.png"
@@ -58,7 +61,7 @@
       fix1:
         shape:
           !type:PhysShapeAabb
-          bounds: "-0.4,0.5,0.4,0.35"
+          bounds: "-0.4,0.35,0.4,0.5"
         density: 190
         mask:
         - None
@@ -264,7 +267,10 @@
   suffix: Always Powered
   parent: AlwaysPoweredWallLight
   components:
-    # Bluedge start
+    - type: ShipRepairable # WOLFGATE(ShipRepair): repairable by crew and the Mono repair tool
+      repairTime: 0.5
+      repairCost: 1
+      # Bluedge start
     - type: BloomLightMask
       lightMasks:
       - sprite: "_Bluedge/BloomLight/Masks/lightmask_lamp.png"
@@ -292,7 +298,7 @@
         fix1:
           shape:
             !type:PhysShapeAabb
-            bounds: "-0.1,0.5,0.1,0.255"
+            bounds: "-0.1,0.255,0.1,0.5"
           density: 190
           mask:
           - None
@@ -464,7 +470,7 @@
     energy: 0.6
     offset: "0, 0.4"
     color: "#7CFC00"
-    mask: /Textures/Effects/LightMasks/double_cone.png
+    lightMask: ConeDouble
   - type: ApcPowerReceiver
   - type: ExtensionCableReceiver
   - type: Battery

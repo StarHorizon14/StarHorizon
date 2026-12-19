@@ -1,0 +1,15 @@
+# Given to whoever operates a vehicle that has VehicleOvercharge, and taken back when they stop.
+- type: entity
+  id: WGActionVehicleOvercharge
+  categories: [ WGVehicles ]
+  components:
+  - type: Action
+    autoPopulate: false
+    icon:
+      sprite: Interface/Actions/actions_mecha.rsi
+      state: mech_overload_off
+    checkCanInteract: false
+    raiseOnUser: true
+    itemIconStyle: NoItem
+  - type: InstantAction
+    event: !type:VehicleOverchargeActionEvent

@@ -67,6 +67,9 @@
   parent: BaseStructureWall
   id: BaseWall
   components:
+  - type: ShipRepairable # WOLFGATE(ShipRepair): repairable by crew and the Mono repair tool
+    repairTime: 2
+    repairCost: 3
   - type: Occluder # Breaks on diagonal walls
 
 - type: entity
@@ -504,6 +507,9 @@
   description: Skub knows this wall is too hard to destroy. # Frontier
   suffix: indestructible
   components:
+    - type: ShipRepairable # WOLFGATE(ShipRepair): repairable by crew and the Mono repair tool
+      repairTime: 5
+      repairCost: 8
     - type: Sprite
       sprite: Structures/Walls/plastitanium.rsi
       color: "#cdf3cd" # Frontier
@@ -612,6 +618,9 @@
   id: WallReinforced
   name: reinforced wall
   components:
+  - type: ShipRepairable # WOLFGATE(ShipRepair): repairable by crew and the Mono repair tool
+    repairTime: 3
+    repairCost: 6
   - type: DeltaPressure # Horizon
     minPressure: 60000
     minPressureDelta: 40000
@@ -738,6 +747,9 @@
   id: WallReinforcedDiagonal
   name: reinforced wall
   components:
+  - type: ShipRepairable # WOLFGATE(ShipRepair): repairable by crew and the Mono repair tool
+    repairTime: 2
+    repairCost: 3
   - type: Sprite
     drawdepth: Walls
     sprite: _NF/Structures/Walls/reinforced_diagonal.rsi # Frontier: _NF folder
@@ -969,6 +981,9 @@
   id: WallShuttle
   name: shuttle wall
   components:
+  - type: ShipRepairable # WOLFGATE(ShipRepair): repairable by crew and the Mono repair tool
+    repairTime: 3
+    repairCost: 6
   - type: Damageable
     damageContainer: StructuralInorganic
     damageModifierSet: StructuralMetallicStrong
@@ -1087,6 +1102,9 @@
   id: WallSolidDiagonal
   name: solid wall
   components:
+  - type: ShipRepairable # WOLFGATE(ShipRepair): repairable by crew and the Mono repair tool
+    repairTime: 2
+    repairCost: 2
   - type: Sprite
     drawdepth: Walls
     sprite: _NF/Structures/Walls/solid_diagonal.rsi # Frontier: use _NF variant
