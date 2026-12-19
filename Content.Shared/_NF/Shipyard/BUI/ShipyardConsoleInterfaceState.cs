@@ -23,6 +23,7 @@ public sealed class ShipyardConsoleInterfaceState : BoundUserInterfaceState
     public readonly bool HasCashSlot;
     public readonly int CashSlotBalance;
     public readonly bool IsCashPresent;
+    public float PriceMultiplier = 1f; // WOLFGATE(ShipCommand): what a commanded ship's price rules make of a list price
 
     public ShipyardConsoleInterfaceState(
         int balance,

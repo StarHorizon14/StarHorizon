@@ -44,6 +44,7 @@
         Blunt: 5
     soundHit:
       collection: MetalThud
+  - type: Climbable # Horizon: closets can be climbed onto
   - type: InteractionOutline
   - type: Physics
   - type: Fixtures
@@ -236,6 +237,10 @@
   name: suit storage unit
   description: A fancy hi-tech storage unit made for storing space suits.
   components:
+  - type: ShipRepairable # WOLFGATE(ShipRepair): repairable by crew and the Mono repair tool
+    repairTo: SuitStorageBase
+    repairTime: 2
+    repairCost: 3
   - type: AccessReader
   - type: Lock
   - type: Anchorable

@@ -1,0 +1,11 @@
+# WG-PORT(Companies): Wolfgate/Mono companies are not in StarHorizon; ships take the owner's Horizon character faction instead.
+# The whole file is commented out; remove the leading "# " to restore it.
+# # The company the encounter pirates fly under. Nobody can pick it at character setup; it is the flag on their ships and
+# # cards, so patrols know them for what they are and crews treat them as nobody's friends.
+# - type: company
+#   id: WGAshfallReavers
+#   name: Ashfall Reavers
+#   description: wg-company-ashfall-reavers-description
+#   color: "#c2461f"
+#   image: /Textures/_NF/Interface/Pirate/piratelogo.png
+#   disabled: true

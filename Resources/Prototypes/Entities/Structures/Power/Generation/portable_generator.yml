@@ -137,6 +137,9 @@
   # Horizon
   suffix: Plasma, 20 kW #Fronter 20>15
   components:
+    - type: ShipRepairable # WOLFGATE(ShipRepair): repairable by crew and the Mono repair tool
+      repairTime: 10
+      repairCost: 35
     - type: Sprite
       layers:
         - state: portgen0
@@ -225,6 +228,9 @@
   id: PortableGeneratorSuperPacman
   suffix: Uranium, 30 kW
   components:
+    - type: ShipRepairable # WOLFGATE(ShipRepair): repairable by crew and the Mono repair tool
+      repairTime: 15
+      repairCost: 50
     - type: Sprite
       layers:
         - state: portgen1
@@ -308,6 +314,10 @@
   id: PortableGeneratorJrPacman
   suffix: Welding Fuel, 6 kW # Frontier: 5 kW<6 kW
   components:
+    - type: ShipRepairable # WOLFGATE(ShipRepair): repairable by crew and the Mono repair tool
+      repairTime: 5
+      repairCost: 20
+      # Mono start
     - type: AmbientSound
       range: 4
       volume: -8

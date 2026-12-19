@@ -30,7 +30,6 @@ public abstract class SharedCytologyGrowingVatSystem : EntitySystem
     [Dependency] private readonly MetaDataSystem _metaDataSystem = default!;
     [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
     [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly IMapManager _mapManager = default!;
     [Dependency] protected readonly SharedAppearanceSystem Appearance = default!;
 
     public override void Initialize()
@@ -166,7 +165,7 @@ public abstract class SharedCytologyGrowingVatSystem : EntitySystem
             if (cell.GrowProgress >= 1f && proto.SpawnMobByPrototype != null)
             {
 
-                PredictedSpawnAtPosition(growingVat.Comp.SmokePrototype, Transform(petriDish).Coordinates.SnapToGrid(EntityManager, _mapManager));
+                PredictedSpawnAtPosition(growingVat.Comp.SmokePrototype, Transform(petriDish).Coordinates.SnapToGrid(EntityManager));
 
                 foreach (var mob in proto.SpawnMobByPrototype)
                 {

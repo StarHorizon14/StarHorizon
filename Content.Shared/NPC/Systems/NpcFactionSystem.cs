@@ -307,12 +307,13 @@ public sealed partial class NpcFactionSystem : EntitySystem
 
     private void RefreshFactions()
     {
-        _factions = _proto.EnumeratePrototypes<NpcFactionPrototype>().ToFrozenDictionary(
+        var factionPrototypes = _proto.EnumeratePrototypes<NpcFactionPrototype>().ToList(); // WOLFGATE(NpcCrew)
+        _factions = factionPrototypes.ToFrozenDictionary(
             faction => faction.ID,
             faction =>  new FactionData
             {
                 Friendly = faction.Friendly.ToHashSet(),
-                Hostile = faction.Hostile.ToHashSet()
+                Hostile = WgHostileFactions(faction, factionPrototypes) // WOLFGATE(NpcCrew): Mono's default hostility
             });
 
         var query = AllEntityQuery<NpcFactionMemberComponent>();
@@ -323,4 +324,29 @@ public sealed partial class NpcFactionSystem : EntitySystem
             RefreshFactions((uid, comp));
         }
     }
+
+    // WOLFGATE(NpcCrew) START: Mono's default hostility
+    /// <summary>
+    /// A faction's hostile list, or with <see cref="NpcFactionPrototype.DefaultHostile"/> every faction that is
+    /// not friendly, neutral, itself or opted out.
+    /// </summary>
+    private static HashSet<ProtoId<NpcFactionPrototype>> WgHostileFactions(NpcFactionPrototype faction,
+        List<NpcFactionPrototype> all)
+    {
+        var hostile = faction.Hostile.ToHashSet();
+        if (!faction.DefaultHostile)
+            return hostile;
+
+        foreach (var other in all)
+        {
+            if (other.ID == faction.ID || !other.DefaultHostileIncluded
+                || faction.Neutral.Contains(other.ID) || faction.Friendly.Contains(other.ID))
+                continue;
+
+            hostile.Add(other.ID);
+        }
+
+        return hostile;
+    }
+    // WOLFGATE END
 }

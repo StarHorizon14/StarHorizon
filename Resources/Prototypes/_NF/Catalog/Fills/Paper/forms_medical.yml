@@ -5,15 +5,11 @@
 # Filled Folder
 - type: entity
   id: BoxFolderMedicalDoctor
-  parent: BoxFolderBase
+  parent: BoxFolderMedicalDoctorEmpty
   name: medical doctor folder
   description: A folder filled with medical paperwork templates.
   suffix: Forms
   components:
-  - type: Sprite
-    layers:
-    - state: folder-white
-    - state: folder-base
   - type: StorageFill
     contents:
     - id: PaperWrittenMedicalFormPatientInfo
@@ -295,7 +291,7 @@
   - type: PaperVisuals
     backgroundImagePath: "/Textures/Interface/Paper/paper_background_perforated.svg.96dpi.png"
     headerImagePath: "/Textures/_NF/Interface/Paper/paper_heading_medtek_report.svg.96dpi.png"
-    headerMargin: 0.0, 0.0, 0.0, 6.0
+    headerMargin: 0.0, 6.0, 0.0, 0.0
     backgroundImageTile: true
     backgroundPatchMargin: 0.0, 6.0, 0.0, 6.0
     contentMargin: 12.0, 0.0, 12.0, 0.0

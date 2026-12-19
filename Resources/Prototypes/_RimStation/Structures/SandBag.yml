@@ -1,0 +1,54 @@
+﻿- type: entity
+  id: SandBag
+  name: мешки с песком
+  description: Самые обычные мешки с песком.... Вы кажется где то их видели....
+  suffix: RimStation
+  parent: BaseStructureDynamic
+  components:
+  - type: StaticPrice
+    price: 500
+  - type: Anchorable
+  - type: InteractionOutline
+  - type: Damageable
+    damageModifierSet: Metallic
+  # - type: Injurable
+    damageContainer: StructuralInorganic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 150
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+    - trigger:
+        !type:DamageTrigger
+        damage: 500
+      behaviors:
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          MaterialCloth1:
+            min: 1
+            max: 5
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+  - type: Climbable
+    delay: 10.0
+  - type: Sprite
+    noRot: true
+    scale: 0.25, 0.25
+    sprite: /Textures/_RimStation/Structures/sandbag.rsi
+    layers:
+    - state: sandbag
+  - type: Appearance
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.3
+        density: 20
+        mask:
+        - MachineMask
+        layer:
+        - MachineLayer

@@ -5,6 +5,10 @@
   description: A virtual map of the surrounding station.
   suffix: Wall broken
   components:
+    - type: ShipRepairable # WOLFGATE(ShipRepair): repairable by crew and the Mono repair tool
+      repairTo: StationMap
+      repairTime: 3
+      repairCost: 6
     - type: Sprite
       sprite: Structures/Machines/station_map.rsi
       drawdepth: WallMountedItems
@@ -29,6 +33,9 @@
   description: A virtual map of the surrounding station.
   suffix: Wall
   components:
+    - type: ShipRepairable # WOLFGATE(ShipRepair): repairable by crew and the Mono repair tool
+      repairTime: 3
+      repairCost: 6
     - type: WallMount
       arc: 360
     - type: Appearance

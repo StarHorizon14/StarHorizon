@@ -937,28 +937,6 @@
 
 - type: entity
   parent: PosterBase
-  id: ShuttleMapTyne
-  name: "BB Tyne"
-  description: "Detailed map of a Tyne shuttle."
-  categories: [ HideSpawnMenu ]
-  components:
-  - type: Sprite
-    sprite: _NF/Guidebook/shuttle_maps/128x96.rsi
-    state: tyne
-
-- type: entity
-  parent: PosterBase
-  id: ShuttleMapVagabond
-  name: "NT Vagabond"
-  description: "Detailed map of a Vagabond shuttle."
-  categories: [ HideSpawnMenu ]
-  components:
-  - type: Sprite
-    sprite: _NF/Guidebook/shuttle_maps/128x96.rsi
-    state: vagabond
-
-- type: entity
-  parent: PosterBase
   id: ShuttleMapVoltage
   name: "CS Voltage"
   description: "Detailed map of a Voltage shuttle."
@@ -967,3 +945,14 @@
   - type: Sprite
     sprite: _NF/Guidebook/shuttle_maps/128x96.rsi
     state: voltage
+
+- type: entity
+  parent: PosterBase
+  id: ShuttleMapSwordfish
+  name: "CS Swordfish"
+  description: "Detailed map of a CS Swordfish shuttle."
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _NF/Guidebook/shuttle_maps/128x96.rsi
+    state: swordfish

@@ -102,6 +102,9 @@ public sealed partial class NFCargoSystem
         if (args.Amount <= 0)
             return;
 
+        if (WgShipRefuses(ent, player)) // WOLFGATE(ShipCommand): a commanded ship's order consoles turn the barred away
+            return; // WOLFGATE(ShipCommand)
+
         if (!_accessReader.IsAllowed(player, ent))
         {
             ConsolePopup(args.Actor, Loc.GetString("cargo-console-order-not-allowed"));

@@ -1,0 +1,35 @@
+﻿- type: constructionGraph
+  id: StoneOreProcessor
+  start: start
+  graph:
+    - node: start
+      edges:
+        - to: StoneOreProcessorDone
+          completed:
+            - !type:SnapToGrid
+              southRotation: true
+          steps:
+            - material: SteelOre
+              amount: 30
+              doAfter: 15
+
+    - node: StoneOreProcessorDone
+      entity: StoneOreProcessor
+
+- type: construction
+  name: rim-construction-stoneoreprocessor-name
+  id: StoneOreProcessor
+  graph: StoneOreProcessor
+  startNode: start
+  targetNode: StoneOreProcessorDone
+  category: construction-category-utilities
+  description: rim-construction-stoneoreprocessor-desc
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canRotate: false
+  canBuildInImpassable: false
+  conditions:
+    - !type:TileNotBlocked
+
+
+

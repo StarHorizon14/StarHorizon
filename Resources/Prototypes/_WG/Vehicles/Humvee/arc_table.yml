@@ -1,0 +1,6 @@
+# WOLFGATE(Vehicles): the ARC humvee interior map places TableReinforcedBlack, which this fork does not have.
+# Without it the interior failed to load, so the ARC humvee could not be entered or looked into.
+- type: entity
+  parent: TableReinforced
+  id: TableReinforcedBlack
+  suffix: Vehicle

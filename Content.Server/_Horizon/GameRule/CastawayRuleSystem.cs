@@ -77,7 +77,7 @@ public sealed class CastawayRuleSystem : GameRuleSystem<CastawayRuleComponent>
     [Dependency] private readonly IdCardSystem _idCard = default!;
     [Dependency] private readonly SharedJitteringSystem _jitter = default!;
     [Dependency] private readonly InventorySystem _inventory = default!;
-    [Dependency] private readonly IMapManager _mapManager = default!;
+    [Dependency] private readonly SharedMapSystem _mapManager = default!;
     [Dependency] private readonly MapLoaderSystem _mapLoader = default!;
     [Dependency] private readonly IRobustRandom _random = default!;
     [Dependency] private readonly RandomSystem _randomSys = default!;

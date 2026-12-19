@@ -156,9 +156,9 @@ namespace Content.Client.Shuttles.UI
                 return;
 
             spin.Margin = new Thickness(6, 0, 0, 0);
-            spin.MaxHeight = 16;
+            spin.MaxHeight = 22; // StarHorizon: 16 cut the digits in the console's text field
             spin.LineEditControl.MinSize = new Vector2(36, 0);
-            control.MaxHeight = 16;
+            control.MaxHeight = 22;
         }
 
         private static void ApplyNavColumnFont(Control root)

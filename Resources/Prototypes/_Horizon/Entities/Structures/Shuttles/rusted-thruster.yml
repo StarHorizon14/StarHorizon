@@ -4,6 +4,10 @@
   name: rusted thruster
   description: An unrepairable thruster, broken down from wear and tear. Only useful for scrapping.
   components:
+  - type: ShipRepairable # WOLFGATE(ShipRepair): repairable by crew and the Mono repair tool
+    repairTo: Thruster
+    repairTime: 6
+    repairCost: 6
   - type: Fixtures
     fixtures:
       fix1:

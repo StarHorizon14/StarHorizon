@@ -11,7 +11,7 @@ import time
 from pathlib import Path
 from typing import List
 
-SOLUTION_PATH = Path("..") / "SpaceStation14.sln"
+SOLUTION_PATH = Path("..") / "SpaceStation14.slnx"
 # If this doesn't match the saved version we overwrite them all.
 CURRENT_HOOKS_VERSION = "3"
 QUIET = len(sys.argv) == 2 and sys.argv[1] == "--quiet"
@@ -54,6 +54,10 @@ def update_submodules():
 
     # If the status doesn't match, force VS to reload the solution.
     # status = run_command(["git", "submodule", "status"], capture=True)
+    # Horizon: an engine update can move a nested submodule to a new URL (e.g. NetSerializer in 284.0.8).
+    # Check out the engine first, then copy the URLs from its .gitmodules into existing clones, then recurse.
+    run_command(["git", "submodule", "update", "--init"])
+    run_command(["git", "submodule", "sync", "--recursive"])
     run_command(["git", "submodule", "update", "--init", "--recursive"])
     # status2 = run_command(["git", "submodule", "status"], capture=True)
 

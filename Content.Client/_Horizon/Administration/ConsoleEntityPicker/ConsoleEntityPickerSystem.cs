@@ -22,7 +22,7 @@ namespace Content.Client._Horizon.Administration.ConsoleEntityPicker;
 public sealed partial class ConsoleEntityPickerSystem : EntitySystem
 {
     [Dependency] private readonly IInputManager _input = default!;
-    [Dependency] private readonly IMapManager _mapManager = default!;
+    [Dependency] private readonly SharedMapSystem _mapManager = default!;
     [Dependency] private readonly IOverlayManager _overlay = default!;
     [Dependency] private readonly IPrototypeManager _proto = default!;
     [Dependency] private readonly IStateManager _state = default!;
@@ -179,7 +179,7 @@ public sealed partial class ConsoleEntityPickerSystem : EntitySystem
 
     private void SetOutline(EntityUid? uid, int renderScale)
     {
-        // Грид обводится рамкой в оверлее.
+        // Грид обводится контуром в оверлее.
         if (uid != null && HasComp<Robust.Shared.Map.Components.MapGridComponent>(uid))
             uid = null;
 

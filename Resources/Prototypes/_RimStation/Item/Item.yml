@@ -1,0 +1,184 @@
+﻿# предметы которые нельзя снимать
+
+- type: entity
+  parent: UnholyHalberd
+  id: UnholyHalberdUnremoveable
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Unremoveable
+
+- type: entity
+  parent: EldritchBlade
+  id: EldritchBladeUnremoveable
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Unremoveable
+
+- type: entity
+  parent: ClothingOuterArmorPodWars
+  id: ClothingOuterArmorPodWarsUnremoveable
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Unremoveable
+
+- type: entity
+  parent: RitualDagger
+  id: RitualDaggerUnremoveable
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Unremoveable
+
+- type: entity
+  parent: ClothingOuterArmorCult
+  id: ClothingOuterArmorCultUnremoveable
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Unremoveable
+
+- type: entity
+  parent: ClothingOuterSuitSpaceNinja
+  id: ClothingOuterSuitSpaceNinjaUnremoveable
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Unremoveable
+
+- type: entity
+  parent: ClothingOuterArmorReflective
+  id: ClothingOuterArmorReflectiveUnremoveable
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Unremoveable
+
+- type: entity
+  parent: ClothingOuterArmorHeavy
+  id: ClothingOuterArmorHeavyUnremoveable
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Unremoveable
+
+- type: entity
+  parent: ClothingOuterVestWeb
+  id: ClothingOuterVestWebUnremoveable
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Unremoveable
+
+#Временные предметы
+
+- type: entity
+  parent: WeaponCrusherDagger
+  name: кинжал-крушитель
+  id: WeaponCrusherDaggerTime
+  categories: [ HideSpawnMenu ]
+  description: Уменьшенная версия протокинетического крушителя. Использует кинетическую энергию для высокочастотной вибрации лезвия. Кажется его заряд на исходе и скоро он превратится в бесполезную железяку
+  components:
+  - type: TimedDespawn
+    lifetime: 749
+  - type: SpawnOnDespawn
+    prototype: WeaponCrusherDaggerRimWorld
+
+#дебафнутый крашер
+
+- type: entity
+  parent: WeaponCrusherDagger
+  id: WeaponCrusherDaggerRimWorld
+  name: разряженный кинжал-крушитель
+  categories: [ HideSpawnMenu ]
+  description: Уменьшенная версия протокинетического крушителя. Без заряда
+  components:
+  - type: Sprite
+    sprite: Objects/Weapons/Melee/crusher_dagger.rsi
+    state: icon
+  - type: MeleeWeapon
+    autoAttack: true
+    wideAnimationRotation: -135
+    attackRate: 1
+    damage:
+      types:
+        Slash: 5
+  - type: Tag
+    tags:
+    - Knife
+
+- type: entity
+  parent: ThrowingKnife
+  name: метательный нож
+  id: ThrowingKnifeTime
+  categories: [ HideSpawnMenu ]
+  description: Этот кроваво-красный нож очень аэродинамичен и удобен для метания, но удачи вам, если вы попытаетесь сразиться с кем-то врукопашную. Кажется он ОЧЕНЬ не прочный и может сломатся в любой момент
+  components:
+  - type: Damageable
+  # - type: Injurable
+    damageContainer: Inorganic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 30
+      behaviors:
+        - !type:DoActsBehavior
+          acts: [ "Destruction" ]
+    - trigger:
+        !type:DamageTrigger
+        damage: 20
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+          params:
+            volume: -8
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+  - type: DamageOnLand
+    damage:
+      types:
+        Blunt: 5
+
+- type: entity
+  parent: ThrowingStar #хочу сделать что бы ломались при броске
+  id: ThrowingStarTime
+  name: сюрикэн
+  categories: [ HideSpawnMenu ]
+  description: Древнее оружие, используемое и по сей день, благодаря лёгкости проникновения в части тела жертвы. Кажется он очень хлипкий и может сломатся в любой момент
+  components:
+  - type: Damageable
+  # - type: Injurable
+    damageContainer: Inorganic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 30
+      behaviors:
+        - !type:DoActsBehavior
+          acts: [ "Destruction" ]
+    - trigger:
+        !type:DamageTrigger
+        damage: 20
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+          params:
+            volume: -8
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+  - type: DamageOnLand
+    damage:
+      types:
+        Blunt: 5
+
+
+- type: entity
+  parent: WeaponPistolEchis
+  id: WeaponPistolEchisTime
+  categories: [ HideSpawnMenu ]
+  name: гадюка
+  description: Професиональная гадюка. На ходу создаёт патроны калибра .35 из встроенного самозарядного фабрикатора боеприпасов. Кажется что заканчиваются матерьялы для создания патронов.
+  components:
+  - type: ProjectileBatteryAmmoProvider
+    proto: BulletPistol
+  - type: TimedDespawn
+    lifetime: 599
+  - type: SpawnOnDespawn
+    prototype: WeaponPistolViper

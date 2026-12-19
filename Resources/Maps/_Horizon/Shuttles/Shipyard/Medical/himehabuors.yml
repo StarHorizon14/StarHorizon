@@ -675,7 +675,6 @@ entities:
     - type: DeviceNetwork
       deviceLists:
       - 70
-      - invalid
   - uid: 728
     components:
     - type: Transform
@@ -2228,8 +2227,6 @@ entities:
       pos: 0.5,-14.5
       parent: 1
     - type: DeviceNetwork
-      configurators:
-      - invalid
       deviceLists:
       - 70
   - uid: 261
@@ -2265,8 +2262,6 @@ entities:
       pos: -1.5,-13.5
       parent: 1
     - type: DeviceNetwork
-      configurators:
-      - invalid
       deviceLists:
       - 70
       - 555

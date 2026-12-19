@@ -1,0 +1,76 @@
+﻿- type: constructionGraph
+  id: BonfireEvent
+  start: start
+  graph:
+    - node: start
+      edges:
+        - to: BonfireDone
+          completed:
+            - !type:SnapToGrid
+              southRotation: true
+          steps:
+            - material: WoodPlank
+              amount: 15
+              doAfter: 15
+
+    - node: Reload
+      entity: BonfireEventHalfOff
+      edges:
+        - to: BonfireDone
+          completed:
+            - !type:SnapToGrid
+              southRotation: true
+          steps:
+            - material: WoodPlank
+              amount: 5
+              doAfter: 3
+
+        - to: BonfireDone
+          completed:
+            - !type:SnapToGrid
+              southRotation: true
+          steps:
+            - material: Coal
+              amount: 3
+              doAfter: 1
+
+    - node: ReloadTwo
+      edges:
+        - to: Reload
+          completed:
+            - !type:SnapToGrid
+              southRotation: true
+          steps:
+            - material: WoodPlank
+              amount: 10
+              doAfter: 5
+
+        - to: Reload
+          completed:
+            - !type:SnapToGrid
+              southRotation: true
+          steps:
+            - material: Coal
+              amount: 5
+              doAfter: 1
+
+    - node: BonfireDone
+      entity: BonfireEvent
+
+- type: construction
+  name: rim-construction-bonfireevent-name
+  id: BonfireEvent
+  graph: BonfireEvent
+  startNode: start
+  targetNode: BonfireDone
+  category: construction-category-utilities
+  description: rim-construction-bonfireevent-desc
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canRotate: false
+  canBuildInImpassable: false
+  conditions:
+    - !type:TileNotBlocked
+
+
+

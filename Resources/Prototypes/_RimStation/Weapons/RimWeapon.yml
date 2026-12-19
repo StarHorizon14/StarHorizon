@@ -1,0 +1,321 @@
+#Оружие
+
+- type: entity
+  name: миниган
+  id: WeaponMinigunRimWorld
+  suffix: RimStation
+  parent: WeaponMinigun
+  description: Многоствольный пулемёт. Неудобен в обращении, но обладает исключительно высокой скорострельностью. В то время, как большинство видов самозарядного огнестрельного оружия использует энергию пороховых газов, миниган оснащён специальным электромотором, вращающим блок стволов и осуществляющим заряжание.
+  components:
+  - type: Sprite
+    scale: 0.29, 0.29
+    sprite: _RimStation/Weapons/Guns/riminigun.rsi
+  - type: MultiHandedItem
+  - type: Gun
+    fireRate: 15
+    minAngle: 6
+    maxAngle: 24
+    selectedMode: FullAuto
+    availableModes:
+    - FullAuto
+    soundGunshot:
+      path: /Audio/Weapons/Guns/Gunshots/minigun.ogg
+  - type: Item
+    sprite: Objects/Weapons/Guns/HMGs/minigun.rsi
+  - type: BallisticAmmoProvider
+    proto: CartridgeMinigunRimWorld
+    capacity: 500
+
+- type: entity
+  name: Старая винтовка
+  parent: [BaseWeaponSniper, BaseGunWieldable]
+  suffix: RimStation
+  id: WeaponSniperRimWorld
+  description: Винтовка со скользящим затвором. Обладает хорошей дальностью и убойной силой, но низким темпом стрельбы. Знающие охотники отдают предпочтение именно винтовке, поскольку попадания из неё меньше других видов оружия провоцируют животных на ответное нападение.
+  components:
+  - type: Sprite
+    scale: 0.27, 0.27
+    sprite: _RimStation/Weapons/Guns/rimbolt.rsi
+  - type: Item
+    sprite: Objects/Weapons/Guns/Snipers/bolt_gun_wood.rsi
+  - type: BallisticAmmoProvider
+    capacity: 10
+    proto: CartridgeLightRifleRimWorld
+    whitelist:
+      tags:
+      - CartridgeLightRifleRimWorld
+
+- type: entity
+  name: пистолет
+  parent: BaseWeaponPistol
+  suffix: RimStation
+  id: WeaponPistolRimWorld
+  description: Самозарядный магазинный пистолет. Малые убойная сила и дальность компенсируются высоким темпом стрельбы.
+  components:
+  - type: Sprite
+    scale: 0.27, 0.27
+    sprite: _RimStation/Weapons/Guns/rimpistol.rsi
+    layers:
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+  - type: Clothing
+    sprite: Objects/Weapons/Guns/Pistols/mk58.rsi
+  - type: Item
+    sprite: Objects/Weapons/Guns/Pistols/mk58.rsi
+  - type: Gun
+    fireRate: 5
+    availableModes:
+    - SemiAuto
+    soundGunshot:
+      path: /Audio/Weapons/Guns/Gunshots/mk58.ogg
+
+- type: entity
+  name: револьвер
+  parent: BaseWeaponRevolver
+  suffix: RimStation
+  id: WeaponRevolverRimWorld
+  description: Самовзводный револьвер. Хорошая скорострельность, небольшая убойная сила и средняя прицельная дальность.
+  components:
+  - type: Sprite
+    scale: 0.27, 0.27
+    sprite: _RimStation/Weapons/Guns/rimrevolver.rsi
+  - type: Clothing
+    sprite: Objects/Weapons/Guns/Revolvers/inspector.rsi
+  - type: Item
+    sprite: Objects/Weapons/Guns/Revolvers/inspector.rsi
+  - type: RevolverAmmoProvider
+    capacity: 6
+    chambers: [ True, True, True, True, True, True ]
+    ammoSlots: [ null, null, null, null, null, null ]
+
+- type: entity
+  name: дробовик
+  parent: [BaseWeaponShotgun, BaseGunWieldable]
+  id: WeaponShotgunRimWorld
+  description: Помповый дробовик. Смертоносен на малых дистанциях.
+  components:
+  - type: Sprite
+    scale: 0.27, 0.27
+    sprite: _RimStation/Weapons/Guns/rimshotgun.rsi
+  - type: Clothing
+    sprite: Objects/Weapons/Guns/Shotguns/db_shotgun.rsi
+  - type: Item
+    size: Normal
+    shape:
+    - 0,0,4,0
+    sprite: Objects/Weapons/Guns/Shotguns/db_shotgun_inhands_64x.rsi
+  - type: GunRequiresWield
+  - type: Gun
+    fireRate: 2
+  - type: BallisticAmmoProvider
+    capacity: 2
+
+- type: entity
+  name: автомат
+  parent: BaseWeaponRifle
+  suffix: RimStation
+  id: WeaponRifleRimWorld
+  description: Стрелковое оружие общего назначения для действий в полевых и городских условиях. Стреляет очередями по три патрона, имеет неплохой урон, хорошую дальность и точность стрельбы.
+  components:
+  - type: Sprite
+    scale: 0.27, 0.27
+    sprite: _RimStation/Weapons/Guns/rimassaultrifle.rsi
+    layers:
+      - state: base
+        map: ["enum.GunVisualLayers.Base"]
+  - type: Clothing
+    sprite: Objects/Weapons/Guns/Rifles/carbine.rsi
+  - type: Item
+    sprite: Objects/Weapons/Guns/Rifles/carbine.rsi
+  - type: Gun
+    fireRate: 5
+    selectedMode: Burst
+    availableModes:
+    - SemiAuto
+    - Burst
+    soundGunshot:
+      path: /Audio/Weapons/Guns/Gunshots/batrifle.ogg
+  - type: ItemSlots
+    slots:
+      gun_magazine:
+        name: Magazine
+        startingItem: MagazineRifle
+        insertSound: /Audio/Weapons/Guns/MagIn/batrifle_magin.ogg
+        ejectSound: /Audio/Weapons/Guns/MagOut/batrifle_magout.ogg
+        priority: 2
+        whitelist:
+          tags:
+            - MagazineRifle
+        whitelistFailPopup: gun-magazine-whitelist-fail
+      gun_chamber:
+        name: Chamber
+        startingItem: CartridgeRifle
+        priority: 1
+        whitelist:
+          tags:
+            - CartridgeRifle
+  - type: ContainerContainer
+    containers:
+      gun_magazine: !type:ContainerSlot
+      gun_chamber: !type:ContainerSlot
+  - type: Appearance
+
+- type: entity
+  name: пистолет-пулемёт
+  parent: BaseWeaponSubMachineGun
+  suffix: RimStation
+  id: WeaponHeavySMGRimWorld
+  description: Компактное автоматическое оружие. Обладает небольшой дальностью стрельбы, но хорошей пробивной способностью и удобством в обращении
+  components:
+    - type: Sprite
+      scale: 0.27, 0.27
+      sprite: _RimStation/Weapons/Guns/rimheavysmg.rsi
+      layers:
+        - state: base
+          map: ["enum.GunVisualLayers.Base"]
+    - type: Clothing
+      sprite: Objects/Weapons/Guns/SMGs/drozd.rsi
+    - type: Item
+      sprite: Objects/Weapons/Guns/SMGs/drozd.rsi
+    - type: Wieldable
+      unwieldOnUse: false
+    - type: GunWieldBonus
+      minAngle: -19
+      maxAngle: -16
+    - type: Gun
+      minAngle: 21
+      maxAngle: 32
+      fireRate: 6
+      selectedMode: FullAuto
+      soundGunshot:
+        path: /Audio/Weapons/Guns/Gunshots/atreides.ogg
+      availableModes:
+        - FullAuto
+    - type: ItemSlots
+      slots:
+        gun_magazine:
+          name: Magazine
+          startingItem: MagazinePistolSubMachineGun
+          insertSound: /Audio/Weapons/Guns/MagIn/smg_magin.ogg
+          ejectSound: /Audio/Weapons/Guns/MagOut/smg_magout.ogg
+          priority: 2
+          whitelist:
+            tags:
+              - MagazinePistolSubMachineGun
+          whitelistFailPopup: gun-magazine-whitelist-fail
+        gun_chamber:
+          name: Chamber
+          startingItem: CartridgePistol
+          priority: 1
+          whitelist:
+            tags:
+              - CartridgePistol
+    - type: Appearance
+
+- type: entity
+  name: автоматический дробовик
+  parent: [BaseWeaponShotgun, BaseGunWieldable]
+  id: WeaponShotgunSpeedRimWorld
+  suffix: RimStation
+  description: Автоматический дробовик с магазинной подачей патронов. Обладает низкой дальностью и точностью стрельбы, но, тем не менее, является крайне опасным оружием.
+  components:
+  - type: Sprite
+    sprite: _RimStation/Weapons/Guns/rimchainshotgun.rsi
+    scale: 0.27, 0.27
+  - type: Clothing
+    sprite: Objects/Weapons/Guns/Shotguns/enforcer.rsi
+  - type: Item
+    sprite: Objects/Weapons/Guns/Shotguns/enforcer_inhands_64x.rsi
+  - type: BallisticAmmoProvider
+  - type: GunRequiresWield
+  - type: Gun
+    soundGunshot:
+      path: /Audio/Weapons/Guns/Gunshots/shotgun.ogg
+
+- type: entity
+  name: ЭМИ-винтовка
+  parent: BaseWeaponBattery
+  id: WeaponEMPRifleRimWorld
+  suffix: RimStation, нехватка спрайтов
+  description: ЭМИ-винтовка. При попадании ЭМИ-снаряд испускает мощный электромагнитный импульс, который останавливает механические цели, механоидов, турели, миномёты, — а также сбивает щиты в радиусе действия.
+  components:
+  - type: Sprite
+    sprite: _RimStation/Weapons/Guns/rimemplauncher.rsi
+    scale: 0.28, 0.28
+    layers:
+      - state: icon
+  - type: Gun
+    fireRate: 0.5
+    selectedMode: SemiAuto
+    availableModes:
+    - SemiAuto
+    soundGunshot:
+      path: /Audio/Weapons/Guns/Gunshots/laser3.ogg
+  - type: Battery
+    maxCharge: 4000
+    startingCharge: 4000
+  - type: ProjectileBatteryAmmoProvider
+    proto: EmpBulletRimWorld
+    fireCost: 1000
+  - type: Appearance
+
+- type: entity
+  name: снайперская винтовка
+  parent: [ BaseWeaponSniper, BaseGunWieldable ]
+  id: WeaponSniperBRimWorld
+  description: Снайперская винтовка со скользящим затвором. Обладает большим радиусом поражения, великолепной точностью и убойной силой. Неудобна в обращении в ближнем бою.
+  suffix: RimStation
+  components:
+  - type: Item
+    size: Huge
+    shape:
+    - 0,0,5,1
+  - type: Wieldable
+    unwieldOnUse: false
+  - type: GunRequiresWield
+  - type: GunWieldBonus
+    minAngle: -50
+    maxAngle: -60
+  - type: Sprite
+    sprite: _RimStation/Weapons/Guns/rimsniperrifle.rsi
+    scale: 0.29, 0.29
+    layers:
+      - state: base
+  - type: Gun
+    fireRate: 0.4
+    minAngle: 50
+    maxAngle: 60
+    selectedMode: SemiAuto
+    availableModes:
+    - SemiAuto
+    soundGunshot:
+      path: /Audio/Weapons/Guns/Gunshots/sniper.ogg
+  - type: AmmoCounter
+  - type: BallisticAmmoProvider
+    whitelist:
+      tags:
+      - CartridgeAntiMateriel
+    capacity: 5
+    proto: CartridgeAntiMateriel
+  - type: StaticPrice
+    price: 5000
+
+- type: entity
+  name: сломанный лазерный пистолет Свалинн
+  parent: WeaponLaserSvalinn
+  id: WeaponLaserSvalinnRimWorld
+  description: Дешёвый и широко распространённый лазерный пистолет. Кажется в нём сломана ячейка под акумулятор
+  suffix: RimStation
+  components:
+  - type: ItemSlots
+    slots:
+      gun_magazine:
+        name: Magazine
+        startingItem: PowerCellHyper
+        insertSound: /Audio/Weapons/Guns/MagIn/batrifle_magin.ogg
+        ejectSound: /Audio/Weapons/Guns/MagOut/batrifle_magout.ogg
+        locked: true
+        whitelist:
+          tags:
+            - PowerCell
+            - PowerCellSmall

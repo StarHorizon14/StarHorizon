@@ -12,6 +12,7 @@ namespace Content.Server._Mono.FireControl;
 public sealed partial class FireControlSystem
 {
     [Dependency] private readonly TargetGuidedSystem _targetGuided = null!;
+    [Dependency] private readonly Content.Server._WG.BoardingAction.WGHackHarpoonSystem _wgHack = default!; // WOLFGATE(BoardingAction)
 
     /// <summary>
     /// List of active guided missiles that need cursor position updates
@@ -87,6 +88,17 @@ public sealed partial class FireControlSystem
             }
         }
 
+        // WOLFGATE(ShipMissiles) START: tell a soft-launched missile where the console aimed, before its seeker locks
+        foreach (var projectileUid in args.FiredProjectiles)
+        {
+            if (TryComp<Content.Server._WG.ShipMissiles.WGMissileFlightComponent>(projectileUid, out var wgMissile) &&
+                !_wgHack.RefusesGuidance(projectileUid, targetCoords.Value))
+            {
+                wgMissile.Designated = _xform.ToMapCoordinates(targetCoords.Value);
+            }
+        }
+        // WOLFGATE END
+
         foreach (var projectileUid in args.FiredProjectiles)
         {
             if (!TryComp<TargetGuidedComponent>(projectileUid, out var guidedComp))
@@ -104,6 +116,8 @@ public sealed partial class FireControlSystem
 
             // Set up initial target for guided missile
             guidedComp.TargetPosition = targetCoords.Value;
+            if (_wgHack.RefusesGuidance(projectileUid, targetCoords.Value)) // WOLFGATE(BoardingAction): a locked-down ship can't launch a missile at the hacker.
+                guidedComp.TargetPosition = null;
 
             // Add to our tracking list for cursor position updates
             _activeMissiles.Add(projectileUid);

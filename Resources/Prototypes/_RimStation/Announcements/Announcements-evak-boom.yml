@@ -1,0 +1,45 @@
+﻿- type: entity
+  parent: PlushieLizard
+  id: AnnouncementsStart2
+  name: Оповещение об аварийном приземлении (2 часть)
+  suffix: RimStation ДЕЛАЕТ ВСЕМ ОПОВЕЩЕНИЕ ОБ РАЗБИТЕЕ ШАТЛА, НЕ СПАВНИТЬ ЕСЛИ НЕ ЗНАЕТЕ ЧТО ОНО ДЕЛАЕТ!!
+  components:
+  - type: TimedDespawn
+    lifetime: 60
+  - type: SpawnOnDespawn
+    prototype: AnnouncementsBссYdarShuttleStart
+  - type: AnnounceOnSpawn
+    message: rim-announce-evak_boom-2
+    sender: rim-announce-sender-1
+    sound:
+      path: "/Audio/_RimStation/Elevator Jam.ogg"
+    color: green
+
+- type: entity
+  parent: PlushieLizard
+  id: AnnouncementsBссYdarShuttleStart
+  categories: [ HideSpawnMenu ]
+  name: бсса выстрел по шаттлу
+  components:
+  - type: TimedDespawn
+    lifetime: 5
+  - type: SpawnOnDespawn
+    prototype: AnnouncementsBссYdarShuttleEnd
+  - type: AnnounceOnSpawn
+    message: rim-announce-evak_boom-3
+    sender: rim-announce-sender-2
+    sound:
+      path: /Audio/Effects/explosionfar.ogg
+    color: "#FFD700FF"
+
+- type: entity
+  parent: PlushieLizard
+  id: AnnouncementsBссYdarShuttleEnd
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: TimedDespawn
+    lifetime: 20
+  - type: AnnounceOnSpawn
+    message: rim-announce-evak_boom-4
+    sender: rim-announce-sender-1
+    color: green

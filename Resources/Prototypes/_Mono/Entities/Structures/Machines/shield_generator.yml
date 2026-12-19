@@ -52,6 +52,9 @@
   parent: ShieldGeneratorBase
   name: MS-100 "Sentinel" Shield Generator
   components:
+  - type: ShipRepairable # WOLFGATE(ShipRepair): repairable by crew and the Mono repair tool
+    repairTime: 20
+    repairCost: 125
   - type: ShipShieldEmitter
     healPerSecond: 300 # Mono
     damageExp: 1.2 # Mono
@@ -100,6 +103,9 @@
   parent: ShieldGeneratorBase
   name: MS-250 "Aegis" Shield Generator
   components:
+  - type: ShipRepairable # WOLFGATE(ShipRepair): repairable by crew and the Mono repair tool
+    repairTime: 25
+    repairCost: 200
   - type: ShipShieldEmitter
     healPerSecond: 1000 # Base is 250
     damageExp: 1.15 # Base is 1.1

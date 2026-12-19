@@ -30,7 +30,7 @@ entities:
       pos: -0.453125,-0.546875
       parent: invalid
     - type: IFF
-      color: "#800000FF"
+      color: '#990000FF'
     - type: MapGrid
       chunks:
         0,0:
@@ -315,8 +315,6 @@ entities:
         chunkSize: 4
     - type: GasTileOverlay
     - type: RadiationGridResistance
-    - type: IFF
-      color: '#990000FF'
 - proto: AirlockExternalGlassShuttleSyndicateLocked
   entities:
   - uid: 3

@@ -40,7 +40,7 @@ public sealed class ShuttleParkingSystem : EntitySystem
     private const float ParkingRingStep = 120f;
     private const float ParkingBaseSlotSize = 60f;
     [Dependency] private readonly DockingSystem _docking = default!;
-    [Dependency] private readonly IMapManager _mapManager = default!;
+    [Dependency] private readonly SharedMapSystem _mapManager = default!;
     [Dependency] private readonly MapSystem _map = default!;
     [Dependency] private readonly MetaDataSystem _metaData = default!;
     [Dependency] private readonly MindSystem _mind = default!;

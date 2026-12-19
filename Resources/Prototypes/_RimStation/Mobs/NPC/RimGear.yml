@@ -1,0 +1,510 @@
+﻿# Лодауты
+
+- type: startingGear
+  id: Raider
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitColorBlack
+    back: ClothingBackpack
+    head: ClothingHeadBandSkull
+    eyes: ClothingEyesGlassesCheapSunglasses
+    outerClothing: ClothingOuterCoatGentle
+    gloves: ClothingHandsGlovesFingerless
+    shoes: ClothingShoesBootsJack
+  storage:
+    back:
+    - BoxSurvival
+    - Brutepack1
+    - Brutepack1
+    - Brutepack1
+  inhand:
+    - BaseBallBat
+
+- type: startingGear
+  id: RaiderMedic
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitColorBlack
+    back: ClothingBackpackGenetics
+    head: ClothingHeadHatBeretMedic
+    mask: ClothingMaskBreathMedicalSecurity
+    eyes: ClothingEyesGlassesCheapSunglasses
+    outerClothing: ClothingOuterCoatAMG
+    belt: ClothingBeltMedicalFilled
+    gloves: ClothingHandsGlovesColorWhite
+    shoes: ClothingShoesBootsJack
+    ears: ClothingHeadsetMedical
+  storage:
+    back:
+    - BoxSurvival
+    - MedkitFilled
+  inhand:
+    - SawAdvanced
+
+- type: startingGear
+  id: RaiderFire
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitColorBlack
+    back: ClothingBackpack
+    head: ClothingHeadHelmetFire
+    eyes: ClothingEyesGlassesCheapSunglasses
+    outerClothing: ClothingOuterSuitFire
+    gloves: ClothingHandsGlovesFingerless
+    shoes: ClothingShoesBootsJack
+    ears: ClothingHeadsetGrey
+  storage:
+    back:
+    - BoxSurvival
+    - Ointment1
+    - Ointment1
+    - Ointment1
+  inhand:
+    - FireAxe
+
+- type: startingGear
+  id: RaiderGladiator
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitGladiator
+    head: ClothingHeadHatGladiator
+    pocket1: EmergencyMedipen
+    pocket2: Gauze1
+  inhand:
+    - UnholyHalberdUnremoveable
+
+- type: startingGear
+  id: RaiderHrammer
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitHawaiBlack
+    head: ClothingHeadHatWeldingMaskFlame
+    eyes: ClothingEyesGlassesSunglasses
+    outerClothing: ClothingOuterArmorBasicSlim
+    gloves: ClothingHandsGlovesColorBlack
+    shoes: ClothingShoesBootsWork
+    belt: ClothingBeltMilitaryWebbing
+  inhand:
+    - Sledgehammer
+
+- type: startingGear
+  id: Raiderdal
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitOperative
+    back: ClothingBackpack
+    head: ClothingHeadHatOutlawHat
+    eyes: ClothingEyesGlassesSunglasses
+    neck: ClothingNeckScarfStripedGreen
+    outerClothing: ClothingOuterArmorBasicSlim
+    gloves: ClothingHandsGlovesFingerless
+    shoes: ClothingShoesBootsJack
+    ears: ClothingHeadsetGrey
+    pocket1: WeaponFlareGun
+  storage:
+    back:
+    - MedkitFilled
+    - FoodBurgerChicken
+    - Joint
+    - Joint
+    - ShellShotgun
+    - PowerCellSmall
+    - PowerCellMedium
+    - PowerCellSmall
+  inhand:
+    - WeaponLaserSvalinnRimWorld
+
+- type: startingGear
+  id: RaiderBomg
+  equipment:
+    jumpsuit: ClothingUniformRandomArmless
+    outerClothing: ClothingOuterArmorBasicSlim
+    mask: ClothingMaskBandMerc
+    shoes: ClothingShoesColorBlack
+  inhand:
+    - SpearBone
+
+- type: startingGear
+  id: RaiderBomb
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitSalvageSpecialist
+    head: ClothingHeadHatOutlawHat
+    mask: ClothingMaskWeldingGas
+    eyes: ClothingEyesGlassesSunglasses
+    gloves: ClothingHandsGlovesColorBrown
+    belt: ClothingBeltStorageWaistbag
+    shoes: ClothingShoesBootsCombatFilled
+    pocket1: MiningDrill
+    pocket2: SyringeEphedrine
+  storage:
+    belt:
+    - PipeBomb
+    - PipeBomb
+    - PipeBomb
+    - PipeBomb
+
+- type: startingGear
+  id: RaiderKnight
+  equipment:
+    jumpsuit: ClothingHandsGlovesColorGray
+    head: ClothingHeadHelmetPodWars
+    outerClothing: ClothingOuterArmorPodWarsUnremoveable
+    gloves: ClothingHandsGlovesColorGray
+    belt: ClothingBeltChampion
+    shoes: ClothingShoesCult
+    pocket1: EmergencyMedipen
+    pocket2: SmokeGrenade
+  inhand:
+    - Claymore
+    - WoodenBuckler
+
+- type: startingGear
+  id: RaiderArmorCult
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitChaplain
+    back: EldritchBlade
+    head: ClothingHeadHelmetCult
+    outerClothing: ClothingOuterArmorCultUnremoveable
+    gloves: ClothingHandsGlovesColorGray
+    shoes: ClothingShoesCult
+    pocket1: EmergencyMedipen
+    pocket2: BookNarsieLegend
+    neck: BedsheetCult
+  inhand:
+    - EldritchBladeUnremoveable
+    - ClockworkShield
+
+- type: startingGear
+  id: RaiderCult
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitMonasticRobeDark
+    head: ClothingHeadHatHoodCulthood
+    outerClothing: ClothingOuterRobesCult
+    gloves: ClothingHandsGlovesColorBlack
+    shoes: ClothingShoesCult
+    pocket1: EmergencyMedipen
+    pocket2: DrinkBloodGlass
+  inhand:
+    - RitualDaggerUnremoveable
+
+- type: startingGear
+  id: RaiderNinja
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitNinja
+    outerClothing: ClothingOuterSuitSpaceNinjaUnremoveable
+    gloves: ClothingHandsGlovesCombat
+    shoes: ClothingShoesBootsJack
+    mask: ClothingMaskNinja
+    pocket1: EmergencyMedipen
+    pocket2: SmokeGrenade
+  inhand:
+    - Katana
+
+- type: startingGear
+  id: RaiderGreen
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitColorDarkGreen
+    outerClothing: ClothingOuterWinterColorGreen
+    gloves: ClothingHandsGlovesColorGreen
+    shoes: ClothingShoesColorGreen
+    head: ClothingHeadHatGreensoftFlipped
+    eyes: ClothingEyesGlassesSunglasses
+    belt: GlowstickRed
+    mask: ClothingMaskBandGreen
+    neck: BedsheetGreen
+    pocket1: UraniumShiv
+    pocket2: GeigerCounter
+  storage:
+    outerClothing:
+    - PillHyronalin
+    - PillHyronalin
+    - DrinkVodkaGlass
+  inhand:
+    - SpearUranium
+
+- type: startingGear
+  id: RaiderBlackThief
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitColorBlack
+    outerClothing: ClothingOuterWinterColorBlack
+    gloves: ClothingHandsGlovesColorBlack
+    shoes: ClothingShoesBootsJackFilled
+    head: ClothingHeadHatBlacksoftFlipped
+    neck: ClothingNeckScarfStripedBlack
+    back: Stunprod
+    mask: ClothingMaskBandBlack
+    pocket1: Cablecuffs
+    pocket2: Cablecuffs
+  inhand:
+    - Stunprod
+
+- type: startingGear
+  id: RaiderPurple
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitCasualPurple
+    outerClothing: ClothingOuterWinterColorPurple
+    gloves: ClothingHandsGlovesColorPurple
+    shoes: ClothingShoesColorPurple
+    head: ClothingHeadHatPurplesoftFlipped
+    eyes: ClothingEyesGlassesSunglasses
+    belt: GlowstickPurple
+    neck: BedsheetPurple
+    pocket1: PlasmaShiv
+    pocket2: GeigerCounter
+  storage:
+    outerClothing:
+    - PillBicaridine
+    - Gauze
+  inhand:
+    - SpearPlasma
+
+- type: startingGear
+  id: RaiderChef
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitChef
+    outerClothing: ClothingOuterWinterChef
+    gloves: ClothingHandsGlovesLatex
+    shoes: ClothingShoesChef
+    head: ClothingHeadHatChef
+    belt: ClothingBeltChef
+    mask: ClothingMaskItalianMoustache
+    pocket1: KitchenKnife
+  storage:
+    belt:
+    - FoodShakerPepper
+    - FoodShakerSalt
+    - RandomFoodSingle
+    - KitchenKnife
+    - FoodCondimentBottleEnzyme
+    - FoodCondimentPacketSalt
+    - FoodCondimentPacketPepper
+    - KoboldCubeWrapped
+    - KoboldCubeWrapped
+    - KoboldCubeWrapped
+    - MonkeyCubeWrapped
+    - MonkeyCubeWrapped
+    - MonkeyCubeWrapped
+  inhand:
+    - ButchCleaver
+
+- type: startingGear
+  id: RaiderMiner
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitSalvageSpecialist
+    outerClothing: ClothingOuterVestHazard
+    gloves: ClothingHandsGlovesLatex
+    shoes: ClothingShoesBootsWork
+    head: ClothingHeadHatHardhatYellow
+    belt: ClothingBeltSalvageWebbing
+    back: WeaponShotgunBlunderbuss
+    pocket1: SeismicCharge
+    pocket2: SeismicCharge
+  storage:
+    belt:
+    - ShellShotgun
+    - ShellShotgun
+    - FlashlightLantern
+    - DrinkMREFlask
+    - DrinkMREFlask
+    - FoodSnackNutribrick
+    - FoodSnackNutribrick
+    - Welder
+    - Crowbar
+  inhand:
+    - Pickaxe
+
+- type: startingGear
+  id: RaiderMercenary
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitMercenary
+    shoes: ClothingShoesBootsMercenaryFilled
+    head: ClothingHeadHelmetMercenary
+    back: ClothingBackpackMercenary
+    belt: ClothingBeltMercenaryWebbing
+    ears: ClothingHeadsetGrey
+    outerClothing: ClothingOuterVestWebMercenary
+    pocket1: WeaponLaserSvalinnRimWorld
+  storage:
+    back:
+    - MedkitFilled
+    - PowerCellSmall
+    - PowerCellSmall
+  inhand:
+    - Machete
+
+- type: startingGear
+  id: RaiderRND
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitResearchDirector
+    shoes: ClothingShoesColorWhite
+    head: ClothingHeadHatBeretRND
+    belt: WeaponPistolCHIMPUpgraded #сделать не заряжаемся
+    neck: BedsheetRD
+    back: SatchelScienceGiftBox
+    ears: ClothingEyesGlasses
+    outerClothing: ClothingOuterArmorReflectiveUnremoveable
+    pocket1: BruteAutoInjector
+  inhand:
+    - WeaponCrusherDaggerTime
+
+- type: startingGear
+  id: RaiderPirate
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitPirate
+    shoes: ClothingShoesBootsLaceup
+    head: ClothingHeadHatPirate
+    belt: ClothingBeltUtility
+    outerClothing: ClothingOuterCoatGentle
+    pocket1: AppraisalTool
+    pocket2: WeaponPistolFlintlock
+  inhand:
+    - Cutlass
+    - PirateHandyFlag
+
+- type: startingGear
+  id: RaiderThrower
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitEngineeringHazard
+    outerClothing: ClothingOuterCoatBomber
+    gloves: ClothingHandsGlovesColorBlack
+    shoes: ClothingShoesBootsJack
+    mask: CigaretteSyndicate
+    head: ClothingHeadHatOrangesoft
+    belt: ClothingBeltSecurity
+    pocket1: ThrowingStarTime
+    pocket2: ThrowingStarTime
+  storage:
+    belt:
+    - CombatKnife
+    - CombatKnife
+    - CombatKnife
+    - SurvivalKnife
+    - SurvivalKnife
+    - SurvivalKnife
+    - KukriKnife
+    - ThrowingKnifeTime
+    outerClothing:
+    - CigPackBlack
+    - FlippoLighter
+
+- type: startingGear
+  id: RaiderСowboy
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitColorBrown
+    back: WeaponShotgunImprovised
+    head: ClothingHeadHatCowboyBrown
+    eyes: ClothingEyesGlassesSunglasses
+    outerClothing: ClothingOuterCoatDetectiveLoadout
+    gloves: ClothingHandsGlovesColorBrown
+    belt: ClothingBeltBandolier
+    mask: ClothingMaskBandBrown
+    shoes: ClothingShoesBootsCowboyBrownFilled
+    pocket1: WeaponShotgunHandmade
+    pocket2: WeaponShotgunHandmade
+  storage:
+    belt:
+    - ShellShotgun
+    - ShellShotgun
+    - ShellShotgunIncendiary
+    - ShellShotgunSlug
+    - ShellShotgunSlug
+  inhand:
+    - Joint
+
+- type: startingGear
+  id: RaiderPrisoner
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitPrisoner
+    head: ClothingHeadHatCowboyBountyHunter
+    eyes: ClothingEyesGlassesSunglasses
+    outerClothing: ClothingOuterCoatJensen
+    mask: CigaretteSyndicate
+    shoes: ClothingShoesBootsCowboyBrownFilled
+    pocket1: FlippoLighter
+    pocket2: LanternFlash
+  inhand:
+    - WeaponSniperRimWorld
+
+- type: startingGear
+  id: RaiderFirer
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitEngineering
+    back: ClothingBackpackWaterTank #phlogiston надо найти баланс и доработать класс
+    head: ClothingHeadHelmetAtmosFire
+    outerClothing: ClothingOuterSuitAtmosFire
+    gloves: ClothingHandsGlovesConducting
+    mask: ClothingMaskGasAtmos
+    shoes: ClothingShoesBootsJack
+    pocket1: WeaponWaterPistol
+    pocket2: WeaponWaterPistol
+
+#тудо список - нужно придумать ещё чучуть далников
+ 
+#боссы
+
+- type: startingGear
+  id: RaiderLeader
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitHoSParadeMale
+    back: ClothingBackpackSatchelLeather
+    head: ClothingHeadHatBeret
+    eyes: ClothingEyesGlassesHiddenSecurity
+    mask: SmokingPipeFilledCannabis
+    outerClothing: ClothingOuterVestWebUnremoveable
+    gloves: ClothingHandsGlovesFingerless
+    shoes: ClothingShoesBootsSyndieFilled
+    belt: ClothingBeltBandolier
+    neck: ClothingNeckMantleQM
+  storage:
+    belt:
+    - ShellShotgunSlug
+    - ShellShotgunSlug
+    - ShellShotgunSlug
+    - ShellShotgunSlug
+    back:
+    - StimpackMini
+    - MagazineShotgunBeanbagImprovised
+    - Stimpack
+    - GroundCannabis
+    - GroundCannabis
+    - GroundCannabis
+    - MedkitCombatFilled
+    - FlippoEngravedLighter
+  inhand:
+    - WeaponShotgunEnforcer
+
+- type: startingGear
+  id: RaiderJuggernaut
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitOperative
+    back: ClothingBackpackDuffel
+    head: ClothingHeadHelmetRiot
+    mask: ClothingMaskGasSecurity
+    eyes: ClothingEyesGlassesSunglasses
+    outerClothing: ClothingOuterArmorHeavyUnremoveable
+    gloves: ClothingHandsGlovesFingerless
+    shoes: ClothingShoesBootsJackFilled
+    pocket1: ThrowingKnifeTime
+    pocket2: ThrowingKnifeTime
+  storage:
+    back:
+    - StimpackMini
+    - CombatMedipen
+    - MedkitCombatFilled
+  inhand:
+    - WeaponMinigunRimWorld
+
+- type: startingGear
+  id: RaiderSniper
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitChameleon
+    back: WeaponSniperBRimWorld
+    head: ClothingHeadHatCowboyBountyHunter
+    mask: ClothingMaskBandBlack
+    eyes: ClothingEyesGlassesSunglasses
+    outerClothing: ClothingOuterCoatDetective
+    gloves: ClothingHandsGlovesCombat
+    ears: ClothingHeadsetGrey
+    shoes: ClothingShoesBootsJackFilled
+    neck: ClothingNeckTieDet
+    pocket1: WeaponPistolEchisTime
+    pocket2: Stimpack
+  storage:
+    outerClothing:
+    - CartridgeAntiMateriel
+    - CartridgeAntiMateriel
+    - CartridgeAntiMateriel

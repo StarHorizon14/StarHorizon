@@ -1,0 +1,13 @@
+- type: latheRecipePack
+  id: WGTetherStatic
+  recipes:
+  - WGRopeHempCoil
+  - WGRopeSyntheticCoil
+  - WGRopeBungeeCoil
+  - WGRopeSteelCableCoil
+  - WGRopeTowCableCoil
+  - WGTetherInstaller
+  # StarHorizon: power cords live here, the autolathe has no CablesStatic
+  - WGPowerCordCoilHV
+  - WGPowerCordCoilMV
+  - WGPowerCordCoilLV

@@ -122,6 +122,7 @@ namespace Content.Server.Sandbox
 
             var allAccess = PrototypeManager
                 .EnumeratePrototypes<AccessLevelPrototype>()
+                .Where(p => p.ID != Content.Server._WG.ShipAccess.WGShipAccessServerSystem.LockedAccess) // WOLFGATE(ShipAccess): all access is not a key to every locked ship
                 .Select(p => new ProtoId<AccessLevelPrototype>(p.ID)).ToList();
 
             if (_inventory.TryGetSlotEntity(attached, "id", out var slotEntity))

@@ -1,0 +1,13 @@
+# Given to staff while they are over a ship; opens Shipmaster on it.
+# Name and description come from Fluent (ent-WGActionShipmaster).
+- type: entity
+  parent: BaseAction
+  id: WGActionShipmaster
+  components:
+  - type: Action
+    icon: Interface/VerbIcons/settings.svg.192dpi.png
+    itemIconStyle: NoItem
+    checkCanInteract: false
+    checkConsciousness: false
+  - type: InstantAction
+    event: !type:WGShipAdminOpenActionEvent

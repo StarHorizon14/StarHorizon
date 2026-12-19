@@ -12,6 +12,9 @@ public sealed class FireControlConsoleUpdateEvent : EntityEventArgs
 [Serializable, NetSerializable]
 public sealed class FireControlConsoleBoundInterfaceState : BoundUserInterfaceState
 {
+    // WOLFGATE(CombatConsole): carry authoritative groups and countermeasure state.
+    public Content.Shared._WG.CombatConsole.WGCombatConsoleState Combat = new();
+
     public bool Connected;
     public FireControllableEntry[] FireControllables;
     public NavInterfaceState NavState;
@@ -89,10 +92,19 @@ public struct FireControllableEntry
     /// </summary>
     public string Name;
 
-    public FireControllableEntry(NetEntity entity, NetCoordinates coordinates, string name)
+    // WOLFGATE(CombatConsole) START: ammunition and line-of-sight for the weapon list
+    public int? AmmoCount;
+    public bool HasManualReload;
+    public bool IgnoresLos;
+    // WOLFGATE END
+
+    public FireControllableEntry(NetEntity entity, NetCoordinates coordinates, string name, int? ammoCount = null, bool hasManualReload = false, bool ignoresLos = false) // WOLFGATE(CombatConsole)
     {
         NetEntity = entity;
         Coordinates = coordinates;
         Name = name;
+        AmmoCount = ammoCount; // WOLFGATE(CombatConsole)
+        HasManualReload = hasManualReload; // WOLFGATE(CombatConsole)
+        IgnoresLos = ignoresLos; // WOLFGATE(CombatConsole)
     }
 }

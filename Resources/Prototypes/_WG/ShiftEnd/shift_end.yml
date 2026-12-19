@@ -1,0 +1,12 @@
+- type: entity
+  id: WGActionShiftEndPanel # name and description in shift-end.ftl
+  components:
+  - type: Action
+    itemIconStyle: NoItem
+    checkCanInteract: false
+    checkConsciousness: false
+    icon:
+      sprite: Objects/Economy/cash.rsi
+      state: cash_1000
+  - type: InstantAction
+    event: !type:WGShiftEndPanelActionEvent

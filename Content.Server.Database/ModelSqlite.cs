@@ -26,6 +26,10 @@ namespace Content.Server.Database
             options.ConfigureWarnings(x =>
             {
                 x.Ignore(CoreEventId.ManyServiceProvidersCreatedWarning);
+                // Horizon: EF Core 10 warns about old SQLite migrations (PRAGMA outside a transaction, operations during a table rebuild).
+                // This is expected for SQLite and breaks the test pool, which fails on any warning.
+                x.Ignore(RelationalEventId.NonTransactionalMigrationOperationWarning);
+                x.Ignore(SqliteEventId.TableRebuildPendingWarning);
 #if DEBUG
                 // for tests
                 x.Ignore(CoreEventId.SensitiveDataLoggingEnabledWarning);

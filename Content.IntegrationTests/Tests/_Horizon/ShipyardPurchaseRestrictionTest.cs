@@ -50,7 +50,9 @@ public sealed class ShipyardPurchaseRestrictionTest
 
             // Pawn without a mind job but with an IC tracked AnCo mercenary job -> restricted.
             var tracked = entMan.SpawnEntity(null, MapCoordinates.Nullspace);
+#pragma warning disable RA0002 // test sets the tracked job directly
             entMan.EnsureComponent<JobTrackingComponent>(tracked).Job = RestrictedJob;
+#pragma warning restore RA0002
             Assert.That(shipyard.IsShipyardPurchaseRestricted(tracked), Is.True);
 
             // Pawn with no job at all -> allowed.

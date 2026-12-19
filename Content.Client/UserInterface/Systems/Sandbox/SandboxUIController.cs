@@ -1,4 +1,5 @@
 ﻿using System.Numerics;
+using Content.Client._WG.Spawning; // WOLFGATE(Spawning)
 using Content.Client.Administration.Managers;
 using Content.Client.Gameplay;
 using Content.Client.Markers;
@@ -43,7 +44,8 @@ public sealed partial class SandboxUIController : UIController, IOnStateChanged<
     private SandboxWindow? _window;
 
     // TODO hud refactor cache
-    private EntitySpawningUIController EntitySpawningController => UIManager.GetUIController<EntitySpawningUIController>();
+    // WOLFGATE(Spawning): the engine's spawn panel, which expands into the categorised one
+    private WGSpawnMenuSwitchUIController EntitySpawningController => UIManager.GetUIController<WGSpawnMenuSwitchUIController>();
     private TileSpawningUIController TileSpawningController => UIManager.GetUIController<TileSpawningUIController>();
     private DecalPlacerUIController DecalPlacerController => UIManager.GetUIController<DecalPlacerUIController>();
 

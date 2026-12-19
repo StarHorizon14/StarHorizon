@@ -37,6 +37,7 @@ public sealed partial class ShipyardConsoleMenu : FancyWindow
     [Dependency] private readonly IUserInterfaceManager _userInterfaceManager = default!;    // Horizon
 
     public event Action<ButtonEventArgs>? OnSellShip;
+    public event Action<VesselPrototype>? OnPreviewShip; // WOLFGATE(ShipPreview)
     public event Action<ButtonEventArgs>? OnOrderApproved;
     public event Action<ButtonEventArgs>? OnUnassignDeed;
     public event Action<string>? OnRenameShip;
@@ -53,6 +54,7 @@ public sealed partial class ShipyardConsoleMenu : FancyWindow
     private List<string> _lastAvailableProtos = new();
     private List<string> _lastUnavailableProtos = new();
     private bool _freeListings = false;
+    private float _wgPriceMultiplier = 1f; // WOLFGATE(ShipCommand)
     private bool _validId = false;
     private ConfirmButton? _currentlyConfirmingButton = null;
 
@@ -389,6 +391,8 @@ public sealed partial class ShipyardConsoleMenu : FancyWindow
                 if (discountPercent > 0)
                     cost = (int)(cost * (1 - discountPercent / 100f));
 
+                cost = (int) MathF.Round(cost * _wgPriceMultiplier); // WOLFGATE(ShipCommand): a commanded ship's price rules
+
                 priceText = BankSystemExtensions.ToSpesoString(cost);
 
                 var diff = cost - prototype.Price;
@@ -424,9 +428,10 @@ public sealed partial class ShipyardConsoleMenu : FancyWindow
                 ClassIcon = { Texture = _sprite.GetState(classRsi).Frame0 },
                 EngineIcon = { Texture = _sprite.Frame0(_protoManager.Index(engineProtoId)) },
                 Purchase = { Disabled = !canPurchase },
-                Guidebook = { Disabled = prototype.GuidebookPage is null, TooltipDelay = 0.2f, ToolTip = prototype.Description },
+                Preview = { TooltipDelay = 0.2f, ToolTip = prototype.Description }, // WOLFGATE(ShipPreview)
                 Price = { Text = priceText },
             };
+            vesselEntry.Preview.OnPressed += _ => OnPreviewShip?.Invoke(prototype); // WOLFGATE(ShipPreview)
             vesselEntry.Purchase.OnConfirming += OnStartConfirmingPurchase;
             vesselEntry.Purchase.OnPressed += (args) => { _currentlyConfirmingButton = null; OnOrderApproved?.Invoke(args); };
             Vessels.AddChild(vesselEntry);
@@ -624,6 +629,7 @@ public sealed partial class ShipyardConsoleMenu : FancyWindow
             DeedTitle.Text = Loc.GetString("shipyard-console-deed-label-none");
         }
         _freeListings = state.FreeListings;
+        _wgPriceMultiplier = state.PriceMultiplier; // WOLFGATE(ShipCommand)
         _validId = state.IsTargetIdPresent;
         PopulateProducts(_lastAvailableProtos, _lastUnavailableProtos, _freeListings, _validId);
     }

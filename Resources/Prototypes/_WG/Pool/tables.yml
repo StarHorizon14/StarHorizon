@@ -1,0 +1,30 @@
+# WG-PORT(DecorImport): the one billiard table Pool needs; the rest of the decor import is not ported.
+- type: entity
+  parent: TableBase
+  id: DarkPackTableWoodBilliard
+  components:
+  - type: Sprite
+    sprite: _WG/DecorImport/Structures/Furniture/Tables/games_32x48.rsi
+    state: billiard1
+  - type: Icon
+    sprite: _WG/DecorImport/Structures/Furniture/Tables/games_32x48.rsi
+    state: billiard1
+  - type: IconSmooth
+    key: DarkPackTableWoodBilliard
+    base: state
+    mode: NoSprite
+  - type: WGPoolTable
+  - type: UserInterface
+    interfaces:
+      enum.WGPoolUiKey.Key:
+        type: PoolBoundUserInterface
+  - type: Damageable
+    damageModifierSet: Wood
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 100
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ Destruction ]

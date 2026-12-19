@@ -21,7 +21,6 @@ namespace Content.Shared.Shuttles.Systems;
 public abstract partial class SharedShuttleSystem : EntitySystem
 {
     // Horizon
-    [Dependency] private readonly IMapManager _mapManager = default!;
     [Dependency] private readonly ItemSlotsSystem _itemSlots = default!;
     [Dependency] protected readonly FixtureSystem Fixtures = default!;
     [Dependency] protected readonly SharedMapSystem Maps = default!;
@@ -309,7 +308,7 @@ public abstract partial class SharedShuttleSystem : EntitySystem
 
         // Check exclusion zones.
         // This needs to be passed in manually due to PVS.
-        if (exclusionZones != null)
+        if (exclusionZones != null && !WgIgnoresFtlExclusionZones(shuttleUid)) // WOLFGATE(ShipCommand): an unrestricted grid jumps into no-jump zones
         {
             foreach (var exclusion in exclusionZones)
             {
@@ -326,7 +325,7 @@ public abstract partial class SharedShuttleSystem : EntitySystem
         var ourFTLBuffer = GetFTLBufferRange(shuttleUid);
         var circle = new PhysShapeCircle(ourFTLBuffer + FTLBufferRange, targetPosition);
 
-        _mapManager.FindGridsIntersecting(mapCoordinates.MapId,
+        Maps.FindGridsIntersecting(mapCoordinates.MapId,
             circle,
             Robust.Shared.Physics.Transform.Empty,
             ref _grids,

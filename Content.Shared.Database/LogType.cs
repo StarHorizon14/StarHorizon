@@ -525,4 +525,17 @@ public enum LogType
     /// </summary>
     ObjectiveSummary = 422,
     #endregion DeltaV Values
+
+    // WOLFGATE(ShipCommand) START: service use and price rules aboard a commanded ship; Wolfgate's values
+    /// <summary>A player used a service aboard a commanded ship, with the price charged and the rule applied.</summary>
+    WGShipService = 12492,
+
+    /// <summary>A commanded ship's price rules were changed.</summary>
+    WGShipServiceRules = 12493,
+    // WOLFGATE END
+
+    // WOLFGATE(ShipAdmin) START: Shipmaster actions on ships
+    /// <summary>A staff member used Shipmaster on a ship.</summary>
+    WGShipAdmin = 12494,
+    // WOLFGATE END
 }

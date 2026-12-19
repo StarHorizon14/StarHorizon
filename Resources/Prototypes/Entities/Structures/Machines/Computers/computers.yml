@@ -4,6 +4,9 @@
   name: atmospheric alerts computer
   description: Used to access the station's atmospheric automated alert system.
   components:
+  - type: ShipRepairable # WOLFGATE(ShipRepair): repairable by crew and the Mono repair tool
+    repairTime: 4
+    repairCost: 8
   - type: Computer
     board: AlertsComputerCircuitboard
   - type: Sprite
@@ -59,6 +62,9 @@
   name: atmospheric network monitor
   description: Used to monitor the station's atmospheric networks.
   components:
+  - type: ShipRepairable # WOLFGATE(ShipRepair): repairable by crew and the Mono repair tool
+    repairTime: 4
+    repairCost: 8
   - type: Computer
     board: AtmosMonitoringComputerCircuitboard
   - type: Sprite
@@ -121,6 +127,9 @@
   description: Used to pilot a shuttle.
   abstract: true
   components:
+  - type: ShipRepairable # WOLFGATE(ShipRepair): repairable by crew and the Mono repair tool
+    repairTime: 10
+    repairCost: 30
   - type: ShuttleConsole
   - type: ActivatableUI
     key: enum.ShuttleConsoleUiKey.Key
@@ -333,6 +342,9 @@
   name: power monitoring computer
   description: It monitors power levels across the station.
   components:
+  - type: ShipRepairable # WOLFGATE(ShipRepair): repairable by crew and the Mono repair tool
+    repairTime: 4
+    repairCost: 8
   - type: Sprite
     layers:
     - map: ["computerLayerBody"]
@@ -375,6 +387,9 @@
   name: medical records computer
   description: This can be used to check medical records.
   components:
+  - type: ShipRepairable # WOLFGATE(ShipRepair): repairable by crew and the Mono repair tool
+    repairTime: 4
+    repairCost: 8
   - type: Sprite
     layers:
     - map: ["computerLayerBody"]
@@ -400,6 +415,9 @@
   name: criminal records computer
   description: This can be used to check criminal records. Only security can modify them.
   components:
+  - type: ShipRepairable # WOLFGATE(ShipRepair): repairable by crew and the Mono repair tool
+    repairTime: 4
+    repairCost: 8
   - type: CriminalRecordsConsole
   - type: UserInterface
     interfaces:
@@ -439,6 +457,9 @@
   name: station records computer
   description: This can be used to check station records.
   components:
+  - type: ShipRepairable # WOLFGATE(ShipRepair): repairable by crew and the Mono repair tool
+    repairTime: 4
+    repairCost: 8
   - type: GeneralStationRecordConsole
   - type: UserInterface
     interfaces:
@@ -464,6 +485,9 @@
   name: crew monitoring console
   description: Used to monitor active health sensors built into most of the crew's uniforms.
   components:
+  - type: ShipRepairable # WOLFGATE(ShipRepair): repairable by crew and the Mono repair tool
+    repairTime: 4
+    repairCost: 8
   - type: Sprite
     layers:
     - map: ["computerLayerBody"]
@@ -503,6 +527,9 @@
   name: R&D computer
   description: A computer used to interface with R&D tools.
   components:
+  - type: ShipRepairable # WOLFGATE(ShipRepair): repairable by crew and the Mono repair tool
+    repairTime: 4
+    repairCost: 8
   - type: Sprite
     layers:
     - map: ["computerLayerBody"]
@@ -551,6 +578,9 @@
   name: analysis console
   description: A computer used to interface with the artifact analyzer.
   components:
+  - type: ShipRepairable # WOLFGATE(ShipRepair): repairable by crew and the Mono repair tool
+    repairTime: 4
+    repairCost: 8
   - type: Sprite
     layers:
     - map: ["computerLayerBody"]
@@ -600,6 +630,9 @@
   name: ID card computer
   description: Terminal for programming Nanotrasen employee ID cards to access parts of the station.
   components:
+  - type: ShipRepairable # WOLFGATE(ShipRepair): repairable by crew and the Mono repair tool
+    repairTime: 4
+    repairCost: 8
   - type: IdCardConsole
     privilegedIdSlot:
       name: id-card-console-privileged-id
@@ -669,6 +702,9 @@
   name: body scanner computer
   description: A body scanner.
   components:
+  - type: ShipRepairable # WOLFGATE(ShipRepair): repairable by crew and the Mono repair tool
+    repairTime: 4
+    repairCost: 8
   - type: ApcPowerReceiver
     powerLoad: 500
   - type: Computer
@@ -684,6 +720,9 @@
   name: communications computer
   description: A computer used to make station wide announcements via keyboard, set the appropriate alert level, and call the emergency shuttle.
   components:
+  - type: ShipRepairable # WOLFGATE(ShipRepair): repairable by crew and the Mono repair tool
+    repairTime: 4
+    repairCost: 8
   - type: Sprite
     layers:
     - map: ["computerLayerBody"]
@@ -828,6 +867,9 @@
   name: solar control computer
   description: A controller for solar panel arrays.
   components:
+  - type: ShipRepairable # WOLFGATE(ShipRepair): repairable by crew and the Mono repair tool
+    repairTime: 4
+    repairCost: 8
   - type: Sprite
     layers:
     - map: ["computerLayerBody"]
@@ -867,6 +909,9 @@
   name: mass scanner computer
   description: A computer for detecting nearby bodies, displaying them by position and mass.
   components:
+  - type: ShipRepairable # WOLFGATE(ShipRepair): repairable by crew and the Mono repair tool
+    repairTime: 4
+    repairCost: 8
   - type: Sprite
     layers:
     - map: ["computerLayerBody"]
@@ -903,6 +948,9 @@
   name: cargo request computer
   description: Used to order supplies and approve requests.
   components:
+  - type: ShipRepairable # WOLFGATE(ShipRepair): repairable by crew and the Mono repair tool
+    repairTime: 4
+    repairCost: 8
   - type: Sprite
     layers:
     - map: ["computerLayerBody"]
@@ -1297,6 +1345,9 @@
   name: salvage expeditions computer
   description: Used to accept salvage missions, if you're tough enough.
   components:
+    - type: ShipRepairable # WOLFGATE(ShipRepair): repairable by crew and the Mono repair tool
+      repairTime: 4
+      repairCost: 8
     - type: Sprite
       layers:
         - map: ["computerLayerBody"]
@@ -1350,6 +1401,9 @@
   name: camera monitor
   description: A surveillance camera monitor. You're watching them. Maybe.
   components:
+  - type: ShipRepairable # WOLFGATE(ShipRepair): repairable by crew and the Mono repair tool
+    repairTime: 4
+    repairCost: 8
   - type: Sprite
     layers:
     - map: ["computerLayerBody"]
@@ -1389,6 +1443,9 @@
   name: wireless camera monitor
   description: A wireless surveillance camera monitor. You're watching them. Maybe.
   components:
+  - type: ShipRepairable # WOLFGATE(ShipRepair): repairable by crew and the Mono repair tool
+    repairTime: 4
+    repairCost: 8
   - type: Sprite
     layers:
     - map: ["computerLayerBody"]
@@ -1648,6 +1705,9 @@
   name: AI upload console
   description: Used to update the laws of the station AI.
   components:
+  - type: ShipRepairable # WOLFGATE(ShipRepair): repairable by crew and the Mono repair tool
+    repairTime: 10
+    repairCost: 25
   - type: Sprite
     layers:
     - map: [ "computerLayerBody" ]

@@ -1,0 +1,175 @@
+﻿- type: entity
+  parent: PlushieLizard
+  id: AnnouncementsStartEVAKPlanet
+  name: Оповещение об улёте с планеты
+  suffix: RimStation ДЕЛАЕТ ВСЕМ ОПОВЕЩЕНИЕ ТО ЧТО ШАТТЛ УТЕЛАЕТ, ТОЛЬКО ДЛЯ РИМКИ, НЕ СПАВНИТЬ ЕСЛИ НЕ ЗНАЕТЕ ЧТО ОНО ДЕЛАЕТ!!
+  components:
+  - type: TimedDespawn
+    lifetime: 20
+  - type: SpawnOnDespawn
+    prototype: AnnouncementsEVAKPlanetStart
+  - type: AnnounceOnSpawn
+    message: rim-announce-evak_planet-5
+    sound:
+      path: /Audio/Announcements/announce.ogg
+    sender: rim-announce-sender-3
+    color: "#2ed2fd"
+
+- type: entity
+  parent: PlushieLizard
+  id: AnnouncementsEVAKPlanetStart
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: TimedDespawn
+    lifetime: 10
+  - type: SpawnOnDespawn
+    prototype: AnnouncementsEVAKPlanetRaid
+  - type: AnnounceOnSpawn
+    message: rim-announce-evak_planet-6
+    sender: rim-announce-sender-3
+    sound:
+      path: /Audio/Announcements/announce.ogg
+    color: "#2ed2fd"
+
+- type: entity
+  parent: PlushieLizard
+  id: AnnouncementsEVAKPlanetRaid
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: TimedDespawn
+    lifetime: 55
+  - type: SpawnOnDespawn
+    prototype: AnnouncementsEVAKPlanetRaid5min
+  - type: AnnounceOnSpawn
+    message: rim-announce-evak_planet-7
+    sender: rim-announce-sender-2
+    sound:
+      path: "/Audio/_RimStation/end/Death Pall Rising.ogg"
+    color: "#FFD700FF"
+
+- type: entity
+  parent: PlushieLizard
+  id: AnnouncementsEVAKPlanetRaid5min
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: TimedDespawn
+    lifetime: 50
+  - type: SpawnOnDespawn
+    prototype: AnnouncementsEVAKPlanetRaid4min
+  - type: AnnounceOnSpawn
+    message: rim-announce-evak_planet-8
+    sender: rim-announce-sender-3
+    sound:
+      path: /Audio/Misc/notice1.ogg
+    color: Red
+
+- type: entity
+  parent: PlushieLizard
+  id: AnnouncementsEVAKPlanetRaid4min
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: TimedDespawn
+    lifetime: 55
+  - type: SpawnOnDespawn
+    prototype: AnnouncementsEVAKPlanetRaid3min
+  - type: AnnounceOnSpawn
+    message: rim-announce-evak_planet-9
+    sender: rim-announce-sender-3
+    sound:
+      path: /Audio/Misc/notice1.ogg
+    color: Red
+
+
+- type: entity
+  parent: PlushieLizard
+  id: AnnouncementsEVAKPlanetRaid3min
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: TimedDespawn
+    lifetime: 55
+  - type: SpawnOnDespawn
+    prototype: AnnouncementsEVAKPlanetRaid2min
+  - type: AnnounceOnSpawn
+    message: rim-announce-evak_planet-10
+    sender: rim-announce-sender-3
+    sound:
+      path: /Audio/Misc/notice1.ogg
+    color: Red
+
+- type: entity
+  parent: PlushieLizard
+  id: AnnouncementsEVAKPlanetRaid2min
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: TimedDespawn
+    lifetime: 50
+  - type: SpawnOnDespawn
+    prototype: AnnouncementsEVAKPlanetRaid1min
+  - type: AnnounceOnSpawn
+    message: rim-announce-evak_planet-11
+    sender: rim-announce-sender-3
+    sound:
+      path: /Audio/Misc/notice1.ogg
+    color: Red
+
+- type: entity
+  parent: PlushieLizard
+  id: AnnouncementsEVAKPlanetRaid1min
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: TimedDespawn
+    lifetime: 30
+  - type: SpawnOnDespawn
+    prototype: AnnouncementsEVAKPlanetRaid30sec
+  - type: AnnounceOnSpawn
+    message: rim-announce-evak_planet-12
+    sender: rim-announce-sender-3
+    sound:
+      path: /Audio/Misc/notice1.ogg
+    color: Red
+
+- type: entity
+  parent: PlushieLizard
+  id: AnnouncementsEVAKPlanetRaid30sec
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: TimedDespawn
+    lifetime: 20
+  - type: SpawnOnDespawn
+    prototype: AnnouncementsEVAKPlanetRaid10sec
+  - type: AnnounceOnSpawn
+    message: rim-announce-evak_planet-13
+    sender: rim-announce-sender-3
+    sound:
+      path: /Audio/Misc/notice1.ogg
+    color: Red
+
+- type: entity
+  parent: PlushieLizard
+  id: AnnouncementsEVAKPlanetRaid10sec
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: TimedDespawn
+    lifetime: 15
+  - type: SpawnOnDespawn
+    prototype: AnnouncementsEVAKPlanetRaidEnd
+  - type: AnnounceOnSpawn
+    message: rim-announce-evak_planet-14
+    sender: rim-announce-sender-3
+    sound:
+      path: /Audio/Misc/notice1.ogg
+    color: Red
+
+- type: entity
+  parent: PlushieLizard
+  id: AnnouncementsEVAKPlanetRaidEnd
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: TimedDespawn
+    lifetime: 10
+  - type: AnnounceOnSpawn
+    message: rim-announce-evak_planet-15
+    sender: rim-announce-sender-3
+    sound:
+      path: /Audio/Misc/notice2.ogg
+    color: "#2ed2fd"

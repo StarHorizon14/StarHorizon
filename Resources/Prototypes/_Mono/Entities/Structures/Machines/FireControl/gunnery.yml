@@ -61,6 +61,9 @@
   parent: GunneryServerBase
   name: low-power gunnery control server
   components:
+  - type: ShipRepairable # WOLFGATE(ShipRepair): repairable by crew and the Mono repair tool
+    repairTime: 10
+    repairCost: 25
   - type: Machine
     board: MachineGCSLowCircuitboard
   - type: FireControlServer
@@ -80,6 +83,9 @@
   parent: GunneryServerBase
   name: medium-power gunnery control server
   components:
+  - type: ShipRepairable # WOLFGATE(ShipRepair): repairable by crew and the Mono repair tool
+    repairTime: 13
+    repairCost: 40
   - type: Machine
     board: MachineGCSMediumCircuitboard
   - type: FireControlServer
@@ -99,6 +105,9 @@
   parent: GunneryServerBase
   name: high-power gunnery control server
   components:
+  - type: ShipRepairable # WOLFGATE(ShipRepair): repairable by crew and the Mono repair tool
+    repairTime: 20
+    repairCost: 70
   - type: Machine
     board: MachineGCSHighCircuitboard
   - type: FireControlServer
@@ -118,6 +127,9 @@
   parent: [GunneryServerBase] # removed BaseStructureDisableToolUse
   name: ultra-high-power gunnery control server
   components:
+  - type: ShipRepairable # WOLFGATE(ShipRepair): repairable by crew and the Mono repair tool
+    repairTime: 25
+    repairCost: 100
   - type: Machine
     board: MachineGCSUltraCircuitboard
   - type: FireControlServer
@@ -139,6 +151,9 @@
   parent: [BaseStructureDisableToolUse, GunneryServerBase]
   name: omega-high-power gunnery control server
   components:
+  - type: ShipRepairable # WOLFGATE(ShipRepair): repairable by crew and the Mono repair tool
+    repairTime: 40
+    repairCost: 150
   - type: Machine
     board: MachineGCSUltraCircuitboard
   - type: FireControlServer
@@ -160,6 +175,9 @@
   parent: [BaseStructureDisableToolUse, GunneryServerBase]
   name: station gunnery control server
   components:
+  - type: ShipRepairable # WOLFGATE(ShipRepair): repairable by crew and the Mono repair tool
+    repairTime: 40
+    repairCost: 150
   - type: Machine
     board: MachineGCSStationCircuitboard
   - type: FireControlServer
@@ -182,6 +200,9 @@
   name: station gunnery control server
   suffix: Enforced Max Consoles
   components:
+  - type: ShipRepairable # WOLFGATE(ShipRepair): repairable by crew and the Mono repair tool
+    repairTime: 40
+    repairCost: 150
   - type: Machine
     board: MachineGCSStationCircuitboard
   - type: FireControlServer
@@ -209,6 +230,9 @@
   placement:
     mode: SnapgridCenter
   components:
+  - type: ShipRepairable # WOLFGATE(ShipRepair): repairable by crew and the Mono repair tool
+    repairTime: 7
+    repairCost: 25
   - type: ApcPowerReceiver
     powerLoad: 200
   - type: ExtensionCableReceiver
