@@ -4,7 +4,7 @@
   id: ModsuitsTech
   name: research-technology-modsuits
   entityIcon: ModsuitCoreStandard
-  discipline: Experimental
+  discipline: NFScience # Horizon: was Experimental, Frontier ignores /Prototypes/Research
   tier: 1
   cost: 5000
   recipeUnlocks:
@@ -26,7 +26,7 @@
   id: ModsuitEquipmentTech
   name: research-technology-modsuit-equipment
   entityIcon: ModsuitModuleThermalRegulator
-  discipline: Experimental
+  discipline: NFScience # Horizon: was Experimental, Frontier ignores /Prototypes/Research
   tier: 1
   cost: 7500
   recipeUnlocks:
@@ -57,7 +57,7 @@
   id: ModsuitEngineeringTech
   name: research-technology-modsuit-engineering
   entityIcon: ModsuitModuleMagboots
-  discipline: Industrial
+  discipline: NFEngineering # Horizon: was Industrial, Frontier ignores /Prototypes/Research
   tier: 2
   cost: 10000
   recipeUnlocks:
@@ -75,7 +75,7 @@
   id: ModsuitAdvancedEngineeringTech
   name: research-technology-modsuit-advanced-engineering
   entityIcon: ModsuitModuleJetpack
-  discipline: Industrial
+  discipline: NFEngineering # Horizon: was Industrial, Frontier ignores /Prototypes/Research
   tier: 3
   cost: 15000
   recipeUnlocks:
@@ -96,7 +96,7 @@
   id: ModsuitSupplyTech
   name: research-technology-modsuit-supply
   entityIcon: ModsuitModuleDrill
-  discipline: Industrial
+  discipline: NFEngineering # Horizon: was Industrial, Frontier ignores /Prototypes/Research
   tier: 2
   cost: 7500
   recipeUnlocks:
@@ -113,7 +113,7 @@
   id: ModsuitMedicalTech
   name: research-technology-modsuit-medical
   entityIcon: ModsuitModuleHealthAnalyzer
-  discipline: CivilianServices
+  discipline: NFMedical # Horizon: was CivilianServices, Frontier ignores /Prototypes/Research
   tier: 2
   cost: 10000
   recipeUnlocks:
@@ -134,7 +134,7 @@
   id: ModsuitServiceTech
   name: research-technology-modsuit-service
   entityIcon: ModsuitModuleBikeHorn
-  discipline: CivilianServices
+  discipline: NFService # Horizon: was CivilianServices, Frontier ignores /Prototypes/Research
   tier: 2
   cost: 5000
   recipeUnlocks:
@@ -155,7 +155,7 @@
   id: ModsuitSecurityTech
   name: research-technology-modsuit-security
   entityIcon: ModsuitModuleVisorSecurity
-  discipline: Arsenal
+  discipline: NFArsenalNfsd # Horizon: was Arsenal, Frontier ignores /Prototypes/Research
   tier: 2
   cost: 10000
   recipeUnlocks:
