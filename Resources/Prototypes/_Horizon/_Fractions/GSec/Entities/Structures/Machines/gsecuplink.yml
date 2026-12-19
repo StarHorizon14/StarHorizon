@@ -1803,7 +1803,7 @@
   description: "Короб на 150 винтовочных патронов калибра .20 от «AnroxComputer's»"
   productEntity: AnCoMagazineBox20
   cost:
-    Speso: 2450
+    Speso: 50000
   categories:
   - GSecUplinkAmmo
 
@@ -1863,7 +1863,7 @@
   description: "Короб на 150 винтовочных патронов калибра .30 от «AnroxComputer's»"
   productEntity: AnCoMagazineBox30
   cost:
-    Speso: 2750
+    Speso: 60000
   categories:
   - GSecUplinkAmmo
 
@@ -1893,7 +1893,7 @@
   description: "Короб на 200 пистолетных патронов калибра .35 от «AnroxComputer's»"
   productEntity: AnCoMagazineBox35
   cost:
-    Speso: 2600
+    Speso: 40000
   categories:
   - GSecUplinkAmmo
 
@@ -1973,7 +1973,7 @@
   description: "Короб на 75 патронов для дробовика калибра .50 дробь «AnroxComputer's»"
   productEntity: AnCoMagazineBox50
   cost:
-    Speso: 7350
+    Speso: 70000
   categories:
   - GSecUplinkAmmo
 

@@ -114,7 +114,7 @@
   - type: DatasetVocalizer
     dataset: AnCoWeaponMateAds
   - type: MarketModifier
-    mod: 15
+    mod: 10
   - type: SpeakOnUIClosed
     pack: GenericVendGoodbyes
   - type: Speech
@@ -176,3 +176,86 @@
    AnCoAxe: 2
    AnCoShovel: 1
    AnCoHammer: 2
+
+- type: entity
+  parent: [VendingMachine, BaseTKAnCoContraband]
+  suffix: StarHorizon, AnCo, Structure
+  id: AnCoVendingPoster
+  name: КорПостер АнКо
+  description: Обычный автомат с плакатами, иногда пропаганда.
+  components:
+  - type: VendingMachine
+    pack: VendingMachineAnCoPoster
+    offState: off
+    brokenState: broken
+    normalState: normal-unshaded
+    denyState: deny-unshaded
+  - type: DatasetVocalizer
+    dataset: AnCoPosterMateAds
+  - type: MarketModifier
+    mod: 15
+  - type: SpeakOnUIClosed
+    pack: GenericVendGoodbyes
+  - type: Speech
+  - type: Sprite
+    sprite: _Horizon/_Fractions/AnCo/Structures/Machines/VendingMachines/poster.rsi
+    layers:
+    - state: "off"
+      map: ["enum.VendingMachineVisualLayers.Base"]
+    - state: "off"
+      map: ["enum.VendingMachineVisualLayers.BaseUnshaded"]
+      shader: unshaded
+    - state: panel
+      map: ["enum.WiresVisualLayers.MaintenancePanel"]
+  - type: PointLight
+    radius: 1.8
+    energy: 1.6
+    color: "#F05A5A"
+  - type: Damageable
+    damageContainer: StructuralInorganic
+    damageModifierSet: StructuralMetallic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 300
+      behaviors:
+        - !type:DoActsBehavior
+          acts: [ "Destruction" ]
+        - !type:PlaySoundBehavior
+          sound:
+            collection: MetalBreak
+        - !type:SpawnEntitiesBehavior
+            spawn:
+              KazmieSheet1:
+                min: 1
+                max: 5
+              ArdonSheet1:
+                min: 1
+                max: 3
+  - type: DisableToolUse
+    screwing: true
+
+- type: vendingMachineInventory
+  id: VendingMachineAnCoPoster
+  startingInventory:
+    AnCoPosterRolledMoney: 3
+    AnCoPosterRolledCorporate: 3
+    AnCoPosterRolledErotic: 3
+    AnCoPosterRolledStarDust: 3
+    AnCoPosterRolledCore: 3
+    AnCoPosterRolledJoin: 3
+    AnCoPosterRolledMiliGalax: 3
+    AnCoPosterRolledSubea: 3
+    AnCoPosterRolledCitadel: 3
+    AnCoPosterRolledRipsoid: 3
+    AnCoPosterRolledDCS: 3
+    AnCoPosterRolledAnCo: 3
+    AnCoPosterRolledShips: 3
+    AnCoPosterRolledAnCologo: 3
+    AnCoPosterRolledReactor: 3
+    AnCoPosterRolledTemperature: 3
+    AnCoPosterRolledPower: 3
+    AnCoPosterRolledSifina: 3
+    AnCoPosterRolledLoading: 3
+    AnCoPosterRolledArdon: 3

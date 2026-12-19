@@ -1,9 +1,634 @@
+- type: constructionGraph
+  id: AnCoAirlock
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: assemblyAnCoAirlock
+      completed:
+      - !type:SetAnchor
+        value: false
+      steps:
+      - material: KazmieSheetStack
+        amount: 10
+      - material: ArdonSheetStack
+        amount: 2
+        doAfter: 5
+    - to: assemblyAnCoAirlockGlass
+      completed:
+      - !type:SetAnchor
+        value: false
+      steps:
+      - material: KazmieSheetStack
+        amount: 5
+      - material: ArdonSheetStack
+        amount: 5
+        doAfter: 5
+    - to: assemblyAnCoAirlockGlassOpen
+      completed:
+      - !type:SetAnchor
+        value: false
+      steps:
+      - material: KazmieSheetStack
+        amount: 2
+      - material: ArdonSheetStack
+        amount: 10
+        doAfter: 5
+    - to: assemblyAnCoAirlockShuttle
+      completed:
+      - !type:SetAnchor
+        value: false
+      steps:
+      - material: KazmieSheetStack
+        amount: 20
+      - material: ArdonSheetStack
+        amount: 5
+        doAfter: 5
+    - to: assemblyAnCoAirlockGlassShuttle
+      completed:
+      - !type:SetAnchor
+        value: false
+      steps:
+      - material: KazmieSheetStack
+        amount: 5
+      - material: ArdonSheetStack
+        amount: 20
+        doAfter: 5
+    - to: assemblyAnCoBlastDoor
+      completed:
+      - !type:SetAnchor
+        value: false
+      steps:
+      - material: KazmieSheetStack
+        amount: 20
+      - material: ArdonSheetStack
+        amount: 5
+        doAfter: 5
+
+
+  - node: assemblyAnCoAirlock
+    entity: AnCoAirlockAssembly
+    actions:
+    - !type:SnapToGrid {}
+    - !type:SetAnchor {}
+    edges:
+    - to: wiredAnCoAirlock
+      conditions:
+      - !type:EntityAnchored {}
+      steps:
+      - material: ArdonSheetStack
+        amount: 2
+        doAfter: 5
+    - to: start
+      conditions:
+      - !type:EntityAnchored
+        anchored: false
+      completed:
+      - !type:SpawnPrototype
+        prototype: KazmieSheet1
+        amount: 10
+      - !type:SpawnPrototype
+        prototype: ArdonSheet1
+        amount: 2
+      - !type:DeleteEntity {}
+      steps:
+      - tool: Welding
+        doAfter: 5
+
+  - node: assemblyAnCoAirlockGlass
+    entity: AnCoAirlockGlassAssembly
+    actions:
+    - !type:SnapToGrid {}
+    - !type:SetAnchor {}
+    edges:
+    - to: wiredAnCoAirlockGlass
+      conditions:
+      - !type:EntityAnchored {}
+      steps:
+      - material: ArdonSheetStack
+        amount: 2
+        doAfter: 5
+    - to: start
+      conditions:
+      - !type:EntityAnchored
+        anchored: false
+      completed:
+      - !type:SpawnPrototype
+        prototype: KazmieSheet1
+        amount: 5
+      - !type:SpawnPrototype
+        prototype: ArdonSheet1
+        amount: 5
+      - !type:DeleteEntity {}
+      steps:
+      - tool: Welding
+        doAfter: 5
+
+  - node: assemblyAnCoAirlockGlassOpen
+    entity: AnCoAirlockGlassOpenAssembly
+    actions:
+    - !type:SnapToGrid {}
+    - !type:SetAnchor {}
+    edges:
+    - to: wiredAnCoAirlockGlassOpen
+      conditions:
+      - !type:EntityAnchored {}
+      steps:
+      - material: ArdonSheetStack
+        amount: 2
+        doAfter: 5
+    - to: start
+      conditions:
+      - !type:EntityAnchored
+        anchored: false
+      completed:
+      - !type:SpawnPrototype
+        prototype: KazmieSheet1
+        amount: 2
+      - !type:SpawnPrototype
+        prototype: ArdonSheet1
+        amount: 10
+      - !type:DeleteEntity {}
+      steps:
+      - tool: Welding
+        doAfter: 5
+
+  - node: assemblyAnCoAirlockShuttle
+    entity: AnCoAirlockShuttleAssembly
+    actions:
+    - !type:SnapToGrid {}
+    - !type:SetAnchor {}
+    edges:
+    - to: wiredAnCoAirlockShuttle
+      conditions:
+      - !type:EntityAnchored {}
+      steps:
+      - material: ArdonSheetStack
+        amount: 2
+        doAfter: 5
+    - to: start
+      conditions:
+      - !type:EntityAnchored
+        anchored: false
+      completed:
+      - !type:SpawnPrototype
+        prototype: KazmieSheet1
+        amount: 20
+      - !type:SpawnPrototype
+        prototype: ArdonSheet1
+        amount: 5
+      - !type:DeleteEntity {}
+      steps:
+      - tool: Welding
+        doAfter: 5
+
+  - node: assemblyAnCoAirlockGlassShuttle
+    entity: AnCoAirlockGlassShuttleAssembly
+    actions:
+    - !type:SnapToGrid {}
+    - !type:SetAnchor {}
+    edges:
+    - to: wiredAnCoAirlockGlassShuttle
+      conditions:
+      - !type:EntityAnchored {}
+      steps:
+      - material: ArdonSheetStack
+        amount: 2
+        doAfter: 5
+    - to: start
+      conditions:
+      - !type:EntityAnchored
+        anchored: false
+      completed:
+      - !type:SpawnPrototype
+        prototype: KazmieSheet1
+        amount: 5
+      - !type:SpawnPrototype
+        prototype: ArdonSheet1
+        amount: 20
+      - !type:DeleteEntity {}
+      steps:
+      - tool: Welding
+        doAfter: 5
+
+  - node: assemblyAnCoBlastDoor
+    entity: AnCoBlastDoorAssembly
+    actions:
+    - !type:SnapToGrid {}
+    - !type:SetAnchor {}
+    edges:
+    - to: wiredAnCoBlastDoor
+      conditions:
+      - !type:EntityAnchored {}
+      steps:
+      - material: ArdonSheetStack
+        amount: 2
+        doAfter: 5
+    - to: start
+      conditions:
+      - !type:EntityAnchored
+        anchored: false
+      completed:
+      - !type:SpawnPrototype
+        prototype: KazmieSheet1
+        amount: 20
+      - !type:SpawnPrototype
+        prototype: ArdonSheet1
+        amount: 5
+      - !type:DeleteEntity {}
+      steps:
+      - tool: Welding
+        doAfter: 5  
+
+  - node: wiredAnCoAirlock
+    entity: AnCoAirlockAssembly
+    edges:
+    - to: electronicsAnCoAirlock
+      conditions:
+      - !type:EntityAnchored {}
+      steps:
+      - tag: AnCoDoorElectronics
+        store: board
+        name: construction-graph-component-door-electronics-circuit-board
+        icon:
+          sprite: "_Horizon/_Fractions/AnCo/Objects/Misc/ciruitboard.rsi"
+          state: "boardairlock"
+        doAfter: 3
+    - to: assemblyAnCoAirlock
+      completed:
+      - !type:SpawnPrototype
+        prototype: ArdonSheet1
+        amount: 2
+      steps:
+      - tool: Prying
+        doAfter: 2.5
+  - node: wiredAnCoAirlockGlass
+    entity: AnCoAirlockGlassAssembly
+    edges:
+    - to: electronicsAnCoAirlockGlass
+      conditions:
+      - !type:EntityAnchored {}
+      steps:
+      - tag: AnCoDoorElectronics
+        store: board
+        name: construction-graph-component-door-electronics-circuit-board
+        icon:
+          sprite: "_Horizon/_Fractions/AnCo/Objects/Misc/ciruitboard.rsi"
+          state: "boardairlock"
+        doAfter: 3
+    - to: assemblyAnCoAirlockGlass
+      completed:
+      - !type:SpawnPrototype
+        prototype: ArdonSheet1
+        amount: 2
+      steps:
+      - tool: Prying
+        doAfter: 2.5
+  - node: wiredAnCoAirlockGlassOpen
+    entity: AnCoAirlockGlassOpenAssembly
+    edges:
+    - to: electronicsAnCoAirlockGlassOpen
+      conditions:
+      - !type:EntityAnchored {}
+      steps:
+      - tag: AnCoDoorElectronics
+        store: board
+        name: construction-graph-component-door-electronics-circuit-board
+        icon:
+          sprite: "_Horizon/_Fractions/AnCo/Objects/Misc/ciruitboard.rsi"
+          state: "boardairlock"
+        doAfter: 3
+    - to: assemblyAnCoAirlockGlassOpen
+      completed:
+      - !type:SpawnPrototype
+        prototype: ArdonSheet1
+        amount: 2
+      steps:
+      - tool: Prying
+        doAfter: 2.5
+  - node: wiredAnCoAirlockShuttle
+    entity: AnCoAirlockShuttleAssembly
+    edges:
+    - to: electronicsAnCoAirlockShuttle
+      conditions:
+      - !type:EntityAnchored {}
+      steps:
+      - tag: AnCoDoorElectronics
+        store: board
+        name: construction-graph-component-door-electronics-circuit-board
+        icon:
+          sprite: "_Horizon/_Fractions/AnCo/Objects/Misc/ciruitboard.rsi"
+          state: "boardairlock"
+        doAfter: 3
+    - to: assemblyAnCoAirlockShuttle
+      completed:
+      - !type:SpawnPrototype
+        prototype: ArdonSheet1
+        amount: 2
+      steps:
+      - tool: Prying
+        doAfter: 2.5
+
+  - node: wiredAnCoAirlockGlassShuttle
+    entity: AnCoAirlockGlassShuttleAssembly
+    edges:
+    - to: electronicsAnCoAirlockGlassShuttle
+      conditions:
+      - !type:EntityAnchored {}
+      steps:
+      - tag: AnCoDoorElectronics
+        store: board
+        name: construction-graph-component-door-electronics-circuit-board
+        icon:
+          sprite: "_Horizon/_Fractions/AnCo/Objects/Misc/ciruitboard.rsi"
+          state: "boardairlock"
+        doAfter: 3
+    - to: assemblyAnCoAirlockGlassShuttle
+      completed:
+      - !type:SpawnPrototype
+        prototype: ArdonSheet1
+        amount: 2
+      steps:
+      - tool: Prying
+        doAfter: 2.5
+
+  - node: wiredAnCoBlastDoor
+    entity: AnCoBlastDoorAssembly
+    edges:
+    - to: electronicsAnCoBlastDoor
+      conditions:
+      - !type:EntityAnchored {}
+      steps:
+      - tag: AnCoDoorElectronics
+        store: board
+        name: construction-graph-component-door-electronics-circuit-board
+        icon:
+          sprite: "_Horizon/_Fractions/AnCo/Objects/Misc/ciruitboard.rsi"
+          state: "boardairlock"
+        doAfter: 3
+    - to: assemblyAnCoBlastDoor
+      completed:
+      - !type:SpawnPrototype
+        prototype: ArdonSheet1
+        amount: 2
+      steps:
+      - tool: Prying
+        doAfter: 2.5
+
+  - node: electronicsAnCoAirlock
+    edges:
+    - to: airlockAnCoAirlock
+      conditions:
+      - !type:EntityAnchored {}
+      steps:
+      - tool: Screwing
+        doAfter: 2.5
+    - to: wiredAnCoAirlock
+      conditions:
+      - !type:EntityAnchored {}
+      completed:
+      - !type:EmptyAllContainers
+        pickup: true
+        emptyAtUser: true
+      steps:
+      - tool: Prying
+        doAfter: 5
+
+  - node: electronicsAnCoAirlockGlass
+    edges:
+    - to: airlockAnCoAirlockGlass
+      conditions:
+      - !type:EntityAnchored {}
+      steps:
+      - tool: Screwing
+        doAfter: 2.5
+    - to: wiredAnCoAirlockGlass
+      conditions:
+      - !type:EntityAnchored {}
+      completed:
+      - !type:EmptyAllContainers
+        pickup: true
+        emptyAtUser: true
+      steps:
+      - tool: Prying
+        doAfter: 5
+
+  - node: electronicsAnCoAirlockGlassOpen
+    edges:
+    - to: airlockAnCoAirlockGlassOpen
+      conditions:
+      - !type:EntityAnchored {}
+      steps:
+      - tool: Screwing
+        doAfter: 2.5
+    - to: wiredAnCoAirlockGlassOpen
+      conditions:
+      - !type:EntityAnchored {}
+      completed:
+      - !type:EmptyAllContainers
+        pickup: true
+        emptyAtUser: true
+      steps:
+      - tool: Prying
+        doAfter: 5
+
+  - node: electronicsAnCoAirlockShuttle
+    edges:
+    - to: airlockAnCoAirlockShuttle
+      conditions:
+      - !type:EntityAnchored {}
+      steps:
+      - tool: Screwing
+        doAfter: 2.5
+    - to: wiredAnCoAirlockShuttle
+      conditions:
+      - !type:EntityAnchored {}
+      completed:
+      - !type:EmptyAllContainers
+        pickup: true
+        emptyAtUser: true
+      steps:
+      - tool: Prying
+        doAfter: 5
+
+  - node: electronicsAnCoAirlockGlassShuttle
+    edges:
+    - to: airlockAnCoAirlockGlassShuttle
+      conditions:
+      - !type:EntityAnchored {}
+      steps:
+      - tool: Screwing
+        doAfter: 2.5
+    - to: wiredAnCoAirlockGlassShuttle
+      conditions:
+      - !type:EntityAnchored {}
+      completed:
+      - !type:EmptyAllContainers
+        pickup: true
+        emptyAtUser: true
+      steps:
+      - tool: Prying
+        doAfter: 5
+
+  - node: electronicsAnCoBlastDoor
+    edges:
+    - to: airlockAnCoBlastDoor
+      conditions:
+      - !type:EntityAnchored {}
+      steps:
+      - tool: Screwing
+        doAfter: 2.5
+    - to: wiredAnCoBlastDoor
+      conditions:
+      - !type:EntityAnchored {}
+      completed:
+      - !type:EmptyAllContainers
+        pickup: true
+        emptyAtUser: true
+      steps:
+      - tool: Prying
+        doAfter: 5
+
+  - node: airlockAnCoAirlock
+    entity: AnCoAirlock
+    doNotReplaceInheritingEntities: true
+    actions:
+    - !type:SetWiresPanelSecurity
+      wiresAccessible: true
+    edges:
+    - to: wiredAnCoAirlock
+      conditions:
+      - !type:EntityAnchored {}
+      - !type:DoorWelded {}
+      - !type:DoorBolted
+        value: false
+      - !type:WirePanel {}
+      - !type:AllWiresCut
+      completed:
+      - !type:EmptyAllContainers
+        pickup: true
+        emptyAtUser: true
+      steps:
+      - tool: Prying
+        doAfter: 5
+
+  - node: airlockAnCoAirlockGlass
+    entity: AnCoAirlockGlass
+    doNotReplaceInheritingEntities: true
+    actions:
+    - !type:SetWiresPanelSecurity
+      wiresAccessible: true
+    edges:
+    - to: wiredAnCoAirlockGlass
+      conditions:
+      - !type:EntityAnchored {}
+      - !type:DoorWelded {}
+      - !type:DoorBolted
+        value: false
+      - !type:WirePanel {}
+      - !type:AllWiresCut
+      completed:
+      - !type:EmptyAllContainers
+        pickup: true
+        emptyAtUser: true
+      steps:
+      - tool: Prying
+        doAfter: 5
+
+  - node: airlockAnCoAirlockGlassOpen
+    entity: AnCoAirlockGlassOpen
+    doNotReplaceInheritingEntities: true
+    actions:
+    - !type:SetWiresPanelSecurity
+      wiresAccessible: true
+    edges:
+    - to: wiredAnCoAirlockGlassOpen
+      conditions:
+      - !type:EntityAnchored {}
+      - !type:DoorWelded {}
+      - !type:DoorBolted
+        value: false
+      - !type:WirePanel {}
+      - !type:AllWiresCut
+      completed:
+      - !type:EmptyAllContainers
+        pickup: true
+        emptyAtUser: true
+      steps:
+      - tool: Prying
+        doAfter: 5
+
+  - node: airlockAnCoAirlockShuttle
+    entity: AnCoAirlockShuttle
+    doNotReplaceInheritingEntities: true
+    actions:
+    - !type:SetWiresPanelSecurity
+      wiresAccessible: true
+    edges:
+    - to: wiredAnCoAirlockShuttle
+      conditions:
+      - !type:EntityAnchored {}
+      - !type:DoorWelded {}
+      - !type:DoorBolted
+        value: false
+      - !type:WirePanel {}
+      - !type:AllWiresCut
+      completed:
+      - !type:EmptyAllContainers
+        pickup: true
+        emptyAtUser: true
+      steps:
+      - tool: Prying
+        doAfter: 5
+
+  - node: airlockAnCoAirlockGlassShuttle
+    entity: AnCoAirlockGlassShuttle
+    doNotReplaceInheritingEntities: true
+    actions:
+    - !type:SetWiresPanelSecurity
+      wiresAccessible: true
+    edges:
+    - to: wiredAnCoAirlockGlassShuttle
+      conditions:
+      - !type:EntityAnchored {}
+      - !type:DoorWelded {}
+      - !type:DoorBolted
+        value: false
+      - !type:WirePanel {}
+      - !type:AllWiresCut
+      completed:
+      - !type:EmptyAllContainers
+        pickup: true
+        emptyAtUser: true
+      steps:
+      - tool: Prying
+        doAfter: 5
+
+  - node: airlockAnCoBlastDoor
+    entity: AnCoBlastDoor
+    doNotReplaceInheritingEntities: true
+    actions:
+    - !type:SetWiresPanelSecurity
+      wiresAccessible: true
+    edges:
+    - to: wiredAnCoBlastDoor
+      conditions:
+      - !type:EntityAnchored {}
+      - !type:DoorWelded {}
+      completed:
+      - !type:EmptyAllContainers
+        pickup: true
+        emptyAtUser: true
+      steps:
+      - tool: Prying
+        doAfter: 5
+
 - type: construction
   id: AnCoAirlock
   name: construction-an-co-airlock-name
-  graph: GraphAnCoAirlock
+  graph: AnCoAirlock
   startNode: start
-  targetNode: NodeAnCoAirlock
+  targetNode: airlockAnCoAirlock
   category: construction-category-structures
   canBuildInImpassable: true
   conditions:
@@ -15,9 +640,9 @@
 - type: construction
   id: AnCoAirlockGlass
   name: construction-an-co-airlock-glass-name
-  graph: GraphAnCoAirlock
+  graph: AnCoAirlock
   startNode: start
-  targetNode: NodeAnCoAirlockGlass
+  targetNode: airlockAnCoAirlockGlass
   category: construction-category-structures
   canBuildInImpassable: true
   conditions:
@@ -29,9 +654,9 @@
 - type: construction
   id: AnCoAirlockGlassOpen
   name: construction-an-co-airlock-glass-open-name
-  graph: GraphAnCoAirlock
+  graph: AnCoAirlock
   startNode: start
-  targetNode: NodeAnCoAirlockGlassOpen
+  targetNode: airlockAnCoAirlockGlassOpen
   category: construction-category-structures
   canBuildInImpassable: true
   conditions:
@@ -43,9 +668,9 @@
 - type: construction
   id: AnCoAirlockShuttle
   name: construction-an-co-airlock-shuttle-name
-  graph: GraphAnCoAirlock
+  graph: AnCoAirlock
   startNode: start
-  targetNode: NodeAnCoAirlockShuttle
+  targetNode: airlockAnCoAirlockShuttle
   category: construction-category-structures
   canBuildInImpassable: true
   conditions:
@@ -57,9 +682,9 @@
 - type: construction
   id: AnCoAirlockGlassShuttle
   name: construction-an-co-airlock-glass-shuttle-name
-  graph: GraphAnCoAirlock
+  graph: AnCoAirlock
   startNode: start
-  targetNode: NodeAnCoAirlockGlassShuttle
+  targetNode: airlockAnCoAirlockGlassShuttle
   category: construction-category-structures
   canBuildInImpassable: true
   conditions:
@@ -68,164 +693,14 @@
   placementMode: SnapgridCenter
   canRotate: true
 
-- type: constructionGraph
-  id: GraphAnCoAirlock
-  start: start
-  graph:
-    - node: start
-      edges:
-        - to: NodeAnCoAirlock
-          steps:
-            - material: KazmieSheetStack
-              amount: 10
-            - material: ArdonSheetStack
-              amount: 2
-              doAfter: 5
-        - to: NodeAnCoAirlockGlass
-          steps:
-            - material: KazmieSheetStack
-              amount: 5
-            - material: ArdonSheetStack
-              amount: 5
-              doAfter: 5
-        - to: NodeAnCoAirlockGlassOpen
-          steps:
-            - material: KazmieSheetStack
-              amount: 2
-            - material: ArdonSheetStack
-              amount: 10
-              doAfter: 5
-        - to: NodeAnCoAirlockShuttle
-          steps:
-            - material: KazmieSheetStack
-              amount: 20
-            - material: ArdonSheetStack
-              amount: 5
-              doAfter: 5
-        - to: NodeAnCoAirlockGlassShuttle
-          steps:
-            - material: KazmieSheetStack
-              amount: 5
-            - material: ArdonSheetStack
-              amount: 20
-              doAfter: 5
-
-    - node: NodeAnCoAirlock
-      entity: AnCoAirlock
-      edges:
-        - to: start
-          completed:
-            - !type:GivePrototype
-              prototype: ArdonSheet1
-              amount: 2
-            - !type:GivePrototype
-              prototype: KazmieSheet1
-              amount: 10
-            - !type:DeleteEntity {}
-          steps:
-            - tool: Welding
-              doAfter: 5
-            - tool: Prying
-              doAfter: 2
-            - tool: Anchoring
-              doAfter: 2
-            - tool: Prying
-              doAfter: 2
-            - tool: Welding
-              doAfter: 5
-
-    - node: NodeAnCoAirlockGlass
-      entity: AnCoAirlockGlass
-      edges:
-        - to: start
-          completed:
-            - !type:GivePrototype
-              prototype: ArdonSheet1
-              amount: 5
-            - !type:GivePrototype
-              prototype: KazmieSheet1
-              amount: 5
-            - !type:DeleteEntity {}
-          steps:
-            - tool: Welding
-              doAfter: 5
-            - tool: Prying
-              doAfter: 2
-            - tool: Anchoring
-              doAfter: 2
-            - tool: Prying
-              doAfter: 2
-            - tool: Welding
-              doAfter: 5
-
-    - node: NodeAnCoAirlockGlassOpen
-      entity: AnCoAirlockGlassOpen
-      edges:
-        - to: start
-          completed:
-            - !type:GivePrototype
-              prototype: ArdonSheet1
-              amount: 10
-            - !type:GivePrototype
-              prototype: KazmieSheet1
-              amount: 2
-            - !type:DeleteEntity {}
-          steps:
-            - tool: Welding
-              doAfter: 5
-            - tool: Prying
-              doAfter: 2
-            - tool: Anchoring
-              doAfter: 2
-            - tool: Prying
-              doAfter: 2
-            - tool: Welding
-              doAfter: 5
-
-    - node: NodeAnCoAirlockShuttle
-      entity: AnCoAirlockShuttle
-      edges:
-        - to: start
-          completed:
-            - !type:GivePrototype
-              prototype: ArdonSheet1
-              amount: 5
-            - !type:GivePrototype
-              prototype: KazmieSheet1
-              amount: 20
-            - !type:DeleteEntity {}
-          steps:
-            - tool: Welding
-              doAfter: 5
-            - tool: Prying
-              doAfter: 2
-            - tool: Anchoring
-              doAfter: 2
-            - tool: Prying
-              doAfter: 2
-            - tool: Welding
-              doAfter: 5
-
-    - node: NodeAnCoAirlockGlassShuttle
-      entity: AnCoAirlockGlassShuttle
-      edges:
-        - to: start
-          completed:
-            - !type:GivePrototype
-              prototype: ArdonSheet1
-              amount: 20
-            - !type:GivePrototype
-              prototype: KazmieSheet1
-              amount: 5
-            - !type:DeleteEntity {}
-          steps:
-            - tool: Welding
-              doAfter: 5
-            - tool: Prying
-              doAfter: 2
-            - tool: Anchoring
-              doAfter: 2
-            - tool: Prying
-              doAfter: 2
-            - tool: Welding
-              doAfter: 5
+- type: construction
+  id: AnCoBlastDoor
+  name: гермозатвор АнКо
+  graph: AnCoAirlock
+  startNode: start
+  targetNode: airlockAnCoBlastDoor
+  category: construction-category-structures
+  canBuildInImpassable: true
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canRotate: true

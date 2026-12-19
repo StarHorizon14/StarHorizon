@@ -1,0 +1,161 @@
+# Бронепластины.
+# Замедляют того, кто их несёт (в любом месте инвентаря, включая рюкзак): множители перемножаются.
+# Работают только когда лежат в контейнере (хранилище/слоте) одежды,
+# надетой в слот комбинезона, РПС (пояса) или верхней одежды.
+# По умолчанию в одной вещи работает одна пластина (см. ArmorPlateHolder).
+
+- type: entity
+  abstract: true
+  parent: BaseItem
+  id: BaseArmorPlateAnCo
+  name: бронепластина АнКо
+  description: Специализированная бронепластина, на все случаи в бою.
+  components:
+  - type: Sprite
+    sprite: _Horizon/_Fractions/AnCo/Objects/Misc/armorplate.rsi
+    layers:
+    - state: metal-icon
+  - type: Item
+    sprite: _Horizon/_Fractions/AnCo/Objects/Misc/armorplate.rsi
+    size: Normal
+  - type: Appearance
+  - type: Tag
+    tags:
+    - ArmorPlate
+  - type: PhysicalComposition
+    materialComposition:
+      Kazmie: 500
+      Ardon: 500
+  - type: StaticPrice
+    price: 150
+
+- type: entity
+  parent: BaseArmorPlateAnCo
+  id: AnCoArmorPlateBase
+  suffix: StarHorizon, AnCo
+  components:
+  - type: Sprite
+    layers:
+    - state: base-icon
+  - type: ArmorPlate
+    spritePrefix: base
+    walkSpeedModifier: 0.97
+    sprintSpeedModifier: 0.97
+    maxDurability: 100
+    modifiers:
+      coefficients:
+        Blunt: 0.8
+        Slash: 0.8
+        Piercing: 0.8
+        Heat: 0.8
+        Radiation: 0.8
+
+- type: entity
+  parent: BaseArmorPlateAnCo
+  id: AnCoArmorPlateBrute
+  suffix: StarHorizon, AnCo
+  components:
+  - type: Sprite
+    layers:
+    - state: brute-icon
+  - type: ArmorPlate
+    spritePrefix: brute
+    walkSpeedModifier: 0.97
+    sprintSpeedModifier: 0.97
+    maxDurability: 100
+    modifiers:
+      coefficients:
+        Blunt: 0.6
+        Slash: 0.9
+        Piercing: 0.9
+        Heat: 0.9
+        Radiation: 0.9
+
+- type: entity
+  parent: BaseArmorPlateAnCo
+  id: AnCoArmorPlateSlice
+  suffix: StarHorizon, AnCo
+  components:
+  - type: Sprite
+    layers:
+    - state: slice-icon
+  - type: ArmorPlate
+    spritePrefix: slice
+    walkSpeedModifier: 0.97
+    sprintSpeedModifier: 0.97
+    maxDurability: 100
+    modifiers:
+      coefficients:
+        Blunt: 0.9
+        Slash: 0.6
+        Piercing: 0.9
+        Heat: 0.9
+        Radiation: 0.9
+
+- type: entity
+  parent: BaseArmorPlateAnCo
+  id: AnCoArmorPlatePirs
+  suffix: StarHorizon, AnCo
+  components:
+  - type: Sprite
+    layers:
+    - state: pirs-icon
+  - type: ArmorPlate
+    spritePrefix: pirs
+    walkSpeedModifier: 0.97
+    sprintSpeedModifier: 0.97
+    maxDurability: 100
+    modifiers:
+      coefficients:
+        Blunt: 0.9
+        Slash: 0.9
+        Piercing: 0.6
+        Heat: 0.9
+        Radiation: 0.9
+
+- type: entity
+  parent: BaseArmorPlateAnCo
+  id: AnCoArmorPlateHeat
+  suffix: StarHorizon, AnCo
+  components:
+  - type: Sprite
+    layers:
+    - state: heat-icon
+  - type: ArmorPlate
+    spritePrefix: heat
+    walkSpeedModifier: 0.97
+    sprintSpeedModifier: 0.97
+    maxDurability: 100
+    modifiers:
+      coefficients:
+        Blunt: 0.9
+        Slash: 0.9
+        Piercing: 0.9
+        Heat: 0.6
+        Radiation: 0.9
+
+- type: entity
+  parent: BaseArmorPlateAnCo
+  id: AnCoArmorPlateRad
+  suffix: StarHorizon, AnCo
+  components:
+  - type: Sprite
+    layers:
+    - state: rad-icon
+  - type: ArmorPlate
+    spritePrefix: rad
+    walkSpeedModifier: 0.97
+    sprintSpeedModifier: 0.97
+    maxDurability: 100
+    modifiers:
+      coefficients:
+        Blunt: 0.9
+        Slash: 0.9
+        Piercing: 0.9
+        Heat: 0.9
+        Radiation: 0.6
+
+# Слот под бронепластину для одежды (комбинезон, РПС, верхняя одежда).
+# Подключается дополнительным родителем: parent: [ClothingOuterVest..., ArmorPlateSlotBase]
+# Пластина в слоте имеет приоритет над пластинами в хранилище вещи.
+

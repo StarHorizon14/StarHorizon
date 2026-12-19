@@ -1,0 +1,138 @@
+- type: vessel
+  id: AnCoBugShuttle # id шаттла
+  parent: BaseVessel
+  name: AC Bug
+  description: Самый робастный шаттл на сервере 
+  price: 50000
+  category: Small # Размер шаттла
+  group: Custom # Группа шаттлов
+  shuttlePath: /Maps/_Horizon/_Fraction/AnCo/Shuttle/Bug.yml
+  class: # Тип шаттла
+  - Civilian 
+  engine: # На каком двигателе работает шаттл
+  - RTG
+
+- type: gameMap
+  id: AnCoBugShuttle
+  mapName: 'AC Bug '
+  mapPath: /Maps/_Horizon/_Fraction/AnCo/Shuttle/Bug.yml
+  minPlayers: 0
+  stations:
+    AnCoBugShuttle: #тут нужно указать свой id шаттла
+      stationProto: StandardFrontierVessel
+      components:
+        - type: StationNameSetup
+          mapNameTemplate: 'Bug {1}' # Имя шаттла которое генерируется и отображается в игре
+          nameGenerator:
+            !type:NanotrasenNameGenerator
+            prefixCreator: '14'
+        - type: StationJobs # Доступные должности на шаттле используйте только голограммные должности
+          availableJobs:
+            ContractorInterview: [ 0, 0 ]
+            PilotInterview: [ 0, 0 ]
+            MercenaryInterview: [ 0, 0 ]
+
+- type: vessel
+  id: AnCoDubberShuttle
+  parent: BaseVessel
+  name: AC Dabber
+  description: Once a scout ship serving with the Nanotrasen Marine Expeditionary Forces, this now decommissioned expedition capable ship can be yours!
+  price: 100000 # 34200 0.3 44460 Still short of 50k, but slightly less 
+  category: Medium
+  group: Custom
+  shuttlePath: /Maps/_Horizon/_Fraction/AnCo/Shuttle/CivilianDabber.yml
+  guidebookPage: Null
+  class: # Тип шаттла
+  - Civilian 
+  engine: # На каком двигателе работает шаттл
+  - RTG
+
+- type: gameMap
+  id: AnCoDubberShuttle
+  mapName: 'AC Dubber '
+  mapPath: /Maps/_Horizon/_Fraction/AnCo/Shuttle/CivilianDabber.yml
+  minPlayers: 0
+  stations:
+    AnCoDubberShuttle: #тут нужно указать свой id шаттла
+      stationProto: StandardFrontierVessel
+      components:
+        - type: StationNameSetup
+          mapNameTemplate: 'Dubber {1}' # Имя шаттла которое генерируется и отображается в игре
+          nameGenerator:
+            !type:NanotrasenNameGenerator
+            prefixCreator: '14'
+        - type: StationJobs # Доступные должности на шаттле используйте только голограммные должности
+          availableJobs:
+            ContractorInterview: [ 0, 0 ]
+            PilotInterview: [ 0, 0 ]
+            MercenaryInterview: [ 0, 0 ]
+
+- type: vessel
+  id: AnCoDeltaShuttle
+  parent: BaseVessel
+  name: AC Delta
+  description: Once a scout ship serving with the Nanotrasen Marine Expeditionary Forces, this now decommissioned expedition capable ship can be yours!
+  price: 150000 # 34200 0.3 44460 Still short of 50k, but slightly less 
+  category: Medium
+  group: Custom
+  shuttlePath: /Maps/_Horizon/_Fraction/AnCo/Shuttle/CivilianDelta.yml
+  guidebookPage: Null
+  class:
+  - Civilian 
+  engine: # На каком двигателе работает шаттл
+  - RTG
+
+- type: gameMap
+  id: AnCoDeltaShuttle
+  mapName: 'AC Delta '
+  mapPath: /Maps/_Horizon/_Fraction/AnCo/Shuttle/CivilianDelta.yml
+  minPlayers: 0
+  stations:
+    AnCoDeltaShuttle: #тут нужно указать свой id шаттла
+      stationProto: StandardFrontierVessel
+      components:
+        - type: StationNameSetup
+          mapNameTemplate: 'Delta {1}' # Имя шаттла которое генерируется и отображается в игре
+          nameGenerator:
+            !type:NanotrasenNameGenerator
+            prefixCreator: '14'
+        - type: StationJobs # Доступные должности на шаттле используйте только голограммные должности
+          availableJobs:
+            ContractorInterview: [ 0, 0 ]
+            PilotInterview: [ 0, 0 ]
+            MercenaryInterview: [ 0, 0 ]
+
+- type: vessel
+  id: AnCoEnvoyShuttle
+  parent: BaseVessel
+  name: AC Envoy
+  description: Once a scout ship serving with the Nanotrasen Marine Expeditionary Forces, this now decommissioned expedition capable ship can be yours!
+  price: 50000 # 34200 0.3 44460 Still short of 50k, but slightly less 
+  category: Small
+  group: Custom
+  shuttlePath: /Maps/_Horizon/_Fraction/AnCo/Shuttle/Envoy.yml
+  guidebookPage: Null
+  class:
+  - Civilian 
+  engine: # На каком двигателе работает шаттл
+  - RTG
+
+- type: gameMap
+  id: AnCoEnvoyShuttle
+  mapName: 'AC Envoy '
+  mapPath: /Maps/_Horizon/_Fraction/AnCo/Shuttle/Envoy.yml
+  minPlayers: 0
+  stations:
+    AnCoEnvoyShuttle: #тут нужно указать свой id шаттла
+      stationProto: StandardFrontierVessel
+      components:
+        - type: StationNameSetup
+          mapNameTemplate: 'Envoy {1}' # Имя шаттла которое генерируется и отображается в игре
+          nameGenerator:
+            !type:NanotrasenNameGenerator
+            prefixCreator: '14'
+        - type: StationJobs # Доступные должности на шаттле используйте только голограммные должности
+          availableJobs:
+            ContractorInterview: [ 0, 0 ]
+            PilotInterview: [ 0, 0 ]
+            MercenaryInterview: [ 0, 0 ]

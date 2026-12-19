@@ -1,7 +1,7 @@
 - type: entity
   id: AnCoBusinessCard
   name: визитка АнКо
-  parent: [ Paper, BaseAnCoContraband ] # Frontier: BaseSyndicateContraband<BaseC3SyndicateContrabandNoValue
+  parent: Paper # Frontier: BaseSyndicateContraband<BaseC3SyndicateContrabandNoValue
   description: Черная карточка из казмия с голотипом AnroxComputer`s
   components:
     - type: Sprite

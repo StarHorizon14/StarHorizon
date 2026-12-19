@@ -81,3 +81,17 @@
   - type: Sprite
     sprite: _Horizon/_Fractions/AnCo/Objects/Misc/stamps.rsi
     state: stamp
+
+- type: entity
+  name: печать МпаК АнКо
+  parent: [RubberStampBase, BaseAnCoContraband]
+  suffix: StarHorizon, AnCo
+  id: RubberStampAnCoMpac
+  components:
+  - type: Stamp
+    stampedName: "МпАК АнКо"
+    stampedColor: "#b30e0e"
+    stampState: "paper_stamp-mpac"
+  - type: Sprite
+    sprite: _Horizon/_Fractions/AnCo/Objects/Misc/stamps.rsi
+    state: stamp

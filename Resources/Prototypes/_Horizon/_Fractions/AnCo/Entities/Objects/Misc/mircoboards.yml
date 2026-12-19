@@ -113,6 +113,28 @@
       Capacitor: 4
 
 - type: entity
+  id: CryptominerHubMachineCircuitboard
+  parent: [BaseItem, BaseTKAnCoContraband]
+  name: микросхема хаба криптомайнеров АнКо
+  description: Красная прозрачная микросхема с множеством разъёмов для связи.
+  components:
+  - type: Sprite
+    sprite: _Horizon/_Fractions/AnCo/Objects/Misc/ciruitboard.rsi
+    state: boardcrypto
+  - type: Item
+    storedRotation: -90
+  - type: StaticPrice
+    price: 50
+  - type: MachineBoard
+    prototype: CryptominerHub
+    stackRequirements:
+      ArdonSheetStack: 10
+      KazmieSheetStack: 20
+    requirements:
+      MatterBin: 1
+      Capacitor: 2
+
+- type: entity
   id: EngineMachineCircuitboard
   parent: [BaseItem, BaseAnCoContraband]
   name: микросхема двигателя
@@ -287,6 +309,28 @@
       Kazmie: 10
 
 - type: entity
+  id: AnCoComputerScanMassCircuitboard
+  parent: [BaseComputerCircuitboard, BaseAnCoContraband]
+  name: микросхема консоли сканера масс
+  description: Красная прозрачная микросхема. Вы ощущаете исходящее от неё тепло.
+  components:
+  - type: Sprite
+    sprite: _Horizon/_Fractions/AnCo/Objects/Misc/ciruitboard.rsi
+    state: boardconsole
+  - type: Item
+    storedRotation: -90
+  - type: StaticPrice
+    price: 100
+  - type: ComputerBoard
+    prototype: AnCoComputerScanMass
+  - type: ComputerTabletopBoard
+    prototype: AnCoComputerScanMassTable
+  - type: PhysicalComposition
+    materialComposition:
+      Ardon: 100
+      Kazmie: 10
+
+- type: entity
   id: AnCoMachineGCSHighCircuitboard
   parent: [BaseItem, BaseTKAnCoContraband]
   name: микросхема сервера контроля орудий АнКо
@@ -307,3 +351,56 @@
     requirements:
       MatterBin: 2
       Capacitor: 10
+
+- type: entity
+  id: AnCoNanitCircuitboard
+  parent: [BaseItem, BaseTKAnCoContraband]
+  name: микросхема программатора нанитов
+  suffix: StarHorizon, AnCo
+  description: Красная прозрачная микросхема. Вы ощущаете исходящее от неё тепло.
+  components:
+    - type: Sprite
+      sprite: _Horizon/_Fractions/AnCo/Objects/Misc/ciruitboard.rsi
+      state: boardprogrammator
+    - type: Item
+      storedRotation: -90
+    - type: StaticPrice
+      price: 100
+    - type: MachineBoard
+      prototype: AnCoNanitFabricator
+      stackRequirements:
+        ArdonSheetStack: 5
+        KazmieSheetStack: 15
+      requirements:
+        MatterBin: 3
+        Manipulator: 3
+
+- type: entity
+  id: AnCoDoorElectronics
+  parent: BaseElectronics
+  suffix: StarHorizon, AnCo
+  name: микросхема шлюзов АнКо
+  description: Микросхема с записанными доступами для логистики биологических активов.
+  components:
+    - type: Sprite
+      sprite: _Horizon/_Fractions/AnCo/Objects/Misc/ciruitboard.rsi
+      state: boardairlock
+    - type: Tag
+      tags:
+        - AnCoDoorElectronics
+    - type: DoorElectronics
+    - type: StaticPrice
+      price: 55
+    - type: AccessReader
+    - type: PhysicalComposition
+      materialComposition:
+        Ardon: 100
+        Kazmie: 10
+
+- type: entity
+  parent: AnCoDoorElectronics
+  id: AnCoDoorElectronicsOfficer
+  suffix: StarHorizon, AnCo, Officer
+  components:
+  - type: AccessReader
+    access: [["AccessAnCoOfficer"]]

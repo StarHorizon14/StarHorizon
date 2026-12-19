@@ -1,8 +1,8 @@
 - type: entity
-  name: бронированный контейнер с нанитами
+  name: бронированный контейнер
   parent: [BaseItem, BaseAnCoContraband]
   description: Сверхпрочный контейнер для хранения опасных веществ.
-  id: ReliableContainerAnConanits
+  id: ReliableContainerAnCo
   suffix: StarHorizon, AnCo
   components:
   - type: Sprite
@@ -14,6 +14,7 @@
         visible: false
   - type: Item
     size: Normal
+  - type: AnCoReactorCoolantContainer
   - type: MeleeWeapon
     soundNoDamage:
       path: "/Audio/Effects/Fluids/splat.ogg"
@@ -53,13 +54,43 @@
     solutions:
       beaker:
         maxVol: 100
+  - type: Tag
+    tags:
+    - ReliableContainerAnCo
+
+- type: entity
+  name: бронированный контейнер с медицинскими нанитами
+  parent: ReliableContainerAnCo
+  description: Сверхпрочный контейнер для хранения опасных веществ.
+  id: ReliableContainerAnConanitsMed
+  suffix: StarHorizon, AnCo
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      beaker:
+        maxVol: 100
+        reagents:
+        - ReagentId: AnConanitsMedTierOne
+          Quantity: 100
+
+- type: entity
+  name: бронированный контейнер с нанитами
+  parent: ReliableContainerAnCo
+  description: Сверхпрочный контейнер для хранения опасных веществ.
+  id: ReliableContainerAnConanits
+  suffix: StarHorizon, AnCo
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      beaker:
+        maxVol: 100
         reagents:
         - ReagentId: AnConanits
           Quantity: 100
 
 - type: entity
   name: бронированный контейнер с ардоном
-  parent: ReliableContainerAnConanits
+  parent: ReliableContainerAnCo
   description: Сверхпрочный контейнер для хранения опасных веществ.
   id: ReliableContainerAnCoArdon
   suffix: StarHorizon, AnCo

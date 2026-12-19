@@ -9,3 +9,9 @@
   values:
     prefix: corporateweapon-clothes-
     count: 7
+
+- type: localizedDataset
+  id: AnCoPosterMateAds
+  values:
+    prefix: corporateposter-clothes-
+    count: 7

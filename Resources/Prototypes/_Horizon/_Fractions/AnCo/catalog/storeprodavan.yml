@@ -1,0 +1,1706 @@
+# валюта
+- type: currency
+  id: AnCoRepCoin
+  displayName: КЕ
+  cash:
+    1: CitadelCoin1
+  canWithdraw: true
+
+- type: stack
+  id: AnCoRepCoin
+  name: Крипто-Енды
+  icon: _Horizon/_Fractions/AnCo/Objects/Misc/coin.rsi
+  spawn: AnCoRepCoin1
+
+- type: entity
+  parent: AnCoRepCoin
+  id: AnCoRepCoin1
+  suffix: StarHorizon, AnCo, 1 Енды
+  components:
+  - type: Stack
+    count: 1
+
+- type: entity
+  parent: AnCoRepCoin
+  id: AnCoRepCoin2
+  suffix: StarHorizon, AnCo, 2 Енды
+  components:
+  - type: Stack
+    count: 2
+
+- type: entity
+  parent: AnCoRepCoin
+  id: AnCoRepCoin3
+  suffix: StarHorizon, AnCo, 3 Енды
+  components:
+  - type: Stack
+    count: 3
+
+- type: entity
+  parent: AnCoRepCoin
+  id: AnCoRepCoin4
+  suffix: StarHorizon, AnCo, 4 Енды
+  components:
+  - type: Stack
+    count: 4
+
+- type: entity
+  parent: AnCoRepCoin
+  id: AnCoRepCoin5
+  suffix: StarHorizon, AnCo, 5 Енды
+  components:
+  - type: Stack
+    count: 5
+
+- type: entity
+  parent: AnCoRepCoin
+  id: AnCoRepCoin20
+  suffix: StarHorizon, AnCo, 20 Енды
+  components:
+  - type: Stack
+    count: 20
+
+- type: entity
+  name: крипто-енд
+  parent: [BaseItem, BaseTKAnCoContraband]
+  id: AnCoRepCoin
+  suffix: StarHorizon, AnCo, Full Енды 
+  description: Небольшое устройство эквивалентное одному Енду корпорации.
+  components:
+  - type: Sprite
+    sprite: _Horizon/_Fractions/AnCo/Objects/Misc/repcoin.rsi
+    state: ancocoin
+  - type: Item
+    sprite: _Horizon/_Fractions/AnCo/Objects/Misc/repcoin.rsi
+    size: Tiny
+  - type: Stack
+    count: 50
+    stackType: AnCoRepCoin
+  - type: StaticPrice
+    price: 10
+  - type: StackPrice
+    price: 200
+  - type: Currency
+    price:
+      AnCoRepCoin: 1
+# конец валюты
+# категории
+- type: entity
+  id: AnCoStoreProdavan
+  abstract: true
+  components:
+  - type: Store
+    currencyWhitelist:
+    - AnCoRepCoin
+    - Speso
+    - CitadelCoin
+    categories:
+    - AnCoUplinkWeaponryProdavan
+    - AnCoUplinkAmmoProdavan
+    - AnCoUplinkExplosivesProdavan
+    - AnCoUplinkChemicalsProdavan
+    - AnCoUplinkPointlessProdavan
+    - AnCoUplinkDisruptionProdavan
+    - AnCoUplinkWearablesProdavan
+    - AnCoUplinkKitProdavan
+    - AnCoUplinkUtilityProdavan
+    - AnCoUplinkOtherProdavan
+    - AnCoUplinkMaterialProdavan
+    - AnCoUplinkEquipmentProdavan
+    - AnCoUplinkClothingProdavan
+    - AnCoUplinkSwapProdavan
+
+- type: storeCategory
+  id: AnCoUplinkSwapProdavan
+  name: store-caregory-swap
+  priority: 0
+
+- type: storeCategory
+  id: AnCoUplinkWeaponryProdavan
+  name: store-category-weapons
+  priority: 1
+
+- type: storeCategory
+  id: AnCoUplinkWearablesProdavan
+  name: store-category-wearables
+  priority: 2
+
+- type: storeCategory
+  id: AnCoUplinkAmmoProdavan
+  name: store-category-ammo
+  priority: 3
+
+- type: storeCategory
+  id: AnCoUplinkExplosivesProdavan
+  name: store-category-explosives
+  priority: 4
+
+- type: storeCategory
+  id: AnCoUplinkChemicalsProdavan
+  name: store-category-chemicals
+  priority: 5
+
+- type: storeCategory
+  id: AnCoUplinkDisruptionProdavan
+  name: store-category-disruption
+  priority: 6
+
+- type: storeCategory
+  id: AnCoUplinkKitProdavan
+  name: Наборы
+  priority: 7
+
+- type: storeCategory
+  id: AnCoUplinkUtilityProdavan
+  name: store-category-utility
+  priority: 8
+
+- type: storeCategory
+  id: AnCoUplinkEquipmentProdavan
+  name: store-caregory-equipment
+  priority: 9
+
+- type: storeCategory
+  id: AnCoUplinkModificateProdavan
+  name: store-category-modificate
+  priority: 10
+
+- type: storeCategory
+  id: AnCoUplinkMaterialProdavan
+  name: store-category-material
+  priority: 11
+
+- type: storeCategory
+  id: AnCoUplinkClothingProdavan
+  name: store-category-clothing
+  priority: 12
+
+- type: storeCategory
+  id: AnCoUplinkPointlessProdavan
+  name: store-category-pointless
+  priority: 13
+
+- type: storeCategory
+  id: AnCoUplinkOtherProdavan
+  name: store-category-other
+  priority: 14
+
+
+#  товары
+
+# region Гранаты
+
+- type: listing
+  id: AnCoPlasticExplodeProdavan
+  name: "Ардониевый заряд"
+  description: "Заряд, содержащая в себе кристалл Ардония для прорыва стен, обладает крутым дисплеем."
+  productEntity: AnCoPlasticExplode
+  cost:
+    AnCoRepCoin: 4
+  categories:
+  - AnCoUplinkExplosivesProdavan
+
+- type: listing
+  id: AnCoGranadeProdavan
+  name: "Ардониевая граната"
+  description: "Граната, содержащая в себе кристалл Ардония."
+  productEntity: AnCoGranade
+  cost:
+    AnCoRepCoin: 2
+  categories:
+  - AnCoUplinkExplosivesProdavan
+
+- type: listing
+  id: GrenadeStingerAnCoTargetProdavan
+  name: "кластерная граната"
+  description: "Она делает бум, и еще бабах, и даже наводится. Но на всех."
+  productEntity: GrenadeStingerAnCoTarget
+  cost:
+    AnCoRepCoin: 4
+  categories:
+  - AnCoUplinkExplosivesProdavan
+
+- type: listing
+  id: AnCoGranadeSpawnSecureProdavan
+  name: "Граната капсула"
+  description: "Граната, содержащая в себе защитного бота АнКо."
+  productEntity: AnCoGranadeSpawnSecure
+  cost:
+    AnCoRepCoin: 2
+  categories:
+  - AnCoUplinkExplosivesProdavan
+
+# region Боеприпасы
+
+- type: listing
+  id: AnCoMagazineBox20Prodavan
+  name: "короб боеприпасов .20"
+  description: "короб боеприпасов АнКо, .20 калибр."
+  productEntity: AnCoMagazineBox20
+  cost:
+    AnCoRepCoin: 6
+  categories:
+  - AnCoUplinkAmmoProdavan
+
+- type: listing
+  id: AnCoMagazineBox30Prodavan
+  name: "короб боеприпасов .30"
+  description: "короб боеприпасов АнКо, .30 калибр."
+  productEntity: AnCoMagazineBox30
+  cost:
+    AnCoRepCoin: 8
+  categories:
+  - AnCoUplinkAmmoProdavan
+
+- type: listing
+  id: AnCoMagazineBox35Prodavan
+  name: "короб боеприпасов .35"
+  description: "короб боеприпасов АнКо, .35 калибр."
+  productEntity: AnCoMagazineBox35
+  cost:
+    AnCoRepCoin: 4
+  categories:
+  - AnCoUplinkAmmoProdavan
+
+- type: listing
+  id: AnCoMagazineBox50Prodavan
+  name: "короб боеприпасов .50"
+  description: "короб боеприпасов АнКо, .50 калибр."
+  productEntity: AnCoMagazineBox50
+  cost:
+    AnCoRepCoin: 10
+  categories:
+  - AnCoUplinkAmmoProdavan
+
+- type: listing
+  id: NewMagazineAnCoShotgun50Prodavan
+  name: "магазин для дробовика .50"
+  description: "Магазин для корпоративного оружия"
+  productEntity: NewMagazineAnCoShotgun50
+  cost:
+    AnCoRepCoin: 2
+  categories:
+  - AnCoUplinkAmmoProdavan
+
+- type: listing
+  id: NewMagazinePistolBig35Prodavan
+  name: "магазин для пистолета .35"
+  description: "Магазин для корпоративного оружия"
+  productEntity: NewMagazinePistolBig35
+  cost:
+    AnCoRepCoin: 2
+  categories:
+  - AnCoUplinkAmmoProdavan
+
+- type: listing
+  id: MagazineRifle20Prodavan
+  name: "магазин для винтовки .20"
+  description: "Магазин для корпоративного оружия"
+  productEntity: MagazineRifle20
+  cost:
+    AnCoRepCoin: 1
+  categories:
+  - AnCoUplinkAmmoProdavan
+
+- type: listing
+  id: MagazinePistol35Prodavan
+  name: "магазин для пистолета .35"
+  description: "Магазин для корпоративного оружия"
+  productEntity: MagazinePistol35
+  cost:
+    AnCoRepCoin: 1
+  categories:
+  - AnCoUplinkAmmoProdavan
+
+- type: listing
+  id: MagazineRifle30Prodavan
+  name: "магазин для винтовки .30"
+  description: "Магазин для корпоративного оружия"
+  productEntity: MagazineRifle30
+  cost:
+    AnCoRepCoin: 2
+  categories:
+  - AnCoUplinkAmmoProdavan
+
+- type: listing
+  id: MagazineAnCoShotgun50Prodavan
+  name: "магазин для дробовика .50"
+  description: "Магазин для корпоративного оружия"
+  productEntity: MagazineAnCoShotgun50
+  cost:
+    AnCoRepCoin: 2
+  categories:
+  - AnCoUplinkAmmoProdavan
+
+- type: listing
+  id: AnCoEnergyCoreProdavan
+  name: "энерго ячейка АнКо"
+  description: "Миниатюрный реактор, основанный на распаде Ардония и поглощении выделяющегося тепла."
+  productEntity: AnCoEnergyCore
+  cost:
+    AnCoRepCoin: 5
+  categories:
+  - AnCoUplinkAmmoProdavan
+
+# region безделушки
+
+- type: listing
+  id: AnCoCandleProdavan
+  name: "корпоративная свеча"
+  description: "зачем придумывать новое, если можно переосмыслить старое?"
+  productEntity: AnCoCandle
+  cost:
+    AnCoRepCoin: 1
+  categories:
+  - AnCoUplinkPointlessProdavan
+
+- type: listing
+  id: AnCoFlippoProdavan
+  name: "корпоративный флиппо"
+  description: "Высший инженерный пилотаж, лучше этого вы ничего не найдете."
+  productEntity: AnCoFlippo
+  cost:
+    AnCoRepCoin: 1
+  categories:
+  - AnCoUplinkPointlessProdavan
+
+- type: listing
+  id: PenAnCoProdavan
+  name: "Ручка АнКо"
+  description: "Наглядный пример овер-инжиниринга."
+  productEntity: PenAnCo
+  cost:
+    AnCoRepCoin: 1
+  categories:
+  - AnCoUplinkPointlessProdavan
+
+- type: listing
+  id: BoxRationAnCoProdavan
+  name: "Суточное питание сотрудника"
+  description: "Ничто не может передать так хорошо философию чего либо, кроме как еда."
+  productEntity: BoxRationAnCo
+  cost:
+    AnCoRepCoin: 2
+  categories:
+  - AnCoUplinkPointlessProdavan
+
+- type: listing
+  id: AnCoBusinessCardProdavan
+  name: "визитка АнКо"
+  description: "Черная карточка из казмия с голотипом AnroxComputer`s"
+  productEntity: AnCoBusinessCard
+  cost:
+    AnCoRepCoin: 1
+  categories:
+  - AnCoUplinkPointlessProdavan
+
+- type: listing
+  id: BedsheetAnCoProdavan
+  name: "корподеяло"
+  description: "корподеяло, оно наверное хорошо держит тепло."
+  productEntity: BedsheetAnCo
+  cost:
+    AnCoRepCoin: 1
+  categories:
+  - AnCoUplinkPointlessProdavan
+
+- type: listing
+  id: KnightPlushinProdavan
+  name: "плюшевый Рыцарь"
+  description: "Рыцарь как из легенд, только без щита и меча"
+  productEntity: KnightPlushin
+  cost:
+    AnCoRepCoin: 1
+  categories:
+  - AnCoUplinkPointlessProdavan
+
+- type: listing
+  id: LisPlushinProdavan
+  name: "плюшевый лис медик"
+  description: "Карманный талисман штурмовой группы. Чёрный мех, натянутый до самых красных глаз гетр и тактический разгруз с алой линией пульса на груди. Внутри вместо стального характера - синтепон и пищалка, но пока этот парень рядом, твоя собственная кардиограмма точно не превратится в прямую линию. Пахнет кордитом, бинтами и спасением."
+  productEntity: LisPlushin
+  cost:
+    AnCoRepCoin: 1
+  categories:
+  - AnCoUplinkPointlessProdavan
+
+- type: listing
+  id: RipsiPlushinProdavan
+  name: "плюшевый Рипсоид"
+  description: "Плюшевый Рипсоид, машина смерти в виде игрушки"
+  productEntity: RipsiPlushin
+  cost:
+    AnCoRepCoin: 1
+  categories:
+  - AnCoUplinkPointlessProdavan
+
+- type: listing
+  id: TitanPlushinProdavan
+  name: "плюшевый Титан"
+  description: "Он только с виду такой страшный, но в душе он мягкий и теплый"
+  productEntity: TitanPlushin
+  cost:
+    AnCoRepCoin: 1
+  categories:
+  - AnCoUplinkPointlessProdavan
+
+- type: listing
+  id: CyclopPlushinProdavan
+  name: "плюшевый Циклоп"
+  description: "Огромная грозная машина теперь маленькая и мягкая"
+  productEntity: CyclopPlushin
+  cost:
+    AnCoRepCoin: 1
+  categories:
+  - AnCoUplinkPointlessProdavan
+
+- type: listing
+  id: EngiPlushinProdavan
+  name: "плюшевый инженер"
+  description: "Плюшевый инженер сделал огромный вклад в корпорацию и теперь он.. Плюшевый"
+  productEntity: EngiPlushin
+  cost:
+    AnCoRepCoin: 1
+  categories:
+  - AnCoUplinkPointlessProdavan
+
+- type: listing
+  id: LumaPlushinaProdavan
+  name: "плюшевый советник"
+  description: "Плюшевый Советник АнКо, но кто они такие?"
+  productEntity: LumaPlushina
+  cost:
+    AnCoRepCoin: 1
+  categories:
+  - AnCoUplinkPointlessProdavan
+
+- type: listing
+  id: ClothingNeckCloakAnCoProdavan
+  name: "плащ АнКо"
+  description: "Плащ с логотипом корпорации на спине. Слава АнКо!"
+  productEntity: ClothingNeckCloakAnCo
+  cost:
+    AnCoRepCoin: 1
+  categories:
+  - AnCoUplinkPointlessProdavan
+
+# region инструментарий
+
+- type: listing
+  id: AccessConfiguratorAnCoProdavan
+  name: "конфигуратор доступов АнКо"
+  description: "Используется для настройки уровней доступа шлюзов и других устройств АнКо."
+  productEntity: AccessConfiguratorAnCo
+  cost:
+    AnCoRepCoin: 6
+  categories:
+  - AnCoUplinkUtilityProdavan
+
+- type: listing
+  id: AnCoOmegaToolProdavan
+  name: "омега-инструмент АнКо"
+  description: "Мульти-инструмент модели \"Омега\" от корпорации АнКо."
+  productEntity: AnCoOmegaTool
+  cost:
+    AnCoRepCoin: 6
+  categories:
+  - AnCoUplinkUtilityProdavan
+
+- type: listing
+  id: EncryptionKeyAnCoProdavan
+  name: "ключ шифрования AnCo"
+  description: "Имея при себе эту штуку, вы либо везунчик либо самоубийца"
+  productEntity: EncryptionKeyAnCo
+  cost:
+    AnCoRepCoin: 20
+  categories:
+  - AnCoUplinkUtilityProdavan
+
+- type: listing
+  id: AnCoMassScannerProdavan
+  name: "сканер масс АнКо"
+  description: "Высокотехнологичное устройство, с алгоритмом опознования объектов."
+  productEntity: AnCoMassScanner
+  cost:
+    AnCoRepCoin: 6
+  categories:
+  - AnCoUplinkUtilityProdavan
+
+# region пушки
+
+- type: listing
+  id: AnCoKnifeProdavan
+  name: "Ардонивый нож АнКо"
+  description: "Компактный боевой нож, идеальный для ближнего боя и метания."
+  productEntity: AnCoKnife
+  cost:
+    AnCoRepCoin: 1
+  categories:
+  - AnCoUplinkWeaponryProdavan
+
+- type: listing
+  id: AnCoAxeProdavan
+  name: "Ардонивый топор АнКо"
+  description: "Устали от обычных топоров? Покройте его ардонием и сделайте смертоноснее в 10 раз!"
+  productEntity: AnCoAxe
+  cost:
+    AnCoRepCoin: 10
+  categories:
+  - AnCoUplinkWeaponryProdavan
+
+- type: listing
+  id: AnCoSwordProdavan
+  name: "Ардониевый меч"
+  description: "Сегментированный меч, созданный чтобы нарезать врагов на такие же сегменты."
+  productEntity: AnCoSword
+  cost:
+    AnCoRepCoin: 25
+  categories:
+  - AnCoUplinkWeaponryProdavan
+
+- type: listing
+  id: AnCoSpearPlasmaProdavan
+  name: "ардонивоё копьё АнКо"
+  description: "Копьё с горящим ардонием что бы испепелить врага АнКо!"
+  productEntity: AnCoSpearPlasma
+  cost:
+    AnCoRepCoin: 2
+  categories:
+  - AnCoUplinkWeaponryProdavan
+
+- type: listing
+  id: AnCoShovelProdavan
+  name: "казмиевая лопата АнКо"
+  description: "Универсальный инструмент для копания, скручивания, раскручивания, резания, нарезки, вскрытия. Да и в конце концов универсальный щит для защиты и оглушения."
+  productEntity: AnCoShovel
+  cost:
+    AnCoRepCoin: 2
+  categories:
+  - AnCoUplinkWeaponryProdavan
+
+- type: listing
+  id: AnCoLineProdavan
+  name: "леска АнКо"
+  description: "Сверх-легкий клинок, момент когда наука подеждает силу."
+  productEntity: AnCoLine
+  cost:
+    AnCoRepCoin: 5
+  categories:
+  - AnCoUplinkWeaponryProdavan
+
+- type: listing
+  id: AnCoSabreProdavan
+  name: "сабля АнКо"
+  description: "Элегантная и смертоносная сабля, символ офицерского состава AnCo."
+  productEntity: AnCoSabre
+  cost:
+    AnCoRepCoin: 2
+  categories:
+  - AnCoUplinkWeaponryProdavan
+
+- type: listing
+  id: AnCoSplahProdavan
+  name: "тесак АнКо"
+  description: "Что то на уровне тесака НТ но в АнКо стиле"
+  productEntity: AnCoSplah
+  cost:
+    AnCoRepCoin: 2
+  categories:
+  - AnCoUplinkWeaponryProdavan
+
+- type: listing
+  id: AnCoHammerProdavan
+  name: "казмиевый молот АнКо"
+  description: "Тяжёлый казмиевый молот, способный накапливать кинетическую энергию и при полном заполнений высвобождает её."
+  productEntity: AnCoHammer
+  cost:
+    AnCoRepCoin: 2
+  categories:
+  - AnCoUplinkWeaponryProdavan
+
+- type: listing
+  id: PMLaserAnCoGunProdavan
+  name: "модифицированный ПП АнКо"
+  description: "Лазерный ПП, модернизированный в сторону мощности, хоть и в ущерб автономному электроснабжению."
+  productEntity: PMLaserAnCoGun
+  cost:
+    AnCoRepCoin: 10
+  categories:
+  - AnCoUplinkWeaponryProdavan
+
+- type: listing
+  id: AnCoWeaponHeaterProdavan
+  name: "энергетическая винтовка"
+  description: "Экспериментальная энергетическая винтовка, системы безопасности ослаблены."
+  productEntity: AnCoWeaponHeater
+  cost:
+    AnCoRepCoin: 5
+  categories:
+  - AnCoUplinkWeaponryProdavan
+
+- type: listing
+  id: WeaponPistolAnCoProdavan
+  name: "Игла"
+  description: "Небольшой, но эффективный полу-автоматический пистолет, выдается как штатное вооружение для офицеров."
+  productEntity: WeaponPistolAnCo
+  cost:
+    AnCoRepCoin: 2
+  categories:
+  - AnCoUplinkWeaponryProdavan
+
+- type: listing
+  id: WeaponAutoPistolAnCoProdavan
+  name: "Роевик"
+  description: "Модифицированная версия пистолета \"Игла\" с более эффективной подачей патронов."
+  productEntity: WeaponAutoPistolAnCo
+  cost:
+    AnCoRepCoin: 4
+  categories:
+  - AnCoUplinkWeaponryProdavan
+
+- type: listing
+  id: WeaponAutoRiflesAnCoProdavan
+  name: "Жароплюй"
+  description: "Скорорстрельная, но не точная автоматическая винтовка."
+  productEntity: WeaponAutoRiflesAnCo
+  cost:
+    AnCoRepCoin: 6
+  categories:
+  - AnCoUplinkWeaponryProdavan
+
+- type: listing
+  id: WeaponRiflesAnCoProdavan
+  name: "Шершень"
+  description: "Полу-автоматический карабин с ускорителем в стволе."
+  productEntity: WeaponRiflesAnCo
+  cost:
+    AnCoRepCoin: 5
+  categories:
+  - AnCoUplinkWeaponryProdavan
+
+- type: listing
+  id: WeaponShotgunSpeedAnCoProdavan
+  name: "Звездочет"
+  description: "Полу-автоматический дробовик, ничего особенного."
+  productEntity: WeaponShotgunSpeedAnCo
+  cost:
+    AnCoRepCoin: 6
+  categories:
+  - AnCoUplinkWeaponryProdavan
+
+- type: listing
+  id: WeaponShotgunAnCoProdavan
+  name: "Метеор"
+  description: "Полу-автоматический дробовик, ничего особенного."
+  productEntity: WeaponShotgunAnCo
+  cost:
+    AnCoRepCoin: 4
+  categories:
+  - AnCoUplinkWeaponryProdavan
+
+- type: listing
+  id: WeaponMachineGun30AnCoProdavan
+  name: "Шторм"
+  description: "Скорострельный пулемет на .30 калибре от АнКо."
+  productEntity: WeaponMachineGun30AnCo
+  cost:
+    AnCoRepCoin: 10
+  categories:
+  - AnCoUplinkWeaponryProdavan
+
+- type: listing
+  id: WeaponRifles30AnCoProdavan
+  name: "Стрела"
+  description: "Высокоточный полу-автоматический карабин."
+  productEntity: WeaponRifles30AnCo
+  cost:
+    AnCoRepCoin: 8
+  categories:
+  - AnCoUplinkWeaponryProdavan
+
+- type: listing
+  id: WeaponVectorAnCoProdavan
+  name: "Омикрон"
+  description: "Модификация привычного вектора, корпоративный дизайн побеждает."
+  productEntity: WeaponVectorAnCo
+  cost:
+    AnCoRepCoin: 10
+  categories:
+  - AnCoUplinkWeaponryProdavan
+
+- type: listing
+  id: NewWeaponShotgunAnCoProdavan
+  name: "Эпсилон"
+  description: "Автоматический дробовик, ничего особенного."
+  productEntity: NewWeaponShotgunAnCo
+  cost:
+    AnCoRepCoin: 20
+  categories:
+  - AnCoUplinkWeaponryProdavan
+
+- type: listing
+  id: WeaponC20RAnCoProdavan
+  name: "Дельта"
+  description: "Модификация запрещенной модели вооружения C-20r. Смысл тот же, бумаги разные."
+  productEntity: WeaponC20RAnCo
+  cost:
+    AnCoRepCoin: 5
+  categories:
+  - AnCoUplinkWeaponryProdavan
+
+- type: listing
+  id: AnCoDrellProdavan
+  name: "лазерный бур АнКо"
+  description: "Специально созданный лазер под работу с астероидами."
+  productEntity: AnCoDrell
+  cost:
+    AnCoRepCoin: 20
+  categories:
+  - AnCoUplinkWeaponryProdavan
+
+- type: listing
+  id: AnCoBulletShieldProdavan
+  name: "комплексный щит АнКо"
+  description: "серийный щит стандартной конструкции, в основном используемый ОтКБ."
+  productEntity: AnCoBulletShield
+  cost:
+    AnCoRepCoin: 6
+  categories:
+  - AnCoUplinkWeaponryProdavan
+
+- type: listing
+  id: AnCoArdonShieldProdavan
+  name: "ардониевый щит"
+  description: "обыкновенные плотные листы ардония, можно удобно держать."
+  productEntity: AnCoArdonShield
+  cost:
+    AnCoRepCoin: 3
+  categories:
+  - AnCoUplinkWeaponryProdavan
+
+# region броня
+
+- type: listing
+  id: ClothingOuterHardsuitCerberusProdavan
+  name: "скафандр Цербера"
+  description: "Это конечно не тот пес из ада, но тоже не плохо."
+  productEntity: ClothingOuterHardsuitCerberus
+  cost:
+    AnCoRepCoin: 50
+  categories:
+  - AnCoUplinkWearablesProdavan
+
+- type: listing
+  id: ClothingOuterHardsuitAnCoMaximPrototypeProdavan
+  name: "корпоративный скафандр утилизатора"
+  description: "Казмий. Ардоний. Эти вещи куют великое оружие, они также куют великих спасателей."
+  productEntity: ClothingOuterHardsuitAnCoMaximPrototype
+  cost:
+    AnCoRepCoin: 10
+  categories:
+  - AnCoUplinkWearablesProdavan
+
+- type: listing
+  id: ClothingOuterHardsuitGraniteProdavan
+  name: "Гранит"
+  description: "Тяжелый боевой скафандр класса ВО, используется для подавления противника."
+  productEntity: ClothingOuterHardsuitGranite
+  cost:
+    AnCoRepCoin: 5
+  categories:
+  - AnCoUplinkWearablesProdavan
+
+- type: listing
+  id: ClothingOuterHardsuitDuskProdavan
+  name: "Сумрак"
+  description: "Скафандр класса СО, используется в опасных средах для организма."
+  productEntity: ClothingOuterHardsuitDusk
+  cost:
+    AnCoRepCoin: 2
+  categories:
+  - AnCoUplinkWearablesProdavan
+
+- type: listing
+  id: ClothingOuterHardsuitPetalProdavan
+  name: "Лепесток"
+  description: "продвинутый E.V.A. для работ в космическом пространстве"
+  productEntity: ClothingOuterHardsuitPetal
+  cost:
+    AnCoRepCoin: 1
+  categories:
+  - AnCoUplinkWearablesProdavan
+
+- type: listing
+  id: ClothingOuterHardsuitClifsProdavan
+  name: "Скала"
+  description: "Скафандр прендазначенный для работы в условиях высокого давления и температур."
+  productEntity: ClothingOuterHardsuitClifs
+  cost:
+    AnCoRepCoin: 5
+  categories:
+  - AnCoUplinkWearablesProdavan
+
+- type: listing
+  id: GasTankAnCoProdavan
+  name: "укрепленный газовый баллон"
+  description: "укрепленный газовый баллон, вы не уверены что там."
+  productEntity: GasTankAnCo
+  cost:
+    AnCoRepCoin: 1
+  categories:
+  - AnCoUplinkWearablesProdavan
+
+- type: listing
+  id: JetpackAnCoFilledProdavan
+  name: "джетпак АнКо"
+  description: "укрепленный джетпак, внимание! Не нагревайте."
+  productEntity: JetpackAnCoFilled
+  cost:
+    AnCoRepCoin: 2
+  categories:
+  - AnCoUplinkWearablesProdavan
+
+- type: listing
+  id: JetpackAnCoFilledUpgradeProdavan
+  name: "продвинутый джетпак АнКо"
+  description: "укрепленный джетпак, внимание! Не нагревайте."
+  productEntity: JetpackAnCoFilledUpgrade
+  cost:
+    AnCoRepCoin: 20
+  categories:
+  - AnCoUplinkWearablesProdavan
+
+- type: listing
+  id: AnCoVestsProdavan
+  name: "бронежилет АнКо"
+  description: "Бронежилет из казмия с прослойкой из Ардония."
+  productEntity: AnCoVests
+  cost:
+    AnCoRepCoin: 2
+  categories:
+  - AnCoUplinkWearablesProdavan
+
+- type: listing
+  id: AnCoArdonQueenProdavan
+  name: "броня алой королевы"
+  description: "Сияйте как алая звезда! Сожгите врага своим пламенем!"
+  productEntity: AnCoArdonQueen
+  cost:
+    AnCoRepCoin: 10
+  categories:
+  - AnCoUplinkWearablesProdavan
+
+- type: listing
+  id: ClothingAnCoHeadCombatHelmetProdavan
+  name: "бронешлем АнКо"
+  description: "В нем вы ощущаете себя расходным материалом."
+  productEntity: ClothingAnCoHeadCombatHelmet
+  cost:
+    AnCoRepCoin: 2
+  categories:
+  - AnCoUplinkWearablesProdavan
+
+- type: listing
+  id: ClothingAnCoHeadArmorHelmetProdavan
+  name: "укрепленный шлем АнКо"
+  description: "Идеальный шлем что бы начать подавлять мятежи."
+  productEntity: ClothingAnCoHeadArmorHelmet
+  cost:
+    AnCoRepCoin: 4
+  categories:
+  - AnCoUplinkWearablesProdavan
+
+- type: listing
+  id: AnCoArmorPlateBaseProdavan
+  name: "бронепластина АнКо"
+  description: "Специализированная бронепластина, на все случаи в бою."
+  productEntity: AnCoArmorPlateBase
+  cost:
+    AnCoRepCoin: 6
+  categories:
+  - AnCoUplinkWearablesProdavan
+
+- type: listing
+  id: AnCoArmorPlateBruteProdavan
+  name: "бронепластина АнКо"
+  description: "Специализированная бронепластина, на все случаи в бою."
+  productEntity: AnCoArmorPlateBrute
+  cost:
+    AnCoRepCoin: 6
+  categories:
+  - AnCoUplinkWearablesProdavan
+
+- type: listing
+  id: AnCoArmorPlateSliceProdavan
+  name: "бронепластина АнКо"
+  description: "Специализированная бронепластина, на все случаи в бою."
+  productEntity: AnCoArmorPlateSlice
+  cost:
+    AnCoRepCoin: 6
+  categories:
+  - AnCoUplinkWearablesProdavan
+
+- type: listing
+  id: AnCoArmorPlatePirsProdavan
+  name: "бронепластина АнКо"
+  description: "Специализированная бронепластина, на все случаи в бою."
+  productEntity: AnCoArmorPlatePirs
+  cost:
+    AnCoRepCoin: 6
+  categories:
+  - AnCoUplinkWearablesProdavan
+
+- type: listing
+  id: AnCoArmorPlateHeatProdavan
+  name: "бронепластина АнКо"
+  description: "Специализированная бронепластина, на все случаи в бою."
+  productEntity: AnCoArmorPlateHeat
+  cost:
+    AnCoRepCoin: 6
+  categories:
+  - AnCoUplinkWearablesProdavan
+
+- type: listing
+  id: AnCoArmorPlateRadProdavan
+  name: "бронепластина АнКо"
+  description: "Специализированная бронепластина, на все случаи в бою."
+  productEntity: AnCoArmorPlateRad
+  cost:
+    AnCoRepCoin: 6
+  categories:
+  - AnCoUplinkWearablesProdavan
+
+# region химия
+
+- type: listing
+  id: ReliableContainerAnConanitsMedProdavan
+  name: "бронированный контейнер с медицинскими нанитами"
+  description: "Сверхпрочный контейнер для хранения опасных веществ."
+  productEntity: ReliableContainerAnConanitsMed
+  cost:
+    AnCoRepCoin: 2
+  categories:
+  - AnCoUplinkChemicalsProdavan
+
+- type: listing
+  id: ReliableContainerAnConanitsProdavan
+  name: "бронированный контейнер с нанитами"
+  description: "Сверхпрочный контейнер для хранения опасных веществ."
+  productEntity: ReliableContainerAnConanits
+  cost:
+    AnCoRepCoin: 5
+  categories:
+  - AnCoUplinkChemicalsProdavan
+
+- type: listing
+  id: CombatMedipenAnCoProdavan
+  name: "боевой медипен АнКо"
+  description: "Предназначен для лечения обширных повреждений. Внимание, может вызвать рвоту!"
+  productEntity: CombatMedipenAnCo
+  cost:
+    AnCoRepCoin: 2
+  categories:
+  - AnCoUplinkChemicalsProdavan
+
+- type: listing
+  id: NanitMedipenAnCoProdavan
+  name: "нанитовый медипен АнКо"
+  description: "Медипен, содержащий наниты. Используйте на свой страх и риск."
+  productEntity: NanitMedipenAnCo
+  cost:
+    AnCoRepCoin: 4
+  categories:
+  - AnCoUplinkChemicalsProdavan
+
+- type: listing
+  id: MedkitAnCoFilledElectProdavan
+  name: "многоцелевая аптечка"
+  description: "укрепленная аптечка для хранения медикаментов."
+  productEntity: MedkitAnCoFilledElect
+  cost:
+    AnCoRepCoin: 15
+  categories:
+  - AnCoUplinkChemicalsProdavan
+
+- type: listing
+  id: BaseAutomenderBruteAnCoProdavan
+  name: "медицинский заплатчик АнКо"
+  description: "Медицинский инструмент на батарейном питании."
+  productEntity: BaseAutomenderBruteAnCo
+  cost:
+    AnCoRepCoin: 5
+  categories:
+  - AnCoUplinkChemicalsProdavan
+
+- type: listing
+  id: BaseAutomenderPirsAnCoProdavan
+  name: "медицинская игла АнКо"
+  description: "Медицинский инструмент на батарейном питании."
+  productEntity: BaseAutomenderPirsAnCo
+  cost:
+    AnCoRepCoin: 5
+  categories:
+  - AnCoUplinkChemicalsProdavan
+
+- type: listing
+  id: AnCohypoNerfProdavan
+  name: "подкожный распылитель АнКо"
+  description: "Использует технологию подкожного распыления химикатов, подозрительно похожую на \"гипоспрей\"."
+  productEntity: AnCohypoNerf
+  cost:
+    AnCoRepCoin: 10
+  categories:
+  - AnCoUplinkChemicalsProdavan
+
+- type: listing
+  id: AnCoImplanterTrekerProdavan
+  name: "имплантер с трекером АнКо"
+  description: "Имплантер для вживления нанитов в организм пользователя или их перепрограммирования."
+  productEntity: AnCoImplanterTreker
+  cost:
+    AnCoRepCoin: 10
+  categories:
+  - AnCoUplinkChemicalsProdavan
+
+- type: listing
+  id: AnCoImplanterCorpLangProdavan
+  name: "имплантер нейро-импланта языка"
+  description: "Имплантер для вживления нанитов в организм пользователя или их перепрограммирования."
+  productEntity: AnCoImplanterCorpLang
+  cost:
+    AnCoRepCoin: 10
+  categories:
+  - AnCoUplinkChemicalsProdavan
+
+- type: listing
+  id: AnCoExtractImplanterCrystallProdavan
+  name: "имплантер аварийной кристаллизации"
+  description: "Имплантер для вживления нанитов в организм пользователя или их перепрограммирования."
+  productEntity: AnCoExtractImplanterCrystall
+  cost:
+    AnCoRepCoin: 2
+  categories:
+  - AnCoUplinkChemicalsProdavan
+
+- type: listing
+  id: AnCoExtractImplanterProdavan
+  name: "имплантер аварийной эвакуации"
+  description: "Имплантер для вживления нанитов в организм пользователя или их перепрограммирования."
+  productEntity: AnCoExtractImplanter
+  cost:
+    AnCoRepCoin: 6
+  categories:
+  - AnCoUplinkChemicalsProdavan
+
+
+# region материалы
+
+- type: listing
+  id: ArdonSheetProdavan
+  name: "лист ардония"
+  description: "Лист чистого ардония, не подходит для вне корпоративных исследований."
+  productEntity: ArdonSheet
+  cost:
+    AnCoRepCoin: 1
+  categories:
+  - AnCoUplinkMaterialProdavan
+
+- type: listing
+  id: KazmieSheetProdavan
+  name: "лист казмия"
+  description: "Лист казмия, так же прочный, как и ваша вера в корпорат."
+  productEntity: KazmieSheet
+  cost:
+    AnCoRepCoin: 1
+  categories:
+  - AnCoUplinkMaterialProdavan
+
+- type: listing
+  id: AnCoSuitCircuitboardProdavan
+  name: "микросхема фабрикатора обмундирования АнКо"
+  description: "Красная прозрачная микросхема. Вы ощущаете исходящее от неё тепло."
+  productEntity: AnCoSuitCircuitboard
+  cost:
+    AnCoRepCoin: 10
+  categories:
+  - AnCoUplinkMaterialProdavan
+
+- type: listing
+  id: AnCoOtherCircuitboardProdavan
+  name: "микросхема фабрикатора снаряжения АнКо"
+  description: "Красная прозрачная микросхема. Вы ощущаете исходящее от неё тепло."
+  productEntity: AnCoOtherCircuitboard
+  cost:
+    AnCoRepCoin: 20
+  categories:
+  - AnCoUplinkMaterialProdavan
+
+- type: listing
+  id: AnCoAnomalyCircuitboardProdavan
+  name: "микросхема АнКо"
+  description: "Красная прозрачная микросхема. Вы ощущаете исходящее от неё тепло."
+  productEntity: AnCoAnomalyCircuitboard
+  cost:
+    AnCoRepCoin: 10
+  categories:
+  - AnCoUplinkMaterialProdavan
+
+- type: listing
+  id: AnCoWeaponCircuitboardProdavan
+  name: "микросхема фабрикатора вооружения АнКо"
+  description: "Красная прозрачная микросхема. Вы ощущаете исходящее от неё тепло."
+  productEntity: AnCoWeaponCircuitboard
+  cost:
+    AnCoRepCoin: 10
+  categories:
+  - AnCoUplinkMaterialProdavan
+
+- type: listing
+  id: AnCoDrillCircuitboardProdavan
+  name: "микросхема бура АнКо"
+  description: "Красная прозрачная микросхема. Вы ощущаете исходящее от неё тепло."
+  productEntity: AnCoDrillCircuitboard
+  cost:
+    AnCoRepCoin: 1
+  categories:
+  - AnCoUplinkMaterialProdavan
+
+- type: listing
+  id: AnCoDiskCryptonimerProdavan
+  name: "ардониевый диск"
+  description: "Диск с системой записи информации на ардониеваую микроструктурную матрицу"
+  productEntity: AnCoDiskCryptonimer
+  cost:
+    AnCoRepCoin: 2
+  categories:
+  - AnCoUplinkMaterialProdavan
+
+# region прочее
+
+- type: listing
+  id: MobCatUmaAnCoProdavan
+  name: "Юми"
+  description: "Корпоративная кошка АнКо."
+  productEntity: MobCatUmaAnCo
+  cost:
+    AnCoRepCoin: 200
+  categories:
+  - AnCoUplinkOtherProdavan
+
+# region модификации
+
+- type: listing
+  id: ModStationJuggernautProdavan
+  name: "станция модификации джагернаута"
+  description: "Вершина инженерной мысли, станция автоматической модификации скафандров"
+  productEntity: ModStationJuggernaut
+  cost:
+    AnCoRepCoin: 20
+  categories:
+  - AnCoUplinkModificateProdavan
+
+- type: listing
+  id: ModStationJuggernautCerberusProdavan
+  name: "станция модификации джагернаута Цербер"
+  description: "Вершина инженерной мысли, станция автоматической модификации скафандров"
+  productEntity: ModStationJuggernautCerberus
+  cost:
+    AnCoRepCoin: 20
+  categories:
+  - AnCoUplinkModificateProdavan
+
+- type: listing
+  id: ModStationSyndieProdavan
+  name: "станция модификации кровавого скафандра"
+  description: "Вершина инженерной мысли, станция автоматической модификации скафандров"
+  productEntity: ModStationSyndie
+  cost:
+    AnCoRepCoin: 10
+  categories:
+  - AnCoUplinkModificateProdavan
+
+- type: listing
+  id: ModStationEliteProdavan
+  name: "станция модификации элитного скафандра"
+  description: "Вершина инженерной мысли, станция автоматической модификации скафандров"
+  productEntity: ModStationElite
+  cost:
+    AnCoRepCoin: 10
+  categories:
+  - AnCoUplinkModificateProdavan
+
+- type: listing
+  id: ModStationMaximPrototypeProdavan
+  name: "станция модификации эксперементального скафандра"
+  description: "Вершина инженерной мысли, станция автоматической модификации скафандров"
+  productEntity: ModStationMaximPrototype
+  cost:
+    AnCoRepCoin: 5
+  categories:
+  - AnCoUplinkModificateProdavan
+
+- type: listing
+  id: ModStationDurandProdavan
+  name: "станция модификации дюранда Эшелон"
+  description: "Вершина инженерной мысли, станция автоматической модификации скафандров"
+  productEntity: ModStationDurand
+  cost:
+    AnCoRepCoin: 5
+  categories:
+  - AnCoUplinkModificateProdavan
+
+# region Экипировка
+
+- type: listing
+  id: EmptyClothingHeadsetAnCoProdavan
+  name: "гарнитура АнКо"
+  description: "Вам кажется, что вы слышите белый шум и что-то, похожее на слова."
+  productEntity: EmptyClothingHeadsetAnCo
+  cost:
+    AnCoRepCoin: 1
+  categories:
+  - AnCoUplinkEquipmentProdavan
+
+- type: listing
+  id: ClothingEyesVisionAnCoProdavan
+  name: "прибор ночного видения АнКо"
+  description: "Визор и прибор ночного видения в одном флаконе"
+  productEntity: ClothingEyesVisionAnCo
+  cost:
+    AnCoRepCoin: 5
+  categories:
+  - AnCoUplinkEquipmentProdavan
+
+- type: listing
+  id: ClothingEyesGlassesAnCoProdavan
+  name: "очки офицера АнКо"
+  description: "Улучшенные очки, обеспечивающие защиту от вспышек и предоставляющие интерфейс Службы Безопасности."
+  productEntity: ClothingEyesGlassesAnCo
+  cost:
+    AnCoRepCoin: 2
+  categories:
+  - AnCoUplinkEquipmentProdavan
+
+- type: listing
+  id: ClothingEyesGlassesAnCoAgentProdavan
+  name: "очки АнКо"
+  description: "Улучшенные очки, обеспечивающие защиту от вспышек."
+  productEntity: ClothingEyesGlassesAnCoAgent
+  cost:
+    AnCoRepCoin: 1
+  categories:
+  - AnCoUplinkEquipmentProdavan
+
+- type: listing
+  id: AnCoClothingMaskBioProdavan
+  name: "купольный противогаз АнКо"
+  description: "Боитесь задохнуться? Не проблема! Теперь найдите баллон."
+  productEntity: AnCoClothingMaskBio
+  cost:
+    AnCoRepCoin: 1
+  categories:
+  - AnCoUplinkEquipmentProdavan
+
+- type: listing
+  id: AnCoClothingMaskCombatProdavan
+  name: "боевой противогаз АнКо"
+  description: "От пули в голову не спасет, но вот от газа да."
+  productEntity: AnCoClothingMaskCombat
+  cost:
+    AnCoRepCoin: 2
+  categories:
+  - AnCoUplinkEquipmentProdavan
+
+- type: listing
+  id: ClothingBeltAnCoProdavan
+  name: "много-функциональный пояс АнКо"
+  description: "Тот самый пояс который спасет вас в трудную секунду."
+  productEntity: ClothingBeltAnCo
+  cost:
+    AnCoRepCoin: 1
+  categories:
+  - AnCoUplinkEquipmentProdavan
+
+- type: listing
+  id: ClothingBeltWebbingAnCoProdavan
+  name: "боевой РПС АнКо"
+  description: "Что ты положешь в меня? Магазины? Медицину? О боже инструменты."
+  productEntity: ClothingBeltWebbingAnCo
+  cost:
+    AnCoRepCoin: 2
+  categories:
+  - AnCoUplinkEquipmentProdavan
+
+- type: listing
+  id: AnCoClothingBeltSwordSheathProdavan
+  name: "универсальные ножны"
+  description: "Особые ножны для хранения различных типов горячего оружия."
+  productEntity: AnCoClothingBeltSwordSheath
+  cost:
+    AnCoRepCoin: 1
+  categories:
+  - AnCoUplinkEquipmentProdavan
+
+- type: listing
+  id: AnCoGlovesProdavan
+  name: "Ардониевые перчатки"
+  description: "Перчатки из волокна Ардония. Кажется, они тёплые."
+  productEntity: AnCoGloves
+  cost:
+    AnCoRepCoin: 1
+  categories:
+  - AnCoUplinkEquipmentProdavan
+
+- type: listing
+  id: AnCoGlovesKazmieProdavan
+  name: "казмиевые перчатки"
+  description: "Перчатки из волокна Казмия. Кажется, они ледяные."
+  productEntity: AnCoGlovesKazmie
+  cost:
+    AnCoRepCoin: 1
+  categories:
+  - AnCoUplinkEquipmentProdavan
+
+- type: listing
+  id: AnCoGlovesIsolateProdavan
+  name: "продвинутые перчатки АнКо"
+  description: "Перчатки из волокна Ардония со вшитой защитной пластиной."
+  productEntity: AnCoGlovesIsolate
+  cost:
+    AnCoRepCoin: 2
+  categories:
+  - AnCoUplinkEquipmentProdavan
+
+- type: listing
+  id: ClothingWalletAnCoProdavan
+  name: "кошелек АнКо"
+  description: "сложите все необходимое в кошелек, возможно оно сможет пережить вас."
+  productEntity: ClothingWalletAnCo
+  cost:
+    AnCoRepCoin: 1
+  categories:
+  - AnCoUplinkEquipmentProdavan
+
+- type: listing
+  id: AnCosatchelProdavan
+  name: "глубокая сумка АнКо"
+  description: "Сумка с углубленными карманами на удобном магнитном крепеже."
+  productEntity: AnCosatchel
+  cost:
+    AnCoRepCoin: 5
+  categories:
+  - AnCoUplinkEquipmentProdavan
+
+- type: listing
+  id: AnCoBackpackDuffelProdavan
+  name: "сегментированный вещмешок АнКо."
+  description: "Вещмешок с углубленными карманами на удобном магнитном крепеже."
+  productEntity: AnCoBackpackDuffel
+  cost:
+    AnCoRepCoin: 20
+  categories:
+  - AnCoUplinkEquipmentProdavan
+
+- type: listing
+  id: AnCoBootsProdavan
+  name: "боевые ботинки АнКо"
+  description: "Ботинки с укреплённой подошвой из кристалла Ардония."
+  productEntity: AnCoBoots
+  cost:
+    AnCoRepCoin: 1
+  categories:
+  - AnCoUplinkEquipmentProdavan
+
+- type: listing
+  id: AnCoClothingShoesBootsMagProdavan
+  name: "магнитные ботинки АнКо"
+  description: "Ботинки облегчённой конструкции. Обладают продвинутой системой магнитов."
+  productEntity: AnCoClothingShoesBootsMag
+  cost:
+    AnCoRepCoin: 3
+  categories:
+  - AnCoUplinkEquipmentProdavan
+
+- type: listing
+  id: AnCoBootsHeavyProdavan
+  name: "тяжелые боевые ботинки АнКо"
+  description: "Ботинки с укреплённой подошвой из кристалла Ардония."
+  productEntity: AnCoBootsHeavy
+  cost:
+    AnCoRepCoin: 5
+  categories:
+  - AnCoUplinkEquipmentProdavan
+
+# region одежда
+
+- type: listing
+  id: TurtleneckLessPocketAnCoProdavan
+  name: "Водолазка без рукавов АнКо"
+  description: "Вы обменяли рукава на карманы, какая гениальность"
+  productEntity: TurtleneckLessPocketAnCo
+  cost:
+    AnCoRepCoin: 1
+  categories:
+  - AnCoUplinkClothingProdavan
+
+- type: listing
+  id: TurtleneckLessAnCoProdavan
+  name: "Водолазка без рукавов АнКо"
+  description: "Создана специально для операций требующих свободу рук"
+  productEntity: TurtleneckLessAnCo
+  cost:
+    AnCoRepCoin: 1
+  categories:
+  - AnCoUplinkClothingProdavan
+
+- type: listing
+  id: TurtleneckPocketAnCoProdavan
+  name: "Водолазка оперативника АнКо"
+  description: "Вы реально отвалили столько бабла ради карманов?"
+  productEntity: TurtleneckPocketAnCo
+  cost:
+    AnCoRepCoin: 1
+  categories:
+  - AnCoUplinkClothingProdavan
+
+- type: listing
+  id: TurtleneckAnCoProdavan
+  name: "Водолазка оперативника АнКо"
+  description: "Качество, надежность, долговечность. Мы просто не хотим везти вам вторую"
+  productEntity: TurtleneckAnCo
+  cost:
+    AnCoRepCoin: 1
+  categories:
+  - AnCoUplinkClothingProdavan
+
+- type: listing
+  id: HydrosuitAnCoProdavan
+  name: "гидро-костюм АнКо"
+  description: "Гидро-костюм, он точно защищает от влаги?"
+  productEntity: HydrosuitAnCo
+  cost:
+    AnCoRepCoin: 1
+  categories:
+  - AnCoUplinkClothingProdavan
+
+- type: listing
+  id: HydrosuitLessAnCoProdavan
+  name: "гидро-костюм без рукавов АнКо"
+  description: "Расскажи мне о более бесполезном предмете"
+  productEntity: HydrosuitLessAnCo
+  cost:
+    AnCoRepCoin: 1
+  categories:
+  - AnCoUplinkClothingProdavan
+
+- type: listing
+  id: ArdonDressAnCoProdavan
+  name: "ардониевое платье"
+  description: "Вы выбрали быть звездой, пусть яркий ардон перекроет ледяное сердце."
+  productEntity: ArdonDressAnCo
+  cost:
+    AnCoRepCoin: 1
+  categories:
+  - AnCoUplinkClothingProdavan
+
+- type: listing
+  id: KazmieDressAnCoProdavan
+  name: "казмиевое платье"
+  description: "Казмиевое платье защитит пылающее сердце в порыве страстей."
+  productEntity: KazmieDressAnCo
+  cost:
+    AnCoRepCoin: 1
+  categories:
+  - AnCoUplinkClothingProdavan
+
+- type: listing
+  id: AnCoberetProdavan
+  name: "берет АнКо"
+  description: "Берет только для настоящих патриотов. Слава АнКо!"
+  productEntity: AnCoberet
+  cost:
+    AnCoRepCoin: 1
+  categories:
+  - AnCoUplinkClothingProdavan
+
+- type: listing
+  id: AnCocapProdavan
+  name: "фуражка AnCo"
+  description: "Фуражка для настоящих патриотов. Слава АнКо!"
+  productEntity: AnCocap
+  cost:
+    AnCoRepCoin: 1
+  categories:
+  - AnCoUplinkClothingProdavan
+
+- type: listing
+  id: SkirtProtectiveAnCoProdavan
+  name: "защитная юбка-комбинезон АнКо"
+  description: "Стандартная юбка-комбинезон АнКо с укреплёнными рёбрами из Казмия."
+  productEntity: SkirtProtectiveAnCo
+  cost:
+    AnCoRepCoin: 1
+  categories:
+  - AnCoUplinkClothingProdavan
+
+- type: listing
+  id: SuitProtectiveAnCoProdavan
+  name: "защитный комбинезон АнКо"
+  description: "Защитный комбинезон АнКо с укреплёнными рёбрами из казмия."
+  productEntity: SuitProtectiveAnCo
+  cost:
+    AnCoRepCoin: 1
+  categories:
+  - AnCoUplinkClothingProdavan
+
+- type: listing
+  id: SuitAnCoProdavan
+  name: "комбинезон АнКо"
+  description: "Стандартный комбинезон АнКо без рукавов."
+  productEntity: SuitAnCo
+  cost:
+    AnCoRepCoin: 1
+  categories:
+  - AnCoUplinkClothingProdavan
+
+- type: listing
+  id: SkirtAnCoProdavan
+  name: "юбка-комбинезон АнКо"
+  description: "Стандартная юбка-комбинезон АнКо без рукавов."
+  productEntity: SkirtAnCo
+  cost:
+    AnCoRepCoin: 1
+  categories:
+  - AnCoUplinkClothingProdavan
+
+- type: listing
+  id: ClothingUnderwearSmallBraAnCoProdavan
+  name: "казмиевое бикини"
+  description: "Стандартизированный бикини из нановолокна казмия, такая же ткань, только еще и прочная."
+  productEntity: ClothingUnderwearSmallBraAnCo
+  cost:
+    AnCoRepCoin: 1
+  categories:
+  - AnCoUplinkClothingProdavan
+
+- type: listing
+  id: ClothingUnderwearMediumBraAnCoProdavan
+  name: "казмиевый лифчик"
+  description: "Стандартизированный лифчик из нановолокна казмия, такая же ткань, только еще и прочная."
+  productEntity: ClothingUnderwearMediumBraAnCo
+  cost:
+    AnCoRepCoin: 1
+  categories:
+  - AnCoUplinkClothingProdavan
+
+- type: listing
+  id: ClothingUnderwearBigBraAnCoProdavan
+  name: "казмиевый топ"
+  description: "Стандартизированный топ из нановолокна казмия, такая же ткань, только еще и прочная."
+  productEntity: ClothingUnderwearBigBraAnCo
+  cost:
+    AnCoRepCoin: 1
+  categories:
+  - AnCoUplinkClothingProdavan
+
+- type: listing
+  id: ClothingUnderwearBottomSmallPantiesAnCoProdavan
+  name: "казмиевые стринги"
+  description: "Стандартизированные стринги из нановолокна казмия, такая же ткань, только еще и прочная."
+  productEntity: ClothingUnderwearBottomSmallPantiesAnCo
+  cost:
+    AnCoRepCoin: 1
+  categories:
+  - AnCoUplinkClothingProdavan
+
+- type: listing
+  id: ClothingUnderwearBottomMediumPantiesAnCoProdavan
+  name: "казмиевые трусики"
+  description: "Стандартизированные трусики из нановолокна казмия, такая же ткань, только еще и прочная."
+  productEntity: ClothingUnderwearBottomMediumPantiesAnCo
+  cost:
+    AnCoRepCoin: 1
+  categories:
+  - AnCoUplinkClothingProdavan
+
+- type: listing
+  id: ClothingUnderwearBottomBigPantiesAnCoProdavan
+  name: "казмиевые трусы"
+  description: "Стандартизированные трусы из нановолокна казмия, такая же ткань, только еще и прочная."
+  productEntity: ClothingUnderwearBottomBigPantiesAnCo
+  cost:
+    AnCoRepCoin: 1
+  categories:
+  - AnCoUplinkClothingProdavan
+
+- type: listing
+  id: ClothingUnderwearSocksAnCoProdavan
+  name: "казмиевые носки"
+  description: "Стандартизированные носки из нановолокна казмия, такая же ткань, только еще и прочная."
+  productEntity: ClothingUnderwearSocksAnCo
+  cost:
+    AnCoRepCoin: 1
+  categories:
+  - AnCoUplinkClothingProdavan
+
+# region Обмен
+
+- type: listing
+  id: SpesoAnCoRepCoin1Prodavan
+  name: "крипто-енд"
+  description: "Небольшое устройство эквивалентное одному Енду корпорации."
+  productEntity: AnCoRepCoin1
+  cost:
+    Speso: 5000
+  categories:
+  - AnCoUplinkSwapProdavan
+
+- type: listing
+  id: CitadelCoinAnCoRepCoin1Prodavan
+  name: "крипто-енд"
+  description: "Небольшое устройство эквивалентное одному Енду корпорации."
+  productEntity: AnCoRepCoin1
+  cost:
+    CitadelCoin: 1
+  categories:
+  - AnCoUplinkSwapProdavan
+
+- type: listing
+  id: SpesoAnCoRepCoin5Prodavan
+  name: "крипто-енд"
+  description: "Небольшое устройство эквивалентное одному Енду корпорации."
+  productEntity: AnCoRepCoin5
+  cost:
+    Speso: 25000
+  categories:
+  - AnCoUplinkSwapProdavan
+
+- type: listing
+  id: CitadelCoinAnCoRepCoin5Prodavan
+  name: "крипто-енд"
+  description: "Небольшое устройство эквивалентное одному Енду корпорации."
+  productEntity: AnCoRepCoin5
+  cost:
+    CitadelCoin: 5
+  categories:
+  - AnCoUplinkSwapProdavan
+
+- type: listing
+  id: SpesoAnCoRepCoin20Prodavan
+  name: "крипто-енд"
+  description: "Небольшое устройство эквивалентное одному Енду корпорации."
+  productEntity: AnCoRepCoin20
+  cost:
+    Speso: 100000
+  categories:
+  - AnCoUplinkSwapProdavan
+
+- type: listing
+  id: CitadelCoinAnCoRepCoin20Prodavan
+  name: "крипто-енд"
+  description: "Небольшое устройство эквивалентное одному Енду корпорации."
+  productEntity: AnCoRepCoin20
+  cost:
+    CitadelCoin: 20
+  categories:
+  - AnCoUplinkSwapProdavan

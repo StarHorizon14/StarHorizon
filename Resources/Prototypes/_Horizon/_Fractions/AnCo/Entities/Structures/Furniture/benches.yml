@@ -1,0 +1,74 @@
+# Corp sofa
+- type: entity
+  name: корподиван
+  description: целый диван, еще и с ардоном.
+  id: BenchSofaAnCoMiddle
+  suffix: StarHorizon, AnCo, Structure, Middle
+  parent: BenchBaseMiddle
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Sprite
+    sprite: _Horizon/_Fractions/AnCo/Structures/Furniture/Benches/sofa_corp.rsi
+  - type: Construction 
+    graph: SofaAnCo
+    node: DoneBenchSofaAnCoMiddle 
+  # - type: StaticPrice # Frontier
+    price: 25 # Frontier: 25
+
+- type: entity
+  id: BenchSofaAnCoLeft
+  suffix: StarHorizon, AnCo, Structure, Left
+  parent: BenchSofaAnCoMiddle
+  components:
+  - type: Sprite
+    state: left
+  - type: Construction 
+    graph: SofaAnCo
+    node: DoneBenchSofaAnCoLeft
+
+- type: entity
+  id: BenchSofaAnCoRight
+  suffix: StarHorizon, AnCo, Structure, Right
+  parent: BenchSofaAnCoMiddle
+  components:
+  - type: Sprite
+    state: right
+  - type: Construction 
+    graph: SofaAnCo
+    node: DoneBenchSofaAnCoRight
+
+- type: entity
+  name: корподиван
+  id: BenchSofaAnCoCorner
+  suffix: StarHorizon, AnCo, Structure, Corner
+#  parent: BenchSofaCorpMiddle
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Transform
+    anchored: true
+  - type: Rotatable
+  - type: Sprite
+    sprite: _Horizon/_Fractions/AnCo/Structures/Furniture/Benches/sofa_corp.rsi
+    state: corner
+  - type: Clickable
+  - type: InteractionOutline
+  - type: Pullable
+  - type: Damageable
+    damageContainer: Inorganic
+    damageModifierSet: Metallic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 50
+      behaviors:
+      - !type:DoActsBehavior
+        acts: ["Destruction"]
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+  - type: Construction 
+    graph: SofaAnCo
+    node: DoneBenchSofaAnCoCorner

@@ -1,0 +1,53 @@
+{
+    "version": 1,
+    "license": "CLA with hosting restrictions",
+    "copyright": "Sprited by Xigovir DS:623559319543349268",
+    "size": {
+        "x": 32,
+        "y": 32
+    },
+    "states": [
+        {
+            "name": "nanits"
+        },
+        {
+            "name": "one-tier"
+        },
+        {
+            "name": "two-tier"
+        },
+        {
+            "name": "three-tier"
+        },
+        {
+            "name": "subea"
+        },
+        {
+            "name": "subea-tier-one"
+        },
+        {
+            "name": "subea-tier-two"
+        },
+        {
+            "name": "subea-tier-three"
+        },
+        {
+            "name": "miligalax-tier-one"
+        },
+        {
+            "name": "miligalax-tier-two"
+        },
+        {
+            "name": "miligalax-tier-three"
+        },
+        {
+            "name": "stardust-tier-one"
+        },
+        {
+            "name": "stardust-tier-two"
+        },
+        {
+            "name": "stardust-tier-three"
+        }
+    ]
+}
