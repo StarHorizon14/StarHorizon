@@ -171,8 +171,8 @@ public sealed partial class FancyResearchConsoleMenu : FancyWindow
 
             if (!boundsSet)
             {
-                bounds.BottomLeft = position;
-                bounds.TopRight = position;
+                // Horizon: set both corners at once, Box2i setters require the box to stay valid after each assignment.
+                bounds = new Box2i(position, position);
                 boundsSet = true;
             }
             else

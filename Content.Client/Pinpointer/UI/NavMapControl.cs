@@ -332,7 +332,10 @@ public partial class NavMapControl : MapGridControl
                     var positionTopLeft = ScalePosition(new Vector2(gridCoords.Item1.X, -gridCoords.Item1.Y) - new Vector2(offset.X, -offset.Y));
                     var positionBottomRight = ScalePosition(new Vector2(gridCoords.Item2.X + _grid.TileSize, -gridCoords.Item2.Y - _grid.TileSize) - new Vector2(offset.X, -offset.Y));
 
-                    var box = new UIBox2(positionTopLeft, positionBottomRight);
+                    // Horizon: Y is flipped on screen, so the corners have to be ordered again.
+                    var box = new UIBox2(
+                        Vector2.Min(positionTopLeft, positionBottomRight),
+                        Vector2.Max(positionTopLeft, positionBottomRight));
                     handle.DrawRect(box, regionOverlay.Color);
                 }
             }
