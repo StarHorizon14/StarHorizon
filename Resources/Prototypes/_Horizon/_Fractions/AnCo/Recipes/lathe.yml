@@ -48,6 +48,7 @@
   - AnCoOmegaTool
   - AnCoVests
   - RipsiPlushin
+  - AnCoArdonFuelRod
 
  # интересно что еще сломалось пушо используем (Frontier)
 
@@ -165,3 +166,10 @@
     Kazmie: 1000
 
 
+
+- type: latheRecipe
+  id: AnCoArdonFuelRod
+  result: AnCoArdonFuelRod
+  completetime: 15
+  materials:
+    Ardon: 1000

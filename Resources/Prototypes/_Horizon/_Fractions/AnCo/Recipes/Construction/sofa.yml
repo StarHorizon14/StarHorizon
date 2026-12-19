@@ -1,0 +1,142 @@
+- type: constructionGraph
+  id: SofaAnCo
+  start: start
+  graph:
+    - node: start
+      edges:
+        - to: DoneBenchSofaAnCoMiddle
+          steps:
+            - material: ArdonSheetStack
+              amount: 3
+            - material: KazmieSheetStack
+              amount: 1
+              doAfter: 2
+        - to: DoneBenchSofaAnCoLeft
+          steps:
+            - material: ArdonSheetStack
+              amount: 3
+            - material: KazmieSheetStack
+              amount: 1
+              doAfter: 2
+        - to: DoneBenchSofaAnCoRight
+          steps:
+            - material: ArdonSheetStack
+              amount: 3
+            - material: KazmieSheetStack
+              amount: 1
+              doAfter: 2
+        - to: DoneBenchSofaAnCoCorner
+          steps:
+            - material: ArdonSheetStack
+              amount: 3
+            - material: KazmieSheetStack
+              amount: 1
+              doAfter: 2
+    - node: DoneBenchSofaAnCoMiddle
+      entity: BenchSofaAnCoMiddle
+      edges:
+        - to: start
+          completed:
+            - !type:GivePrototype
+              prototype: ArdonSheet1
+              amount: 3
+            - !type:GivePrototype
+              prototype: KazmieSheet1
+              amount: 1
+            - !type:DeleteEntity {}
+          steps:
+            - tool: Screwing
+              doAfter: 1
+    - node: DoneBenchSofaAnCoLeft
+      entity: BenchSofaAnCoLeft
+      edges:
+        - to: start
+          completed:
+            - !type:GivePrototype
+              prototype: ArdonSheet1
+              amount: 3
+            - !type:GivePrototype
+              prototype: KazmieSheet1
+              amount: 1
+            - !type:DeleteEntity {}
+          steps:
+            - tool: Screwing
+              doAfter: 1
+    - node: DoneBenchSofaAnCoRight
+      entity: BenchSofaAnCoRight
+      edges:
+        - to: start
+          completed:
+            - !type:GivePrototype
+              prototype: ArdonSheet1
+              amount: 3
+            - !type:GivePrototype
+              prototype: KazmieSheet1
+              amount: 1
+            - !type:DeleteEntity {}
+          steps:
+            - tool: Screwing
+              doAfter: 1
+    - node: DoneBenchSofaAnCoCorner
+      entity: BenchSofaAnCoCorner
+      edges:
+        - to: start
+          completed:
+            - !type:GivePrototype
+              prototype: ArdonSheet1
+              amount: 3
+            - !type:GivePrototype
+              prototype: KazmieSheet1
+              amount: 1
+            - !type:DeleteEntity {}
+          steps:
+            - tool: Screwing
+              doAfter: 1
+
+- type: construction
+  id: BenchSofaAnCoMiddle
+  graph: SofaAnCo
+  startNode: start
+  targetNode: DoneBenchSofaAnCoMiddle
+  category: construction-category-furniture
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+    - !type:TileNotBlocked
+
+- type: construction
+  id: BenchSofaAnCoLeft
+  graph: SofaAnCo
+  startNode: start
+  targetNode: DoneBenchSofaAnCoLeft
+  category: construction-category-furniture
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+    - !type:TileNotBlocked
+
+- type: construction
+  id: BenchSofaAnCoRight
+  graph: SofaAnCo
+  startNode: start
+  targetNode: DoneBenchSofaAnCoRight
+  category: construction-category-furniture
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+    - !type:TileNotBlocked
+
+- type: construction
+  id: BenchSofaAnCoCorner
+  graph: SofaAnCo
+  startNode: start
+  targetNode: DoneBenchSofaAnCoCorner
+  category: construction-category-furniture
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+    - !type:TileNotBlocked

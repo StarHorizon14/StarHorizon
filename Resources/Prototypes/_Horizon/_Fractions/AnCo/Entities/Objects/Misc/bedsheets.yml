@@ -1,0 +1,15 @@
+- type: entity
+  id: BedsheetAnCo
+  parent: BedsheetBase
+  name: корподеяло
+  description: корподеяло, оно наверное хорошо держит тепло.
+  components:
+  - type: Butcherable
+    spawned:
+    - id: KazmieSheet1 #ghostly!
+      amount: 1
+  - type: Sprite
+    sprite: _Horizon/_Fractions/AnCo/Objects/Misc/bedsheets.rsi
+    state: sheet
+  - type: Clothing
+    sprite: _Horizon/_Fractions/AnCo/Clothing/Neck/Bedsheets/sheet.rsi

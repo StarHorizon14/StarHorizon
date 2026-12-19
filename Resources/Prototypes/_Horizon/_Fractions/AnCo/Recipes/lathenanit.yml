@@ -1,0 +1,148 @@
+
+- type: entity
+  id: AnCoNanitFabricator
+  parent: [BaseLatheLube, BaseTKAnCoContraband]
+  name: программатор нанитов
+  description: Пересобирает АВС структуру нанитов под необходимые нужды.
+  suffix: StarHorizon, AnCo, Structure
+  components:
+  - type: OreSiloClient
+  - type: Sprite
+    sprite: _Horizon/_Fractions/AnCo/Structures/Machines/fabricatornanit.rsi
+    snapCardinals: true
+    layers:
+    - state: icon
+      map: ["enum.LatheVisualLayers.IsRunning"]
+    - state: unlit
+      shader: unshaded
+      map: ["enum.PowerDeviceVisualLayers.Powered"]
+    - state: inserting
+      map: ["enum.MaterialStorageVisualLayers.Inserting"]
+  - type: Machine
+    board: AnCoNanitCircuitboard
+  - type: MaterialStorage
+    whitelist:
+      tags:
+        - AnCoMaterial
+        - AnCoOre
+  - type: Lathe
+    reagentInputSlotId: beaker_input_slot # Horizon
+    reagentOutputSlotId: beaker_slot # Horizon
+    idleState: icon
+    runningState: building
+    unlitIdleState: unlit
+    staticPacks:
+    - AnCoNanitCraft
+  - type: ItemSlots
+    slots:
+      beaker_input_slot:
+        name: lathe-component-input-slot-beaker-name
+        whitelist:
+          tags:
+          - ReliableContainerAnCo
+      beaker_slot:
+        name: lathe-component-output-slot-beaker-name
+        whitelist:
+          tags:
+          - ReliableContainerAnCo
+  - type: ContainerContainer
+    containers:
+      machine_board: !type:Container
+      machine_parts: !type:Container
+      blueprint: !type:Container
+      beaker_input_slot: !type:ContainerSlot # Horizon
+      beaker_slot: !type:ContainerSlot # Horizon
+
+- type: latheRecipePack
+  id: AnCoNanitCraft
+  recipes:
+  - AnCoNanitsMedThreeRecipe
+  - AnCoNanitsMedTwoRecipe
+  - AnCoNanitsMedOneRecipe
+  - AnCoNanitsStimOneRecipe
+  - AnCoNanitsStimTwoRecipe
+  - AnCoNanitsStimThreeRecipe
+
+- type: latheRecipe
+  id: AnCoNanitsMedOneRecipe
+  name: Медицинские наниты
+  resultReagents:
+    AnConanitsMedTierOne: 1
+  icon:
+    sprite: _Horizon/_Fractions/AnCo/Interface/Misc/lath.rsi
+    state: subea-tier-one
+  completetime: 0.1
+  materials:
+    Ardon: 30
+  requiredReagents:
+    AnConanits: 1
+
+- type: latheRecipe
+  id: AnCoNanitsMedTwoRecipe
+  name: Медицинские нестабильные наниты
+  resultReagents:
+    AnConanitsMedTierTwo: 1
+  icon:
+    sprite: _Horizon/_Fractions/AnCo/Interface/Misc/lath.rsi
+    state: subea-tier-two
+  completetime: 0.1
+  materials:
+    Ardon: 30
+  requiredReagents:
+    AnConanitsMedTierOne: 1
+
+- type: latheRecipe
+  id: AnCoNanitsMedThreeRecipe
+  name: Медицинские эксперементальные наниты
+  resultReagents:
+    AnConanitsMedTierThree: 1
+  icon:
+    sprite: _Horizon/_Fractions/AnCo/Interface/Misc/lath.rsi
+    state: subea-tier-three
+  completetime: 0.1
+  materials:
+    Ardon: 30
+  requiredReagents:
+    AnConanitsMedTierTwo: 1
+
+- type: latheRecipe
+  id: AnCoNanitsStimOneRecipe
+  name: Стимулирующие наниты
+  resultReagents:
+    AnConanitsStimTierOne: 1
+  icon:
+    sprite: _Horizon/_Fractions/AnCo/Interface/Misc/lath.rsi
+    state: miligalax-tier-one
+  completetime: 0.1
+  materials:
+    Ardon: 30
+  requiredReagents:
+    AnConanits: 1
+
+- type: latheRecipe
+  id: AnCoNanitsStimTwoRecipe
+  name: Cтимулирующие нестабильные наниты
+  resultReagents:
+    AnConanitsStimTierTwo: 1
+  icon:
+    sprite: _Horizon/_Fractions/AnCo/Interface/Misc/lath.rsi
+    state: miligalax-tier-two
+  completetime: 0.1
+  materials:
+    Ardon: 30
+  requiredReagents:
+    AnConanitsStimTierOne: 1
+
+- type: latheRecipe
+  id: AnCoNanitsStimThreeRecipe
+  name: Cтимулирующие эксперементальные наниты
+  resultReagents:
+    AnConanitsStimTierThree: 1
+  icon:
+    sprite: _Horizon/_Fractions/AnCo/Interface/Misc/lath.rsi
+    state: miligalax-tier-three
+  completetime: 0.1
+  materials:
+    Ardon: 30
+  requiredReagents:
+    AnConanitsStimTierTwo: 1

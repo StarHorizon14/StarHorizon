@@ -54,7 +54,7 @@
   - type: GunRequiresWield
   - type: StaticPrice
     price: 500
-    vendPrice: 15000
+    vendPrice: 25000
 
 - type: entity
   name: Звездочет
@@ -112,7 +112,7 @@
   - type: GunRequiresWield
   - type: StaticPrice
     price: 500
-    vendPrice: 15000
+    vendPrice: 35000
 
 - type: entity
   name: Эпсилон

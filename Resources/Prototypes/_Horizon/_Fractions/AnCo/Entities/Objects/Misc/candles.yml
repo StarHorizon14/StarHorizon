@@ -1,0 +1,21 @@
+- type: entity
+  name: корпоративная свеча
+  description: зачем придумывать новое, если можно переосмыслить старое?
+  parent: Candle
+  id: AnCoCandle
+  suffix: StarHorizon, AnCo
+  components:
+  - type: Sprite
+    sprite: _Horizon/_Fractions/AnCo/Objects/Misc/candles.rsi
+    layers:
+      - state: candle-big
+  - type: Item
+    sprite: _Horizon/_Fractions/AnCo/Objects/Misc/candles.rsi
+    inhandVisuals:
+      left:
+      - state: inhand-left
+      right:
+      - state: inhand-right
+  - type: FireVisuals
+    sprite: _Horizon/_Fractions/AnCo/Objects/Misc/candles.rsi
+    normalState: fire-big

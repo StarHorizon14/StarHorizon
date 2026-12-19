@@ -42,6 +42,18 @@
 
 - type: entity
   parent: ModStationHardSuit
+  id: ModStationJuggernautCerberus
+  suffix: StarHorizon, AnCo
+  name: станция модификации джагернаута Цербер
+  components:
+  - type: Tag
+    tags:
+    - AnCoUpgradeJuggernautCerberus
+
+
+
+- type: entity
+  parent: ModStationHardSuit
   id: ModStationElite
   suffix: StarHorizon, AnCo
   name: станция модификации элитного скафандра

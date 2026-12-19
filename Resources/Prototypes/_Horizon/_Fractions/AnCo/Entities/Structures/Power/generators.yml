@@ -25,3 +25,8 @@
     - state: icon
     - state: generator-unshaded
       shader: unshaded
+  - type: PowerMonitoringDevice
+    group: Generator
+    loadNode: output
+    sprite: _Horizon/_Fractions/AnCo/Structures/Machines/generator.rsi
+    state: icon

@@ -95,6 +95,8 @@ namespace Content.Server.Lathe
             SubscribeLocalEvent<EmagLatheRecipesComponent, LatheGetRecipesEvent>(GetEmagLatheRecipes);
             SubscribeLocalEvent<LatheHeatProducingComponent, LatheStartPrintingEvent>(OnHeatStartPrinting);
             SubscribeLocalEvent<LatheComponent, LatheToggleInfiniteProductionMessage>(OnLatheToggleInfiniteProduction); // Horizon
+            SubscribeLocalEvent<LatheComponent, EntInsertedIntoContainerMessage>(OnReagentSlotChanged); // Horizon
+            SubscribeLocalEvent<LatheComponent, EntRemovedFromContainerMessage>(OnReagentSlotChanged); // Horizon
 
             //Frontier: upgradeable parts
             SubscribeLocalEvent<LatheComponent, RefreshPartsEvent>(OnPartsRefresh);
@@ -207,6 +209,19 @@ namespace Content.Server.Lathe
 
                 _materialStorage.TryChangeMaterialAmount(uid, mat, adjustedAmount);
             }
+
+            // Horizon: списываем реагенты из входной ёмкости
+            if (recipe.RequiredReagents is { Count: > 0 } requiredReagents &&
+                TryGetReagentInputSolution(uid, component, out var inputSoln, out var inputSolution))
+            {
+                foreach (var (reagent, needed) in requiredReagents)
+                {
+                    inputSolution.RemoveReagent(reagent, needed * quantity, ignoreReagentData: true);
+                }
+
+                _solution.UpdateChemicals(inputSoln.Value);
+            }
+            // End Horizon
 
             if (component.Queue.Last is { } node && node.ValueRef.Recipe == recipe.ID)
                 node.ValueRef.ItemsRequested += quantity;
@@ -384,8 +399,27 @@ namespace Content.Server.Lathe
         private void OnMaterialAmountChanged(EntityUid uid, LatheComponent component, ref MaterialAmountChangedEvent args)
         {
             UpdateUserInterfaceState(uid, component);
+            TryResumeInfiniteProduction(uid, component); // Horizon
+        }
 
-            // Horizon: проверяем ожидающий рецепт бесконечного производства
+        /// <summary>
+        /// Horizon. Обновляет UI и бесконечное производство при вставке/извлечении ёмкости с реагентами.
+        /// </summary>
+        private void OnReagentSlotChanged(EntityUid uid, LatheComponent component, ContainerModifiedMessage args)
+        {
+            if (args.Container.ID != component.ReagentInputSlotId &&
+                args.Container.ID != component.ReagentOutputSlotId)
+                return;
+
+            UpdateUserInterfaceState(uid, component);
+            TryResumeInfiniteProduction(uid, component);
+        }
+
+        /// <summary>
+        /// Horizon. Пытается продолжить бесконечное производство, ожидавшее ресурсов.
+        /// </summary>
+        private void TryResumeInfiniteProduction(EntityUid uid, LatheComponent component)
+        {
             if (component.InfiniteProduction &&
                 component.PendingInfiniteRecipe != null &&
                 !component.ProcessingInfiniteProduction &&

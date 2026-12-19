@@ -1,4 +1,6 @@
+using Content.Shared.DeviceLinking;
 using Robust.Shared.GameStates;
+using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization;
 
 namespace Content.Shared._Horizon._Fractions.AnCo.Cryptominer;
@@ -93,6 +95,12 @@ public sealed partial class AnCoCryptominerComponent : Component
     /// </summary>
     [ViewVariables, AutoNetworkedField]
     public float CurrentPressure;
+
+    /// <summary>
+    /// Source port used to link this miner to a <see cref="CryptominerHubComponent"/> with a multitool.
+    /// </summary>
+    [DataField]
+    public ProtoId<SourcePortPrototype> HubPort = "CryptominerHubSender";
 
     /// <summary>
     /// Slot names for disk drives.

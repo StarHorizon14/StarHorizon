@@ -24,4 +24,14 @@
     containers:
       key_slots:
       - EncryptionKeyAnCo
+      - EncryptionKeyCommon
 
+- type: entity
+  parent: ClothingHeadsetAnCo
+  id: EmptyClothingHeadsetAnCo
+  suffix: StarHorizon, AnCo, Common
+  components:
+  - type: ContainerFill
+    containers:
+      key_slots:
+      - EncryptionKeyCommon

@@ -47,7 +47,7 @@
         reagents:
         - ReagentId: EnergyDrink
           Quantity: 30
-        - ReagentId: AnConanits
+        - ReagentId: AnConanitsMedTierOne
           Quantity: 20
       grindable:
         reagents:

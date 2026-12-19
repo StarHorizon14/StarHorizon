@@ -59,6 +59,46 @@
               min: 3
               max: 5
 
+
+- type: entity
+  parent: [BaseItem, AnCoStoreProdavan, BaseAnCoContraband]
+  id: AnCoUplinkCase
+  name: терминал запроса АнКо
+  description: Подозрительная консоль без монитора.
+  suffix: StarHorizon, AnCo, Structure
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: InteractionOutline
+  - type: Sprite
+    sprite: _Horizon/_Fractions/AnCo/Objects/Devices/uplink.rsi
+    layers:
+    - map: [ base ]
+      state: icon
+    - state: icon-unshaded
+      shader: unshaded
+  - type: Item
+    sprite: _Horizon/_Fractions/AnCo/Objects/Devices/uplink.rsi
+  - type: UserInterface
+    interfaces:
+      enum.StoreUiKey.Key:
+        type: StoreBoundUserInterface
+  - type: ActivatableUI
+    key: enum.StoreUiKey.Key
+  - type: Store
+    balance:
+      CitadelCoin: 0
+  - type: Pullable
+  - type: GenericVisualizer
+    visuals:
+      enum.StorageVisuals.Open:
+        base:
+          True: { state: icon-open }
+          False: { state: icon }
+  - type: Appearance
+
+
+
 - type: entity
   parent: [ComputerId, BaseAnCoContraband]
   id: ComputerIdAnCo
@@ -358,47 +398,92 @@
     maxWritableArea: 460.0, 250.0
 
 
-# - type: entity
-#   parent: [ BaseStructureDisableToolUse, BaseStructureIndestructible, ComputerShipyardBase ]
-#   id: AnCoShipyardConsole
-#   name: консоль покушки шаттлов АнКо
-#   suffix: StarHorizon, AnCo, Structure
-#   components:
-#   - type: Sprite
-#     sprite: _Horizon/_Fractions/AnCo/Structures/Machines/Computers/computer.rsi
-#     layers:
-#     - state: monitor
-#     - state: base_table
-#     - map: ["computerLayerKeyboard"]
-#       state: key
-#     - map: ["computerLayerScreen"]
-#       state: endi_screen
-#     - map: ["computerLayerKeys"]
-#       state: key
-#   - type: Destructible
-#     thresholds:
-#     - trigger:
-#         !type:DamageTrigger
-#         damage: 100
-#       behaviors:
-#         - !type:DoActsBehavior
-#           acts: [ "Destruction" ]
-#         - !type:PlaySoundBehavior
-#           sound:
-#             collection: MetalBreak
-#         - !type:SpawnEntitiesBehavior
-#           spawn:
-#             KazmieSheet1:
-#               min: 1
-#               max: 5
-#             ArdonSheet1:
-#               min: 3
-#               max: 5
-  # - type: ShipyardListing
-  #   shuttles:
+- type: entity
+  parent: [ BaseStructureDisableToolUse, BaseStructureIndestructible, ComputerShipyardBase ]
+  id: AnCoShipyardConsole
+  name: консоль покупки шаттлов АнКо
+  suffix: StarHorizon, AnCo, Structure
+  components:
+  - type: Sprite
+    sprite: _Horizon/_Fractions/AnCo/Structures/Machines/Computers/computer.rsi
+    layers:
+    - state: monitor
+    - state: base
+    - map: ["computerLayerKeyboard"]
+      state: key
+    - map: ["computerLayerScreen"]
+      state: endi_screen
+    - map: ["computerLayerKeys"]
+      state: key
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 100
+      behaviors:
+        - !type:DoActsBehavior
+          acts: [ "Destruction" ]
+        - !type:PlaySoundBehavior
+          sound:
+            collection: MetalBreak
+        - !type:SpawnEntitiesBehavior
+          spawn:
+            KazmieSheet1:
+              min: 1
+              max: 5
+            ArdonSheet1:
+              min: 3
+              max: 5
+  - type: ShipyardListing
+    shuttles:
+    - AnCoBugShuttle
+    - AnCoDubberShuttle
+    - AnCoDeltaShuttle
+    - AnCoEnvoyShuttle
+
   # когда будут шаттл АнКо
 
-# TODO: настольные версии компудахтеров
+- type: entity
+  id: AnCoComputerScanMass
+  parent: [ComputerRadar, BaseAnCoContraband]
+  name: консоль сканера масс
+  description: Высокотехнологичная система АВС, с алгоритмами опознования объектов.
+  suffix: StarHorizon, AnCo, Structure
+  components:
+  - type: Computer
+    board: AnCoShuttleComputerCircuitboard
+  - type: Sprite
+    sprite: _Horizon/_Fractions/AnCo/Structures/Machines/Computers/computer.rsi
+    layers:
+    - state: monitor
+    - state: base
+    - map: ["computerLayerKeyboard"]
+      state: key
+    - map: ["computerLayerScreen"]
+      state: scan_screen
+    - map: ["computerLayerKeys"]
+      state: key
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 100
+      behaviors:
+        - !type:DoActsBehavior
+          acts: [ "Destruction" ]
+        - !type:PlaySoundBehavior
+          sound:
+            collection: MetalBreak
+        - !type:SpawnEntitiesBehavior
+          spawn:
+            KazmieSheet1:
+              min: 1
+              max: 5
+            ArdonSheet1:
+              min: 3
+              max: 5
+
+# region настольные версии компудахтеров
 
 - type: entity
   parent: [BaseStructureComputerTabletop, ComputerIdAnCo]
@@ -519,31 +604,60 @@
       map: ["enum.PaperVisualLayers.Writing"]
       visible: false
 
-# - type: entity
-#   id: AnCoShipyardConsoleTable
-#   parent: AnCoShipyardConsole
-#   suffix: StarHorizon, AnCo, Structure
-#   components:
-#   - type: Sprite
-#     drawdepth: SmallObjects
-#     sprite: _Horizon/_Fractions/AnCo/Structures/Machines/Computers/computer.rsi
-#     layers:
-#     - state: monitor
-#     - state: base_table
-#     - map: ["computerLayerKeyboard"]
-#       state: key
-#     - map: ["computerLayerScreen"]
-#       state: endi_screen
-#     - map: ["computerLayerKeys"]
-#       state: key
-#     - type: Fixtures
-#       fixtures:
-#         fix1:
-#           shape:
-#             !type:PhysShapeAabb
-#             bounds: "-0.25,-0.35,0.25,0.35"
-#           density: 190
-#           mask:
-#             - TabletopMachineMask
-#           layer:
-#             - TabletopMachineLayer
+- type: entity
+  id: AnCoShipyardConsoleTable
+  parent: AnCoShipyardConsole
+  suffix: StarHorizon, AnCo, Structure
+  components:
+  - type: Sprite
+    drawdepth: SmallObjects
+    sprite: _Horizon/_Fractions/AnCo/Structures/Machines/Computers/computer.rsi
+    layers:
+    - state: monitor
+    - state: base_table
+    - map: ["computerLayerKeyboard"]
+      state: key
+    - map: ["computerLayerScreen"]
+      state: endi_screen
+    - map: ["computerLayerKeys"]
+      state: key
+    - type: Fixtures
+      fixtures:
+        fix1:
+          shape:
+            !type:PhysShapeAabb
+            bounds: "-0.25,-0.35,0.25,0.35"
+          density: 190
+          mask:
+            - TabletopMachineMask
+          layer:
+            - TabletopMachineLayer
+
+- type: entity
+  id: AnCoComputerScanMassTable
+  parent: AnCoComputerScanMass
+  suffix: StarHorizon, AnCo, Structure
+  components:
+  - type: Sprite
+    drawdepth: SmallObjects
+    sprite: _Horizon/_Fractions/AnCo/Structures/Machines/Computers/computer.rsi
+    layers:
+    - state: monitor
+    - state: base_table
+    - map: ["computerLayerKeyboard"]
+      state: key
+    - map: ["computerLayerScreen"]
+      state: scan_screen
+    - map: ["computerLayerKeys"]
+      state: key
+    - type: Fixtures
+      fixtures:
+        fix1:
+          shape:
+            !type:PhysShapeAabb
+            bounds: "-0.25,-0.35,0.25,0.35"
+          density: 190
+          mask:
+            - TabletopMachineMask
+          layer:
+            - TabletopMachineLayer

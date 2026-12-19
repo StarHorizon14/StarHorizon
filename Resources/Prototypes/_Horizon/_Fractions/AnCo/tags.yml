@@ -2,6 +2,9 @@
   id: PowerAnCo
 
 - type: Tag
+  id: ReliableContainerAnCo
+
+- type: Tag
   id: AnCoMagazineShotgun50
 
 - type: Tag
@@ -87,6 +90,9 @@
   id: AnCoUpgradeJuggernaut
 
 - type: Tag
+  id: AnCoUpgradeJuggernautCerberus
+
+- type: Tag
   id: AnCoUpgradeElite
 
 - type: Tag
@@ -115,3 +121,8 @@
 - type: Tag
   id: AnCoPlantSeedSliced
 
+- type: Tag
+  id: AnCoDoorElectronics
+
+- type: Tag
+  id: AnCoArdonRod

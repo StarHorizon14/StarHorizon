@@ -13,7 +13,7 @@
     sprite: _Horizon/_Fractions/AnCo/Clothing/Neck/Cloaks/cloak.rsi
   - type: StaticPrice
     price: 500
-    vendPrice: 1000
+    vendPrice: 100000
 
 - type: entity
   parent: ClothingNeckCloakAnCo

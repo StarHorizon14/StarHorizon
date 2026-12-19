@@ -52,6 +52,9 @@
   - AnCoWeaponCircuitboard
   - AnCoSuitCircuitboard
   - AnCoAnomalyCircuitboard
+  - AnCoComputerScanMassCircuitboard
+  - CryptominerHubMachineCircuitboard
+  - AnCoMassScannerEmpty
  # интересно что еще сломалось пушо используем (Frontier)
 
 # рецепты
@@ -176,6 +179,30 @@
 - type: latheRecipe
   id: IFFAnCoComputerCircuitboard
   result: IFFAnCoComputerCircuitboard
+  completetime: 10
+  materials:
+    Ardon: 1500
+    Kazmie: 1000
+
+- type: latheRecipe
+  id: AnCoComputerScanMassCircuitboard
+  result: AnCoComputerScanMassCircuitboard
+  completetime: 10
+  materials:
+    Ardon: 1500
+    Kazmie: 1000
+
+- type: latheRecipe
+  id: CryptominerHubMachineCircuitboard
+  result: CryptominerHubMachineCircuitboard
+  completetime: 10
+  materials:
+    Ardon: 10000
+    Kazmie: 10000
+
+- type: latheRecipe
+  id: AnCoMassScannerEmpty
+  result: AnCoMassScannerEmpty
   completetime: 10
   materials:
     Ardon: 1500

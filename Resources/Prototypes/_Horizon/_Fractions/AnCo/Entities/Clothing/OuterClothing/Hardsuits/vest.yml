@@ -22,7 +22,7 @@
     damageCoefficient: 0.7
   - type: StaticPrice
     price: 500
-    vendPrice: 1000
+    vendPrice: 50000
 
 - type: entity
   parent: [ClothingOuterBaseMedium, AllowSuitStorageClothing, BaseMaxAnCoContraband, ClothingOuterCoatHoSTrench]
