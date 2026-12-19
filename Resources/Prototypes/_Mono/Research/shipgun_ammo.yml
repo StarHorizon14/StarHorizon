@@ -18,7 +18,7 @@
   technologyPrerequisites:
   - SpaceBattles
   prerequisiteLineType: Diagonal
-  position: 1, 67
+  position: 1, 62
 
 - type: technology
   id: UniversalSubnuclearRailgunAmmo
@@ -31,7 +31,7 @@
   - CharonSubnuclearSlugUniversal
   technologyPrerequisites:
   - UniversalRailgunAmmo
-  position: 2, 67
+  position: 2, 62
 
 - type: technology
   id: UniversalTorpedoAmmo
@@ -45,7 +45,7 @@
   - ASM220TorpedoECMUniversal
   technologyPrerequisites:
   - SpaceBattles
-  position: 1, 68
+  position: 1, 63
 
 - type: technology
   id: UniversalTorpedoAmmoAdvanced
@@ -58,7 +58,7 @@
   - ASM220TorpedoLOSATUniversal
   technologyPrerequisites:
   - UniversalTorpedoAmmo
-  position: 2, 68
+  position: 2, 63
 
 - type: technology
   id: Universal150mmAmmo
@@ -72,7 +72,7 @@
   - 150mmEmpShellUniversal
   technologyPrerequisites:
   - SpaceBattles
-  position: 1, 69
+  position: 1, 65
 
 - type: technology
   id: UniversalLightFighterOrdinance
@@ -86,7 +86,7 @@
   - ZenithRocketUniversal
   technologyPrerequisites:
   - SpaceBattles
-  position: 1, 70
+  position: 1, 64
 
 - type: technology
   id: UniversalAdvancedLightFighterOrdinance
@@ -99,4 +99,4 @@
   - QuasarAcceleratorUniversal
   technologyPrerequisites:
   - UniversalLightFighterOrdinance
-  position: 2, 70
+  position: 2, 64

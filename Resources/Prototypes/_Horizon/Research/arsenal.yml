@@ -12,7 +12,7 @@
   - ClothingEyesVisionSec
   technologyPrerequisites:
   - NFSpecialMeans
-  position: 4, 63
+  position: 4, 59
 
 - type: technology
   id: AdvancedPKAMelee
@@ -28,7 +28,7 @@
   - WeaponKineticMachete
   technologyPrerequisites:
   - AdvancedPKAModules
-  position: 5, 57
+  position: 5, 55
 
 - type: technology
   id: AdvancedPKARanged
@@ -44,7 +44,7 @@
   - WeaponProtoKineticShotgun
   technologyPrerequisites:
   - AdvancedPKAModules
-  position: 5, 58
+  position: 5, 56
 
 - type: technology
   id: AdvancedPKAModules
@@ -60,7 +60,7 @@
   - PKAUpgradeLight
   technologyPrerequisites:
   - NFImprovedSalvageWeapons
-  position: 4, 57
+  position: 4, 55
   researchTargets:
   - TechnologyDiscAdvancedPKAModules
 
@@ -83,7 +83,7 @@
   - GygaxPeripheralsElectronics
   technologyPrerequisites:
   - RipleyMKIITechnology
-  position: 3, 36
+  position: 3, 33
 
 - type: technology
   id: MechEnergyGunSmallTechnology
@@ -97,7 +97,7 @@
     - MechGunDisabler
   technologyPrerequisites:
   - GygaxTechnology
-  position: 4, 37
+  position: 4, 35
 
 - type: technology
   id: MechGunSmallTechnology
@@ -116,7 +116,7 @@
   technologyPrerequisites:
   - GygaxTechnology
   prerequisiteLineType: Tree
-  position: 4, 38
+  position: 4, 36
 
 # Tier 3
 
@@ -139,7 +139,7 @@
   - DurandPeripheralsElectronics
   technologyPrerequisites:
   - GygaxTechnology
-  position: 5, 36
+  position: 5, 33
   researchTargets:
   - TechnologyDiscDurandTechnology
 
@@ -155,7 +155,7 @@
   - MechGunTeslaCannon
   technologyPrerequisites:
   - DurandTechnology
-  position: 6, 38
+  position: 6, 36
 
 - type: technology
   id: MechGunHeavyTechnology
@@ -174,7 +174,7 @@
   - BoxAmmoGranade
   technologyPrerequisites:
   - DurandTechnology
-  position: 6, 36
+  position: 6, 34
 
 - type: technology
   id: MechCloseWeaponTechnology
@@ -190,7 +190,7 @@
   - MechWeaponWarhammer
   technologyPrerequisites:
   - DurandTechnology
-  position: 6, 34
+  position: 6, 32
 
 - type: technology
   id: MechEnergyGunExperimentalTechnology
@@ -206,7 +206,7 @@
   - MechGunPyro
   technologyPrerequisites:
   - DurandTechnology
-  position: 6, 37
+  position: 6, 35
 
 - type: technology
   id: GygaxMechPaint
@@ -223,7 +223,7 @@
   - MechGygaxRecitenceUpgradeKit
   technologyPrerequisites:
   - GygaxTechnology
-  position: 4, 35
+  position: 4, 34
 
 - type: technology
   id: ModernCombatMechsPaint
@@ -239,7 +239,7 @@
   - MechDurUnathiUpgradeKit
   technologyPrerequisites:
   - DurandTechnology
-  position: 6, 35
+  position: 6, 33
 
 - type: technology
   id: IncendiaryAmmunitionTechnology
@@ -256,7 +256,7 @@
   - NFAmmunitionBoxShellShotgunIncendiary
   technologyPrerequisites:
   - NFBulkAmmo
-  position: 4, 64 # Horizon
+  position: 4, 61 # Horizon
 
 - type: technology
   id: UraniumAmmunitionTechnology
@@ -273,7 +273,7 @@
   - NFAmmunitionBoxShellShotgunUranium
   technologyPrerequisites:
   - NFBulkAmmo
-  position: 4, 65 # Horizon
+  position: 4, 62 # Horizon
 
 - type: technology
   id: PiercingAmmunitionTechnology
@@ -290,7 +290,7 @@
   - NFAmmunitionBoxShellShotgunPiercing
   technologyPrerequisites:
   - NFBulkAmmo
-  position: 4, 66 # Horizon
+  position: 4, 63 # Horizon
 
 - type: technology
   id: PsycoreAmmunitionTechnology
@@ -307,4 +307,4 @@
   - NFAmmunitionBoxShellShotgunPsycore
   technologyPrerequisites:
   - NFBulkAmmo
-  position: 4, 67 # Horizon
+  position: 4, 64 # Horizon
