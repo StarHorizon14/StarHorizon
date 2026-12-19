@@ -1,11 +1,11 @@
 meta:
   format: 7
   category: Grid
-  engineVersion: 261.2.0
+  engineVersion: 268.1.0
   forkId: ""
   forkVersion: ""
-  time: 12/24/2025 20:46:30
-  entityCount: 743
+  time: 12/14/2026 02:31:41
+  entityCount: 766
 maps: []
 grids:
 - 1
@@ -682,8 +682,41 @@ entities:
     - type: ImplicitRoof
     - type: ShipyardGridRequiresNewThrusters
       priceAdded: 70000
-    - type: ShipyardGridRequiresRustClearing
-      priceAdded: 20000
+  - uid: 717
+    mapInit: true
+    paused: true
+    components:
+    - type: MetaData
+      name: solution - Welder
+    - type: Transform
+      parent: 716
+    - type: Solution
+      solution:
+        maxVol: 100
+        name: Welder
+        reagents:
+        - data: []
+          ReagentId: WeldingFuel
+          Quantity: 100
+    - type: ContainedSolution
+      containerName: Welder
+      container: 716
+  - uid: 731
+    mapInit: true
+    paused: true
+    components:
+    - type: MetaData
+      name: solution - battery
+    - type: Transform
+      parent: 730
+    - type: Solution
+      solution:
+        maxVol: 5
+        name: battery
+        reagents: []
+    - type: ContainedSolution
+      containerName: battery
+      container: 730
 - proto: AcousticGuitarInstrument
   entities:
   - uid: 682
@@ -691,6 +724,27 @@ entities:
     - type: Transform
       pos: 12.290716,-11.522929
       parent: 1
+- proto: ActionToggleLight
+  entities:
+  - uid: 728
+    mapInit: true
+    paused: true
+    components:
+    - type: Transform
+      parent: 727
+    - type: Action
+      originalIconColor: '#FFFFFFFF'
+      container: 727
+  - uid: 729
+    mapInit: true
+    paused: true
+    components:
+    - type: Transform
+      parent: 727
+    - type: Action
+      originalIconColor: '#FFFFFFFF'
+      container: 727
+      attachedEntity: 727
 - proto: AirAlarm
   entities:
   - uid: 417
@@ -704,6 +758,8 @@ entities:
       - 468
       - 621
       - 362
+    - type: Fixtures
+      fixtures: {}
   - uid: 428
     components:
     - type: Transform
@@ -730,6 +786,8 @@ entities:
       - 505
       - 507
       - 530
+    - type: Fixtures
+      fixtures: {}
   - uid: 429
     components:
     - type: Transform
@@ -744,6 +802,8 @@ entities:
       - 518
       - 520
       - 450
+    - type: Fixtures
+      fixtures: {}
 - proto: Airlock
   entities:
   - uid: 434
@@ -751,6 +811,8 @@ entities:
     - type: Transform
       pos: 3.5,-10.5
       parent: 1
+    - type: DeltaPressure
+      gridUid: 1
 - proto: AirlockCommandGlass
   entities:
   - uid: 696
@@ -759,12 +821,16 @@ entities:
       rot: 1.5707963267948966 rad
       pos: 4.5,-1.5
       parent: 1
+    - type: DeltaPressure
+      gridUid: 1
   - uid: 704
     components:
     - type: Transform
       rot: 1.5707963267948966 rad
       pos: 5.5,1.5
       parent: 1
+    - type: DeltaPressure
+      gridUid: 1
 - proto: AirlockEngineeringGlass
   entities:
   - uid: 380
@@ -772,6 +838,8 @@ entities:
     - type: Transform
       pos: 9.5,-9.5
       parent: 1
+    - type: DeltaPressure
+      gridUid: 1
 - proto: AirlockExternalGlass
   entities:
   - uid: 17
@@ -779,21 +847,29 @@ entities:
     - type: Transform
       pos: 7.5,-12.5
       parent: 1
+    - type: DeltaPressure
+      gridUid: 1
   - uid: 186
     components:
     - type: Transform
       pos: 8.5,-12.5
       parent: 1
+    - type: DeltaPressure
+      gridUid: 1
   - uid: 333
     components:
     - type: Transform
       pos: -2.5,-5.5
       parent: 1
+    - type: DeltaPressure
+      gridUid: 1
   - uid: 335
     components:
     - type: Transform
       pos: 13.5,-2.5
       parent: 1
+    - type: DeltaPressure
+      gridUid: 1
     - type: DeviceLinkSink
       invokeCounter: 1
   - uid: 336
@@ -801,11 +877,15 @@ entities:
     - type: Transform
       pos: -2.5,-6.5
       parent: 1
+    - type: DeltaPressure
+      gridUid: 1
   - uid: 378
     components:
     - type: Transform
       pos: 13.5,-3.5
       parent: 1
+    - type: DeltaPressure
+      gridUid: 1
 - proto: AirlockGlassShuttle
   entities:
   - uid: 202
@@ -814,34 +894,46 @@ entities:
       rot: -1.5707963267948966 rad
       pos: -5.5,-5.5
       parent: 1
+    - type: DeltaPressure
+      gridUid: 1
   - uid: 204
     components:
     - type: Transform
       rot: 1.5707963267948966 rad
       pos: 16.5,-3.5
       parent: 1
+    - type: DeltaPressure
+      gridUid: 1
   - uid: 217
     components:
     - type: Transform
       rot: 1.5707963267948966 rad
       pos: 16.5,-2.5
       parent: 1
+    - type: DeltaPressure
+      gridUid: 1
   - uid: 436
     components:
     - type: Transform
       pos: 8.5,-15.5
       parent: 1
+    - type: DeltaPressure
+      gridUid: 1
   - uid: 464
     components:
     - type: Transform
       pos: 7.5,-15.5
       parent: 1
+    - type: DeltaPressure
+      gridUid: 1
   - uid: 592
     components:
     - type: Transform
       rot: -1.5707963267948966 rad
       pos: -5.5,-6.5
       parent: 1
+    - type: DeltaPressure
+      gridUid: 1
 - proto: APCBasic
   entities:
   - uid: 44
@@ -850,23 +942,31 @@ entities:
       rot: -1.5707963267948966 rad
       pos: 3.5,-12.5
       parent: 1
+    - type: Fixtures
+      fixtures: {}
   - uid: 171
     components:
     - type: Transform
       pos: 14.5,-8.5
       parent: 1
+    - type: Fixtures
+      fixtures: {}
   - uid: 397
     components:
     - type: Transform
       rot: -1.5707963267948966 rad
       pos: 5.5,-0.5
       parent: 1
+    - type: Fixtures
+      fixtures: {}
   - uid: 419
     components:
     - type: Transform
       rot: -1.5707963267948966 rad
       pos: 6.5,-4.5
       parent: 1
+    - type: Fixtures
+      fixtures: {}
 - proto: AtmosDeviceFanDirectional
   entities:
   - uid: 30
@@ -1567,6 +1667,26 @@ entities:
     - type: Transform
       pos: 13.5,-9.5
       parent: 1
+  - uid: 700
+    components:
+    - type: Transform
+      pos: 7.5,4.5
+      parent: 1
+  - uid: 708
+    components:
+    - type: Transform
+      pos: 15.5,-2.5
+      parent: 1
+  - uid: 709
+    components:
+    - type: Transform
+      pos: 15.5,-1.5
+      parent: 1
+  - uid: 711
+    components:
+    - type: Transform
+      pos: 15.5,-0.5
+      parent: 1
   - uid: 767
     components:
     - type: Transform
@@ -1911,6 +2031,8 @@ entities:
     - type: Transform
       pos: 0.5,-1.5
       parent: 1
+    - type: Fixtures
+      fixtures: {}
 - proto: ComputerBroken
   entities:
   - uid: 445
@@ -1938,6 +2060,7 @@ entities:
       - device-button-6
       - device-button-7
       - device-button-8
+      - device-button-9
 - proto: ComputerWallmountStationRecords
   entities:
   - uid: 421
@@ -1966,6 +2089,8 @@ entities:
       rot: -1.5707963267948966 rad
       pos: 9.5,-7.5
       parent: 1
+    - type: Fixtures
+      fixtures: {}
 - proto: DogBed
   entities:
   - uid: 576
@@ -2127,6 +2252,8 @@ entities:
       - 461
       - 362
       - 520
+    - type: Fixtures
+      fixtures: {}
 - proto: FirelockEdge
   entities:
   - uid: 128
@@ -3498,6 +3625,424 @@ entities:
     - type: Transform
       pos: 1.3562983,-1.9461432
       parent: 1
+- proto: NFGoblinMadeClothingBackpackTrashBlue
+  entities:
+  - uid: 714
+    mapInit: true
+    paused: true
+    components:
+    - type: MetaData
+      desc: Самое лучшее для поддержания в рабочем* состоянии
+    - type: Transform
+      pos: 12.269514,-10.942155
+      parent: 1
+    - type: Storage
+      storedItems:
+        716:
+          position: 0,0
+          _rotation: South
+        718:
+          position: 1,0
+          _rotation: South
+        719:
+          position: 2,0
+          _rotation: South
+        720:
+          position: 4,0
+          _rotation: South
+        724:
+          position: 3,0
+          _rotation: South
+        726:
+          position: 5,0
+          _rotation: South
+        727:
+          position: 6,0
+          _rotation: South
+        732:
+          position: 0,2
+          _rotation: South
+        737:
+          position: 2,2
+          _rotation: South
+        739:
+          position: 1,2
+          _rotation: South
+    - type: ContainerContainer
+      containers:
+        storagebase: !type:Container
+          showEnts: False
+          occludes: True
+          ents:
+          - 716
+          - 718
+          - 719
+          - 720
+          - 724
+          - 726
+          - 727
+          - 732
+          - 737
+          - 739
+    - type: UseDelay
+      delays:
+        default:
+          endTime: 40610.6773021
+          startTime: 40495.4595045
+          length: 0.5
+        quickInsert:
+          endTime: 40629.0772837
+          startTime: 40513.8594861
+          length: 0.5
+        storage:
+          endTime: 114.7177976
+          startTime: 0
+          length: 0
+    - type: EmitSoundOnCollide
+      nextSound: -40547.3465779
+    - type: GroupExamine
+      group:
+      - hoverMessage: ""
+        contextText: verb-examine-group-other
+        icon: /Textures/Interface/examine-star.png
+        components:
+        - Armor
+        - ClothingSpeedModifier
+        entries:
+        - message: >-
+            Обеспечивает следующую защиту:
+
+            - [color=orange]Взрывной[/color] урон [color=white]к содержимому[/color] снижается на [color=lightblue]10%[/color].
+          priority: 0
+          component: Armor
+        title: null
+    - type: Forensics
+      residues: []
+      dnas: []
+      fibers: []
+      fingerprints: []
+- proto: NFGoblinMadeCrowbar
+  entities:
+  - uid: 737
+    mapInit: true
+    paused: true
+    components:
+    - type: Transform
+      parent: 714
+    - type: Forensics
+      residues: []
+      dnas: []
+      fibers: []
+      fingerprints: []
+    - type: TimedSpawner
+      nextFire: 1132.0498873
+    - type: MeleeWeapon
+      nextAttack: -41.7537492
+    - type: EmitSoundOnCollide
+      nextSound: -40547.3465779
+    - type: Physics
+      canCollide: False
+    missingComponents:
+    - Timer
+- proto: NFGoblinMadeLantern
+  entities:
+  - uid: 727
+    mapInit: true
+    paused: true
+    components:
+    - type: Transform
+      parent: 714
+    - type: Forensics
+      residues: []
+      dnas: []
+      fibers: []
+      fingerprints: []
+    - type: TimedSpawner
+      nextFire: 1122.8094036
+    - type: HandheldLight
+      selfToggleActionEntity: 729
+      toggleActionEntity: 728
+    - type: ContainerContainer
+      containers:
+        cell_slot: !type:ContainerSlot
+          showEnts: False
+          occludes: True
+          ent: 730
+        actions: !type:Container
+          showEnts: False
+          occludes: True
+          ents:
+          - 728
+          - 729
+    - type: EmitSoundOnCollide
+      nextSound: -40547.3465779
+    - type: Physics
+      canCollide: False
+    - type: ActionsContainer
+    - type: Actions
+      actions:
+      - 729
+    missingComponents:
+    - Timer
+- proto: NFGoblinMadeMiningDrill
+  entities:
+  - uid: 726
+    mapInit: true
+    paused: true
+    components:
+    - type: Transform
+      parent: 714
+    - type: MeleeWeapon
+      nextAttack: -47.1870776
+    - type: Forensics
+      residues: []
+      dnas: []
+      fibers: []
+      fingerprints: []
+    - type: TimedSpawner
+      nextFire: 1126.1918972
+    - type: EmitSoundOnCollide
+      nextSound: -40547.3465779
+    - type: Physics
+      canCollide: False
+    missingComponents:
+    - Timer
+- proto: NFGoblinMadeMultitool
+  entities:
+  - uid: 724
+    mapInit: true
+    paused: true
+    components:
+    - type: Transform
+      parent: 714
+    - type: RandomSprite
+      selected:
+        iconMultitoolWrapper:
+        - cnds
+        - null
+    - type: Forensics
+      residues: []
+      dnas: []
+      fibers: []
+      fingerprints: []
+    - type: TimedSpawner
+      nextFire: 1123.7752783
+    - type: NetworkConfigurator
+      lastUseAttempt: -40662.0643755
+    - type: EmitSoundOnCollide
+      nextSound: -40547.3465779
+    - type: Physics
+      canCollide: False
+    missingComponents:
+    - Timer
+- proto: NFGoblinMadePowerCell
+  entities:
+  - uid: 730
+    mapInit: true
+    paused: true
+    components:
+    - type: Transform
+      parent: 727
+    - type: TimedSpawner
+      nextFire: 1122.8094036
+    - type: SolutionContainerManager
+      solutions: null
+      containers:
+      - battery
+    - type: EmitSoundOnCollide
+      nextSound: -40547.3465779
+    - type: Physics
+      canCollide: False
+    - type: ContainerContainer
+      containers:
+        solution@battery: !type:ContainerSlot
+          ent: 731
+    missingComponents:
+    - Timer
+- proto: NFGoblinMadeRemoteSignaller
+  entities:
+  - uid: 739
+    mapInit: true
+    paused: true
+    components:
+    - type: Transform
+      parent: 714
+    - type: Forensics
+      residues: []
+      dnas: []
+      fibers: []
+      fingerprints: []
+    - type: TimedSpawner
+      nextFire: 1120.9980982
+    - type: UseDelay
+      delays:
+        default:
+          endTime: 114.7177976
+          startTime: 0
+          length: 1
+    - type: DeviceNetwork
+      address: 2B33-6062
+      receiveFrequency: 1280
+    - type: EmitSoundOnCollide
+      nextSound: -40547.3465779
+    - type: Physics
+      canCollide: False
+    missingComponents:
+    - Timer
+- proto: NFGoblinMadeScrewdriver
+  entities:
+  - uid: 718
+    mapInit: true
+    paused: true
+    components:
+    - type: Transform
+      parent: 714
+    - type: RandomSprite
+      selected:
+        iconScrewdriverWires:
+        - screwdriver-wires
+        - '#1861D5FF'
+    - type: Forensics
+      residues: []
+      dnas: []
+      fibers: []
+      fingerprints: []
+    - type: TimedSpawner
+      nextFire: 1130.8239712
+    - type: MeleeWeapon
+      nextAttack: -52.9204047
+    - type: EmitSoundOnCollide
+      nextSound: -40547.3465779
+    - type: Physics
+      canCollide: False
+    missingComponents:
+    - Timer
+- proto: NFGoblinMadeTrayScanner
+  entities:
+  - uid: 720
+    mapInit: true
+    paused: true
+    components:
+    - type: Transform
+      parent: 714
+    - type: RandomSprite
+      selected:
+        iconTrayWrapper:
+        - pistachio
+        - null
+    - type: Forensics
+      residues: []
+      dnas: []
+      fibers: []
+      fingerprints: []
+    - type: TimedSpawner
+      nextFire: 1127.3583239
+    - type: EmitSoundOnCollide
+      nextSound: -40547.3465779
+    - type: Physics
+      canCollide: False
+    missingComponents:
+    - Timer
+- proto: NFGoblinMadeWelderEmpty
+  entities:
+  - uid: 716
+    mapInit: true
+    paused: true
+    components:
+    - type: Transform
+      parent: 714
+    - type: SolutionContainerManager
+      solutions: null
+      containers:
+      - Welder
+    - type: RandomSprite
+      selected:
+        randomWelderCan:
+        - can10
+        - null
+    - type: Forensics
+      residues: []
+      dnas: []
+      fibers: []
+      fingerprints: []
+    - type: TimedSpawner
+      nextFire: 1015.0841779
+    - type: UseDelay
+      delays:
+        default:
+          endTime: 114.7177976
+          startTime: 0
+          length: 1
+    - type: MeleeWeapon
+      nextAttack: -125.6869986
+    - type: Welder
+      nextUpdate: 0.0841779
+    - type: EmitSoundOnCollide
+      nextSound: -40547.3465779
+    - type: Physics
+      canCollide: False
+    - type: ContainerContainer
+      containers:
+        solution@Welder: !type:ContainerSlot
+          ent: 717
+    missingComponents:
+    - Timer
+- proto: NFGoblinMadeWirecutter
+  entities:
+  - uid: 732
+    mapInit: true
+    paused: true
+    components:
+    - type: Transform
+      parent: 714
+    - type: RandomSprite
+      selected:
+        enum.DamageStateVisualLayers.Base:
+        - icon-color
+        - '#634400CC'
+    - type: Forensics
+      residues: []
+      dnas: []
+      fibers: []
+      fingerprints: []
+    - type: TimedSpawner
+      nextFire: 1121.7338272
+    - type: MeleeWeapon
+      nextAttack: -43.9870808
+    - type: EmitSoundOnCollide
+      nextSound: -40547.3465779
+    - type: Physics
+      canCollide: False
+    missingComponents:
+    - Timer
+- proto: NFGoblinMadeWrench
+  entities:
+  - uid: 719
+    mapInit: true
+    paused: true
+    components:
+    - type: Transform
+      parent: 714
+    - type: RandomSprite
+      selected:
+        randomWrenchCan:
+        - can4
+        - null
+    - type: Forensics
+      residues: []
+      dnas: []
+      fibers: []
+      fingerprints: []
+    - type: TimedSpawner
+      nextFire: 1128.9004435
+    - type: MeleeWeapon
+      nextAttack: -52.4537389
+    - type: EmitSoundOnCollide
+      nextSound: -40547.3465779
+    - type: Physics
+      canCollide: False
+    missingComponents:
+    - Timer
 - proto: NFHolopadShip
   entities:
   - uid: 19
@@ -3513,6 +4058,8 @@ entities:
       rot: 1.5707963267948966 rad
       pos: 4.5,3.5
       parent: 1
+    - type: Fixtures
+      fixtures: {}
 - proto: NFPosterContrabandGoblinFront
   entities:
   - uid: 459
@@ -3521,6 +4068,8 @@ entities:
       rot: 3.141592653589793 rad
       pos: -0.5,-2.5
       parent: 1
+    - type: Fixtures
+      fixtures: {}
 - proto: NFPosterContrabandKillerFashion
   entities:
   - uid: 669
@@ -3529,6 +4078,8 @@ entities:
       rot: 1.5707963267948966 rad
       pos: 1.5,0.5
       parent: 1
+    - type: Fixtures
+      fixtures: {}
 - proto: NFPosterLegitGoblinTinkerer
   entities:
   - uid: 460
@@ -3537,6 +4088,8 @@ entities:
       rot: 1.5707963267948966 rad
       pos: 12.5,-7.5
       parent: 1
+    - type: Fixtures
+      fixtures: {}
 - proto: NitrogenCanister
   entities:
   - uid: 453
@@ -3565,6 +4118,8 @@ entities:
       rot: 3.141592653589793 rad
       pos: -2.5,-12.5
       parent: 1
+    - type: Fixtures
+      fixtures: {}
 - proto: Paper
   entities:
   - uid: 420
@@ -3971,6 +4526,12 @@ entities:
       gridUid: 1
 - proto: RustedThruster
   entities:
+  - uid: 22
+    components:
+    - type: Transform
+      rot: 3.141592653589793 rad
+      pos: 4.5,-13.5
+      parent: 1
   - uid: 26
     components:
     - type: Transform
@@ -4073,6 +4634,23 @@ entities:
     - type: Transform
       pos: 12.5,2.5
       parent: 1
+  - uid: 706
+    components:
+    - type: Transform
+      rot: -1.5707963267948966 rad
+      pos: 13.5,0.5
+      parent: 1
+  - uid: 740
+    components:
+    - type: Transform
+      rot: 3.141592653589793 rad
+      pos: 5.5,-13.5
+      parent: 1
+  - uid: 742
+    components:
+    - type: Transform
+      pos: 7.5,6.5
+      parent: 1
 - proto: SalvageTechfabNF
   entities:
   - uid: 379
@@ -4088,6 +4666,8 @@ entities:
       rot: 3.141592653589793 rad
       pos: -1.5,-12.5
       parent: 1
+    - type: Fixtures
+      fixtures: {}
 - proto: ShuttersNormalOpen
   entities:
   - uid: 20
@@ -4264,6 +4844,8 @@ entities:
         186:
         - - Pressed
           - DoorBolt
+    - type: Fixtures
+      fixtures: {}
   - uid: 51
     components:
     - type: Transform
@@ -4296,6 +4878,8 @@ entities:
         297:
         - - Pressed
           - Toggle
+    - type: Fixtures
+      fixtures: {}
   - uid: 328
     components:
     - type: Transform
@@ -4322,6 +4906,8 @@ entities:
         658:
         - - Pressed
           - Toggle
+    - type: Fixtures
+      fixtures: {}
   - uid: 352
     components:
     - type: Transform
@@ -4353,6 +4939,8 @@ entities:
         449:
         - - Pressed
           - Toggle
+    - type: Fixtures
+      fixtures: {}
   - uid: 649
     components:
     - type: Transform
@@ -4373,6 +4961,8 @@ entities:
         652:
         - - Pressed
           - Toggle
+    - type: Fixtures
+      fixtures: {}
 - proto: SignBar
   entities:
   - uid: 664
@@ -4380,6 +4970,8 @@ entities:
     - type: Transform
       pos: 3.5,-9.5
       parent: 1
+    - type: Fixtures
+      fixtures: {}
 - proto: SignCargo
   entities:
   - uid: 668
@@ -4388,6 +4980,8 @@ entities:
       rot: 3.141592653589793 rad
       pos: 10.5,-4.5
       parent: 1
+    - type: Fixtures
+      fixtures: {}
 - proto: SignDirectionalEng
   entities:
   - uid: 665
@@ -4395,6 +4989,8 @@ entities:
     - type: Transform
       pos: 9.514175,-7.8684487
       parent: 1
+    - type: Fixtures
+      fixtures: {}
 - proto: SignElectricalMed
   entities:
   - uid: 712
@@ -4402,6 +4998,8 @@ entities:
     - type: Transform
       pos: 14.5,-11.5
       parent: 1
+    - type: Fixtures
+      fixtures: {}
 - proto: SignSomethingOld2
   entities:
   - uid: 713
@@ -4409,6 +5007,8 @@ entities:
     - type: Transform
       pos: 11.5,-5.5
       parent: 1
+    - type: Fixtures
+      fixtures: {}
 - proto: Sink
   entities:
   - uid: 339
@@ -4650,13 +5250,6 @@ entities:
       rot: -1.5707963267948966 rad
       pos: 16.5,-9.5
       parent: 1
-- proto: ToolboxMechanicalFilled
-  entities:
-  - uid: 22
-    components:
-    - type: Transform
-      pos: 12.290716,-11.007304
-      parent: 1
 - proto: TowelColorDarkGreen
   entities:
   - uid: 672
@@ -4686,6 +5279,8 @@ entities:
       rot: 1.5707963267948966 rad
       pos: -2.5,-8.5
       parent: 1
+    - type: Fixtures
+      fixtures: {}
 - proto: WallReinforced
   entities:
   - uid: 2
@@ -4694,314 +5289,436 @@ entities:
       rot: 1.5707963267948966 rad
       pos: -5.5,-4.5
       parent: 1
+    - type: DeltaPressure
+      gridUid: 1
   - uid: 4
     components:
     - type: Transform
       rot: 1.5707963267948966 rad
       pos: -2.5,-4.5
       parent: 1
+    - type: DeltaPressure
+      gridUid: 1
   - uid: 5
     components:
     - type: Transform
       rot: 1.5707963267948966 rad
       pos: 16.5,-4.5
       parent: 1
+    - type: DeltaPressure
+      gridUid: 1
   - uid: 6
     components:
     - type: Transform
       pos: 14.5,-1.5
       parent: 1
+    - type: DeltaPressure
+      gridUid: 1
   - uid: 8
     components:
     - type: Transform
       rot: 1.5707963267948966 rad
       pos: 13.5,-4.5
       parent: 1
+    - type: DeltaPressure
+      gridUid: 1
   - uid: 27
     components:
     - type: Transform
       pos: -3.5,-9.5
       parent: 1
+    - type: DeltaPressure
+      gridUid: 1
   - uid: 28
     components:
     - type: Transform
       pos: -3.5,-12.5
       parent: 1
+    - type: DeltaPressure
+      gridUid: 1
   - uid: 35
     components:
     - type: Transform
       pos: 1.5,-13.5
       parent: 1
+    - type: DeltaPressure
+      gridUid: 1
   - uid: 38
     components:
     - type: Transform
       pos: -2.5,-9.5
       parent: 1
+    - type: DeltaPressure
+      gridUid: 1
   - uid: 39
     components:
     - type: Transform
       pos: -2.5,-8.5
       parent: 1
+    - type: DeltaPressure
+      gridUid: 1
   - uid: 40
     components:
     - type: Transform
       pos: -2.5,-7.5
       parent: 1
+    - type: DeltaPressure
+      gridUid: 1
   - uid: 41
     components:
     - type: Transform
       pos: -2.5,-3.5
       parent: 1
+    - type: DeltaPressure
+      gridUid: 1
   - uid: 45
     components:
     - type: Transform
       pos: -0.5,-1.5
       parent: 1
+    - type: DeltaPressure
+      gridUid: 1
   - uid: 46
     components:
     - type: Transform
       pos: 0.5,-1.5
       parent: 1
+    - type: DeltaPressure
+      gridUid: 1
   - uid: 47
     components:
     - type: Transform
       pos: 0.5,-0.5
       parent: 1
+    - type: DeltaPressure
+      gridUid: 1
   - uid: 55
     components:
     - type: Transform
       pos: 9.5,-12.5
       parent: 1
+    - type: DeltaPressure
+      gridUid: 1
   - uid: 57
     components:
     - type: Transform
       pos: 10.5,-13.5
       parent: 1
+    - type: DeltaPressure
+      gridUid: 1
   - uid: 59
     components:
     - type: Transform
       pos: 12.5,-13.5
       parent: 1
+    - type: DeltaPressure
+      gridUid: 1
   - uid: 60
     components:
     - type: Transform
       pos: 13.5,-12.5
       parent: 1
+    - type: DeltaPressure
+      gridUid: 1
   - uid: 61
     components:
     - type: Transform
       pos: 13.5,-13.5
       parent: 1
+    - type: DeltaPressure
+      gridUid: 1
   - uid: 62
     components:
     - type: Transform
       pos: 14.5,-12.5
       parent: 1
+    - type: DeltaPressure
+      gridUid: 1
   - uid: 63
     components:
     - type: Transform
       pos: 14.5,-11.5
       parent: 1
+    - type: DeltaPressure
+      gridUid: 1
   - uid: 64
     components:
     - type: Transform
       pos: 15.5,-11.5
       parent: 1
+    - type: DeltaPressure
+      gridUid: 1
   - uid: 65
     components:
     - type: Transform
       pos: 15.5,-10.5
       parent: 1
+    - type: DeltaPressure
+      gridUid: 1
   - uid: 67
     components:
     - type: Transform
       pos: 15.5,-8.5
       parent: 1
+    - type: DeltaPressure
+      gridUid: 1
   - uid: 68
     components:
     - type: Transform
       pos: 14.5,-8.5
       parent: 1
+    - type: DeltaPressure
+      gridUid: 1
   - uid: 69
     components:
     - type: Transform
       pos: 13.5,-8.5
       parent: 1
+    - type: DeltaPressure
+      gridUid: 1
   - uid: 72
     components:
     - type: Transform
       pos: 11.5,-7.5
       parent: 1
+    - type: DeltaPressure
+      gridUid: 1
   - uid: 75
     components:
     - type: Transform
       pos: 12.5,-5.5
       parent: 1
+    - type: DeltaPressure
+      gridUid: 1
   - uid: 76
     components:
     - type: Transform
       pos: 13.5,-5.5
       parent: 1
+    - type: DeltaPressure
+      gridUid: 1
   - uid: 77
     components:
     - type: Transform
       pos: 13.5,-1.5
       parent: 1
+    - type: DeltaPressure
+      gridUid: 1
   - uid: 78
     components:
     - type: Transform
       pos: 12.5,-1.5
       parent: 1
+    - type: DeltaPressure
+      gridUid: 1
   - uid: 80
     components:
     - type: Transform
       pos: 11.5,-0.5
       parent: 1
+    - type: DeltaPressure
+      gridUid: 1
   - uid: 81
     components:
     - type: Transform
       pos: 10.5,-0.5
       parent: 1
+    - type: DeltaPressure
+      gridUid: 1
   - uid: 93
     components:
     - type: Transform
       pos: 1.5,0.5
       parent: 1
+    - type: DeltaPressure
+      gridUid: 1
   - uid: 94
     components:
     - type: Transform
       pos: 1.5,1.5
       parent: 1
+    - type: DeltaPressure
+      gridUid: 1
   - uid: 95
     components:
     - type: Transform
       pos: 1.5,2.5
       parent: 1
+    - type: DeltaPressure
+      gridUid: 1
   - uid: 96
     components:
     - type: Transform
       pos: 2.5,2.5
       parent: 1
+    - type: DeltaPressure
+      gridUid: 1
   - uid: 97
     components:
     - type: Transform
       pos: 2.5,3.5
       parent: 1
+    - type: DeltaPressure
+      gridUid: 1
   - uid: 98
     components:
     - type: Transform
       pos: 3.5,3.5
       parent: 1
+    - type: DeltaPressure
+      gridUid: 1
   - uid: 107
     components:
     - type: Transform
       pos: 9.5,4.5
       parent: 1
+    - type: DeltaPressure
+      gridUid: 1
   - uid: 108
     components:
     - type: Transform
       pos: 10.5,3.5
       parent: 1
+    - type: DeltaPressure
+      gridUid: 1
   - uid: 109
     components:
     - type: Transform
       pos: 9.5,3.5
       parent: 1
+    - type: DeltaPressure
+      gridUid: 1
   - uid: 110
     components:
     - type: Transform
       pos: 10.5,2.5
       parent: 1
+    - type: DeltaPressure
+      gridUid: 1
   - uid: 111
     components:
     - type: Transform
       pos: 10.5,0.5
       parent: 1
+    - type: DeltaPressure
+      gridUid: 1
   - uid: 112
     components:
     - type: Transform
       pos: 10.5,1.5
       parent: 1
+    - type: DeltaPressure
+      gridUid: 1
   - uid: 117
     components:
     - type: Transform
       pos: -3.5,-10.5
       parent: 1
+    - type: DeltaPressure
+      gridUid: 1
   - uid: 122
     components:
     - type: Transform
       rot: 1.5707963267948966 rad
       pos: 12.5,-7.5
       parent: 1
+    - type: DeltaPressure
+      gridUid: 1
   - uid: 190
     components:
     - type: Transform
       pos: 12.5,-0.5
       parent: 1
+    - type: DeltaPressure
+      gridUid: 1
   - uid: 192
     components:
     - type: Transform
       pos: -4.5,-4.5
       parent: 1
+    - type: DeltaPressure
+      gridUid: 1
   - uid: 218
     components:
     - type: Transform
       pos: 16.5,-1.5
       parent: 1
+    - type: DeltaPressure
+      gridUid: 1
   - uid: 286
     components:
     - type: Transform
       pos: 13.5,-7.5
       parent: 1
+    - type: DeltaPressure
+      gridUid: 1
   - uid: 303
     components:
     - type: Transform
       rot: -1.5707963267948966 rad
       pos: 9.5,-13.5
       parent: 1
+    - type: DeltaPressure
+      gridUid: 1
   - uid: 414
     components:
     - type: Transform
       rot: 3.141592653589793 rad
       pos: 6.5,-15.5
       parent: 1
+    - type: DeltaPressure
+      gridUid: 1
   - uid: 425
     components:
     - type: Transform
       rot: 3.141592653589793 rad
       pos: 9.5,-15.5
       parent: 1
+    - type: DeltaPressure
+      gridUid: 1
   - uid: 432
     components:
     - type: Transform
       rot: -1.5707963267948966 rad
       pos: 6.5,-14.5
       parent: 1
+    - type: DeltaPressure
+      gridUid: 1
   - uid: 514
     components:
     - type: Transform
       pos: 15.5,-4.5
       parent: 1
+    - type: DeltaPressure
+      gridUid: 1
   - uid: 521
     components:
     - type: Transform
       pos: 5.5,4.5
       parent: 1
+    - type: DeltaPressure
+      gridUid: 1
   - uid: 593
     components:
     - type: Transform
       pos: -3.5,-7.5
       parent: 1
+    - type: DeltaPressure
+      gridUid: 1
   - uid: 597
     components:
     - type: Transform
       pos: -5.5,-7.5
       parent: 1
+    - type: DeltaPressure
+      gridUid: 1
   - uid: 605
     components:
     - type: Transform
       pos: 11.5,-6.5
       parent: 1
+    - type: DeltaPressure
+      gridUid: 1
 - proto: WallReinforcedRust
   entities:
   - uid: 42
@@ -5010,55 +5727,75 @@ entities:
       rot: -1.5707963267948966 rad
       pos: -1.5,-3.5
       parent: 1
+    - type: DeltaPressure
+      gridUid: 1
   - uid: 49
     components:
     - type: Transform
       pos: 3.5,-12.5
       parent: 1
+    - type: DeltaPressure
+      gridUid: 1
   - uid: 50
     components:
     - type: Transform
       pos: 6.5,-12.5
       parent: 1
+    - type: DeltaPressure
+      gridUid: 1
   - uid: 54
     components:
     - type: Transform
       pos: 9.5,-11.5
       parent: 1
+    - type: DeltaPressure
+      gridUid: 1
   - uid: 74
     components:
     - type: Transform
       rot: -1.5707963267948966 rad
       pos: 11.5,-5.5
       parent: 1
+    - type: DeltaPressure
+      gridUid: 1
   - uid: 82
     components:
     - type: Transform
       pos: 9.5,-10.5
       parent: 1
+    - type: DeltaPressure
+      gridUid: 1
   - uid: 92
     components:
     - type: Transform
       rot: -1.5707963267948966 rad
       pos: 1.5,-0.5
       parent: 1
+    - type: DeltaPressure
+      gridUid: 1
   - uid: 155
     components:
     - type: Transform
       pos: 3.5,-13.5
       parent: 1
+    - type: DeltaPressure
+      gridUid: 1
   - uid: 416
     components:
     - type: Transform
       rot: 3.141592653589793 rad
       pos: 2.5,-13.5
       parent: 1
+    - type: DeltaPressure
+      gridUid: 1
   - uid: 603
     components:
     - type: Transform
       rot: 1.5707963267948966 rad
       pos: 4.5,3.5
       parent: 1
+    - type: DeltaPressure
+      gridUid: 1
 - proto: WallRock
   entities:
   - uid: 7
@@ -5066,266 +5803,372 @@ entities:
     - type: Transform
       pos: -1.5,0.5
       parent: 1
+    - type: DeltaPressure
+      gridUid: 1
   - uid: 31
     components:
     - type: Transform
       pos: 12.5,0.5
       parent: 1
+    - type: DeltaPressure
+      gridUid: 1
   - uid: 135
     components:
     - type: Transform
       pos: 14.5,-13.5
       parent: 1
+    - type: DeltaPressure
+      gridUid: 1
   - uid: 136
     components:
     - type: Transform
       pos: 15.5,-12.5
       parent: 1
+    - type: DeltaPressure
+      gridUid: 1
   - uid: 137
     components:
     - type: Transform
       pos: 16.5,-11.5
       parent: 1
+    - type: DeltaPressure
+      gridUid: 1
   - uid: 138
     components:
     - type: Transform
       pos: 16.5,-10.5
       parent: 1
+    - type: DeltaPressure
+      gridUid: 1
   - uid: 141
     components:
     - type: Transform
       pos: 14.5,-7.5
       parent: 1
+    - type: DeltaPressure
+      gridUid: 1
   - uid: 142
     components:
     - type: Transform
       pos: 12.5,-6.5
       parent: 1
+    - type: DeltaPressure
+      gridUid: 1
   - uid: 143
     components:
     - type: Transform
       pos: 13.5,-6.5
       parent: 1
+    - type: DeltaPressure
+      gridUid: 1
   - uid: 144
     components:
     - type: Transform
       pos: 14.5,-6.5
       parent: 1
+    - type: DeltaPressure
+      gridUid: 1
   - uid: 145
     components:
     - type: Transform
       pos: -3.5,-8.5
       parent: 1
+    - type: DeltaPressure
+      gridUid: 1
   - uid: 146
     components:
     - type: Transform
       pos: -4.5,-10.5
       parent: 1
+    - type: DeltaPressure
+      gridUid: 1
   - uid: 148
     components:
     - type: Transform
       pos: -4.5,-12.5
       parent: 1
+    - type: DeltaPressure
+      gridUid: 1
   - uid: 149
     components:
     - type: Transform
       pos: -3.5,-13.5
       parent: 1
+    - type: DeltaPressure
+      gridUid: 1
   - uid: 150
     components:
     - type: Transform
       pos: -2.5,-14.5
       parent: 1
+    - type: DeltaPressure
+      gridUid: 1
   - uid: 157
     components:
     - type: Transform
       pos: -4.5,-9.5
       parent: 1
+    - type: DeltaPressure
+      gridUid: 1
   - uid: 160
     components:
     - type: Transform
       pos: -1.5,-1.5
       parent: 1
+    - type: DeltaPressure
+      gridUid: 1
   - uid: 161
     components:
     - type: Transform
       pos: -0.5,-0.5
       parent: 1
+    - type: DeltaPressure
+      gridUid: 1
   - uid: 162
     components:
     - type: Transform
       pos: 0.5,0.5
       parent: 1
+    - type: DeltaPressure
+      gridUid: 1
   - uid: 164
     components:
     - type: Transform
       pos: -1.5,-0.5
       parent: 1
+    - type: DeltaPressure
+      gridUid: 1
   - uid: 165
     components:
     - type: Transform
       pos: -0.5,0.5
       parent: 1
+    - type: DeltaPressure
+      gridUid: 1
   - uid: 166
     components:
     - type: Transform
       pos: 0.5,1.5
       parent: 1
+    - type: DeltaPressure
+      gridUid: 1
   - uid: 167
     components:
     - type: Transform
       pos: 4.5,5.5
       parent: 1
+    - type: DeltaPressure
+      gridUid: 1
   - uid: 168
     components:
     - type: Transform
       pos: 3.5,5.5
       parent: 1
+    - type: DeltaPressure
+      gridUid: 1
   - uid: 169
     components:
     - type: Transform
       pos: 2.5,4.5
       parent: 1
+    - type: DeltaPressure
+      gridUid: 1
   - uid: 172
     components:
     - type: Transform
       pos: 10.5,4.5
       parent: 1
+    - type: DeltaPressure
+      gridUid: 1
   - uid: 173
     components:
     - type: Transform
       pos: 11.5,3.5
       parent: 1
+    - type: DeltaPressure
+      gridUid: 1
   - uid: 174
     components:
     - type: Transform
       pos: 11.5,2.5
       parent: 1
+    - type: DeltaPressure
+      gridUid: 1
   - uid: 175
     components:
     - type: Transform
       pos: 11.5,1.5
       parent: 1
+    - type: DeltaPressure
+      gridUid: 1
   - uid: 176
     components:
     - type: Transform
       pos: 11.5,0.5
       parent: 1
+    - type: DeltaPressure
+      gridUid: 1
   - uid: 177
     components:
     - type: Transform
       pos: 5.5,5.5
       parent: 1
+    - type: DeltaPressure
+      gridUid: 1
   - uid: 178
     components:
     - type: Transform
       pos: 9.5,5.5
       parent: 1
+    - type: DeltaPressure
+      gridUid: 1
   - uid: 180
     components:
     - type: Transform
       pos: 16.5,-12.5
       parent: 1
+    - type: DeltaPressure
+      gridUid: 1
   - uid: 181
     components:
     - type: Transform
       pos: 15.5,-13.5
       parent: 1
+    - type: DeltaPressure
+      gridUid: 1
   - uid: 182
     components:
     - type: Transform
       pos: 13.5,-14.5
       parent: 1
+    - type: DeltaPressure
+      gridUid: 1
   - uid: 183
     components:
     - type: Transform
       pos: 14.5,-14.5
       parent: 1
+    - type: DeltaPressure
+      gridUid: 1
   - uid: 185
     components:
     - type: Transform
       pos: 15.5,-7.5
       parent: 1
+    - type: DeltaPressure
+      gridUid: 1
   - uid: 187
     components:
     - type: Transform
       pos: 16.5,-8.5
       parent: 1
+    - type: DeltaPressure
+      gridUid: 1
   - uid: 245
     components:
     - type: Transform
       pos: -2.5,-1.5
       parent: 1
+    - type: DeltaPressure
+      gridUid: 1
   - uid: 341
     components:
     - type: Transform
       pos: -1.5,-14.5
       parent: 1
+    - type: DeltaPressure
+      gridUid: 1
   - uid: 444
     components:
     - type: Transform
       pos: -2.5,-13.5
       parent: 1
+    - type: DeltaPressure
+      gridUid: 1
   - uid: 454
     components:
     - type: Transform
       pos: -2.5,-2.5
       parent: 1
+    - type: DeltaPressure
+      gridUid: 1
   - uid: 545
     components:
     - type: Transform
       pos: -2.5,-0.5
       parent: 1
+    - type: DeltaPressure
+      gridUid: 1
   - uid: 601
     components:
     - type: Transform
       pos: 4.5,4.5
       parent: 1
+    - type: DeltaPressure
+      gridUid: 1
   - uid: 602
     components:
     - type: Transform
       pos: 3.5,4.5
       parent: 1
+    - type: DeltaPressure
+      gridUid: 1
   - uid: 683
     components:
     - type: Transform
       pos: -1.5,-15.5
       parent: 1
+    - type: DeltaPressure
+      gridUid: 1
   - uid: 699
     components:
     - type: Transform
       pos: -1.5,-2.5
       parent: 1
+    - type: DeltaPressure
+      gridUid: 1
   - uid: 736
     components:
     - type: Transform
       pos: -0.5,1.5
       parent: 1
+    - type: DeltaPressure
+      gridUid: 1
   - uid: 779
     components:
     - type: Transform
       pos: -4.5,-13.5
       parent: 1
+    - type: DeltaPressure
+      gridUid: 1
   - uid: 780
     components:
     - type: Transform
       pos: -3.5,-14.5
       parent: 1
+    - type: DeltaPressure
+      gridUid: 1
   - uid: 781
     components:
     - type: Transform
       pos: -2.5,-15.5
       parent: 1
+    - type: DeltaPressure
+      gridUid: 1
   - uid: 782
     components:
     - type: Transform
       pos: -5.5,-10.5
       parent: 1
+    - type: DeltaPressure
+      gridUid: 1
   - uid: 783
     components:
     - type: Transform
       pos: -5.5,-12.5
       parent: 1
+    - type: DeltaPressure
+      gridUid: 1
 - proto: WallSolid
   entities:
   - uid: 21
@@ -5333,55 +6176,75 @@ entities:
     - type: Transform
       pos: 5.5,-0.5
       parent: 1
+    - type: DeltaPressure
+      gridUid: 1
   - uid: 196
     components:
     - type: Transform
       pos: 5.5,0.5
       parent: 1
+    - type: DeltaPressure
+      gridUid: 1
   - uid: 197
     components:
     - type: Transform
       pos: 5.5,2.5
       parent: 1
+    - type: DeltaPressure
+      gridUid: 1
   - uid: 347
     components:
     - type: Transform
       pos: 10.5,-4.5
       parent: 1
+    - type: DeltaPressure
+      gridUid: 1
   - uid: 360
     components:
     - type: Transform
       pos: 11.5,-4.5
       parent: 1
+    - type: DeltaPressure
+      gridUid: 1
   - uid: 401
     components:
     - type: Transform
       rot: 3.141592653589793 rad
       pos: -1.5,-12.5
       parent: 1
+    - type: DeltaPressure
+      gridUid: 1
   - uid: 455
     components:
     - type: Transform
       rot: 1.5707963267948966 rad
       pos: 0.5,-3.5
       parent: 1
+    - type: DeltaPressure
+      gridUid: 1
   - uid: 493
     components:
     - type: Transform
       pos: 5.5,3.5
       parent: 1
+    - type: DeltaPressure
+      gridUid: 1
   - uid: 599
     components:
     - type: Transform
       rot: 1.5707963267948966 rad
       pos: -1.5,-13.5
       parent: 1
+    - type: DeltaPressure
+      gridUid: 1
   - uid: 604
     components:
     - type: Transform
       rot: 1.5707963267948966 rad
       pos: -0.5,-2.5
       parent: 1
+    - type: DeltaPressure
+      gridUid: 1
 - proto: WallSolidRust
   entities:
   - uid: 11
@@ -5390,69 +6253,95 @@ entities:
       rot: 1.5707963267948966 rad
       pos: -2.5,-12.5
       parent: 1
+    - type: DeltaPressure
+      gridUid: 1
   - uid: 100
     components:
     - type: Transform
       pos: 6.5,-4.5
       parent: 1
+    - type: DeltaPressure
+      gridUid: 1
   - uid: 103
     components:
     - type: Transform
       pos: -0.5,-3.5
       parent: 1
+    - type: DeltaPressure
+      gridUid: 1
   - uid: 104
     components:
     - type: Transform
       pos: 2.5,-2.5
       parent: 1
+    - type: DeltaPressure
+      gridUid: 1
   - uid: 119
     components:
     - type: Transform
       pos: 2.5,-1.5
       parent: 1
+    - type: DeltaPressure
+      gridUid: 1
   - uid: 121
     components:
     - type: Transform
       pos: 9.5,-1.5
       parent: 1
+    - type: DeltaPressure
+      gridUid: 1
   - uid: 124
     components:
     - type: Transform
       pos: 5.5,-1.5
       parent: 1
+    - type: DeltaPressure
+      gridUid: 1
   - uid: 126
     components:
     - type: Transform
       pos: 2.5,-0.5
       parent: 1
+    - type: DeltaPressure
+      gridUid: 1
   - uid: 131
     components:
     - type: Transform
       pos: 9.5,-0.5
       parent: 1
+    - type: DeltaPressure
+      gridUid: 1
   - uid: 290
     components:
     - type: Transform
       rot: 1.5707963267948966 rad
       pos: 0.5,-9.5
       parent: 1
+    - type: DeltaPressure
+      gridUid: 1
   - uid: 299
     components:
     - type: Transform
       pos: 9.5,-7.5
       parent: 1
+    - type: DeltaPressure
+      gridUid: 1
   - uid: 410
     components:
     - type: Transform
       rot: -1.5707963267948966 rad
       pos: 3.5,-9.5
       parent: 1
+    - type: DeltaPressure
+      gridUid: 1
   - uid: 451
     components:
     - type: Transform
       rot: -1.5707963267948966 rad
       pos: 2.5,-3.5
       parent: 1
+    - type: DeltaPressure
+      gridUid: 1
 - proto: WarningN2
   entities:
   - uid: 710
@@ -5460,6 +6349,8 @@ entities:
     - type: Transform
       pos: 13.5,-12.5
       parent: 1
+    - type: Fixtures
+      fixtures: {}
 - proto: WarpPoint
   entities:
   - uid: 795
