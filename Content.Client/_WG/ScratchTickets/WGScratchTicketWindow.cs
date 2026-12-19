@@ -198,21 +198,21 @@ public sealed partial class WGScratchTicketWindow : BaseWindow
 
         // The title sits on its own shadow, as if stamped in foil.
         var centre = WGScratchCardArt.Width / 2f;
-        DrawText(handle, _titleFont, _title, centre, 15f, _shade, (3f * UIScale, _shade), 270f);
-        DrawText(handle, _titleFont, _title, centre, 11f, Gold, (3f * UIScale, TitleEdge), 270f);
+        DrawText(handle, _titleFont, _title, centre, 15f, _shade, new TextOutline(3f * UIScale, _shade), 270f);
+        DrawText(handle, _titleFont, _title, centre, 11f, Gold, new TextOutline(3f * UIScale, TitleEdge), 270f);
 
         var top = _symbols.Count == 0 ? 0 : _symbols.Max(symbol => symbol.Prize);
         DrawText(handle, _ribbonFont, Loc.GetString("wg-scratch-ticket-card-top-prize", ("amount", BankSystemExtensions.ToSpesoString(top))),
-            centre, WGScratchCardArt.Ribbon.Top + 1f, Color.White, (1f * UIScale, TitleEdge), WGScratchCardArt.Ribbon.Width - 30f);
+            centre, WGScratchCardArt.Ribbon.Top + 1f, Color.White, new TextOutline(1f * UIScale, TitleEdge), WGScratchCardArt.Ribbon.Width - 30f);
 
         DrawLegend(handle);
         DrawText(handle, _taglineFont, _tagline, centre, WGScratchCardArt.Legend.Bottom + 6f,
-            Cream, (1f * UIScale, _shade), WGScratchCardArt.Width - 44f);
+            Cream, new TextOutline(1f * UIScale, _shade), WGScratchCardArt.Width - 44f);
 
         DrawCells(handle);
 
         var bottom = WGScratchCardArt.Frame.Bottom;
-        DrawText(handle, _prizeFont, Status(), centre, bottom + 5f, Gold, (1f * UIScale, _shade), WGScratchCardArt.Width - 30f);
+        DrawText(handle, _prizeFont, Status(), centre, bottom + 5f, Gold, new TextOutline(1f * UIScale, _shade), WGScratchCardArt.Width - 30f);
 
         var right = (WGScratchCardArt.Barcode.Right + WGScratchCardArt.Width - 14f) / 2f;
         DrawText(handle, _prizeFont, Loc.GetString("wg-scratch-ticket-card-serial", ("serial", _serial)), right, bottom + 27f, Cream, null, 180f);
@@ -347,7 +347,7 @@ public sealed partial class WGScratchTicketWindow : BaseWindow
     }
 
     /// <summary>Draws a line of text centred on <paramref name="centre"/>, shrunk to fit <paramref name="maxWidth"/>.</summary>
-    private void DrawText(DrawingHandleScreen handle, Font font, string text, float centre, float top, Color colour, (float Size, Color Color)? outline, float maxWidth)
+    private void DrawText(DrawingHandleScreen handle, Font font, string text, float centre, float top, Color colour, TextOutline? outline, float maxWidth)
     {
         var scale = UIScale;
         var width = handle.GetDimensions(font, text, scale).X;
@@ -357,21 +357,7 @@ public sealed partial class WGScratchTicketWindow : BaseWindow
             width = maxWidth * UIScale;
         }
 
-        var at = Snap(new Vector2(centre * UIScale - width / 2f, top * UIScale));
-        // WG-PORT(Engine): this engine draws no text outlines, so the text is stamped round itself first.
-        if (outline is { } edge)
-        {
-            for (var x = -1; x <= 1; x++)
-            {
-                for (var y = -1; y <= 1; y++)
-                {
-                    if (x != 0 || y != 0)
-                        handle.DrawString(font, at + new Vector2(x, y) * edge.Size, text, scale, edge.Color);
-                }
-            }
-        }
-
-        handle.DrawString(font, at, text, scale, colour);
+        handle.DrawString(font, Snap(new Vector2(centre * UIScale - width / 2f, top * UIScale)), text, scale, colour, outline);
     }
 
     /// <summary>Whole pixels: text and pixel art drawn between pixels come out uneven.</summary>
