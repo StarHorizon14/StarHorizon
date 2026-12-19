@@ -30,7 +30,7 @@ public sealed class SeamlessPortalLightSystem : EntitySystem
     /// <summary>
     /// Half-plane mask: the proxy only shines away from the opening it sits in.
     /// </summary>
-    private const string HalfPlaneMask = "/Textures/_Horizon/Effects/LightMasks/SeamlessPortal/wedge_90.png";
+    private const string HalfPlaneMask = "HorizonSeamlessPortalWedge90"; // light mask prototype id
 
     /// <summary>
     /// How far in front of the opening the proxy sits, so it isn't on the line itself.
@@ -261,10 +261,10 @@ public sealed class SeamlessPortalLightSystem : EntitySystem
     /// </summary>
     private static (string Mask, Angle Rotation) GetMask(PointLightComponent source, Angle proxyRot, Angle delta, float exitSide, Angle portalRot)
     {
-        if (source.MaskPath != null)
+        if (source.LightMask is { } sourceMask)
         {
             // Keep the shape of masked lights like flashlights, turned the same way as the source.
-            return (source.MaskPath, source.MaskAutoRotate ? source.Rotation + proxyRot : source.Rotation + delta);
+            return (sourceMask.Id, source.MaskAutoRotate ? source.Rotation + proxyRot : source.Rotation + delta);
         }
 
         // Masks point down at no rotation, like the flashlight cone.
@@ -281,7 +281,7 @@ public sealed class SeamlessPortalLightSystem : EntitySystem
         {
             var node = new MappingDataNode
             {
-                { "mask", mask },
+                { "lightMask", mask },
                 { "autoRot", "true" },
             };
 

@@ -18,7 +18,6 @@ public abstract class TileReclaimerSystem : EntitySystem
     [Dependency] private readonly SharedAudioSystem _audio = default!;
     [Dependency] private readonly SharedTransformSystem _transform = default!;
     [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly IMapManager _mapManager = default!;
     [Dependency] private readonly SharedMapSystem _mapSystem = default!;
     [Dependency] private readonly SharedPhysicsSystem _physics = default!;
     [Dependency] private readonly EntityLookupSystem _lookup = default!;
@@ -77,7 +76,7 @@ public abstract class TileReclaimerSystem : EntitySystem
         var bounds = worldMatrix.TransformBox(reclaimer.RecyclingBox);
 
         var grids = new List<Entity<MapGridComponent>>();
-        _mapManager.FindGridsIntersecting(mapId, bounds, ref grids);
+        _mapSystem.FindGridsIntersecting(mapId, bounds, ref grids);
 
         var shredded = false;
         var intersectingEntities = new HashSet<EntityUid>();

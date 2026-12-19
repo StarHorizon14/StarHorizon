@@ -198,7 +198,7 @@ public sealed class SeamlessPortalTest
         var physics = entMan.System<SharedPhysicsSystem>();
         var portalSys = entMan.System<SeamlessPortalSystem>();
         var mapSys = entMan.System<SharedMapSystem>();
-        var mapMan = server.ResolveDependency<IMapManager>();
+        var mapMan = server.System<Robust.Shared.GameObjects.SharedMapSystem>();
 
         var speed = new Vector2(6f, 0f);
         EntityUid ball = default;

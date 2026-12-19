@@ -329,7 +329,7 @@ public sealed class LandingTest
             var pad = new Tile(tileDefs[PadTile].TileId);
             var floor = new Tile(tileDefs[FloorTile].TileId);
 
-            var hostGrid = server.MapMan.CreateGridEntity(mapId);
+            var hostGrid = server.System<Robust.Shared.GameObjects.SharedMapSystem>().CreateGridEntity(mapId);
             host = hostGrid.Owner;
             var hostTiles = new List<(Vector2i, Tile)>();
 
@@ -345,7 +345,7 @@ public sealed class LandingTest
             mapSys.SetTiles(host, hostGrid.Comp, hostTiles);
             xformSys.SetWorldPosition(host, HostPosition);
 
-            var shuttleGrid = server.MapMan.CreateGridEntity(mapId);
+            var shuttleGrid = server.System<Robust.Shared.GameObjects.SharedMapSystem>().CreateGridEntity(mapId);
             shuttle = shuttleGrid.Owner;
             var shuttleTiles = new List<(Vector2i, Tile)>();
 

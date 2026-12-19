@@ -794,3 +794,20 @@
   storage:
     back:
     - TowelColorSyndicate
+
+- type: loadout
+  id: ContractorNFPosterCorporate
+  price: 5000
+  storage:
+    back:
+    - NFPosterCorporate
+
+- type: loadout
+  id: ContractorNFPosterContraband
+  price: 7500
+  hideEffects:
+    - !type:GroupLoadoutEffect
+      proto: NFNotFrontierOrNFSDStaff
+  storage:
+    back:
+    - NFPosterContraband

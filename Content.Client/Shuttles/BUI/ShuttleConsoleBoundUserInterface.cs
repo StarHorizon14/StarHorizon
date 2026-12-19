@@ -73,11 +73,13 @@ public sealed partial class ShuttleConsoleBoundUserInterface : BoundUserInterfac
         });
     }
 
+
+    // Frontier
     private void OnUndockAllRequest(List<NetEntity> dockEntities)
     {
         SendMessage(new UndockAllRequestMessage(dockEntities));
     }
-// Horizon
+    // End Frontier
 
     private void OnUndockRequest(NetEntity entity)
     {

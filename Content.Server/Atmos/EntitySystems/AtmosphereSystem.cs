@@ -27,7 +27,6 @@ namespace Content.Server.Atmos.EntitySystems;
 public sealed partial class AtmosphereSystem : SharedAtmosphereSystem
 {
     // Horizon
-    [Dependency] private readonly IMapManager _mapManager = default!;
     [Dependency] private readonly ITileDefinitionManager _tileDefinitionManager = default!;
     [Dependency] private readonly IAdminLogManager _adminLog = default!;
     [Dependency] private readonly IParallelManager _parallel = default!;

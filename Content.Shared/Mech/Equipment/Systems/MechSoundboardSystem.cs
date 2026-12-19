@@ -1,7 +1,9 @@
 using System.Linq;
 using Content.Shared.Mech.Equipment.Components;
 using Content.Shared.Timing;
+using Robust.Shared.Audio;
 using Robust.Shared.Audio.Systems;
+using Robust.Shared.Prototypes;
 
 namespace Content.Shared.Mech.Equipment.Systems;
 
@@ -35,7 +37,7 @@ public sealed partial class MechSoundboardSystem : EntitySystem
 
         args.State = new MechSoundboardUiState
         {
-            Sounds = sounds.ToList()
+            Sounds = new List<ProtoId<SoundCollectionPrototype>>(comp.Sounds.Count)
         };
     }
 

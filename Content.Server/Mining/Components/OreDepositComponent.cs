@@ -8,7 +8,6 @@ namespace Content.Server.Mining.Components
     /// Параметры жилы для бура
     /// </summary>
     [RegisterComponent]
-    [Virtual]
     public sealed partial class OreDepositComponent : Component
     {
         /// <summary>

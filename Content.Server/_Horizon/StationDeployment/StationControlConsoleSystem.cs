@@ -113,7 +113,7 @@ public sealed class StationControlConsoleSystem : EntitySystem
             return;
         }
 
-        if (Color.TryFromHex(args.ColorHex) is not { } color)
+        if (!Color.TryFromHex(args.ColorHex, out var color))
         {
             _popup.PopupEntity(Loc.GetString("station-control-console-iff-color-invalid"), ent, player, PopupType.SmallCaution);
             return;

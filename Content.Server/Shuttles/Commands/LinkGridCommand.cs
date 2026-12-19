@@ -83,14 +83,13 @@ public sealed class LinkGridCommand : LocalizedEntityCommands
         var color = Color.White;
         if (args.Length > 2)
         {
-            var parsedColor = Color.TryFromHex(args[2]);
-            if (parsedColor is null)
+            if (!Color.TryFromHex(args[2], out var parsedColor))
             {
                 shell.WriteError($"{args[2]} не является корректным hex-цветом.");
                 return;
             }
 
-            color = parsedColor.Value;
+            color = parsedColor;
         }
 
         var stationConfig = new StationConfig

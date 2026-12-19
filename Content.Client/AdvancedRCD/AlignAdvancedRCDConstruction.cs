@@ -16,7 +16,6 @@ namespace Content.Client.AdvancedRCD;
 public sealed class AlignAdvancedRCDConstruction : PlacementMode
 {
     [Dependency] private readonly IEntityManager _entityManager = default!;
-    [Dependency] private readonly IMapManager _mapManager = default!;
     [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
     private readonly SharedMapSystem _mapSystem;
     private readonly SharedAdvancedRCDSystem _advRcdSystem;
@@ -47,7 +46,7 @@ public sealed class AlignAdvancedRCDConstruction : PlacementMode
     public override void AlignPlacementMode(ScreenCoordinates mouseScreen)
     {
         var mouseCoords = ScreenToCursorGrid(mouseScreen);
-        MouseCoords = mouseCoords.AlignWithClosestGridTile(SearchBoxSize, _entityManager, _mapManager);
+        MouseCoords = mouseCoords.AlignWithClosestGridTile(SearchBoxSize, _entityManager);
 
         var gridId = _transformSystem.GetGrid(MouseCoords);
 

@@ -60,7 +60,7 @@ public sealed class ExpeditionHudTest
         {
             // Шаттл экспедиции: грид корабля-станции на той же карте.
             var mapSystem = server.System<SharedMapSystem>();
-            var grid = server.Resolve<IMapManager>().CreateGridEntity(map.MapId);
+            var grid = server.System<Robust.Shared.GameObjects.SharedMapSystem>().CreateGridEntity(map.MapId);
             shuttle = grid.Owner;
             server.System<SharedTransformSystem>().SetWorldPosition(shuttle, new Vector2(0, -30));
             mapSystem.SetTile(grid, Vector2i.Zero, map.Tile.Tile);
