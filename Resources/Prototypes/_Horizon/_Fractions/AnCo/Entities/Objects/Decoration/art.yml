@@ -10,6 +10,7 @@
     state: poster-tube
   - type: StaticPrice
     price: 1000
+    vendPrice: 15000
 
 # region posters random
 - type: entity

@@ -219,7 +219,7 @@
     - id: AnCoopenbox
   - type: StaticPrice
     price: 500
-    vendPrice: 5000
+    vendPrice: 200000
 
 - type: entity
   categories: [ HideSpawnMenu ]

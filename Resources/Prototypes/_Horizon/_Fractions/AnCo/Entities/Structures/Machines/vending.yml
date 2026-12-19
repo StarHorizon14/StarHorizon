@@ -114,7 +114,7 @@
   - type: DatasetVocalizer
     dataset: AnCoWeaponMateAds
   - type: MarketModifier
-    mod: 15
+    mod: 10
   - type: SpeakOnUIClosed
     pack: GenericVendGoodbyes
   - type: Speech

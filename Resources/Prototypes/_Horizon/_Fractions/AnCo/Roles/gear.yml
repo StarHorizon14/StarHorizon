@@ -89,3 +89,5 @@
     eyes: ClothingEyesGlassesAnCoAgent
     wallet: ClothingWalletAnCo
     id: PDAProdavanAnCo
+  inhand: 
+    - AnCoCaseLongFill

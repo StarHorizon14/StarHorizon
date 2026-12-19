@@ -373,7 +373,7 @@
     zeroVisible: true
   - type: StaticPrice
     price: 500
-    vendPrice: 15000
+    vendPrice: 100000
 
 - type: entity
   name: лазерная винтовка АнКо
@@ -438,7 +438,7 @@
     autoRechargeRate: 50
   - type: StaticPrice
     price: 500
-    vendPrice: 10000
+    vendPrice: 30000
   - type: ProjectileBatteryAmmoProvider
     proto: StandartLaserAnCo
     fireCost: 50

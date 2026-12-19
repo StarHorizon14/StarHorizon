@@ -15,7 +15,7 @@
     sprite:  _Horizon/_Fractions/AnCo/Clothing/Uniforms/uniform.rsi
   - type: StaticPrice
     price: 500
-    vendPrice: 500
+    vendPrice: 10000
 
 - type: entity
   suffix: StarHorizon, AnCo

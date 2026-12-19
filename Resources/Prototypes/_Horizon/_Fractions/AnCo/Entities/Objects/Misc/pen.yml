@@ -16,4 +16,4 @@
         Piercing: 15
   - type: StaticPrice
     price: 500
-    vendPrice: 1000
+    vendPrice: 10000

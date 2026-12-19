@@ -58,7 +58,7 @@
     maxAngle: -20
   - type: StaticPrice
     price: 500
-    vendPrice: 15000
+    vendPrice: 30000
 
 - type: entity
   name: Жароплюй
@@ -118,6 +118,9 @@
   - type: GunWieldBonus
     minAngle: -5
     maxAngle: -10
+  - type: StaticPrice
+    price: 500
+    vendPrice: 35000
 
 - type: entity
   name: Стрела
@@ -180,7 +183,7 @@
     maxAngle: -20
   - type: StaticPrice
     price: 500
-    vendPrice: 30000
+    vendPrice: 45000
 
 - type: entity
   name: Шторм
@@ -244,7 +247,7 @@
     maxAngle: -20
   - type: StaticPrice
     price: 500
-    vendPrice: 30000
+    vendPrice: 55000
 
 - type: entity
   name: Омикрон
@@ -298,6 +301,9 @@
     slots:
     - Back
     - suitStorage
+  - type: StaticPrice
+    price: 500
+    vendPrice: 55000
 
 - type: entity
   name: Дельта
@@ -351,3 +357,6 @@
     slots:
     - Back
     - suitStorage
+  - type: StaticPrice
+    price: 500
+    vendPrice: 30000

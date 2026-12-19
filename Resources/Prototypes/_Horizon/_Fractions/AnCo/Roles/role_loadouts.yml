@@ -474,17 +474,3 @@
   price: 0
   equipment:
     jumpsuit: SkirtAnCo
-
-- type: loadoutGroup
-  id: AnCoHandProdavan
-  name: кейсы
-  loadouts:
-  - AnCoCaseLongFill
-  fallbacks:
-  - AnCoCaseLongFill
-
-- type: loadout
-  id: AnCoCaseLongFill
-  price: 0
-  equipment:
-    jumpsuit: AnCoCaseLongFill

@@ -31,7 +31,7 @@
     - Slicing
   - type: StaticPrice
     price: 500
-    vendPrice: 6000
+    vendPrice: 15000
   - type: Tag
     tags:
       - AnCoSheathable

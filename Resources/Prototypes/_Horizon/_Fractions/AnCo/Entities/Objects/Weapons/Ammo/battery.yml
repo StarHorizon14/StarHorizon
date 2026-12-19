@@ -32,7 +32,7 @@
     fireCost: 100
 
 - type: entity
-  name: энерго-ячейка АнКо
+  name: энерго ячейка АнКо
   description: Миниатюрный реактор, основанный на распаде Ардония и поглощении выделяющегося тепла.
   id: AnCoEnergyCore
   suffix: StarHorizon, AnCo
@@ -57,5 +57,5 @@
     autoRechargeRate: 25
   - type: StaticPrice
     price: 500
-    vendPrice: 10000
+    vendPrice: 30000
 

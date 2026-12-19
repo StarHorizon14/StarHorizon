@@ -101,6 +101,14 @@
         amount: 1
       - id: AnCoUplinkCase
         amount: 1
+      - id: AnCoGloryMedal
+        amount: 1
+      - id: AnCoGloryMedalMiliGalax
+        amount: 1
+      - id: AnCoGloryMedalStarDust
+        amount: 1
+      - id: AnCoGloryMedalSubea
+        amount: 1
 
 
 - type: entity
