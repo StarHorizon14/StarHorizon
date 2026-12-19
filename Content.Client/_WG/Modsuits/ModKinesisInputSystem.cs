@@ -26,7 +26,7 @@ public sealed partial class ModKinesisInputSystem : EntitySystem
     [Dependency] private IUserInterfaceManager _ui = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private SpriteSystem _sprite = default!;
-    private EntityQuery<SpriteComponent> _spriteQuery; // StarHorizon: v268 cannot inject EntityQuery
+    [Dependency] private EntityQuery<SpriteComponent> _spriteQuery = default!;
 
     private const float CursorTolerance = 0.1f;
 
@@ -41,7 +41,6 @@ public sealed partial class ModKinesisInputSystem : EntitySystem
     public override void Initialize()
     {
         base.Initialize();
-        _spriteQuery = GetEntityQuery<SpriteComponent>();
 
         CommandBinds.Builder
             .Bind(new CommandBind(EngineKeyFunctions.Use,

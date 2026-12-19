@@ -32,7 +32,6 @@ public sealed class ShuttleLandingSystem : EntitySystem
 {
     [Dependency] private readonly IConfigurationManager _cfg = default!;
     [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly SharedMapSystem _mapManager = default!;
     [Dependency] private readonly ITileDefinitionManager _tileDefs = default!;
     [Dependency] private readonly EntityLookupSystem _lookup = default!;
     [Dependency] private readonly SharedAudioSystem _audio = default!;
@@ -422,7 +421,7 @@ public sealed class ShuttleLandingSystem : EntitySystem
         _grids.Clear();
         _candidates.Clear();
         _coverage.Clear();
-        _mapManager.FindGridsIntersecting(xform.MapUid.Value, worldAABB, ref _grids, approx: true, includeMap: false);
+        _map.FindGridsIntersecting(xform.MapUid.Value, worldAABB, ref _grids, approx: true, includeMap: false);
 
         foreach (var grid in _grids)
         {
@@ -733,7 +732,7 @@ public sealed class ShuttleLandingSystem : EntitySystem
             return false;
 
         var worldAABB = _transform.GetWorldMatrix(xform).TransformBox(shuttle.Comp.LocalAABB).Enlarged(PushRange);
-        _mapManager.FindGridsIntersecting(mapUid, worldAABB, ref _pushGrids, approx: true, includeMap: false);
+        _map.FindGridsIntersecting(mapUid, worldAABB, ref _pushGrids, approx: true, includeMap: false);
 
         for (var i = _pushGrids.Count - 1; i >= 0; i--)
         {
@@ -862,7 +861,7 @@ public sealed class ShuttleLandingSystem : EntitySystem
         var tileSize = (float) shuttle.Comp.TileSize;
 
         _pushGrids.Clear();
-        _mapManager.FindGridsIntersecting(mapUid, worldAABB, ref _pushGrids, approx: true, includeMap: false);
+        _map.FindGridsIntersecting(mapUid, worldAABB, ref _pushGrids, approx: true, includeMap: false);
 
         foreach (var other in _pushGrids)
         {

@@ -336,7 +336,7 @@ public sealed partial class WGDrydockConsoleWindow : FancyWindow
         _cash.Lit = state.BreakCash > 0;
         _warrant.Visible = _warrantHint.Visible = state.BreakWarrant && !state.Working;
         if (_warrantHint.Visible)
-            _warrantHint.SetMessage(FormattedMessage.FromUnformatted(Loc.GetString("drydock-ui-chop-warrant-hint")), defaultColor: Muted); // StarHorizon: engine v268 has no SetMessage(string, Color)
+            _warrantHint.SetMessage(Loc.GetString("drydock-ui-chop-warrant-hint"), Muted);
 
         // A chop shop pays in thalers, so it shows its payout in place of the salvage bill unless it refuses the hull.
         _salvage.Visible = state.CanBreak && !state.Working && (!state.BreakOnly || state.BreakRefusal != null);

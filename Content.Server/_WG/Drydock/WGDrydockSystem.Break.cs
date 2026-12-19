@@ -277,7 +277,7 @@ public sealed partial class WGDrydockSystem
         if (!TryComp<MapGridComponent>(ship, out var grid))
             return items;
 
-        var tiles = new WGTileCursor(_map.GetAllTiles(ship, grid)); // StarHorizon: engine v268 returns an IEnumerable
+        var tiles = _map.GetAllTiles(ship, grid);
         while (tiles.MoveNext(out var tile))
         {
             var index = tile.Value.GridIndices;
@@ -551,7 +551,7 @@ public sealed partial class WGDrydockSystem
         if (!TryComp<MapGridComponent>(ship, out var grid))
             return total;
 
-        var tiles = new WGTileCursor(_map.GetAllTiles(ship, grid)); // StarHorizon: engine v268 returns an IEnumerable
+        var tiles = _map.GetAllTiles(ship, grid);
         while (tiles.MoveNext(out var tile))
         {
             AddTileYield(ship, grid, tile.Value.GridIndices, pay, total);
@@ -714,7 +714,7 @@ public sealed partial class WGDrydockSystem
     /// <summary>Whether a grid has one tile left, or none, not counting tiles waiting to lift.</summary>
     private bool IsLastTile(WGDrydockJobComponent job, MapGridComponent grid)
     {
-        var tiles = new WGTileCursor(_map.GetAllTiles(job.Ship, grid)); // StarHorizon: engine v268 returns an IEnumerable
+        var tiles = _map.GetAllTiles(job.Ship, grid);
         var count = 0;
         while (count < 2 && tiles.MoveNext(out var tile))
         {

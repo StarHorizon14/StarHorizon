@@ -1,7 +1,7 @@
 using System.Numerics;
 using Content.Server._Mono.FireControl;
 using Content.Server._Mono.ShipRepair;
-// using Content.Server._WG.EngineCompat; // StarHorizon: engine v268, see the split below
+using Content.Server._WG.EngineCompat;
 using Content.Server._WG.Shipyard;
 using Content.Server.Atmos.EntitySystems;
 using Content.Server.Decals;
@@ -29,7 +29,7 @@ public sealed partial class WGHullSectionServerSystem : EntitySystem
     [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private SharedGridTraversalSystem _traversal = default!;
     [Dependency] private ShipRepairSystem _repair = default!;
-    // [Dependency] private WGGridSplitOriginSystem _splitOrigin = default!; // StarHorizon: engine v268, see the split below
+    [Dependency] private WGGridSplitOriginSystem _splitOrigin = default!;
     [Dependency] private WGHullSectionSystem _sections = default!;
 
     /// <summary>The share of the blueprint's tiles a section needs to take over from a deleted hull; smaller pieces are scrap.</summary>
@@ -63,8 +63,7 @@ public sealed partial class WGHullSectionServerSystem : EntitySystem
             if (TerminatingOrDeleted(grid))
                 continue;
 
-            // StarHorizon: before engine v291 a split-off grid keeps the old grid's tile indices, so no offset
-            var offset = Vector2i.Zero; // _splitOrigin.TryGetOffset(grid, args.Grid, out var offset);
+            _splitOrigin.TryGetOffset(grid, args.Grid, out var offset);
             var section = EnsureComp<WGHullSectionComponent>(grid);
             section.Hull = owner;
             section.Offset = parentOffset + offset;

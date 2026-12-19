@@ -236,7 +236,7 @@ public sealed partial class TraderFleeSystem : EntitySystem
         var local = Transform(uid).LocalPosition;
         var reach = new Box2(local - new Vector2(FleeReach), local + new Vector2(FleeReach));
         var tiles = _map.GetLocalTilesIntersecting(grid, gridComp, reach);
-        foreach (var tile in tiles) // StarHorizon: engine v268 returns an IEnumerable here
+        while (tiles.MoveNext(out var tile))
         {
             var indices = tile.GridIndices;
             if (flee.Rejected.Contains(indices))

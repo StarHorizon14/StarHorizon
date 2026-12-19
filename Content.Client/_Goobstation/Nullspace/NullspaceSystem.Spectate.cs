@@ -6,6 +6,7 @@ namespace Content.Goobstation.Client.Nullspace;
 
 public sealed partial class NullspaceSystem
 {
+    [SubscribeLocalEvent]
     private void OnGetAdminCameraView(Entity<NullspacePlayerComponent> ent, ref GetAdminCameraViewEvent args)
     {
         args.View = new NullspaceSpectatorControl { Target = ent.Owner };

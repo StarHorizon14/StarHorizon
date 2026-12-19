@@ -31,7 +31,7 @@ public sealed class WGCrewSidestepPruneTest
         {
             var steering = entMan.System<NPCSteeringSystem>();
             var now = server.ResolveDependency<IGameTiming>().CurTime;
-            PathPoly Waypoint(int i) => new(map.Grid.Owner, Vector2i.Zero, (byte) i, Box2.UnitCentered, default, new()); // WG-PORT(Tests): v268 PathPoly takes its neighbours
+            PathPoly Waypoint(int i) => new(map.Grid.Owner, Vector2i.Zero, (byte) i, Box2.UnitCentered, default, new()); // WG-PORT(Tests): this fork's PathPoly takes its neighbours
 
             EntityUid Walker()
             {

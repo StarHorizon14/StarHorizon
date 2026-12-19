@@ -32,7 +32,6 @@ public sealed partial class HailTestSystem : EntitySystem
     [Dependency] private SharedGodmodeSystem _godmode = default!;
     [Dependency] private SharedHumanoidAppearanceSystem _humanoid = default!;
     [Dependency] private HailingSystem _hailing = default!;
-    [Dependency] private SharedMapSystem _mapManager = default!; // StarHorizon: grids are made through the map manager here
     [Dependency] private Content.Server.Clothing.Systems.OutfitSystem _outfit = default!; // StarHorizon: SetOutfit lives here
 
     private static readonly EntProtoId ConsolePrototype = "ComputerShuttle";
@@ -320,7 +319,7 @@ public sealed partial class HailTestSystem : EntitySystem
                 break;
         }
 
-        var grid = _mapManager.CreateGridEntity(map); // StarHorizon: SharedMapSystem has no CreateGridEntity in this engine
+        var grid = _map.CreateGridEntity(map);
         var tile = new Tile(_tiles[Floor].TileId);
         var tiles = new List<(Vector2i GridIndices, Tile Tile)>();
 

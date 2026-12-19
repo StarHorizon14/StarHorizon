@@ -246,7 +246,7 @@ public sealed partial class WGCrewEvaSystem : EntitySystem
         if (!safe)
         {
             var tiles = _maps.GetAllTiles(home, map);
-            foreach (var tile in tiles) // StarHorizon: engine v268 returns an IEnumerable here
+            foreach (var tile in tiles) // StarHorizon: engine v288 tile and anchor enumerators yield nullable items, Wolfgate's v295 ones don't
             {
                 if (!_planner.IsSafePost(home, tile.GridIndices, map))
                     continue;

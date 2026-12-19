@@ -56,7 +56,7 @@ public sealed partial class InternetSoundSystem
     /// <summary>Loads assets from ticks skipped by a forward seek; an asset is recorded before its broadcast.</summary>
     private bool ScanReplayAssets(ReplayData replay)
     {
-        var last = Math.Min(replay.CurrentIndex, replay.Count - 1); // StarHorizon: this engine's ReplayData API (288: Count/GetMessages).
+        var last = Math.Min(replay.CurrentIndex, replay.Count - 1);
         if (last < _replayScanned)
             return false;
         for (var i = _replayScanned; i <= last; i++)

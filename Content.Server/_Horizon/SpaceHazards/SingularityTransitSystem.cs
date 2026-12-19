@@ -34,7 +34,6 @@ public sealed class SingularityTransitSystem : EntitySystem
 
     [Dependency] private readonly ShuttleSystem _shuttle = default!;
     [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly SharedMapSystem _mapManager = default!;
     [Dependency] private readonly SharedMapSystem _maps = default!;
     [Dependency] private readonly SharedTransformSystem _transform = default!;
     [Dependency] private readonly TurfSystem _turf = default!;
@@ -119,7 +118,7 @@ public sealed class SingularityTransitSystem : EntitySystem
         var scratch = _gridScratch;
         scratch.Clear();
         var box = Box2.CenteredAround(pos, new Vector2(DestinationClearance * 2f, DestinationClearance * 2f));
-        _mapManager.FindGridsIntersecting(mapId, box, ref scratch);
+        _maps.FindGridsIntersecting(mapId, box, ref scratch);
         foreach (var grid in scratch)
         {
             if (grid.Owner != self)

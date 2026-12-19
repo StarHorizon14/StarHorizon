@@ -7,9 +7,9 @@ namespace Content.Client._WG.Modsuits;
 public sealed partial class ModAshCoatVisualsSystem : EntitySystem
 {
     [Dependency] private SpriteSystem _sprite = default!;
-    // StarHorizon: no BodyRig here, and v268 cannot inject EntityQuery, so the queries are fetched in Initialize.
-    private EntityQuery<ModAshCoatComponent> _coatQuery;
-    private EntityQuery<SpriteComponent> _spriteQuery;
+    // WG-PORT(BodyRig): [Dependency] private BodyRigSystem _bodyRig = default!;
+    [Dependency] private EntityQuery<ModAshCoatComponent> _coatQuery = default!;
+    [Dependency] private EntityQuery<SpriteComponent> _spriteQuery = default!;
 
     private const string LayerKey = "mod-ash-coat";
 
@@ -18,13 +18,6 @@ public sealed partial class ModAshCoatVisualsSystem : EntitySystem
 
     private readonly HashSet<EntityUid> _coated = new();
     private readonly List<EntityUid> _stale = new();
-
-    public override void Initialize()
-    {
-        base.Initialize();
-        _coatQuery = GetEntityQuery<ModAshCoatComponent>();
-        _spriteQuery = GetEntityQuery<SpriteComponent>();
-    }
 
     public override void FrameUpdate(float frameTime)
     {

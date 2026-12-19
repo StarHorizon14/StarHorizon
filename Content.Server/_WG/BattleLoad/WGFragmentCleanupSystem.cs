@@ -73,7 +73,7 @@ public sealed partial class WGFragmentCleanupSystem : EntitySystem
     {
         var count = 0;
         var tiles = _map.GetAllTiles(grid, grid.Comp);
-        foreach (var _ in tiles) // StarHorizon: engine v268 returns an IEnumerable here
+        while (tiles.MoveNext(out _))
         {
             if (++count > _maxTiles)
                 return false;

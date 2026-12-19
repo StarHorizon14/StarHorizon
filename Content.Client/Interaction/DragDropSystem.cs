@@ -249,6 +249,7 @@ public sealed partial class DragDropSystem : SharedDragDropSystem
             _dragShadow = EntityManager.SpawnEntity("dragshadow", mousePos);
             var dragSprite = Comp<SpriteComponent>(_dragShadow.Value);
             _sprite.CopySprite((_draggedEntity.Value, draggedSprite), (_dragShadow.Value, dragSprite));
+            WgStripPasses(dragSprite); // WOLFGATE(AdminObserver): a copied pass blacked out the screen once its shader was disposed
             dragSprite.RenderOrder = EntityManager.CurrentTick.Value;
             _sprite.SetColor((_dragShadow.Value, dragSprite), dragSprite.Color.WithAlpha(0.7f));
             // keep it on top of everything
@@ -456,6 +457,10 @@ public sealed partial class DragDropSystem : SharedDragDropSystem
                 valid = _interactionSystem.InRangeUnobstructed(user.Value, _draggedEntity.Value)
                         && _interactionSystem.InRangeUnobstructed(user.Value, entity);
             }
+
+            // WOLFGATE(AdminObserver): a sprite with passes of its own, such as a manifested admin, isn't highlighted
+            if (WgHasOwnPasses(inRangeSprite))
+                continue;
 
             if (inRangeSprite.PostShader != null &&
                 inRangeSprite.PostShader != _dropTargetInRangeShader &&

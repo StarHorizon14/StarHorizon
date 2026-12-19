@@ -63,11 +63,7 @@ public sealed partial class NullspaceSystem
 
         _relative = relative;
         _lookDelta = Vector2.Zero;
-        // GOOB-PORT(Engine): mouse capture needs a newer engine. Define NULLSPACE_RELATIVE_MOUSE after updating it;
-        // until then looking round stops when the cursor reaches the edge of the screen.
-#if NULLSPACE_RELATIVE_MOUSE
         _clyde.MainWindow.SetRelativeMouseMode(relative);
-#endif
     }
 
     private bool WindowOpen()

@@ -23,7 +23,6 @@ public sealed class SectorStarHazardSystem : EntitySystem
     [Dependency] private readonly IGameTiming _timing = default!;
     [Dependency] private readonly SharedTransformSystem _transform = default!;
     [Dependency] private readonly SharedMapSystem _maps = default!;
-    [Dependency] private readonly SharedMapSystem _mapManager = default!;
     [Dependency] private readonly TurfSystem _turf = default!;
     [Dependency] private readonly DamageableSystem _damageable = default!;
     [Dependency] private readonly IRobustRandom _random = default!;
@@ -48,7 +47,7 @@ public sealed class SectorStarHazardSystem : EntitySystem
             var box = Box2.CenteredAround(pos, new Vector2(hazardR * 2f, hazardR * 2f));
             var grids = _gridScratch;
             grids.Clear();
-            _mapManager.FindGridsIntersecting(xform.MapID, box, ref grids, approx: true, includeMap: false);
+            _maps.FindGridsIntersecting(xform.MapID, box, ref grids, approx: true, includeMap: false);
             foreach (var grid in grids)
             {
                 var gridUid = grid.Owner;

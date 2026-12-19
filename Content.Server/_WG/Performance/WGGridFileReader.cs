@@ -88,7 +88,7 @@ public static class WGGridFileReader
         return true;
     }
 
-    // StarHorizon: engine v268 has the loader's parsed-data overload, but private; v295 made it public. Called
+    // StarHorizon: engine v288 has the loader's parsed-data overload, but private; v295 made it public. Called
     // through reflection, found once, so the parse stays off the main thread. Server only, where there is no sandbox.
     private static readonly MethodInfo? LoadParsed = typeof(MapLoaderSystem).GetMethod("TryLoadGeneric",
         BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public, null,

@@ -1229,7 +1229,7 @@ public sealed class ModsuitModuleTest
             Assert.That(battery, Is.Not.Null);
             var before = GetCharge(entMan, battery!.Value);
 
-            emp.TryEmpEffects(battery.Value, 500f, 1f); // StarHorizon: void in v268, the charge checks below cover it
+            emp.TryEmpEffects(battery.Value, 500f, 1f); // StarHorizon: void in this fork, the charge checks below cover it
             Assert.That(GetCharge(entMan, battery.Value), Is.EqualTo(before),
                 "the EMP drained the suit cell through its shield");
         });
@@ -1298,17 +1298,17 @@ public sealed class ModsuitModuleTest
             var wardedCharge = modSuit.GetCharge(wardedBattery);
             var controlCharge = modSuit.GetCharge(controlBattery);
 
-            emp.TryEmpEffects(controlBattery, 500f, 1f); // StarHorizon: void in v268, the charge checks below cover it
+            emp.TryEmpEffects(controlBattery, 500f, 1f); // StarHorizon: void in this fork, the charge checks below cover it
             Assert.That(modSuit.GetCharge(controlBattery),
                 Is.LessThan(controlCharge), "the unwarded EMP did not drain the battery");
 
-            emp.TryEmpEffects(wardedBattery, 500f, 1f); // StarHorizon: void in v268, the charge checks below cover it
+            emp.TryEmpEffects(wardedBattery, 500f, 1f); // StarHorizon: void in this fork, the charge checks below cover it
             Assert.That(modSuit.GetCharge(wardedBattery),
                 Is.EqualTo(wardedCharge), "the warded battery lost charge");
 
             var torso = entMan.GetComponent<BodyComponent>(human).RootContainer.ContainedEntity;
             Assert.That(torso, Is.Not.Null);
-            emp.TryEmpEffects(torso!.Value, 500f, 1f); // StarHorizon: void in v268, the charge checks below cover it
+            emp.TryEmpEffects(torso!.Value, 500f, 1f); // StarHorizon: void in this fork, the charge checks below cover it
         });
 
         await pair.CleanReturnAsync();
@@ -1879,13 +1879,9 @@ public sealed class ModsuitModuleTest
         var prototypes = server.ResolveDependency<IPrototypeManager>();
         var factory = server.ResolveDependency<IComponentFactory>();
 
-        // WG-PORT(Tests): v268's EntityPrototype.TryGetComponent resolves IoC, so it has to run on the server's thread.
-        await server.WaitAssertion(() =>
-        {
-            var proto = prototypes.Index<EntityPrototype>("ModsuitDeviceHealthAnalyzer");
-            Assert.That(proto.TryComp<HealthAnalyzerComponent>(out var analyzer, factory), Is.True);
-            Assert.That(analyzer!.MaxScanRange, Is.LessThanOrEqualTo(1.5f));
-        });
+        var proto = prototypes.Index<EntityPrototype>("ModsuitDeviceHealthAnalyzer");
+        Assert.That(proto.TryComp<HealthAnalyzerComponent>(out var analyzer, factory), Is.True);
+        Assert.That(analyzer!.MaxScanRange, Is.LessThanOrEqualTo(1.5f));
 
         await pair.CleanReturnAsync();
     }

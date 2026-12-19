@@ -30,7 +30,6 @@ public sealed partial class GridWeldingSystem : SharedGridWeldingSystem
     [Dependency] private readonly SharedInteractionSystem _interaction = default!;
     [Dependency] private readonly SharedTransformSystem _xform = default!;
     [Dependency] private readonly SharedMapSystem _maps = default!;
-    [Dependency] private readonly SharedMapSystem _mapManager = default!;
     [Dependency] private readonly GridFixtureSystem _gridFixtures = default!;
     [Dependency] private readonly IAdminLogManager _adminLogger = default!;
     [Dependency] private readonly IGameTiming _timing = default!;
@@ -95,7 +94,7 @@ public sealed partial class GridWeldingSystem : SharedGridWeldingSystem
         var comp = ent.Comp;
         var clickCoords = _xform.ToMapCoordinates(args.ClickLocation);
 
-        if (!_mapManager.TryFindGridAt(clickCoords, out var gridUid, out var grid) || !_cutter.AllowedGrid(ent, gridUid))
+        if (!_maps.TryFindGridAt(clickCoords, out var gridUid, out var grid) || !_cutter.AllowedGrid(ent, gridUid))
             return;
 
         if (HasComp<MapComponent>(gridUid))

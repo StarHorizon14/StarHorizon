@@ -431,7 +431,7 @@ public sealed partial class BarricadeSystem : EntitySystem
         }
 
         var indices = _mapSystem.TileIndicesFor(gridId, grid, coordinates);
-        var anchored = _mapSystem.GetAnchoredEntitiesEnumerator(gridId, grid, indices); // StarHorizon: v268
+        var anchored = _mapSystem.GetAnchoredEntities(gridId, grid, indices);
         while (anchored.MoveNext(out var uid))
         {
             if (_barricadeQuery.HasComp(uid) &&

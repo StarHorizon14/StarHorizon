@@ -24,7 +24,7 @@ public sealed partial class WGEncounterTest
         var planner = Server.System<WGCrewPlannerSystem>();
         var gridComp = SEntMan.GetComponent<MapGridComponent>(grid);
         var walkable = new HashSet<Vector2i>();
-        var tiles = maps.GetAllTilesEnumerator(grid, gridComp); // WG-PORT(Tests): engine v268 name
+        var tiles = maps.GetAllTiles(grid, gridComp);
         while (tiles.MoveNext(out var tile))
         {
             if (planner.IsStandable(grid, tile.Value.GridIndices, gridComp))

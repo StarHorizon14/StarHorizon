@@ -4,7 +4,7 @@ using Robust.Shared.Map;
 namespace Content.Server._WG.Drydock;
 
 /// <summary>
-/// StarHorizon: engine v268's GetAllTiles is an IEnumerable where Wolfgate's is an enumerator with MoveNext(out tile),
+/// StarHorizon: engine v288's GetAllTiles is an IEnumerable where Wolfgate's is an enumerator with MoveNext(out tile),
 /// so Drydock's loops walk this wrapper unchanged.
 /// </summary>
 public struct WGTileCursor(IEnumerable<TileRef> tiles)

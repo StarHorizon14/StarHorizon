@@ -24,7 +24,8 @@ public sealed partial class WGStaffMarkerVisualsSystem : EntitySystem
     [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private SpriteSystem _sprite = default!;
 
-    // WG-PORT(AdminObserver): this engine gives a sprite one post shader, so the hologram wins over the aura outline.
+    public const string HologramPass = "wg-staff-hologram";
+    public const string OutlinePass = "wg-staff-outline";
 
     private static readonly ProtoId<ShaderPrototype> HologramShader = "Hologram";
     private static readonly ProtoId<ShaderPrototype> OutlineShader = "ShieldingOutline";
@@ -45,6 +46,7 @@ public sealed partial class WGStaffMarkerVisualsSystem : EntitySystem
         SubscribeLocalEvent<WGStaffMarkerComponent, GetStatusIconsEvent>(OnGetStatusIcons);
         SubscribeLocalEvent<WGStaffMarkerComponent, ComponentShutdown>(OnMarkerShutdown);
         SubscribeLocalEvent<WGStaffMarkerVisualsComponent, ComponentShutdown>(OnVisualsShutdown);
+        SubscribeLocalEvent<WGStaffMarkerVisualsComponent, BeforePostShaderRenderEvent>(OnBeforeRender);
         _overlays.AddOverlay(new WGStaffMarkerOverlay(EntityManager, _prototypes, _timing, _sprite, _transform));
     }
 
@@ -103,13 +105,14 @@ public sealed partial class WGStaffMarkerVisualsSystem : EntitySystem
 
     private void OnVisualsShutdown(Entity<WGStaffMarkerVisualsComponent> ent, ref ComponentShutdown args)
     {
-        // Not disposed here: a drag shadow may still be drawing a copy of the shader.
-        if (TryComp<SpriteComponent>(ent, out var sprite) && sprite.PostShader != null
-            && (sprite.PostShader == ent.Comp.Hologram || sprite.PostShader == ent.Comp.Outline))
+        if (TryComp<SpriteComponent>(ent, out var sprite))
         {
-            sprite.PostShader = null;
+            _sprite.RemovePostShader((ent, sprite), HologramPass);
+            _sprite.RemovePostShader((ent, sprite), OutlinePass);
         }
 
+        ent.Comp.Hologram?.Dispose();
+        ent.Comp.Outline?.Dispose();
         ent.Comp.Skin?.Dispose();
         ent.Comp.Hologram = null;
         ent.Comp.Outline = null;
@@ -121,11 +124,18 @@ public sealed partial class WGStaffMarkerVisualsSystem : EntitySystem
         ent.Comp.Light = null;
     }
 
+    private void OnBeforeRender(Entity<WGStaffMarkerVisualsComponent> ent, ref BeforePostShaderRenderEvent args)
+    {
+        // The pass works in the viewport's pixels, so a sharper viewport needs a wider outline to look the same.
+        if (args.Id == OutlinePass)
+            args.Shader.SetParameter("outline_width", OutlineWidth * MathF.Max(args.Viewport.RenderScale.X, 1f));
+    }
+
     private void UpdateHologram(EntityUid uid, WGStaffMarkerComponent marker, SpriteComponent sprite, WGStaffMarkerVisualsComponent visuals)
     {
         if ((marker.Visuals & WGMarkerVisuals.Hologram) == 0)
         {
-            Drop(sprite, ref visuals.Hologram);
+            Drop((uid, sprite), HologramPass, ref visuals.Hologram);
             return;
         }
 
@@ -148,8 +158,8 @@ public sealed partial class WGStaffMarkerVisualsSystem : EntitySystem
         // Whole bands only, so the scroll does not jump when the clock wraps.
         shader.SetParameter("t", (float) (_timing.RealTime.TotalSeconds % 64d) * HologramScroll);
 
-        if (sprite.PostShader == null || sprite.PostShader == visuals.Outline)
-            sprite.PostShader = shader;
+        if (!HasPass(sprite, HologramPass))
+            _sprite.SetPostShader((uid, sprite), new SpriteComponent.PostShaderArgs(HologramPass, shader));
     }
 
     private void UpdateAura(EntityUid uid, WGStaffMarkerComponent marker, SpriteComponent sprite, WGStaffMarkerVisualsComponent visuals)
@@ -161,14 +171,19 @@ public sealed partial class WGStaffMarkerVisualsSystem : EntitySystem
             var shader = visuals.Outline ??= _prototypes.Index(OutlineShader).InstanceUnique();
             shader.SetParameter("outline_color", marker.Color.WithAlpha(0.85f));
             shader.SetParameter("outline_fullbright", true);
-            shader.SetParameter("outline_width", OutlineWidth);
 
-            if (sprite.PostShader == null)
-                sprite.PostShader = shader;
+            if (!HasPass(sprite, OutlinePass))
+            {
+                _sprite.SetPostShader((uid, sprite), new SpriteComponent.PostShaderArgs(OutlinePass, shader)
+                {
+                    RaiseShaderEvent = true,
+                    After = new[] { HologramPass },
+                });
+            }
         }
         else
         {
-            Drop(sprite, ref visuals.Outline);
+            Drop((uid, sprite), OutlinePass, ref visuals.Outline);
         }
 
         if (kind == WGMarkerVariantKind.Light)
@@ -223,14 +238,24 @@ public sealed partial class WGStaffMarkerVisualsSystem : EntitySystem
         shader.SetParameter("damage_flare", 0f);
     }
 
-    private static void Drop(SpriteComponent sprite, ref ShaderInstance? shader)
+    private void Drop(Entity<SpriteComponent> sprite, string pass, ref ShaderInstance? shader)
     {
         if (shader == null)
             return;
 
-        if (sprite.PostShader == shader)
-            sprite.PostShader = null;
-
+        _sprite.RemovePostShader((sprite.Owner, sprite.Comp), pass);
+        shader.Dispose();
         shader = null;
+    }
+
+    private bool HasPass(SpriteComponent sprite, string pass)
+    {
+        foreach (var entry in _sprite.GetPostShaders(sprite))
+        {
+            if (entry.Id == pass)
+                return true;
+        }
+
+        return false;
     }
 }

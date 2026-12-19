@@ -63,6 +63,7 @@ public sealed partial class NullspaceSystem
         _loopGains.Clear();
     }
 
+    [SubscribeNetworkEvent]
     private void OnSilence(NullspaceSilenceEvent ev)
     {
         if (_viewer == null || !float.IsFinite(ev.Seconds))

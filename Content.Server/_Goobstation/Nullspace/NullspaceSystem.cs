@@ -41,10 +41,6 @@ public sealed partial class NullspaceSystem : SharedNullspaceSystem
     public override void Initialize()
     {
         base.Initialize();
-        // GOOB-PORT(Engine): subscribed by hand, this engine has no subscription attributes.
-        SubscribeLocalEvent<NullspaceClownComponent, HTNRaisedEvent>(OnClownHtnEvent);
-        SubscribeNetworkEvent<NullspaceLookEvent>(OnLook);
-        SubscribeNetworkEvent<NullspaceStartEvent>(OnStart);
         _player.PlayerStatusChanged += OnPlayerStatusChanged;
     }
 
@@ -256,6 +252,7 @@ public sealed partial class NullspaceSystem : SharedNullspaceSystem
         }
     }
 
+    [SubscribeNetworkEvent]
     private void OnLook(NullspaceLookEvent ev, EntitySessionEventArgs args)
     {
         if (args.SenderSession.AttachedEntity is not { } uid
@@ -278,6 +275,7 @@ public sealed partial class NullspaceSystem : SharedNullspaceSystem
         Dirty(uid, player);
     }
 
+    [SubscribeNetworkEvent]
     private void OnStart(NullspaceStartEvent ev, EntitySessionEventArgs args)
     {
         if (args.SenderSession.AttachedEntity is not { } uid

@@ -118,12 +118,11 @@ public sealed class WGDrydockTerminalWindow : FancyWindow
             : Loc.GetString("drydock-terminal-price-usual");
         _priceClear.Disabled = state.Multiplier == null;
 
-        // StarHorizon: engine v268 has no SetMessage(string, Color)
-        _footer.SetMessage(FormattedMessage.FromUnformatted(Loc.GetString(!state.CanOperate
+        _footer.SetMessage(Loc.GetString(!state.CanOperate
             ? "drydock-terminal-footer-not-cleared"
             : state.Commanded
                 ? "drydock-terminal-footer-commanded"
-                : "drydock-terminal-footer")), defaultColor: Dim);
+                : "drydock-terminal-footer"), Dim);
     }
 
     private Control Row(WGDrydockTerminalState state, WGDrydockTerminalBerth berth)

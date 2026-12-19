@@ -19,10 +19,8 @@ public sealed partial class ModSphereVisualsSystem : EntitySystem
     public override void Initialize()
     {
         base.Initialize();
-        _formQuery = GetEntityQuery<ModSphereFormComponent>();
-        _spriteQuery = GetEntityQuery<SpriteComponent>();
 
-        SubscribeLocalEvent<ModSphereVisualsComponent, BeforePostShaderRenderEvent>((uid, comp, args) => OnBeforeRender((uid, comp), args)); // StarHorizon: class event in v268
+        SubscribeLocalEvent<ModSphereVisualsComponent, BeforePostShaderRenderEvent>(OnBeforeRender);
     }
 
     [Dependency] private IGameTiming _timing = default!;
@@ -31,8 +29,8 @@ public sealed partial class ModSphereVisualsSystem : EntitySystem
     [Dependency] private SharedPhysicsSystem _physics = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private SpriteSystem _sprite = default!;
-    private EntityQuery<ModSphereFormComponent> _formQuery; // StarHorizon: v268 cannot inject EntityQuery
-    private EntityQuery<SpriteComponent> _spriteQuery; // StarHorizon: v268 cannot inject EntityQuery
+    [Dependency] private EntityQuery<ModSphereFormComponent> _formQuery = default!;
+    [Dependency] private EntityQuery<SpriteComponent> _spriteQuery = default!;
 
     private static readonly ProtoId<ShaderPrototype> Shader = "ModSphere";
     public const string PostShaderId = "mod-sphere";
@@ -59,9 +57,9 @@ public sealed partial class ModSphereVisualsSystem : EntitySystem
 
             var visuals = AddComp<ModSphereVisualsComponent>(uid);
             visuals.Shader = _prototype.Index(Shader).InstanceUnique();
-            // StarHorizon: engine v268 has a single PostShader slot instead of keyed post shaders.
-            sprite.PostShader = visuals.Shader;
-            sprite.RaiseShaderEvent = true;
+            _sprite.SetPostShader((uid, sprite), new SpriteComponent.PostShaderArgs(PostShaderId, visuals.Shader)
+            {
+                RaiseShaderEvent = true,            });
         }
 
         _finished.Clear();
@@ -97,11 +95,8 @@ public sealed partial class ModSphereVisualsSystem : EntitySystem
             if (!TryComp<ModSphereVisualsComponent>(uid, out var visuals))
                 continue;
 
-            if (_spriteQuery.TryComp(uid, out var sprite) && sprite.PostShader == visuals.Shader)
-            {
-                sprite.PostShader = null;
-                sprite.RaiseShaderEvent = false;
-            }
+            if (_spriteQuery.TryComp(uid, out var sprite))
+                _sprite.RemovePostShader((uid, sprite), PostShaderId);
 
             visuals.Shader?.Dispose();
             visuals.Shader = null;
@@ -145,9 +140,9 @@ public sealed partial class ModSphereVisualsSystem : EntitySystem
         var intensity = Math.Clamp(speed / RollSoundReferenceSpeed, 0f, 1f);
         _audio.SetVolume(visuals.RollStream, MathHelper.Lerp(-18f, -6f, intensity), audio);
     }
-    private void OnBeforeRender(Entity<ModSphereVisualsComponent> ent, BeforePostShaderRenderEvent args)
+    private void OnBeforeRender(Entity<ModSphereVisualsComponent> ent, ref BeforePostShaderRenderEvent args)
     {
-        if (ent.Comp.Shader == null || args.Sprite.PostShader != ent.Comp.Shader || args.Viewport.Eye == null)
+        if (args.Id != PostShaderId || args.Viewport.Eye == null)
             return;
 
         var sprite = args.Sprite;
@@ -179,7 +174,7 @@ public sealed partial class ModSphereVisualsSystem : EntitySystem
         var worldRight = spriteAngle.RotateVec(Vector2.UnitX);
         var worldUp = spriteAngle.RotateVec(Vector2.UnitY);
 
-        var shader = ent.Comp.Shader;
+        var shader = args.Shader;
         shader.SetParameter("anchor", anchor);
         shader.SetParameter("spriteRight", right);
         shader.SetParameter("spriteUp", up);

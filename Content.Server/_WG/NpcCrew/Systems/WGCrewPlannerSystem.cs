@@ -361,7 +361,7 @@ public sealed partial class WGCrewPlannerSystem : EntitySystem
     private bool HasMachine(EntityUid grid, MapGridComponent gridComp, Vector2i tile)
     {
         var anchored = _map.GetAnchoredEntities(grid, gridComp, tile);
-        foreach (var uid in anchored) // StarHorizon: engine v268 returns an IEnumerable here
+        foreach (var uid in anchored) // StarHorizon: engine v288 tile and anchor enumerators yield nullable items, Wolfgate's v295 ones don't
         {
             if (_tags.HasAnyTag(uid, WallTag, WindowTag) || !TryComp<FixturesComponent>(uid, out var fixtures))
                 continue;
@@ -381,7 +381,7 @@ public sealed partial class WGCrewPlannerSystem : EntitySystem
     {
         var free = new HashSet<Vector2i>();
         var tiles = _map.GetAllTiles(grid, gridComp);
-        foreach (var tile in tiles) // StarHorizon: engine v268 returns an IEnumerable here
+        foreach (var tile in tiles) // StarHorizon: engine v288 tile and anchor enumerators yield nullable items, Wolfgate's v295 ones don't
         {
             if (IsStandable(grid, tile.GridIndices, gridComp))
                 free.Add(tile.GridIndices);

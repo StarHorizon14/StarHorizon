@@ -40,11 +40,11 @@ public sealed partial class ModSphereRollController : VirtualController
     [Dependency] private SharedStunSystem _stun = default!;
     [Dependency] private SharedStaminaSystem _stamina = default!; // StarHorizon: StaminaSystem is SharedStaminaSystem here
     [Dependency] private StandingStateSystem _standing = default!;
-    private EntityQuery<MapGridComponent> _gridQuery; // StarHorizon: v268 cannot inject EntityQuery
-    private EntityQuery<ModSphereTransformModuleComponent> _moduleQuery; // StarHorizon: v268 cannot inject EntityQuery
-    private EntityQuery<ModSphereDrillComponent> _drillQuery; // StarHorizon: v268 cannot inject EntityQuery
-    private EntityQuery<PullableComponent> _pullableQuery; // StarHorizon: v268 cannot inject EntityQuery
-    private EntityQuery<TileFrictionModifierComponent> _frictionQuery; // StarHorizon: v268 cannot inject EntityQuery
+    [Dependency] private EntityQuery<MapGridComponent> _gridQuery = default!;
+    [Dependency] private EntityQuery<ModSphereTransformModuleComponent> _moduleQuery = default!;
+    [Dependency] private EntityQuery<ModSphereDrillComponent> _drillQuery = default!;
+    [Dependency] private EntityQuery<PullableComponent> _pullableQuery = default!;
+    [Dependency] private EntityQuery<TileFrictionModifierComponent> _frictionQuery = default!;
 
     private const float HitForgetRange = 1.5f;
     private const float KnockdownCone = 0.5f;
@@ -59,11 +59,6 @@ public sealed partial class ModSphereRollController : VirtualController
     {
         UpdatesAfter.Add(typeof(TileFrictionController));
         base.Initialize();
-        _gridQuery = GetEntityQuery<MapGridComponent>();
-        _moduleQuery = GetEntityQuery<ModSphereTransformModuleComponent>();
-        _drillQuery = GetEntityQuery<ModSphereDrillComponent>();
-        _pullableQuery = GetEntityQuery<PullableComponent>();
-        _frictionQuery = GetEntityQuery<TileFrictionModifierComponent>();
     }
 
     public override void UpdateBeforeSolve(bool prediction, float frameTime)
@@ -240,7 +235,7 @@ public sealed partial class ModSphereRollController : VirtualController
             return 1f;
 
         var modifier = 1f;
-        var anchored = _map.GetAnchoredEntitiesEnumerator(xform.GridUid.Value, grid, tile.GridIndices); // StarHorizon: v268
+        var anchored = _map.GetAnchoredEntities((xform.GridUid.Value, grid), tile.GridIndices);
         while (anchored.MoveNext(out var anchoredUid))
         {
             if (anchoredUid != uid && _frictionQuery.TryComp(anchoredUid, out var friction))

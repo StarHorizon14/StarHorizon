@@ -284,6 +284,7 @@ public sealed partial class NullspaceSystem
         _npc.SetBlackboard(clown, NullspaceBlackboard.SearchFresh, true);
     }
 
+    [SubscribeLocalEvent]
     private void OnClownHtnEvent(Entity<NullspaceClownComponent> clown, ref HTNRaisedEvent args)
     {
         if (args.Args is NullspaceSilenceRequest

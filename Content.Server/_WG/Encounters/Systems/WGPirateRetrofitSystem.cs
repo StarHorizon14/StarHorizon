@@ -319,7 +319,7 @@ public sealed partial class WGPirateRetrofitSystem : EntitySystem
     {
         var floors = new List<TileRef>();
         var tiles = _map.GetAllTiles(grid.Owner, grid.Comp);
-        foreach (var tile in tiles) // StarHorizon: engine v268 returns an IEnumerable here
+        foreach (var tile in tiles) // StarHorizon: engine v288 tile and anchor enumerators yield nullable items, Wolfgate's v295 ones don't
         {
             if (!tile.Tile.IsEmpty && !Walled(grid, tile.GridIndices))
                 floors.Add(tile);

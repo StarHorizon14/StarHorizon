@@ -41,7 +41,6 @@ public sealed partial class ShipPaMeshSystem : EntitySystem
 
     [Dependency] private IPlayerManager _players = default!;
     [Dependency] private SharedMapSystem _maps = default!;
-    [Dependency] private SharedMapSystem _mapManager = default!; // WOLFGATE(ShipPa): grid lookup in engine v268
     [Dependency] private IConfigurationManager _cfg = default!;
 
     private float _personalVolume = 1f;
@@ -233,7 +232,7 @@ public sealed partial class ShipPaMeshSystem : EntitySystem
         EntityUid? grid = null;
         if (TryComp(_players.LocalEntity, out TransformComponent? playerTransform))
             grid = playerTransform.GridUid;
-        else if (_mapManager.TryFindGridAt(_audio.GetListenerCoordinates(), out var eyeGrid, out _)) // WOLFGATE(ShipPa): SharedMapSystem has no TryFindGridAt in engine v268
+        else if (_maps.TryFindGridAt(_audio.GetListenerCoordinates(), out var eyeGrid, out _)) // StarHorizon: no listener system on this engine
             grid = eyeGrid;
 
         if (_subtitleGrid != grid)
@@ -336,7 +335,7 @@ public sealed partial class ShipPaMeshSystem : EntitySystem
         if (prepared)
         {
             var audio = Comp<AudioComponent>(stream.Value.Entity);
-            ((IAudioSource) audio).Pause(); // WOLFGATE(ShipPa): engine v268 locks AudioComponent members to the audio system
+            audio.Pause();
             audio.PlaybackPosition = 0f;
         }
         var marker = EnsureComp<ShipPaAudioComponent>(stream.Value.Entity);
@@ -382,20 +381,20 @@ public sealed partial class ShipPaMeshSystem : EntitySystem
         if (_timing.CurTime < voice.Broadcast.Start)
         {
             audio.Gain = 0f;
-            ((IAudioSource) audio).Pause(); // WOLFGATE(ShipPa): engine v268 locks AudioComponent members to the audio system
+            audio.Pause();
             audio.PlaybackPosition = 0f;
             return;
         }
 
         if (_timing.Paused || (_replay.Replay != null && !_replay.Playing))
         {
-            ((IAudioSource) audio).Pause(); // WOLFGATE(ShipPa): engine v268 locks AudioComponent members to the audio system
+            audio.Pause();
             // Real time runs on through a pause; anchor afresh when it ends.
             voice.Drift = default;
             return;
         }
         if (!audio.Playing && voice.Broadcast.IsPlaying(_timing.CurTime))
-            ((IAudioSource) audio).StartPlaying(); // WOLFGATE(ShipPa): engine v268 access
+            audio.StartPlaying();
 
         // Correct only lasting drift, against the smooth clock: the game clock's stalls and catch-ups would
         // otherwise seek the track at every server hiccup, and seeking is the skip players hear.
@@ -458,7 +457,7 @@ public sealed partial class ShipPaMeshSystem : EntitySystem
         if (!Exists(voice.Entity) || TerminatingOrDeleted(voice.Entity))
             return;
         if (TryComp(voice.Entity, out AudioComponent? audio))
-            ((IAudioSource) audio).StopPlaying(); // WOLFGATE(ShipPa): engine v268 access
+            audio.StopPlaying();
         // Dispose the source before an internet sound buffer becomes eligible for release.
         Del(voice.Entity);
     }

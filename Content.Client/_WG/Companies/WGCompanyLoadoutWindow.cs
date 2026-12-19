@@ -45,7 +45,7 @@ public sealed partial class WGCompanyLoadoutWindow : DefaultWindow
             _categories[loadout.ID] = Loc.GetString(group.Name);
         }
         _allowed.Sort((a, b) => string.Compare(_names[a.ID], _names[b.ID], StringComparison.CurrentCultureIgnoreCase));
-        _categoryNames.AddRange(_categories.Values.Distinct().OrderBy(name => name.ToLowerInvariant())); // StarHorizon: StringComparer is not on this engine's client sandbox list.
+        _categoryNames.AddRange(_categories.Values.Distinct().OrderBy(name => name, StringComparer.CurrentCultureIgnoreCase));
         _category.AddItem(Loc.GetString("wg-company-loadout-all"), 0);
         for (var i = 0; i < _categoryNames.Count; i++)
             _category.AddItem(_categoryNames[i], i + 1);

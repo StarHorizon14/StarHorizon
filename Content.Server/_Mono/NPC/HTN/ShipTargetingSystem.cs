@@ -3,7 +3,7 @@ using Content.Server._Mono.FireControl;
 using Content.Server._WG.BoardingAction; // WOLFGATE(BoardingAction)
 // using Content.Server._WG.ShipMissiles; // WG-PORT(ShipMissiles)
 using Content.Shared._WG.Performance; // WOLFGATE(Performance)
-// using Content.Shared.Weapons.Hitscan.Components; // StarHorizon: this engine has no hitscan components
+// using Content.Shared.Weapons.Hitscan.Components; // StarHorizon: Wolfgate's hitscan entities are content this fork doesn't have
 using Content.Shared.Weapons.Ranged.Components;
 using Content.Shared.Weapons.Ranged.Systems;
 using Robust.Shared.Map;
@@ -29,17 +29,14 @@ public sealed partial class ShipTargetingSystem : EntitySystem
     // [Dependency] private TargetSeekingSystem _seeking = default!; // StarHorizon: not in this fork
     [Dependency] private WGHackHarpoonSystem _wgHack = default!; // WOLFGATE(BoardingAction)
 
-    // StarHorizon: engine v268 cannot inject entity queries
-    private EntityQuery<GunComponent> _gunQuery;
-    private EntityQuery<PhysicsComponent> _physQuery;
+    [Dependency] private EntityQuery<GunComponent> _gunQuery;
+    [Dependency] private EntityQuery<PhysicsComponent> _physQuery;
 
     private HashSet<Entity<FireControllableComponent>> _cannons = new();
 
     public override void Initialize()
     {
         base.Initialize();
-        _gunQuery = GetEntityQuery<GunComponent>();
-        _physQuery = GetEntityQuery<PhysicsComponent>();
     }
 
     // have to use this because RT's is broken and unusable for navigation

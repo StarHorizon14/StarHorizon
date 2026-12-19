@@ -43,15 +43,8 @@ public sealed class TractorCaptureBanner : BoxContainer
     {
         _capture.Visible = sources.Length > 0;
         UpdateVisibility();
-        // AddText treats ship names as literal text, including brackets or markup.
-        // StarHorizon: engine v268 has no SetMessage(string, Color), so the message is built by hand.
-        var message = new FormattedMessage();
-        if (sources.Length > 0)
-        {
-            message.PushColor(Color.FromHex("#ffbf66"));
-            message.AddText(Loc.GetString("tractor-capture-pilot-warning", ("ships", string.Join(", ", sources))));
-            message.Pop();
-        }
-        _message.SetMessage(message);
+        // SetMessage(string) treats ship names as literal text, including brackets or markup.
+        _message.SetMessage(sources.Length == 0 ? string.Empty : Loc.GetString("tractor-capture-pilot-warning",
+            ("ships", string.Join(", ", sources))), Color.FromHex("#ffbf66"));
     }
 }

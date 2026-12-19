@@ -101,7 +101,7 @@ public sealed partial class CMUCargoVehicleSystem
 
                 // StarHorizon: an atmos hotspot on each tile instead of an ES tile fire; FireStage scales its heat.
                 var tile = _transform.ToMapCoordinates(coords.Offset(new Vector2(x, y)));
-                if (_mapManager.TryFindGridAt(tile, out var gridUid, out var grid))
+                if (_map.TryFindGridAt(tile, out var gridUid, out var grid))
                     _atmos.HotspotExpose(gridUid, _map.TileIndicesFor(gridUid, grid, tile), 700f + 300f * vehicle.FireStage, 50f, null, true);
             }
         }

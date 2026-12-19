@@ -16,7 +16,7 @@ using Content.Shared.Administration.Logs;
 using Content.Shared.Database;
 using Content.Shared.Popups;
 using Content.Shared.Projectiles;
-// using Content.Shared.Weapons.Hitscan.Components; // StarHorizon: this engine has no hitscan components
+// using Content.Shared.Weapons.Hitscan.Components; // StarHorizon: Wolfgate's hitscan entities are content this fork doesn't have
 using Content.Shared.Weapons.Ranged.Components;
 using Content.Shared.Weapons.Ranged.Events;
 using Robust.Server.Audio;

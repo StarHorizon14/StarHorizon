@@ -35,8 +35,6 @@ public sealed partial class ModSphereTransformModuleSystem : EntitySystem
     {
         base.Initialize();
 
-        SubscribeNetworkEvent<ModSphereSteerEvent>(OnSteer); // StarHorizon: engine v268 has no [EventSubscription]
-
         SubscribeLocalEvent<ModSphereTransformModuleComponent, MapInitEvent>(OnMapInit);
         SubscribeLocalEvent<ModSphereTransformModuleComponent, ModModuleActivateAttemptEvent>(OnActivateAttempt);
         SubscribeLocalEvent<ModSphereTransformModuleComponent, ModModuleActivatedEvent>(OnActivated);

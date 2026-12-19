@@ -108,7 +108,7 @@ public sealed partial class WGDrydockSystem
             return 0;
 
         var count = 0;
-        var tiles = new WGTileCursor(_map.GetAllTiles(ship, grid)); // StarHorizon: engine v268 returns an IEnumerable
+        var tiles = _map.GetAllTiles(ship, grid);
         while (tiles.MoveNext(out _))
         {
             count++;

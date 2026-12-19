@@ -127,7 +127,7 @@ public sealed class WGAiChatRecipientsTest
         var server = pair.Server;
         var entMan = server.EntMan;
         EntityUid core = default;
-        EntityUid? brain = default; // WG-PORT(Tests): v268 TryGetHeld gives a nullable uid
+        EntityUid? brain = default; // WG-PORT(Tests): this fork's TryGetHeld gives a nullable uid
         await server.WaitPost(() =>
         {
             // WOLFGATE(Tests) START: no TSFMC AI core in StarHorizon, so an empty core gets a brain with a ghost role
@@ -143,11 +143,11 @@ public sealed class WGAiChatRecipientsTest
         await server.WaitPost(() =>
         {
             var take = new TakeGhostRoleEvent(pair.Player!);
-            entMan.EventBus.RaiseLocalEvent(brain!.Value, ref take); // WG-PORT(Tests): nullable held uid in v268
+            entMan.EventBus.RaiseLocalEvent(brain!.Value, ref take); // WG-PORT(Tests): nullable held uid in this fork
             Assert.That(take.TookRole, "The AI ghost role couldn't be taken.");
         });
         await pair.RunTicksSync(5);
-        return (core, brain!.Value); // WG-PORT(Tests): nullable held uid in v268
+        return (core, brain!.Value); // WG-PORT(Tests): nullable held uid in this fork
     }
 
     /// <summary>Someone speaks, which asks every AI core whether its player can hear.</summary>

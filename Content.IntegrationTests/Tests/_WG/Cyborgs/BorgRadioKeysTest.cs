@@ -138,8 +138,8 @@ public sealed class BorgRadioKeysTest
             Assert.That(ownTransmit, Is.Not.EquivalentTo(aiTransmit), "The test AI shares the cyborg's channels, so this proves nothing.");
 
             // What AiTakeControl does to the cyborg's radio.
-            remote.PreviouslyTransmitterChannels = transmitter.Channels.ToArray(); // WG-PORT(Tests): v268 radio channels are strings
-            remote.PreviouslyActiveRadioChannels = receiver.Channels.ToArray(); // WG-PORT(Tests): v268 radio channels are strings
+            remote.PreviouslyTransmitterChannels = transmitter.Channels.ToArray(); // WG-PORT(Tests): this fork's radio channels are strings
+            remote.PreviouslyActiveRadioChannels = receiver.Channels.ToArray(); // WG-PORT(Tests): this fork's radio channels are strings
             transmitter.Channels = new(aiTransmit);
             receiver.Channels = new(aiReceive);
             remote.AiHolder = ai;

@@ -91,7 +91,7 @@ public sealed class UsedShipContainedUnsavableTest
         return mech;
     }
 
-    private static EntityUid CreateGrid(IEntityManager entMan, Robust.UnitTesting.Pool.TestMapData map) // WG-PORT(Tests): content TestMapData in v268
+    private static EntityUid CreateGrid(IEntityManager entMan, Robust.UnitTesting.Pool.TestMapData map)
     {
         var maps = entMan.System<SharedMapSystem>();
         var grid = maps.CreateGridEntity(map.MapId);

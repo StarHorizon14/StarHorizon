@@ -19,7 +19,7 @@ namespace Content.IntegrationTests.Tests._WG.Shipyard;
 [TestFixture]
 public sealed class UsedShipDeadKeysTest
 {
-#if WG_PORT_TOGGLEABLECLOTHING // WG-PORT(ToggleableClothing): v268 toggleable clothing has a single ClothingUid.
+#if WG_PORT_TOGGLEABLECLOTHING // WG-PORT(ToggleableClothing): this fork's toggleable clothing has a single ClothingUid.
     [Test]
     public async Task OffHullKeysDontFailTheCopy()
     {
