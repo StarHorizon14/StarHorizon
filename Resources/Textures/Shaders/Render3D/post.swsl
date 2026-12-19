@@ -11,6 +11,7 @@ uniform sampler2D depthTex;  // the raymarched scene; alpha = planar view depth 
 uniform highp vec2 texel;    // 1 / size of TEXTURE
 uniform highp vec4 fx1;
 uniform highp vec4 fx2;
+uniform highp float grainTime; // StarHorizon: seconds, animates the film grain (fx2.z strength, fx2.w cell size)
 
 highp float invDepth(highp vec2 uv)
 {
@@ -105,6 +106,15 @@ void fragment()
     {
         highp float n = fract(52.9829189 * fract(dot(FRAGCOORD.xy, vec2(0.06711056, 0.00583715))));
         col += (n - 0.5) / 255.0;
+    }
+
+    // StarHorizon: film grain, as in Goobstation's nullspace; one value per window pixel, new every frame
+    if (fx2.z > 0.0)
+    {
+        highp vec2 cell = floor(FRAGCOORD.xy / fx2.w);
+        highp float g = fract(sin(dot(cell + fract(grainTime * 13.7) * 91.0, vec2(12.9898, 78.233))) * 43758.5453) - 0.5;
+        highp float lum = dot(col, vec3(0.2126, 0.7152, 0.0722));
+        col = max(col + g * fx2.z * (0.012 + 0.10 * sqrt(max(lum, 0.0))), vec3(0.0));
     }
 
     COLOR = vec4(col, 1.0);

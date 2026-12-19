@@ -1,7 +1,12 @@
 using System.Numerics;
+using Content.Client.IconSmoothing; // StarHorizon
 using Robust.Client.GameObjects;
+using Robust.Client.ResourceManagement; // StarHorizon
+using Robust.Shared.Serialization.TypeSerializers.Implementations; // StarHorizon
+using Robust.Shared.Utility; // StarHorizon
 using Robust.Client.Graphics;
 using Robust.Shared.Graphics;
+using Robust.Shared.Graphics.RSI; // StarHorizon
 using Robust.Shared.Prototypes;
 
 namespace Content.Client.Render3D;
@@ -90,6 +95,22 @@ public sealed class WallAtlas : IDisposable
                 if (!_protos.TryIndex<EntityPrototype>(protoId, out var proto))
                     continue;
 
+                var col = slot % SlotsPerRow;
+                var row = slot / SlotsPerRow;
+                var dest = UIBox2.FromDimensions(new Vector2(col * SlotPixels, row * SlotPixels), new Vector2(SlotPixels, SlotPixels));
+
+                // StarHorizon: a smoothed wall's icon is the lone piece with a border on every side, which made each
+                // wall block look separate; use its fully connected smoothing state instead.
+                if (TryGetConnected(proto, out var corners))
+                {
+                    foreach (var corner in corners)
+                    {
+                        handle.DrawTextureRect(corner, dest, Color.White);
+                    }
+
+                    continue;
+                }
+
                 Texture tex;
                 try
                 {
@@ -100,12 +121,39 @@ public sealed class WallAtlas : IDisposable
                     continue;
                 }
 
-                var col = slot % SlotsPerRow;
-                var row = slot / SlotsPerRow;
-                var dest = UIBox2.FromDimensions(new Vector2(col * SlotPixels, row * SlotPixels), new Vector2(SlotPixels, SlotPixels));
                 handle.DrawTextureRect(tex, dest, Color.White);
             }
         }, null);
+    }
+
+    // StarHorizon: the four corner frames of "<base>7" (every neighbour filled) of a corner-smoothed wall.
+    private bool TryGetConnected(EntityPrototype proto, out Texture[] corners)
+    {
+        corners = Array.Empty<Texture>();
+        var factory = IoCManager.Resolve<IComponentFactory>();
+        if (!proto.TryComp<IconSmoothComponent>(out var smooth, factory)
+            || smooth.Mode != IconSmoothingMode.Corners
+            || !proto.TryComp<IconComponent>(out var icon, factory))
+        {
+            return false;
+        }
+
+        var path = SpriteSpecifierSerializer.TextureRoot / icon.Icon.RsiPath;
+        if (!IoCManager.Resolve<IResourceCache>().TryGetResource<RSIResource>(path, out var rsi)
+            || !rsi.RSI.TryGetState(smooth.StateBase + "7", out var state)
+            || state.RsiDirections != RsiDirectionType.Dir4)
+        {
+            return false;
+        }
+
+        corners = new[]
+        {
+            state.GetFrame(RsiDirection.South, 0),
+            state.GetFrame(RsiDirection.North, 0),
+            state.GetFrame(RsiDirection.East, 0),
+            state.GetFrame(RsiDirection.West, 0),
+        };
+        return true;
     }
 
     public void Dispose()

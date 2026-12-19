@@ -24,6 +24,9 @@ uniform highp vec4 fxFlags;      // x = surface shading, y = detailed sky, z = h
 uniform highp vec4 aaParams;     // x = angular size of one pixel (tan units)
 uniform highp vec4 ambientFill;  // x = 1: give surfaces the 2D line of sight leaves unlit a faint ambient light
 uniform highp vec2 tileMapInv;   // 1 / tileMap size in texels
+// StarHorizon: the map's parallax drawn around the camera (Render3DViewportControl.Parallax.cs)
+uniform sampler2D skyTex;
+uniform highp vec4 skyParams;    // x,y = world centre of skyTex, z = 1 / its world size, w = depth of its plane (0 = off)
 
 // Per grid (up to 4): A = (m11, m12, m21, m22) of the world->local matrix, B = (m31, m32, window origin x, y),
 // C = (atlas offset x, y in texels, window size in cells, unused). C.z == 0 means the slot is unused.
@@ -253,6 +256,19 @@ highp vec3 spaceSky(highp vec3 dir)
         highp float n2 = fbm3(nd * 2.7 + vec3(11.0));
         col += vec3(0.060, 0.025, 0.100) * smoothstep(0.42, 0.85, n1);
         col += vec3(0.015, 0.045, 0.080) * smoothstep(0.50, 0.90, n2);
+    }
+
+    // StarHorizon: looking up or down into space shows the map's parallax, laid on a plane skyParams.w tiles away;
+    // towards the horizon it fades into the stars above.
+    if (skyParams.w > 0.0)
+    {
+        highp float sz = abs(nd.z);
+        highp vec2 sp = camPos.xy + nd.xy * (skyParams.w / max(sz, 0.02));
+        highp vec2 suv = (sp - skyParams.xy) * skyParams.z + 0.5;
+        highp vec2 edge = min(suv, 1.0 - suv);
+        highp float inside = smoothstep(0.0, 0.08, min(edge.x, edge.y));
+        highp vec3 sky = texture2D(skyTex, clamp(suv, 0.0, 1.0)).rgb;
+        col = mix(col, sky, inside);
     }
 
     return col;

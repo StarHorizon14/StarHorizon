@@ -179,6 +179,7 @@ public sealed partial class Render3DViewportControl : Control, IViewportControl
         if (_yawSystem != null)
             _yawSystem.DesiredYaw = null;
         DisposeTargets();
+        DeleteFlashlight(); // StarHorizon
         _ground?.Dispose();
         _ground = null;
         _tileWorld = null;
@@ -190,6 +191,7 @@ public sealed partial class Render3DViewportControl : Control, IViewportControl
 
     private void DisposeTargets()
     {
+        DisposeSky(); // StarHorizon
         _scene?.Dispose();
         _scene = null;
         _composite?.Dispose();
@@ -313,6 +315,7 @@ public sealed partial class Render3DViewportControl : Control, IViewportControl
         _sw.Restart();
         var radius = Math.Clamp(_cfg.GetCVar(CCVars.Render3DGroundRadius), 8, 26);
         ground.SetRadius(radius);
+        UpdateFlashlight(); // StarHorizon: flashlight beam, before the light pass of the ground capture
         ground.Render(eye.Position, eye);
         Lap(ref _msGround);
 
@@ -357,6 +360,7 @@ public sealed partial class Render3DViewportControl : Control, IViewportControl
         _raymarch ??= _protos.Index(RaymarchShader).InstanceUnique();
         _present ??= _protos.Index(PresentShader).InstanceUnique();
 
+        UpdateSky(screen, eye.Position.MapId); // StarHorizon: parallax sky
         SetRaymarchParams(ground, tileWorld, sceneSize, radius);
 
         if (DebugView == 31)
@@ -721,13 +725,16 @@ public sealed partial class Render3DViewportControl : Control, IViewportControl
             cam.Pitch = (float) MathHelper.DegreesToRadians(look.Pitch);
         }
 
+        var motion = Motion(eyePos.Position, cam); // StarHorizon: camera motion
+        cam.PitchOffset = motion.Pitch;
+        cam.Roll = motion.Roll;
         cam.UpdateBasis();
 
         if (_yawSystem != null)
             _yawSystem.DesiredYaw = player != null ? new Angle(cam.Yaw) : null;
 
         eyeHeight += HeadBob(eyePos.Position, cam.Mode == CameraMode.FirstPerson);
-        var head = new Vector3(eyePos.X, eyePos.Y, eyeHeight);
+        var head = new Vector3(eyePos.X, eyePos.Y, eyeHeight) + motion.Offset; // StarHorizon: camera motion
         cam.Head = head;
 
         if (cam.Mode == CameraMode.FirstPerson)
@@ -806,6 +813,7 @@ public sealed partial class Render3DViewportControl : Control, IViewportControl
             (float) (_timing.RealTime.TotalSeconds % 3600.0)));
         sh.SetParameter("ambientFill", new Vector4(_cfg.GetCVar(CCVars.Render3DFxAmbient) ? 1f : 0f, 0f, 0f, 0f));
         sh.SetParameter("tileMapInv", new Vector2(1f / (TileWorldSystem.WindowSize * 2), 1f / (TileWorldSystem.WindowSize * 2)));
+        SetSkyParams(sh); // StarHorizon: parallax sky
 
         var grids = tileWorld.ActiveGrids;
         SetGrid(sh, 0, grids);

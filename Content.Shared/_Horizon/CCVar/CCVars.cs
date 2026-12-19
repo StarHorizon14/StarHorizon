@@ -8,6 +8,21 @@ namespace Content.Shared._Horizon.CCVar
     public sealed class HorizonCCVars : CVars
     {
         /*
+         * SS12 3D view, effects ported from Goobstation's nullspace
+         */
+        /// <summary>A beam from the camera in the look direction while a flashlight the player holds or wears is on.</summary>
+        public static readonly CVarDef<bool> Render3DFxFlashlight =
+            CVarDef.Create("render3d.fx.flashlight", true, CVar.CLIENTONLY | CVar.ARCHIVE);
+
+        /// <summary>Steps, sway, lean into strafing and breathing of the camera.</summary>
+        public static readonly CVarDef<bool> Render3DFxMotion =
+            CVarDef.Create("render3d.fx.motion", true, CVar.CLIENTONLY | CVar.ARCHIVE);
+
+        /// <summary>Film grain over the 3D view.</summary>
+        public static readonly CVarDef<bool> Render3DFxGrain =
+            CVarDef.Create("render3d.fx.grain", true, CVar.CLIENTONLY | CVar.ARCHIVE);
+
+        /*
          * Barks (Звуки речи)
          */
         public static readonly CVarDef<bool> BarksEnabled =

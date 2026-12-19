@@ -1,3 +1,4 @@
+using Content.Shared._Horizon.CCVar; // StarHorizon
 using Content.Shared.CCVar;
 using Robust.Shared.Configuration;
 
@@ -41,6 +42,10 @@ public static class Render3DQuality
         new("fixtures", CCVars.Render3DFxFixtures, false, true, true, "render3d-fx-fixtures"),
         new("glass", CCVars.Render3DFxGlass, true, true, true, "render3d-fx-glass"),
         new("head_bob", CCVars.Render3DFxHeadBob, false, false, false, "render3d-fx-head-bob"),
+        // StarHorizon: from Goobstation's nullspace
+        new("flashlight", HorizonCCVars.Render3DFxFlashlight, true, true, true, "render3d-fx-flashlight"),
+        new("motion", HorizonCCVars.Render3DFxMotion, false, true, true, "render3d-fx-motion"),
+        new("grain", HorizonCCVars.Render3DFxGrain, false, true, true, "render3d-fx-grain"),
         new("item_lift", CCVars.Render3DFxItemLift, false, true, true, "render3d-fx-item-lift", true),
         new("item_lean", CCVars.Render3DFxItemLean, false, true, true, "render3d-fx-item-lean", true),
         new("item_surface", CCVars.Render3DFxItemSurface, true, true, true, "render3d-fx-item-surface", true),

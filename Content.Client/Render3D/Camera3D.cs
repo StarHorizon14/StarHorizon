@@ -19,6 +19,12 @@ public sealed class Camera3D
 
     public double Yaw;
     public float Pitch;
+
+    /// <summary>StarHorizon: added to <see cref="Pitch"/> by camera motion, without changing where the player looks.</summary>
+    public float PitchOffset;
+
+    /// <summary>StarHorizon: roll of the view (radians) from camera motion.</summary>
+    public float Roll;
     public CameraMode Mode = CameraMode.ThirdPerson;
 
     /// <summary>Position the camera looks out of, after the spring arm.</summary>
@@ -76,13 +82,23 @@ public sealed class Camera3D
     {
         var sy = (float) Math.Sin(Yaw);
         var cy = (float) Math.Cos(Yaw);
-        var sp = MathF.Sin(Pitch);
-        var cp = MathF.Cos(Pitch);
+        var pitch = Math.Clamp(Pitch + PitchOffset, -MaxPitch, MaxPitch); // StarHorizon
+        var sp = MathF.Sin(pitch);
+        var cp = MathF.Cos(pitch);
 
         // yaw 0 looks north (+Y); +yaw turns counter-clockwise (towards -X): forward_h = (-sin y, cos y)
         Forward = new Vector3(-sy * cp, cy * cp, sp);
         Right = new Vector3(cy, sy, 0f);
         Up = Vector3.Cross(Right, Forward);
+        if (Roll != 0f)
+        {
+            // StarHorizon: camera motion rolls the view around the look direction
+            var (sr, cr) = MathF.SinCos(Roll);
+            var right = Right;
+            var up = Up;
+            Right = right * cr + up * sr;
+            Up = up * cr - right * sr;
+        }
         TanHalfFov = MathF.Tan(FovY * 0.5f);
         Aspect = Size.Y > 0 ? Size.X / Size.Y : 1f;
     }

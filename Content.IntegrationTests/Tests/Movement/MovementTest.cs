@@ -24,6 +24,10 @@ public abstract class MovementTest : InteractionTest
     /// </summary>
     protected virtual bool AddWalls => true;
 
+    // StarHorizon: upstream keeps the two walls, SS12's CameraYawTest uses WallLeft
+    protected NetEntity? WallLeft;
+    protected NetEntity? WallRight;
+
     [SetUp]
     public override async Task Setup()
     {
@@ -38,8 +42,8 @@ public abstract class MovementTest : InteractionTest
 
         if (AddWalls)
         {
-            await SpawnEntity("WallSolid", pCoords.Offset(new Vector2(-Tiles, 0)));
-            await SpawnEntity("WallSolid", pCoords.Offset(new Vector2(Tiles, 0)));
+            WallLeft = SEntMan.GetNetEntity(await SpawnEntity("WallSolid", pCoords.Offset(new Vector2(-Tiles, 0))));
+            WallRight = SEntMan.GetNetEntity(await SpawnEntity("WallSolid", pCoords.Offset(new Vector2(Tiles, 0))));
         }
 
         await AddGravity();

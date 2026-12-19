@@ -35,9 +35,9 @@ public sealed class PostFx : IDisposable
     private ShaderInstance? _post;
     private Vector2i _blurFor;
 
-    public readonly record struct Settings(float Bloom, float Ao, float Edge, float Grade, bool Dither)
+    public readonly record struct Settings(float Bloom, float Ao, float Edge, float Grade, bool Dither, float Grain = 0f) // StarHorizon: Grain
     {
-        public bool AnyActive => Bloom > 0f || Ao > 0f || Edge > 0f || Grade > 0f;
+        public bool AnyActive => Bloom > 0f || Ao > 0f || Edge > 0f || Grade > 0f || Grain > 0f;
     }
 
     public PostFx(IClyde clyde, IPrototypeManager protos)
@@ -54,7 +54,8 @@ public sealed class PostFx : IDisposable
             cfg.GetCVar(CCVars.Render3DFxAo) ? 1f : 0f,
             cfg.GetCVar(CCVars.Render3DFxFxaa) ? 1f : 0f,
             grade ? 1f : 0f,
-            grade);
+            grade,
+            cfg.GetCVar(Content.Shared._Horizon.CCVar.HorizonCCVars.Render3DFxGrain) ? 1f : 0f); // StarHorizon
     }
 
     /// <summary>
@@ -77,7 +78,9 @@ public sealed class PostFx : IDisposable
             _post.SetParameter("bloomTex", _bloomA.Texture);
         _post.SetParameter("texel", texel);
         _post.SetParameter("fx1", new Vector4(s.Bloom, s.Ao, s.Edge, s.Grade));
-        _post.SetParameter("fx2", new Vector4(s.Dither ? 1f : 0f, MathF.Max(1.5f, sceneSize.Y / 540f), 0f, 0f));
+        // StarHorizon: z = grain strength, w = grain cell size (one window pixel when supersampled); grainTime animates it
+        _post.SetParameter("fx2", new Vector4(s.Dither ? 1f : 0f, MathF.Max(1.5f, sceneSize.Y / 540f), s.Grain, MathF.Max(1f, supersample)));
+        _post.SetParameter("grainTime", (float) (IoCManager.Resolve<Robust.Shared.Timing.IGameTiming>().RealTime.TotalSeconds % 3600.0));
 
         screen.UseShader(_post);
         screen.DrawTextureRect(composite, destination);

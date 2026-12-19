@@ -1,0 +1,16 @@
+# StarHorizon: the flashlight beam of the 3D view (Content.Client/Render3D/Render3DViewportControl.Flashlight.cs).
+# Spawned only on the client, turned with the camera; autoRot makes the cone follow the entity's rotation.
+- type: entity
+  id: Render3DFlashlightBeam
+  name: flashlight beam
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: PointLight
+    enabled: true
+    autoRot: true
+    lightMask: ConeSingle
+    castShadows: true
+    softness: 1
+    radius: 7
+    energy: 2
+    netsync: false
