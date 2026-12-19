@@ -205,7 +205,7 @@
   - type: Extractable
     grindableSolutionName: sapphireore
   - type: SolutionContainerManager
-    solutionsore:
+    solutions:
       sapphire:
         reagents:
         - ReagentId: Carbon

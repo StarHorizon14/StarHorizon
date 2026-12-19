@@ -14,7 +14,7 @@ public sealed partial class XenomorphEggComponent : Component
     public float BurstRange = 1f;
 
     [DataField]
-    public SoundSpecifier? CleaningSound = new SoundPathSpecifier("/Audio/Animals/Blob/blobattack.ogg");
+    public SoundSpecifier? CleaningSound = new SoundPathSpecifier("/Audio/Weapons/Xeno/alien_claw_flesh1.ogg");
 
     [DataField]
     public TimeSpan CheckInRangeDelay = TimeSpan.FromSeconds(1);

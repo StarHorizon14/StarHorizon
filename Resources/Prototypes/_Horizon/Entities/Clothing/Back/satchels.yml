@@ -19,7 +19,7 @@
     contents:
       - id: ClothingCloakEliteCmo
       - id: ClothingUniformJumpskirtCMO
-      - id: ECMOPDA
+      - id: CMOPDA
       - id: ClothingHeadHatBeretEliteCmo
 
 - type: entity

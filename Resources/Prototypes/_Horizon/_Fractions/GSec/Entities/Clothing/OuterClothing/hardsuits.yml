@@ -98,7 +98,6 @@
         Heat: 0.5
         Radiation: 0.5
         Caustic: 0.5
-        Bleed: 0.5
         Poison: 0.5
   - type: ClothingSpeedModifier
     walkModifier: 0.9
@@ -141,7 +140,6 @@
         Heat: 0.4
         Radiation: 0.25
         Caustic: 0.4
-        Bleed: 0.6
   - type: ClothingSpeedModifier
     walkModifier: 0.9
     sprintModifier: 0.9

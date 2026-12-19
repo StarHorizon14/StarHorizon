@@ -1,0 +1,31 @@
+# Ванильные снаряды отключены через IgnoredPrototypes (становятся abstract).
+# Здесь рабочие наследники для тех, что всё ещё используются.
+
+- type: entity
+  parent: BasiliskRay
+  id: HorizonBasiliskRay
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: BulletHivebot
+  id: HorizonBulletHivebot
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: MeteorMedium
+  id: HorizonMeteorMedium
+  categories: [ HideSpawnMenu ]
+  components:
+  # Без спавна камней: MeteorSpawnAsteroidWallTable лежит в отключённой папке GameRules.
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 500
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+      - !type:ExplodeBehavior

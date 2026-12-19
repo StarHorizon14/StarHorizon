@@ -1,4 +1,64 @@
 - type: guideEntry
+  id: ShipyardCivilian
+  name: guide-entry-shipyard-civilian
+  text: "/ServerInfo/_NF/Guidebook/ShipyardCivilian.xml"
+  children:
+  - ShipyardAdder
+  - ShipyardAmbition
+  - ShipyardBackpacker
+  - ShipyardBalena
+  - ShipyardBarge
+  - ShipyardBaroness
+  - ShipyardBocadillo
+  - ShipyardBodkin
+  - ShipyardBookworm
+  - ShipyardBulker
+  - ShipyardCamper
+  - ShipyardCeres
+  - ShipyardChisel
+  - ShipyardCoffeehouse
+  - ShipyardComet
+  - ShipyardCopperhead
+  - ShipyardCourier
+  - ShipyardCrescent
+  - ShipyardCrossroads
+  - ShipyardDendron
+  - ShipyardDragoon
+  - ShipyardFirefighter
+  - ShipyardGarden
+  - ShipyardGasbender
+  - ShipyardGaslight
+  - ShipyardHammer
+  - ShipyardHauler
+  - ShipyardHonker
+  - ShipyardInvestigator
+  - ShipyardIzakaya
+  - ShipyardJackrabbit
+  - ShipyardKestrel
+  - ShipyardKilderkin
+  - ShipyardLanternMk2
+  - ShipyardLiquidator
+  - ShipyardLoader
+  - ShipyardLyrae
+  - ShipyardMcCargo
+  - ShipyardMcDelivery
+  - ShipyardNightlight
+  - ShipyardNook
+  - ShipyardPhoenix
+  - ShipyardPlacebo
+  - ShipyardProspector
+  - ShipyardPulsar
+  - ShipyardRetort
+  - ShipyardSkipper
+  - ShipyardSpectre
+  - ShipyardStellaris
+  - ShipyardStringer
+  - ShipyardStronghold
+  - ShipyardSurveyor
+  - ShipyardVagabond
+  - ShipyardVoltage
+
+- type: guideEntry
   id: ShipyardAdder
   name: guide-entry-shipyard-adder
   text: "/ServerInfo/_NF/Guidebook/Shipyard/Adder.xml"
@@ -247,3 +307,43 @@
   id: ShipyardVagabond
   name: guide-entry-shipyard-vagabond
   text: "/ServerInfo/_NF/Guidebook/Shipyard/Vagabond.xml"
+
+- type: guideEntry
+  id: ShipyardBackpacker
+  name: guide-entry-shipyard-backpacker
+  text: "/ServerInfo/_NF/Guidebook/Shipyard/Backpacker.xml"
+
+- type: guideEntry
+  id: ShipyardBalena
+  name: guide-entry-shipyard-balena
+  text: "/ServerInfo/_NF/Guidebook/Shipyard/Balena.xml"
+
+- type: guideEntry
+  id: ShipyardCoffeehouse
+  name: guide-entry-shipyard-coffeehouse
+  text: "/ServerInfo/_NF/Guidebook/Shipyard/Coffeehouse.xml"
+
+- type: guideEntry
+  id: ShipyardDendron
+  name: guide-entry-shipyard-dendron
+  text: "/ServerInfo/_NF/Guidebook/Shipyard/Dendron.xml"
+
+- type: guideEntry
+  id: ShipyardJackrabbit
+  name: guide-entry-shipyard-jackrabbit
+  text: "/ServerInfo/_NF/Guidebook/Shipyard/Jackrabbit.xml"
+
+- type: guideEntry
+  id: ShipyardSpectre
+  name: guide-entry-shipyard-spectre
+  text: "/ServerInfo/_NF/Guidebook/Shipyard/Spectre.xml"
+
+- type: guideEntry
+  id: ShipyardSwordfish
+  name: guide-entry-shipyard-swordfish
+  text: "/ServerInfo/_NF/Guidebook/Shipyard/Swordfish.xml"
+
+- type: guideEntry
+  id: ShipyardVoltage
+  name: guide-entry-shipyard-voltage
+  text: "/ServerInfo/_NF/Guidebook/Shipyard/Voltage.xml"

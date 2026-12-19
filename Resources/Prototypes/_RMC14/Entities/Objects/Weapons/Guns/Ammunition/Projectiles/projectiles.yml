@@ -50,8 +50,14 @@
     range: 5
   - type: SpawnOnTrigger
     proto: GrenadeFlashEffect
-  - type: ActiveTimerTrigger
-    timeRemaining: 0.3
+  - type: TriggerOnSpawn
+    keyOut: timer
+  - type: TimerTrigger
+    keysIn:
+    - timer
+    delay: 0.3
+    popup: null
+    keyOut: trigger
   - type: DeleteOnTrigger
 
 - type: entity

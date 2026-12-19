@@ -4,7 +4,7 @@
   parent: BaseGrenade
   components:
   - type: CartridgeAmmo
-    proto: BulletGrenadeNonletal
+    proto: NFBulletGrenadeBaton
   - type: Sprite
     sprite: Objects/Weapons/Guns/Ammunition/Explosives/explosives.rsi
     layers:

@@ -31,7 +31,6 @@
       Critical: XenomorphCrit
       Dead: XenomorphDead
   - type: DamageStateVisuals
-    rotate: true
     states:
       Alive:
         Base: facehugger
@@ -39,7 +38,6 @@
         Base: facehugger_dead
   - type: MeleeWeapon
     hidden: true
-    canHeavyAttack: false
     angle: 0
     damage:
       types:

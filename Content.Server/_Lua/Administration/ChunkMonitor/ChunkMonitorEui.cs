@@ -24,7 +24,6 @@ public sealed class ChunkMonitorEui : BaseEui
 {
     [Dependency] private readonly IAdminManager _admins = default!;
     [Dependency] private readonly IEntityManager _entMan = default!;
-    [Dependency] private readonly IMapManager _mapManager = default!;
     private readonly TransformSystem _xform;
     private readonly EntityQuery<WorldControllerComponent> _controllerQuery;
     private readonly EntityQuery<LoadedChunkComponent> _loadedQuery;
@@ -247,7 +246,7 @@ public sealed class ChunkMonitorEui : BaseEui
         var worldMax = worldMin + new Vector2(WorldGen.ChunkSize, WorldGen.ChunkSize);
         var box = new Box2(worldMin, worldMax);
         var grids = new List<Entity<MapGridComponent>>();
-        _mapManager.FindGridsIntersecting(mapId, box, ref grids);
+        _entMan.System<SharedMapSystem>().FindGridsIntersecting(mapId, box, ref grids);
         foreach (var grid in grids)
         {
             if (grid.Owner == mapUid)

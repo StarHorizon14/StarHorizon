@@ -21,7 +21,6 @@
   - type: FunctionalOrgan
     speed: 0.35
     armor:
-      modifiers:
       coefficients:
         Blunt: 1.40
         Piercing: 1.20
@@ -38,7 +37,6 @@
   - type: FunctionalOrgan
     speed: -0.25
     armor:
-      modifiers:
       coefficients:
         Blunt: 0.70
         Piercing: 0.80

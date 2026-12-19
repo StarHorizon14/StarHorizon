@@ -35,7 +35,7 @@
           data: 4
 
       - tag: DurandCentralControlModule
-        name: durand central control module
+        name: construction-graph-durand-name-2
         icon:
           sprite: "Objects/Misc/module.rsi"
           state: "mainboard"
@@ -52,7 +52,7 @@
           data: 6
 
       - tag: DurandPeripheralsControlModule
-        name: durand peripherals control module
+        name: construction-graph-durand-name-3
         icon:
           sprite: "Objects/Misc/module.rsi"
           state: id_mod
@@ -72,7 +72,7 @@
 #currently mechs don't support upgrading. add them back in once that's squared away.
 
       - component: PowerCell
-        name: power cell
+        name: construction-graph-durand-name-4
         store: battery-container
         icon:
           sprite: Objects/Power/power_cells.rsi
@@ -90,7 +90,7 @@
           data: 13
 
       - tag: CapacitorStockPart
-        name: capacitor stock part
+        name: construction-graph-durand-name-5
         icon:
           sprite: "Objects/Misc/stock_parts.rsi"
           state: capacitor
@@ -100,7 +100,7 @@
           data: 14
 
       - tag: CapacitorStockPart
-        name: capacitor stock part
+        name: construction-graph-durand-name-6
         icon:
           sprite: "Objects/Misc/stock_parts.rsi"
           state: capacitor
@@ -110,7 +110,7 @@
           data: 15
 
       - tag: CapacitorStockPart
-        name: capacitor stock part
+        name: construction-graph-gygax-name-5
         icon:
           sprite: "Objects/Misc/stock_parts.rsi"
           state: capacitor
@@ -148,7 +148,7 @@
           data: 21
 
       - tag: DurandArmor
-        name: durand armor plates
+        name: construction-graph-durand-name
         icon:
           sprite: "_Horizon/Objects/Specific/Mech/durand_construction.rsi"
           state: durand_armor

@@ -58,7 +58,6 @@
   text: "/ServerInfo/_NF/Guidebook/Shipyard.xml"
   priority: 7
   children:
-  - ShipyardCivilian
   - ShipyardStaff
   - ShipyardMedical
   - ShipyardExpedition

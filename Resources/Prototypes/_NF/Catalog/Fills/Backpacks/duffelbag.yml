@@ -142,7 +142,7 @@
   components:
   - type: StorageFill
     contents:
-    - id: NFWeaponRifleSniperAspect
+    - id: WeaponRifleSR127
     - id: Binoculars
     - id: NFAmmunitionBoxRifle60Rubber
       amount: 2

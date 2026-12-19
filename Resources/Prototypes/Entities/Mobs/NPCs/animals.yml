@@ -344,7 +344,6 @@
   parent: FoodEggLaid # Frontier: FoodEgg<FoodEggLaid
   suffix: Fertilized, Chicken
   components:
-  - type: Timer
   - type: TimedSpawner
     prototypes:
     - MobChicken
@@ -791,7 +790,6 @@
   parent: FoodEggLaid # Frontier: FoodEgg<FoodEggLaid
   suffix: Fertilized, Duck
   components:
-    - type: Timer
     - type: TimedSpawner
       prototypes:
       - MobDuckMallard
@@ -2396,7 +2394,7 @@
   - type: Puller
     needsHands: false
   - type: Body
-    prototype: Aghost
+    prototype: Primate
   - type: DoAfter
 # Horizon end
 
@@ -3339,6 +3337,13 @@
       path: /Audio/Animals/cat_meow.ogg
   - type: Respirator #It just works?
     minSaturation: 5.0
+  # Frontier: Pet Stamps
+  - type: Stamp
+    stampedName: stamp-component-stamped-name-space-cat
+    stampedColor: "#1c1c1c"
+    stampState: "paper_stamp-cat"
+    stampLargeIcon: "/Textures/_NF/Interface/Stamps/astrocat_stamp.png"
+  # End Frontier
 
 - type: entity
   name: caracal cat
@@ -3394,6 +3399,13 @@
     thresholds:
       0: Alive
       25: Dead
+  # Frontier: Pet Stamps
+  - type: Stamp
+    stampedName: stamp-component-stamped-name-cat
+    stampedColor: "#1c1c1c"
+    stampState: "paper_stamp-cat"
+    stampLargeIcon: "/Textures/_NF/Interface/Stamps/kitten_stamp.png"
+  # End Frontier
 
 - type: entity
   name: sloth
@@ -3668,6 +3680,19 @@
       behaviors:
       - !type:GibBehavior
         recursive: false
+  # Frontier: Pet Stamps
+  - type: Stamp
+    stampedName: stamp-component-stamped-name-hamster
+    stampedColor: "#1c1c1c"
+    stampState: "paper_stamp-hamster"
+    stampLargeIcon: "/Textures/_Impstation/Interface/Paper/Stamps/large_stamp-hamster.png"
+    sound:
+      path: /Audio/Animals/mouse_squeak.ogg
+  - type: UseDelay
+    delays:
+      stamp:
+        length: 1.0
+  # End Frontier
 
 - type: entity
   name: pig

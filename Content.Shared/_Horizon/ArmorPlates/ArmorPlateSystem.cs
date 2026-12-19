@@ -383,14 +383,14 @@ public sealed partial class ArmorPlateSystem : EntitySystem
             args.PushMarkup(Loc.GetString("armor-plate-examine-durability",
                 ("color", DurabilityFormat.Color(fraction)),
                 ("bar", DurabilityFormat.Bar(fraction)),
-                ("current", MathF.Ceiling(durability)),
-                ("max", ent.Comp.MaxDurability)));
+                ("current", (int) MathF.Ceiling(durability)),
+                ("max", (int) MathF.Round(ent.Comp.MaxDurability))));
 
             var efficiency = GetEfficiency(ent.Comp);
             if (efficiency < 1f)
             {
                 args.PushMarkup(Loc.GetString("armor-plate-examine-worn",
-                    ("value", MathF.Round((1f - efficiency) * 100, 1))));
+                    ("value", RoundForDisplay((1f - efficiency) * 100))));
             }
         }
     }
@@ -424,31 +424,25 @@ public sealed partial class ArmorPlateSystem : EntitySystem
         if (ent.Comp.Broken)
             return null;
 
+        // Тот же формат, что у ArmorComponent (SharedArmorSystem), но резисты уже с учётом износа и редкости.
         var msg = new FormattedMessage();
-        msg.AddMarkupOrThrow(Loc.GetString("armor-plate-examine-resists"));
+        msg.AddMarkupOrThrow(Loc.GetString("armor-examine"));
 
-        // Показываем резисты уже с учётом износа, а рядом — итоговое изменение,
-        // как у характеристик оружия: зелёным если лучше базы, красным если хуже.
         var modifiers = GetEffectiveModifiers(ent);
         foreach (var (type, coefficient) in modifiers.Coefficients)
         {
-            var value = MathF.Round((1f - coefficient) * 100, 1);
-            var baseValue = MathF.Round((1f - ent.Comp.Modifiers.Coefficients[type]) * 100, 1);
-
             msg.PushNewline();
             msg.AddMarkupOrThrow(Loc.GetString("armor-coefficient-value",
                 ("type", Loc.GetString("armor-damage-type-" + type.ToLower())),
-                ("value", value)) + FormatChange(value - baseValue, "armor-plate-examine-change-percent"));
+                ("value", RoundForDisplay((1f - coefficient) * 100))));
         }
 
         foreach (var (type, flat) in modifiers.FlatReduction)
         {
-            var baseFlat = ent.Comp.Modifiers.FlatReduction[type];
-
             msg.PushNewline();
             msg.AddMarkupOrThrow(Loc.GetString("armor-reduction-value",
                 ("type", Loc.GetString("armor-damage-type-" + type.ToLower())),
-                ("value", MathF.Round(flat, 1))) + FormatChange(MathF.Round(flat - baseFlat, 1), "armor-plate-examine-change-flat"));
+                ("value", RoundForDisplay(flat))));
         }
 
         return msg;
@@ -493,17 +487,11 @@ public sealed partial class ArmorPlateSystem : EntitySystem
     }
 
     /// <summary>
-    /// Текст изменения резиста относительно базы пластины: « (+5%)» зелёным или « (−5%)» красным.
-    /// Пустая строка, если изменения нет.
+    /// Округляет до десятых уже в double: иначе float при передаче в локализацию
+    /// превращается в хвост вида 57.29999923706055.
     /// </summary>
-    private string FormatChange(float change, string locId)
+    public static double RoundForDisplay(float value)
     {
-        if (MathF.Abs(change) < 0.05f)
-            return string.Empty;
-
-        return " " + Loc.GetString(locId,
-            ("color", change > 0 ? "lime" : "red"),
-            ("plus", change > 0 ? "+" : ""),
-            ("value", change));
+        return Math.Round((double) value, 1);
     }
 }

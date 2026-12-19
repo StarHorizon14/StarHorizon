@@ -76,3 +76,16 @@
   - type: ConditionalSpawner
     prototypes:
       - MobKoboldYipyip
+
+- type: entity
+  name: Caddy Spawner
+  id: SpawnMobCatCaddy
+  parent: MarkerBase
+  components:
+  - type: Sprite
+    layers:
+      - state: green
+      - state: ai
+  - type: ConditionalSpawner
+    prototypes:
+      - MobCatCaddy

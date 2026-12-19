@@ -1,101 +1,83 @@
 ﻿- type: construction
-  name: Металлическая баррикада
+  name: construction-barricade-metal-name
   id: BarricadeMetal
   graph: BarricadeMetalGraph
   startNode: start
   targetNode: nodeMetal
   category: construction-category-cm-structures
-  description: Металлическая баррикада, которая не пускает нежелательных. Может быть модернизирована стальными, пластилиновыми или стальными прутьями для придания различных характеристик. Ремонт с помощью сварщика.
+  description: construction-barricade-metal-description
   objectType: Structure
   placementMode: SnapgridCenter
   canBuildInImpassable: false
-  icon:
-    sprite: _RMC14/Structures/Walls/Barricades/barricade.rsi
-    state: metal
   conditions:
     - !type:TileNotBlocked
 
 - type: construction
-  name: Баррикада из мешков с песком
+  name: construction-barricade-sandbag-name
   id: BarricadeSandbag
   graph: BarricadeSandbagGraph
   startNode: start
   targetNode: nodeSandbag
   category: construction-category-cm-structures
-  description: Импровизированная баррикада, сделанная из песка с земли. Трудно разбить, но легко пробить.
+  description: construction-barricade-sandbag-description
   objectType: Structure
   placementMode: SnapgridCenter
   canBuildInImpassable: false
-  icon:
-    sprite: _RMC14/Structures/Walls/Barricades/barricade.rsi
-    state: sandbag
   conditions:
     - !type:TileNotBlocked
 
 - type: construction
-  name: Турникет
+  name: construction-barricade-turnstile-name
   id: BarricadeTurnstile
   graph: BarricadeTurnstileGraph
   startNode: start
   targetNode: nodeTurnstile
   category: construction-category-cm-structures
-  description: Ограждение, чтобы морские пехотинцы не выходили за пределы строя.
+  description: construction-barricade-turnstile-description
   objectType: Structure
   placementMode: SnapgridCenter
   canBuildInImpassable: false
-  icon:
-    sprite: _RMC14/Structures/Walls/Barricades/barricade.rsi
-    state: turnstile
   conditions:
     - !type:TileNotBlocked
 
 - type: construction
-  name: Турникет медицинский
+  name: construction-barricade-turnstile-med-name
   id: BarricadeTurnstileMed
   graph: BarricadeTurnstileMedGraph
   startNode: start
   targetNode: nodeTurnstileMed
   category: construction-category-cm-structures
-  description: Ограждение, предотвращающее выход пехотинцев за пределы строя. Это ограждение разработано специально для медицинских работников.
+  description: construction-barricade-turnstile-med-description
   objectType: Structure
   placementMode: SnapgridCenter
   canBuildInImpassable: false
-  icon:
-    sprite: _RMC14/Structures/Walls/Barricades/barricade.rsi
-    state: turnstile_med
   conditions:
     - !type:TileNotBlocked
 
 - type: construction
-  name: Складная металлическая баррикада
+  name: construction-barricade-metal-door-name
   id: BarricadeMetalDoor
   graph: BarricadeMetalDoorGraph
   startNode: start
   targetNode: nodeBarricadeMetalDoor
   category: construction-category-cm-structures
-  description: Складная металлическая баррикада слабее, чем не складывающаяся аналогия. Может открываться и закрываться в любой момент. Ремонт с помощью сварщика.
+  description: construction-barricade-metal-door-description
   objectType: Structure
   placementMode: SnapgridCenter
   canBuildInImpassable: false
-  icon:
-    sprite: _RMC14/Structures/Walls/Barricades/barricade.rsi
-    state: folding_metal
   conditions:
     - !type:TileNotBlocked
 
 - type: construction
-  name: Складная пластиковая баррикада
+  name: construction-barricade-plasteel-door-name
   id: BarricadePlasteelDoor
   graph: BarricadePlasteelDoorGraph
   startNode: start
   targetNode: nodeBarricadePlasteelDoor
   category: construction-category-cm-structures
-  description: Прочная складная баррикада из пластилина, более прочная, чем ее металлический аналог. Может закрываться и открываться в любой момент. Ремонт с помощью сварщика.
+  description: construction-barricade-plasteel-door-description
   objectType: Structure
   placementMode: SnapgridCenter
   canBuildInImpassable: false
-  icon:
-    sprite: _RMC14/Structures/Walls/Barricades/barricade.rsi
-    state: plasteel
   conditions:
     - !type:TileNotBlocked

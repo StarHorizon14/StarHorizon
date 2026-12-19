@@ -1,8 +1,8 @@
 - type: reagent
   id: CoffeearabicaPowder
-  name: молотый кофе (арабика)
+  name: reagent-coffeearabica-powder-name
   parent: BaseJuice
-  desc: Предельно ароматный!
+  desc: reagent-coffeearabica-powder-desc
   physicalDesc: reagent-physical-desc-thick-and-grainy
   flavor: bitter
   color: "#7a4d38"
@@ -26,9 +26,9 @@
 
 - type: reagent
   id: CoffeelibericaPowder
-  name: молотый кофе (либерика)
+  name: reagent-coffeeliberica-powder-name
   parent: BaseJuice
-  desc: Предельно ароматный!
+  desc: reagent-coffeeliberica-powder-desc
   physicalDesc: reagent-physical-desc-thick-and-grainy
   flavor: bitter
   color: "#7a4d38"
@@ -52,9 +52,9 @@
 
 - type: reagent
   id: CoffeerobustaPowder
-  name: молотый кофе (робуста)
+  name: reagent-coffeerobusta-powder-name
   parent: BaseJuice
-  desc: Предельно ароматный!
+  desc: reagent-coffeeliberica-powder-desc
   physicalDesc: reagent-physical-desc-thick-and-grainy
   flavor: bitter
   color: "#7a4d38"
@@ -81,9 +81,9 @@
 
 - type: reagent
   id: HotCoffeearabica
-  name: кофе арабика
+  name: reagent-hot-coffeearabica-name
   parent: BaseJuice
-  desc: Предельно ароматный!
+  desc: reagent-coffeeliberica-powder-desc
   physicalDesc: reagent-physical-desc-thick-and-grainy
   flavor: bitter
   color: "#7a4d38"
@@ -115,14 +115,14 @@
       - !type:AdjustTemperature
         conditions:
         - !type:Temperature
-        max: 310
+          max: 310
         amount: 2500
 
 - type: reagent
   id: HotCoffeeliberica
-  name: кофе либерика
+  name: reagent-hot-coffeeliberica-name
   parent: BaseJuice
-  desc: Предельно ароматный!
+  desc: reagent-coffeeliberica-powder-desc
   physicalDesc: reagent-physical-desc-thick-and-grainy
   flavor: bitter
   color: "#7a4d38"
@@ -154,14 +154,14 @@
       - !type:AdjustTemperature
         conditions:
         - !type:Temperature
-        max: 310
+          max: 310
         amount: 2500
 
 - type: reagent
   id: HotCoffeerobusta
-  name: кофе робуста
+  name: reagent-hot-coffeerobusta-name
   parent: BaseJuice
-  desc: Предельно ароматный!
+  desc: reagent-coffeeliberica-powder-desc
   physicalDesc: reagent-physical-desc-thick-and-grainy
   flavor: bitter
   color: "#7a4d38"
@@ -196,19 +196,17 @@
       - !type:AdjustTemperature
         conditions:
         - !type:Temperature
-        max: 310
+          max: 310
         amount: 2500
 
 - type: reagent
   id: VaporisedMilk
-  name: сгущёнка
+  name: reagent-vaporised-milk-name
   parent: BaseAlcohol
-  desc: Самое настоящее засахареное молоко, которое раньше с удовольствием ели. Почему раньше? И сейчас едят.
-  suffix: Horizon
-  physicalDesc: густое
+  desc: reagent-vaporised-milk-desc
+  physicalDesc: reagent-vaporised-milk-physical-desc
   flavor: sweet
   color: "#f7de99"
-  spritePath: _Horizon/Objects/Consumable/Drinks/beerdark.rsi
   metabolisms:
     Drink:
       effects:
@@ -217,10 +215,10 @@
 
 - type: reagent
   id: AzJuice
-  name: Аз Сок
+  name: reagent-az-juice-name
   parent: BaseSoda
-  desc: Лазурная вода с мягким вкусом маракуи и мёда.
-  physicalDesc: яркое
+  desc: reagent-az-juice-desc
+  physicalDesc: reagent-az-juice-physical-desc
   flavor: azjuice
   color: "#00d9ff"
   metabolisms:

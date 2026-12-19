@@ -1,10 +1,11 @@
 <Document>
     # МЕДИЦИНСКИЙ ШАТТЛ КЛАССА EAGLE
     <Box>
-      <GuideEntityEmbed Entity="ComputerCrewMonitoring"/>
-      <GuideEntityEmbed Entity="RollerBed"/>
-      <GuideEntityEmbed Entity="StasisBed"/>
-	  <GuideEntityEmbed Entity="ChemMaster"/>
+      <GuideEntityEmbed Entity="ComputerCrewMonitoring" Caption="Crew Monitor"/>
+      <GuideEntityEmbed Entity="GasThermoMachineFreezer" Caption="Cryo Pods"/>
+      <GuideEntityEmbed Entity="EngineeringTechFab" Caption="EngineeringFab"/>
+      <GuideEntityEmbed Entity="MedicalTechFab" Caption="MedicalFab"/>
+      <GuideEntityEmbed Entity="ChemMaster" Caption="ChemMaster"/>
     </Box>
     <Box>
       <GuideEntityEmbed Entity="ShuttleMapEagle" Caption=""/>

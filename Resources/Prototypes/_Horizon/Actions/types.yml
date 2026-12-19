@@ -14,4 +14,3 @@
       state: blue_adult_slime
   - type: InstantAction
     event: !type:MorphIntoGeras
-      protoId: SlimeMorphGeras

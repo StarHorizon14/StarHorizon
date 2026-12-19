@@ -1478,3 +1478,11 @@
   parent: NFBaseBootRecipe
   id: NFBaseClothingNeckSheathThighNfsd
   result: NFBaseClothingNeckSheathThighNfsd
+
+- type: latheRecipe
+  parent: NFBaseWearableDeviceRecipe
+  id: NFClothingEyesGlassesMesonMedical
+  result: NFClothingEyesGlassesMesonMedical
+  categories:
+  - ClothesNF
+  - Tools

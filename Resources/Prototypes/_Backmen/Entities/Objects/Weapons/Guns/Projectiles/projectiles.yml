@@ -11,9 +11,6 @@
         Piercing: 30
     soundHit:
       path: /Audio/Weapons/Guns/Hits/bullet_hit.ogg
-  - type: Tag
-    tags:
-      - BulletMagnum345
 
 - type: entity
   id: PelletShotgunSoulbreaker
@@ -42,9 +39,6 @@
       solution: ammo
     - type: InjectableSolution
       solution: ammo
-    - type: GuideHelp
-      guides:
-        - Psionics
 
 - type: entity
   categories: [ HideSpawnMenu ]

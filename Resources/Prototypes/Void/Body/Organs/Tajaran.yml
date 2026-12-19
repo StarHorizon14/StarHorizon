@@ -1,7 +1,6 @@
 ﻿- type: entity
   id: OrganTajaranStomach
   parent: [OrganAnimalStomach, BaseOrganStomach]
-  noSpawn: true
+  categories: [ HideSpawnMenu ]
   components:
     - type: Stomach
-      maxVolume: 50

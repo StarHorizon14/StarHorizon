@@ -6,7 +6,6 @@
   suffix: StarHorizon, AnCo, Structure
   components:
   - type: ResistLocker
-    noRot: true
   - type: Sprite
     noRot: true
     sprite: _Horizon/_Fractions/AnCo/Structures/Storage/Closets/closet.rsi

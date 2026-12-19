@@ -430,7 +430,6 @@
   - type: NpcFactionMember
     factions:
     - Cat # Needs to be neutral to dinosaurs.
-  - type: CavemanAccent
   - type: NFSalvageMobRestrictions
     despawnIfOffLinkedGrid: false
     addComponentsOnDeath: []
@@ -577,6 +576,11 @@
   - type: ActionGun
     action: ActionEldritchPush
     gunProto: EldritchPushGun
+  - type: Stamp
+    stampedName: stamp-component-stamped-name-cat
+    stampedColor: "#1c1c1c"
+    stampState: "paper_stamp-cat"
+    stampLargeIcon: "/Textures/_NF/Interface/Stamps/cultcat_stamp.png"
 
 - type: entity
   id: EldritchPushGun

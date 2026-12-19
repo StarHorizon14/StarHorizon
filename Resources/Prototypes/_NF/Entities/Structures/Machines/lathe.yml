@@ -306,7 +306,7 @@
     - NFMercenaryMagazineStatic
     - NFMercenaryStorageStatic
     - NfsdToolsStatic
-    - NfsdTargetsStatic
+    - NFTargetsStatic
     - NfsdBoardsStatic
     - NfsdReportingStatic
     dynamicPacks:

@@ -10,7 +10,7 @@
   price: 9000 # 8321 x 1.05 = 8876
   category: Micro
   group: Scrap
-  shuttlePath: /Maps/_NF/Shuttles/Scrap/rusty.yml
+  shuttlePath: /Maps/_Horizon/Lostvoid/Shipyard/Shuttles/Scrap/rusty.yml
   guidebookPage: ShipyardRusty
   class:
   - Scrapyard
@@ -21,7 +21,7 @@
 - type: gameMap
   id: Rusty
   mapName: 'SSF Rusty'
-  mapPath: /Maps/_NF/Shuttles/Scrap/rusty.yml
+  mapPath: /Maps/_Horizon/Lostvoid/Shipyard/Shuttles/Scrap/rusty.yml
   minPlayers: 0
   stations:
     Rusty:

@@ -65,10 +65,21 @@ public sealed class SeamlessPortalSystem : SharedSeamlessPortalSystem
         return true;
     }
 
-    protected override void LogTeleport(EntityUid portal, EntityUid subject, MapCoordinates source, MapCoordinates target)
+    protected override void GetSubjects(MapId map, Box2 bounds, HashSet<EntityUid> subjects)
+    {
+        // Sensors too: ghosts and projectiles have only non-hard fixtures.
+        _lookup.GetEntitiesIntersecting(map, bounds, subjects, LookupFlags.Dynamic | LookupFlags.Sundries | LookupFlags.Sensors);
+    }
+
+    protected override void OnTeleported(EntityUid from, EntityUid to, EntityUid subject, MapCoordinates source, MapCoordinates target)
     {
         if (HasComp<MindContainerComponent>(subject) && !HasComp<GhostComponent>(subject))
-            _adminLogger.Add(LogType.Teleport, LogImpact.Low, $"{ToPrettyString(subject):player} went through seamless portal {ToPrettyString(portal)} from {source} to {target}");
+            _adminLogger.Add(LogType.Teleport, LogImpact.Low, $"{ToPrettyString(subject):player} went through seamless portal {ToPrettyString(from)} from {source} to {target}");
+
+        // The area left behind has to stay visible through the portal right away, not only on the next update,
+        // or it would vanish from the view back for a moment.
+        if (TryComp<ActorComponent>(subject, out var actor))
+            UpdateSession(actor.PlayerSession);
     }
 
     #region Building
