@@ -26,12 +26,15 @@ public sealed partial class TileWorldSystem : EntitySystem
     [Dependency] private SpriteSystem _sprite = default!;
     [Dependency] private IGameTiming _timing = default!;
 
-    public const int MaxGrids = 4;
+    public const int MaxGrids = 8; // StarHorizon: 4 was too few next to a station with docked ships and debris
 
     /// <summary>Cells per window side. Must be at least 2 * ground radius + margin.</summary>
     public const int WindowSize = 64;
 
-    private const int AtlasSide = 2 * WindowSize;
+    // StarHorizon: the windows of the grids lie in a 4 x 2 atlas (it was 2 x 2 for 4 grids)
+    public const int AtlasColumns = 4;
+    private const int AtlasWidth = AtlasColumns * WindowSize;
+    private const int AtlasHeight = MaxGrids / AtlasColumns * WindowSize;
 
     /// <summary>The camera may drift this many cells from the window centre before the window is rebuilt.</summary>
     private const int RebuildDistance = 6;
@@ -53,7 +56,7 @@ public sealed partial class TileWorldSystem : EntitySystem
             if (_tileMapTexture == null)
             {
                 _tileMapTexture = _clyde.CreateBlankTexture<Rgba32>(
-                    new Vector2i(AtlasSide, AtlasSide),
+                    new Vector2i(AtlasWidth, AtlasHeight),
                     "render3d-tilemap",
                     new TextureLoadParameters
                     {
@@ -62,8 +65,8 @@ public sealed partial class TileWorldSystem : EntitySystem
                         SampleParameters = new TextureSampleParameters { Filter = false },
                     });
                 // Unused window slots must read as "empty": upload zeros once.
-                var zeros = new Rgba32[AtlasSide * AtlasSide];
-                _tileMapTexture.SetSubImage(Vector2i.Zero, new Vector2i(AtlasSide, AtlasSide), (ReadOnlySpan<Rgba32>) zeros);
+                var zeros = new Rgba32[AtlasWidth * AtlasHeight];
+                _tileMapTexture.SetSubImage(Vector2i.Zero, new Vector2i(AtlasWidth, AtlasHeight), (ReadOnlySpan<Rgba32>) zeros);
             }
 
             return _tileMapTexture;
@@ -305,8 +308,8 @@ public sealed partial class TileWorldSystem : EntitySystem
                 data.WindowValid = true;
             }
 
-            var slotX = (data.AtlasSlot % 2) * WindowSize;
-            var slotY = (data.AtlasSlot / 2) * WindowSize;
+            var slotX = (data.AtlasSlot % AtlasColumns) * WindowSize;
+            var slotY = (data.AtlasSlot / AtlasColumns) * WindowSize;
 
             ActiveGrids.Add(new GridShaderData
             {
@@ -356,8 +359,8 @@ public sealed partial class TileWorldSystem : EntitySystem
             }
         }
 
-        var slotX = (data.AtlasSlot % 2) * WindowSize;
-        var slotY = (data.AtlasSlot / 2) * WindowSize;
+        var slotX = (data.AtlasSlot % AtlasColumns) * WindowSize;
+        var slotY = (data.AtlasSlot / AtlasColumns) * WindowSize;
         EnsureTileMap().SetSubImage(new Vector2i(slotX, slotY), new Vector2i(WindowSize, WindowSize), (ReadOnlySpan<Rgba32>) _scratch);
     }
 

@@ -11,12 +11,13 @@ namespace Content.Client.Render3D;
 
 // StarHorizon: the map's 2D parallax as the sky seen above and below in space (SS12 only drew procedural stars).
 // The layers are drawn, exactly as ParallaxOverlay places them for an eye at the camera, into a square around the
-// camera; raymarch.swsl projects rays that leave the station onto that picture, set skyDepth tiles above or below.
+// camera; raymarch.swsl lays that picture on a dome around the camera, so rays that leave the station see it in every
+// direction, windows included.
 public sealed partial class Render3DViewportControl
 {
     private const int SkyPixels = 1536;
-    private const float SkySpan = 96f;
-    private const float SkyDepth = 6f;
+    private const float SkySpan = 64f;
+    private const float SkyDepth = 8f; // the dome reaches at most SkyDepth / 0.35 = 23 tiles out, inside SkySpan / 2
 
     private IRenderTexture? _skyTarget;
     private bool _skyValid;

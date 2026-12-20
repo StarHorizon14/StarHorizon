@@ -40,6 +40,18 @@ public enum Render3DMode : byte
 
     /// <summary>Vertical quad hugging the wall face the entity is mounted on (signs, APCs, posters).</summary>
     WallDecal,
+
+    /// <summary>
+    ///     StarHorizon: a solid box standing on the floor (machines, lockers, crates, vending machines). Its front is the
+    ///     sprite, its top the top rows of the art and its sides the edge columns, darker; its depth is the shape thickness.
+    /// </summary>
+    Box,
+
+    /// <summary>
+    ///     StarHorizon: a round thing standing on the floor (canisters, tanks, barrels): the sprite wrapped round the half
+    ///     turned to the camera, with a round top from the top rows of the art.
+    /// </summary>
+    Cylinder,
 }
 
 /// <summary>

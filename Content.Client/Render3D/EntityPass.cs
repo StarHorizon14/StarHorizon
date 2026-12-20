@@ -18,7 +18,7 @@ namespace Content.Client.Render3D;
 ///     Draws entities into the 3D view: gathers visible sprites, classifies them, packs their composited sprites into
 ///     the <see cref="BillboardAtlas"/> and turns them into depth-tested 3D quads (plan Phase 2).
 /// </summary>
-public sealed class EntityPass : IDisposable
+public sealed partial class EntityPass : IDisposable // StarHorizon: partial, Box mode in EntityPass.Box.cs
 {
     private readonly IEntityManager _entMan;
     private readonly IClyde _clyde;
@@ -128,6 +128,8 @@ public sealed class EntityPass : IDisposable
     public Texture? GlowAtlasTexture => _atlas.GlowTexture;
     public int LastQuadCount => _quads.QuadCount;
 
+    private readonly SpriteOpaqueBounds _opaque; // StarHorizon: Box mode
+
     public EntityPass(IEntityManager entMan, IClyde clyde, IPrototypeManager protos, IConfigurationManager cfg)
     {
         _entMan = entMan;
@@ -141,6 +143,7 @@ public sealed class EntityPass : IDisposable
         _classifier = new EntityClassifier(entMan, protos);
         _clickable = entMan.GetEntityQuery<ClickableComponent>();
         _atlas = new BillboardAtlas(clyde);
+        _opaque = new SpriteOpaqueBounds(IoCManager.Resolve<Robust.Shared.ContentPack.IResourceManager>()); // StarHorizon: Box mode
     }
 
     /// <summary>
@@ -165,6 +168,8 @@ public sealed class EntityPass : IDisposable
         _itemMaxRise = _cfg.GetCVar(CCVars.Render3DItemMaxRise);
         _fxItemFixed = _cfg.GetCVar(CCVars.Render3DFxItemFixed);
         _fxObjectFixed = _cfg.GetCVar(CCVars.Render3DFxObjectFixed);
+        _fxSizeThickness = _cfg.GetCVar(Content.Shared._Horizon.CCVar.HorizonCCVars.Render3DFxSizeThickness); // StarHorizon
+        _fxDoorSlide = _cfg.GetCVar(Content.Shared._Horizon.CCVar.HorizonCCVars.Render3DFxDoorSlide); // StarHorizon
         _fxCharLean = _cfg.GetCVar(CCVars.Render3DFxCharLean);
         _fxCharThick = _cfg.GetCVar(CCVars.Render3DFxCharThick);
         _fxObjectLean = _cfg.GetCVar(CCVars.Render3DFxObjectLean);
@@ -286,7 +291,8 @@ public sealed class EntityPass : IDisposable
                 : _classifier.IsItem(uid) && (mode != Render3DMode.Billboard || _classifier.IsThrown(uid)) ? EntityCategory.Item
                 : EntityCategory.Object;
             var shape = _classifier.GetShape(uid);
-            e.Thickness = shape.Thickness >= 0f ? shape.Thickness : EntityShape.DefaultThickness(e.Category);
+            e.Thickness = shape.Thickness >= 0f ? shape.Thickness
+                : SizeThickness(sprite, e.Category) ?? EntityShape.DefaultThickness(e.Category); // StarHorizon: by size
             e.CanLean = shape.Lean;
 
             var onTable = false;
@@ -372,9 +378,30 @@ public sealed class EntityPass : IDisposable
                     e.DrawRotated = true;
                     e.Bounds = ReservedBounds(local, sprite, AtlasBounds.DrawnRotation(rot, sprite.NoRotation, sprite.SnapCardinals));
                     break;
+                case Render3DMode.Cylinder:
+                    // StarHorizon: round, so it has no facing
+                    e.Z = 0f;
+                    e.Category = EntityCategory.Object;
+                    e.DrawDirection = Direction.South;
+                    e.BoxArt = BoxArt(sprite, e.Bounds);
+                    break;
+                case Render3DMode.Box:
+                {
+                    // StarHorizon: a box faces the way the thing points (south when that cannot be told) and shows its front
+                    e.Z = 0f;
+                    e.Category = EntityCategory.Object;
+                    var boxFacing = FixedFacingFor(sprite, xform, rot);
+                    e.FixedFacing = boxFacing == Vector2.Zero ? -Vector2.UnitY : boxFacing;
+                    e.DrawDirection = Direction.South;
+                    e.BoxArt = BoxArt(sprite, e.Bounds);
+                    PrepareBoxSides(ref e, sprite);
+                    break;
+                }
                 default:
                     // Panel, EdgePanel, GlassBox, WallDecal: the front of the live sprite
                     e.DrawDirection = Direction.South;
+                    if (mode == Render3DMode.Panel)
+                        PrepareDoorSlide(ref e, sprite); // StarHorizon
                     break;
             }
         }
@@ -395,6 +422,18 @@ public sealed class EntityPass : IDisposable
             if (!_atlas.TryAllocate(e.Bounds, out e.Slot, out e.SlotOrigin))
                 break;
             e.Placed = true;
+            // StarHorizon: a box with four-sided art gets a slot for each of its other sides
+            if (e.BoxSides
+                && !(_atlas.TryAllocate(e.Bounds, out e.SlotWest, out e.OriginWest)
+                     && _atlas.TryAllocate(e.Bounds, out e.SlotEast, out e.OriginEast)
+                     && _atlas.TryAllocate(e.Bounds, out e.SlotNorth, out e.OriginNorth)))
+            {
+                e.BoxSides = false;
+            }
+
+            // StarHorizon: the closed picture of a sliding door
+            if (e.DoorClosed != null && !_atlas.TryAllocate(e.Bounds, out e.SlotDoor, out e.OriginDoor))
+                e.DoorClosed = null;
         }
 
         LastEntityCount = _drawCount;
@@ -671,10 +710,33 @@ public sealed class EntityPass : IDisposable
                 break;
             }
 
+            case Render3DMode.Cylinder:
+            {
+                AddCylinder(ref e, cam, wallHeight, uvTl, uvBr);
+                if (_fxShadows && !_curTranslucent && e.Distance2 < ShadowRange * ShadowRange)
+                    AddShadow(ref e);
+                break;
+            }
+
+            case Render3DMode.Box:
+            {
+                AddBox(ref e, cam, wallHeight, uvTl, uvBr, atlasSize);
+                if (_fxShadows && !_curTranslucent && e.Distance2 < ShadowRange * ShadowRange)
+                    AddShadow(ref e);
+                break;
+            }
+
+            case Render3DMode.Panel when e.DoorClosed != null:
+            {
+                AddSlidingDoor(ref e, PanelAxis(ref e), wallHeight, atlasSize); // StarHorizon
+                break;
+            }
+
             case Render3DMode.Panel:
             {
                 var axis = PanelAxis(ref e);
-                AddVerticalFace(pos, axis, 1f, 0f, wallHeight, uvTl, uvTr, uvBr, uvBl, pos, 1f);
+                // StarHorizon: a glass door's pane is see-through in its picture; alpha tested it was a white slab
+                AddVerticalFace(pos, axis, 1f, 0f, wallHeight, uvTl, uvTr, uvBr, uvBl, pos, 1f, blend: IsGlassDoor(e.Uid));
                 break;
             }
 
@@ -683,6 +745,14 @@ public sealed class EntityPass : IDisposable
                 var f = e.WorldRot.ToWorldVec();
                 var axis = new Vector2(-f.Y, f.X);
                 AddVerticalFace(pos + f * 0.46f, axis, 1f, 0f, wallHeight * 0.85f, uvTl, uvTr, uvBr, uvBl, pos, 1f, blend: true);
+                break;
+            }
+
+            case Render3DMode.GlassBox when e.Glass != null && _classifier.IsDiagonal(e.Uid):
+            {
+                // StarHorizon: one pane along the diagonal, from corner to corner (the picture fills the half below it)
+                var axis = e.WorldRot.RotateVec(new Vector2(1f, 1f) / MathF.Sqrt(2f));
+                AddVerticalFace(pos, axis, MathF.Sqrt(2f), 0f, wallHeight, uvTl, uvTr, uvBr, uvBl, pos, 1f, blend: true);
                 break;
             }
 
@@ -927,8 +997,10 @@ public sealed class EntityPass : IDisposable
         var toCard = centre - _camPos3;
         var distance = toCard.Length();
         var cosView = distance > 1e-3f ? MathF.Abs(Vector3.Dot(toCard / distance, normal)) : 1f;
+        // StarHorizon: a thick thing gets more layers (its gaps opened into stripes when seen from the side)
+        var budget = layers * EntityShape.LayersPerQuality * (int) MathF.Ceiling(MathF.Max(1f, e.Thickness / 0.1f));
         var count = EntityShape.AdaptiveLayers(e.Thickness, distance, cosView, _pixelAtOneTile * distance,
-            Math.Min(layers * EntityShape.LayersPerQuality, MaxExtraQuads - _extraQuads));
+            Math.Min(Math.Min(budget, 64), MaxExtraQuads - _extraQuads));
         if (count <= 0)
             return;
 
@@ -938,8 +1010,10 @@ public sealed class EntityPass : IDisposable
         for (var k = count; k >= 1; k--)
         {
             var off = -normal * (step * k);
+            // StarHorizon: the deepest layer is the back of the slab, the sprite again rather than its darkest copy
+            var layerShade = k == count && _fxSizeThickness ? BackShade : EntityShape.LayerShade(k, count);
             AddQuad(p0 + off, p1 + off, p2 + off, p3 + off, uv0, uv1, uv2, uv3, foot,
-                EntityShape.LayerShade(k, count), pick: false, layer: true);
+                layerShade, pick: false, layer: true);
             _extraQuads++;
         }
 

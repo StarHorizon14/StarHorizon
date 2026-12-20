@@ -154,6 +154,27 @@ public sealed class BillboardAtlas : IDisposable
                         Angle.Zero,
                         e.DrawDirection,
                         e.Sprite);
+
+                    // StarHorizon: the closed picture of a sliding door (EntityPass.Door.cs), placed like its layer
+                    if (e.DoorClosed is { } closed)
+                    {
+                        const float ppt = PixelsPerTile;
+                        var lb = e.DoorLayerBox;
+                        var x = e.SlotDoor.Left + e.OriginDoor.X + lb.Left * ppt;
+                        var y = e.SlotDoor.Top + e.OriginDoor.Y - lb.Top * ppt;
+                        handle.DrawTextureRect(closed, UIBox2.FromDimensions(x, y, lb.Width * ppt, lb.Height * ppt));
+                    }
+
+                    // StarHorizon: the other sides of a box (EntityPass.Box.cs)
+                    if (e.BoxSides)
+                    {
+                        handle.DrawEntity(e.Uid, new Vector2(e.SlotWest.Left, e.SlotWest.Top) + e.OriginWest, Vector2.One,
+                            Angle.Zero, Angle.Zero, Direction.West, e.Sprite);
+                        handle.DrawEntity(e.Uid, new Vector2(e.SlotEast.Left, e.SlotEast.Top) + e.OriginEast, Vector2.One,
+                            Angle.Zero, Angle.Zero, Direction.East, e.Sprite);
+                        handle.DrawEntity(e.Uid, new Vector2(e.SlotNorth.Left, e.SlotNorth.Top) + e.OriginNorth, Vector2.One,
+                            Angle.Zero, Angle.Zero, Direction.North, e.Sprite);
+                    }
                 }
                 catch (Exception)
                 {

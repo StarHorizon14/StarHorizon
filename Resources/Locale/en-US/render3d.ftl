@@ -51,8 +51,8 @@ render3d-key-point-list-up = List: move up
 render3d-key-point-list-down = List: move down
 render3d-key-point-list-select = List: select, press again to act
 
-render3d-quality-lowered = Graphics quality lowered to { $level } because the frame rate was low. You can change it in the 3D settings (F11).
-render3d-quality-scale = Render scale lowered to { $scale } because the frame rate was low. You can change it in the 3D settings (F11).
+render3d-quality-lowered = Graphics quality lowered to { $level } because the frame rate was low. You can change it in the 3D settings (O).
+render3d-quality-scale = Render scale lowered to { $scale } because the frame rate was low. You can change it in the 3D settings (O).
 render3d-quality-measuring = Starting on the highest graphics. Your frame rate is being measured, and the graphics will lower by themselves if it is too low.
 render3d-quality-restored = Back on the highest graphics (they were lowered automatically last time). Your frame rate is being measured again.
 
@@ -81,6 +81,8 @@ render3d-fx-head-bob = Head bob while walking
 render3d-fx-flashlight = Flashlight beam where you look
 render3d-fx-motion = Camera motion: steps, sway and lean
 render3d-fx-grain = Film grain
+render3d-fx-door-slide = Doors slide open
+render3d-fx-size-thickness = Thickness by size, the sprite on both sides
 render3d-fx-item-lift = Items on the ground: lifted, with shadow and outline
 render3d-fx-item-lean = Items on the ground: tilt towards the camera
 render3d-fx-item-surface = Items rest on the top of tables, racks and beds, and are never hidden by them

@@ -18,6 +18,17 @@ namespace Content.Shared._Horizon.CCVar
         public static readonly CVarDef<bool> Render3DFxMotion =
             CVarDef.Create("render3d.fx.motion", true, CVar.CLIENTONLY | CVar.ARCHIVE);
 
+        /// <summary>
+        ///     Things without a shape rule are as thick as their art is big: an item by its narrow side, a standing object by
+        ///     its width; the back of the slab is the sprite again instead of a dark copy.
+        /// </summary>
+        public static readonly CVarDef<bool> Render3DFxSizeThickness =
+            CVarDef.Create("render3d.fx.size_thickness", true, CVar.CLIENTONLY | CVar.ARCHIVE);
+
+        /// <summary>Doors open by sliding: airlock leaves part to the sides, shutters and firelocks rise.</summary>
+        public static readonly CVarDef<bool> Render3DFxDoorSlide =
+            CVarDef.Create("render3d.fx.door_slide", true, CVar.CLIENTONLY | CVar.ARCHIVE);
+
         /// <summary>Film grain over the 3D view.</summary>
         public static readonly CVarDef<bool> Render3DFxGrain =
             CVarDef.Create("render3d.fx.grain", true, CVar.CLIENTONLY | CVar.ARCHIVE);

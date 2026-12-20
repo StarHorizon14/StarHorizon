@@ -42,6 +42,19 @@ uniform highp vec4 gridC2;
 uniform highp vec4 gridA3;
 uniform highp vec4 gridB3;
 uniform highp vec4 gridC3;
+// StarHorizon: grids 4 to 7
+uniform highp vec4 gridA4;
+uniform highp vec4 gridB4;
+uniform highp vec4 gridC4;
+uniform highp vec4 gridA5;
+uniform highp vec4 gridB5;
+uniform highp vec4 gridC5;
+uniform highp vec4 gridA6;
+uniform highp vec4 gridB6;
+uniform highp vec4 gridC6;
+uniform highp vec4 gridA7;
+uniform highp vec4 gridB7;
+uniform highp vec4 gridC7;
 
 void vertex()
 {
@@ -93,6 +106,10 @@ highp float tileExists(highp vec2 w)
     e = max(e, cellAt(gridA1, gridB1, gridC1, w).g);
     e = max(e, cellAt(gridA2, gridB2, gridC2, w).g);
     e = max(e, cellAt(gridA3, gridB3, gridC3, w).g);
+    e = max(e, cellAt(gridA4, gridB4, gridC4, w).g);
+    e = max(e, cellAt(gridA5, gridB5, gridC5, w).g);
+    e = max(e, cellAt(gridA6, gridB6, gridC6, w).g);
+    e = max(e, cellAt(gridA7, gridB7, gridC7, w).g);
     return e;
 }
 
@@ -116,6 +133,14 @@ highp vec3 tileLocal(highp vec2 w)
     if (r2.z > r.z) r = r2;
     highp vec3 r3 = gridLocalAt(gridA3, gridB3, gridC3, w);
     if (r3.z > r.z) r = r3;
+    highp vec3 r4 = gridLocalAt(gridA4, gridB4, gridC4, w);
+    if (r4.z > r.z) r = r4;
+    highp vec3 r5 = gridLocalAt(gridA5, gridB5, gridC5, w);
+    if (r5.z > r.z) r = r5;
+    highp vec3 r6 = gridLocalAt(gridA6, gridB6, gridC6, w);
+    if (r6.z > r.z) r = r6;
+    highp vec3 r7 = gridLocalAt(gridA7, gridB7, gridC7, w);
+    if (r7.z > r.z) r = r7;
     return r;
 }
 
@@ -258,17 +283,16 @@ highp vec3 spaceSky(highp vec3 dir)
         col += vec3(0.015, 0.045, 0.080) * smoothstep(0.50, 0.90, n2);
     }
 
-    // StarHorizon: looking up or down into space shows the map's parallax, laid on a plane skyParams.w tiles away;
-    // towards the horizon it fades into the stars above.
+    // StarHorizon: space shows the map's parallax on a dome around the camera: straight up or down it is skyParams.w
+    // tiles away, towards the horizon the picture is stretched but never runs out, so windows show it too. The
+    // procedural stars stay on top, fainter.
     if (skyParams.w > 0.0)
     {
         highp float sz = abs(nd.z);
-        highp vec2 sp = camPos.xy + nd.xy * (skyParams.w / max(sz, 0.02));
-        highp vec2 suv = (sp - skyParams.xy) * skyParams.z + 0.5;
-        highp vec2 edge = min(suv, 1.0 - suv);
-        highp float inside = smoothstep(0.0, 0.08, min(edge.x, edge.y));
-        highp vec3 sky = texture2D(skyTex, clamp(suv, 0.0, 1.0)).rgb;
-        col = mix(col, sky, inside);
+        highp vec2 sp = skyParams.xy + nd.xy * (skyParams.w / (sz + 0.35));
+        highp vec2 suv = clamp((sp - skyParams.xy) * skyParams.z + 0.5, 0.0, 1.0);
+        highp vec3 sky = texture2D(skyTex, suv).rgb;
+        col = sky + max(col - spaceColor.rgb, vec3(0.0)) * 0.5;
     }
 
     return col;
@@ -319,6 +343,14 @@ void fragment()
     marchGrid(gridA2, gridB2, gridC2, ro, rd, bestT, H, th, inf);
     if (th > 0.0 && th < bestT) { bestT = th; bestInfo = inf; wallHit = true; }
     marchGrid(gridA3, gridB3, gridC3, ro, rd, bestT, H, th, inf);
+    if (th > 0.0 && th < bestT) { bestT = th; bestInfo = inf; wallHit = true; }
+    marchGrid(gridA4, gridB4, gridC4, ro, rd, bestT, H, th, inf);
+    if (th > 0.0 && th < bestT) { bestT = th; bestInfo = inf; wallHit = true; }
+    marchGrid(gridA5, gridB5, gridC5, ro, rd, bestT, H, th, inf);
+    if (th > 0.0 && th < bestT) { bestT = th; bestInfo = inf; wallHit = true; }
+    marchGrid(gridA6, gridB6, gridC6, ro, rd, bestT, H, th, inf);
+    if (th > 0.0 && th < bestT) { bestT = th; bestInfo = inf; wallHit = true; }
+    marchGrid(gridA7, gridB7, gridC7, ro, rd, bestT, H, th, inf);
     if (th > 0.0 && th < bestT) { bestT = th; bestInfo = inf; wallHit = true; }
 
     highp vec3 hit = ro + rd * bestT;
@@ -455,6 +487,10 @@ void fragment()
     {
         // distance fog to the space colour hides the edge of the rendered area
         highp float fog = clamp((depth - sceneParams.z) / max(maxD - sceneParams.z, 0.001), 0.0, 1.0);
+        // StarHorizon: space itself (depth maxD) is not fogged: fog = 1 there painted the sky over with spaceColor,
+        // so neither the stars nor the parallax were ever seen
+        if (depth >= maxD * 0.999)
+            fog = 0.0;
 
         if (fxFlags.z > 0.5 && depth < maxD * 0.999)
         {

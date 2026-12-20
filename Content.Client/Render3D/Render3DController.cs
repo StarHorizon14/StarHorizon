@@ -239,7 +239,27 @@ public sealed partial class Render3DController : UIController, IOnStateEntered<G
 
     public bool ShouldBeActive()
     {
+        if (InNullspace()) // StarHorizon
+            return false;
+
         return !CanUse2D() || _cfg.GetCVar(CCVars.Render3DEnabled);
+    }
+
+    /// <summary>
+    ///     StarHorizon: Goobstation's nullspace draws its own first-person scene and captures the mouse itself; the 3D view
+    ///     stands aside while the player is in it or the eye looks at a nullspace map (admin spectating).
+    /// </summary>
+    private bool InNullspace()
+    {
+        if (_player.LocalEntity is { } ent
+            && _entMan.HasComponent<Content.Goobstation.Shared.Nullspace.NullspacePlayerComponent>(ent))
+        {
+            return true;
+        }
+
+        var mapId = IoCManager.Resolve<IEyeManager>().CurrentEye.Position.MapId;
+        var mapUid = _entMan.System<Robust.Shared.GameObjects.SharedMapSystem>().GetMapOrInvalid(mapId);
+        return mapUid.IsValid() && _entMan.HasComponent<Content.Goobstation.Shared.Nullspace.NullspaceMapComponent>(mapUid);
     }
 
     private void ToggleView()

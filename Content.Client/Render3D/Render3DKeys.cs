@@ -29,13 +29,13 @@ public static class Render3DKeys
     /// <summary>Every function with its default key and the locale id of its name, in the order the settings window lists them.</summary>
     public static readonly (BoundKeyFunction Function, Keyboard.Key Key, string LocId)[] All =
     {
-        (OpenSettings, Keyboard.Key.F11, "render3d-key-open-settings"),
+        (OpenSettings, Keyboard.Key.O, "render3d-key-open-settings"), // StarHorizon: F11 is fullscreen here
         (FreeCursor, Keyboard.Key.Alt, "render3d-key-free-cursor"),
         (ToggleView, Keyboard.Key.F12, "render3d-key-toggle-view"),
         (ToggleCameraMode, Keyboard.Key.N, "render3d-key-toggle-camera"),
         (Minimap, Keyboard.Key.M, "render3d-key-minimap"),
         (MinimapSize, Keyboard.Key.Minus, "render3d-key-minimap-size"),
-        (PointList, Keyboard.Key.L, "render3d-key-point-list"),
+        (PointList, Keyboard.Key.J, "render3d-key-point-list"), // StarHorizon: L is the languages menu here
         (PointListUp, Keyboard.Key.Up, "render3d-key-point-list-up"),
         (PointListDown, Keyboard.Key.Down, "render3d-key-point-list-down"),
         (PointListSelect, Keyboard.Key.Space, "render3d-key-point-list-select"),

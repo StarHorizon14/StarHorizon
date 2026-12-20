@@ -19,7 +19,7 @@ namespace Content.Client.Overlays;
 /// <summary>
 /// Overlay that shows a health bar on mobs.
 /// </summary>
-public sealed class EntityHealthBarOverlay : Overlay
+public sealed class EntityHealthBarOverlay : Overlay, Content.Client.Render3D.IRender3DHealthBar // StarHorizon: SS12 health bars
 {
     private readonly IEntityManager _entManager;
     private readonly IPrototypeManager _prototype;
@@ -122,6 +122,37 @@ public sealed class EntityHealthBarOverlay : Overlay
         }
 
         handle.SetTransform(Matrix3x2.Identity);
+    }
+
+    /// <summary>
+    /// StarHorizon: the same selection rules as <see cref="Draw"/> for one entity, for the SS12 3D view, which draws the
+    /// bar itself in screen space. False when the entity shows no bar.
+    /// </summary>
+    public bool TryGetBar(EntityUid uid, out float ratio, out Color color)
+    {
+        ratio = 0f;
+        color = White;
+
+        if (!_entManager.TryGetComponent(uid, out MobThresholdsComponent? thresholds)
+            || !_entManager.TryGetComponent(uid, out MobStateComponent? mobState)
+            || !_entManager.TryGetComponent(uid, out DamageableComponent? damageable))
+        {
+            return false;
+        }
+
+        _prototype.TryIndex(StatusIcon, out var statusIcon);
+        if (statusIcon != null && !_statusIconSystem.IsVisible((uid, _entManager.GetComponent<MetaDataComponent>(uid)), statusIcon))
+            return false;
+
+        if (damageable.DamageContainerID == null || !DamageContainers.Contains(damageable.DamageContainerID))
+            return false;
+
+        if (CalcProgress(uid, mobState, damageable, thresholds) is not { } progress)
+            return false;
+
+        ratio = progress.ratio;
+        color = GetProgressColor(progress.ratio, progress.inCrit);
+        return true;
     }
 
     /// <summary>

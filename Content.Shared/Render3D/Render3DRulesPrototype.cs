@@ -83,6 +83,13 @@ public sealed partial class Render3DShapeRule
     /// </summary>
     [DataField]
     public bool Fixed = true;
+
+    /// <summary>
+    ///     StarHorizon: for a box (mode Box), the part of the art's height, from its top, that shows the top of the thing
+    ///     (0 to 0.6). Negative leaves the default.
+    /// </summary>
+    [DataField]
+    public float BoxTop = -1f;
 }
 
 /// <summary>

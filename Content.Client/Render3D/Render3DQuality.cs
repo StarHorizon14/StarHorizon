@@ -46,6 +46,8 @@ public static class Render3DQuality
         new("flashlight", HorizonCCVars.Render3DFxFlashlight, true, true, true, "render3d-fx-flashlight"),
         new("motion", HorizonCCVars.Render3DFxMotion, false, true, true, "render3d-fx-motion"),
         new("grain", HorizonCCVars.Render3DFxGrain, false, true, true, "render3d-fx-grain"),
+        new("door_slide", HorizonCCVars.Render3DFxDoorSlide, true, true, true, "render3d-fx-door-slide"),
+        new("size_thickness", HorizonCCVars.Render3DFxSizeThickness, true, true, true, "render3d-fx-size-thickness", true),
         new("item_lift", CCVars.Render3DFxItemLift, false, true, true, "render3d-fx-item-lift", true),
         new("item_lean", CCVars.Render3DFxItemLean, false, true, true, "render3d-fx-item-lean", true),
         new("item_surface", CCVars.Render3DFxItemSurface, true, true, true, "render3d-fx-item-surface", true),

@@ -94,6 +94,29 @@ public struct EntityDraw3D
 
     /// <summary>False when a rule or the component keeps this entity from tilting.</summary>
     public bool CanLean;
+
+    /// <summary>
+    ///     StarHorizon: Box mode, the opaque part of the art as fractions of <see cref="Bounds"/>: X left, Y top, Z right,
+    ///     W bottom (x from the left, y from the top).
+    /// </summary>
+    public Vector4 BoxArt;
+
+    /// <summary>StarHorizon: Box mode with a picture for each side: slots, origins and art of the west, east and north states.</summary>
+    public bool BoxSides;
+    public UIBox2i SlotWest, SlotEast, SlotNorth;
+    public Vector2 OriginWest, OriginEast, OriginNorth;
+    public Vector4 ArtWest, ArtEast, ArtNorth;
+
+    /// <summary>
+    ///     StarHorizon: a door that is opening, open or closing is drawn from its closed picture (in its own slot), slid
+    ///     open by <see cref="DoorOpen"/> (0 closed, 1 open): apart to the sides when <see cref="DoorSplit"/>, else upwards.
+    /// </summary>
+    public Robust.Client.Graphics.Texture? DoorClosed;
+    public Box2 DoorLayerBox;
+    public UIBox2i SlotDoor;
+    public Vector2 OriginDoor;
+    public float DoorOpen;
+    public bool DoorSplit;
 }
 
 /// <summary>
@@ -174,7 +197,10 @@ public sealed class EntityClassifier
         }
 
         // 2b. rules from render3dRules prototypes
-        if (RuleMode(uid) is { } ruleMode)
+        // StarHorizon: a box rule does not apply to the wall-mounted or loose-item members of a family (wall lockers, ATMs)
+        if (RuleMode(uid) is { } ruleMode
+            && !(ruleMode is Render3DMode.Box or Render3DMode.Cylinder
+                 && (_wallMounts.HasComp(uid) || _items.HasComp(uid) && !xform.Anchored)))
             return ruleMode == Render3DMode.WallBlock ? Render3DMode.Skip : ruleMode;
 
         // 3. walls are blocks in the tile map
@@ -274,6 +300,7 @@ public sealed class EntityClassifier
         _glassParents = new Dictionary<string, Content.Shared.Render3D.Render3DGlassRule>();
         _surfaceParents = new Dictionary<string, float>();
         _turnParents = new HashSet<string>();
+        _boxTopParents.Clear(); // StarHorizon
         var factory = _entMan.ComponentFactory;
 
         foreach (var set in _protos.EnumeratePrototypes<Render3DRulesPrototype>())
@@ -313,6 +340,8 @@ public sealed class EntityClassifier
                     _shapeParents[parent] = (shape.Thickness, shape.Lean);
                     if (!shape.Fixed)
                         _turnParents.Add(parent);
+                    if (shape.BoxTop >= 0f) // StarHorizon
+                        _boxTopParents[parent] = Math.Clamp(shape.BoxTop, 0f, 0.6f);
                 }
 
                 var types = new List<Type>();
@@ -388,10 +417,16 @@ public sealed class EntityClassifier
 
         BuildRules();
         GlassLook? look = null;
+        // StarHorizon: a diagonal is drawn as one pane along its diagonal (EntityPass), so it takes the glass of the
+        // straight window or grille it comes from instead of keeping its triangle picture
+        var diagonal = IsDiagonal(uid);
         foreach (var (ancestorId, _) in _protos.EnumerateAllParents<EntityPrototype>(proto.ID, includeSelf: true))
         {
             if (_glassParents!.TryGetValue(ancestorId, out var rule))
             {
+                if (rule.Disabled && diagonal)
+                    continue;
+
                 look = rule.Disabled ? null : new GlassLook(rule);
                 break;
             }
@@ -405,6 +440,33 @@ public sealed class EntityClassifier
     ///     The height of the top of this surface from the <c>surfaces</c> rules (the nearest matching ancestor), or null when no
     ///     rule names it.
     /// </summary>
+    // StarHorizon: share of a box's art that is its top, by prototype (null = the default)
+    private readonly Dictionary<string, float> _boxTopParents = new();
+    private readonly Dictionary<string, float?> _boxTopCache = new();
+
+    public float? GetBoxTop(EntityUid uid)
+    {
+        if (!_meta.TryComp(uid, out var meta) || meta.EntityPrototype is not { } proto)
+            return null;
+
+        if (_boxTopCache.TryGetValue(proto.ID, out var cached))
+            return cached;
+
+        BuildRules();
+        float? top = null;
+        foreach (var (ancestorId, _) in _protos.EnumerateAllParents<EntityPrototype>(proto.ID, includeSelf: true))
+        {
+            if (_boxTopParents.TryGetValue(ancestorId, out var t))
+            {
+                top = t;
+                break;
+            }
+        }
+
+        _boxTopCache[proto.ID] = top;
+        return top;
+    }
+
     public float? GetSurfaceHeight(EntityUid uid)
     {
         if (!_meta.TryComp(uid, out var meta) || meta.EntityPrototype is not { } proto)
@@ -456,6 +518,13 @@ public sealed class EntityClassifier
     }
 
     public bool IsDoor(EntityUid uid) => _doors.HasComp(uid);
+
+    public DoorComponent? GetDoor(EntityUid uid) => _doors.TryComp(uid, out var door) ? door : null; // StarHorizon
+
+    /// <summary>StarHorizon: a diagonal window, grille or wall (its picture is the half tile below the diagonal).</summary>
+    public bool IsDiagonal(EntityUid uid)
+        => _entMan.TryGetComponent<Content.Client.IconSmoothing.IconSmoothComponent>(uid, out var smooth)
+           && smooth.Mode == Content.Client.IconSmoothing.IconSmoothingMode.Diagonal;
 
     /// <summary>Things that hang near the ceiling and not at eye level, by component name (forks rename or drop them).</summary>
     private static readonly string[] CeilingComponents = { "SurveillanceCamera" };

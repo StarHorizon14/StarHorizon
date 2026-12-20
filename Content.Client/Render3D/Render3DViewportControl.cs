@@ -812,14 +812,15 @@ public sealed partial class Render3DViewportControl : Control, IViewportControl
             _cfg.GetCVar(CCVars.Render3DFxHaze) ? 1f : 0f,
             (float) (_timing.RealTime.TotalSeconds % 3600.0)));
         sh.SetParameter("ambientFill", new Vector4(_cfg.GetCVar(CCVars.Render3DFxAmbient) ? 1f : 0f, 0f, 0f, 0f));
-        sh.SetParameter("tileMapInv", new Vector2(1f / (TileWorldSystem.WindowSize * 2), 1f / (TileWorldSystem.WindowSize * 2)));
+        // StarHorizon: the atlas is AtlasColumns windows wide and MaxGrids / AtlasColumns high
+        sh.SetParameter("tileMapInv", new Vector2(
+            1f / (TileWorldSystem.WindowSize * TileWorldSystem.AtlasColumns),
+            1f / (TileWorldSystem.WindowSize * (TileWorldSystem.MaxGrids / TileWorldSystem.AtlasColumns))));
         SetSkyParams(sh); // StarHorizon: parallax sky
 
         var grids = tileWorld.ActiveGrids;
-        SetGrid(sh, 0, grids);
-        SetGrid(sh, 1, grids);
-        SetGrid(sh, 2, grids);
-        SetGrid(sh, 3, grids);
+        for (var i = 0; i < TileWorldSystem.MaxGrids; i++) // StarHorizon: 8 grids
+            SetGrid(sh, i, grids);
     }
 
     private static void SetGrid(ShaderInstance sh, int i, List<TileWorldSystem.GridShaderData> grids)

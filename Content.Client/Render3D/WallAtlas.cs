@@ -48,6 +48,15 @@ public sealed class WallAtlas : IDisposable
         if (_slots.TryGetValue(protoId, out var slot))
             return slot;
 
+        // StarHorizon: a diagonal wall stands as a whole block here, and its picture is a half tile triangle, which
+        // striped the block; it borrows the picture of its straight wall (WallSolidDiagonal -> WallSolid).
+        if (StraightWall(protoId) is { } straight)
+        {
+            slot = GetSlot(straight);
+            _slots[protoId] = slot;
+            return slot;
+        }
+
         if (_next > MaxSlots)
         {
             // Out of slots: reuse the first one rather than crash. Wall variety above 255 prototypes doesn't occur.
@@ -124,6 +133,21 @@ public sealed class WallAtlas : IDisposable
                 handle.DrawTextureRect(tex, dest, Color.White);
             }
         }, null);
+    }
+
+    // StarHorizon: the straight wall a diagonal one is drawn with, if there is one
+    private string? StraightWall(string protoId)
+    {
+        if (!protoId.Contains("Diagonal")
+            || !_protos.TryIndex<EntityPrototype>(protoId, out var proto)
+            || !proto.TryComp<IconSmoothComponent>(out var smooth, IoCManager.Resolve<IComponentFactory>())
+            || smooth.Mode != IconSmoothingMode.Diagonal)
+        {
+            return null;
+        }
+
+        var straight = protoId.Replace("Diagonal", "");
+        return _protos.HasIndex<EntityPrototype>(straight) ? straight : null;
     }
 
     // StarHorizon: the four corner frames of "<base>7" (every neighbour filled) of a corner-smoothed wall.

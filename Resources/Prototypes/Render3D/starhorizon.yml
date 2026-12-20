@@ -1,0 +1,158 @@
+# StarHorizon: how the SS12 3D view draws this fork's prototypes. The shipped rules.yml is written for upstream SS14,
+# whose base prototypes have other names here (BaseWindowStructure is Window, BaseWindowStructureDirectional is
+# WindowDirectional, BaseWindoorGeneric is BaseWindoor), so without this file every window was a flat card and every
+# window door a panel through the middle of its tile. Do not edit rules.yml (`ss12 update` replaces it): add here.
+# All render3dRules prototypes are read together; for a prototype the nearest matching ancestor wins.
+- type: render3dRules
+  id: Render3DStarHorizon
+  rules:
+  - mode: GlassBox
+    parents:
+    - Window
+    - PlastitaniumWindowBase
+    - ShuttleWindowIndestructibleBase
+    - WindowIndestructible
+    - NFInflatableWindow
+  - mode: EdgePanel
+    parents:
+    - WindowDirectional
+    - BaseWindoor
+  - mode: TableBox
+    parents:
+    - AltarBase
+  # solid boxes (EntityPass.Box.cs); their depth is the thickness of the shape rules below. Wall-mounted members of
+  # these families (wall lockers, ATMs) stay on the wall.
+  - mode: Box
+    parents:
+    - VendingMachine
+    - BaseLathe
+    - BaseSMES
+    - BaseSubstation
+    - BaseGenerator
+    - PortableGeneratorBase
+    - ClosetBase
+    - CrateGeneric
+    - BaseComputer
+    - Dresser
+  # round things: a half cylinder that turns with the camera (EntityPass.Box.cs)
+  - mode: Cylinder
+    parents:
+    - GasCanister
+    - GasCanisterBrokenBase
+
+  glass:
+  - parents:
+    - Window
+    - WindowDirectional
+    - WindowIndestructible
+    - NFInflatableWindow
+    tint: "#8fc4e8"
+    alpha: 0.16
+    frame: "#566478"
+    frameWidth: 1
+  - parents:
+    - ReinforcedPlasmaWindowIndestructible
+    tint: "#b050c0"
+    alpha: 0.26
+    frame: "#5a6676"
+    frameWidth: 2
+  - parents:
+    - ShuttleWindowIndestructibleBase
+    tint: "#7078c8"
+    alpha: 0.22
+    frame: "#808b9b"
+    frameWidth: 2
+  - parents:
+    - PlastitaniumWindowBase
+    tint: "#b05068"
+    alpha: 0.24
+    frame: "#4a4a56"
+    frameWidth: 2
+  - parents:
+    - ClockworkWindow
+    - WindowClockworkDirectional
+    tint: "#d8a850"
+    alpha: 0.28
+    frame: "#7a5a28"
+    frameWidth: 2
+  - parents:
+    - MiningWindow
+    tint: "#9aa8b4"
+    alpha: 0.22
+    frame: "#5a6066"
+    frameWidth: 2
+  - parents:
+    - BaseWindoor
+    tint: "#9cc8e0"
+    alpha: 0.26
+    frame: "#b4c0cf"
+    frameWidth: 3
+    bar: true
+  # diagonal windows are not plain panes: they keep their sprite
+  - disabled: true
+    parents:
+    - ClockworkWindowDiagonal
+    - ClockworkGrilleDiagonal
+    - MiningWindowDiagonal
+    - PlastitaniumWindowDiagonalBase
+    - ShuttleWindowDiagonalIndestructible
+    - AnCoWindowArdonDiagonal
+
+  # Depth: for a box, how deep it is (tiles); for anything else the sprite extruded backwards this many tiles (that needs
+  # the "thickness" effect of objects in the 3D settings). The nearest ancestor wins, so the specific lines beat BaseMachine.
+  # boxTop: the part of a box's art (from its top) that is its lid; without it 0.22. Tall narrow things show little lid,
+  # crates a lot.
+  shapes:
+  - parents:
+    - BaseMachine
+    thickness: 0.45
+  - parents:
+    - BaseLathe
+    - VendingMachine
+    - BaseSMES
+    - BaseSubstation
+    - BaseGenerator
+    - PortableGeneratorBase
+    thickness: 0.8
+  - parents:
+    - BaseComputer
+    thickness: 0.6
+    boxTop: 0.18
+  - parents:
+    - BaseStructureComputerTabletop
+    - ReagentDispenserBase
+    thickness: 0.3
+  - parents:
+    - BaseThruster
+    thickness: 0.5
+  - parents:
+    - ClosetBase
+    thickness: 0.7
+    boxTop: 0.12
+  - parents:
+    - CrateGeneric
+    thickness: 0.8
+    boxTop: 0.32
+  - parents:
+    - Dresser
+    thickness: 0.6
+  # canisters are cylinders (rules above); this is for when that mode is off: the card turns to face the camera
+  - parents:
+    - GasCanister
+    - GasCanisterBrokenBase
+    thickness: 0.35
+    fixed: false
+  - parents:
+    - StatueBananiumClown
+    - CarpStatue
+    - AnCoRipsoidstatue
+    - RMCConcreteStatue
+    - PottedPlantAnCoBase
+    - BasePlantAnCo
+    - BaseRock
+    fixed: false
+
+  surfaces:
+  - parents:
+    - Bed
+    height: 0.28
