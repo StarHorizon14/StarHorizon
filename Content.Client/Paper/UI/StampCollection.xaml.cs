@@ -84,9 +84,7 @@ public sealed partial class StampCollection : Container
     /// </summary>
     private UIBox2 Shrink(UIBox2 box, Vector2 shrinkHe)
     {
-        // Horizon: a stamp larger than the container collapses the box to its center instead of inverting it.
-        var half = Vector2.Max(box.Size / 2f - shrinkHe, Vector2.Zero);
-        return new UIBox2(box.Center - half, box.Center + half);
+        return new UIBox2(box.TopLeft + shrinkHe, box.BottomRight - shrinkHe);
     }
 
     /// <summary>

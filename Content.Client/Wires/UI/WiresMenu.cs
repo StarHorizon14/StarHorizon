@@ -426,18 +426,27 @@ namespace Content.Client.Wires.UI
                     var colorValue = _color.ColorValue();
                     var tex = _resourceCache.GetTexture(_isCut ? TextureCut[_type] : TextureNormal[_type]);
 
-                    // Horizon start: mirror with a transform, UIBox2 requires left <= right and top <= bottom.
-                    var size = new Vector2(tex.Width, tex.Height) * UIScale;
-                    var rect = new UIBox2(Vector2.Zero, size);
+                    var l = 0f;
+                    var r = tex.Width + l;
+                    var t = 0f;
+                    var b = tex.Height + t;
 
-                    var oldTransform = handle.GetTransform();
-                    var mirror = new Matrix3x2(
-                        _mirror ? -1f : 1f, 0f,
-                        0f, _flip ? -1f : 1f,
-                        _mirror ? size.X : 0f, _flip ? size.Y : 0f);
-                    handle.SetTransform(mirror * oldTransform);
-                    // Horizon end
+                    if (_flip)
+                    {
+                        (t, b) = (b, t);
+                    }
 
+                    if (_mirror)
+                    {
+                        (l, r) = (r, l);
+                    }
+
+                    l *= UIScale;
+                    r *= UIScale;
+                    t *= UIScale;
+                    b *= UIScale;
+
+                    var rect = new UIBox2(l, t, r, b);
                     if (_isCut)
                     {
                         var copper = Color.Orange;
@@ -446,7 +455,6 @@ namespace Content.Client.Wires.UI
                     }
 
                     handle.DrawTextureRect(tex, rect, colorValue);
-                    handle.SetTransform(oldTransform); // Horizon
                 }
             }
         }
