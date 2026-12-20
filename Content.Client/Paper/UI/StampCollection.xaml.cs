@@ -69,6 +69,7 @@ public sealed partial class StampCollection : Container
             var s = childHeLocal * MathF.Abs(MathF.Sin(stampOrientation));
             var childHePage = new Vector2(c.X + s.Y, s.X + c.Y);
             var controlBox = new UIBox2(PixelSizeBox.TopLeft, PixelSizeBox.TopLeft + finalSize * UIScale);
+            childHePage = Vector2.Min(childHePage, controlBox.Size * 0.5f);
             var clampedCenter = Clamp(Shrink(controlBox, childHePage), childCenterOnCircle);
             var finalPosition = clampedCenter - childHePage;
             var finalPositionAsInt = new Vector2i((int)finalPosition.X, (int)finalPosition.Y);
@@ -84,9 +85,7 @@ public sealed partial class StampCollection : Container
     /// </summary>
     private UIBox2 Shrink(UIBox2 box, Vector2 shrinkHe)
     {
-        // Horizon: a stamp larger than the container collapses the box to its center instead of inverting it.
-        var half = Vector2.Max(box.Size / 2f - shrinkHe, Vector2.Zero);
-        return new UIBox2(box.Center - half, box.Center + half);
+        return new UIBox2(box.TopLeft + shrinkHe, box.BottomRight - shrinkHe);
     }
 
     /// <summary>
