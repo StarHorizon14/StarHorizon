@@ -9,7 +9,7 @@
   - type: TimedDespawn
     lifetime: 7
   - type: SpawnOnDespawn
-    prototype: AnnouncementsBссYdar
+    prototype: AnnouncementsBccYdar
   - type: AnnounceOnSpawn
     message: rim-announce-station_boom-16
     sender: rim-announce-sender-1
@@ -17,7 +17,7 @@
 
 - type: entity
   parent: PlushieLizard
-  id: AnnouncementsBссYdar
+  id: AnnouncementsBccYdar
   categories: [ HideSpawnMenu ]
   components:
   - type: TimedDespawn

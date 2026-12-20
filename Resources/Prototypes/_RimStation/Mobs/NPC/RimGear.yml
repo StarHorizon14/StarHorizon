@@ -382,7 +382,7 @@
     - FlippoLighter
 
 - type: startingGear
-  id: RaiderСowboy
+  id: RaiderCowboy
   equipment:
     jumpsuit: ClothingUniformJumpsuitColorBrown
     back: NFWeaponShotgunImprovised # Horizon: was WeaponShotgunImprovised, ignored by Frontier
@@ -433,7 +433,7 @@
     pocket2: WeaponWaterPistol
 
 #тудо список - нужно придумать ещё чучуть далников
- 
+
 #боссы
 
 - type: startingGear

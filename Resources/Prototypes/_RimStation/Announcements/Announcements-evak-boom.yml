@@ -7,7 +7,7 @@
   - type: TimedDespawn
     lifetime: 60
   - type: SpawnOnDespawn
-    prototype: AnnouncementsBссYdarShuttleStart
+    prototype: AnnouncementsBccYdarShuttleStart
   - type: AnnounceOnSpawn
     message: rim-announce-evak_boom-2
     sender: rim-announce-sender-1
@@ -17,14 +17,14 @@
 
 - type: entity
   parent: PlushieLizard
-  id: AnnouncementsBссYdarShuttleStart
+  id: AnnouncementsBccYdarShuttleStart
   categories: [ HideSpawnMenu ]
   name: бсса выстрел по шаттлу
   components:
   - type: TimedDespawn
     lifetime: 5
   - type: SpawnOnDespawn
-    prototype: AnnouncementsBссYdarShuttleEnd
+    prototype: AnnouncementsBccYdarShuttleEnd
   - type: AnnounceOnSpawn
     message: rim-announce-evak_boom-3
     sender: rim-announce-sender-2
@@ -34,7 +34,7 @@
 
 - type: entity
   parent: PlushieLizard
-  id: AnnouncementsBссYdarShuttleEnd
+  id: AnnouncementsBBccYdarShuttleEnd
   categories: [ HideSpawnMenu ]
   components:
   - type: TimedDespawn

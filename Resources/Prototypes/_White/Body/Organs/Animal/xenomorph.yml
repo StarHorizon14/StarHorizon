@@ -91,7 +91,7 @@
   parent: BaseXenomorphOrgan
   id: OrganXenomorphNeurotoxinGland
   name: neurotoxin gland
-  description: A specialized tank with neurotoxin. Сonsists of many microscopic tubes filled with clear liquid.
+  description: A specialized tank with neurotoxin. Consists of many microscopic tubes filled with clear liquid.
   components:
   - type: Sprite
     state: neurotoxin_gland
