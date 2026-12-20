@@ -1,7 +1,13 @@
 import pathlib
 import os
 import glob
+import sys
+from fluent.syntax import ast
 from file import FluentFile
+
+# Старый пакет fluent сохраняет многострочные сообщения, начинающиеся с "[", в нечитаемом виде
+if hasattr(ast, 'AttributeExpression'):
+    sys.exit('Установлена устаревшая библиотека fluent. Запустите localization-build.bat и повторите')
 
 class Project:
     def __init__(self):
@@ -13,6 +19,13 @@ class Project:
         self.prototypes_dir_path = os.path.join(self.resources_dir_path, "Prototypes")
         self.en_locale_prototypes_dir_path = os.path.join(self.en_locale_dir_path, 'ss14-ru', 'prototypes')
         self.ru_locale_prototypes_dir_path = os.path.join(self.ru_locale_dir_path, 'ss14-ru', 'prototypes')
+
+    # Файлы в этих папках создаёт yamlextractor. Всё остальное в локали написано вручную
+    def is_generated_locale_path(self, path):
+        path = os.path.normcase(os.path.abspath(path))
+        dirs = [self.en_locale_prototypes_dir_path, self.ru_locale_prototypes_dir_path]
+
+        return any(path.startswith(os.path.normcase(os.path.abspath(d)) + os.sep) for d in dirs)
 
     def get_files_paths_by_dir(self, dir_path, files_extenstion):
         return glob.glob(f'{dir_path}/**/*.{files_extenstion}', recursive=True)
