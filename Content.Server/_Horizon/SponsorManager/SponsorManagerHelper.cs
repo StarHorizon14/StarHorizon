@@ -17,10 +17,9 @@ namespace Content.Server._Horizon.SponsorManager;
 public sealed class SponsorManagerHelper : EntitySystem
 {
     [Dependency] private readonly SponsorManager _sponsorManager = default!;
-    [Dependency] private IAdminManager _adminManager = default!; // StarHorizon
-    [Dependency] private IPlayerManager _playerManager = default!; // StarHorizon
-    [Dependency] private IPrototypeManager _prototypeManager = default!; // StarHorizon
-
+    [Dependency] private IAdminManager _adminManager = default!;
+    [Dependency] private IPlayerManager _playerManager = default!;
+    [Dependency] private IPrototypeManager _prototypeManager = default!;
     private ISawmill _sawmill = default!;
 
     public override void Initialize()
@@ -33,13 +32,10 @@ public sealed class SponsorManagerHelper : EntitySystem
         SubscribeNetworkEvent<SponsorBuyItemRequestEvent>(OnSponsorBuyItemRequest);
         SubscribeLocalEvent<RoundStartingEvent>(OnRoundStarting);
 
-        // StarHorizon start - бонусы спонсоров для команды проекта
         SubscribeLocalEvent<PrototypesReloadedEventArgs>(OnPrototypesReloaded);
         _adminManager.OnAdminRegistrationChanged += OnAdminRegistrationChanged;
-        // StarHorizon end
     }
 
-    // StarHorizon
     public override void Shutdown()
     {
         base.Shutdown();
@@ -53,8 +49,6 @@ public sealed class SponsorManagerHelper : EntitySystem
         RefreshAllStaffTiers(); // StarHorizon: до disposable, чтобы разовые токены получила и команда
         _sponsorManager.UpdateSponsorsAndBalances();
     }
-
-    // StarHorizon start - бонусы спонсоров для команды проекта
     private void OnAdminRegistrationChanged(ICommonSession session)
     {
         RefreshStaffTier(session);
@@ -123,53 +117,69 @@ public sealed class SponsorManagerHelper : EntitySystem
                 _sponsorManager.GetDiscountPercent(name)),
             session.Channel);
     }
-    // StarHorizon end
-
     private void OnSponsorCheckRequest(SponsorCheckRequestEvent ev, EntitySessionEventArgs args)
     {
         var playerName = args.SenderSession.Name;
-        var isSponsor = _sponsorManager.IsSponsor(ev.SponsorName);
-        var balance = _sponsorManager.GetBalance(ev.SponsorName);
-        var discountPercent = _sponsorManager.GetDiscountPercent(ev.SponsorName);
+        var isSponsor = _sponsorManager.IsSponsor(playerName);
+        var balance = _sponsorManager.GetBalance(playerName);
+        var discountPercent = _sponsorManager.GetDiscountPercent(playerName);
 
-        _sawmill.Info($"Player {playerName} (sponsor name: {ev.SponsorName}) attempted to open sponsor shop. Is sponsor: {isSponsor}, Balance: {balance}, Discount: {discountPercent}%");
+        _sawmill.Info($"Player {playerName} attempted to open sponsor shop. Is sponsor: {isSponsor}, Balance: {balance}, Discount: {discountPercent}%");
 
         RaiseNetworkEvent(new SponsorCheckResponseEvent(isSponsor, balance, discountPercent), args.SenderSession.Channel);
     }
 
     private void OnSponsorBuyItemRequest(SponsorBuyItemRequestEvent ev, EntitySessionEventArgs args)
     {
-        var playerName = args.SenderSession.Name;
+        var session = args.SenderSession;
+        var playerName = session.Name;
 
-        if (!TryGetEntity(ev.PlayerNetId, out var serverUid))
+        if (!_prototypeManager.TryIndex(ev.ListingId, out var listing))
         {
-            _sawmill.Warning($"Player {playerName} attempted to buy item {ev.ItemPrototypeId} but entity {ev.PlayerNetId} not found");
+            _sawmill.Warning($"Player {playerName} attempted to buy unknown sponsor shop listing {ev.ListingId}");
             return;
         }
 
-        if (!EntityManager.HasComponent<CanHostGuardianComponent>(serverUid))
+        if (listing.Cost < 0 || !_prototypeManager.HasIndex<EntityPrototype>(listing.PrototypeId))
         {
-            _sawmill.Warning($"Player {playerName} attempted to buy item {ev.ItemPrototypeId} but missing CanHostGuardianComponent");
+            _sawmill.Error($"Sponsor shop listing {listing.ID} is invalid: cost {listing.Cost}, prototype {listing.PrototypeId}");
             return;
         }
 
-        var currentBalance = _sponsorManager.GetBalance(ev.SponsorName);
-
-        if (currentBalance >= ev.Cost)
+        if (!_sponsorManager.IsSponsor(playerName))
         {
-            _sponsorManager.DeductBalance(ev.SponsorName, ev.Cost);
-            SpawnItem(serverUid.Value, ev.ItemPrototypeId);
+            _sawmill.Warning($"Player {playerName} attempted to buy {listing.ID} but is not a sponsor");
+            return;
+        }
 
-            var updatedBalance = _sponsorManager.GetBalance(ev.SponsorName);
-            _sawmill.Info($"Player {playerName} (sponsor: {ev.SponsorName}) successfully bought item {ev.ItemPrototypeId} for {ev.Cost} tokens. New balance: {updatedBalance}");
+        if (session.AttachedEntity is not { Valid: true } playerUid)
+        {
+            _sawmill.Warning($"Player {playerName} attempted to buy {listing.ID} without an attached entity");
+            return;
+        }
 
-            RaiseNetworkEvent(new SponsorBuyItemResponseEvent(updatedBalance), args.SenderSession.Channel);
+        if (!HasComp<CanHostGuardianComponent>(playerUid))
+        {
+            _sawmill.Warning($"Player {playerName} attempted to buy {listing.ID} but missing CanHostGuardianComponent");
+            return;
+        }
+
+        var currentBalance = _sponsorManager.GetBalance(playerName);
+
+        if (currentBalance >= listing.Cost)
+        {
+            _sponsorManager.DeductBalance(playerName, listing.Cost);
+            SpawnItem(playerUid, listing.PrototypeId);
+
+            var updatedBalance = _sponsorManager.GetBalance(playerName);
+            _sawmill.Info($"Player {playerName} successfully bought {listing.ID} ({listing.PrototypeId}) for {listing.Cost} tokens. New balance: {updatedBalance}");
+
+            RaiseNetworkEvent(new SponsorBuyItemResponseEvent(updatedBalance), session.Channel);
         }
         else
         {
-            _sawmill.Warning($"Player {playerName} (sponsor: {ev.SponsorName}) attempted to buy item {ev.ItemPrototypeId} for {ev.Cost} tokens but has insufficient balance: {currentBalance}");
-            var updatedBalance = _sponsorManager.GetBalance(ev.SponsorName);
-            RaiseNetworkEvent(new SponsorBuyItemResponseEvent(updatedBalance), args.SenderSession.Channel);
+            _sawmill.Warning($"Player {playerName} attempted to buy {listing.ID} for {listing.Cost} tokens but has insufficient balance: {currentBalance}");
+            RaiseNetworkEvent(new SponsorBuyItemResponseEvent(currentBalance), session.Channel);
         }
     }
 

@@ -1,3 +1,4 @@
+using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization;
 
 namespace Content.Shared._Horizon.Sponsors.Systems
@@ -5,12 +6,6 @@ namespace Content.Shared._Horizon.Sponsors.Systems
     [Serializable, NetSerializable]
     public sealed class SponsorCheckRequestEvent : EntityEventArgs
     {
-        public string SponsorName { get; }
-
-        public SponsorCheckRequestEvent(string sponsorName)
-        {
-            SponsorName = sponsorName;
-        }
     }
 
     [Serializable, NetSerializable]
@@ -31,17 +26,11 @@ namespace Content.Shared._Horizon.Sponsors.Systems
     [Serializable, NetSerializable]
     public sealed class SponsorBuyItemRequestEvent : EntityEventArgs
     {
-        public string SponsorName { get; }
-        public int Cost { get; }
-        public NetEntity PlayerNetId { get; }
-        public string ItemPrototypeId { get; }
+        public ProtoId<SponsorShopListingPrototype> ListingId { get; }
 
-        public SponsorBuyItemRequestEvent(string sponsorName, int cost, NetEntity playerNetId, string itemPrototypeId)
+        public SponsorBuyItemRequestEvent(ProtoId<SponsorShopListingPrototype> listingId)
         {
-            SponsorName = sponsorName;
-            Cost = cost;
-            PlayerNetId = playerNetId;
-            ItemPrototypeId = itemPrototypeId;
+            ListingId = listingId;
         }
     }
 
