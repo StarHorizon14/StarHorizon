@@ -1,0 +1,33 @@
+# Horizon: копия правила Changeling из /Prototypes/GameRules/roundstart.yml,
+# так как вся папка /Prototypes/GameRules игнорируется (ignoredPrototypes.yml).
+- type: entity
+  id: HorizonChangeling
+  parent: BaseGameRule
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: ChangelingRule
+  - type: GameRule
+    minPlayers: 25
+  - type: AntagSelection
+    agentName: changeling-round-end-agent-name
+    selectionTime: IntraPlayerSpawn
+    definitions:
+    - prefRoles: [ Changeling ]
+      max: 3
+      playerRatio: 15
+      briefing:
+        text: changeling-role-greeting
+        color: Red
+        sound: /Audio/Ambience/Antag/changeling_start.ogg
+      components:
+      - type: ChangelingDevour
+      - type: ChangelingIdentity
+      - type: ChangelingTransform
+      - type: ActionGrant
+        actions:
+        - ActionRetractableItemArmBlade
+      mindRoles:
+      - MindRoleChangeling
+  - type: AntagObjectives
+    objectives:
+    - ChangelingSurviveObjective
