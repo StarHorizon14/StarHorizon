@@ -1,3 +1,4 @@
+using Robust.Shared.Prototypes;
 using Content.Shared.Administration.Logs;
 using Content.Shared.Database;
 using Content.Shared.Examine;
@@ -22,8 +23,7 @@ public abstract partial class SharedHandLabelerSystem : EntitySystem
     [Dependency] private EntityWhitelistSystem _whitelistSystem = default!;
     [Dependency] private TagSystem _tagSystem = default!; // Frontier: prevent labelling PseudoItems
 
-    [ValidatePrototypeId<TagPrototype>] // Frontier: prevent labelling PseudoItems
-    private const string PreventTag = "PreventLabel"; // Frontier: prevent labelling PseudoItems
+    private static readonly ProtoId<TagPrototype> PreventTag = "PreventLabel"; // Frontier: prevent labelling PseudoItems
 
     public override void Initialize()
     {

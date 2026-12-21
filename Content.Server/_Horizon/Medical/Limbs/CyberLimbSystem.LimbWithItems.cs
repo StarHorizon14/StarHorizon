@@ -222,9 +222,9 @@ public sealed partial class CyberLimbSystem
                         totalResistance.Coefficients[type] = Math.Max(_armorBlockers[type], totalResistance.Coefficients[type]);
                     }
                 }
-                foreach (var (type, reduction) in list.FlatReduction)
+                foreach (var (type, reduction) in list.FlatReductions)
                 {
-                    totalResistance.FlatReduction[type] += Math.Max(0, reduction);
+                    totalResistance.FlatReductions[type] += Math.Max(0, reduction);
                 }
             }
         }

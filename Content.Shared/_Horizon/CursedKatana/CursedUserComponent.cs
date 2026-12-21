@@ -1,6 +1,5 @@
 ﻿using Robust.Shared.Prototypes;
 using Robust.Shared.GameStates;
-using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom.Prototype;
 
 namespace Content.Shared._Horizon.CursedKatana;
 
@@ -16,12 +15,12 @@ public sealed partial class CursedUserComponent : Component
     [DataField("maskUid")]
     public EntityUid? MaskUid;
 
-    [DataField("demonMaskPrototype", customTypeSerializer: typeof(PrototypeIdSerializer<EntityPrototype>))]
-    public string DemonMaskPrototype = "DemonMask";
+    [DataField("demonMaskPrototype")]
+    public EntProtoId DemonMaskPrototype = "DemonMask";
 
     [ViewVariables(VVAccess.ReadWrite)]
-    [DataField("getDemonMaskAction", customTypeSerializer: typeof(PrototypeIdSerializer<EntityPrototype>))]
-    public string GetDemonMaskAction = "ActionGetDemonMask";
+    [DataField("getDemonMaskAction")]
+    public EntProtoId GetDemonMaskAction = "ActionGetDemonMask";
 
     [DataField, AutoNetworkedField]
     public EntityUid? GetDemonMaskActionEntity;

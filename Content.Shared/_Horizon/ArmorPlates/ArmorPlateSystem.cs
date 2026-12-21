@@ -313,9 +313,9 @@ public sealed partial class ArmorPlateSystem : EntitySystem
             result.Coefficients[type] = MathF.Max(scaled, MathF.Min(coefficient, 1f - MaxReduction));
         }
 
-        foreach (var (type, flat) in plate.Modifiers.FlatReduction)
+        foreach (var (type, flat) in plate.Modifiers.FlatReductions)
         {
-            result.FlatReduction[type] = flat > 0f ? flat * factor : flat;
+            result.FlatReductions[type] = flat > 0f ? flat * factor : flat;
         }
 
         return result;
@@ -433,15 +433,15 @@ public sealed partial class ArmorPlateSystem : EntitySystem
         {
             msg.PushNewline();
             msg.AddMarkupOrThrow(Loc.GetString("armor-coefficient-value",
-                ("type", Loc.GetString("armor-damage-type-" + type.ToLower())),
+                ("type", Loc.GetString("armor-damage-type-" + type.Id.ToLower())),
                 ("value", RoundForDisplay((1f - coefficient) * 100))));
         }
 
-        foreach (var (type, flat) in modifiers.FlatReduction)
+        foreach (var (type, flat) in modifiers.FlatReductions)
         {
             msg.PushNewline();
             msg.AddMarkupOrThrow(Loc.GetString("armor-reduction-value",
-                ("type", Loc.GetString("armor-damage-type-" + type.ToLower())),
+                ("type", Loc.GetString("armor-damage-type-" + type.Id.ToLower())),
                 ("value", RoundForDisplay(flat))));
         }
 

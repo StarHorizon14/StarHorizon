@@ -11,6 +11,8 @@ using Content.Shared.Weapons.Melee;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Map; // WOLFGATE(Cleaning)
 using Robust.Shared.Map.Components;
+using System.Linq;
+using Content.Shared.Chemistry.Reagent;
 using Robust.Shared.Prototypes;
 
 namespace Content.Shared.Fluids;
@@ -190,7 +192,7 @@ public abstract partial class SharedAbsorbentSystem : EntitySystem
         // Prioritize transferring non-evaporatives if absorbent has any
         var contaminants = SolutionContainer.SplitSolutionWithout(absorbentSoln,
             transferAmount,
-            Puddle.GetAbsorbentReagents(absorbentSoln.Comp.Solution));
+            Puddle.GetAbsorbentReagents(absorbentSoln.Comp.Solution).Select(r => new ProtoId<ReagentPrototype>(r)).ToArray());
 
         SolutionContainer.TryAddSolution(refillableSoln,
             contaminants.Volume > 0
@@ -211,7 +213,7 @@ public abstract partial class SharedAbsorbentSystem : EntitySystem
     {
         var contaminantsFromAbsorbent = SolutionContainer.SplitSolutionWithout(absorbentSoln,
             absorbEnt.Comp.PickupAmount,
-            Puddle.GetAbsorbentReagents(absorbentSoln.Comp.Solution));
+            Puddle.GetAbsorbentReagents(absorbentSoln.Comp.Solution).Select(r => new ProtoId<ReagentPrototype>(r)).ToArray());
 
         var absorbentSolution = absorbentSoln.Comp.Solution;
         if (contaminantsFromAbsorbent.Volume == FixedPoint2.Zero

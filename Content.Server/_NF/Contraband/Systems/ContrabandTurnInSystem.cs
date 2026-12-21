@@ -151,11 +151,11 @@ public sealed partial class ContrabandTurnInSystem : SharedContrabandTurnInSyste
 
                 if (TryComp<ContrabandComponent>(ent, out var comp))
                 {
-                    if (!comp.TurnInValues.ContainsKey(console.RewardType))
+                    if (!comp.TurnInValues.ContainsKey(console.RewardType.Id))
                         continue;
 
                     toSell.Add(ent);
-                    var value = comp.TurnInValues[console.RewardType];
+                    var value = comp.TurnInValues[console.RewardType.Id];
                     if (value <= 0)
                         continue;
                     amount += value;
