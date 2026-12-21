@@ -1,11 +1,11 @@
-ent-NFBaseWeaponFrameEnergyPistol = { ent-NFBaseWeaponEncumbrancePistol }
+ent-NFBaseWeaponFrameEnergyPistol = { ent-BaseWeaponBatterySmall }
     .suffix = Frontier
     .desc = { ent-NFBaseWeaponEncumbrancePistol.desc }
 ent-NFBaseWeaponFrameEnergyPistolNanotrasen = { ent-NFBaseWeaponFrameEnergyPistol }
     .desc = { ent-NFBaseWeaponFrameEnergyPistol.desc }
 ent-NFBaseWeaponFrameEnergyPistolFrontierGunsmith = { ent-NFBaseWeaponFrameEnergyPistol }
     .desc = { ent-NFBaseWeaponFrameEnergyPistol.desc }
-ent-NFBaseWeaponFrameEnergyPistolPowerCell = { ent-NFBaseWeaponEncumbrancePistol }
+ent-NFBaseWeaponFrameEnergyPistolPowerCell = { ent-BaseWeaponPowerCellSmall }
     .suffix = Frontier
     .desc = { ent-NFBaseWeaponEncumbrancePistol.desc }
 ent-NFBaseWeaponFrameEnergyPistolNanotrasenPowerCell = { ent-NFBaseWeaponFrameEnergyPistolPowerCell }

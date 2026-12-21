@@ -1,0 +1,12 @@
+ent-VehicleHumveeTurret = humvee turret
+    .desc = A roof-mounted humvee turret.
+ent-VehicleHumveeTurretArmed = humvee turret
+    .desc = A roof-mounted humvee turret pre-fitted with its cannon.
+ent-VehicleHumveeARCTurret = humvee turret
+    .desc = A roof-mounted humvee turret pre-fitted with its ARC cannon.
+ent-VehicleHumveeCannon = humvee cannon
+    .desc = A fixed forward cannon for a humvee hardpoint.
+ent-VehicleHumveeARCCannon = ARC cannon
+    .desc = A burst-fire cannon configured for an ARC humvee turret.
+ent-VehicleHumveeLauncher = humvee launcher
+    .desc = A launcher hardpoint for a humvee.

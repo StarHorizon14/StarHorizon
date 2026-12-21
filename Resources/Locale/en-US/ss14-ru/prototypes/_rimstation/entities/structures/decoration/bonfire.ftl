@@ -1,0 +1,9 @@
+ent-BonfireEvent = костёр
+    .desc = Что может быть лучше, чем поздний вечер под небом с гитарой и друзьями?
+    .suffix = RimStation
+ent-BonfireEventHalfOff = затухающий костёр
+    .desc = Похоже, этот огонь начинает угасать.
+    .suffix = RimStation
+ent-BonfireEventOff = потухший костёр
+    .desc = Этот огонь затух, похоже он бесполезен.
+    .suffix = RimStation

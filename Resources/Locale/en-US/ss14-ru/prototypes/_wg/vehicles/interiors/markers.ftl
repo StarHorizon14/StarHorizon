@@ -1,0 +1,11 @@
+ent-RMCBlockerVehicle = vehicle blocker
+    .suffix = RMC, Blocker
+    .desc = { ent-MarkerBase.desc }
+ent-RMCWallInvisibleBulletBlocker = wall blocker
+    .suffix = Projectile Blocker
+    .desc = { ent-MarkerBase.desc }
+ent-RMCWallInvisibleBulletLightBlocker = wall blocker
+    .suffix = Projectile + Light Blocker
+    .desc = { ent-MarkerBase.desc }
+ent-VehiclePeekAnchor = { ent-MarkerBase }
+    .desc = { ent-MarkerBase.desc }

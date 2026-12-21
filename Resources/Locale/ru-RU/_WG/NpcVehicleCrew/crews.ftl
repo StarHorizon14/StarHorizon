@@ -2,7 +2,6 @@
 wg-vehicle-crew-role-driver = Водитель
 wg-vehicle-crew-role-gunner = Стрелок
 wg-vehicle-crew-role-trooper = Десантник
-
 # Названия экипажей в админ-панели
 wg-vehicle-crew-name-pirate-humvee = Пиратский хамви
 wg-vehicle-crew-name-pirate-tank = Пиратский танк

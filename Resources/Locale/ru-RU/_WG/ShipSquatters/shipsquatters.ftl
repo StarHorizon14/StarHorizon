@@ -1,5 +1,4 @@
 wg-ship-squatter-verb-talk = Поговорить
-
 wg-ship-squatter-board-1 = Эй! Теперь это мой корабль.
 wg-ship-squatter-board-2 = Право захватчика. Почитай на досуге.
 wg-ship-squatter-board-3 = Вытирай ноги. Я тут живу.
@@ -22,7 +21,6 @@ wg-ship-squatter-calm-2 = Ладно. Забудем об этом.
 wg-ship-squatter-beat-1 = Не лезь в мой дом.
 wg-ship-squatter-beat-2 = И лежи.
 wg-ship-squatter-beat-3 = В следующий раз стучи.
-
 wg-ship-squatter-dialogue-claim = Теперь это мой корабль. Право захватчика. Я не уйду.
 wg-ship-squatter-dialogue-ask = Убирайся с моего корабля.
 wg-ship-squatter-dialogue-please = Пожалуйста? Я по-хорошему.

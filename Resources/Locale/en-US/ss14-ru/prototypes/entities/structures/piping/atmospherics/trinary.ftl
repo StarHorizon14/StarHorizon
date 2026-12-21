@@ -1,7 +1,9 @@
-ent-GasTrinaryBase = { ent-RecyclableItemSteelSmall }
-    .desc = { ent-RecyclableItemSteelSmall.desc }
-ent-GasFilter = gas filter
+ent-GasTrinaryBase = { ent-GasPipeBase }
+    .desc = { ent-GasPipeBase.desc }
+ent-GasFilterBase = gas filter
     .desc = Very useful for filtering gases.
+ent-GasFilter = { ent-GasFilterBase }
+    .desc = { ent-GasFilterBase.desc }
 ent-GasFilterFlipped = gas filter
     .suffix = Flipped
     .desc = { ent-GasFilter.desc }

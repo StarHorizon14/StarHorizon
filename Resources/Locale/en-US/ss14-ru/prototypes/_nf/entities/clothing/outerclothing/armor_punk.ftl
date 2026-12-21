@@ -9,4 +9,4 @@ ent-ClothingOuterArmorPunkRandomized = punk armor
     .desc = { ent-ClothingOuterArmorPunkGreen.desc }
 ent-ClothingOuterArmorElitePunkRandomized = punk heavy armor
     .suffix = Random visuals
-    .desc = { ent-ClothingOuterStorageBase.desc }
+    .desc = { ent-ClothingOuterArmorBulletproof.desc }

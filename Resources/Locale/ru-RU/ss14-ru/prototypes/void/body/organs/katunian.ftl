@@ -1,4 +1,4 @@
 ent-OrganKatunianStomach = { ent-OrganAnimalStomach }
-    .desc = { ent-OrganAnimalStomach.desc }
+    .desc = { ent-OrganHumanStomach.desc }
 ent-OrganKatunianHeart = сердце
-    .desc = { ent-BaseArachnidOrgan.desc }
+    .desc = { ent-OrganHumanHeart.desc }

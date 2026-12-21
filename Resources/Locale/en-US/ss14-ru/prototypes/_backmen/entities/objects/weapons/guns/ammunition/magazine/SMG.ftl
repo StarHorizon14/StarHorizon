@@ -12,5 +12,5 @@ ent-MagazinePistolBoxSubMachineGun = SMG box magazine (9x17 mm)
     .desc = { ent-BaseItem.desc }
 ent-MagazinePistolDrumSubMachineGun = SMG Drum magazine (9x17 mm)
     .desc = { ent-BaseItem.desc }
-ent-MagazinePistolTopSubMachineGun = SMG top mounted magazine (9x17 mm)
+ent-MagazinePistolTopSubMachineGun = SMG top mounted magazine (5,7x28)
     .desc = { ent-BaseItem.desc }

@@ -1,5 +1,6 @@
 import copy
 import logging
+import os
 import re
 
 from fluent.syntax import ast, FluentSerializer
@@ -85,6 +86,7 @@ class KeyFinder:
         self.fix_empty_references()
         self.log_not_exist_en_keys()
         self.ru.save()
+        self.remove_the_function()
 
     def process_file(self, en_file: LocaleFile):
         relative_path = self.en.get_relative_path(en_file.full_path)
@@ -265,6 +267,37 @@ class KeyFinder:
                 return False
 
         return True
+
+    # В русском нет артиклей, а THE() подставляет английский "the".
+    # { THE($x) } → { $x }, CAPITALIZE(THE($x)) → CAPITALIZE($x).
+    # Правится текст файла, а не AST, чтобы не менять форматирование написанных вручную файлов
+    THE_PATTERN = re.compile(r'\bTHE\(\s*(\$[A-Za-z][\w-]*)\s*\)')
+
+    def remove_the_function(self):
+        changed_files = 0
+        replaced = 0
+
+        for ru_file in self.ru.files:
+            if not os.path.isfile(ru_file.full_path):
+                continue
+
+            with open(ru_file.full_path, 'r', encoding='utf8', newline='') as file:
+                data = file.read()
+
+            new_data, count = self.THE_PATTERN.subn(r'\1', data)
+
+            if not count:
+                continue
+
+            with open(ru_file.full_path, 'w', encoding='utf8', newline='') as file:
+                file.write(new_data)
+
+            changed_files += 1
+            replaced += count
+            logging.info(f'Убрано THE(): {count} → {ru_file.full_path}')
+
+        if replaced:
+            logging.info(f'Всего убрано THE(): {replaced} в файлах: {changed_files}')
 
     def log_not_exist_en_keys(self):
         without_prototype = 0

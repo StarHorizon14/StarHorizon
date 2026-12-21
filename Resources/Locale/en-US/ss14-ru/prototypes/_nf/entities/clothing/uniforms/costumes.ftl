@@ -1,0 +1,10 @@
+ent-ClothingKimonoAutumnal = autumnal kimono
+    .desc = Love falling in piles of crunchy leaves.
+ent-ClothingKimonoCallestia = callestia kimono
+    .desc = Made of unknown fabrics not known in Nanotrassen space, still under investigation.
+ent-ClothingKimonoFineprint = fineprint kimono
+    .desc = Laws, Permits, Logs, and Citations. All under the guise of red tape and white lies.
+ent-ClothingKimonoScales = scale kimono
+    .desc = Rawr, you're a fire breathing dragon. Carps still hate you.
+ent-ClothingKimonoSunflower = sunflower kimono
+    .desc = It's time to grow flowers and either eat or put in hair.

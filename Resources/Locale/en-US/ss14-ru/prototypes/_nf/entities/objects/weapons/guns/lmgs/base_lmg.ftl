@@ -1,7 +1,7 @@
-ent-NFBaseWeaponFrameLightMachineGun = { ent-NFBaseWeaponEncumbranceSniper }
+ent-NFBaseWeaponFrameLightMachineGun = { ent-NFBaseItemWeaponGunMagazineFed }
     .suffix = Frontier
     .desc = { ent-NFBaseWeaponEncumbranceSniper.desc }
-ent-NFBaseWeaponFrameLightMachineGunGorlex = { ent-BaseC3SyndicateContraband }
+ent-NFBaseWeaponFrameLightMachineGunGorlex = { ent-NFBaseWeaponFrameLightMachineGun }
     .desc = { ent-BaseC3SyndicateContraband.desc }
 ent-NFBaseWeaponLightMachineGunChamber20 = { "" }
     .desc = { "" }

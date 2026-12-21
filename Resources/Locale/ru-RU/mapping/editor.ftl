@@ -6,3 +6,4 @@ mapping-erase-entity = Удалить энтити
 mapping-erase-decal = Удалить декаль
 
 # WOLFGATE(Spawning)
+

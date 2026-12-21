@@ -1,0 +1,10 @@
+ent-WGMobDwellerBase = { ent-MobNonHumanHostileBase }
+    .desc = { ent-MobNonHumanHostileBase.desc }
+ent-WGMobDweller = space dweller
+    .desc = Whoever this was came aboard a long time ago and never left. It does not want company.
+ent-WGMobDwellerHooded = hooded dweller
+    .desc = It has cut eyeholes in a sack and sharpened a kitchen cleaver. It has had time to practise.
+ent-WGMobDwellerKing = dweller king
+    .desc = The others made the crown, and the cloak was the last captain's. The ship's papers are still on him.
+ent-WGSalvageClaim = ship's papers
+    .desc = The registry papers of an unowned ship, greasy and much handled. Use them aboard her, with an ID card that holds no deed, and she is yours.

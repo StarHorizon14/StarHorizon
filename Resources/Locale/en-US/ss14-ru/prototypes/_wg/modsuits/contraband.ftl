@@ -1,0 +1,14 @@
+ent-BaseWGModsuitSyndicateContraband = { "" }
+    .desc = { "" }
+ent-BaseWGModsuitSecurityContraband = { "" }
+    .desc = { "" }
+ent-WGCandelaBeacon = Candela beacon
+    .desc = A compact beacon spool compatible with the MOD "Candela" module.
+ent-BaseWGModsuitMedicalContraband = { "" }
+    .desc = { "" }
+ent-BaseWGModsuitEngineeringContraband = { "" }
+    .desc = { "" }
+ent-BaseWGModsuitCargoContraband = { "" }
+    .desc = { "" }
+ent-BaseWGModsuitCommandContraband = { "" }
+    .desc = { "" }

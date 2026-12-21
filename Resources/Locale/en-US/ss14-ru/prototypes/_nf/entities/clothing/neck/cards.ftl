@@ -1,4 +1,4 @@
-ent-NFBaseClothingNeckCard = { ent-RecyclableItemPlasticTiny }
+ent-NFBaseClothingNeckCard = { ent-Clothing }
     .desc = { ent-RecyclableItemPlasticTiny.desc }
 ent-NFClothingNeckCardReporter = reporter card
     .desc = A press pass identifying the bearer as a member of the news media.

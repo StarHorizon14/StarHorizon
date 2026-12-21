@@ -37,6 +37,3 @@ ent-WeaponRifleSCARAB = SCARAB
 ent-WeaponRifleUTAPM1 = UTAP Mark 1
     .desc = Штурмовая винтовка производства "Interdyne", облегченный вариант Марк 2, используется зачастую частными охранными организациями.
     .suffix = Backman, Штурмовая винтовка
-ent-WeaponRifleInteQAKM = AKM
-    .desc = Iconic weapon of war. Uses 7.62x39 ammo. It is painted in the InteQ brand color.
-    .suffix = Rifle

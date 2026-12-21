@@ -1,0 +1,16 @@
+ent-WGBaseMinigameHost = { ent-WGBaseTrader }
+    .desc = { ent-WGBaseTrader.desc }
+ent-WGBaseMinigameHostWild = { ent-WGBaseMinigameHost }
+    .desc = { ent-WGBaseMinigameHost.desc }
+ent-WGMinigameDealer = Vesna Kade
+    .desc = Deals cards, rolls dice and keeps a lockbox. Pay to play; the house pays big when it loses.
+    .suffix = Minigames, Dealer
+ent-WGMinigameSage = Old Tamsin
+    .desc = An old woman with a head full of riddles and a pile of ore she never seems to lose.
+    .suffix = Minigames, Sage
+ent-WGMinigameGambler = Dusty Rourke
+    .desc = A drifter with a deck of cards, a cup of dice and a habit of losing slowly.
+    .suffix = Minigames, Gambler
+ent-WGMinigameOldMiner = Ezra Holloway
+    .desc = A hermit miner older than the tunnels he lives in. He plays for ore, not money.
+    .suffix = Minigames, Old Wise Miner

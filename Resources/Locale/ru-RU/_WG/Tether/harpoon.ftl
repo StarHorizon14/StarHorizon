@@ -13,6 +13,5 @@ wg-harpoon-turret-examine-cable = Её буксирный трос встрое�
 wg-harpoon-turret-examine-fire = Зарядите гарпуны вручную, пристегнитесь, затем включите боевой режим и щёлкните для выстрела. Чтобы гарпун зацепился, нужно попасть прямо.
 wg-harpoon-examine-load = Зарядите его в гарпунную турель. Собственный трос турели привяжется к нему, когда он зацепится.
 wg-harpoon-examine-shields = Гарпуны проходят сквозь корабельные щиты.
-
 wg-loc-harpoon-a-deck-mounted-harpoon-launcher-for-tow-cables = Палубная гарпунная установка для буксирных тросов.
 wg-loc-harpoon-harpoon-turret = гарпунная турель

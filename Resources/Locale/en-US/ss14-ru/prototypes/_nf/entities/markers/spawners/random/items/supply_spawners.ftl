@@ -1,6 +1,9 @@
 ent-SpawnDungeonLootClutterSalvage = random clutter
     .suffix = Loot (Frontier), Salvaging
     .desc = { ent-MarkerBasePlaceFree.desc }
+ent-SpawnDungeonLootClutterSalvageWithMines = random clutter
+    .suffix = Loot (Frontier), Salvaging, Unsafe (mines)
+    .desc = { ent-MarkerBasePlaceFree.desc }
 ent-SpawnDungeonLootToolsSalvage = random tool
     .suffix = Loot (Frontier), Salvaging
     .desc = { ent-MarkerBasePlaceFree.desc }

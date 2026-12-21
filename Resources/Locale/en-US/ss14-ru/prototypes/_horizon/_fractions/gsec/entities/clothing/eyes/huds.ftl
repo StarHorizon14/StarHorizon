@@ -1,0 +1,14 @@
+ent-ClothingEyesHudGSecBallistic = баллистические очки Горлекс
+    .desc = Стильные очки с защитой от осколков.
+    .suffix = GSec
+ent-ClothingEyesHudGSecBallisticOld = архаичные очки Горлекс
+    .desc = Стильные очки старой закалки.
+ent-ClothingEyesHudGSec = военный визор Горлекс
+    .desc = Продвинутая система обнаружения, помещённая в баллистические очки.
+    .suffix = GSec
+ent-ClothingEyesHudGSecMedical = медицинский визор Горлекс
+    .desc = Продвинутая система обнаружения, теперь со сканером здоровья!
+    .suffix = GSec
+ent-ClothingEyesHudGSecSpecial = { ent-ClothingEyesHudGSec }
+    .suffix = StarHorizon, Syndicate, GSec
+    .desc = { ent-ClothingEyesHudGSec.desc }

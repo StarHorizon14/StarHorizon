@@ -1,12 +1,12 @@
 cmd-adminkit-desc = Выдаёт предмет из набора наблюдателя или убирает удерживаемый.
-cmd-adminkit-help = Использование: {$command} give <ID предмета> | putaway
+cmd-adminkit-help = Использование: { $command } give <ID предмета> | putaway
 wg-observer-kit-title = Набор админ-наблюдателя
 wg-observer-kit-search = Поиск инструментов...
 wg-observer-kit-give = Выдать
 wg-observer-kit-put-away = Убрать
 wg-observer-kit-save = Сохранить раскладку
 wg-observer-kit-saved = Раскладка набора сохранена.
-wg-observer-kit-not-in-catalogue = «{$id}» — не предмет набора.
+wg-observer-kit-not-in-catalogue = «{ $id }» — не предмет набора.
 wg-observer-kit-unplaced-header = Не помещается.
 wg-observer-kit-unplaced-note = Эти предметы были в вашей сохранённой раскладке, но им не нашлось места. Выдайте их снова или оставьте.
 wg-observer-kit-category-engineering = Инженерия

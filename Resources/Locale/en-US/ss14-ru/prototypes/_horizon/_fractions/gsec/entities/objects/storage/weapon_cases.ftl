@@ -1,0 +1,17 @@
+ent-CrateBaseGSec = ящик Горлекс
+    .desc = Ящик из тёмной стали с зелёной маркировкой и эмблемой «Gorlex Securities LLC».
+ent-CrateSecureGSec = защищённый ящик Горлекс
+    .desc = Армированный ящик для хранения особо опасного оружия.
+    .suffix = Secure
+ent-CrateSecureGSecRestricted = { ent-CrateSecureGSec }
+    .suffix = GSec, Secure
+    .desc = { ent-CrateSecureGSec.desc }
+ent-WeaponCaseGSecLong = оружейный кейс Горлекс
+    .desc = Армированный ящик для хранения особо опасного оружия.
+    .suffix = GSec, Long
+ent-WeaponCaseGSecShort = оружейный кейс Горлекс
+    .suffix = GSec, Short
+    .desc = { ent-WeaponCaseGSecLong.desc }
+ent-WeaponCaseGSecHeavy = оружейный кейс Горлекс
+    .suffix = GSec, Heavy
+    .desc = { ent-WeaponCaseGSecLong.desc }

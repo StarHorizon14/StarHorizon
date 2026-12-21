@@ -1,4 +1,4 @@
-ent-BoxFolderSr = SR folder
+ent-BoxFolderSr = SR form folder
     .desc = A folder filled with paperwork templates.
     .suffix = Forms
 ent-PaperWrittenFrontierEmployment = employment contract

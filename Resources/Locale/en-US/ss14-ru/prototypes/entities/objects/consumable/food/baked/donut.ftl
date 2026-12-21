@@ -1,4 +1,4 @@
-ent-FoodDonutBase = { ent-VendPriceFoodBase100 }
+ent-FoodDonutBase = { ent-FoodInjectableBase }
     .desc = Goes great with robust coffee.
 ent-FoodDonutFruitBase = { ent-FoodDonutBase }
     .desc = { ent-FoodDonutBase.desc }

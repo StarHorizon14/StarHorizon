@@ -1,0 +1,15 @@
+ent-LVHIUplinkRadio = Терминал заказов LVHI
+    .desc = Портативный планшет связи с отделом снабжения Langstad-Voigt. Принимает кристаллизованные алмазы и спесо.
+    .suffix = LVHI
+ent-LVHIDiamondCrystal = кристаллизованный алмаз
+    .desc = Кристалл невероятной плотности. Используется как официальная валюта и ресурс фракции LVHI.
+    .suffix = 20 LVHI
+ent-LVHIDiamondCrystal1 = кристаллизованный алмаз (1 шт.)
+    .suffix = 1 LVHI
+    .desc = { ent-LVHIDiamondCrystal.desc }
+ent-LVHIDiamondCrystal5 = кристаллизованный алмаз (5 шт.)
+    .suffix = 5 LVHI
+    .desc = { ent-LVHIDiamondCrystal.desc }
+ent-LVHIDiamondCrystal10 = кристаллизованный алмаз (10 шт.)
+    .suffix = 10 LVHI
+    .desc = { ent-LVHIDiamondCrystal.desc }

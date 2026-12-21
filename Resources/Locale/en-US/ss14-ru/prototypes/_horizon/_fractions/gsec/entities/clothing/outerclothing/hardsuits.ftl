@@ -1,0 +1,12 @@
+ent-ClothingOuterEVASuitGSec = скафандр EVA Горлекс
+    .desc = Проверенное решение для защиты от невзгод космоса и вражеского огня
+    .suffix = GSec
+ent-ClothingOuterHardsuitGSec = скафандр Горлекс
+    .desc = Боевой скафандр, долговечен и прост в ремонте. Собственность "Gorlex Securities LLC".
+    .suffix = GSec
+ent-ClothingOuterHardsuitMedicGSec = скафандр санитара Горлекс
+    .desc = Боевой скафандр, дополнительно изолирован от химического воздействия. Собственность "Gorlex Securities LLC".
+    .suffix = GSec
+ent-ClothingOuterHardsuitGSecOfficer = скафандр офицера Горлекс
+    .desc = Усиленный скафандр Горлекс для использования в лобовых столкновениях.
+    .suffix = GSec

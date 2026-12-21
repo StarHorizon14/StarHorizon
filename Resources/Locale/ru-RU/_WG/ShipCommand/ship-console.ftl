@@ -1,12 +1,11 @@
 wg-ship-console-title = Командование кораблём
 wg-ship-console-refresh = Обновить
-wg-ship-console-header = {$ship} · вы: {$standing} · {$mode}
+wg-ship-console-header = { $ship } · вы: { $standing } · { $mode }
 wg-ship-console-mode-configure = можно менять настройки
 wg-ship-console-mode-view = только просмотр
 wg-ship-console-not-commanded = Эта консоль не на борту корабля под командованием.
-wg-ship-console-not-cleared-header = {$ship}: у вас нет допуска к этой консоли.
+wg-ship-console-not-cleared-header = { $ship }: у вас нет допуска к этой консоли.
 wg-ship-console-not-cleared = У вас нет допуска к изменению настроек корабля.
-
 wg-ship-console-tab-zones = Зоны
 wg-ship-console-tab-people = Люди
 wg-ship-console-tab-prices = Цены
@@ -16,22 +15,19 @@ wg-ship-console-tab-jobs = Должности
 wg-ship-console-tab-presets = Пресеты
 wg-ship-console-tab-pads = Площадки эвакуации
 wg-ship-console-tab-log = Журнал услуг
-
 wg-ship-console-standing-barred = в чёрном списке
 wg-ship-console-standing-guest = гость
 wg-ship-console-standing-staff = персонал
 wg-ship-console-standing-officer = офицер
 wg-ship-console-standing-admin = админ
 wg-ship-console-standing-owner = владелец
-
 wg-ship-console-remove = Убрать
 wg-ship-console-less = −
 wg-ship-console-more = +
 wg-ship-console-nobody = Никого.
-
 wg-ship-console-no-zones = У этого корабля нет зон.
-wg-ship-console-zone-doors = Дверей: {$doors}
-wg-ship-console-zone-lockers = Шкафчиков: {$lockers}
+wg-ship-console-zone-doors = Дверей: { $doors }
+wg-ship-console-zone-lockers = Шкафчиков: { $lockers }
 wg-ship-console-zone-all = Все зоны
 wg-ship-console-zone-public = Общая
 wg-ship-console-zone-staff = Служебная
@@ -45,7 +41,6 @@ wg-ship-console-response-barred = Любой из чёрного списка, �
 wg-ship-console-answer-ignore = Игнорировать
 wg-ship-console-answer-warn = Предупредить
 wg-ship-console-answer-hostile = Враждебно
-
 wg-ship-console-list-officers = Офицеры: управляют кораблём, но не меняют настройки
 wg-ship-console-list-staff = Персонал: служебные зоны и цены для персонала
 wg-ship-console-list-barred = Чёрный список: везде считаются абордажниками, в любых услугах на борту отказ
@@ -57,7 +52,6 @@ wg-ship-console-add-officers = Офицер
 wg-ship-console-add-staff = Персонал
 wg-ship-console-add-barred = В чёрный список
 wg-ship-console-admin-powers = Админы (и ивент-стафф, если он учитывается)
-
 wg-ship-console-switch-adminsinzones = Надетые карты админов открывают служебные и закрытые зоны
 wg-ship-console-switch-adminsatconsole = Админы меняют здесь настройки наравне с владельцем
 wg-ship-console-switch-adminsnevertargeted = Экипаж никогда не считает админа абордажником или целью
@@ -66,11 +60,10 @@ wg-ship-console-switch-eventstaffareadmins = Ивент-стафф считае�
 wg-ship-console-switch-ownerservedfree = Владельца обслуживают бесплатно
 wg-ship-console-switch-dockswelcome = Экипаж рад любому пристыковавшемуся кораблю
 wg-ship-console-switch-autorestaff = Автоматически пополнять потерянные посты
-
 wg-ship-console-free = Бесплатное обслуживание
 wg-ship-console-rules = Ценовые правила (действует наименьший множитель из подходящих правил)
 wg-ship-console-no-rules = Правил нет: все остальные платят обычную цену.
-wg-ship-console-rule-line = {$audience} · {$services} · ×{$multiplier}
+wg-ship-console-rule-line = { $audience } · { $services } · ×{ $multiplier }
 wg-ship-console-rule-on = Вкл
 wg-ship-console-rule-off = Выкл
 wg-ship-console-rule-new = Новое правило:
@@ -93,54 +86,48 @@ wg-ship-console-service-deposit = Ячейки хранения
 wg-ship-console-service-shipyard = Верфь
 wg-ship-console-service-all = Все услуги
 wg-ship-console-service-none = Ничего
-
 wg-ship-console-no-roster = У этого корабля нет расписания экипажа.
-wg-ship-console-restaff-delay = Пополнение через {$seconds} с
-wg-ship-console-restaff-cap = не больше {$count} в час
+wg-ship-console-restaff-delay = Пополнение через { $seconds } с
+wg-ship-console-restaff-cap = не больше { $count } в час
 wg-ship-console-staff-all = Занять все пустые посты
 wg-ship-console-staff = Занять
 wg-ship-console-stand-down = Снять с поста
 wg-ship-console-stand-up = Вернуть на пост
-wg-ship-console-slot-staffed = {$who}
+wg-ship-console-slot-staffed = { $who }
 wg-ship-console-slot-empty = Пусто
 wg-ship-console-slot-stooddown = Снят с поста
-wg-ship-console-slot-player = Игрок: {$who}
-
+wg-ship-console-slot-player = Игрок: { $who }
 wg-ship-console-no-jobs = У этого корабля нет должностей для игроков.
-wg-ship-console-job-open = открыто: {$count}
-wg-ship-console-job-held = занимает {$name}
+wg-ship-console-job-open = открыто: { $count }
+wg-ship-console-job-held = занимает { $name }
 wg-ship-console-job-release = Освободить
-
 wg-ship-console-no-vessel = Для этого корабля нельзя сохранять пресеты.
-wg-ship-console-presets-for = Ваши пресеты для {$vessel}. Их видите только вы.
+wg-ship-console-presets-for = Ваши пресеты для { $vessel }. Их видите только вы.
 wg-ship-console-no-presets = У вас нет пресетов для этого судна.
 wg-ship-console-preset-name = Имя пресета
 wg-ship-console-preset-save = Сохранить текущие настройки
 wg-ship-console-preset-load = Загрузить
 wg-ship-console-preset-delete = Удалить
 wg-ship-console-preset-delete-confirm = Удалить насовсем?
-wg-ship-console-bad-preset = Имя пресета — от 1 до {$max} букв, цифр, дефисов или подчёркиваний.
-wg-ship-console-preset-saved = Пресет {$name} сохранён.
-wg-ship-console-preset-loaded = Пресет {$name} загружен.
-wg-ship-console-preset-deleted = Пресет {$name} удалён.
-wg-ship-console-preset-missing = Пресета {$name} нет.
+wg-ship-console-bad-preset = Имя пресета — от 1 до { $max } букв, цифр, дефисов или подчёркиваний.
+wg-ship-console-preset-saved = Пресет { $name } сохранён.
+wg-ship-console-preset-loaded = Пресет { $name } загружен.
+wg-ship-console-preset-deleted = Пресет { $name } удалён.
+wg-ship-console-preset-missing = Пресета { $name } нет.
 wg-ship-console-preset-full = Для этого судна у вас максимальное число пресетов. Сначала удалите один.
-
 wg-ship-console-no-pads = У этого корабля нет площадок эвакуации.
 wg-ship-console-pad-admin = Админы
 wg-ship-console-pad-officer = Офицеры
 wg-ship-console-pad-staff = Персонал
-
 wg-ship-console-log-filter = Фильтр по человеку, услуге или чему угодно
-wg-ship-console-log-line = {$time} {$customer}: {$kind}, {$service}, {$what}; оплачено {$charged} из {$base} (правило {$rule})
+wg-ship-console-log-line = { $time } { $customer }: { $kind }, { $service }, { $what }; оплачено { $charged } из { $base } (правило { $rule })
 wg-ship-console-log-empty = Записей пока нет.
 wg-ship-service-drift = очистка от заноса
 wg-ship-service-repair = ремонт
-wg-ship-service-shop = магазин, предметов: {$items}
-wg-ship-service-recall = возвращение на площадку, вызвал {$who}
+wg-ship-service-shop = магазин, предметов: { $items }
+wg-ship-service-recall = возвращение на площадку, вызвал { $who }
 wg-ship-service-nobody = никто
-wg-ship-service-refused = Вы в чёрном списке {$ship}. Никто на борту не станет вас обслуживать.
-
+wg-ship-service-refused = Вы в чёрном списке { $ship }. Никто на борту не станет вас обслуживать.
 # Вкладка «Приказы»: постоянные приказы экипажу.
 wg-ship-console-callsign-placeholder = Позывной или пусто для названия корабля
 wg-ship-console-callsign-set = Задать позывной

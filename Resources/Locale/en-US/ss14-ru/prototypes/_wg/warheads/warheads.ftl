@@ -1,0 +1,12 @@
+ent-WGBaseWarhead = { ent-BaseStructure }
+    .desc = { ent-BaseStructure.desc }
+ent-WGWarheadTactical = tactical demolition warhead
+    .desc = A compact sub-kiloton device on a hand cart. Set the timer, flip the switch, walk away briskly.
+ent-WGWarheadField = field nuclear warhead
+    .desc = A wheeled multi-kiloton warhead. Two keyholders have to turn their keys together.
+ent-WGWarheadStrategic = strategic nuclear device
+    .desc = A megaton-class device on a launch cradle. It does not damage a station so much as remove it.
+ent-WGWarheadScuttleTerminal = scuttling warhead terminal
+    .desc = A ship self-destruct charge. Arm it with two keys, or take the safety off and wire it to a detonator.
+ent-WGDeadManSwitch = dead-man switch
+    .desc = A grip trigger. Once squeezed, letting go for any reason sets off whatever it is linked to.

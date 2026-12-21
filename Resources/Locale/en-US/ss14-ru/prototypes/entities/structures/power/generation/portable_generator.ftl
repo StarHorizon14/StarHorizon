@@ -5,7 +5,7 @@ ent-PortableGeneratorSwitchableBase = { ent-PortableGeneratorBase }
 ent-PortableGeneratorPacman = P.A.C.M.A.N. portable generator
     .desc =
         A flexible backup generator for powering a variety of equipment.
-        Runs off solid plasma sheets and is rated for up to 25 kW.
+        Runs off solid plasma sheets and is rated for up to 30 kW.
     .suffix = Plasma, 20 kW
 ent-PortableGeneratorSuperPacman = S.U.P.E.R.P.A.C.M.A.N. portable generator
     .desc =
@@ -15,6 +15,6 @@ ent-PortableGeneratorSuperPacman = S.U.P.E.R.P.A.C.M.A.N. portable generator
 ent-PortableGeneratorJrPacman = J.R.P.A.C.M.A.N. portable generator
     .desc =
         A small generator capable of powering individual rooms, in case of emergencies.
-        Runs off welding fuel and is rated for up to 15 kW.
+        Runs off welding fuel or ethanol and is rated for up to 15 kW.
         Rated ages 3 and up.
-    .suffix = Welding Fuel, 5 kW
+    .suffix = Welding Fuel, 6 kW

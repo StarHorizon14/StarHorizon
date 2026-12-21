@@ -1,0 +1,9 @@
+ent-ClothingUnderwearBottomBigPantiesAnCo = казмиевые трусы
+    .desc = Стандартизированные трусы из нановолокна казмия, такая же ткань, только еще и прочная.
+    .suffix = StarHorizon, AnCo
+ent-ClothingUnderwearBottomMediumPantiesAnCo = казмиевые трусики
+    .desc = Стандартизированные трусики из нановолокна казмия, такая же ткань, только еще и прочная.
+    .suffix = StarHorizon, AnCo
+ent-ClothingUnderwearBottomSmallPantiesAnCo = казмиевые стринги
+    .desc = Стандартизированные стринги из нановолокна казмия, такая же ткань, только еще и прочная.
+    .suffix = StarHorizon, AnCo

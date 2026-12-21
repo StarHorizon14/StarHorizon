@@ -11,7 +11,6 @@ anco-weapon-case-hack-timer = { $seconds } с
 anco-weapon-case-hack-timer-idle = 30 с после первого ответа
 anco-weapon-case-hack-attempts = Попытки: { $attempts } / { $max }
 anco-weapon-case-hack-condition-header = Условие: серийный номер дорожки
-
 anco-hack-rule-letter-repeat = какая-либо буква повторяется
 anco-hack-rule-has-a = содержит букву A
 anco-hack-rule-has-s = содержит букву S

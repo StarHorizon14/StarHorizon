@@ -1,10 +1,11 @@
 mame-arcade-title = Ретро-аркада
 mame-arcade-library-title = Библиотека игр
-mame-arcade-library-summary = Готово: { $ready } · неполных: { $incomplete } · { $zips ->
-    [one] { $zips } zip
-    [few] { $zips } zip
-   *[other] { $zips } zip
-} в вашей папке ROM
+mame-arcade-library-summary =
+    Готово: { $ready } · неполных: { $incomplete } · { $zips ->
+        [one] { $zips } zip
+        [few] { $zips } zip
+       *[other] { $zips } zip
+    } в вашей папке ROM
 mame-arcade-empty-library = Ваша библиотека пуста. Этот автомат запускает ваши собственные наборы MAME для Neo Geo и CPS2 от Capcom: импортируйте zip каждой игры, а для игр Neo Geo — neogeo.zip с BIOS. Они остаются на вашем компьютере и никуда не загружаются.
 mame-arcade-no-bios = BIOS Neo Geo не найден. Импортируйте neogeo.zip, иначе ни одна игра Neo Geo не запустится.
 mame-arcade-unused-zips = Не игра для этого автомата: { $zips }
@@ -17,11 +18,12 @@ mame-arcade-refresh = Обновить
 mame-arcade-import-failed = Этот файл не является zip.
 mame-arcade-no-games = Ни в одном из ваших zip пока нет игры для этого автомата. Импортируйте набор MAME игры Neo Geo или CPS2, а для игр Neo Geo — neogeo.zip с BIOS.
 mame-arcade-game-ready = Готово
-mame-arcade-game-missing = Не хватает { $count ->
-    [one] { $count } файла
-    [few] { $count } файлов
-   *[other] { $count } файлов
-}
+mame-arcade-game-missing =
+    Не хватает { $count ->
+        [one] { $count } файла
+        [few] { $count } файлов
+       *[other] { $count } файлов
+    }
 mame-arcade-missing-list = Не хватает: { $files }
 mame-arcade-game-entry = { $title } ({ $year })
 mame-arcade-detail-maker = { $year } · { $maker } · { $board }
@@ -34,14 +36,12 @@ mame-arcade-detail-state = У вас есть сохранённое состо�
 mame-arcade-play = Играть
 mame-arcade-host = Создать игру на двоих
 mame-arcade-host-hint = Создав игру, вы позволяете второму игроку присоединиться на этом автомате. Ему нужны тот же набор и BIOS.
-
 mame-arcade-lobby-hosting = { $host } создал(а) игру { $game } на двоих.
 mame-arcade-lobby-need-game = { $host } создал(а) игру { $game }. Чтобы присоединиться, нужны тот же набор и BIOS.
 mame-arcade-lobby-waiting = Ожидание второго игрока в { $game }...
 mame-arcade-lobby-busy = { $host } и { $guest } играют в { $game }.
 mame-arcade-lobby-join = Присоединиться как игрок 2
 mame-arcade-lobby-cancel = Отмена
-
 mame-arcade-loading = Загрузка { $game }...
 mame-arcade-failed = Автомат завис. Откройте его снова, чтобы перезапустить.
 mame-arcade-quit = Выйти
@@ -53,7 +53,6 @@ mame-arcade-seat = { $game } · Игрок { $seat }, с { $partner } · зад�
 mame-arcade-waiting-partner = Ожидание другого игрока...
 mame-arcade-partner-left = Другой игрок вышел. Игрок { $seat } простаивает.
 mame-arcade-desynced = Две игры рассинхронизировались, теперь вы играете один.
-
 mame-arcade-showing = { $player } играет в { $game } на этом автомате.
 mame-arcade-cabinet-busy = Кто-то другой запустил игру на этом автомате раньше. Можно понаблюдать.
 mame-arcade-watch = Смотреть
@@ -64,7 +63,6 @@ mame-arcade-watch-waiting = Ожидание картинки...
 mame-arcade-watch-ended = Игра, которую вы смотрели, закончилась.
 mame-arcade-spectator-idle = На экране ничего нет.
 mame-arcade-status-watched = { $status } · смотрят: { $count }
-
 mame-arcade-deck-seat = { $seat }P
 mame-arcade-deck-you = Вы
 mame-arcade-deck-idle = Не играет

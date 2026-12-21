@@ -52,7 +52,6 @@ names-demon-first-male-dataset-50 = Церрос
 names-demon-first-male-dataset-51 = Шакс
 names-demon-first-male-dataset-52 = Экемон
 names-demon-first-male-dataset-53 = Элигор
-
 # Женские имена. Female names RU
 names-demon-first-female-dataset-1 = Абая
 names-demon-first-female-dataset-2 = Азария
@@ -107,7 +106,6 @@ names-demon-first-female-dataset-50 = Хиссис
 names-demon-first-female-dataset-51 = Эа
 names-demon-first-female-dataset-52 = Элара
 names-demon-first-female-dataset-53 = Элизия
-
 # Фамилии. Last names RU
 names-demon-last-dataset-1 = Айон
 names-demon-last-dataset-2 = Ахрен

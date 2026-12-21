@@ -14,5 +14,4 @@ weapon-wear-broken-blocked = Оружие сломано.
 weapon-wear-jam-bolt = Осечка! Передёрните затвор.
 weapon-wear-jam-stall = Осечка! Оружие на время отказывает.
 weapon-wear-stalled-blocked = Оружие ещё не отошло после осечки.
-
 weapon-wear-broken-name = { $baseName } (сломано)

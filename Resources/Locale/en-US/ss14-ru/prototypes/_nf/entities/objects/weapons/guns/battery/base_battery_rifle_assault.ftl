@@ -1,11 +1,15 @@
-ent-NFBaseWeaponFrameEnergyRifleAssault = { ent-NFBaseWeaponEncumbranceRifleAssault }
+ent-NFBaseWeaponFrameEnergyRifleAssault = { ent-BaseWeaponBattery }
     .suffix = Frontier
     .desc = { ent-NFBaseWeaponEncumbranceRifleAssault.desc }
 ent-NFBaseWeaponFrameEnergyRifleAssaultNanotrasen = { ent-NFBaseWeaponFrameEnergyRifleAssault }
     .desc = { ent-NFBaseWeaponFrameEnergyRifleAssault.desc }
-ent-NFBaseWeaponFrameEnergyRifleAssaultCybersun = { ent-BaseC3Contraband }
+ent-NFBaseWeaponFrameEnergyRifleAssaultCybersun = { ent-NFBaseWeaponFrameEnergyRifleAssault }
     .desc = { ent-BaseC3Contraband.desc }
+ent-NFBaseWeaponFrameEnergyRifleAssaultChildrenOfTheAtom = { ent-NFBaseWeaponFrameEnergyRifleAssault }
+    .desc = { ent-NFBaseWeaponFrameEnergyRifleAssault.desc }
 ent-NFBaseWeaponEnergyRifleAssaultFireModes = { "" }
+    .desc = { "" }
+ent-NFBaseWeaponEnergyRifleAssaultLaserRepeater = { "" }
     .desc = { "" }
 ent-NFBaseWeaponEnergyRifleAssaultHitScanPulse = { "" }
     .desc = { "" }

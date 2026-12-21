@@ -4,3 +4,6 @@ ent-WeaponPistolAnCo = Игла
 ent-WeaponAutoPistolAnCo = Роевик
     .desc = Модифицированная версия пистолета "Игла" с более эффективной подачей патронов.
     .suffix = StarHorizon, AnCo, Weapon
+ent-Weapon70PistolOrderAnCo = Приказ
+    .desc = Модификация тяжелого револьвера, само наличие данного актива, наделяет вас властью над судьбами.
+    .suffix = StarHorizon, AnCo, Weapon

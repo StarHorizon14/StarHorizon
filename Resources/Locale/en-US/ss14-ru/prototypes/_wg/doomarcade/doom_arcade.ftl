@@ -1,0 +1,12 @@
+ent-WGDoomArcade = freedoom arcade
+    .desc = An arcade cabinet running Freedoom.
+ent-WGFreedoom2Arcade = freedoom phase 2 arcade
+    .desc = An arcade cabinet running Freedoom Phase 2.
+ent-WGDoomArcadeFlatpack = freedoom arcade flatpack
+    .desc = A flatpack used for constructing a freedoom arcade cabinet.
+ent-WGDoomArcadeComputerCircuitboard = freedoom arcade board
+    .desc = A computer printed circuit board for a freedoom arcade cabinet.
+ent-WGFreedoom2ArcadeFlatpack = freedoom phase 2 arcade flatpack
+    .desc = A flatpack used for constructing a freedoom phase 2 arcade cabinet.
+ent-WGFreedoom2ComputerCircuitboard = freedoom phase 2 arcade board
+    .desc = A computer printed circuit board for a freedoom phase 2 arcade cabinet.

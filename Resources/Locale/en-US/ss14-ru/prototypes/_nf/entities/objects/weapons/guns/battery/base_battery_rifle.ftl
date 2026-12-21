@@ -1,4 +1,4 @@
-ent-NFBaseWeaponFrameEnergyRifle = { ent-NFBaseWeaponEncumbranceRifle }
+ent-NFBaseWeaponFrameEnergyRifle = { ent-BaseWeaponBattery }
     .suffix = Frontier
     .desc = { ent-NFBaseWeaponEncumbranceRifle.desc }
 ent-NFBaseWeaponFrameEnergyRifleNanotrasen = { ent-NFBaseWeaponFrameEnergyRifle }

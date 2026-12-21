@@ -5,7 +5,8 @@ wg-crew-setup-auto-refresh = Состояние экипажа обновляе�
 wg-crew-setup-create-intro = Выберите корабль, назначьте экипаж и проверьте всё перед созданием.
 wg-crew-setup-create-hint = Начните с выбора существующего корабля или создайте судно ниже.
 wg-crew-setup-manage-hint = Добавьте задачу, чтобы текущая миссия продолжалась. Чтобы изменить порядок или заменить очередь, отредактируйте её.
-wg-crew-setup-crew-summary = Экипаж: { $group } · живых { $alive } / { $total }
+wg-crew-setup-crew-summary =
+    Экипаж: { $group } · живых { $alive } / { $total }
     { $status }
 wg-crew-setup-crew-card = { $group } · живых { $alive } / { $total }
 wg-crew-setup-crew-gone = Этот экипаж больше недоступен. Выберите другой экипаж или создайте новый.
@@ -42,7 +43,8 @@ wg-crew-setup-local-channel = Местная рация
 wg-crew-setup-alert-channel = Рация тревоги
 wg-crew-setup-radio-options = Радиоканалы...
 wg-crew-setup-ready-to-spawn = Экипаж готов к запуску
-wg-crew-setup-review-summary = Корабль: { $ship }
+wg-crew-setup-review-summary =
+    Корабль: { $ship }
     Группа экипажа: { $group }
     Членов: { $count }
     { $roles }

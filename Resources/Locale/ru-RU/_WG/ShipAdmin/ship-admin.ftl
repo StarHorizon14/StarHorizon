@@ -1,6 +1,8 @@
 # Shipmaster, админская панель кораблей
 
+
 ## Открытие
+
 wg-ship-admin-button = Shipmaster
 wg-ship-admin-verb = Shipmaster
 wg-ship-admin-verb-description = Открыть Shipmaster на корабле { $ship }.
@@ -8,7 +10,6 @@ cmd-shipmaster-desc = Открывает Shipmaster, админскую пане
 cmd-shipmaster-help = Использование: { $command } [сущность грида | here | spawn]
 cmd-shipmaster-not-grid = «{ $grid }» — не грид.
 cmd-shipmaster-hint-grid = [сущность грида | here | spawn]
-
 cmd-shiprefit-desc = Бесплатно поднимает линию модернизации любого корабля до указанного уровня, как это делает модернизация в Shipmaster.
 cmd-shiprefit-help = Использование: { $command } <сущность грида | here> <ID модернизации> <уровень>
 cmd-shiprefit-hint-grid = <сущность грида | here>
@@ -18,6 +19,7 @@ ent-WGActionShipmaster = Shipmaster
     .desc = Открыть Shipmaster на корабле, над которым вы находитесь.
 
 ## Окно
+
 wg-ship-admin-title = Shipmaster
 wg-ship-admin-search = Поиск кораблей, владельцев или проектов...
 wg-ship-admin-refresh = Обновить
@@ -38,7 +40,8 @@ wg-ship-admin-empty = Кораблей не найдено.
 wg-ship-admin-count = Показано { $shown } из { $total }
 wg-ship-admin-count-truncated = Показано { $shown } из первых { $total }; уточните поиск
 wg-ship-admin-none-selected = Выберите корабль из списка.
-wg-ship-admin-row = { $owner } { $state ->
+wg-ship-admin-row =
+    { $owner } { $state ->
         [online] (в сети)
         [offline] (не в сети)
        *[none] { "" }
@@ -49,13 +52,13 @@ wg-ship-admin-none = нет
 wg-ship-admin-locked = Заперт
 wg-ship-admin-unlocked = Отперт
 wg-ship-admin-needs-flag = Нужно разрешение { $flag }.
-
 wg-ship-admin-confirm = Подтвердить?
 wg-ship-admin-notify = Сообщить владельцам
 wg-ship-admin-notify-tooltip = Отправляет прежним и новым владельцам строку в чат о том, что администрация изменила корабль. Снимите галочку для тихого исправления; в журнале админов это записывается в любом случае.
 wg-ship-admin-unclaimed = Ничей
 
 ## Вкладки
+
 wg-ship-admin-tab-overview = Обзор
 wg-ship-admin-tab-ownership = Владение
 wg-ship-admin-tab-access = Доступ
@@ -66,6 +69,7 @@ wg-ship-admin-tab-upgrades = Улучшения
 wg-ship-admin-tab-danger = Опасная зона
 
 ## Метки
+
 wg-ship-admin-tag-locked = заперт
 wg-ship-admin-tag-docked = состыкован
 wg-ship-admin-tag-inftl = в FTL
@@ -76,6 +80,7 @@ wg-ship-admin-tag-hangar = ангарный корабль
 wg-ship-admin-tag-fixing = чинится
 
 ## Режимы доступа и виды владельцев
+
 wg-ship-admin-mode-private = Личный
 wg-ship-admin-mode-faction = Фракция
 wg-ship-admin-mode-crew = Экипаж
@@ -85,12 +90,14 @@ wg-ship-admin-owner-deedcard = Карта-документ
 wg-ship-admin-owner-voucher = Ваучер-документ
 wg-ship-admin-owner-account = Учётная запись
 wg-ship-admin-owner-unstamped = { $name } (игрок не записан)
-wg-ship-admin-owner-stamped = { $name } ({ $username }, { $online ->
+wg-ship-admin-owner-stamped =
+    { $name } ({ $username }, { $online ->
         [true] в сети
        *[false] не в сети
     })
 
 ## Вкладка «Обзор»
+
 wg-ship-admin-scan = Оценить стоимость
 wg-ship-admin-scan-tooltip = Оценить корабль. На крупном корпусе выполняется медленно, поэтому запускается только по запросу.
 wg-ship-admin-overview-ship = Корабль
@@ -107,7 +114,8 @@ wg-ship-admin-overview-state = Состояние
 wg-ship-admin-overview-owners = Владельцы
 wg-ship-admin-overview-record-owner = Указанный владелец
 wg-ship-admin-overview-registered = Учётная запись верфи
-wg-ship-admin-overview-account = { $name } ({ $online ->
+wg-ship-admin-overview-account =
+    { $name } ({ $online ->
         [true] в сети
        *[false] не в сети
     })
@@ -124,6 +132,7 @@ wg-ship-admin-overview-aboard = На борту ({ $count })
 wg-ship-admin-overview-aboard-more = и ещё { $count }
 
 ## Вкладка «Владение»
+
 wg-ship-admin-ownership-give = Передать корабль игроку
 wg-ship-admin-ownership-give-note = При передаче корабль отбирается у всех текущих владельцев. Новый владелец получает документ на свою ID-карту, если она при нём и без документа; иначе корабль регистрируется только на его учётную запись.
 wg-ship-admin-ownership-nobody-picked = Выберите игрока выше.
@@ -161,7 +170,9 @@ wg-ship-admin-ownership-release = Освободить корабль
 wg-ship-admin-label-previous-owner = Прежний владелец
 
 ## Вкладка «Доступ»
-wg-ship-admin-access-status = Режим: { $mode } | { $locked ->
+
+wg-ship-admin-access-status =
+    Режим: { $mode } | { $locked ->
         [true] Заперт
        *[false] Отперт
     }
@@ -181,6 +192,7 @@ wg-ship-admin-access-console-note = Правило, список или код �
 wg-ship-admin-label-staff = Добавлено администрацией
 
 ## Вкладка «Ремонт»
+
 wg-ship-admin-repair-fix-heading = Исправление
 wg-ship-admin-repair-fix-note = Исправление никогда не удаляет то, что игроки переставили или построили. Корпус и детали возвращаются только там, где по снимку для ремонта чего-то не хватает.
 wg-ship-admin-repair-not-scanned = Не проверено. Проверьте, чтобы сосчитать недостающее и повреждённое.
@@ -227,6 +239,7 @@ wg-ship-admin-repair-restore = Восстановить по снимку
 wg-ship-admin-repair-restore-tooltip = Удаляет и заново строит каждую деталь, сдвинутую со времени снимка, и заново укладывает каждую плитку корпуса. Изменения игроков теряются.
 
 ## Вкладка «Перемещение»
+
 wg-ship-admin-move-status = { $map } ({ $x }, { $y }) | скорость: { $speed } | прыжковый привод: { $ftl }
 wg-ship-admin-move-ftl-ready = готов
 wg-ship-admin-move-ftl-available = готов
@@ -268,6 +281,7 @@ wg-ship-admin-move-ftl-lock-off = Путешествие с пристыкова
 wg-ship-admin-move-ftl-lock-tooltip = Пока включено, корабль уносит с собой, когда прыгает корабль, к которому он пристыкован.
 
 ## Вкладка «Системы»
+
 wg-ship-admin-systems-radar = Радарная сигнатура
 wg-ship-admin-systems-colour-hint = #RRGGBB
 wg-ship-admin-systems-set-colour = Задать цвет
@@ -302,6 +316,7 @@ wg-ship-admin-systems-protect-ftlunrestricted = Без ограничений п
 wg-ship-admin-systems-protect-ftlunrestricted-tooltip = Он прыгает при любой массе, при других кораблях рядом и в зоны, закрытые для прыжков.
 
 ## Вкладка «Улучшения»
+
 wg-ship-admin-upgrades-refits = Модернизации
 wg-ship-admin-upgrades-refits-note = Бесплатно поднимает линию модернизации до уровня. Корабль после этого владеет этим уровнем, как если бы купил его в сухом доке.
 wg-ship-admin-upgrades-tier = уровень { $tier } из { $max }
@@ -314,6 +329,7 @@ wg-ship-admin-upgrades-modifiers-note = Модификатор корпуса з
 wg-ship-admin-upgrades-modify = Применить модификатор
 
 ## Вкладка «Опасная зона»
+
 wg-ship-admin-danger-aboard = Игроков на борту: { $count }
 wg-ship-admin-danger-event-heading = Нацелить событие на этот корабль
 wg-ship-admin-danger-event-note = Событие на борту выбирает этот корабль и место на нём либо не срабатывает, но не уходит в другое место. Прибывающие корабли ставятся рядом с ним. Оно начинается после собственной задержки предупреждения, обычно 10–20 секунд, и записывается в журнал админов.
@@ -333,11 +349,13 @@ wg-ship-admin-danger-bring-tooltip = Если не отмечено, игрок�
 wg-ship-admin-danger-delete = Удалить корабль
 
 ## Строки чата для игроков
+
 wg-ship-admin-notice-lost = Администрация вывела { $ship } из вашего владения.
 wg-ship-admin-notice-gained = Администрация сделала вас владельцем { $ship }.
 wg-ship-admin-notice-access = Администрация изменила, кто может подняться на борт { $ship }.
 
 ## Результаты
+
 wg-ship-admin-result-no-permission = У вас нет на это разрешения.
 wg-ship-admin-result-gone = Этого корабля больше нет.
 wg-ship-admin-result-unknown = Панель пока этого не умеет.

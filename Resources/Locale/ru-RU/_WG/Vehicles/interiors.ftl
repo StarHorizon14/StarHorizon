@@ -9,7 +9,6 @@ rmc-vehicle-exit-blocked = Выход заблокирован.
 rmc-vehicle-look-inside = Заглянуть внутрь
 wg-vehicle-viewport-driving = С вашего места уже есть обзор наружу.
 wg-vehicle-demolition-warning = На корпусе тикает подрывной заряд! Выходите!
-
 # Замок.
 rmc-vehicle-lock-not-driver = Чтобы запереть или отпереть технику, нужно сидеть на месте водителя.
 rmc-vehicle-lock-broken-attempt = Технику нельзя запереть, пока не починен сломанный замок.
@@ -18,12 +17,11 @@ rmc-vehicle-lock-set-locked = Двери техники заперты.
 rmc-vehicle-lock-set-unlocked = Двери техники отперты.
 rmc-vehicle-lock-broken-success = Вы ломаете замок техники.
 rmc-vehicle-lock-repaired = Вы чините замок техники.
-
 # Ключи.
 rmc-vehicle-key-name = ключ от техники
 rmc-vehicle-key-name-copy = дубликат ключа от техники
-rmc-vehicle-key-name-specific = ключ от {$vehicle}
-rmc-vehicle-key-name-copy-specific = дубликат ключа от {$vehicle}
+rmc-vehicle-key-name-specific = ключ от { $vehicle }
+rmc-vehicle-key-name-copy-specific = дубликат ключа от { $vehicle }
 rmc-vehicle-key-bind-success = Вы привязываете ключ к технике.
 rmc-vehicle-key-copy-success = Вы копируете ключ от техники.
 rmc-vehicle-key-copy-invalid = Этот ключ нельзя скопировать.
@@ -34,11 +32,9 @@ wg-vehicle-key-blank-locked = Замок не примет новый ключ, 
 rmc-vehicle-key-examine-blank = [color=lightblue]Эту заготовку ключа можно привязать к технике, применив её на технике.[/color]
 rmc-vehicle-key-examine-duplicator = [color=lightblue]Этой заготовкой ключа можно скопировать существующий ключ, применив её на нём.[/color]
 rmc-vehicle-key-examine-bound = [color=lightblue]Этот ключ привязан к замку техники.[/color]
-
 # Консольная команда, переключающая наложение дверных проёмов (только админы).
 cmd-rmc_vehicle_entries-desc = Переключает наложение дверных проёмов техники: где можно войти, куда попадают входящие и метки выходов.
-cmd-rmc_vehicle_entries-help = Использование: {$command}
-
+cmd-rmc_vehicle_entries-help = Использование: { $command }
 # Названия сущностей.
 ent-ActionVehicleToggleView = Переключить вид
     .desc = Переключение между видом изнутри и снаружи.

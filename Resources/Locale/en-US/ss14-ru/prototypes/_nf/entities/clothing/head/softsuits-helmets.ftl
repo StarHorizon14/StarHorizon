@@ -66,3 +66,5 @@ ent-ClothingHeadHelmetHardsuitFSC = Far Star Commerce voidsuit helmet
     .desc = A lightweight suit helmet that doesn't restrict your head movements. It has a light!
 ent-ClothingHeadHelmetHardsuitFSA = Far Star Arms voidsuit helmet
     .desc = A lightweight suit helmet that doesn't restrict your head movements. It has a light!
+ent-ClothingHeadEVAHelmetCC = centcomm EVA helmet
+    .desc = { ent-ClothingHeadEVAHelmetWithLightBase.desc }

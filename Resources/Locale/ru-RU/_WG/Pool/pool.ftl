@@ -3,9 +3,7 @@ wg-pool-side = Игрок { $number }
 wg-pool-join = Присоединиться
 wg-pool-leave = Выйти
 wg-pool-rerack = Новая расстановка
-
 wg-pool-group-open = Открытый стол
-
 wg-pool-outcome-racked = { $player } разбивает.
 wg-pool-outcome-pocketed = { $player } бьёт снова.
 wg-pool-outcome-miss = { $player } бьёт.
@@ -15,7 +13,6 @@ wg-pool-outcome-wrongball = Фол, первым задет не тот шар. 
 wg-pool-outcome-eightrespotted = Восьмой шар возвращён на место. { $player } бьёт.
 wg-pool-outcome-eightearly = { $other } проигрывает на восьмом. { $player } выигрывает.
 wg-pool-outcome-won = { $player } забивает восьмой и выигрывает.
-
 wg-pool-hint-spectator = Присоединитесь к стороне, чтобы играть.
 wg-pool-hint-over = Игра окончена.
 wg-pool-hint-cue = Нужен бильярдный кий в руке.

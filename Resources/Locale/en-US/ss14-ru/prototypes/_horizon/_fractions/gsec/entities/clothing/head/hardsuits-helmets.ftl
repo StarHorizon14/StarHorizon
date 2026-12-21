@@ -1,0 +1,11 @@
+ent-ClothingHeadHelmetGSec = шлем EVA Горлекс
+    .desc = Простой, стильный шлем EVA. Предназначен для максимального скромного космо-засранца.
+ent-ClothingHeadHelmetHardsuitGsec = шлем скафандра Горлекс
+    .desc = Армированный шлем, долговечен и прост в ремонте. Собственность "Gorlex Securities LLC".
+    .suffix = GSec
+ent-ClothingHeadHelmetHardsuitMedicGsec = шлем санитара Горлекс
+    .desc = Армированный шлем, долговечен и прост в ремонте. Собственность "Gorlex Securities LLC".
+    .suffix = GSec
+ent-ClothingHeadHelmetHardsuitGSecOfficer = шлем офицера Горлекс
+    .desc = Усиленный скафандр "Gorlex Securities LLC" для использования в лобовых столкновениях.
+    .suffix = GSec

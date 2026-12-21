@@ -7,6 +7,5 @@ ghost-role-information-mimic-clown-rules = Вы - антагонист, убив
 ghost-role-information-mimic-greytide-name = ассистент-мимик
 ghost-role-information-mimic-greytide-description = Вы - одна из самых страшных и загадочных вещей из тех. тоннелей.
 ghost-role-information-mimic-greytide-rules = Вы - антагонист, убивайте и охотьтесь на экипаж.
-
 reagent-name-live-slime = живая слизь
 reagent-desc-live-slime = Слизь, прожившая не один век, которую так и хочется пожарить.

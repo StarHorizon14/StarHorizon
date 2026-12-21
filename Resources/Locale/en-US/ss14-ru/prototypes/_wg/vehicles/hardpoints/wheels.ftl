@@ -1,0 +1,12 @@
+ent-RMCVanWheel = van wheel
+    .desc = A sturdy wheel for the van. Can be removed or replaced.
+ent-VehicleSPPVanWheel = SPP van wheel
+    .desc = A reinforced wheel for SPP vans.
+ent-VehicleHumveeWheel = humvee wheel
+    .desc = A reinforced humvee wheel.
+ent-RMCAPCWheel = APC wheel
+    .desc = A reinforced APC wheel.
+ent-VehicleTankTreads = tank treads
+    .desc = Heavy duty tank treads.
+ent-VehicleTankReinforcedTreads = reinforced tank treads
+    .desc = Heavier tank treads with better durability and acid resistance at the cost of acceleration.
