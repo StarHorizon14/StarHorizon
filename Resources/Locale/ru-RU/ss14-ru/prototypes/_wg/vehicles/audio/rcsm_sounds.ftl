@@ -1,0 +1,10 @@
+ent-WGRcsmProjectileLTBCannon = { ent-RMCProjectileLTBCannon }
+    .desc = { ent-RMCProjectileLTBCannon.desc }
+ent-WGRcsmCartridgeLTBCannon = { ent-VehicleCartridgeLTBCannon }
+    .desc = { ent-VehicleCartridgeLTBCannon.desc }
+ent-WGVehicleTankLTBCannonRcsm = { ent-VehicleTankLTBCannon }
+    .desc = { ent-VehicleTankLTBCannon.desc }
+ent-WGVehicleTankRERE700Rcsm = { ent-VehicleTankRERE700 }
+    .desc = { ent-VehicleTankRERE700.desc }
+ent-WGVehicleTankSmokeLauncherRcsm = { ent-VehicleTankRocketLauncher }
+    .desc = { ent-VehicleTankRocketLauncher.desc }

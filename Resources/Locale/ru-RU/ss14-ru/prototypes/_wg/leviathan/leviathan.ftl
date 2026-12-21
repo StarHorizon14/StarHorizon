@@ -1,0 +1,13 @@
+ent-WGAerumnaLeviathan = хромитовый левиафан
+    .desc = Огромный сегментированный червь равнин Эрумны. Охотится на всё, что движется, но не может прогрызть стену.
+ent-WGAerumnaLeviathanSegment = хромитовый левиафан
+    .desc = Бронированное тело огромного червя.
+ent-SpaceLeviathan = космический кит
+    .desc = Когда в космосе становится слишком тихо, нет надежды, нет спасения, но есть это.
+    .suffix = сохраняет плитки, не исчезает
+ent-SpaceWhaleSegment = { ent-FlyingMobBase }
+    .suffix = не спавнить
+    .desc = { ent-FlyingMobBase.desc }
+ent-SpaceLeviathanDespawn = { ent-SpaceLeviathan }
+    .suffix = исчезает
+    .desc = { ent-SpaceLeviathan.desc }

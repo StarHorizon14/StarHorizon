@@ -1,12 +1,12 @@
 ent-BaseMagazineBoxMagnum = { ent-BaseItem }
     .desc = { ent-BaseItem.desc }
 ent-MagazineBoxMagnum = коробка патронов (.45 магнум)
-    .desc = { ent-BaseMagazineBoxMagnum.desc }
+    .desc = Картонная коробка патронов .45 магнум. Предназначена для универсальных кинетических боеприпасов.
 ent-MagazineBoxMagnumPractice = коробка патронов (.45 магнум учебные)
-    .desc = { ent-BaseMagazineBoxMagnum.desc }
+    .desc = Картонная коробка патронов .45 магнум. Предназначена для безвредных меловых боеприпасов.
 ent-MagazineBoxMagnumIncendiary = коробка патронов (.45 магнум зажигательные)
-    .desc = { ent-BaseMagazineBoxMagnum.desc }
+    .desc = Картонная коробка патронов .45 магнум. Предназначена для самовоспламеняющихся зажигательных боеприпасов.
 ent-MagazineBoxMagnumUranium = коробка патронов (.45 магнум урановые)
-    .desc = { ent-BaseMagazineBoxMagnum.desc }
+    .desc = Картонная коробка патронов .45 магнум. Предназначена для экзотических боеприпасов с урановым сердечником.
 ent-MagazineBoxMagnumAP = коробка патронов (.45 магнум бронебойные)
-    .desc = { ent-BaseMagazineBoxMagnum.desc }
+    .desc = Картонная коробка патронов .45 магнум. Предназначена для редких бронебойных боеприпасов.

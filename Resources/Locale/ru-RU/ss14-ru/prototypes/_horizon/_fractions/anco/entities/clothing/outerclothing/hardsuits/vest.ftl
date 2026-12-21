@@ -4,3 +4,6 @@ ent-AnCoVests = бронежилет АнКо
 ent-AnCocoastconsul = плащ совета АнКо
     .desc = Уреплённый плащ совета, созданный для стиля и безопасности.
     .suffix = StarHorizon, AnCo
+ent-AnCoArdonQueen = броня алой королевы
+    .desc = Сияйте как алая звезда! Сожгите врага своим пламенем!
+    .suffix = StarHorizon, AnCo

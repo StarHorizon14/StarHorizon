@@ -1,0 +1,17 @@
+ent-RMCBarricadeMetalAltDrawdepth = { ent-CMBarricadeMetal }
+    .suffix = Поверх платформ
+    .desc = { ent-CMBarricadeMetal.desc }
+ent-RMCBarricadeUpgradeBase = { "" }
+    .desc = { "" }
+ent-RMCExplosiveUpgrade = композитное улучшение (++Взрывы, ++Снаряды, ++Огонь)
+    .desc = { ent-RMCBarricadeUpgradeBase.desc }
+ent-RMCBiohazardUpgrade = улучшение биозащиты (+Ожоги)
+    .desc = { ent-RMCBarricadeUpgradeBase.desc }
+ent-RMCBruteUpgrade = усиленное улучшение (+Механический)
+    .desc = { ent-RMCBarricadeUpgradeBase.desc }
+ent-RMCExplosiveUpgradePlasteel = { ent-RMCExplosiveUpgrade }
+    .desc = { ent-RMCExplosiveUpgrade.desc }
+ent-RMCBiohazardUpgradePlasteel = { ent-RMCBiohazardUpgrade }
+    .desc = { ent-RMCBiohazardUpgrade.desc }
+ent-RMCBruteUpgradePlasteel = { ent-RMCBruteUpgrade }
+    .desc = { ent-RMCBruteUpgrade.desc }

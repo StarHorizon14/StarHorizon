@@ -1,4 +1,4 @@
-ent-ComputerBankATMBase = { "" }
+ent-ComputerBankATMBase = { ent-BaseComputer }
     .desc = { "" }
 ent-ComputerBankATMDeposit = банкомат
     .desc = Используется для ввода и вывода средств с личного банковского счета.
@@ -20,6 +20,9 @@ ent-ComputerBlackMarketBankATM = { ent-ComputerBankATMDeposit }
 ent-ComputerWallmountBlackMarketBankATM = { ent-ComputerBankATMDeposit }
     .desc = Явно модифицированный банкомат, на котором краской криво написано "НАЛОГ С ПРОДАЖ 30%"
     .suffix = Настенный, Чёрный рынок
+ent-ComputerScrapBankATM = банкомат свалки
+    .desc = Потрёпанный банкомат с наклейкой "КОМИССИЯ 50%".
+    .suffix = Металлолом
 ent-BaseStationAdminBankATM = консоль управления станцией
     .desc = Используется для перевода средств на банковский счет станции и с него.
 ent-StationAdminBankATM = консоль станционного администрирования

@@ -1,0 +1,2 @@
+ent-WGVehicleAPCArmedLoadout = { "" }
+    .desc = { "" }

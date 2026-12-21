@@ -15,9 +15,9 @@ ent-PortableGeneratorDK = портативный генератор Д-К
         Работает на бананиуме, рассчитан на мощность до 120 кВт.
         Без защиты — чрезвычайно радиоактивен.
     .suffix = Бананиум, Рад+, 60 кВт
-ent-PortableGeneratorDKShuttle = { ent-BaseGeneratorShuttle }
+ent-PortableGeneratorDKShuttle = { ent-PortableGeneratorDK }
     .suffix = Бананиум, Рад+, 60 кВт, Шаттл
-    .desc = { ent-BaseGeneratorShuttle.desc }
+    .desc = { ent-PortableGeneratorDK.desc }
 ent-PortableGeneratorDKJr = портативный генератор Д-К Мл.
     .desc =
         Миниатюрный ядерный реактор Данн-Кикко. Используйте с осторожностью.

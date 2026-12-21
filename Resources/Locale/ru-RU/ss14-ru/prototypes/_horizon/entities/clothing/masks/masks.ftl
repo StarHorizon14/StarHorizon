@@ -13,3 +13,5 @@ ent-ClothingMaskGasBlueshield = противогаз DFI
 ent-ClothingMaskGasSecurityPilot = противогаз пилота
     .desc = Полностью закрывающий голову бронированный противогаз с удобным разъёмом для баллона.
     .suffix = StarHorizon
+ent-ClothingMaskGasAtmosMod = модифицированный атмос противогаз
+    .desc = Улучшенныый противогаз атмоса в угоду комфорта и стиля.

@@ -1,4 +1,4 @@
-ent-NFBaseItemWeaponGun = { ent-BaseC1Contraband }
+ent-NFBaseItemWeaponGun = { ent-BaseItem }
     .suffix = Фронтир
     .desc = { ent-BaseC1Contraband.desc }
 ent-NFBaseItemWeaponGunMagazineFed = { ent-NFBaseItemWeaponGun }

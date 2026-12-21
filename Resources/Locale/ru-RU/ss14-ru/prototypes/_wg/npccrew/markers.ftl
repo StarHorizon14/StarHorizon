@@ -1,0 +1,12 @@
+ent-WGCrewSpawnPointBase = { ent-MarkerBase }
+    .desc = { ent-MarkerBase.desc }
+ent-WGCrewSpawnPointDeckhand = точка появления экипажа (матрос)
+    .desc = Здесь в начале раунда появляется NPC-матрос и считает это место своим постом.
+ent-WGCrewSpawnPointMarine = точка появления экипажа (морпех)
+    .desc = Здесь в начале раунда появляется NPC-морпех и считает это место своим постом.
+ent-WGCrewSpawnPointPilot = точка появления экипажа (пилот)
+    .desc = Здесь в начале раунда появляется NPC-старпом и считает это место своим постом.
+ent-WGCrewSpawnPointRadioOperator = точка появления экипажа (радист)
+    .desc = Здесь в начале раунда появляется NPC-радист и считает это место своим постом.
+ent-WGCrewSpawnPointCaptain = точка появления экипажа (капитан)
+    .desc = Здесь в начале раунда появляется NPC-капитан и считает это место своим постом.

@@ -1,0 +1,11 @@
+names-hamster-dataset-1 = Хамела
+names-hamster-dataset-2 = Кресло-мешок
+names-hamster-dataset-3 = Толстячок
+names-hamster-dataset-4 = Пышка
+names-hamster-dataset-5 = Мелочь
+names-hamster-dataset-6 = Моти
+names-hamster-dataset-7 = Пискля
+names-hamster-dataset-8 = Хам Соло
+names-hamster-dataset-9 = Пирожок
+names-hamster-dataset-10 = Пушистик
+names-hamster-dataset-11 = Сойер

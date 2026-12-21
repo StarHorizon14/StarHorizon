@@ -1,6 +1,6 @@
-ent-BaseMobXenomorphPraetorian = xenomorph praetorian
-    .desc = An elite specimen designed to protect the Hive and the Queen, his very presence instills fear and trepidation into the enemy ranks.
+ent-BaseMobXenomorphPraetorian = ксеноморф преторианец
+    .desc = Элитная особь, созданная для защиты Улья и Королевы; одно её присутствие вселяет страх и трепет во вражеские ряды.
 ent-MobXenomorphPraetorian = { ent-BaseMobXenomorphPraetorian }
     .desc = { ent-BaseMobXenomorphPraetorian.desc }
-ent-MobXenomorphPraetorianDungeon = { ent-BaseMobXenomorphDungeon }
-    .desc = { ent-BaseMobXenomorphDungeon.desc }
+ent-MobXenomorphPraetorianDungeon = { ent-BaseMobXenomorphPraetorian }
+    .desc = { ent-BaseMobXenomorphPraetorian.desc }

@@ -1,0 +1,12 @@
+ent-WGDoomArcade = аркадный автомат Freedoom
+    .desc = Аркадный автомат с запущенным Freedoom.
+ent-WGFreedoom2Arcade = аркадный автомат Freedoom Phase 2
+    .desc = Аркадный автомат с запущенным Freedoom Phase 2.
+ent-WGDoomArcadeFlatpack = плоскоблок аркадного автомата Freedoom
+    .desc = Плоскоблок для сборки аркадного автомата Freedoom.
+ent-WGDoomArcadeComputerCircuitboard = плата аркадного автомата Freedoom
+    .desc = Печатная плата компьютера для аркадного автомата Freedoom.
+ent-WGFreedoom2ArcadeFlatpack = плоскоблок аркадного автомата Freedoom Phase 2
+    .desc = Плоскоблок для сборки аркадного автомата Freedoom Phase 2.
+ent-WGFreedoom2ComputerCircuitboard = плата аркадного автомата Freedoom Phase 2
+    .desc = Печатная плата компьютера для аркадного автомата Freedoom Phase 2.

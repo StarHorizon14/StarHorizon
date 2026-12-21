@@ -1,4 +1,4 @@
 ent-AirAlarmElectronics = микросхема воздушной сигнализации
-    .desc = { ent-BaseItem.desc }
+    .desc = Электронная плата для пожарной сигнализации воздуха.
 ent-FireAlarmElectronics = микросхема пожарной сигнализации
-    .desc = { ent-BaseItem.desc }
+    .desc = Электронная плата для пожарной сигнализации.

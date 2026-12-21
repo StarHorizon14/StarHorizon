@@ -1,0 +1,15 @@
+ent-BaseModsuitModuleStorage = { ent-BaseModsuitModule }
+    .desc = { ent-BaseModsuitModule.desc }
+ent-BaseModsuitModuleVisor = { ent-BaseModsuitModule }
+    .desc = { ent-BaseModsuitModule.desc }
+ent-BaseModsuitModuleDevice = { ent-BaseModsuitModule }
+    .desc = { ent-BaseModsuitModule.desc }
+ent-BaseModsuitModuleBuiltin = { ent-BaseModsuitModule }
+    .desc = { ent-BaseModsuitModule.desc }
+ent-ModsuitPepperSmokeEffect = { ent-AdminInstantEffectBase }
+    .desc = { ent-AdminInstantEffectBase.desc }
+ent-BaseModsuitModuleSyndicate = { ent-BaseModsuitModule }
+    .desc = { ent-BaseModsuitModule.desc }
+ent-ModsuitModuleBuiltinSphereTransformCorporate = { ent-ModsuitModuleBuiltinSphereTransform }
+    .suffix = Корпоративный
+    .desc = { ent-ModsuitModuleBuiltinSphereTransform.desc }

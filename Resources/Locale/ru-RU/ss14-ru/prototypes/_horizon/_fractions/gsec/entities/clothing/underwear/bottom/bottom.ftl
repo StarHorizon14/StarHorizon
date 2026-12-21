@@ -1,0 +1,10 @@
+ent-ClothingUnderwearBottomBoxersGSec = трусы Горлекс
+    .desc = Нижнее бельё из приятного материала.
+    .suffix = GSec
+ent-ClothingUnderwearBottomBoxersMedicGSec = трусы санитара Горлекс
+    .desc = { ent-ClothingUnderwearBottomBoxersGSec.desc }
+ent-ClothingUnderwearBottomPantiesGSec = трусики Горлекс
+    .desc = Нижнее бельё из приятного материала.
+    .suffix = GSec
+ent-ClothingUnderwearBottomPantiesMedicGSec = трусики санитара Горлекс
+    .desc = { ent-ClothingUnderwearBottomBoxersGSec.desc }

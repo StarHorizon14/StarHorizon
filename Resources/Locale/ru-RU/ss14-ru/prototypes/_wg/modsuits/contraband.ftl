@@ -1,0 +1,12 @@
+ent-BaseWGModsuitSyndicateContraband = { "" }
+    .desc = { "" }
+ent-BaseWGModsuitSecurityContraband = { "" }
+    .desc = { "" }
+ent-BaseWGModsuitMedicalContraband = { "" }
+    .desc = { "" }
+ent-BaseWGModsuitEngineeringContraband = { "" }
+    .desc = { "" }
+ent-BaseWGModsuitCargoContraband = { "" }
+    .desc = { "" }
+ent-BaseWGModsuitCommandContraband = { "" }
+    .desc = { "" }

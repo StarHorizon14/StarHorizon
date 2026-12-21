@@ -4,6 +4,10 @@ wire-name-ai-vision-light = ИИВ
 wire-name-ai-act-light = ИИС
 station-ai-takeover = ИИ захват
 station-ai-eye-name = Око ИИ - { $name }
+station-ai-has-no-power-for-upload = Загрузка не удалась — ядро ИИ обесточено.
+station-ai-is-too-damaged-for-upload = Загрузка не удалась — ядро ИИ нужно отремонтировать.
+station-ai-core-losing-power = Ваше ядро ИИ перешло на резервное питание от батареи.
+station-ai-core-critical-power = Заряд ядра ИИ критически низок. Восстановите внешнее питание, иначе возможно серьёзное повреждение данных!
 # Radial actions
 ai-open = Открыть действия
 ai-close = Закрыть действия

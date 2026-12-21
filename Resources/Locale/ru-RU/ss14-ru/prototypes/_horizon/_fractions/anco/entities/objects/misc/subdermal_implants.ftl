@@ -1,3 +1,15 @@
 ent-BluespaceAnCoTeleport = Блюспейс телепортация
     .desc = Телепортирует твоё тело что бы спасти твою жизнь!
     .suffix = StarHorizon, AnCo
+ent-BluespaceAnCoTeleportBox = Блюспейс телепортация
+    .desc = Телепортирует объект к вам, не знаю почему. БСС?
+    .suffix = StarHorizon, AnCo
+ent-BluespaceAnCoTeleportBoxMiliGalax = Блюспейс телепортация
+    .suffix = StarHorizon, AnCo
+    .desc = { ent-BluespaceAnCoTeleportBox.desc }
+ent-BluespaceAnCoTeleportBoxStarDust = Блюспейс телепортация
+    .suffix = StarHorizon, AnCo
+    .desc = { ent-BluespaceAnCoTeleportBox.desc }
+ent-BluespaceAnCoTeleportBoxSubea = Блюспейс телепортация
+    .suffix = StarHorizon, AnCo
+    .desc = { ent-BluespaceAnCoTeleportBox.desc }

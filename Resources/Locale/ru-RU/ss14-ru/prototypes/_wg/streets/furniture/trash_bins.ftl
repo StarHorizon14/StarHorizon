@@ -1,0 +1,11 @@
+ent-WGStreetsTrashBinBase = мусорный бак
+    .desc = Уличная урна. Когда-нибудь её кто-нибудь опустошит.
+ent-WGStreetsTrashBin = { ent-WGStreetsTrashBinBase }
+    .suffix = Серый
+    .desc = { ent-WGStreetsTrashBinBase.desc }
+ent-WGStreetsTrashBinGreen = { ent-WGStreetsTrashBinBase }
+    .suffix = Зелёный
+    .desc = { ent-WGStreetsTrashBinBase.desc }
+ent-WGStreetsTrashBinBlue = { ent-WGStreetsTrashBinBase }
+    .suffix = Синий
+    .desc = { ent-WGStreetsTrashBinBase.desc }

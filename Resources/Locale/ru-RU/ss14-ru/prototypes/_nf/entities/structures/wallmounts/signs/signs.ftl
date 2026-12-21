@@ -47,6 +47,6 @@ ent-NFSignEms1 = знак службы неотложной медицинско
 ent-NFSignEms2 = { ent-NFSignEms1 }
     .desc = { ent-NFSignEms1.desc }
 ent-SignNfsdInterrogation = знак допроса
-    .desc = { ent-NFBaseSign.desc }
+    .desc = { ent-SignInterrogation.desc }
 ent-WarningHelium = знак утечки гелия
     .desc = ВНИМАНИЕ! Трубка подачи гелия. Убедитесь, что подача отключена перед работой.

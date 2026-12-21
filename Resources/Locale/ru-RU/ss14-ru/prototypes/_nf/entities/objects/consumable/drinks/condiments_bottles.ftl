@@ -1,3 +1,5 @@
+ent-BaseCondimentJug = { ent-DrinkBottlePlasticBaseFull }
+    .desc = { ent-DrinkBottlePlasticBaseFull.desc }
 ent-DrinkAstrotameJug = кувшин астротейма
     .desc = Сладость тысячи сахаров, но без калорий. Добавь в кофе.
 ent-DrinkBbqSauceJug = кувшин соуса барбекю

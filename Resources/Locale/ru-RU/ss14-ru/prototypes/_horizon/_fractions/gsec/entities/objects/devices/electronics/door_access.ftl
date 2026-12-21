@@ -1,0 +1,12 @@
+ent-DoorElectronicsGSec = микросхема шлюза
+    .suffix = GSec, Заперт
+    .desc = { ent-DoorElectronics.desc }
+ent-DoorElectronicsGSecOfficer = микросхема шлюза
+    .suffix = GSec, Офицер, Заперт
+    .desc = { ent-DoorElectronics.desc }
+ent-DoorElectronicsGSecTech = микросхема шлюза
+    .suffix = GSec, Техника, Заперт
+    .desc = { ent-DoorElectronics.desc }
+ent-DoorElectronicsGSecMedic = микросхема шлюза
+    .suffix = GSec, Медик, Заперт
+    .desc = { ent-DoorElectronics.desc }

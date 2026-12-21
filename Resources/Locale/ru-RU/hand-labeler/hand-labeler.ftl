@@ -10,5 +10,8 @@ hand-labeler-has-label = На объекте имеется этикетка "{ 
 # Verb text
 hand-labeler-remove-label-text = Удалить этикетку
 hand-labeler-add-label-text = Наклеить этикетку
+# Shown when the labeler is examined
+hand-labeler-examine-blank = Текст этикетки пуст.
+hand-labeler-examine-label-text = Текст этикетки: «{ $label-text }».
 # Name
 hand-labeler-title = ручной этикетировщих

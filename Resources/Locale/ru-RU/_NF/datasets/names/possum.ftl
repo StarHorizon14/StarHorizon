@@ -1,0 +1,11 @@
+names-possum-dataset-1 = Нагетсик
+names-possum-dataset-2 = Картохина
+names-possum-dataset-3 = Банджо
+names-possum-dataset-4 = Лепесток
+names-possum-dataset-5 = Цветение
+names-possum-dataset-6 = Эш
+names-possum-dataset-7 = Кусака
+names-possum-dataset-8 = Колюстиан
+names-possum-dataset-9 = Грызун
+names-possum-dataset-10 = Дерзкий
+names-possum-dataset-11 = Фрэн

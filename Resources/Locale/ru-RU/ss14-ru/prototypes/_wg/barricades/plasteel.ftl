@@ -1,0 +1,11 @@
+ent-RMCBarricadePlasteel = баррикада из пластали
+    .desc = Прочная, легко собираемая баррикада из укреплённых пласталевых пластин — вершина опорных пунктов. Ремонтируется сваркой.
+ent-RMCBarricadeBurnPlasteel = { ent-RMCBarricadePlasteel }
+    .suffix = Биоугроза
+    .desc = { ent-RMCBarricadePlasteel.desc }
+ent-RMCBarricadeBrutePlasteel = { ent-RMCBarricadePlasteel }
+    .suffix = Укреплённый
+    .desc = { ent-RMCBarricadePlasteel.desc }
+ent-RMCBarricadeExplosivePlasteel = { ent-RMCBarricadePlasteel }
+    .suffix = Композитный
+    .desc = { ent-RMCBarricadePlasteel.desc }

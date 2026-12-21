@@ -11,3 +11,5 @@ delta-chat-emote-name-snarl = Рычать
 delta-chat-emote-name-whine = Скулить
 delta-chat-emote-name-howl = Выть
 delta-chat-emote-name-awoo = Аууууу
+delta-chat-emote-name-quack = Кря
+delta-chat-emote-name-squawk = Карканье

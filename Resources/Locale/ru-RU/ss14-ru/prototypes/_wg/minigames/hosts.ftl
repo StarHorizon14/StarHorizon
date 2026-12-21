@@ -1,0 +1,16 @@
+ent-WGBaseMinigameHost = { ent-WGBaseTrader }
+    .desc = { ent-WGBaseTrader.desc }
+ent-WGBaseMinigameHostWild = { ent-WGBaseMinigameHost }
+    .desc = { ent-WGBaseMinigameHost.desc }
+ent-WGMinigameDealer = Весна Кейд
+    .desc = Сдаёт карты, бросает кости и хранит сейф. Плати и играй; заведение платит щедро, когда проигрывает.
+    .suffix = Мини-игры, Дилер
+ent-WGMinigameSage = Старая Тэмсин
+    .desc = Старушка с головой, полной загадок, и кучей руды, которую она, кажется, никогда не проигрывает.
+    .suffix = Мини-игры, Мудрец
+ent-WGMinigameGambler = Дасти Рурк
+    .desc = Бродяга с колодой карт, стаканом с костями и привычкой проигрывать медленно.
+    .suffix = Мини-игры, Игрок
+ent-WGMinigameOldMiner = Эзра Холлоуэй
+    .desc = Шахтёр-отшельник старше туннелей, в которых живёт. Играет на руду, а не на деньги.
+    .suffix = Мини-игры, Старый мудрый шахтёр

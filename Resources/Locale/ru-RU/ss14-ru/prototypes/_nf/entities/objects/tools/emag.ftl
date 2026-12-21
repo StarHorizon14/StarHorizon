@@ -13,3 +13,6 @@ ent-PmagUnlimited = освободитель машин
 ent-Pmag = { ent-PmagUnlimited }
     .suffix = Ограниченный
     .desc = { ent-PmagUnlimited.desc }
+ent-Yarrmag = ярмаг
+    .desc = Одноразовая карта, созданная Флибустьерами для взлома устройств.
+    .suffix = Ограниченный, 1 использование

@@ -50,4 +50,4 @@ ent-NFTobaccoPouch = кисет для табака
 ent-NFPouchPunk = сумка панка
     .desc = { ent-NFPouchBase.desc }
 ent-NFGoblinMadeTrashPouch = трашпух
-    .desc = { ent-RecyclableItemPlasticSmall.desc }
+    .desc = { ent-NFPouchBase.desc }

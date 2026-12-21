@@ -3,4 +3,4 @@ ent-ClothingHeadHelmetCultJanitor = шлем культиста уборщика
 ent-ClothingHeadHatHoodBloodCulthood = капюшон культиста
     .desc = { ent-ClothingHeadBase.desc }
 ent-ClothingHeadHatHoodBloodCulthoodUnremoveable = капюшон культиста
-    .desc = { ent-ClothingHeadHatHoodBloodCulthood.desc }
+    .desc = { ent-ClothingHeadHelmetBasic.desc }

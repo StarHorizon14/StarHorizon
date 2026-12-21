@@ -1,7 +1,24 @@
+ent-ReliableContainerAnCo = бронированный контейнер
+    .desc = Сверхпрочный контейнер для хранения опасных веществ.
+    .suffix = StarHorizon, AnCo
+ent-ReliableContainerAnConanitsMed = бронированный контейнер с медицинскими нанитами
+    .desc = Сверхпрочный контейнер для хранения опасных веществ.
+    .suffix = StarHorizon, AnCo
 ent-ReliableContainerAnConanits = бронированный контейнер с нанитами
     .desc = Сверхпрочный контейнер для хранения опасных веществ.
     .suffix = StarHorizon, AnCo
-
+ent-ReliableContainerAnCoArdon = бронированный контейнер с ардоном
+    .desc = Сверхпрочный контейнер для хранения опасных веществ.
+    .suffix = StarHorizon, AnCo
+ent-BaseAutomenderAnCo = автомендер АнКо
+    .desc = Медицинский инструмент на батарейном питании для затяжного лечения пациента.
+    .suffix = StarHorizon, AnCo
+ent-BaseAutomenderBruteAnCo = медицинский заплатчик АнКо
+    .desc = Медицинский инструмент на батарейном питании.
+    .suffix = StarHorizon, AnCo
+ent-BaseAutomenderPirsAnCo = медицинская игла АнКо
+    .desc = Медицинский инструмент на батарейном питании.
+    .suffix = StarHorizon, AnCo
 ent-AutomenderAnCo = автомендер АнКо
     .desc = Медицинский инструмент на батарейном питании для затяжного лечения пациента.
     .suffix = StarHorizon, AnCo

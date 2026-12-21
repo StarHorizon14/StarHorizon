@@ -1,0 +1,12 @@
+ent-ComputerIdGSec = ID терменал Горлекс
+    .desc = Станция для программирования ID-карт сотрудников ЧВК «Gorlex Securities LLC».
+    .suffix = GSec
+ent-ComputerTabletopStationAdminBankATMGSec = { ent-BaseComputerTabletopStationAdminBankATM }
+    .desc = Переводит деньги с и на защищенный счет внутреннего банка ЧВК «Gorlex Securities LLC».
+    .suffix = GSec, Tabletop, НЕ МАППИТЬ
+ent-ComputerShuttleGSec = консоль управения шаттла Горлекс
+    .suffix = GSec, Disk, НЕ МАППИТЬ
+    .desc = { ent-ComputerShuttle.desc }
+ent-CoordinatesDiskGSec = диск с данными
+    .desc = Стариный диск с неизвестными данными. Кто вообще пользуется дисководами?
+    .suffix = GSec, Disk, НЕ МАППИТЬ

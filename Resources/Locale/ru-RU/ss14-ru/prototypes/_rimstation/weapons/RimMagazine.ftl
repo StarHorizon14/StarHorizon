@@ -1,0 +1,12 @@
+ent-CartridgeMinigunRimWorld = пуля от минигана (.5 калибр)
+    .suffix = RimStation
+    .desc = { ent-BaseCartridgeHeavyRifle.desc }
+ent-CartridgeLightRifleRimWorld = пуля от винтовки (.35 калибр)
+    .suffix = RimStation
+    .desc = { ent-BaseCartridgeLightRifle.desc }
+ent-SpeedLoaderLightRifleRimWorld = спидлоадер (.35 калибр)
+    .suffix = RimStation
+    .desc = { ent-SpeedLoaderLightRifle.desc }
+ent-MagazineShotgunBeanbagImprovised = барабан (.50 Самодельные)
+    .suffix = RimStation
+    .desc = { ent-BaseMagazineShotgun.desc }

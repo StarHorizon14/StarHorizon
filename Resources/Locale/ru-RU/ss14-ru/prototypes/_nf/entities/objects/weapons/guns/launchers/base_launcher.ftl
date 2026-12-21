@@ -1,11 +1,11 @@
-ent-NFBaseWeaponFrameLauncher = { ent-NFBaseWeaponEncumbranceLauncher }
+ent-NFBaseWeaponFrameLauncher = { ent-NFBaseItemWeaponGun }
     .suffix = Фронтир
     .desc = { ent-NFBaseWeaponEncumbranceLauncher.desc }
 ent-NFBaseWeaponFrameLauncherNanotrasen = { ent-NFBaseWeaponFrameLauncher }
     .desc = { ent-NFBaseWeaponFrameLauncher.desc }
-ent-NFBaseWeaponFrameLauncherGorlex = { ent-BaseC3SyndicateContraband }
+ent-NFBaseWeaponFrameLauncherGorlex = { ent-NFBaseWeaponFrameLauncher }
     .desc = { ent-BaseC3SyndicateContraband.desc }
-ent-NFBaseWeaponFrameLauncherSteelbolt = { ent-BaseC3PirateContraband }
+ent-NFBaseWeaponFrameLauncherSteelbolt = { ent-NFBaseWeaponFrameLauncher }
     .desc = { ent-BaseC3PirateContraband.desc }
 ent-NFBaseWeaponLauncherChamber = { "" }
     .desc = { "" }

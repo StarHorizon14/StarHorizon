@@ -1,2 +1,2 @@
 ent-DoorElectronics = микросхема шлюза
-    .desc = { ent-BaseItem.desc }
+    .desc = Электронная плата для дверей и шлюзов.
