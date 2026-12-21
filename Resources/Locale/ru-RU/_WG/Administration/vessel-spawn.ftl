@@ -57,3 +57,6 @@ cmd-spawnvessel-owner-has-deed = ID-карта { $name } уже содержит
 cmd-spawnvessel-owner-assigned = Судовой документ выдан { $name }, корабль зарегистрирован на его учётную запись.
 cmd-spawnvessel-owner-registered = Зарегистрировано на учётную запись { $name } без карты-документа: { $reason } Доступ следует за ним в любое тело.
 cmd-spawnvessel-owner-failed = Не удалось выдать судовой документ { $name }.
+
+# StarHorizon: ключи, на которые ссылается код, но которых не было в локализации
+cmd-renamevessel-failed = Судно создано, но переименовать его не удалось.

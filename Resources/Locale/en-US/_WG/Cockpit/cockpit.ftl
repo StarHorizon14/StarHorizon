@@ -45,3 +45,9 @@ wg-cockpit-camera-right = STBD
 wg-cockpit-camera-external = EXT
 wg-cockpit-camera-night = NV
 wg-cockpit-dock-port = { $number }. { $name }
+
+# StarHorizon: ключи, на которые ссылается код, но которых не было в локализации
+wg-shield-gun-lock = GUNS LOCKED · { $seconds }S
+wg-shield-gun-hold = HEAT · FIRE HELD
+shuttle-console-iff-toggle-short = IFF
+shuttle-console-iff-detailed-short = SHIPS

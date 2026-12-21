@@ -203,3 +203,7 @@ trader-repair-fine = С { $vehicle } нет ничего, что я мог бы 
 trader-repair-quote = { $vehicle }, полный ремонт: { $cost }.
 trader-repair-done = { $vehicle } готова к работе.
 trader-devour-start = { $trader } склоняется над { $target } и начинает есть.
+
+# StarHorizon: ключи, на которые ссылается код, но которых не было в локализации
+wg-trader-used-preparing = Минутку, готовлю документы на это судно. Повторите покупку через пару секунд.
+wg-trader-used-preparing-busy = Я ещё готовлю предыдущий заказ. Подождите немного.

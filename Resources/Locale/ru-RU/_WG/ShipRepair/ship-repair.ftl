@@ -8,3 +8,6 @@ wg-ship-repair-reattach-range = невозможно присоединить: �
 wg-ship-repair-reattach-blocked = невозможно присоединить: его место на корабле занято
 wg-ship-repair-reattach-apart = невозможно присоединить: сначала восстановите корабль до его места
 wg-ship-repair-reattached = секция присоединена
+
+# StarHorizon: ключи, на которые ссылается код, но которых не было в локализации
+ship-repair-tool-fail-whitelist = невозможно присоединить: этот инструмент не подходит для данного корабля

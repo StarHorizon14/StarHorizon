@@ -197,3 +197,7 @@ trader-repair-fine = Nothing wrong with { THE($vehicle) } that I can fix.
 trader-repair-quote = { CAPITALIZE(THE($vehicle)) }, full repair: { $cost }.
 trader-repair-done = { CAPITALIZE(THE($vehicle)) } is good to go.
 trader-devour-start = { CAPITALIZE(THE($trader)) } kneels over { THE($target) } and starts to eat.
+
+# StarHorizon: ключи, на которые ссылается код, но которых не было в локализации
+wg-trader-used-preparing = One moment, I'm getting that ship's papers ready. Try the purchase again in a few seconds.
+wg-trader-used-preparing-busy = I'm still preparing the last order. Give me a moment.

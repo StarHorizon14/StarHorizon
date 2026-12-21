@@ -123,3 +123,6 @@ wg-spawn-category-uncategorised = Uncategorised
 
 wg-spawn-expand = Expand
 wg-spawn-collapse = Collapse
+
+# StarHorizon: ключи, на которые ссылается код, но которых не было в локализации
+wg-mapping-screen-unsaved-mark = (!)

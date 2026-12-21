@@ -38,3 +38,12 @@ cmd-spawnoutfit-success = Создан { $mob } в снаряжении { $gear 
 cmd-spawnoutfitui-desc = Открывает выбор «Создать в экипировке» для целевой сущности.
 cmd-spawnoutfitui-help = Использование: { $command } <целевая сущность>
 cmd-spawnoutfitui-invalid-args = Ожидается ID целевой сущности.
+
+# StarHorizon: ключи, на которые ссылается код, но которых не было в локализации
+cmd-spawnoutfitghost-desc = Создаёт персонажа игрока-призрака в экипировке из стартового снаряжения и передаёт ему управление.
+cmd-spawnoutfitghost-help = Использование: { $command } <призрак> <ID стартового снаряжения>
+cmd-spawnoutfitghost-invalid-args = Ожидается два аргумента: призрак и ID стартового снаряжения.
+cmd-spawnoutfitghost-invalid-ghost = Неверная сущность: нужен призрак.
+cmd-spawnoutfitghost-no-player = За этим призраком нет игрока.
+cmd-spawnoutfitghost-success = { $player } создан как { $mob } в экипировке { $gear }.
+cmd-spawnoutfitghost-hint-ghost = <призрак>

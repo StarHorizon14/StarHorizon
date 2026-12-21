@@ -53,11 +53,11 @@
                         Visible="False"
                         HorizontalExpand="True">
                         <BoxContainer Orientation="Horizontal" HorizontalExpand="True" SeparationOverride="4">
-                            <Label Text="{Loc wg-vehicles-hardpoint-ui-frame-integrity}" StyleClasses="LabelSecondary" FontColorOverride="#C7D7EA"/>
+                            <Label Text="{Loc wg-vehicles-hardpoint-ui-frame-integrity}" StyleClasses="LabelSecondaryColor" FontColorOverride="#C7D7EA"/>
                             <Label
                                 Name="FrameHealthLabel"
                                 Access="Public"
-                                StyleClasses="LabelSecondary"
+                                StyleClasses="LabelSecondaryColor"
                                 FontColorOverride="#6BC7FF"
                                 HorizontalAlignment="Right"
                                 HorizontalExpand="True"/>

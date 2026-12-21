@@ -105,3 +105,6 @@ wg-spawn-category-structures-other = Прочие структуры
 wg-spawn-category-uncategorised = Без категории
 wg-spawn-expand = Раскрыть
 wg-spawn-collapse = Свернуть
+
+# StarHorizon: ключи, на которые ссылается код, но которых не было в локализации
+wg-mapping-screen-unsaved-mark = (!)

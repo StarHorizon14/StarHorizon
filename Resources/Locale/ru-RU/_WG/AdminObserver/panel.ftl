@@ -22,3 +22,7 @@ wg-observer-panel-tool-orbit = Меню орбиты
 wg-observer-panel-tool-radar = Массовый сканер
 ent-WGActionObserverPanel = { wg-observer-action-panel-name }
     .desc = { wg-observer-action-panel-desc }
+
+# StarHorizon: ключи, на которые ссылается код, но которых не было в локализации
+cmd-observerpanel-help = Использование: { $command }
+wg-admin-verbs-spawn-outfit = Создать в экипировке

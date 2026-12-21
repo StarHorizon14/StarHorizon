@@ -58,3 +58,6 @@ cmd-spawnvessel-owner-has-deed = {$name}'s ID card already holds a ship deed.
 cmd-spawnvessel-owner-assigned = Deed assigned to {$name}, and the ship registered to their account.
 cmd-spawnvessel-owner-registered = Registered to {$name}'s account, with no deed card: {$reason} Its access follows them into any body.
 cmd-spawnvessel-owner-failed = Could not assign the deed to {$name}.
+
+# StarHorizon: ключи, на которые ссылается код, но которых не было в локализации
+cmd-renamevessel-failed = The vessel was spawned, but it could not be renamed.
