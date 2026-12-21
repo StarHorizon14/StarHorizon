@@ -419,7 +419,7 @@ public sealed partial class WGCrewTest
         });
     }
 
-#if WG_PORT_ENGINEHITSCAN // WG-PORT(EngineHitscan): Engine v268 has no hitscan entities.
+#if WG_PORT_ENGINEHITSCAN // WG-PORT(EngineHitscan): Wolfgate's hitscan entities are content this fork doesn't have.
     /// <summary>Ship hitscan damage to a hull alerts the crew the way a projectile impact does.</summary>
     [Test]
     public async Task ShipBeamHullHitAlertsCrew()

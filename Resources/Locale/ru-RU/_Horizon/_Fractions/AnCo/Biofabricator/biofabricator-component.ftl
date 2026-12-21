@@ -5,5 +5,4 @@ anco-biofabricator-error-no-consent = Владелец карты ещё не д
 anco-biofabricator-error-no-biomass = Недостаточно биомассы. Требуется: { $required }.
 anco-biofabricator-error-restore-cancelled = Восстановление невозможно.
 anco-biofabricator-restore-started = Биофабрикатор начал восстановление тела.
-
 anco-biofabricator-consent-granted = Согласие получено. Дождитесь восстановления в биофабрикаторе.

@@ -1,7 +1,11 @@
-ent-NFBaseWeaponFrameRifleSniper = { ent-BaseC1Contraband }
+ent-NFBaseWeaponFrameRifleSniper = { ent-NFBaseItemWeaponGun }
     .suffix = Frontier
     .desc = { ent-BaseC1Contraband.desc }
-ent-NFBaseWeaponFrameRifleSniperCybersun = { ent-BaseC3SyndicateContraband }
+ent-NFBaseWeaponFrameRifleSniperCybersun = { ent-NFBaseWeaponFrameRifleSniper }
     .desc = { ent-BaseC3SyndicateContraband.desc }
+ent-NFBaseWeaponFrameRifleSniperNanotrasen = { ent-NFBaseWeaponFrameRifleSniper }
+    .desc = { ent-BaseC2ContrabandUnredeemable.desc }
 ent-NFBaseWeaponRifleChamber60 = { "" }
     .desc = { "" }
+ent-NFBaseWeaponRifleChamber60Rubber = { ent-NFBaseWeaponRifleChamber60 }
+    .desc = { ent-NFBaseWeaponRifleChamber60.desc }

@@ -1,4 +1,4 @@
-ent-NFBaseWeaponFrameEnergySubMachineGun = { ent-NFBaseWeaponEncumbranceSubMachineGun }
+ent-NFBaseWeaponFrameEnergySubMachineGun = { ent-BaseWeaponBattery }
     .suffix = Фронтир
     .desc = { ent-NFBaseWeaponEncumbranceSubMachineGun.desc }
 ent-NFBaseWeaponFrameEnergySubMachineGunNanotrasen = { ent-NFBaseWeaponFrameEnergySubMachineGun }

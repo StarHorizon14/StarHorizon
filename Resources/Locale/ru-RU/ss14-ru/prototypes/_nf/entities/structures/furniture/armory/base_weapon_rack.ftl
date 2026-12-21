@@ -22,5 +22,5 @@ ent-StructurePistolRackWallmounted = { ent-WeaponRackPistolBase }
     .desc = { ent-WeaponRackPistolBase.desc }
 ent-StructurePistolRackLock = стойка с оружием самообороны
     .desc = { ent-StructureWeaponRackBase.desc }
-ent-StructurePistolRackLockWallmounted = { ent-BaseStructureWallmount }
-    .desc = { ent-BaseStructureWallmount.desc }
+ent-StructurePistolRackLockWallmounted = { ent-StructurePistolRackLock }
+    .desc = { ent-StructurePistolRackLock.desc }

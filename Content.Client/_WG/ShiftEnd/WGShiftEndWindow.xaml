@@ -14,7 +14,7 @@
                 <!-- Ship -->
                 <PanelContainer StyleClasses="AngleRect">
                     <BoxContainer Orientation="Vertical" Margin="10" SeparationOverride="4">
-                        <Label Text="{Loc wg-shift-end-section-ship}" StyleClasses="LabelSubHeading" />
+                        <Label Text="{Loc wg-shift-end-section-ship}" StyleClasses="LabelKeyText" />
                         <Label Name="ShipLabel" StyleClasses="LabelSecondaryColor" />
                         <controls:ConfirmButton Name="SellShipButton" Text="{Loc wg-shift-end-sell-ship}" HorizontalExpand="True" />
                     </BoxContainer>
@@ -23,7 +23,7 @@
                 <!-- Bank -->
                 <PanelContainer StyleClasses="AngleRect">
                     <BoxContainer Orientation="Vertical" Margin="10" SeparationOverride="4">
-                        <Label Text="{Loc wg-shift-end-section-bank}" StyleClasses="LabelSubHeading" />
+                        <Label Text="{Loc wg-shift-end-section-bank}" StyleClasses="LabelKeyText" />
                         <Label Name="BalanceLabel" />
                         <Label Name="CashLabel" StyleClasses="LabelSecondaryColor" />
                         <Button Name="DepositButton" Text="{Loc wg-shift-end-deposit}" HorizontalExpand="True" />
@@ -38,7 +38,7 @@
                 <!-- Leaving -->
                 <PanelContainer StyleClasses="AngleRect">
                     <BoxContainer Orientation="Vertical" Margin="10" SeparationOverride="4">
-                        <Label Text="{Loc wg-shift-end-section-leave}" StyleClasses="LabelSubHeading" />
+                        <Label Text="{Loc wg-shift-end-section-leave}" StyleClasses="LabelKeyText" />
                         <RichTextLabel Name="CryoNote" HorizontalExpand="True" MaxWidth="480" />
                         <controls:ConfirmButton Name="CryoButton" Text="{Loc wg-shift-end-cryo}" HorizontalExpand="True" />
                     </BoxContainer>

@@ -39,7 +39,6 @@ shuttle-console-maximum-speed-tooltip = Максимальная линейна�
 shuttle-console-maximum-angular-speed = Максимальная угловая скорость
 shuttle-console-maximum-angular-speed-tooltip = Максимальная скорость вращения шаттла.
 shuttle-console-network-connect-tooltip = Подключиться к устройству по сетевому порту.
-
 shuttle-console-button-azimuth = Переключить отображение азимута
 shuttle-console-button-lock = Заблокировать/разблокировать поворот радара
 shuttle-console-button-rotation = Следовать за курсом корабля

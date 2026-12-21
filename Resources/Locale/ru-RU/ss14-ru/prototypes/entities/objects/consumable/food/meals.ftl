@@ -1,5 +1,5 @@
 ent-FoodMealBase = { ent-FoodInjectableBase }
-    .desc = A delicious meal, cooked with love.
+    .desc = Вкусное блюдо, приготовленное с любовью.
 ent-FoodMealPotatoLoaded = печеный картофель с начинкой
     .desc = Совершенно запеченный.
 ent-FoodMealFries = космический фри
@@ -32,8 +32,8 @@ ent-FoodMealRibs = рёбрышки барбекю
     .desc = Ребрышки барбекю, покрытые обильным слоем соуса барбекю. Наименее вегетарианская вещь, которая когда-либо существовала.
 ent-FoodMealEggsbenedict = яйца Бенедикт
     .desc = Здесь только одно яйцо, как грубо.
-ent-FoodMealOmelette = омлет дю фромаж
-    .desc = Это все, что ты можешь сказать!
+ent-FoodMealCheeseOmelette = сырный омлет
+    .desc = Сырный.
 ent-FoodMealFriedegg = яичница
     .desc = Жареное яйцо, с добавлением соли и перца.
 ent-FoodMealMilkape = молочная обезьяна

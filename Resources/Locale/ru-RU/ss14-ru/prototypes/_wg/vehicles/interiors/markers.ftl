@@ -1,0 +1,11 @@
+ent-RMCBlockerVehicle = блокировщик транспорта
+    .suffix = RMC, Блокировщик
+    .desc = { ent-MarkerBase.desc }
+ent-RMCWallInvisibleBulletBlocker = блокировщик стены
+    .suffix = Блокировщик снарядов
+    .desc = { ent-MarkerBase.desc }
+ent-RMCWallInvisibleBulletLightBlocker = блокировщик стены
+    .suffix = Блокировщик снарядов и света
+    .desc = { ent-MarkerBase.desc }
+ent-VehiclePeekAnchor = { ent-MarkerBase }
+    .desc = { ent-MarkerBase.desc }

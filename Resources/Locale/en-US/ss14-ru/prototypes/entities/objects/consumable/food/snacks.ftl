@@ -1,4 +1,4 @@
-ent-FoodSnackBase = { ent-VendPriceFoodBase200 }
+ent-FoodSnackBase = { ent-FoodBase }
     .desc = { ent-VendPriceFoodBase200.desc }
 ent-FoodSnackBoritos = boritos
     .desc = Crunchy, salty tortilla chips. You could probably make nachos with these.

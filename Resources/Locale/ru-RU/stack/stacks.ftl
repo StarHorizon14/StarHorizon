@@ -45,6 +45,12 @@ stack-hv-cable =
         [few] вв кабеля
        *[other] вв кабелей
     }
+# End Frontier: caps
+stack-explosive-cord =
+    { $amount ->
+        [1] explosive cord
+       *[other] explosive cords
+    }
 stack-wood-plank =
     { $amount ->
         [1] деревянная доска

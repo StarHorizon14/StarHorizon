@@ -1,0 +1,9 @@
+ent-NFWeaponRifleAssaultSmWrapped = { ent-NFWeaponRifleAssaultSm }
+    .suffix = Заводская обёртка
+    .desc = { ent-NFWeaponRifleAssaultSm.desc }
+ent-NFWeaponPistolMk58Wrapped = { ent-NFWeaponPistolMk58 }
+    .suffix = Заводская обёртка
+    .desc = { ent-NFWeaponPistolMk58.desc }
+ent-NFWeaponSubMachineGunC20rWrapped = { ent-NFWeaponSubMachineGunC20r }
+    .suffix = Заводская обёртка, камуфляж
+    .desc = { ent-NFWeaponSubMachineGunC20r.desc }

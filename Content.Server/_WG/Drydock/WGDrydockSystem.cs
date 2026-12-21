@@ -1137,7 +1137,7 @@ public sealed partial class WGDrydockSystem : EntitySystem
         if (!TryComp<MapGridComponent>(ship, out var grid))
             return;
 
-        var tiles = new WGTileCursor(_map.GetAllTiles(ship, grid)); // StarHorizon: engine v268 returns an IEnumerable
+        var tiles = _map.GetAllTiles(ship, grid);
         while (job.SparkTiles.Count < MaxSparkTiles && tiles.MoveNext(out var tile))
         {
             var indices = tile!.Value.GridIndices;

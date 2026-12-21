@@ -12,7 +12,7 @@ namespace Content.Server._WG.TractorBeam;
 public sealed partial class TractorBeamSystem
 {
     [Dependency] private EntityLookupSystem _lookup = default!;
-    [Dependency] private SharedMapSystem _beamMap = default!; // StarHorizon: engine v268 keeps grid queries on SharedMapSystem
+    [Dependency] private SharedMapSystem _beamMap = default!;
 
     private readonly HashSet<EntityUid> _coneEntities = new();
     private readonly Dictionary<EntityUid, List<EntityUid>> _collectionTargets = new();

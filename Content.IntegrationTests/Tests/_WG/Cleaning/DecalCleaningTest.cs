@@ -14,8 +14,6 @@ using Robust.Shared.Map.Components;
 using Robust.Shared.Maths;
 using Robust.Shared.Prototypes;
 
-using Content.IntegrationTests.Pair; // WG-PORT: TestMapData lives in Pair on this engine
-
 namespace Content.IntegrationTests.Tests._WG.Cleaning;
 
 /// <summary>

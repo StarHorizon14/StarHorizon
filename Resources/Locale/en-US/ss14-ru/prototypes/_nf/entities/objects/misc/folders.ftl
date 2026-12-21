@@ -1,0 +1,13 @@
+ent-BoxFolderClipboardPal = PAL clipboard
+    .desc = The tool of choice for the master of bureaucracy.
+ent-BoxFolderPalGreen = PAL folder
+    .desc = A folder to contain important NFSD forms.
+    .suffix = Green
+ent-BoxFolderPalBrown = PAL folder
+    .desc = A folder to contain important NFSD forms.
+    .suffix = Brown
+ent-BoxFolderMixedPapers = { ent-BoxFolderGrey }
+    .suffix = Mixed Papers, Filled
+    .desc = { ent-BoxFolderGrey.desc }
+ent-BoxFolderMedicalDoctorEmpty = medical doctor folder
+    .desc = A folder for medical paperwork.

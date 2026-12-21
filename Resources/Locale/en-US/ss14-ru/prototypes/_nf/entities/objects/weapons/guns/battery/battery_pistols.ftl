@@ -1,5 +1,3 @@
-ent-NFWeaponEnergyPistolLaserSvalinn = svalinn
-    .desc = A cheap and widely used laser pistol.
 ent-NFWeaponEnergyPistolLaserMakeshift = makeshift laser pistol
     .desc = Better pray it won't burn your hands off. At least it's legal.
 ent-NFWeaponEnergyPistolLaserAntique = antique laser pistol

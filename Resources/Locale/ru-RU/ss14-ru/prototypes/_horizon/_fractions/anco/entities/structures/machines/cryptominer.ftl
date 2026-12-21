@@ -1,9 +1,12 @@
 ent-Cryptominer = Криптомайнер
     .desc = Устройство для майнинга криптовалюты. Потребляет энергию и выделяет тепло. Заработанные кредиты необходимо вывести.
-    .suffix = StarHorizon, AnCo, Structure
+    .suffix = StarHorizon, AnCo, Структура
+ent-CryptominerHub = хаб криптомайнеров
+    .desc = Собирает енды с привязанных криптомайнеров и записывает их на вставленный ардониевый диск. Майнеры привязываются мультитулом.
+    .suffix = StarHorizon, AnCo, Структура
 ent-AnCoMines = сервер АнКо
     .desc = Древний сервер для анализа метаданных блюспейса.
-    .suffix = StarHorizon, AnCo, Dungeon
+    .suffix = StarHorizon, AnCo, Подземелье
 ent-SpawnAnCominerDrop = спавнер лута с майнера АнКо
-    .suffix = StarHorizon, AnCo, Dungeon
+    .suffix = StarHorizon, AnCo, Подземелье
     .desc = { ent-MarkerBase.desc }

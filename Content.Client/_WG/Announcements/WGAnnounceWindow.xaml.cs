@@ -187,7 +187,7 @@ public sealed partial class WGAnnounceWindow : DefaultWindow
         _sounds.AddRange(_resources.ContentFindFiles(AudioRoot)
             .Where(path => path.Extension is "ogg" or "wav")
             .OrderBy(path => path.TryRelativeTo(AnnouncementAudio, out _) ? 0 : 1)
-            .ThenBy(path => path.ToString().ToLowerInvariant()) // StarHorizon: StringComparer is not on this engine's client sandbox list.
+            .ThenBy(path => path.ToString(), StringComparer.OrdinalIgnoreCase)
             .Select(path => path.ToString())
             .Distinct());
         PopulateSounds();

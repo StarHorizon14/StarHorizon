@@ -1,0 +1,13 @@
+ent-BoxFolderClipboardPal = планшет ПЮД
+    .desc = { ent-BoxFolderClipboard.desc }
+ent-BoxFolderPalGreen = { ent-BoxFolderPalBrown }
+    .desc = { ent-BoxFolderPalBrown.desc }
+    .suffix = Зеленый
+ent-BoxFolderPalBrown = папка ПЮД
+    .desc = Папка, содержащая важные формы ДШНФ.
+    .suffix = Коричневый
+ent-BoxFolderMixedPapers = { ent-BoxFolderGrey }
+    .suffix = Разные бумаги, Заполненный
+    .desc = { ent-BoxFolderGrey.desc }
+ent-BoxFolderMedicalDoctorEmpty = папка врача
+    .desc = Папка для медицинской документации.

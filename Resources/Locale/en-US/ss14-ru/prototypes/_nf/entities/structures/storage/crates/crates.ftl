@@ -28,3 +28,5 @@ ent-CrateWoodCage = wooden cage
     .desc = Looks like somebody made this in a cave, with a box of scraps.
 ent-CrateEngineeringSecureEngineering = { ent-CrateEngineeringSecure }
     .desc = { ent-CrateEngineeringSecure.desc }
+ent-CrateSyndicateSecure = secure syndicate crate
+    .desc = A secure, dark steel crate with red bands and a letter S embossed on the front.

@@ -38,3 +38,12 @@ cmd-spawnoutfit-success = Spawned {$mob} wearing {$gear}.
 cmd-spawnoutfitui-desc = Opens the Spawn as Outfit picker for a target entity.
 cmd-spawnoutfitui-help = Usage: {$command} <target entity>
 cmd-spawnoutfitui-invalid-args = Expected a target entity ID.
+
+# StarHorizon: ключи, на которые ссылается код, но которых не было в локализации
+cmd-spawnoutfitghost-desc = Spawns a ghost's player as their character wearing a starting gear outfit and puts them in control.
+cmd-spawnoutfitghost-help = Usage: { $command } <ghost> <starting gear ID>
+cmd-spawnoutfitghost-invalid-args = Expected two arguments: a ghost and a starting gear ID.
+cmd-spawnoutfitghost-invalid-ghost = Invalid entity: a ghost is required.
+cmd-spawnoutfitghost-no-player = No player is controlling that ghost.
+cmd-spawnoutfitghost-success = Spawned { $player } as { $mob } wearing { $gear }.
+cmd-spawnoutfitghost-hint-ghost = <ghost>

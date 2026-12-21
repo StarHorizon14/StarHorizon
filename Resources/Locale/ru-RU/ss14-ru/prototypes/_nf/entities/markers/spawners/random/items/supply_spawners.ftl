@@ -1,6 +1,9 @@
 ent-SpawnDungeonLootClutterSalvage = случайный хлам
     .suffix = Лут Фронтира, Снабжение
     .desc = { ent-MarkerBasePlaceFree.desc }
+ent-SpawnDungeonLootClutterSalvageWithMines = случайный хлам
+    .suffix = Лут Фронтира, Утилизация, Опасно (мины)
+    .desc = { ent-MarkerBasePlaceFree.desc }
 ent-SpawnDungeonLootToolsSalvage = случайный инструмент
     .suffix = Лут Фронтира, Снабжение
     .desc = { ent-MarkerBasePlaceFree.desc }

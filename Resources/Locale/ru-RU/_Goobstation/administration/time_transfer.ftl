@@ -13,11 +13,9 @@ time-transfer-panel-warning-transfer-process = Передача времени �
 time-transfer-panel-checkbox-group = Группа
 time-transfer-overall-checkbox = Всего
 time-transfer-panel-search-placeholder = Поиск ролей
-
 cmd-timetransferpanel-desc = Открывает меню переноса времени
 admin-player-actions-window-time-transfer = Перенос Времени
 time-transfer-panel-no-player-database-message = Игрок не найден в базе данных
-
 # Пожалуйста, изменяйте это только при крайней необходимости
 time-transfer-panel-author = Сделано BombasterDS для Goobstation
 time-transfer-panel-warning-no-perms = У вас нет прав на перенос времени

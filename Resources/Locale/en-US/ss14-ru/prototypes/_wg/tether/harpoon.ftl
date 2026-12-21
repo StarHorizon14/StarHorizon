@@ -1,0 +1,14 @@
+ent-WGShipHarpoon = ship harpoon
+    .desc = A barbed steel spike with a cable eye in its tail. Fired from a hardpoint launcher, it bites into a hull if it goes in straight and fast.
+ent-WGBaseShipHarpoonTurret = harpoon turret
+    .desc = A deck-mounted harpoon launcher. Strap in, line up the shot and put a tow cable into whatever you are trying to keep.
+ent-WGShipHarpoonTurret = { ent-WGBaseShipHarpoonTurret }
+    .desc = { ent-WGBaseShipHarpoonTurret.desc }
+ent-WGShipHarpoonTurretFlatpack = harpoon turret flatpack
+    .desc = A flatpack used for constructing a ship harpoon turret.
+ent-WGActionHarpoonReelIn = Reel in
+    .desc = Winds the tow cable in. Stalls if the load is too much for the winch.
+ent-WGActionHarpoonPayOut = Pay out
+    .desc = Lets the tow cable run out.
+ent-WGActionHarpoonRelease = Release cable
+    .desc = Cuts the tow cable loose at the turret. The harpoon stays where it is.

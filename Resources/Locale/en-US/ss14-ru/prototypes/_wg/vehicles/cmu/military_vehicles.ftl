@@ -1,0 +1,12 @@
+ent-VehicleTankPMC = M34A2 Longstreet 'Yutani'
+    .desc = A light tank used by the Yutani Corporation for security and military operations, often seen in colonial sectors where Yutani has a presence.
+    .suffix = Drivable, Tank, CMU, PMC
+ent-VehicleTankTWE = FV150 Hobelar LCT
+    .desc = The FV150 ‘Hobelar’ Light Cavalry Tank is a 6m long, 6m wide, 8m tall support vehicle for the RMC. Originally procured for the Special Air Service operations as an Airborne tank, this model has been made into a support vehicle for the Royal Marines thanks to a change of symbol and technological design. Entrance at the back.
+    .suffix = Drivable, Tank, CMU, TWE
+ent-VehicleAev = M34E1 Armored Engineering Vehicle
+    .desc = An unarmed engineering vehicle built on the chassis of a Longstreet Tank, fitted with a reinforced plow, built for hauling personnel/cargo and clearing enemy defenses without interrupting the flow of combat.
+    .suffix = Drivable, Tank, CMU, AEV, Unarmed
+ent-VehicleAPCPMC = Weyland-Yutani armored personnel carrier
+    .desc = An armored personnel carrier operated by Weyland-Yutani's private military contractors.
+    .suffix = Drivable, APC, CMU, PMC

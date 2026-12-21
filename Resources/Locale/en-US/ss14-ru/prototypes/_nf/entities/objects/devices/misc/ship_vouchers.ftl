@@ -1,5 +1,7 @@
 ent-BaseShipVoucher = ship voucher
     .desc = Used for free shuttle rentals from a shipyard.
+ent-ShipVoucherCentcomm = centcomm ship voucher
+    .desc = Allows for one free centcomm ship purchase. Destroyed on sale.
 ent-ShipVoucherNfsdSergeant = NFSD sergeant ship voucher
     .desc = Allows for one free small to medium NFSD ship purchase. Destroyed on sale.
 ent-ShipVoucherNfsdBailiff = NFSD bailiff ship voucher

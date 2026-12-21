@@ -1,0 +1,12 @@
+ent-VehicleSPPAPCHardpointBase = { ent-BaseItem }
+    .desc = { ent-BaseItem.desc }
+ent-VehicleSPPAPCWheel = колесо БТР СПН
+    .desc = Усиленное колесо БТР, произведённое для техники СПН.
+ent-VehicleSPPTankReactiveArmor = реактивная броневая обшивка
+    .desc = Реактивная броневая обшивка для танка СПН.
+ent-VehicleSPPTankWarningArray = система предупреждения СПН
+    .desc = Встроенный оружейный сенсорный блок для слотов поддержки танка СПН.
+ent-VehicleSPPTankOverdriveEnhancer = форсажный усилитель СПН
+    .desc = Навесной форсажный усилитель поддержки для танка СПН.
+ent-VehicleSPPTankArtilleryModule = артиллерийский модуль СПН
+    .desc = Модуль артиллерийской поддержки для танка СПН.

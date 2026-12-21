@@ -1,0 +1,12 @@
+ent-VehicleHumveeTurret = турель хамви
+    .desc = Турель хамви, установленная на крыше.
+ent-VehicleHumveeTurretArmed = турель хамви
+    .desc = Турель хамви на крыше с уже установленной пушкой.
+ent-VehicleHumveeARCTurret = турель хамви
+    .desc = Турель хамви на крыше с уже установленной пушкой ARC.
+ent-VehicleHumveeCannon = пушка хамви
+    .desc = Неподвижная фронтальная пушка для оружейной точки хамви.
+ent-VehicleHumveeARCCannon = пушка ARC
+    .desc = Пушка с режимом очереди для турели хамви ARC.
+ent-VehicleHumveeLauncher = пусковая установка хамви
+    .desc = Оружейная точка пусковой установки для хамви.

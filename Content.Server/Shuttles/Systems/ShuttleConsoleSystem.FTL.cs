@@ -30,7 +30,6 @@ public sealed partial class ShuttleConsoleSystem
 
     /// <summary>Shuttles with at most this many tiles can always jump, without the nearby-grid check.</summary>
 
-    [Dependency] private readonly SharedMapSystem _ftlMapManager = default!;
     [Dependency] private readonly IConfigurationManager _ftlCfg = default!;
 
     private readonly List<Entity<MapGridComponent>> _ftlProximityGrids = new();
@@ -155,7 +154,7 @@ public sealed partial class ShuttleConsoleSystem
 
         var grids = _ftlProximityGrids;
         grids.Clear();
-        _ftlMapManager.FindGridsIntersecting(xform.MapID, bounds, ref grids);
+        _mapSystem.FindGridsIntersecting(xform.MapID, bounds, ref grids);
 
         foreach (var other in grids)
         {

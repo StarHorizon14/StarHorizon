@@ -1,7 +1,7 @@
-wg-staff-marker-examine = [color=#f2b25c]{CAPITALIZE(SUBJECT($ent))} — сотрудник администрации: {$label}.[/color]
-wg-staff-marker-name = [{$label}] {$name}
+wg-staff-marker-examine = [color=#f2b25c]{ CAPITALIZE(SUBJECT($ent)) } — сотрудник администрации: { $label }.[/color]
+wg-staff-marker-name = [{ $label }] { $name }
 wg-staff-marker-label-staff = Администрация
-wg-staff-marker-label-rank-and-name = {$rank} {$name}
+wg-staff-marker-label-rank-and-name = { $rank } { $name }
 wg-staff-marker-need-one-visual = Оставьте включённым хотя бы один визуальный эффект.
 wg-staff-marker-wording-rank = Мой ранг
 wg-staff-marker-wording-staff = Просто «Администрация»

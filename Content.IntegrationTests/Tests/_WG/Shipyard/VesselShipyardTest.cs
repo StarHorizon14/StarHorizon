@@ -258,7 +258,7 @@ public sealed class VesselShipyardTest
     private static string CrewStartProblem(IEntityManager entities, SharedMapSystem maps, AtmosphereSystem atmos,
         TurfSystem turf, Entity<MapGridComponent> grid, Vector2i index, List<Vector2i> consoles)
     {
-        var anchored = maps.GetAnchoredEntitiesEnumerator(grid, grid.Comp, index); // WG-PORT(Tests): engine v268 name
+        var anchored = maps.GetAnchoredEntities(grid, grid.Comp, index);
         while (anchored.MoveNext(out var ent))
         {
             if (entities.HasComponent<GunComponent>(ent.Value))

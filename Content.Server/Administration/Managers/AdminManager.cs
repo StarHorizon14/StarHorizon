@@ -39,6 +39,14 @@ namespace Content.Server.Administration.Managers
         private readonly HashSet<NetUserId> _promotedPlayers = new();
 
         public event Action<AdminPermsChangedEventArgs>? OnPermsChanged;
+        public event Action<ICommonSession>? OnAdminRegistrationChanged; // StarHorizon
+
+        // StarHorizon start
+        public string? GetAdminRankName(ICommonSession session)
+        {
+            return _admins.TryGetValue(session, out var reg) ? reg.RankName : null;
+        }
+        // StarHorizon end
 
         public IEnumerable<ICommonSession> ActiveAdmins => _admins
             .Where(p => p.Value.Data.Active)
@@ -201,7 +209,7 @@ namespace Content.Server.Administration.Managers
             }
             else
             {
-                var (aData, rankId, special) = data.Value;
+                var (aData, rankId, rankName, special) = data.Value; // StarHorizon: + rankName
 
                 if (curAdmin == null)
                 {
@@ -209,7 +217,8 @@ namespace Content.Server.Administration.Managers
                     var reg = new AdminReg(player, aData)
                     {
                         IsSpecialLogin = special,
-                        RankId = rankId
+                        RankId = rankId,
+                        RankName = rankName, // StarHorizon
                     };
                     _admins.Add(player, reg);
                     _chat.DispatchServerMessage(player, Loc.GetString("admin-manager-became-admin-message"));
@@ -219,6 +228,7 @@ namespace Content.Server.Administration.Managers
                     // Perms changed.
                     curAdmin.IsSpecialLogin = special;
                     curAdmin.RankId = rankId;
+                    curAdmin.RankName = rankName; // StarHorizon
                     curAdmin.Data = aData;
 
                     if (curAdmin.Data.Active)
@@ -237,6 +247,7 @@ namespace Content.Server.Administration.Managers
 
             SendPermsChangedEvent(player);
             UpdateAdminStatus(player);
+            OnAdminRegistrationChanged?.Invoke(player); // StarHorizon
         }
 
         public void ReloadAdminsWithRank(int rankId)
@@ -381,11 +392,12 @@ namespace Content.Server.Administration.Managers
                 return;
             }
 
-            var (dat, rankId, specialLogin) = adminDat.Value;
+            var (dat, rankId, rankName, specialLogin) = adminDat.Value; // StarHorizon: + rankName
             var reg = new AdminReg(session, dat)
             {
                 IsSpecialLogin = specialLogin,
-                RankId = rankId
+                RankId = rankId,
+                RankName = rankName, // StarHorizon
             };
 
             _admins.Add(session, reg);
@@ -416,9 +428,10 @@ namespace Content.Server.Administration.Managers
             }
 
             UpdateAdminStatus(session);
+            OnAdminRegistrationChanged?.Invoke(session); // StarHorizon
         }
 
-        private async Task<(AdminData dat, int? rankId, bool specialLogin)?> LoadAdminData(ICommonSession session)
+        private async Task<(AdminData dat, int? rankId, string? rankName, bool specialLogin)?> LoadAdminData(ICommonSession session)
         {
             var result = await LoadAdminDataCore(session);
 
@@ -429,7 +442,7 @@ namespace Content.Server.Administration.Managers
             return result;
         }
 
-        private async Task<(AdminData dat, int? rankId, bool specialLogin)?> LoadAdminDataCore(ICommonSession session)
+        private async Task<(AdminData dat, int? rankId, string? rankName, bool specialLogin)?> LoadAdminDataCore(ICommonSession session)
         {
             var promoteHost = IsLocal(session) && _cfg.GetCVar(CCVars.ConsoleLoginLocal)
                               || _promotedPlayers.Contains(session.UserId)
@@ -444,7 +457,7 @@ namespace Content.Server.Administration.Managers
                     Active = true,
                 };
 
-                return (data, null, true);
+                return (data, null, null, true);
             }
             else
             {
@@ -497,7 +510,7 @@ namespace Content.Server.Administration.Managers
                     data.Title = dbData.AdminRank.Name;
                 }
 
-                return (data, dbData.AdminRankId, false);
+                return (data, dbData.AdminRankId, dbData.AdminRank?.Name, false); // StarHorizon: + rankName
             }
         }
 
@@ -671,6 +684,7 @@ namespace Content.Server.Administration.Managers
 
             public AdminData Data;
             public int? RankId;
+            public string? RankName; // StarHorizon
 
             // Such as console.loginlocal or promotehost
             public bool IsSpecialLogin;

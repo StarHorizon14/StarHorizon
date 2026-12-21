@@ -160,7 +160,7 @@ public sealed partial class WGCrewTest
             () => $"He should holster once he no longer knows of the hostile. {Describe(regular)}");
     }
 
-#if WG_PORT_TIMERTRIGGER // WG-PORT(TimerTrigger): Engine-newer OnUseTimerTrigger is missing in StarHorizon.
+#if WG_PORT_TIMERTRIGGER // WG-PORT(TimerTrigger): upstream's OnUseTimerTrigger is missing in StarHorizon.
     /// <summary>
     /// A crewman throws a grenade round the corner a known hostile holds: it lands within the blast of the hostile,
     /// an elite's cook leaves at least the minimum fuse, a green never throws, nobody throws with a crewmate in the
@@ -337,7 +337,7 @@ public sealed partial class WGCrewTest
         });
     }
 
-#if WG_PORT_TIMERTRIGGER // WG-PORT(TimerTrigger): Engine-newer OnUseTimerTrigger is missing in StarHorizon.
+#if WG_PORT_TIMERTRIGGER // WG-PORT(TimerTrigger): upstream's OnUseTimerTrigger is missing in StarHorizon.
     /// <summary>A reaver hand stands a tier below his crew and an officer a tier above; a settings round trip keeps both.</summary>
     [Test]
     public async Task ReaverSkillOffsetsSurviveASettingsRoundTrip()

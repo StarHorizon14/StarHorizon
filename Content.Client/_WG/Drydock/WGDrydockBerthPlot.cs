@@ -308,7 +308,7 @@ public sealed partial class WGDrydockBerthPlot : Control
             return;
 
         _tiles.Clear();
-        // StarHorizon: engine v268 returns an IEnumerable here
+        // StarHorizon: engine v288 GetAllTiles is an IEnumerable, Wolfgate's v295 one an enumerator
         foreach (var tile in _map.GetAllTiles(ship.Value, grid))
         {
             _tiles.Add(tile.GridIndices);

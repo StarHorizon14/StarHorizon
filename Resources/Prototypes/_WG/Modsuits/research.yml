@@ -4,7 +4,7 @@
   id: ModsuitsTech
   name: research-technology-modsuits
   entityIcon: ModsuitCoreStandard
-  discipline: Experimental
+  discipline: NFScience # Horizon: was Experimental, Frontier ignores /Prototypes/Research
   tier: 1
   cost: 5000
   recipeUnlocks:
@@ -18,7 +18,7 @@
   - ModsuitModuleStorageCompact
   - ModsuitModuleStorageCase
   - ModsuitModuleFlashlight
-  position: -4,-2
+  position: 1,-2
   technologyPrerequisites:
   - NFMagnetsTech # WG-PORT(Modsuits): Frontier ignores the upstream MagnetsTech (Research/experimental.yml); NFMagnetsTech is its magboots tech
 
@@ -26,7 +26,7 @@
   id: ModsuitEquipmentTech
   name: research-technology-modsuit-equipment
   entityIcon: ModsuitModuleThermalRegulator
-  discipline: Experimental
+  discipline: NFScience # Horizon: was Experimental, Frontier ignores /Prototypes/Research
   tier: 1
   cost: 7500
   recipeUnlocks:
@@ -49,7 +49,8 @@
   - ModsuitModuleRecycler
   - ModsuitModuleDonkRecycler
   - ModsuitModuleKinesis
-  position: -5,-2
+  prerequisiteLineType: Diagonal
+  position: 0,-1
   technologyPrerequisites:
   - ModsuitsTech
 
@@ -57,7 +58,7 @@
   id: ModsuitEngineeringTech
   name: research-technology-modsuit-engineering
   entityIcon: ModsuitModuleMagboots
-  discipline: Industrial
+  discipline: NFEngineering
   tier: 2
   cost: 10000
   recipeUnlocks:
@@ -67,7 +68,7 @@
   - ModsuitModuleTether
   - ModsuitModuleMister
   - ModsuitModuleHeadProtector
-  position: -3,-4
+  position: 2,-2
   technologyPrerequisites:
   - ModsuitsTech
 
@@ -75,7 +76,7 @@
   id: ModsuitAdvancedEngineeringTech
   name: research-technology-modsuit-advanced-engineering
   entityIcon: ModsuitModuleJetpack
-  discipline: Industrial
+  discipline: NFEngineering
   tier: 3
   cost: 15000
   recipeUnlocks:
@@ -88,7 +89,7 @@
   - ModsuitModuleMagbootsAdvanced
   - ModsuitModuleVoidBoots
   - ModsuitModuleJumpJet
-  position: -3,-5
+  position: 3,-2
   technologyPrerequisites:
   - ModsuitEngineeringTech
 
@@ -96,7 +97,7 @@
   id: ModsuitSupplyTech
   name: research-technology-modsuit-supply
   entityIcon: ModsuitModuleDrill
-  discipline: Industrial
+  discipline: NFSalvage
   tier: 2
   cost: 7500
   recipeUnlocks:
@@ -105,7 +106,7 @@
   - ModsuitModuleCandelaSpool
   - ModsuitModuleOreBag
   - ModsuitModuleClamp
-  position: -4,-4
+  position: 1,-1
   technologyPrerequisites:
   - ModsuitsTech
 
@@ -113,7 +114,7 @@
   id: ModsuitMedicalTech
   name: research-technology-modsuit-medical
   entityIcon: ModsuitModuleHealthAnalyzer
-  discipline: CivilianServices
+  discipline: NFMedical # Horizon: was CivilianServices, Frontier ignores /Prototypes/Research
   tier: 2
   cost: 10000
   recipeUnlocks:
@@ -126,7 +127,8 @@
   - ModsuitModulePatientTransport
   - ModsuitModuleQuickCarryAdvanced
   - ModsuitModuleNightVisor
-  position: 3,7 # WG-PORT(Modsuits): was 3,6 (taken by NFSuperParts)
+  prerequisiteLineType: Diagonal
+  position: 0,-3 # WG-PORT(Modsuits): was 3,6 (taken by NFSuperParts)
   technologyPrerequisites:
   - ModsuitsTech
 
@@ -134,7 +136,7 @@
   id: ModsuitServiceTech
   name: research-technology-modsuit-service
   entityIcon: ModsuitModuleBikeHorn
-  discipline: CivilianServices
+  discipline: NFService # Horizon: was CivilianServices, Frontier ignores /Prototypes/Research
   tier: 2
   cost: 5000
   recipeUnlocks:
@@ -147,7 +149,8 @@
   - ModsuitModuleBalloonBlower
   - ModsuitModuleStamper
   - ModsuitModuleFishingGlove
-  position: 4,8 # WG-PORT(Modsuits): was 4,7 (taken by NFHardsuitsExperimentalProtection)
+  prerequisiteLineType: Diagonal
+  position: 2,-1 # WG-PORT(Modsuits): was 4,7 (taken by NFHardsuitsExperimentalProtection)
   technologyPrerequisites:
   - ModsuitsTech
 
@@ -155,7 +158,7 @@
   id: ModsuitSecurityTech
   name: research-technology-modsuit-security
   entityIcon: ModsuitModuleVisorSecurity
-  discipline: Arsenal
+  discipline: NFArsenalNfsd # Horizon: was Arsenal, Frontier ignores /Prototypes/Research
   tier: 2
   cost: 10000
   recipeUnlocks:
@@ -174,6 +177,6 @@
   - ModsuitModuleShootingAssistant
   - ModsuitPlatingSecurity
   - ModsuitPlatingBrigMed
-  position: 4,2 # WG-PORT(Modsuits): was 4,1 (taken by NFMatterEnergyConversion)
+  position: 0,-2 # WG-PORT(Modsuits): was 4,1 (taken by NFMatterEnergyConversion)
   technologyPrerequisites:
   - ModsuitsTech

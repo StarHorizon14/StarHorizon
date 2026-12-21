@@ -117,6 +117,20 @@ public sealed partial class ShipPreviewSystem : EntitySystem
         return TryLoad(handle, path, name, out preview, () => _loader.TryReadFile(path, out var data) ? data : null);
     }
 
+    /// <summary>
+    /// Loads a grid from YAML text, such as a file the server sent over, under <paramref name="key"/> so loading the
+    /// same text again does nothing.
+    /// </summary>
+    public bool TryLoadText(ShipPreviewHandle handle, ResPath key, string yaml, string? name, out ShipPreviewGrid preview)
+    {
+        return TryLoad(handle, key, name, out preview, () =>
+        {
+            var stream = new YamlStream();
+            stream.Load(new StringReader(yaml));
+            return stream.Documents.Count > 0 ? stream.Documents[0].RootNode.ToDataNode() as MappingDataNode : null;
+        });
+    }
+
     private bool TryLoad(
         ShipPreviewHandle handle,
         ResPath path,

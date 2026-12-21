@@ -11,26 +11,20 @@ public abstract partial class SharedNullspaceSystem : EntitySystem
     [Dependency] private ActionBlockerSystem _actionBlocker = default!;
     [Dependency] private SharedAudioSystem _sharedAudio = default!;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-        // GOOB-PORT(Engine): subscribed by hand, this engine has no subscription attributes.
-        SubscribeLocalEvent<NullspacePlayerComponent, ComponentStartup>(OnPlayerStartup);
-        SubscribeLocalEvent<NullspacePlayerComponent, UpdateCanMoveEvent>(OnCanMove);
-        SubscribeLocalEvent<NullspacePlayerComponent, TileFrictionEvent>(OnTileFriction);
-    }
-
+    [SubscribeLocalEvent]
     private void OnPlayerStartup(Entity<NullspacePlayerComponent> ent, ref ComponentStartup args)
     {
         _actionBlocker.UpdateCanMove(ent);
     }
 
+    [SubscribeLocalEvent]
     private void OnCanMove(Entity<NullspacePlayerComponent> ent, ref UpdateCanMoveEvent args)
     {
         if (ent.Comp.LifeStage <= ComponentLifeStage.Running)
             args.Cancel();
     }
 
+    [SubscribeLocalEvent]
     private void OnTileFriction(Entity<NullspacePlayerComponent> ent, ref TileFrictionEvent args)
     {
         args.Modifier = 0f;

@@ -10,3 +10,6 @@ entity-spawn-window-replace-button-text = Заменить
 ## Console
 
 console-line-edit-placeholder = Введите сюда команду
+
+# StarHorizon: ключи, на которые ссылается код, но которых не было в локализации
+window-erase-button-text = Режим удаления

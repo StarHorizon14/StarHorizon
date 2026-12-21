@@ -1,0 +1,24 @@
+# StarHorizon: спонсорские бонусы для команды проекта.
+# rank — имя админского ранга из таблицы admin_rank (без учёта регистра).
+# tier — тир спонсорских бонусов (1 Авантюрист, 2 Наёмник, 3 Шериф, 4 Представитель, 5 Легенда, 6).
+# Если у игрока есть и реальное спонсорство, по каждому бонусу берётся лучшее значение.
+
+- type: staffSponsorRank
+  id: StaffRankLeader
+  rank: Руководитель
+  tier: 5
+
+- type: staffSponsorRank
+  id: StaffRankHeadOfDevelopment
+  rank: Глава отдела разработки
+  tier: 5
+
+- type: staffSponsorRank
+  id: StaffRankEmployee
+  rank: Сотрудник
+  tier: 3
+
+- type: staffSponsorRank
+  id: StaffRankAdministrator
+  rank: Администратор
+  tier: 3

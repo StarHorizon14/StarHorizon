@@ -1,0 +1,12 @@
+ent-VehicleTankWarningArray = integrated weapons sensor array
+    .desc = An integrated sensor array that improves the fire rate of onboard weapons.
+ent-VehicleTankOverdriveEnhancer = overdrive enhancer
+    .desc = An overdrive enhancer support attachment for a tank.
+ent-VehicleTankArtilleryModule = artillery module
+    .desc = An artillery support module for a tank.
+ent-VehicleHumveeSnowplow = humvee snowplow
+    .desc = A reinforced plow attachment for a humvee.
+ent-VehicleHumveeHatch = humvee hatch
+    .desc = A hatch assembly for a humvee.
+ent-RMCAPCFreightStorage = APC freight storage
+    .desc = A cargo pod for APC support slots.

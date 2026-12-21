@@ -4,16 +4,13 @@ drydock-chop-warrant-author = Секторальное бюро ордеров
 drydock-chop-warrant-description = { $name } разобрал(а) корабль «{ $ship }» на нелегальной верфи.
 drydock-chop-warrant-paid = Ордер за разборку кораблей на { $name } закрыт. Вам выплачено { $amount } тлр.
 drydock-chop-warrant-posted = Записи разборщиков утекли. Теперь на вас выписан ордер.
-
 drydock-ui-chop-cash = Выплата
 drydock-ui-chop-warrant = Ордер
 drydock-ui-chop-warrant-text = ПРИ РАЗБОРКЕ
 drydock-ui-chop-warrant-hint = Зарегистрированный или законный корабль. Его разборка повлечёт ордер на вас, если судно не ваше.
-
 drydock-fence-hail-greeting-1 = { $location }. Без имён, { $ship }. Что продаёшь?
 drydock-fence-hail-greeting-2 = Ага, { $name }. Держи транспондер потише, { $ship }.
 drydock-fence-hail-greeting-3 = { $location }, и ты этого от меня не слышал. Давай, { $ship }.
-
 drydock-fence-greeting = Хочешь продать что-нибудь крупное?
 drydock-fence-farewell = Тебя здесь не было.
 drydock-fence-prompt-how = Как это работает?

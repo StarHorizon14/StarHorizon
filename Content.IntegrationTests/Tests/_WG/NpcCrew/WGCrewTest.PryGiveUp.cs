@@ -44,7 +44,7 @@ public sealed partial class WGCrewTest
                 SEntMan.GetComponent<DoorComponent>(door).BumpOpen = false;
                 SEntMan.EnsureComponent<CrewPryRefuseComponent>(door);
                 Assert.That(readers.GetMainAccessReader(door, out var reader), Is.True);
-                readers.TrySetAccesses(reader!.Value, new List<ProtoId<AccessLevelPrototype>> { "Engineering" }); // WG-PORT(Tests): engine v268 name
+                readers.TrySetAccesses(reader!.Value, new List<ProtoId<AccessLevelPrototype>> { "Engineering" }); // WG-PORT(Tests): this fork's name
                 crew = crewSystem.SpawnCrewman(WGCrewRoles.Deckhand,
                     new EntityCoordinates(deck, new Vector2(2.5f, 4.5f)), "pry")!.Value;
                 Server.System<InventorySystem>().TryUnequip(crew, "id", silent: true, force: true);

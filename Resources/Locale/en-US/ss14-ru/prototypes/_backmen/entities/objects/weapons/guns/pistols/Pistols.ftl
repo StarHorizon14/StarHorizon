@@ -22,6 +22,3 @@ ent-WeaponPistolM1911 = M-1911
 ent-WeaponPistolUCS = UCS
     .desc = UCS полу-автоматический пистолет компании "Interdyne", зарекомендовал себя как вторичное оружия наёмников, превосходит свои аналоги с Земли.
     .suffix = Backman, Пистолет
-ent-WeaponPistolInteQCommissar = Commissar
-    .desc = Small, easily concealable, but somewhat underpowered gun. Retrofitted with a fully automatic receiver. Uses 5.7x28 ammo. It is painted in the InteQ brand color.
-    .suffix = Backman, Пистолет

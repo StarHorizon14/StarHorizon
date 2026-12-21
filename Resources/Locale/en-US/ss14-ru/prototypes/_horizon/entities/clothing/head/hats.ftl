@@ -24,3 +24,5 @@ ent-ClothingHeadHatBunnyEars2 = Ушки девочки-зайки
 ent-ClothingHeadHatMaidCap = Чепчик горничной
     .desc = Идеальный элемент одежды, чтобы все считали вас милой горничной!
     .suffix = StarHorizon
+ent-ClothingHeadHatBeretAtmos = берет атмосферного техника
+    .desc = Голубой берет с вышитой эмблемой атмосферного отдела. Пахнет фрезоном.

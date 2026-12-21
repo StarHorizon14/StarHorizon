@@ -177,8 +177,8 @@
   description: Професиональная гадюка. На ходу создаёт патроны калибра .35 из встроенного самозарядного фабрикатора боеприпасов. Кажется что заканчиваются матерьялы для создания патронов.
   components:
   - type: ProjectileBatteryAmmoProvider
-    proto: BulletPistol
+    proto: NFBulletPistol35 # Horizon: NF ammo
   - type: TimedDespawn
     lifetime: 599
   - type: SpawnOnDespawn
-    prototype: WeaponPistolViper
+    prototype: NFWeaponPistolViper # Horizon: NF ammo

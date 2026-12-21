@@ -1,18 +1,18 @@
+using Content.Shared._Horizon.Sponsors;
 using Content.Shared._Horizon.Sponsors.Systems;
+using Robust.Shared.Prototypes;
 
 namespace Content.Client._Horizon.Sponsors.Systems;
 
 public sealed class SponsorConnectClientSystem : EntitySystem
 {
-    public void SendSponsorCheckRequest(string playerName)
+    public void SendSponsorCheckRequest()
     {
-        var requestEvent = new SponsorCheckRequestEvent(playerName);
-        RaiseNetworkEvent(requestEvent);
+        RaiseNetworkEvent(new SponsorCheckRequestEvent());
     }
 
-    public void SendSponsorBuyItemRequest(string playerName, int cost, NetEntity playerNetId, string itemPrototypeId)
+    public void SendSponsorBuyItemRequest(ProtoId<SponsorShopListingPrototype> listingId)
     {
-        var requestEvent = new SponsorBuyItemRequestEvent(playerName, cost, playerNetId, itemPrototypeId);
-        RaiseNetworkEvent(requestEvent);
+        RaiseNetworkEvent(new SponsorBuyItemRequestEvent(listingId));
     }
 }

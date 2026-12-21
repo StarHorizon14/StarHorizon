@@ -12,7 +12,7 @@
   - AttachmentM90GrenadeLauncher
   technologyPrerequisites:
   - NFBasicAmmunitionProduction
-  position: 1, 59
+  position: 1, 56
 
 - type: technology
   id: ArsenalUpperplankModules
@@ -27,7 +27,7 @@
   - AttachmentT2Miniscope
   technologyPrerequisites:
   - NFBasicAmmunitionProduction
-  position: 1, 60
+  position: 1, 57
 
 - type: technology
   id: ArsenalBarrelModules
@@ -41,7 +41,7 @@
   - AttachmentAntiLyingWarrior
   technologyPrerequisites:
   - NFBasicAmmunitionProduction
-  position: 1, 61
+  position: 1, 58
 
 - type: technology
   id: ArsenalAmmoModules
@@ -58,6 +58,6 @@
   - 40mmGrenadeSmoke
   technologyPrerequisites:
   - ArsenalUnderbarrelModules
-  position: 2, 59
+  position: 2, 56
   researchTargets:
   - TechnologyDiscArsenalAmmoModules

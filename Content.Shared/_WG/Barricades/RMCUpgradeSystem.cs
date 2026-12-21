@@ -96,7 +96,7 @@ public sealed partial class RMCUpgradeSystem : EntitySystem
     {
         upgrade = default!;
         return _prototypes.TryIndex(id, out var proto) &&
-               proto.TryGetComponent(out upgrade!, _compFactory) /* StarHorizon: v268 name */;
+               proto.TryComp(out upgrade!, _compFactory);
     }
 
     /// <summary>Whether the item is a stack one of the target's upgrades consumes.</summary>

@@ -1,6 +1,8 @@
 # NPC-торговцы
 
+
 ## Разговор
+
 trader-busy = Минутку, пожалуйста.
 trader-put-on-table = Положите на стол, пожалуйста.
 trader-not-your-id = Это не ваш ID.
@@ -17,6 +19,7 @@ trader-confirm-yes = Да, давайте.
 trader-confirm-no = Неважно.
 
 ## Окна
+
 trader-dialogue-window-title = Разговор
 trader-shop-window-title = На продажу
 trader-shop-zone-cash = Наличные в зоне: { $amount }
@@ -31,7 +34,6 @@ trader-shop-clear = Очистить
 trader-shop-search = Поиск...
 trader-shop-search-empty = Ничего не найдено.
 trader-shop-stock-left = { $name } (осталось { $count })
-
 trader-wanderer-greeting = Приветствую, космолётчик! Всё должно уйти, и по таким ценам уйдёт.
 trader-wanderer-farewell = Счастливого полёта. Пока передумаете, меня уже не будет.
 trader-wanderer-prompt-shop = Что у тебя есть?
@@ -42,10 +44,12 @@ trader-shop-empty = Сейчас ничего нет в наличии.
 trader-shop-thanks = Приятно иметь с вами дело.
 
 ## Посылки
+
 trader-parcel-open-verb = Открыть
 trader-parcel-examine = Внутри предметов: { $count }.
 
 ## Чек магазина
+
 trader-shop-receipt-name = Товарный чек
 trader-shop-receipt-header = [head=2]{ $trader }[/head]
     Покупатель: { $customer }
@@ -57,6 +61,7 @@ trader-shop-receipt-total =
     Сдача: { $change }
 
 ## Заправка
+
 trader-refuel-not-docked = Ваш корабль здесь не пристыкован.
 trader-refuel-no-ship = Не вижу вашего корабля.
 trader-refuel-full = Баки уже полные.
@@ -74,6 +79,7 @@ trader-refuel-receipt-total =
     Сдача: { $change }
 
 ## Продавец кораблей
+
 trader-shipyard-no-selling = Я их только продаю. Отведите её к продавцу подержанных кораблей.
 trader-shipyard-prompt-unassign = Хочу отказаться от документов на корабль.
 trader-shipyard-response-unassign = Покажите карту.
@@ -90,7 +96,7 @@ trader-shipyard-papers-refused-reason = Сейчас я не могу измен
 trader-text-submit = Подтвердить
 trader-shipyard-sold = Он весь ваш. Летайте аккуратно.
 trader-shipyard-cash-only = Я не могу списать с вашего счёта, так что вся сумма должна лежать на прилавке наличными. Сдачу получите.
-trader-shipyard-counter-cash-label = На прилавке:{" "}
+trader-shipyard-counter-cash-label = На прилавке:{ " " }
 trader-shipyard-unknown-design = Неизвестный проект
 trader-shipyard-receipt-name = Чек о покупке судна
 trader-shipyard-receipt-header = [head=2]{ $trader }[/head]
@@ -99,6 +105,7 @@ trader-shipyard-receipt-header = [head=2]{ $trader }[/head]
 trader-shipyard-receipt-line = { $ship } ({ $design }) — { $price }
 
 ## Подержанные корабли
+
 trader-used-window-title = Площадка
 trader-used-empty = Сейчас на площадке пусто. Загляните, когда кто-нибудь сдаст корабль.
 trader-used-buy = Купить
@@ -130,6 +137,7 @@ trader-used-buy-receipt-header = [head=2]{ $trader }[/head]
 trader-used-buy-receipt-line = { $ship } ({ $design }), бывший владелец { $seller } — { $price }
 
 ## Корвин Эшгроув — продавец кораблей (shipyard_dealer.yml)
+
 trader-shipyard-greeting = Хотите записать корпус на своё имя?
 trader-shipyard-farewell = Чистого неба.
 trader-shipyard-prompt-civilian = Какие корабли продаются?
@@ -142,6 +150,7 @@ trader-shipyard-prompt-who = Чем вы занимаетесь?
 trader-shipyard-response-who = Корвин Эшгроув, продажи напрямую с завода. Каждый корпус в моём каталоге сходит с линии нетронутым и сразу записывается на вас. Обратно не выкупаю — если корабль надоел, сдачей занимается Бенни дальше по залу.
 
 ## Бенни Соколов — продавец подержанных кораблей (used_ship_salesman.yml)
+
 trader-used-greeting = Подходите — пинаете колёса или подписываете бумаги?
 trader-used-farewell = Знаете, где меня найти.
 trader-used-prompt-lot = Что у вас на площадке?
@@ -152,6 +161,7 @@ trader-used-prompt-who = Чем вы занимаетесь?
 trader-used-response-who = Бенни Соколов, приём и перепродажа. Пристыкуйте его здесь, и я выкуплю его по рыночной цене, деньги на счёт в ту же минуту. Через несколько минут он снова на площадке ровно в том виде, в каком вы его оставили, с небольшой наценкой. Всё продаётся как есть, и каждая сделка окончательна.
 
 ## Дара Восс — торговец на топливном доке (fuel_technician.yml)
+
 trader-fuel-tech-greeting = Чем могу помочь?
 trader-fuel-tech-farewell = Осторожнее с парами на выходе.
 trader-fuel-tech-prompt-shop = Что у вас есть на продажу?
@@ -188,9 +198,12 @@ trader-systems-greeting = Добро пожаловать на борт. Щит�
 trader-systems-farewell = Проложите кабели как следует. Не хотелось бы услышать, что вы его потеряли на первом прыжке.
 trader-systems-response-shop = Генераторы щитов, двигатели, маневровые и платы ко всему этому. В этот рейс — по одному каждого.
 trader-systems-response-who = У меня есть знакомые на верфях, которые не продают частникам. Они знают, что я плачу вперёд.
-
 trader-repair-no-vehicle = Не вижу вашей машины. Поставьте её у входа.
 trader-repair-fine = С { $vehicle } нет ничего, что я мог бы починить.
 trader-repair-quote = { $vehicle }, полный ремонт: { $cost }.
 trader-repair-done = { $vehicle } готова к работе.
 trader-devour-start = { $trader } склоняется над { $target } и начинает есть.
+
+# StarHorizon: ключи, на которые ссылается код, но которых не было в локализации
+wg-trader-used-preparing = Минутку, готовлю документы на это судно. Повторите покупку через пару секунд.
+wg-trader-used-preparing-busy = Я ещё готовлю предыдущий заказ. Подождите немного.

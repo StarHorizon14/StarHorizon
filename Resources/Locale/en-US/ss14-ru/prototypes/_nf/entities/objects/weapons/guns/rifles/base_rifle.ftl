@@ -1,8 +1,8 @@
-ent-NFBaseWeaponFrameRifle = { ent-NFBaseWeaponEncumbranceRifle }
+ent-NFBaseWeaponFrameRifle = { ent-NFBaseItemWeaponGun }
     .desc = { ent-NFBaseWeaponEncumbranceRifle.desc }
 ent-NFBaseWeaponFrameRifleFrontierGunsmith = { ent-NFBaseWeaponFrameRifle }
     .desc = { ent-NFBaseWeaponFrameRifle.desc }
-ent-NFBaseWeaponFrameRifleSteelbolt = { ent-BaseC3PirateContraband }
+ent-NFBaseWeaponFrameRifleSteelbolt = { ent-NFBaseWeaponFrameRifle }
     .desc = { ent-BaseC3PirateContraband.desc }
 ent-NFBaseWeaponFrameRifleFoamForce = { ent-NFBaseWeaponFrameRifleFrontierGunsmith }
     .desc = { ent-NFBaseWeaponFrameRifleFrontierGunsmith.desc }

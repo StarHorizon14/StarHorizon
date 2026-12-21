@@ -1,0 +1,9 @@
+ent-ClothingMaskGasAgent = противогаз Горлекс
+    .desc = Надёжный противогаз, популярный среди наёмников. Теперь в новом оформлении
+    .suffix = GSec
+ent-ClothingMaskGasMedic = противогаз санитара Горлекс
+    .desc = Надёжный противогаз, обеспечивает повышенную фильтрацию.
+    .suffix = GSec
+ent-ClothingMaskBalaclavaTactical = тактическая балаклава
+    .desc = Подшлемник, сотканный из приятной ткани.
+    .suffix = GSec

@@ -4,3 +4,6 @@ ent-AnCoVending = униформат АнКо
 ent-AnCoVendingWeapon = боемат АнКо
     .desc = Обычный автомат с оружием... Разве что экран другой.
     .suffix = StarHorizon, AnCo, Structure
+ent-AnCoVendingPoster = КорПостер АнКо
+    .desc = Обычный автомат с плакатами, иногда пропаганда.
+    .suffix = StarHorizon, AnCo, Structure

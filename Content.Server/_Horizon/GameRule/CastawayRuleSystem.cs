@@ -77,7 +77,6 @@ public sealed class CastawayRuleSystem : GameRuleSystem<CastawayRuleComponent>
     [Dependency] private readonly IdCardSystem _idCard = default!;
     [Dependency] private readonly SharedJitteringSystem _jitter = default!;
     [Dependency] private readonly InventorySystem _inventory = default!;
-    [Dependency] private readonly SharedMapSystem _mapManager = default!;
     [Dependency] private readonly MapLoaderSystem _mapLoader = default!;
     [Dependency] private readonly IRobustRandom _random = default!;
     [Dependency] private readonly RandomSystem _randomSys = default!;
@@ -156,7 +155,7 @@ public sealed class CastawayRuleSystem : GameRuleSystem<CastawayRuleComponent>
             var dungeonProto = _proto.Index(_random.Pick(castaway.MapDungeons));
             var faction = _proto.Index(_random.Pick(castaway.MapDungeonFactions));
 
-            var grid = _mapManager.CreateGridEntity(mapId);
+            var grid = _mapSystem.CreateGridEntity(mapId);
             _transform.SetMapCoordinates(grid, new MapCoordinates(pos, mapId));
 
             if (_proto.TryIndex(castaway.MapDungeonNameDataset, out var nameDataset))

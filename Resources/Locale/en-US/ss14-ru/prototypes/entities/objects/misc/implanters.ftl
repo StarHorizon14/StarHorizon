@@ -1,7 +1,9 @@
 ent-BaseImplanter = implanter
     .desc = { ent-BaseItem.desc }
-ent-Implanter = { ent-BaseImplanter }
-    .desc = A disposable syringe exclusively designed for the injection and extraction of subdermal implants.
+ent-Implanter = implant extractor
+    .desc =
+        A dual-purpose syringe designed for the removal of specific subdermal implants. Once an implant is extracted, it is stored within and can be re-administered.
+        WARNING: Operator error, such as selecting a non-present implant type, causes severe genetic trauma to the operator.
 ent-ImplanterAdmeme = { ent-Implanter }
     .suffix = Admeme
     .desc = { ent-Implanter.desc }
@@ -16,7 +18,7 @@ ent-LightImplanter = light implanter
 ent-BikeHornImplanter = bike horn implanter
     .desc = { ent-BaseImplantOnlyImplanter.desc }
 ent-TrackingImplanter = tracking implanter
-    .desc = { ent-BaseC2ContrabandUnredeemable.desc }
+    .desc = { ent-BaseImplantOnlyImplanter.desc }
 ent-StorageImplanter = storage implanter
     .desc = { ent-BaseImplantOnlyImplanterSyndi.desc }
 ent-FreedomImplanter = freedom implanter
@@ -45,7 +47,7 @@ ent-FakeMindShieldImplanter = fake mindshield implanter
     .desc = { ent-BaseImplantOnlyImplanterSyndi.desc }
 ent-MindShieldImplanter = mindshield implanter
     .suffix = mindshield
-    .desc = { ent-BaseC2ContrabandUnredeemable.desc }
+    .desc = { ent-BaseImplantOnlyImplanter.desc }
 ent-RadioImplanterCentcomm = centcomm radio implanter
     .desc = { ent-BaseImplantOnlyImplanter.desc }
 ent-DeathRattleImplanterCentcomm = centcomm death rattle implanter

@@ -1,0 +1,13 @@
+ent-WGAerumnaLeviathan = chromite leviathan
+    .desc = A great segmented worm of Aerumna's plains. It hunts anything that moves, but it can't chew through a wall.
+ent-WGAerumnaLeviathanSegment = chromite leviathan
+    .desc = The armoured body of a great worm.
+ent-SpaceLeviathan = space whale
+    .desc = When space becomes too quiet, there is no hope, there is no escape, but there is this.
+    .suffix = keeps tiles, no despawn
+ent-SpaceWhaleSegment = { ent-FlyingMobBase }
+    .suffix = do not spawn
+    .desc = { ent-FlyingMobBase.desc }
+ent-SpaceLeviathanDespawn = { ent-SpaceLeviathan }
+    .suffix = despawns
+    .desc = { ent-SpaceLeviathan.desc }

@@ -101,7 +101,7 @@
     - FoodBurgerChicken
     - Joint
     - Joint
-    - ShellShotgun
+    - NFShellShotgunBuckshot # Horizon: was ShellShotgun, ignored by Frontier
     - PowerCellSmall
     - PowerCellMedium
     - PowerCellSmall
@@ -290,13 +290,13 @@
     shoes: ClothingShoesBootsWork
     head: ClothingHeadHatHardhatYellow
     belt: ClothingBeltSalvageWebbing
-    back: WeaponShotgunBlunderbuss
+    back: NFWeaponShotgunBlunderbuss # Horizon: was WeaponShotgunBlunderbuss, ignored by Frontier
     pocket1: SeismicCharge
     pocket2: SeismicCharge
   storage:
     belt:
-    - ShellShotgun
-    - ShellShotgun
+    - NFShellShotgunBuckshot # Horizon: was ShellShotgun, ignored by Frontier
+    - NFShellShotgunBuckshot # Horizon: was ShellShotgun, ignored by Frontier
     - FlashlightLantern
     - DrinkMREFlask
     - DrinkMREFlask
@@ -332,7 +332,7 @@
     jumpsuit: ClothingUniformJumpsuitResearchDirector
     shoes: ClothingShoesColorWhite
     head: ClothingHeadHatBeretRND
-    belt: WeaponPistolCHIMPUpgraded #сделать не заряжаемся
+    belt: NFWeaponPistolCHIMPUpgraded # Horizon: was WeaponPistolCHIMPUpgraded, ignored by Frontier #сделать не заряжаемся
     neck: BedsheetRD
     back: SatchelScienceGiftBox
     ears: ClothingEyesGlasses
@@ -350,7 +350,7 @@
     belt: ClothingBeltUtility
     outerClothing: ClothingOuterCoatGentle
     pocket1: AppraisalTool
-    pocket2: WeaponPistolFlintlock
+    pocket2: NFWeaponPistolFlintlock # Horizon: was WeaponPistolFlintlock, ignored by Frontier
   inhand:
     - Cutlass
     - PirateHandyFlag
@@ -382,10 +382,10 @@
     - FlippoLighter
 
 - type: startingGear
-  id: RaiderСowboy
+  id: RaiderCowboy
   equipment:
     jumpsuit: ClothingUniformJumpsuitColorBrown
-    back: WeaponShotgunImprovised
+    back: NFWeaponShotgunImprovised # Horizon: was WeaponShotgunImprovised, ignored by Frontier
     head: ClothingHeadHatCowboyBrown
     eyes: ClothingEyesGlassesSunglasses
     outerClothing: ClothingOuterCoatDetectiveLoadout
@@ -393,15 +393,15 @@
     belt: ClothingBeltBandolier
     mask: ClothingMaskBandBrown
     shoes: ClothingShoesBootsCowboyBrownFilled
-    pocket1: WeaponShotgunHandmade
-    pocket2: WeaponShotgunHandmade
+    pocket1: NFWeaponShotgunHandmade # Horizon: was WeaponShotgunHandmade, ignored by Frontier
+    pocket2: NFWeaponShotgunHandmade # Horizon: was WeaponShotgunHandmade, ignored by Frontier
   storage:
     belt:
-    - ShellShotgun
-    - ShellShotgun
-    - ShellShotgunIncendiary
-    - ShellShotgunSlug
-    - ShellShotgunSlug
+    - NFShellShotgunBuckshot # Horizon: was ShellShotgun, ignored by Frontier
+    - NFShellShotgunBuckshot # Horizon: was ShellShotgun, ignored by Frontier
+    - NFShellShotgunIncendiary # Horizon: was ShellShotgunIncendiary, ignored by Frontier
+    - NFShellShotgunSlug # Horizon: was ShellShotgunSlug, ignored by Frontier
+    - NFShellShotgunSlug # Horizon: was ShellShotgunSlug, ignored by Frontier
   inhand:
     - Joint
 
@@ -433,7 +433,7 @@
     pocket2: WeaponWaterPistol
 
 #тудо список - нужно придумать ещё чучуть далников
- 
+
 #боссы
 
 - type: startingGear
@@ -451,10 +451,10 @@
     neck: ClothingNeckMantleQM
   storage:
     belt:
-    - ShellShotgunSlug
-    - ShellShotgunSlug
-    - ShellShotgunSlug
-    - ShellShotgunSlug
+    - NFShellShotgunSlug # Horizon: was ShellShotgunSlug, ignored by Frontier
+    - NFShellShotgunSlug # Horizon: was ShellShotgunSlug, ignored by Frontier
+    - NFShellShotgunSlug # Horizon: was ShellShotgunSlug, ignored by Frontier
+    - NFShellShotgunSlug # Horizon: was ShellShotgunSlug, ignored by Frontier
     back:
     - StimpackMini
     - MagazineShotgunBeanbagImprovised
@@ -465,7 +465,7 @@
     - MedkitCombatFilled
     - FlippoEngravedLighter
   inhand:
-    - WeaponShotgunEnforcer
+    - NFWeaponShotgunEnforcer # Horizon: was WeaponShotgunEnforcer, ignored by Frontier
 
 - type: startingGear
   id: RaiderJuggernaut
@@ -505,6 +505,6 @@
     pocket2: Stimpack
   storage:
     outerClothing:
-    - CartridgeAntiMateriel
-    - CartridgeAntiMateriel
-    - CartridgeAntiMateriel
+    - NFCartridgeRifle60 # Horizon: was CartridgeAntiMateriel, ignored by Frontier
+    - NFCartridgeRifle60 # Horizon: was CartridgeAntiMateriel, ignored by Frontier
+    - NFCartridgeRifle60 # Horizon: was CartridgeAntiMateriel, ignored by Frontier

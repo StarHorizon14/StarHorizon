@@ -1,0 +1,17 @@
+ent-BaseMobKoi = космический кои
+    .desc = Результат сотен лет селекции и генной инженерии — дружелюбная и красочная разновидность обычного космического карпа.
+ent-MobRedBlackKoi = { ent-BaseMobKoi }
+    .suffix = Красный, чёрный
+    .desc = { ent-BaseMobKoi.desc }
+ent-MobGoldBlackKoi = { ent-BaseMobKoi }
+    .suffix = Золотой, чёрный
+    .desc = { ent-BaseMobKoi.desc }
+ent-MobRedCircleKoi = { ent-BaseMobKoi }
+    .suffix = Красный круг
+    .desc = { ent-BaseMobKoi.desc }
+ent-MobBloodSkeletonKoi = { ent-BaseMobKoi }
+    .suffix = Кровавый скелет
+    .desc = { ent-BaseMobKoi.desc }
+ent-MobSpaceGlowKoi = { ent-BaseMobKoi }
+    .suffix = Космическое свечение
+    .desc = { ent-BaseMobKoi.desc }

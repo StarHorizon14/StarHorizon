@@ -1,6 +1,6 @@
-ent-ClothingHeadsetCommon = { "" }
+ent-ClothingHeadsetCommon = гарнитура
     .suffix = Общий
-    .desc = { "" }
+    .desc = Модифицированный модульный интерком, надеваемый на голову. Принимает ключи шифрования.
 ent-ClothingHeadsetSecurityCommon = { ent-ClothingHeadsetSecurity }
     .desc = { ent-ClothingHeadsetSecurity.desc }
 ent-ClothingHeadsetNfsdBrownCommon = { ent-ClothingHeadsetNfsdBrown }
@@ -33,6 +33,8 @@ ent-ClothingHeadsetRoboticsCommon = { ent-ClothingHeadsetRobotics }
     .desc = { ent-ClothingHeadsetRobotics.desc }
 ent-ClothingHeadsetNfsdCream = { ent-ClothingHeadsetSecurity }
     .desc = { ent-ClothingHeadsetSecurity.desc }
+ent-ClothingHeadsetFirstResponderCommon = гарнитура службы первого реагирования
+    .desc = { ent-ClothingHeadsetCommon.desc }
 ent-ClothingHeadsetBrigmedicCommon = { ent-ClothingHeadsetBrigmedic }
     .desc = { ent-ClothingHeadsetBrigmedic.desc }
 ent-ClothingHeadsetServiceCommon = { ent-ClothingHeadsetService }

@@ -1,0 +1,11 @@
+ent-ClothingCloakGSec = плащ Горлекс
+    .desc = Стильный плащ в цвете оливы, сделан на совесть.
+    .suffix = GSec
+ent-ClothingMantleGSec = мантия Горлекс
+    .desc = Оливковая мантия, на воротнике нашито "Gorlex Securities LLC". Сделана на совесть.
+    .suffix = GSec
+ent-ClothingMantleMedicGSec = мантия санитара Горлекс
+    .desc = Изолирующая накида, на воротнике нашито "Gorlex Securities LLC". Сделана на совесть.
+ent-ClothingBandGSec = кроваво-красная повязка
+    .desc = Повязка для опознания союзников.
+    .suffix = GSec

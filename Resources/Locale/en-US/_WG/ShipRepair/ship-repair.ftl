@@ -8,3 +8,6 @@ wg-ship-repair-reattach-range = unable to reattach: too far from its place on th
 wg-ship-repair-reattach-blocked = unable to reattach: its place on the ship is blocked
 wg-ship-repair-reattach-apart = unable to reattach: rebuild the ship up to its place first
 wg-ship-repair-reattached = section reattached
+
+# StarHorizon: ключи, на которые ссылается код, но которых не было в локализации
+ship-repair-tool-fail-whitelist = can't reattach: this tool doesn't work on this ship

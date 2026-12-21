@@ -1,22 +1,21 @@
 wg-vehiclecrew-desc = Создаёт, показывает и удаляет технику с NPC-экипажем.
 wg-vehiclecrew-help = Использование: wg_vehiclecrew spawn <экипаж> [поведение] [расстояние] | list | clear [группа]
-wg-vehiclecrew-unknown-sub = Неизвестная подкоманда {$sub}.
+wg-vehiclecrew-unknown-sub = Неизвестная подкоманда { $sub }.
 wg-vehiclecrew-no-entity = Нужно тело, рядом с которым появится техника.
-wg-vehiclecrew-unknown-crew = Неизвестный экипаж техники {$crew}.
-wg-vehiclecrew-bad-behaviour = Неизвестное поведение {$behaviour}. Используйте Hold, Patrol, Hunt, Escort или Flee.
+wg-vehiclecrew-unknown-crew = Неизвестный экипаж техники { $crew }.
+wg-vehiclecrew-bad-behaviour = Неизвестное поведение { $behaviour }. Используйте Hold, Patrol, Hunt, Escort или Flee.
 wg-vehiclecrew-bad-distance = Расстояние — число тайлов, от 0 и больше.
-wg-vehiclecrew-spawn-failed = Не удалось создать {$crew}; смотрите лог сервера.
-wg-vehiclecrew-spawned = Создан {$vehicle}, группа экипажа {$group}.
+wg-vehiclecrew-spawn-failed = Не удалось создать { $crew }; смотрите лог сервера.
+wg-vehiclecrew-spawned = Создан { $vehicle }, группа экипажа { $group }.
 wg-vehiclecrew-list-empty = Нет техники с NPC-экипажем.
-wg-vehiclecrew-list-line = {$vehicle} ({$crew}), группа {$group}: {$behaviour}, живых {$alive}
-wg-vehiclecrew-list-line-bailed = {$vehicle} ({$crew}), группа {$group}: экипаж покинул машину, живых {$alive}
-wg-vehiclecrew-cleared = Удалено техники: {$count}.
+wg-vehiclecrew-list-line = { $vehicle } ({ $crew }), группа { $group }: { $behaviour }, живых { $alive }
+wg-vehiclecrew-list-line-bailed = { $vehicle } ({ $crew }), группа { $group }: экипаж покинул машину, живых { $alive }
+wg-vehiclecrew-cleared = Удалено техники: { $count }.
 wg-vehiclecrew-hint-sub = spawn, list или clear
 wg-vehiclecrew-hint-crew = экипаж техники
 wg-vehiclecrew-hint-group = группа экипажа
 wg-vehiclecrew-hint-behaviour = поведение
 wg-vehiclecrew-hint-distance = тайлов от вас, по умолчанию 6
-
 # Панель экипажей техники
 wg-vehiclecrew-panel-title = Техника с NPC-экипажем
 wg-vehiclecrew-panel-roster = Экипажи

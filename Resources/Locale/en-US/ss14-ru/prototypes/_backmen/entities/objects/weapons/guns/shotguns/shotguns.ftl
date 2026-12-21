@@ -22,6 +22,3 @@ ent-WeaponShotgun12 = Spas-12
 ent-WeaponShotgunGuardian = Guardian-17
     .desc = Дробовик Guardian модели U-Type производства "Interdyne", сплав корпуса сделан из передовых материалов, что придает легкость в обращении, .
     .suffix = Backman, Дробовик
-ent-WeaponShotgunInteQBulldog = Bulldog
-    .desc = Magazine-fed shotgun designed for close quarters combat. Uses .50 shotgun shells. It is painted in the InteQ brand color.
-    .suffix = Shothun

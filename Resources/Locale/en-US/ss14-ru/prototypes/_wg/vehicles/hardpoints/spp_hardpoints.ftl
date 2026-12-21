@@ -1,0 +1,12 @@
+ent-VehicleSPPAPCHardpointBase = { ent-BaseItem }
+    .desc = { ent-BaseItem.desc }
+ent-VehicleSPPAPCWheel = SPP APC wheel
+    .desc = A reinforced APC wheel produced for SPP vehicles.
+ent-VehicleSPPTankReactiveArmor = reactive armor plating
+    .desc = Reactive armor plating for an SPP tank.
+ent-VehicleSPPTankWarningArray = SPP warning array
+    .desc = An integrated weapons sensor array for SPP tank support slots.
+ent-VehicleSPPTankOverdriveEnhancer = SPP overdrive enhancer
+    .desc = An overdrive enhancer support attachment for an SPP tank.
+ent-VehicleSPPTankArtilleryModule = SPP artillery module
+    .desc = An artillery support module for an SPP tank.

@@ -1,5 +1,4 @@
 wg-crew-role-bartender = Бармен
-
 ent-WGMobCrewBartender = бармен
     .desc = Протирает один и тот же стакан всякий раз, когда на него смотришь.
 
@@ -35,27 +34,28 @@ wg-bartender-menu-cues = меню, что есть, что у вас есть, �
 
 ## Что говорит он.
 
-wg-bartender-ack-1 = {$drink}, сейчас будет.
-wg-bartender-ack-2 = Уже наливаю: {$drink}.
-wg-bartender-ack-3 = Без проблем. {$drink}.
-wg-bartender-ack-queued = {$drink}, {$name}. {$ahead ->
-    [one] Перед вами один.
-   *[other] Перед вами: {$ahead}.
-}
-wg-bartender-serve-1 = Ваш напиток: {$drink}, {$name}.
-wg-bartender-serve-2 = {$drink}. Приятного.
-wg-bartender-serve-3 = Держите, {$name}: {$drink}. Осторожно, стекло.
-wg-bartender-menu = Сегодня наливаю: {$menu}.
-wg-bartender-menu-separator = {", "}
-wg-bartender-unknown = Такое не сделаю, извините. Могу налить: {$menu}.
-wg-bartender-out = Сегодня не будет, извините: {$drink} закончилось.
-wg-bartender-ran-out = Бутылка опустела на середине, {$drink} не вышло. Извините.
+wg-bartender-ack-1 = { $drink }, сейчас будет.
+wg-bartender-ack-2 = Уже наливаю: { $drink }.
+wg-bartender-ack-3 = Без проблем. { $drink }.
+wg-bartender-ack-queued =
+    { $drink }, { $name }. { $ahead ->
+        [one] Перед вами один.
+       *[other] Перед вами: { $ahead }.
+    }
+wg-bartender-serve-1 = Ваш напиток: { $drink }, { $name }.
+wg-bartender-serve-2 = { $drink }. Приятного.
+wg-bartender-serve-3 = Держите, { $name }: { $drink }. Осторожно, стекло.
+wg-bartender-menu = Сегодня наливаю: { $menu }.
+wg-bartender-menu-separator = { ", " }
+wg-bartender-unknown = Такое не сделаю, извините. Могу налить: { $menu }.
+wg-bartender-out = Сегодня не будет, извините: { $drink } закончилось.
+wg-bartender-ran-out = Бутылка опустела на середине, { $drink } не вышло. Извините.
 wg-bartender-no-glass = Чистых стаканов нет. Дайте минутку.
-wg-bartender-busy = Тут очередь, {$name}. Минутку.
-wg-bartender-one-at-a-time = Сначала дождитесь того, что уже заказали, {$name}.
+wg-bartender-busy = Тут очередь, { $name }. Минутку.
+wg-bartender-one-at-a-time = Сначала дождитесь того, что уже заказали, { $name }.
 wg-bartender-refuse = Тебе не наливаю.
-wg-bartender-give-up = Не смог донести до вас: {$drink}. Закажите ещё раз.
-wg-bartender-spilled = Ваш заказ пропал, извините: {$drink}. Закажите ещё раз.
+wg-bartender-give-up = Не смог донести до вас: { $drink }. Закажите ещё раз.
+wg-bartender-spilled = Ваш заказ пропал, извините: { $drink }. Закажите ещё раз.
 
 ## Его действия.
 

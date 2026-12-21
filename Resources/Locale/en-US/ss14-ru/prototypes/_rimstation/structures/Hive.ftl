@@ -1,0 +1,9 @@
+ent-ExplorersLootHive = маленький улей
+    .desc = Улей гигантских насекомых. В активном состоянии будет плодить как насекомых и новые ульи.
+    .suffix = RimStation, 1lvl
+ent-ExplorersLootHive2lvl = средний улей
+    .suffix = RimStation, 2lvl
+    .desc = { ent-ExplorersLootHive.desc }
+ent-ExplorersLootHive3lvl = большой улей
+    .suffix = RimStation, 3lvl
+    .desc = { ent-ExplorersLootHive.desc }

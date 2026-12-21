@@ -118,3 +118,4 @@ names-dog-pitbull-dataset-29 = Малышка
 names-dog-pitbull-dataset-30 = Демон
 names-dog-pitbull-dataset-31 = Трикси
 names-dog-pitbull-dataset-32 = Принцесса
+names-dog-pitbull-dataset-33 = Сьюзи Кью

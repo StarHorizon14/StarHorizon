@@ -1,6 +1,6 @@
 namespace Content.Server._WG.EngineCompat;
 
-/// <summary>The grid this one split off from; engine v291 gives a split-off grid its own origin near its tiles.</summary>
+/// <summary>The grid this one split off from; engine v288 gives a split-off grid its own origin near its tiles.</summary>
 [RegisterComponent, UnsavedComponent]
 public sealed partial class WGGridSplitOriginComponent : Component
 {

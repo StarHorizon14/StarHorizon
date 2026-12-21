@@ -1,7 +1,7 @@
 ent-NFWeaponRifleBarlowsBolt = Barlows bolt-action rifle
     .desc = A weapon for hunting, or endless trench warfare. Equipped with bayonet.
 ent-NFWeaponRifleMusket = musket
-    .desc = This should've been in a museum long before you were born.
+    .desc = This should've been in a museum long before you were born. Equipped with bayonet.
 ent-NFWeaponRifleFoam = Foam Force Astro Ace
     .desc = A premium foam rifle of the highest quality. Its plastic feels rugged, and its mechanisms sturdy.
     .suffix = Frontier

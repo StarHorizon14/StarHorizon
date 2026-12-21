@@ -22,3 +22,6 @@ ent-KazmieSheet1 = { ent-KazmieSheet }
 ent-KazmieSheet = лист казмия
     .desc = Лист казмия, так же прочный, как и ваша вера в корпорат.
     .suffix = StarHorizon, AnCo, Material, Full
+ent-AnCoArdonFuelRod = ардониевый стержень
+    .desc = Топливный стержень из прессованного ардония для реактора АнКо. Распад в нём не прекращается никогда, его можно лишь сдержать.
+    .suffix = StarHorizon, AnCo

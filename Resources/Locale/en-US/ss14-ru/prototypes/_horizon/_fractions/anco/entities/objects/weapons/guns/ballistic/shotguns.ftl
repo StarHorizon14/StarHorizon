@@ -4,3 +4,6 @@ ent-WeaponShotgunAnCo = Метеор
 ent-WeaponShotgunSpeedAnCo = Звездочет
     .desc = Полу-автоматический дробовик, ничего особенного.
     .suffix = StarHorizon, AnCo, Weapon
+ent-NewWeaponShotgunAnCo = Эпсилон
+    .desc = Автоматический дробовик, ничего особенного.
+    .suffix = StarHorizon, AnCo, Weapon

@@ -13,3 +13,6 @@ ent-PmagUnlimited = machine liberator
 ent-Pmag = { ent-PmagUnlimited }
     .suffix = Limited
     .desc = { ent-PmagUnlimited.desc }
+ent-Yarrmag = yarrmag
+    .desc = A single use card made by the Freebooters to hack devices.
+    .suffix = Limited, 1 Use

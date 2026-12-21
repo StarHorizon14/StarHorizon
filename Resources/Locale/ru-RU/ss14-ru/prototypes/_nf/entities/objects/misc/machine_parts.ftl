@@ -1,6 +1,12 @@
 ent-CapacitorStockPart = конденсатор
     .desc = Простейший конденсатор, используемый в конструкции различных устройств.
     .suffix = Поколение 1
+ent-CapacitorStockPart10 = { ent-CapacitorStockPart }
+    .suffix = Rating 1, Полный
+    .desc = { ent-CapacitorStockPart.desc }
+ent-CapacitorStockPart5 = { ent-CapacitorStockPart }
+    .suffix = Rating 1, Половина
+    .desc = { ent-CapacitorStockPart.desc }
 ent-MatterBinStockPart = ёмкость материи
     .desc = Простейшая ёмкость материи, используемая в конструкции различных устройств.
     .suffix = Поколение 1

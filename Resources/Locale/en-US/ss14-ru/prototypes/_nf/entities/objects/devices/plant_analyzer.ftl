@@ -8,3 +8,6 @@ ent-PlantAnalyzerEmpty = { ent-PlantAnalyzer }
 ent-PlantAnalyzerDebug = { ent-BasePlantAnalyzer }
     .suffix = Debug
     .desc = { ent-BasePlantAnalyzer.desc }
+ent-PlantAnalyzerPowerd = { ent-BasePlantAnalyzer }
+    .suffix = Always Powered
+    .desc = { ent-BasePlantAnalyzer.desc }

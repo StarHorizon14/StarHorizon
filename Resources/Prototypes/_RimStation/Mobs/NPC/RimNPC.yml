@@ -241,12 +241,12 @@
 - type: entity
   name: рейдер ковбой
   parent: MobRaider1lvl
-  id: MobRaiderСowboy
+  id: MobRaiderCowboy
   suffix: RimStation, желательно управлять
   components:
     - type: Loadout
       prototypes:
-        - RaiderСowboy
+        - RaiderCowboy
 
 #Боссы
 

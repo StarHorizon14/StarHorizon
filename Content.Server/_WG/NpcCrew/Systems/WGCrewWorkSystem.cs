@@ -948,7 +948,7 @@ public sealed partial class WGCrewWorkSystem : EntitySystem
         var bestDistance = -1;
         var bestSafe = false;
         var tiles = _maps.GetAllTiles(grid, map);
-        foreach (var tile in tiles) // StarHorizon: engine v268 returns an IEnumerable here
+        foreach (var tile in tiles) // StarHorizon: engine v288 tile and anchor enumerators yield nullable items, Wolfgate's v295 ones don't
         {
             var at = tile.GridIndices;
             if (_turf.IsTileBlocked(grid, at, CollisionGroup.MobMask, map))

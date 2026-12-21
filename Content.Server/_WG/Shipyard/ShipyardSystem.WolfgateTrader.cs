@@ -555,7 +555,6 @@ public sealed partial class ShipyardSystem
 
         try
         {
-            // StarHorizon: engine v268 loads no grid from a reader, so the text is parsed and loaded as parsed data.
             using var reader = new StringReader(data);
             var documents = Robust.Shared.Serialization.Markdown.DataNodeParser.ParseYamlStream(reader).ToArray();
             if (documents.Length != 1 || documents[0].Root is not MappingDataNode parsed)

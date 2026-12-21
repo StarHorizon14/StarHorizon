@@ -1,4 +1,4 @@
-ent-BoxFolderStc = stc folder
+ent-BoxFolderStc = STC form folder
     .desc = A folder filled with station traffic control paperwork templates.
     .suffix = Forms
 ent-PaperWrittenStcFormCitationParking = parking citation
@@ -10,4 +10,6 @@ ent-PaperWrittenStcFormProsecutionRequest = prosecution request
 ent-PaperWrittenStcFormTrafficLog = traffic log
     .desc = { ent-Paper.desc }
 ent-PaperWrittenStcFormWellnessCheck = wellness check
+    .desc = { ent-Paper.desc }
+ent-PaperWrittenStcTrafficWarning = traffic warning
     .desc = { ent-Paper.desc }

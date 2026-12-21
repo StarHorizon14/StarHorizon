@@ -1,2 +1,2 @@
 ent-DefaultOutpostConsole = Консоль аванпоста
-    .desc = { ent-BaseComputer.desc }
+    .desc = { ent-BaseStructureDisableToolUse.desc }

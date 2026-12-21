@@ -1,6 +1,12 @@
 ent-CapacitorStockPart = basic capacitor
     .desc = A basic capacitor used in the construction of a variety of devices.
     .suffix = Rating 1, Single
+ent-CapacitorStockPart10 = { ent-CapacitorStockPart }
+    .suffix = Rating 1, Full
+    .desc = { ent-CapacitorStockPart.desc }
+ent-CapacitorStockPart5 = { ent-CapacitorStockPart }
+    .suffix = Rating 1, Half
+    .desc = { ent-CapacitorStockPart.desc }
 ent-MatterBinStockPart = basic matter bin
     .desc = A basic matter bin used in the construction of a variety of devices.
     .suffix = Rating 1, Single

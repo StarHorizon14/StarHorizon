@@ -1,0 +1,12 @@
+ent-ClothingRadioBackpackGsec = радиорюкзак Горлекс
+    .desc = Переносная система коммуникации со встроенным зарядником.
+    .suffix = Gsec
+ent-ClothingBackpackGSec = рюкзак Горлекс
+    .desc = Тактикульный и эргономичный. Пошит на века.
+    .suffix = Gsec
+ent-ClothingBackpackDuffelGSec = вещмешок Горлекс
+    .desc = Объёмный вещмешок для хранения военного снаряжения.
+    .suffix = Gsec
+ent-ClothingMessengerGsec = мессенджер Горлекс
+    .desc = Надёжный мессенджер, на который можно расчитывать.
+    .suffix = Gsec

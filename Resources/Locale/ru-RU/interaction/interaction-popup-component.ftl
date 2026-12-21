@@ -54,7 +54,7 @@ petting-failure-bear = Вы протягиваете руку, чтобы пог
 
 petting-failure-monkey = Вы тянетесь погладить { $target }, но { $target } едва не кусает вас за пальцы!
 petting-failure-nymph = Вы тянетесь погладить { $target }, но { SUBJECT($target) } отводит свои ветви в сторону.
-petting-failure-scurret = You reach out to pet { THE($target) }, but { SUBJECT($target) } does a backflip!
+petting-failure-scurret = Вы тянетесь погладить { $target }, но { SUBJECT($target) } делает сальто назад!
 petting-failure-shadow = Вы пытаетесь погладить { $target }, но ваша рука проходит сквозь холодную тьму { POSS-ADJ($target) } тела.
 petting-success-honkbot = Вы гладите { $target } по его скользкой металлической голове.
 petting-success-mimebot = Вы гладите { $target } по его холодной металлической голове.

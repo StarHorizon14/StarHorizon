@@ -1,0 +1,2 @@
+ent-DrinkBottleVisualsAll = { "" }
+    .desc = { "" }

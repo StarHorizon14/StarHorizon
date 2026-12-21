@@ -25,3 +25,6 @@ ent-WallChromiteCobblebrickNeptunium = { ent-NFWallChromiteCobblebrick }
 ent-WallChromiteCobblebrickTorium = { ent-NFWallChromiteCobblebrick }
     .desc = An ore vein rich with torium. Extremely hard.
     .suffix = Torium
+ent-WallShuttleInteriorIndestructible = стена шаттла
+    .desc = Удерживает воздух внутри, а ассистентов снаружи.
+    .suffix = indestructible, Interior

@@ -3,7 +3,6 @@
 cmd-wg_shiftend-desc = Досрочно завершает смену: запускает отсчёт до конца раунда и открывает всем игрокам панель, чтобы рассчитаться откуда угодно.
 cmd-wg_shiftend-help = Использование: wg_shiftend <минуты 1-59> | cancel | status
 cmd-wg_shiftend-hint = <минуты> | cancel | status
-
 wg-shift-end-started = Конец смены объявлен. Раунд закончится через { $minutes } мин.
 wg-shift-end-cancelled = Конец смены отменён.
 wg-shift-end-status-off = Конец смены не объявлен.
@@ -33,19 +32,16 @@ wg-shift-end-cancelled-announcement = Досрочный конец смены �
 
 ent-WGActionShiftEndPanel = Панель конца смены
     .desc = Смена заканчивается досрочно. Продайте корабль и положите деньги в банк откуда угодно.
-
 wg-shift-end-title = Конец смены
 wg-shift-end-intro-early = Смена заканчивается досрочно.
 wg-shift-end-intro-lost = Всё, что вы не продадите и не положите в банк, пропадёт в конце раунда.
 wg-shift-end-countdown = Раунд закончится через { $time }
 wg-shift-end-countdown-off = Отсчёт до конца раунда отозван.
-
 wg-shift-end-section-ship = Корабль
 wg-shift-end-no-ship = На вашей ID-карте нет документа на корабль.
 wg-shift-end-ship-quote = { $ship }: верфь зачислит { $amount } на ваш счёт.
 wg-shift-end-ship-voucher = { $ship }: получен по ваучеру, поэтому сдаётся бесплатно.
 wg-shift-end-sell-ship = Продать корабль (всех на борту перенесёт на станцию)
-
 wg-shift-end-section-bank = Банк
 wg-shift-end-balance = На счёте: { $bank }
 wg-shift-end-no-bank = Нет банковского счёта.
@@ -53,7 +49,6 @@ wg-shift-end-cash-held = Кредитов в руках и карманах: { $
 wg-shift-end-deposit = Положить в банк наличные при себе
 wg-shift-end-amount = Сумма
 wg-shift-end-withdraw = Снять
-
 wg-shift-end-section-leave = Уход
 wg-shift-end-cryo-note = Всё, что у вас при себе, останется здесь, поэтому сначала продайте корабль и положите деньги в банк.
 wg-shift-end-cryo = Уйти в криосон сейчас

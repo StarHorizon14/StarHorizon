@@ -25,6 +25,3 @@ ent-WeaponSubMachineGunP90 = P-90
 ent-WeaponSmgVityazsssp = ПП Витязь
     .desc = Пистолет пулемет витязь, стоит на вооружении у военных сил СССП. использует .20 калибр
     .suffix = Backman, Пистолет-пулемёт
-ent-WeaponSubMachineGunInteQSMG = SMG
-    .desc = Firearm that is often used by the InteQ. Uses 5.7x28 ammo. It is painted in the InteQ brand color.
-    .suffix = SubMachineGun

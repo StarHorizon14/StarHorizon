@@ -45,7 +45,7 @@ public sealed partial class ShipyardSystem
                     var name = serializer.CurrentComponent;
                     serializer = new EntitySerializer(_wgDependencies, probeOptions);
                     if (name == null || !_wgComponentFactory.TryGetRegistration(name, out var registration) ||
-                        !EntityManager.TryGetComponent(uid, registration.Type, out var bad)) // StarHorizon: no TryComp by type in engine v268
+                        !TryComp(uid, registration.Type, out var bad))
                     {
                         Log.Warning($"Could not tell what stops {ToPrettyString(uid)} saving: {e.Message}");
                         break;

@@ -23,7 +23,7 @@ namespace Content.Client._WG.ScratchTickets;
 /// </summary>
 public sealed partial class WGScratchTicketWindow : BaseWindow
 {
-    private const string TitleFontPath = "/Fonts/_Goobstation/ChelseaMarket/ChelseaMarket.ttf";
+    private const string TitleFontPath = "/Fonts/NotoSansDisplay/NotoSansDisplay-Bold.ttf";
     private const string BoldFontPath = "/Fonts/NotoSans/NotoSans-Bold.ttf";
     private const string PlainFontPath = "/Fonts/NotoSans/NotoSans-Regular.ttf";
     private const float ScratchSoundGap = 0.3f;

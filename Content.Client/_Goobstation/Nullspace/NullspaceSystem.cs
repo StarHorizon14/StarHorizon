@@ -46,10 +46,6 @@ public sealed partial class NullspaceSystem : SharedNullspaceSystem
         UpdatesBefore.Add(typeof(AudioSystem));
         base.Initialize();
 
-        // GOOB-PORT(Engine): subscribed by hand, this engine has no subscription attributes.
-        SubscribeNetworkEvent<NullspaceSilenceEvent>(OnSilence);
-        SubscribeLocalEvent<NullspacePlayerComponent, GetAdminCameraViewEvent>(OnGetAdminCameraView);
-
         Subs.CVar(_cfg, GoobCVars.NullspaceSensitivity, value => _sensitivity = value, true);
     }
 

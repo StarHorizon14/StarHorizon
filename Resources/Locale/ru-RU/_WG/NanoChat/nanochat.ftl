@@ -7,11 +7,11 @@ nano-chat-message-placeholder = Введите сообщение...
 nano-chat-send = Отправить
 nano-chat-edit = Изменить контакт
 nano-chat-delete = Удалить чат
-nano-chat-message-too-long = Сообщение слишком длинное ({$current}/{$max} символов)
+nano-chat-message-too-long = Сообщение слишком длинное ({ $current }/{ $max } символов)
 nano-chat-max-recipients = Список чатов заполнен
-nano-chat-new-message-title = Сообщение от {$sender}
-nano-chat-new-message-title-recipient = {$sender} ({$jobTitle})
-nano-chat-new-message-body = {$message}
+nano-chat-new-message-title = Сообщение от { $sender }
+nano-chat-new-message-title-recipient = { $sender } ({ $jobTitle })
+nano-chat-new-message-body = { $message }
 nano-chat-toggle-mute = Отключить уведомления
 nano-chat-toggle-mute-chat = Заглушить этот чат
 nano-chat-delivery-failed = Не доставлено
@@ -30,7 +30,6 @@ nano-chat-effect-whisper = Шёпотом
 nano-chat-effect-shake = Тряска
 nano-chat-effect-wave = Волна
 nano-chat-effect-rainbow = Радуга
-
 nano-chat-new-group = Новая группа
 nano-chat-new-group-title = Новая группа
 nano-chat-group-name-label = Название группы
@@ -42,17 +41,16 @@ nano-chat-group-rename = Переименовать
 nano-chat-group-add = Добавить контакт
 nano-chat-group-kick = Исключить
 nano-chat-group-leave = Покинуть группу
-nano-chat-group-owner = {$member}, владелец
-nano-chat-group-header = {$name} (участников: {$count})
+nano-chat-group-owner = { $member }, владелец
+nano-chat-group-header = { $name } (участников: { $count })
 nano-chat-company-group-note = В этой группе все сотрудники вашей компании.
 nano-chat-group = Группа
 nano-chat-company-group = Компания
-nano-chat-group-added = Вас добавили в группу {$group}.
-nano-chat-group-kicked = Вас исключили из группы {$group}.
-nano-chat-group-message-title = {$sender} в {$group}
-nano-chat-ghost-message = [color=#c49bff]\[ColoTalk\] [bold]{$sender}[/bold] для [bold]{$recipient}[/bold]:[/color] {$message}
-nano-chat-ghost-message-subtle = [color=#c49bff]\[ColoTalk, скрытно\] [bold]{$sender}[/bold] для [bold]{$recipient}[/bold]:[/color] {$message}
-
+nano-chat-group-added = Вас добавили в группу { $group }.
+nano-chat-group-kicked = Вас исключили из группы { $group }.
+nano-chat-group-message-title = { $sender } в { $group }
+nano-chat-ghost-message = [color=#c49bff]\[ColoTalk\] [bold]{ $sender }[/bold] для [bold]{ $recipient }[/bold]:[/color] { $message }
+nano-chat-ghost-message-subtle = [color=#c49bff]\[ColoTalk, скрытно\] [bold]{ $sender }[/bold] для [bold]{ $recipient }[/bold]:[/color] { $message }
 nano-chat-new-title = Новый чат
 nano-chat-number-label = Номер
 nano-chat-name-label = Имя
@@ -62,9 +60,7 @@ nano-chat-name-placeholder = Имя
 nano-chat-job-placeholder = Должность (необязательно)
 nano-chat-cancel = Отмена
 nano-chat-create = Создать
-
 nano-chat-edit-title = Изменить контакт
 nano-chat-confirm = Подтвердить
-
 nanochat-card-examine-no-number = Номер ColoTalk ещё не присвоен.
-nanochat-card-examine-number = Номер ColoTalk: [color=lightgreen]#{$number}[/color].
+nanochat-card-examine-number = Номер ColoTalk: [color=lightgreen]#{ $number }[/color].

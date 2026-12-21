@@ -8,3 +8,5 @@ ent-OrganIPCEars = sonic receptors
     .desc = { ent-BaseIPCOrgan.desc }
 ent-OrganIPCPump = micro pump
     .desc = A micro pump, used to circulate coolant.
+ent-OrganIPCBrain = positronic brain
+    .desc = An artificial brain capable of spontaneous neural activity.

@@ -1,0 +1,12 @@
+ent-AnCoAirlockAssembly = каркас шлюза анко
+    .desc = Оно открывается из закрывается.. Но чего то не хватает.
+ent-AnCoAirlockGlassAssembly = каркас шлюза анко
+    .desc = Оно открывается из закрывается.. Но чего то не хватает.
+ent-AnCoAirlockGlassOpenAssembly = каркас шлюза анко
+    .desc = Оно открывается из закрывается.. Но чего то не хватает.
+ent-AnCoAirlockShuttleAssembly = каркас шлюза анко
+    .desc = Оно открывается из закрывается.. Но чего то не хватает.
+ent-AnCoAirlockGlassShuttleAssembly = каркас шлюза анко
+    .desc = Оно открывается из закрывается.. Но чего то не хватает.
+ent-AnCoBlastDoorAssembly = каркас гермозатвора анко
+    .desc = Оно открывается из закрывается.. Но чего то не хватает.

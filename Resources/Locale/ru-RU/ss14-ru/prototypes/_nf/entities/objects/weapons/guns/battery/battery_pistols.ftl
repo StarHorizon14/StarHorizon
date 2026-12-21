@@ -1,5 +1,3 @@
-ent-NFWeaponEnergyPistolLaserSvalinn = Свалинн
-    .desc = Дешёвый и широко распространённый лазерный пистолет.
 ent-NFWeaponEnergyPistolLaserMakeshift = самодельный лазерный пистолет
     .desc = Лучше молиться, чтобы он не спалил тебе руки. По крайней мере, он легален.
 ent-NFWeaponEnergyPistolLaserAntique = антикварный лазерный пистолет

@@ -958,8 +958,8 @@ public sealed partial class ShuttleSystem
                 else
                 {
                     var margin = _random.NextFloat(-maxMargin, maxMargin);
-                    targetAABB.Left += margin;
-                    targetAABB.Right += margin;
+                    // Horizon: move the box as a whole, a margin wider than the box would put Left past Right.
+                    targetAABB = targetAABB.Translated(new Vector2(margin, 0f));
                 }
 
                 if (positiveY == true)
@@ -977,8 +977,7 @@ public sealed partial class ShuttleSystem
                 else
                 {
                     var margin = _random.NextFloat(-maxMargin, maxMargin);
-                    targetAABB.Bottom += margin;
-                    targetAABB.Top += margin;
+                    targetAABB = targetAABB.Translated(new Vector2(0f, margin)); // Horizon
                 }
             }
             iteration++;

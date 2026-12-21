@@ -1,10 +1,10 @@
-ent-NFBaseWeaponFrameRevolver = { ent-NFBaseWeaponEncumbrancePistol }
+ent-NFBaseWeaponFrameRevolver = { ent-NFBaseItemWeaponGun }
     .desc = { ent-NFBaseWeaponEncumbrancePistol.desc }
 ent-NFBaseWeaponFrameRevolverNanotrasen = { ent-NFBaseWeaponFrameRevolver }
     .desc = { ent-NFBaseWeaponFrameRevolver.desc }
-ent-NFBaseWeaponFrameRevolverGorlex = { ent-BaseC3SyndicateContraband }
+ent-NFBaseWeaponFrameRevolverGorlex = { ent-NFBaseWeaponFrameRevolver }
     .desc = { ent-BaseC3SyndicateContraband.desc }
-ent-NFBaseWeaponFrameRevolverSteelbolt = { ent-BaseC3PirateContraband }
+ent-NFBaseWeaponFrameRevolverSteelbolt = { ent-NFBaseWeaponFrameRevolver }
     .desc = { ent-BaseC3PirateContraband.desc }
 ent-NFBaseWeaponFrameRevolverFrontierGunsmith = { ent-NFBaseWeaponFrameRevolver }
     .desc = { ent-NFBaseWeaponFrameRevolver.desc }

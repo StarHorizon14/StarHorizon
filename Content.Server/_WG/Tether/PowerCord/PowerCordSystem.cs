@@ -216,7 +216,7 @@ public sealed partial class PowerCordSystem : EntitySystem
     private void OnAnchorChanged(Entity<PowerCordClampComponent> ent, ref AnchorStateChangedEvent args)
     {
         // A grid split moves the clamp with an unanchor and an anchor; its cord stays on.
-        if (args.Anchored) // StarHorizon: engine v268 raises no unanchor for a grid split's re-anchor
+        if (args.Anchored) // StarHorizon: engine v288 raises no unanchor for a grid split's re-anchor (v292 does)
             return;
 
         ClearLink(ent);

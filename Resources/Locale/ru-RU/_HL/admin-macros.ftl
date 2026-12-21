@@ -22,4 +22,4 @@ hl-admin-macros-shared-copy-local-to-shared = Выложить мой из ре�
 hl-admin-macros-shared-delete = Удалить общий
 hl-admin-macros-shared-note = Общие макросы хранятся на сервере. Скопируйте макрос к себе, чтобы сохранить или запустить его.
 hl-admin-macros-shared-empty = Макрос не выбран.
-hl-admin-macros-shared-selected-meta = Последним менял: {$updatedBy}
+hl-admin-macros-shared-selected-meta = Последним менял: { $updatedBy }

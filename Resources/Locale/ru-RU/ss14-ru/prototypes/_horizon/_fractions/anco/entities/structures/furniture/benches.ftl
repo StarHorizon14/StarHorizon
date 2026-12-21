@@ -1,0 +1,12 @@
+ent-BenchSofaAnCoMiddle = корподиван
+    .desc = целый диван, еще и с ардоном.
+    .suffix = StarHorizon, AnCo, Структура, Середина
+ent-BenchSofaAnCoLeft = { ent-BenchSofaAnCoMiddle }
+    .suffix = StarHorizon, AnCo, Структура, Слева
+    .desc = { ent-BenchSofaAnCoMiddle.desc }
+ent-BenchSofaAnCoRight = { ent-BenchSofaAnCoMiddle }
+    .suffix = StarHorizon, AnCo, Структура, Справа
+    .desc = { ent-BenchSofaAnCoMiddle.desc }
+ent-BenchSofaAnCoCorner = корподиван
+    .suffix = StarHorizon, AnCo, Структура, Угол
+    .desc = { "" }

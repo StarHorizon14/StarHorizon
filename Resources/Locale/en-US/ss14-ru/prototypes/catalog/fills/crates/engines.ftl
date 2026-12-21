@@ -26,4 +26,4 @@ ent-CrateEngineeringTeslaGenerator = tesla generator crate
 ent-CrateEngineeringTeslaCoil = tesla coil crate
     .desc = Tesla coil. Attracts lightning and generates energy from it.
 ent-CrateEngineeringTeslaGroundingRod = tesla grounding rod crate
-    .desc = Grounding rod, best for lightning protection.
+    .desc = Four grounding rods, best for lighting protection.

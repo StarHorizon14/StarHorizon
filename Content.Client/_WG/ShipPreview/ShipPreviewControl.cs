@@ -36,7 +36,7 @@ public sealed partial class ShipPreviewControl : Control
 
     private readonly Label _status;
 
-    // StarHorizon: this engine has no z-level eye, so a plain one without light or field of view.
+    // WG-PORT(ZLevels): Wolfgate uses its z-level eye here; a plain one without light or field of view.
     private readonly Robust.Shared.Graphics.Eye _eye = new()
     {
         DrawLight = false,
@@ -227,9 +227,9 @@ public sealed partial class ShipPreviewControl : Control
 
         _handle ??= system.Acquire();
 
-        // StarHorizon: only vessels. Previewing YAML text needs StringReader, which the client sandbox forbids.
-        ShipPreviewGrid preview = default;
-        var loaded = source.Vessel is { } vessel && system.TryLoad(_handle, vessel, out preview);
+        var loaded = source.Vessel is { } vessel
+            ? system.TryLoad(_handle, vessel, out var preview)
+            : system.TryLoadText(_handle, new ResPath(source.Key!), source.Yaml!, source.Name, out preview);
 
         if (!loaded)
         {

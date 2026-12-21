@@ -324,7 +324,7 @@ public sealed partial class WGEncounterTest
     {
         var parts = new List<string>();
         var gridComp = SEntMan.GetComponent<MapGridComponent>(grid);
-        var tiles = SEntMan.System<SharedMapSystem>().GetAllTilesEnumerator(grid, gridComp); // WG-PORT(Tests): engine v268 name
+        var tiles = SEntMan.System<SharedMapSystem>().GetAllTiles(grid, gridComp);
         while (tiles.MoveNext(out var tile))
         {
             parts.Add($"tile {tile.Value.GridIndices} {tile.Value.Tile.TypeId}");
@@ -380,7 +380,7 @@ public sealed partial class WGEncounterTest
         var map = Server.System<SharedMapSystem>();
         var comp = SEntMan.GetComponent<MapGridComponent>(grid);
         var count = 0;
-        var tiles = map.GetAllTilesEnumerator(grid, comp); // WG-PORT(Tests): engine v268 name
+        var tiles = map.GetAllTiles(grid, comp);
         while (tiles.MoveNext(out var tile))
         {
             if (WornTiles.Contains(tileDefs[tile.Value.Tile.TypeId].ID))

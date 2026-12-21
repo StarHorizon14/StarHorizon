@@ -2,19 +2,17 @@ wg-warhead-examine-state-safe = Предохранитель [color=green]вкл
 wg-warhead-examine-state-armed = Предохранитель [color=red]снят[/color].
 wg-warhead-examine-state-countdown = Идёт [color=red]обратный отсчёт[/color].
 wg-warhead-examine-state-final = Вот-вот [color=red]сработает[/color].
-wg-warhead-examine-time = Осталось секунд: {$seconds}.
-wg-warhead-examine-timer = Таймер установлен на {$seconds} с.
+wg-warhead-examine-time = Осталось секунд: { $seconds }.
+wg-warhead-examine-timer = Таймер установлен на { $seconds } с.
 wg-warhead-examine-fuze-timer = Есть ручной таймерный взрыватель.
 wg-warhead-examine-fuze-two-person = Требуется одновременный поворот двух ключей.
 wg-warhead-examine-fuze-remote = Есть порт дистанционного подрыва.
 wg-warhead-examine-fuze-impact = Срабатывает при ударе.
-
 wg-warhead-class-tactical = ТАКТИЧЕСКАЯ / ДОЛИ КИЛОТОННЫ
 wg-warhead-class-field = ПОЛЕВАЯ / НЕСКОЛЬКО КИЛОТОНН
 wg-warhead-class-strategic = СТРАТЕГИЧЕСКАЯ / МЕГАТОННАЯ
 wg-warhead-class-scuttle = ПОДРЫВНОЙ ЗАРЯД ДЛЯ САМОПОДРЫВА
 wg-warhead-class-custom = ПРОИЗВОЛЬНАЯ БОЕВАЯ ЧАСТЬ
-
 wg-warhead-ui-status-safe = ПРЕДОХРАНИТЕЛЬ ВКЛЮЧЁН
 wg-warhead-ui-status-armed = ПРЕДОХРАНИТЕЛЬ СНЯТ — ОЖИДАНИЕ СИГНАЛА
 wg-warhead-ui-status-countdown = ИДЁТ ОБРАТНЫЙ ОТСЧЁТ
@@ -25,36 +23,31 @@ wg-warhead-ui-lamp-countdown = ОТСЧЁТ
 wg-warhead-ui-lamp-final = ФИНАЛ
 wg-warhead-ui-caption-timer = УСТАНОВКА ТАЙМЕРА
 wg-warhead-ui-caption-counting = ВРЕМЯ ДО ДЕТОНАЦИИ
-
 wg-warhead-ui-timer-heading = ТАЙМЕРНЫЙ ВЗРЫВАТЕЛЬ
 wg-warhead-ui-timer-minus-minute = -1 мин
 wg-warhead-ui-timer-minus-ten = -10 с
 wg-warhead-ui-timer-plus-ten = +10 с
 wg-warhead-ui-timer-plus-minute = +1 мин
-wg-warhead-ui-minutes = {$minutes} мин
-wg-warhead-ui-seconds = {$seconds} с
+wg-warhead-ui-minutes = { $minutes } мин
+wg-warhead-ui-seconds = { $seconds } с
 wg-warhead-ui-cover-closed = Поднять защитную крышку
 wg-warhead-ui-cover-open = Крышка поднята
 wg-warhead-ui-arm = ЗАПУСТИТЬ ОТСЧЁТ
-
 wg-warhead-ui-keys-heading = ВЗВЕДЕНИЕ ДВУМЯ ЛЮДЬМИ
 wg-warhead-ui-turn-key = Повернуть свой ключ
 wg-warhead-ui-key-off = ВЫКЛ.
 wg-warhead-ui-key-turned = ПОВЁРНУТ
-wg-warhead-ui-key-turned-by = ПОВЁРНУТ: {$name}
+wg-warhead-ui-key-turned-by = ПОВЁРНУТ: { $name }
 wg-warhead-ui-key-waiting = ПОВОРАЧИВАЙТЕ СЕЙЧАС
-
 wg-warhead-ui-remote-heading = ДИСТАНЦИОННЫЙ ВЗРЫВАТЕЛЬ
 wg-warhead-ui-remote-safe = Предохранитель включён. Сигналы игнорируются.
 wg-warhead-ui-remote-armed = Предохранитель снят. Сигнал запустит обратный отсчёт.
 wg-warhead-ui-remote-counting = Сигнал получен.
-wg-warhead-ui-remote-links = Подключённых подрывателей: {$links}. Отсчёт по сигналу: {$seconds} с.
+wg-warhead-ui-remote-links = Подключённых подрывателей: { $links }. Отсчёт по сигналу: { $seconds } с.
 wg-warhead-ui-safety-off = Снять предохранитель
 wg-warhead-ui-safety-on = Включить предохранитель
-
 wg-warhead-ui-impact-heading = УДАРНЫЙ ВЗРЫВАТЕЛЬ
 wg-warhead-ui-impact-body = Срабатывает, когда во что-то попадает.
-
 wg-warhead-ui-specs-heading = БОЕВАЯ ЧАСТЬ
 wg-warhead-ui-spec-blast = Радиус взрыва
 wg-warhead-ui-spec-flash = Дальность вспышки
@@ -62,13 +55,12 @@ wg-warhead-ui-spec-fallout = Осадки
 wg-warhead-ui-spec-emp = Дальность ЭМИ
 wg-warhead-ui-spec-grid = Грид
 wg-warhead-ui-spec-grid-value = УНИЧТОЖАЕТСЯ ПОЛНОСТЬЮ
-wg-warhead-ui-spec-tiles = ~{$tiles} плиток
-wg-warhead-ui-spec-fallout-value = источников: {$sources} на ~{$tiles} плиток
+wg-warhead-ui-spec-tiles = ~{ $tiles } плиток
+wg-warhead-ui-spec-fallout-value = источников: { $sources } на ~{ $tiles } плиток
 wg-warhead-ui-spec-none = нет
-
-wg-warhead-armed = Отсчёт запущен: {$seconds} с.
+wg-warhead-armed = Отсчёт запущен: { $seconds } с.
 wg-warhead-key-denied = Ваш ключ не подходит.
-wg-warhead-key-first = Ключ повёрнут. У второго ключа есть {$window} с.
+wg-warhead-key-first = Ключ повёрнут. У второго ключа есть { $window } с.
 wg-warhead-safety-off = Предохранитель снят. Сработает по сигналу.
 wg-warhead-safety-on = Предохранитель включён.
 wg-warhead-disarmed = Отсчёт остановлен. Предохранитель включён.
@@ -76,22 +68,18 @@ wg-warhead-disarm-too-late = Слишком поздно. Теперь это н
 wg-warhead-wires-board = ВЗРЫВАТЕЛЬНЫЙ БЛОК W-9
 wg-warhead-wire-name = ВЗРЫВАТЕЛЬ
 wg-warhead-wire-disarmed = Отсчёт обрывается. Боеголовка безопасна.
-
 wg-deadman-verb-grip = Сжать рукоять
 wg-deadman-verb-release = Ослабить хватку
 wg-deadman-gripped = Вы сжимаете рукоять. Не отпускайте.
 wg-deadman-released-safely = Вы ослабляете хватку. Безопасно.
 wg-deadman-examine-gripped = Рукоять [color=red]сжата[/color].
 wg-deadman-examine-loose = Рукоять свободна.
-
 wg-signal-port-name-warhead-detonate = Подрыв
 wg-signal-port-description-warhead-detonate = Запускает отсчёт, если предохранитель снят.
 wg-signal-port-name-deadman-released = Отпущено
 wg-signal-port-description-deadman-released = Срабатывает, когда рукоять отпущена.
-
 cmd-nukedesigner-desc = Открывает конструктор ядерных зарядов.
 cmd-nukedesigner-help = Использование: nukedesigner
-
 wg-nuke-designer-button = Конструктор ядерных зарядов
 wg-nuke-designer-title = Конструктор ядерных зарядов
 wg-nuke-designer-preset = Шаблон
@@ -108,14 +96,12 @@ wg-nuke-designer-payload = Боевая часть
 wg-nuke-designer-explosion-none = Нет
 wg-nuke-designer-spawn = Создать боеголовку здесь
 wg-nuke-designer-detonate = Взорвать здесь сейчас
-
-wg-nuke-designer-status-spawned = Создано: {$entity}.
+wg-nuke-designer-status-spawned = Создано: { $entity }.
 wg-nuke-designer-status-detonated = Взорвано.
 wg-nuke-designer-status-bad-chassis = Выберите корпус.
 wg-nuke-designer-status-bad-explosion = Неизвестный тип взрыва.
 wg-nuke-designer-status-bad-fallout = Неизвестный прототип осадков.
 wg-nuke-designer-status-bad-field = { $field }: недопустимое значение.
-
 wg-nuke-designer-field-explosion-type = Тип взрыва
 wg-nuke-designer-field-total-intensity = Суммарная интенсивность
 wg-nuke-designer-field-total-intensity-tooltip = Общий размер взрыва. У станционной боеголовки — 5 000 000.
@@ -169,7 +155,6 @@ wg-nuke-designer-field-map-wide-audio = Тревога на всю карту (t
 wg-nuke-designer-field-map-wide-audio-tooltip = Проигрывает финальную тревогу и голос отсчёта на всей карте, а не только поблизости.
 wg-nuke-designer-field-detonation-sound = Звук детонации
 wg-nuke-designer-field-detonation-sound-tooltip = Звук, проигрываемый на всей карте. Оставьте пустым, чтобы звука не было.
-
 wg-warhead-key-missing = Не взводится. В замке нет ключа.
 wg-warhead-examine-key-in = Ключ вставлен в замок.
 wg-warhead-examine-key-out = Замок пуст. Без ключа не взведётся.

@@ -1,0 +1,15 @@
+ent-WGBrutepackBorg = { ent-Brutepack }
+    .suffix = Борг, Пополняемый
+    .desc = { ent-Brutepack.desc }
+ent-WGOintmentBorg = { ent-Ointment }
+    .suffix = Борг, Пополняемый
+    .desc = { ent-Ointment.desc }
+ent-WGGauzeBorg = { ent-Gauze }
+    .suffix = Борг, Пополняемый
+    .desc = { ent-Gauze.desc }
+ent-WGBloodpackBorg = { ent-Bloodpack }
+    .suffix = Борг, Пополняемый
+    .desc = { ent-Bloodpack.desc }
+ent-WGSutureBorg = { ent-MedicatedSuture }
+    .suffix = Борг, Пополняемый
+    .desc = { ent-MedicatedSuture.desc }

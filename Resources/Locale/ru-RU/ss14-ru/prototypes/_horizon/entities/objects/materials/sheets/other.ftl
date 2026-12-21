@@ -1,4 +1,4 @@
-ent-SheetOtherBaseFar = { ent-SheetOtherBaseFar }
+ent-SheetOtherBaseFar = { ent-BaseItem }
     .desc = { ent-SheetOtherBase.desc }
 ent-SheetTorium = торий
     .suffix = Полный

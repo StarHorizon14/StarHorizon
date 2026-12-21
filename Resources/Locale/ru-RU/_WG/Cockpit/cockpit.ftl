@@ -49,3 +49,9 @@ wg-cockpit-coordinates = КООРДИНАТЫ
 wg-cockpit-coordinates-x = X
 wg-cockpit-coordinates-y = Y
 wg-cockpit-coordinates-help = Положение корабля на карте, измеренное по центру масс. Страница СИС показывает ту же позицию.
+
+# StarHorizon: ключи, на которые ссылается код, но которых не было в локализации
+wg-shield-gun-lock = ОРУДИЯ ЗАБЛОКИРОВАНЫ · { $seconds } С
+wg-shield-gun-hold = ПЕРЕГРЕВ · ОГОНЬ ЗАДЕРЖАН
+shuttle-console-iff-toggle-short = ССЧ
+shuttle-console-iff-detailed-short = СУДА

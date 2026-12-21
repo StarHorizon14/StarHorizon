@@ -10,3 +10,5 @@ ent-ClothingHandsMaidSleeves = Нарукавники горничной
 ent-ClothingHandsBlackBracelet = Черный браслет
     .desc = Черный резиновый браслетик, которого почти не видно.
     .suffix = StarHorizon
+ent-ClothingHandsGlovesAtmos = защитные атмосферные перчатки
+    .desc = Перчатки для работы в самых опасных средах. Они плотные и огнеупорные.

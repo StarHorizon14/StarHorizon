@@ -323,11 +323,11 @@ public sealed partial class NFShuttleDockControl : BaseShuttleControl
         var invertedPosition = Vector2.Zero;
         invertedPosition.Y = -invertedPosition.Y;
         var rotation = Matrix3Helpers.CreateRotation(-_angle.Value + MathF.PI);
-        var ourDockConnection = new UIBox2(
+        var ourDockConnection = BoxFromCorners(
             ScalePosition(Vector2.Transform(new Vector2(-0.2f, -0.7f), rotation)),
             ScalePosition(Vector2.Transform(new Vector2(0.2f, -0.5f), rotation)));
 
-        var ourDock = new UIBox2(
+        var ourDock = BoxFromCorners(
             ScalePosition(Vector2.Transform(new Vector2(-0.5f, 0.5f), rotation)),
             ScalePosition(Vector2.Transform(new Vector2(0.5f, -0.5f), rotation)));
 
@@ -340,6 +340,12 @@ public sealed partial class NFShuttleDockControl : BaseShuttleControl
         // Draw the dock itself
         handle.DrawRect(ourDock, dockColor.WithAlpha(0.2f));
         handle.DrawRect(ourDock, dockColor, filled: false);
+    }
+
+    // Horizon: rotation can swap the corners, while UIBox2 requires left <= right and top <= bottom.
+    private static UIBox2 BoxFromCorners(Vector2 a, Vector2 b)
+    {
+        return new UIBox2(Vector2.Min(a, b), Vector2.Max(a, b));
     }
 
     private void HideDocks()

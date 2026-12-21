@@ -48,6 +48,21 @@ namespace Content.Server._Horizon.SponsorManager
         private readonly Dictionary<string, string> _sponsorColors = new(StringComparer.OrdinalIgnoreCase);
         private readonly Dictionary<string, int> _sponsorDiscounts = new(StringComparer.OrdinalIgnoreCase);
 
+        /// <summary>
+        /// Тир спонсора из discord_sponsors (1-6). Нужен, чтобы выдавать члену команды только недостающие токены.
+        /// </summary>
+        private readonly Dictionary<string, int> _sponsorTiers = new(StringComparer.OrdinalIgnoreCase);
+
+        /// <summary>
+        /// Тир и цвет, выданные по админскому рангу (см. StaffSponsorRankPrototype).
+        /// </summary>
+        private readonly Dictionary<string, (int Tier, string? Color)> _staffTiers = new(StringComparer.OrdinalIgnoreCase);
+
+        /// <summary>
+        /// Сколько токенов сверх спонсорских выдано члену команды в текущем раунде.
+        /// </summary>
+        private readonly Dictionary<string, int> _staffTokenGrants = new(StringComparer.OrdinalIgnoreCase);
+
         public void Initialize()
         {
             _sawmill = _logManager.GetSawmill("sponsor");
@@ -208,6 +223,7 @@ namespace Content.Server._Horizon.SponsorManager
                 var newSlots = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
                 var newColors = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
                 var newDiscounts = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
+                var newTiers = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase); // StarHorizon
 
                 // Read file and collect only sponsors NOT already in memory
                 var discordLines = SafeReadAllLines(_dsSponsorsFilePath);
@@ -234,6 +250,7 @@ namespace Content.Server._Horizon.SponsorManager
                     newSlots[normalizedCkey] = CalculateSlots(discordId);
                     newBalances[normalizedCkey] = CalculateTokens(discordId);
                     newDiscounts[normalizedCkey] = CalculateDiscountPercent(discordId);
+                    newTiers[normalizedCkey] = GetDiscordTier(discordId); // StarHorizon
 
                     if (parts.Length > 4 && !string.IsNullOrWhiteSpace(parts[4]))
                         newColors[normalizedCkey] = parts[4].Trim();
@@ -274,6 +291,12 @@ namespace Content.Server._Horizon.SponsorManager
 
                     if (newColors.TryGetValue(name, out var color))
                         _sponsorColors[name] = color;
+
+                    // StarHorizon start - баланс перезаписан, пересчитываем доплату члену команды от нового тира
+                    _sponsorTiers[name] = newTiers.GetValueOrDefault(name);
+                    if (_staffTokenGrants.Remove(name))
+                        GrantStaffTokens(name);
+                    // StarHorizon end
                 }
 
                 _sawmill.Info($"Hot-reload: added {newBalances.Count} new sponsor(s): {string.Join(", ", newBalances.Keys)}");
@@ -304,11 +327,18 @@ namespace Content.Server._Horizon.SponsorManager
                 _sponsorSlots.Clear();
                 _sponsorColors.Clear();
                 _sponsorDiscounts.Clear();
+                _sponsorTiers.Clear(); // StarHorizon
+                _staffTokenGrants.Clear(); // StarHorizon
 
                 var discordLines = SafeReadAllLines(_dsSponsorsFilePath);
                 _sawmill.Debug($"Read {discordLines.Length} lines from discord_sponsors");
 
                 ProcessDiscordSponsors(discordLines);
+
+                // StarHorizon: балансы сброшены — заново выдаём токены членам команды
+                foreach (var name in _staffTiers.Keys)
+                    GrantStaffTokens(name);
+
                 _sawmill.Info($"Discord sponsors sync completed. Total sponsors in memory: {_sponsors.Count}");
             }
             catch (Exception ex)
@@ -348,6 +378,7 @@ namespace Content.Server._Horizon.SponsorManager
                 }
 
                 SetSponsorData(originalCkey, slots, tokens, discount, color);
+                _sponsorTiers[normalizedCkey] = GetDiscordTier(discordId); // StarHorizon
                 count++;
             }
 
@@ -389,29 +420,45 @@ namespace Content.Server._Horizon.SponsorManager
         }
 
 
-        private int CalculateSlots(string discordId)
+        // StarHorizon start - бонусы вынесены в таблицу тиров, чтобы их можно было выдавать и по админскому рангу
+        /// <summary>
+        /// Тир спонсора (1-6) по ID роли в Discord. 0 — не спонсорская роль.
+        /// </summary>
+        private static int GetDiscordTier(string discordId)
         {
             return discordId switch
             {
-                "1349080752209395833" => 2, // Спонсор I - Авантюрист
-                "1349080829334257856" => 5, // Спонсор II - Наемник
-                "1349080858224623717" => 10, // Спонсор III - Шериф
-                "1349080888927064216" => 20, // Спонсор IV - Представитель
-                "1349080921537773568" => 20, // Спонсор V - Легенда
-                "1349080947399725136" => 20, // Спонсор VI - пока нету
+                "1349080752209395833" => 1, // Спонсор I - Авантюрист
+                "1349080829334257856" => 2, // Спонсор II - Наемник
+                "1349080858224623717" => 3, // Спонсор III - Шериф
+                "1349080888927064216" => 4, // Спонсор IV - Представитель
+                "1349080921537773568" => 5, // Спонсор V - Легенда
+                "1349080947399725136" => 6, // Спонсор VI - пока нету
                 _ => 0
             };
         }
 
-        private int CalculateTokens(string discordId)
+        public static int GetTierSlots(int tier)
         {
-            return discordId switch
+            return tier switch
             {
-                "1349080829334257856" => 10, // Спонсор II - Наемник
-                "1349080858224623717" => 15, // Спонсор III - Шериф
-                "1349080888927064216" => 30, // Спонсор IV - Представитель
-                "1349080921537773568" => 50, // Спонсор V - Легенда
-                "1349080947399725136" => 100, // Спонсор VI - пока нету
+                1 => 2,
+                2 => 5,
+                3 => 10,
+                >= 4 => 20,
+                _ => 0
+            };
+        }
+
+        public static int GetTierTokens(int tier)
+        {
+            return tier switch
+            {
+                2 => 10,
+                3 => 15,
+                4 => 30,
+                5 => 50,
+                >= 6 => 100,
                 _ => 0
             };
         }
@@ -420,19 +467,24 @@ namespace Content.Server._Horizon.SponsorManager
         /// Скидка (в процентах, 0-100) на заказы в консоли карго и на покупку кораблей в верфи,
         /// нарастающая по тиру спонсора.
         /// </summary>
-        private int CalculateDiscountPercent(string discordId)
+        public static int GetTierDiscountPercent(int tier)
         {
-            return discordId switch
+            return tier switch
             {
-                "1349080752209395833" => 0, // Спонсор I - Авантюрист
-                "1349080829334257856" => 5, // Спонсор II - Наемник
-                "1349080858224623717" => 10, // Спонсор III - Шериф
-                "1349080888927064216" => 15, // Спонсор IV - Представитель
-                "1349080921537773568" => 20, // Спонсор V - Легенда
-                "1349080947399725136" => 20, // Спонсор VI - пока нету
+                2 => 5,
+                3 => 10,
+                4 => 15,
+                >= 5 => 20,
                 _ => 0
             };
         }
+
+        private int CalculateSlots(string discordId) => GetTierSlots(GetDiscordTier(discordId));
+
+        private int CalculateTokens(string discordId) => GetTierTokens(GetDiscordTier(discordId));
+
+        private int CalculateDiscountPercent(string discordId) => GetTierDiscountPercent(GetDiscordTier(discordId));
+        // StarHorizon end
         #endregion Discord
 
         #region Memory-only sponsor data
@@ -475,8 +527,103 @@ namespace Content.Server._Horizon.SponsorManager
             _sponsorSlots.Remove(normalizedName);
             _sponsorColors.Remove(normalizedName);
             _sponsorDiscounts.Remove(normalizedName);
+            _sponsorTiers.Remove(normalizedName); // StarHorizon
+
+            // StarHorizon: баланс удалён — если это член команды, выдаём ему токены по рангу
+            if (_staffTokenGrants.Remove(normalizedName))
+                GrantStaffTokens(normalizedName);
+
             _sawmill.Debug($"Removed sponsor from memory: {userName}");
         }
+
+        // StarHorizon start - бонусы спонсоров для команды проекта
+        /// <summary>
+        /// Выдаёт игроку бонусы тира по админскому рангу. По каждому бонусу берётся лучшее
+        /// из спонсорского и командного значения.
+        /// </summary>
+        /// <returns>true, если бонусы игрока изменились.</returns>
+        public bool SetStaffTier(string userName, int tier, string? color)
+        {
+            var normalizedName = NormalizeUserName(userName);
+            if (string.IsNullOrWhiteSpace(normalizedName))
+                return false;
+
+            if (tier <= 0)
+                return RemoveStaffTier(normalizedName);
+
+            if (_staffTiers.TryGetValue(normalizedName, out var current) && current.Tier == tier && current.Color == color)
+                return false;
+
+            RevokeStaffTokens(normalizedName);
+            _staffTiers[normalizedName] = (tier, color);
+            GrantStaffTokens(normalizedName);
+
+            _sawmill.Info($"Staff sponsor tier {tier} applied to {normalizedName}");
+            return true;
+        }
+
+        /// <summary>
+        /// Снимает с игрока бонусы, выданные по админскому рангу.
+        /// </summary>
+        /// <returns>true, если бонусы игрока изменились.</returns>
+        public bool RemoveStaffTier(string userName)
+        {
+            var normalizedName = NormalizeUserName(userName);
+            if (!_staffTiers.Remove(normalizedName))
+                return false;
+
+            RevokeStaffTokens(normalizedName);
+            _sawmill.Info($"Staff sponsor tier removed from {normalizedName}");
+            return true;
+        }
+
+        /// <summary>
+        /// Имена игроков, которым выданы бонусы по админскому рангу.
+        /// </summary>
+        public List<string> GetStaffNames()
+        {
+            return _staffTiers.Keys.ToList();
+        }
+
+        /// <summary>
+        /// Тир, выданный игроку по админскому рангу. 0 — нет.
+        /// </summary>
+        public int GetStaffTier(string userName)
+        {
+            return _staffTiers.TryGetValue(NormalizeUserName(userName), out var staff) ? staff.Tier : 0;
+        }
+
+        /// <summary>
+        /// Однократно (за раунд) начисляет члену команды токены, которых ему не хватает до тира по рангу.
+        /// </summary>
+        private void GrantStaffTokens(string normalizedName)
+        {
+            if (!_staffTiers.TryGetValue(normalizedName, out var staff) || _staffTokenGrants.ContainsKey(normalizedName))
+                return;
+
+            var extra = Math.Max(0, GetTierTokens(staff.Tier) - GetTierTokens(_sponsorTiers.GetValueOrDefault(normalizedName)));
+            _sponsorsAndBalances[normalizedName] = _sponsorsAndBalances.GetValueOrDefault(normalizedName) + extra;
+            _staffTokenGrants[normalizedName] = extra;
+        }
+
+        /// <summary>
+        /// Забирает начисленные по рангу токены (сколько осталось на балансе).
+        /// </summary>
+        private void RevokeStaffTokens(string normalizedName)
+        {
+            if (!_staffTokenGrants.Remove(normalizedName, out var granted))
+                return;
+
+            if (!_sponsors.Contains(normalizedName))
+            {
+                _sponsorsAndBalances.Remove(normalizedName);
+                return;
+            }
+
+            if (_sponsorsAndBalances.TryGetValue(normalizedName, out var balance))
+                _sponsorsAndBalances[normalizedName] = Math.Max(0, balance - granted);
+        }
+        // StarHorizon end
         #endregion Memory-only sponsor data
 
         #region Methods of finding
@@ -488,7 +635,7 @@ namespace Content.Server._Horizon.SponsorManager
         public bool IsSponsor(string userName)
         {
             var normalizedName = NormalizeUserName(userName);
-            return _sponsors.Contains(normalizedName);
+            return _sponsors.Contains(normalizedName) || _staffTiers.ContainsKey(normalizedName); // StarHorizon: + команда проекта
         }
 
         public int GetCharacterSlots(string userName)
@@ -496,12 +643,9 @@ namespace Content.Server._Horizon.SponsorManager
             var maxCharacterSlots = _cfg.GetCVar(CCVars.GameMaxCharacterSlots);
             var normalizedName = NormalizeUserName(userName);
 
-            if (_sponsorSlots.TryGetValue(normalizedName, out var slot))
-            {
-                return maxCharacterSlots + slot;
-            }
-
-            return maxCharacterSlots;
+            // StarHorizon: лучшее из спонсорского и командного значения
+            var slot = Math.Max(_sponsorSlots.GetValueOrDefault(normalizedName), GetTierSlots(GetStaffTier(normalizedName)));
+            return maxCharacterSlots + slot;
         }
 
         /// <summary>
@@ -510,7 +654,8 @@ namespace Content.Server._Horizon.SponsorManager
         public int GetDiscountPercent(string userName)
         {
             var normalizedName = NormalizeUserName(userName);
-            return _sponsorDiscounts.TryGetValue(normalizedName, out var discount) ? discount : 0;
+            // StarHorizon: лучшее из спонсорского и командного значения
+            return Math.Max(_sponsorDiscounts.GetValueOrDefault(normalizedName), GetTierDiscountPercent(GetStaffTier(normalizedName)));
         }
 
         public int GetBalance(string userName)
@@ -601,6 +746,10 @@ namespace Content.Server._Horizon.SponsorManager
             {
                 return color;
             }
+
+            // StarHorizon: цвет из прототипа ранга команды, если задан
+            if (_staffTiers.TryGetValue(normalizedName, out var staff) && !string.IsNullOrWhiteSpace(staff.Color))
+                return staff.Color;
 
             return "#FF0000";
         }

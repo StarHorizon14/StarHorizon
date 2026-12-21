@@ -23,7 +23,6 @@ cryptominer-slot-disk-3 = Слот диска 3
 cryptominer-slot-disk-4 = Слот диска 4
 cryptominer-disk-empty = Диск пустой!
 cryptominer-disk-research-converted = Конвертировано { $points } ендов в очки исследований.
-
 cryptominer-hub-slot-disk = Слот диска хаба
 cryptominer-hub-examine-miners = Привязано майнеров: [color=yellow]{ $count }[/color].
 cryptominer-hub-examine-no-disk = [color=red]Диск не вставлен.[/color] Енды остаются на дисках майнеров.

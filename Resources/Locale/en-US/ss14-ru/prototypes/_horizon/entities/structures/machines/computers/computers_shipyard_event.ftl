@@ -1,0 +1,10 @@
+ent-SellOnlyComputerNoTax = sell only console
+    .desc = { ent-BaseMothershipComputer.desc }
+ent-ComputerShipyardScrapLostVoid = scrapyard console
+    .desc = Used to purchase and sell "shuttles".
+ent-ComputerTabletopShipyardScrapLostVoid = { ent-ComputerShipyardScrapLostVoid }
+    .desc = { ent-ComputerShipyardScrapLostVoid.desc }
+ent-ComputerShipyardScrapLostVoidAll = scrapyard console
+    .desc = Used to purchase and sell "shuttles".
+ent-ComputerTabletopShipyardScrapLostVoidAll = { ent-ComputerShipyardScrapLostVoidAll }
+    .desc = { ent-ComputerShipyardScrapLostVoidAll.desc }

@@ -298,7 +298,6 @@ public sealed class ShipAccessDoorRuleTest
     }
 
     /// <summary>The rule is plain data that saves with the grid; the card list is round state and does not.</summary>
-#if WG_PORT_MAPLOADERAPI // WG-PORT(MapLoaderApi): the grid save/load API differs on engine v268.
     [Test]
     public async Task RulesSurviveGridSaveAndLoad()
     {
@@ -354,7 +353,6 @@ public sealed class ShipAccessDoorRuleTest
         await server.WaitPost(() => maps.DeleteMap(loadedMap));
         await pair.CleanReturnAsync();
     }
-#endif
 
     /// <summary>
     /// A used ship comes to its buyer without the seller's codes, rules or seals, and every reader has its own

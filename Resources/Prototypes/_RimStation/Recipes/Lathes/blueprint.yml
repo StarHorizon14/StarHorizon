@@ -80,7 +80,7 @@
   components:
   - type: Blueprint
     providedRecipes:
-    - WeaponLaserSvalinn
+    - NFWeaponEnergyPistolLaserSvalinn # Horizon: was WeaponLaserSvalinn, ignored by Frontier
     - ShuttleGunSvalinnMachineGunCircuitboard
 
 - type: entity

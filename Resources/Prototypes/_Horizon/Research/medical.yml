@@ -15,7 +15,7 @@
     - Cautery
     - Saw
     - Hemostat
-  position: 0, 15
+  position: 0, 14
 
 - type: technology
   id: CyberLimbsTech
@@ -35,7 +35,7 @@
     - RightFootCyber
   technologyPrerequisites:
   - SurgeryTech
-  position: 1, 15
+  position: 1, 14
 
 # region Tier 2
 
@@ -54,7 +54,7 @@
   - ClothingHeadHatCatEarsRobot
   technologyPrerequisites:
   - CyberLimbsTech
-  position: 2, 19
+  position: 2, 18
 
 #- type: technology # _DV Import
 #  id: SyringeGun
@@ -87,7 +87,7 @@
   technologyPrerequisites:
     - SurgeryTech
   prerequisiteLineType: Diagonal
-  position: 1, 14
+  position: 1, 13
 
 - type: technology
   id: CyberImplantsTech
@@ -103,7 +103,7 @@
     - EyeImplantChemical
   technologyPrerequisites:
     - CyberLimbsTech
-  position: 2, 15
+  position: 2, 14
 
 - type: technology
   id: OdysseusTechnology
@@ -123,7 +123,7 @@
     - OdysseusPeripheralsElectronics
   technologyPrerequisites:
   - RipleyMKIITechnology
-  position: 3, 31
+  position: 3, 29
 
 - type: technology
   id: MechTechnologyCarrier
@@ -137,7 +137,7 @@
   technologyPrerequisites:
   - OdysseusTechnology
   prerequisiteLineType: Tree
-  position: 4, 32
+  position: 4, 30
 
 - type: technology
   id: MechTechnologySleeper
@@ -150,7 +150,7 @@
     - MechEquipmentHumanSleeper
   technologyPrerequisites:
   - MechTechnologyCarrier
-  position: 5, 32
+  position: 5, 30
 
 - type: technology
   id: MechTechnologySyringesBasic
@@ -165,7 +165,7 @@
   technologyPrerequisites:
   - OdysseusTechnology
   prerequisiteLineType: Tree
-  position: 4, 31
+  position: 4, 29
 
 - type: technology
   id: MechTechnologySyringesAdvanced
@@ -180,7 +180,7 @@
   technologyPrerequisites:
   - MechTechnologySyringesBasic
   prerequisiteLineType: Tree
-  position: 5, 31
+  position: 5, 29
 
 - type: technology
   id: MechTechnologyMedigunBasic
@@ -194,7 +194,7 @@
     - MechGunMedigunYellow
   technologyPrerequisites:
   - OdysseusTechnology
-  position: 4, 33
+  position: 4, 31
 
 - type: technology
   id: MechTechnologyMedigunAdvanced
@@ -208,7 +208,7 @@
     - MechGunMedigunGreen
   technologyPrerequisites:
   - MechTechnologyMedigunBasic
-  position: 5, 33
+  position: 5, 31
 
 - type: technology
   id: CyberOrgansTech
@@ -226,7 +226,7 @@
   technologyPrerequisites:
   - CyberImplantsTech
   prerequisiteLineType: Tree
-  position: 3, 16
+  position: 3, 15
 
 - type: technology
   id: BsOrgansTech
@@ -243,7 +243,7 @@
   - OrganBsKidneys
   technologyPrerequisites:
   - CyberImplantsTech
-  position: 3, 18
+  position: 3, 17
 
 - type: technology
   id: BioOrgansTech
@@ -260,7 +260,7 @@
   - OrganBioKidneys
   technologyPrerequisites:
   - CyberImplantsTech
-  position: 3, 17
+  position: 3, 16
 
 # region Tier 3
 
@@ -282,7 +282,7 @@
     - RightArmCyberGarden
   technologyPrerequisites:
     - CyberLimbsTech
-  position: 2, 20
+  position: 2, 19
 
 - type: technology
   id: FunctionalEngineeringLimbsTech
@@ -298,7 +298,7 @@
   - RightArmCyberAtmos
   technologyPrerequisites:
   - FunctionalCyberLimbsTech
-  position: 3, 20
+  position: 3, 19
 
 - type: technology
   id: FunctionalCombatLimbsTechBase
@@ -320,7 +320,7 @@
   - FunctionalCyberLimbsTech
   researchTargets:
   - TechnologyDiscCombatCybernetics
-  position: 3, 21
+  position: 3, 20
 
 - type: technology
   id: FunctionalCombatLimbsTechAdvanced
@@ -340,7 +340,7 @@
   - RightArmCyberWeaponShotgunAdvanced
   technologyPrerequisites:
   - FunctionalCombatLimbsTechBase
-  position: 4, 21
+  position: 4, 20
 
 - type: technology
   id: FunctionalCombatLimbsTechClose
@@ -360,7 +360,7 @@
   - RightArmCyberLash
   technologyPrerequisites:
   - FunctionalCombatLimbsTechBase
-  position: 4, 22
+  position: 4, 21
 
 - type: technology
   id: CyberImplantsNight
@@ -373,7 +373,7 @@
   - EyeImplantNight
   technologyPrerequisites:
   - CyberImplantsTech
-  position: 3, 15
+  position: 3, 14
 
 - type: technology
   id: OdyssMechPaintExp
@@ -386,7 +386,7 @@
   - MechOdysseusHermesUpgradeKit
   technologyPrerequisites:
   - OdysseusTechnology
-  position: 4, 29
+  position: 4, 27
 
 - type: technology
   id: OdyssMechPaintCombat
@@ -399,7 +399,7 @@
   - MechOdysseusMurdyUpgradeKit
   technologyPrerequisites:
   - OdysseusTechnology
-  position: 4, 30
+  position: 4, 28
 
 - type: technology
   id: ProtectiveImplantsTech
@@ -414,7 +414,7 @@
   - HeatSubcutaneousArmor
   technologyPrerequisites:
   - CyberImplantsTech
-  position: 3, 14
+  position: 3, 13
 
 - type: technology
   id: AdvProtectiveImplantsTech
@@ -430,7 +430,7 @@
   - RadiationSubcutaneousArmor
   technologyPrerequisites:
   - ProtectiveImplantsTech
-  position: 4, 14
+  position: 4, 13
 
 - type: technology
   id: AdvPerformanceImplantsTech
@@ -446,7 +446,7 @@
   - VesselsImplant
   technologyPrerequisites:
   - ProtectiveImplantsTech
-  position: 4, 13
+  position: 4, 12
 
 - type: technology
   id: Cytology

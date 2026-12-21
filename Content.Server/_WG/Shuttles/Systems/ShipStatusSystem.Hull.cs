@@ -140,7 +140,7 @@ public sealed partial class ShipStatusSystem
         _sharedHullBaselines.Add(args.Grid);
         foreach (var grid in args.NewGrids)
         {
-            // Engine v291 gives a split-off grid its own origin, so a shifted fragment gets its own shifted copy.
+            // Engine v288 gives a split-off grid its own origin, so a shifted fragment gets its own shifted copy.
             _splitOrigin.TryGetOffset(grid, args.Grid, out var offset);
             if (offset == Vector2i.Zero)
             {

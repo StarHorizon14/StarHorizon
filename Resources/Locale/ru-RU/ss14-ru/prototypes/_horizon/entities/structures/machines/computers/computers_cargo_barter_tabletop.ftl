@@ -1,0 +1,15 @@
+ent-ComputerTabletopCargoBarterVeryHighMarket = { ent-ComputerCargoBarterVeryHighMarket }
+    .suffix = VeryHigh, Настольный
+    .desc = { ent-ComputerCargoBarterVeryHighMarket.desc }
+ent-ComputerTabletopCargoBarterHighMarket = { ent-ComputerCargoBarterHighMarket }
+    .suffix = Высокий, Настольный
+    .desc = { ent-ComputerCargoBarterHighMarket.desc }
+ent-ComputerTabletopCargoBarterNormalMarket = { ent-ComputerCargoBarterNormalMarket }
+    .suffix = Нормальный, Настольный
+    .desc = { ent-ComputerCargoBarterNormalMarket.desc }
+ent-ComputerTabletopCargoBarterLowMarket = { ent-ComputerCargoBarterLowMarket }
+    .suffix = Низкий, Настольный
+    .desc = { ent-ComputerCargoBarterLowMarket.desc }
+ent-ComputerTabletopCargoBarterVeryLowMarket = { ent-ComputerCargoBarterVeryLowMarket }
+    .suffix = Очень низкий, Настольный
+    .desc = { ent-ComputerCargoBarterVeryLowMarket.desc }

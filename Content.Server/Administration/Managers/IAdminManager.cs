@@ -15,6 +15,20 @@ namespace Content.Server.Administration.Managers
         /// </summary>
         event Action<AdminPermsChangedEventArgs> OnPermsChanged;
 
+        // StarHorizon start - бонусы спонсоров для команды проекта
+        /// <summary>
+        ///     Fired when an admin's registration (rank, existence) was loaded or reloaded,
+        ///     including de-adminned admins. Not fired on de-admin/re-admin.
+        /// </summary>
+        event Action<ICommonSession> OnAdminRegistrationChanged;
+
+        /// <summary>
+        ///     Returns the name of the DB admin rank of the player, ignoring de-admin state.
+        ///     Null if the player is not an admin, is suspended or has no rank.
+        /// </summary>
+        string? GetAdminRankName(ICommonSession session);
+        // StarHorizon end
+
         /// <summary>
         ///     Gets all active admins currently on the server.
         /// </summary>

@@ -1,0 +1,12 @@
+ent-ClothingHeadHatBeretGSec = берет Горлекс
+    .desc = Уставной элемент одежды офицеров и генералов ЧВК «Gorlex Securities LLC». Носи его с честью.
+    .suffix = GSec
+ent-ClothingHeadHatBeretMedicGSec = берет санитара Горлекс
+    .desc = Уставной элемент одежды медиков и санитаров ЧВК «Gorlex Securities LLC». Носи его с честью.
+    .suffix = GSec
+ent-ClothingHeadHatBeretBlackGSec = черный берет Горлекс
+    .suffix = GSec
+    .desc = { ent-ClothingHeadHatBeretGSec.desc }
+ent-ClothingHeadHatBeretGSecOld = кроваво-красный берет
+    .desc = На бирке логотип "Голова питона". Прямиком из далёкого прошлого, где вы это нашли?
+    .suffix = GSec

@@ -556,7 +556,7 @@ public sealed partial class WGCrewSystem : EntitySystem
         foreach (var worn in _inventory.GetHandOrInventoryEntities(uid))
         {
             if (TryComp<SuitSensorComponent>(worn, out var sensor) && sensor.Mode != SuitSensorMode.SensorOff)
-                _suitSensors.SetSensor(new Entity<SuitSensorComponent?>(worn, sensor), SuitSensorMode.SensorOff); // StarHorizon: no tuple conversion to a nullable Entity in this engine
+                _suitSensors.SetSensor((worn, sensor), SuitSensorMode.SensorOff);
         }
         EntityManager.System<WGCrewEscortSystem>().Invalidate();
 

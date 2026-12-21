@@ -1,4 +1,4 @@
-ent-BoxFolderDoc = director of care form folder
+ent-BoxFolderDoc = DoC form folder
     .desc = A folder filled with paperwork templates for the Director of Care.
     .suffix = Forms
 ent-PaperWrittenDoCNarcoticRestrictedChemLicense = narcotic & restricted chemical license

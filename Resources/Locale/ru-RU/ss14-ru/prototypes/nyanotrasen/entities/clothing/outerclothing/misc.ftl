@@ -1,0 +1,14 @@
+ent-ClothingOuterCoatLettermanBlue = синий бомбер леттерман Nyano
+    .desc = Синяя школьная куртка с большой цифрой «14» на спине.
+    .suffix = Nyanotrasen
+ent-ClothingOuterCoatLettermanRed = красный бомбер леттерман Nyano
+    .desc = Красная школьная куртка с большой цифрой «14» на спине.
+    .suffix = Nyanotrasen
+ent-ClothingOuterCoatMNKBlackHoodie = чёрная толстовка MNK
+    .desc = Классическая чёрная толстовка производства MNK.
+ent-ClothingOuterCoatMNKWhiteHoodie = белая толстовка MNK
+    .desc = Классическая белая толстовка производства MNK.
+ent-ClothingOuterCoatMNKBlackTopCoat = чёрное пальто MNK
+    .desc = Прочное чёрное пальто MNK.
+ent-ClothingOuterCoatMNKBlackJacket = чёрная куртка MNK
+    .desc = Лёгкая чёрная куртка MNK.

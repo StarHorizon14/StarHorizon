@@ -1,0 +1,10 @@
+ent-SellOnlyComputerNoTax = консоль только для продажи
+    .desc = { ent-BaseMothershipComputer.desc }
+ent-ComputerShipyardScrapLostVoid = консоль свалки
+    .desc = Добро пожаловать на свалку, где старые шаттлы находят новую жизнь! Здесь можно приобрести и продать "шаттлы", которые уже списаны с баланса, но все еще способны удивить. Великолепная возможность для тех, кто ищет дешевые, но верные решения для своих нужд.
+ent-ComputerTabletopShipyardScrapLostVoid = { ent-ComputerShipyardScrapLostVoid }
+    .desc = { ent-ComputerShipyardScrapLostVoid.desc }
+ent-ComputerShipyardScrapLostVoidAll = консоль свалки
+    .desc = Добро пожаловать на свалку, где старые шаттлы находят новую жизнь! Здесь можно приобрести и продать "шаттлы", которые уже списаны с баланса, но все еще способны удивить. Великолепная возможность для тех, кто ищет дешевые, но верные решения для своих нужд.
+ent-ComputerTabletopShipyardScrapLostVoidAll = { ent-ComputerShipyardScrapLostVoidAll }
+    .desc = { ent-ComputerShipyardScrapLostVoidAll.desc }

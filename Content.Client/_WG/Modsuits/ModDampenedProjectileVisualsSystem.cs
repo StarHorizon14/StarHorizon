@@ -6,13 +6,7 @@ namespace Content.Client._WG.Modsuits;
 public sealed partial class ModDampenedProjectileVisualsSystem : EntitySystem
 {
     [Dependency] private SpriteSystem _sprite = default!;
-    private EntityQuery<SpriteComponent> _spriteQuery; // StarHorizon: v268 cannot inject EntityQuery
-
-    public override void Initialize()
-    {
-        base.Initialize();
-        _spriteQuery = GetEntityQuery<SpriteComponent>();
-    }
+    [Dependency] private EntityQuery<SpriteComponent> _spriteQuery = default!;
 
     private static readonly Color DampenedColor = Color.FromHex("#8fd6ffaa");
 

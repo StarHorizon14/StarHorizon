@@ -20,7 +20,7 @@
   - PhazonWeaponControlElectronics
   technologyPrerequisites:
   - RipleyMKIITechnology
-  position: 3, 34
+  position: 3, 32
   researchTargets:
   - TechnologyDiscPhazonTechnology
 
@@ -38,4 +38,4 @@
   - MechPhazonPlazmusUpgradeKit
   technologyPrerequisites:
   - PhazonTechnology
-  position: 4, 34
+  position: 4, 32

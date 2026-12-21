@@ -1017,7 +1017,7 @@ public sealed class HullSectionTest
 #endif
 #endif
 
-    /// <summary>Where a hull tile sits on a section; engine v291 gives a split-off grid its own origin.</summary>
+    /// <summary>Where a hull tile sits on a section; engine v288 gives a split-off grid its own origin.</summary>
     private static Vector2i OnSection(TestPair pair, EntityUid section, Vector2i hullIndex)
     {
         return hullIndex - pair.Server.EntMan.GetComponent<WGHullSectionComponent>(section).Offset;
@@ -1168,7 +1168,7 @@ public sealed class HullSectionTest
         await server.WaitAssertion(() =>
         {
             Assert.That(server.EntMan.EntityExists(section), Is.True, $"The section was reattached {why}.");
-            Assert.That(server.System<SharedChargesSystem>().GetCurrentCharges(tool), Is.EqualTo(charges) /* WG-PORT(Tests): v268 charges */, $"A refused reattach {why} used charges.");
+            Assert.That(server.System<SharedChargesSystem>().GetCurrentCharges(tool), Is.EqualTo(charges) /* WG-PORT(Tests): this fork's charges */, $"A refused reattach {why} used charges.");
         });
     }
 }

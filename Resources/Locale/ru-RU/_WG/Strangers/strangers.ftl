@@ -4,7 +4,6 @@ wg-stranger-hail-talk = Поговорить
 wg-stranger-hail-ignore = Не обращать внимания
 wg-stranger-dialogue-close = Уйти
 wg-stranger-option-cost = { $text } ({ $cost } кредитов)
-
 wg-stranger-dealer-hail = Пс-с. Эй. Ты. Сюда.
 wg-stranger-dealer-pitch = Денёк, видно, выдался долгий. Могу сделать его короче. Или длиннее. Что пожелаешь.
 wg-stranger-dealer-ask = Что есть?
@@ -26,7 +25,6 @@ wg-stranger-dealer-broke = Пустые карманы? Не трать моё �
 wg-stranger-dealer-snubbed = Значит, я для тебя недостаточно хорош, да? ДА?!
 wg-stranger-dealer-threaten = Проваливай, пока не вызвали охрану.
 wg-stranger-dealer-shrug = Твоя потеря. Где меня найти, ты знаешь.
-
 wg-stranger-mugger-hail = Эй! Притормози-ка, приятель.
 wg-stranger-mugger-demand = Хорошие ботинки. Прямо отличные. Отдаёшь полторы сотни и идёшь в них дальше.
 wg-stranger-mugger-pay = Ладно. Забирай.
@@ -36,7 +34,6 @@ wg-stranger-mugger-paid = Умно. Иди.
 wg-stranger-mugger-bluffed = Ну конечно. Последний шанс.
 wg-stranger-mugger-refused = Неправильный ответ.
 wg-stranger-mugger-waved = Ага, шагай. До следующего раза.
-
 wg-stranger-preacher-hail = Брат! Сестра! Выслушай меня!
 wg-stranger-preacher-sermon = Звёзды гаснут одна за другой! Конец близок, и первым он придёт за этим камнем!
 wg-stranger-preacher-more = Ну, рассказывай дальше.
@@ -49,7 +46,6 @@ wg-stranger-preacher-pity = Карманы твои пусты, как и душ
 wg-stranger-preacher-cursed = Конец придёт и за тобой! Помни, что я предупреждал!
 wg-stranger-preacher-threaten = Заткнись, или я сам тебя заткну.
 wg-stranger-preacher-wrath = Еретик! Я сам отправлю тебя к древним!
-
 wg-stranger-conspiracist-hail = Ты. Ты не из них. Я вижу.
 wg-stranger-conspiracist-warning = Они следят за нами. Спутники, рации. Сквозь СТЕНЫ.
 wg-stranger-conspiracist-who = Кто следит?
@@ -62,7 +58,6 @@ wg-stranger-conspiracist-offended = Именно это они и хотели �
 wg-stranger-conspiracist-insult = Сними эту фольгу, псих.
 wg-stranger-conspiracist-accuse = А может, я один из них.
 wg-stranger-conspiracist-snapped = Я ТАК И ЗНАЛ! Ты один из НИХ!
-
 wg-stranger-beggar-hail = Найдётся минутка, друг?
 wg-stranger-beggar-plea = Не подкинешь кредитов на еду? Что угодно сгодится. А я дам тебе кое-что, что нашёл.
 wg-stranger-beggar-give = Вот двадцатка.
@@ -72,7 +67,6 @@ wg-stranger-beggar-sorry = Тоже без гроша, да? Всем сейча
 wg-stranger-beggar-sad = Ага. Нынче никто не может.
 wg-stranger-beggar-mock = Найди работу.
 wg-stranger-beggar-spite = Думаешь, ты лучше меня? А вот сейчас проверим!
-
 wg-stranger-stalker-caught = ...я за тобой не иду.
 wg-stranger-stalker-who = Ты кто?
 wg-stranger-stalker-leave = Отстань от меня.
@@ -85,9 +79,7 @@ wg-stranger-stalker-mutter-2 = ...нам по пути...
 wg-stranger-stalker-mutter-3 = ...не обращай на меня внимания...
 wg-stranger-stalker-mutter-4 = ...мне нравятся твои ботинки...
 wg-stranger-stalker-mutter-5 = ...мы теперь друзья...
-
 wg-stranger-squatter-mine = МОЁ! Это МОЁ! ПРОЧЬ!
-
 wg-stranger-greeting-house-1 = Эй! Заходи, путник.
 wg-stranger-greeting-house-2 = Гости! Давненько не видали.
 wg-stranger-greeting-house-3 = Не стесняйся. Подойди поздоровайся.

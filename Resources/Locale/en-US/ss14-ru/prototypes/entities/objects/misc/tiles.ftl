@@ -229,3 +229,5 @@ ent-FloorTileItemSteelDarkGray = steel dark gray tile
     .desc = { ent-FloorTileItemSteel.desc }
 ent-FloorTileItemSteelPlateDarkGray = steel dark gray plate
     .desc = { ent-FloorTileItemSteel.desc }
+ent-FloorTilePlateLandingPad = tiles-landing-pad
+    .desc = { ent-FloorTileItemSteel.desc }

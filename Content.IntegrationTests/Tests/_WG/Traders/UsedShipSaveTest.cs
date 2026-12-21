@@ -169,7 +169,7 @@ public sealed class UsedShipSaveTest
 #endif
 #endif
 
-#if WG_PORT_LATHEQUEUE // WG-PORT(LatheQueue): v268 lathe queue holds recipes, not batches.
+#if WG_PORT_LATHEQUEUE // WG-PORT(LatheQueue): this fork's lathe queue holds recipes, not batches.
 #if WG_PORT_WGCONTENT // WG-PORT(WGContent): The Arribane hull is Wolfgate content, not in StarHorizon.
     /// <summary>A lathe printing with a queue used to make the copy throw, losing the whole ship.</summary>
     [Test]

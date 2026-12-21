@@ -1,0 +1,16 @@
+ent-BaseArmorPlate = armor plate
+    .desc = A protective plate. Works only when carried in the container of a jumpsuit, webbing or outer clothing.
+ent-ArmorPlateMetal = metal armor plate
+    .desc = A simple steel plate. Decent protection against bullets and blades.
+ent-ArmorPlateCeramic = ceramic armor plate
+    .desc = A light ceramic plate. Great against bullets, but brittle.
+ent-ArmorPlateLead = lead armor plate
+    .desc = A heavy lead plate. Protects mostly against radiation.
+ent-ArmorPlateMetalSyndicate = syndicate armor plate
+    .desc = A reinforced plate of suspicious origin.
+ent-ArmorPlateHeavySyndicate = heavy syndicate armor plate
+    .desc = A thick composite plate of suspicious origin. Holds a lot of punishment.
+ent-ArmorPlateJuggernaut = juggernaut armor plate
+    .desc = A massive plate from juggernaut armor. Almost impenetrable.
+ent-ArmorPlateSlotBase = { "" }
+    .desc = { "" }

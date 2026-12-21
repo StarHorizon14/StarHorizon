@@ -1,0 +1,16 @@
+ent-MobPibbleBlack = { ent-MobPibble }
+    .desc = { ent-MobPibble.desc }
+ent-MobPibbleBrown = { ent-MobPibble }
+    .desc = { ent-MobPibble.desc }
+ent-MobPibbleCoffee = { ent-MobPibble }
+    .desc = { ent-MobPibble.desc }
+ent-MobPibbleDarkBrown = { ent-MobPibble }
+    .desc = { ent-MobPibble.desc }
+ent-MobPibbleFawn = { ent-MobPibble }
+    .desc = { ent-MobPibble.desc }
+ent-MobPibbleGrey = { ent-MobPibble }
+    .desc = { ent-MobPibble.desc }
+ent-MobPibbleSusieQ = { ent-MobPibble }
+    .desc = { ent-MobPibble.desc }
+ent-MobPibbleWhite = { ent-MobPibble }
+    .desc = { ent-MobPibble.desc }

@@ -52,9 +52,6 @@ public sealed partial class WGEncounterTest
             var grid = SEntMan.GetComponent<MapGridComponent>(ship);
             var maps = Server.System<SharedMapSystem>();
             var tile = new Vector2i((int) MathF.Ceiling(grid.LocalAABB.Right) + 8, 0);
-            // WG-PORT(Tests): this engine splits the unattached plating into a second grid over the first, and the
-            // reactor's pipes then find that one instead of the reactor's.
-            grid.CanSplit = false;
             for (var dx = -1; dx <= 1; dx++)
             {
                 for (var dy = -1; dy <= 1; dy++)

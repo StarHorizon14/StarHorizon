@@ -189,16 +189,9 @@ public sealed partial class SponsorShopMenu : DefaultWindow
 
     private void OnBuyButtonPressed(SponsorShopListingPrototype listing)
     {
-        if (_playerManager.LocalSession == null)
+        if (_playerManager.LocalSession?.AttachedEntity == null)
             return;
 
-        var playerName = _playerManager.LocalSession.Name;
-        var player = _playerManager.LocalSession.AttachedEntity;
-
-        if (player == null)
-            return;
-
-        var netEntity = IoCManager.Resolve<IEntityManager>().GetNetEntity(player.Value);
-        _uiController.BuyItem(playerName, listing.Cost, netEntity, listing.PrototypeId);
+        _uiController.BuyItem(listing.ID);
     }
 }

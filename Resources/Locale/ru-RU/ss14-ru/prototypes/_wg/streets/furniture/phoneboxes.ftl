@@ -1,0 +1,11 @@
+ent-RMCPhoneboxBase = телефонная будка
+    .desc = Телефонная будка — устаревшая, но надёжная технология. Используется для связи по всей колонии и с соседними колониями без помех. Какой бы надёжной она ни была, линия, похоже, не работает.
+ent-RMCPhoneboxBrokenBase = разбитая телефонная будка
+    .desc = Телефонная будка — устаревшая, но надёжная технология. Используется для связи по всей колонии и с соседними колониями без помех. Похоже, она полностью разбита, залита кровью, а стекло выбито. Прятаться внутри бессмысленно.
+ent-RMCPhoneboxOff = { ent-RMCPhoneboxBase }
+    .suffix = Выкл
+    .desc = { ent-RMCPhoneboxBase.desc }
+ent-RMCPhoneboxBroken = { ent-RMCPhoneboxBrokenBase }
+    .desc = { ent-RMCPhoneboxBrokenBase.desc }
+ent-RMCPhoneboxBrokenBloody = { ent-RMCPhoneboxBrokenBase }
+    .desc = { ent-RMCPhoneboxBrokenBase.desc }

@@ -1,5 +1,7 @@
 ent-BorgModuleAdvancedParamedic = продвинутый медицинский модуль киборга
     .desc = Технология, которая дает киборгам новые способности.
+ent-BorgModulePill = модуль киборга «таблетки»
+    .desc = Модуль, позволяющий изготавливать таблетки.
 ent-BorgModuleJetpack = модуль киборга "Фронтир"
     .desc = { ent-BaseBorgModule.desc }
 ent-BorgModuleRCDShipyard = инженерный модуль киборга
@@ -10,3 +12,9 @@ ent-BorgModuleBureaucracy = модуль киборга-бюрократа
     .desc = { ent-BaseBorgModuleService.desc }
 ent-BorgModuleChef = модуль киборга-повара
     .desc = { ent-BaseBorgModuleService.desc }
+ent-BorgModuleMutation = модуль киборга «мутации»
+    .desc = Модуль со всем необходимым начинающему садоводу, чтобы выводить мутировавших чудовищ!
+ent-AdvancedBorgModuleMusique = продвинутый музыкальный модуль киборга
+    .desc = Модуль, позволяющий играть самые плавные мелодии.
+ent-BorgModuleAdvancedSprayNozzle = модуль киборга «продвинутый распылитель»
+    .desc = Встроенный мощный распылитель. Грязь и коты, берегитесь!

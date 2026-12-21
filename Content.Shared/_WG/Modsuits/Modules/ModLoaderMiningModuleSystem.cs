@@ -30,8 +30,6 @@ public sealed partial class ModLoaderMiningModuleSystem : EntitySystem
     public override void Initialize()
     {
         base.Initialize();
-        _gridQuery = GetEntityQuery<MapGridComponent>();
-        _weatherQuery = GetEntityQuery<WeatherComponent>();
 
         SubscribeLocalEvent<ModAshCoatComponent, DamageModifyEvent>(OnAshDamageModify);
         SubscribeLocalEvent<ModAshCoatComponent, GetExplosionResistanceEvent>(OnAshExplosionResistance);
@@ -58,8 +56,8 @@ public sealed partial class ModLoaderMiningModuleSystem : EntitySystem
     [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private SharedWeatherSystem _weather = default!;
     [Dependency] private ThrowingSystem _throwing = default!;
-    private EntityQuery<MapGridComponent> _gridQuery; // StarHorizon: v268 cannot inject EntityQuery
-    private EntityQuery<WeatherComponent> _weatherQuery; // StarHorizon: v268 cannot inject EntityQuery
+    [Dependency] private EntityQuery<MapGridComponent> _gridQuery = default!;
+    [Dependency] private EntityQuery<WeatherComponent> _weatherQuery = default!;
 
     private const float MagnetDropOffset = 1f;
     private const float MagnetPullRange = 1.5f;

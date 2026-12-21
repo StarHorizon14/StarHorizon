@@ -18,3 +18,26 @@ nf-holopad-general-nfsd-reception = ДШНФ - Приёмная
 nf-holopad-general-nfsd-lobby = ДШНФ - Главные доки
 nf-holopad-general-edison-reception = Электростанция «Эдисон» - Приёмная
 nf-holopad-general-tinnia = Ресторан «Триннька»
+# Intra-grid holopads - Departments
+nf-holopad-grid-bridge = Мостик
+nf-holopad-grid-command = Командование
+nf-holopad-grid-captain = Кабинет капитана
+nf-holopad-grid-engineering = Инженер
+nf-holopad-grid-medical = Врач
+nf-holopad-grid-cargo = Док снабжения
+nf-holopad-grid-security = Служба Безопасности
+nf-holopad-grid-science = Научная лаборатория
+nf-holopad-grid-common = Общая зона
+nf-holopad-grid-bar = Бар
+nf-holopad-grid-kitchen = Кухня
+nf-holopad-grid-janitor = Уборщик
+nf-holopad-grid-crew = Каюты экипажа
+nf-holopad-grid-docking = Стыковочная зона
+nf-holopad-grid-hangar = Ангар
+nf-holopad-grid-salvage = СНБ, Утилизаторский Док
+# Intra-grid holopads - Position
+nf-holopad-grid-fore = Нос
+nf-holopad-grid-aft = Корма
+nf-holopad-grid-port = Левый борт
+nf-holopad-grid-starboard = Правый борт
+nf-holopad-grid-amidship = Миделя

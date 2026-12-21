@@ -14,7 +14,7 @@ salvage-expedition-announcement-destruction-entity-fallback = строений
 salvage-expedition-announcement-elimination-entity-fallback = целей
 salvage-expedition-shuttle-not-found = Не обнаружен шаттл.
 salvage-expedition-not-everyone-aboard = Не вся команда на шаттле! { CAPITALIZE($target) } всё еще отсутствует!
-salvage-expedition-failed = Expedition is failed.
+salvage-expedition-failed = Экспедиция провалена.
 # Salvage mods
 salvage-time-mod-standard-time = Нормальная продолжительность
 salvage-time-mod-rush = Уменьшенная продолжительность
@@ -27,6 +27,7 @@ salvage-dungeon-mod-factory-dorms = Заводские общежития
 salvage-dungeon-mod-lava-mercenary = База наемников над лавой
 salvage-dungeon-mod-virology-lab = Вирусологическая лаборатория
 salvage-dungeon-mod-salvage-outpost = Шахтерский форпост
+salvage-dungeon-mod-syndicate-hq = Штаб-квартира Синдиката
 salvage-air-mod-1 = 82 Азот, 21 Кислород
 salvage-air-mod-2 = 72 Азот, 21 Кислород, 10 Оксид азота
 salvage-air-mod-3 = 72 Азот, 21 Кислород, 10 Водяной пар

@@ -28,7 +28,6 @@ namespace Content.Server._WG.AiCamp;
 public sealed partial class WGAiCampSystem : EntitySystem
 {
     [Dependency] private IAdminLogManager _adminLog = default!;
-    [Dependency] private SharedMapSystem _mapManager = default!;
     [Dependency] private IPrototypeManager _prototypes = default!;
     [Dependency] private IRobustRandom _random = default!;
     [Dependency] private BiomeSystem _biome = default!;
@@ -60,7 +59,7 @@ public sealed partial class WGAiCampSystem : EntitySystem
             return false;
 
         var here = _transform.GetMapCoordinates(actor);
-        if (!_mapManager.TryFindGridAt(here, out var gridUid, out var grid))
+        if (!_maps.TryFindGridAt(here, out var gridUid, out var grid))
             return false;
 
         var centre = _maps.WorldToLocal(gridUid, grid, here.Position);
@@ -256,7 +255,7 @@ public sealed partial class WGAiCampSystem : EntitySystem
                 var bounds = new Box2(spot - new Vector2(reach + 1f), spot + new Vector2(reach + 1f));
 
                 var others = new List<Entity<MapGridComponent>>();
-                _mapManager.FindGridsIntersecting(mapId, bounds, ref others);
+                _maps.FindGridsIntersecting(mapId, bounds, ref others);
                 if (others.Any(other => other.Owner != ground.Owner))
                     continue;
 

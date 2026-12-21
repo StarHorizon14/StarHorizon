@@ -1,3 +1,5 @@
+ent-BaseCondimentJug = { ent-DrinkBottlePlasticBaseFull }
+    .desc = { ent-DrinkBottlePlasticBaseFull.desc }
 ent-DrinkAstrotameJug = astrotame jug
     .desc = The sweetness of a thousand sugars but none of the calories. Put it in your coffee.
 ent-DrinkBbqSauceJug = bbq sauce jug
