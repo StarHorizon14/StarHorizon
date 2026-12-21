@@ -1,6 +1,5 @@
 using Robust.Shared.GameStates;
 using Robust.Shared.Prototypes;
-using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom.Prototype;
 
 namespace Content.Shared._Horizon.NightVision;
 
@@ -8,7 +7,7 @@ namespace Content.Shared._Horizon.NightVision;
 [NetworkedComponent]
 public sealed partial class PNVComponent : Component
 {
-    [DataField(customTypeSerializer: typeof(PrototypeIdSerializer<EntityPrototype>))] public string ActionProto = "NVToggleAction";
+    [DataField] public EntProtoId ActionProto = "NVToggleAction";
     [DataField] public EntityUid? ActionContainer;
 
     /// <summary>

@@ -1,7 +1,6 @@
 ﻿using Robust.Shared.GameStates;
 using Robust.Shared.Prototypes;
 using Content.Shared.Speech;
-using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom.Prototype;
 
 namespace Content.Shared._Horizon.CursedKatana;
 
@@ -19,8 +18,8 @@ public sealed partial class DemonMaskComponent : Component
     public ProtoId<SpeechSoundsPrototype>? OriginalSpeechSounds;
 
     [ViewVariables(VVAccess.ReadWrite)]
-    [DataField("recallCursedKatanaAction", customTypeSerializer: typeof(PrototypeIdSerializer<EntityPrototype>))]
-    public string RecallCursedKatanaAction = "ActionRecallCursedKatana";
+    [DataField("recallCursedKatanaAction")]
+    public EntProtoId RecallCursedKatanaAction = "ActionRecallCursedKatana";
 
     [DataField, AutoNetworkedField]
     public EntityUid? RecallCursedKatanaActionEntity;

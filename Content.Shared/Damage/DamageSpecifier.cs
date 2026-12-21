@@ -4,7 +4,6 @@ using Content.Shared.Damage.Prototypes;
 using Content.Shared.FixedPoint;
 using JetBrains.Annotations;
 using Robust.Shared.Prototypes;
-using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom.Prototype.Dictionary;
 using Robust.Shared.Utility;
 using Robust.Shared.Serialization;
 
@@ -27,14 +26,14 @@ namespace Content.Shared.Damage
 
         // These exist solely so the wiki works. Please do not touch them or use them.
         [JsonPropertyName("types")]
-        [DataField("types", customTypeSerializer: typeof(PrototypeIdDictionarySerializer<FixedPoint2, DamageTypePrototype>))]
+        [DataField("types")]
         [UsedImplicitly]
-        private Dictionary<string, FixedPoint2>? _damageTypeDictionary;
+        private Dictionary<ProtoId<DamageTypePrototype>, FixedPoint2>? _damageTypeDictionary;
 
         [JsonPropertyName("groups")]
-        [DataField("groups", customTypeSerializer: typeof(PrototypeIdDictionarySerializer<FixedPoint2, DamageGroupPrototype>))]
+        [DataField("groups")]
         [UsedImplicitly]
-        private Dictionary<string, FixedPoint2>? _damageGroupDictionary;
+        private Dictionary<ProtoId<DamageGroupPrototype>, FixedPoint2>? _damageGroupDictionary;
 
         /// <summary>
         ///     Main DamageSpecifier dictionary. Most DamageSpecifier functions exist to somehow modifying this.
@@ -386,16 +385,16 @@ namespace Content.Shared.Damage
                 result.Coefficients.Add(type, MathF.Pow(coef, inversePen));
             }
 
-            foreach (var (type, flat) in modifierSet.FlatReduction)
+            foreach (var (type, flat) in modifierSet.FlatReductions)
             {
                 // Negative flat reductions are not modified by this
                 if (flat <= 0)
                 {
-                    result.FlatReduction.Add(type, flat);
+                    result.FlatReductions.Add(type, flat);
                     continue;
                 }
 
-                result.FlatReduction.Add(type, flat * inversePen);
+                result.FlatReductions.Add(type, flat * inversePen);
             }
 
             return result;

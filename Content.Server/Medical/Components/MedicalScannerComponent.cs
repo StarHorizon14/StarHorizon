@@ -1,3 +1,4 @@
+using Robust.Shared.Prototypes;
 using Content.Shared.Construction.Prototypes;
 using Content.Shared.DragDrop;
 using Content.Shared.MedicalScanner;
@@ -15,8 +16,8 @@ namespace Content.Server.Medical.Components
         [ViewVariables(VVAccess.ReadWrite)]
         public float CloningFailChanceMultiplier = 1f;
 
-        [DataField("machinePartCloningFailChance", customTypeSerializer: typeof(PrototypeIdSerializer<MachinePartPrototype>))]
-        public string MachinePartCloningFailChance = "Capacitor";
+        [DataField("machinePartCloningFailChance")]
+        public ProtoId<MachinePartPrototype> MachinePartCloningFailChance = "Capacitor";
 
         [DataField("partRatingCloningFailChanceMultiplier")]
         public float PartRatingFailMultiplier = 0.75f;

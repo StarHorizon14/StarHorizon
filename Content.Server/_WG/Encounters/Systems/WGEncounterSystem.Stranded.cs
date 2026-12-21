@@ -100,7 +100,7 @@ public sealed partial class WGEncounterSystem
         while (stacks.MoveNext(out var uid, out var made, out var xform))
         {
             if (xform.GridUid == grid && !xform.Anchored && HasComp<Content.Shared.Stacks.StackComponent>(uid)
-                && System.Linq.Enumerable.Any(made.MaterialComposition.Keys, fuels.Contains))
+                && System.Linq.Enumerable.Any(made.MaterialComposition.Keys, k => fuels.Contains(k.Id)))
                 spares.Add(uid);
         }
 

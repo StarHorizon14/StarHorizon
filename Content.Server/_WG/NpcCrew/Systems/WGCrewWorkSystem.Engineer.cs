@@ -245,7 +245,7 @@ public sealed partial class WGCrewWorkSystem
             var stacks = EntityQueryEnumerator<StackComponent, PhysicalCompositionComponent, TransformComponent>();
             while (stacks.MoveNext(out var uid, out _, out var composition, out var xform))
             {
-                if (xform.GridUid == grid && composition.MaterialComposition.Keys.Any(burns.ContainsKey) && Loose(uid, engineer))
+                if (xform.GridUid == grid && composition.MaterialComposition.Keys.Any(k => burns.ContainsKey(k.Id)) && Loose(uid, engineer))
                     return uid;
             }
 

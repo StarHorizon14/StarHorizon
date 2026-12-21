@@ -1,7 +1,6 @@
 ﻿using Content.Shared.Damage;
 using Robust.Shared.Prototypes;
 using Robust.Shared.GameStates;
-using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom.Prototype;
 
 namespace Content.Shared._Horizon.CursedKatana;
 
@@ -36,15 +35,15 @@ public sealed partial class CursedKatanaComponent : Component
     public DamageSpecifier OriginalDamage = new();
 
     [ViewVariables(VVAccess.ReadWrite)]
-    [DataField("activateCursedKatanaAction", customTypeSerializer: typeof(PrototypeIdSerializer<EntityPrototype>))]
-    public string ActivateCursedKatanaAction = "ActionActivateCursedKatana";
+    [DataField("activateCursedKatanaAction")]
+    public EntProtoId ActivateCursedKatanaAction = "ActionActivateCursedKatana";
 
     [DataField, AutoNetworkedField]
     public EntityUid? ActivateCursedKatanaActionEntity;
 
     [ViewVariables(VVAccess.ReadWrite)]
-    [DataField("deactivateCursedKatanaAction", customTypeSerializer: typeof(PrototypeIdSerializer<EntityPrototype>))]
-    public string DeactivateCursedKatanaAction = "ActionDeactivateCursedKatana";
+    [DataField("deactivateCursedKatanaAction")]
+    public EntProtoId DeactivateCursedKatanaAction = "ActionDeactivateCursedKatana";
 
     [DataField, AutoNetworkedField]
     public EntityUid? DeactivateCursedKatanaActionEntity;

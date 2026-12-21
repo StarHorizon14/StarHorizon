@@ -65,6 +65,9 @@ public sealed class DecayGridCommand : IConsoleCommand
         public int Next(int maxValue) => _random.Next(maxValue);
         public int Next(int minValue, int maxValue) => _random.Next(minValue, maxValue);
         public double NextDouble() => _random.NextDouble();
+        public long NextLong() => _random.NextInt64();
+        public long NextLong(long maxValue) => _random.NextInt64(maxValue);
+        public long NextLong(long minValue, long maxValue) => _random.NextInt64(minValue, maxValue);
         public void NextBytes(byte[] buffer) => _random.NextBytes(buffer);
         public TimeSpan Next(TimeSpan maxTime) => Next(TimeSpan.Zero, maxTime);
         public TimeSpan Next(TimeSpan minTime, TimeSpan maxTime) => minTime + (maxTime - minTime) * _random.NextDouble();

@@ -46,8 +46,7 @@ public abstract partial class SharedHumanoidAppearanceSystem : EntitySystem
     [Dependency] private readonly SharedIdentitySystem _identity = default!;
     [Dependency] private readonly SharedLanguageSystem _language = default!;    // Horizon
 
-    [ValidatePrototypeId<BarkPrototype>] // Horizon: was SpeciesPrototype by mistake
-    public const string DefaultBark = "Human1"; // _Horizon
+    public static readonly ProtoId<BarkPrototype> DefaultBark = "Human1"; // _Horizon
     public static readonly ProtoId<SpeciesPrototype> DefaultSpecies = "Human";
 
     public override void Initialize()

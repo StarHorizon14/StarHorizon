@@ -1,4 +1,5 @@
-﻿using System.Numerics;
+﻿using Content.Shared.Tools;
+using System.Numerics;
 using Content.Shared._Crescent.ShipShields;
 using Content.Shared._Mono.Weapons.Ranged.Components;
 using Content.Shared._WG.Tether;
@@ -48,7 +49,7 @@ public sealed partial class ShipHarpoonTurretSystem : SharedShipHarpoonTurretSys
     private const string ReelInAction = "WGActionHarpoonReelIn";
     private const string PayOutAction = "WGActionHarpoonPayOut";
     private const string ReleaseAction = "WGActionHarpoonRelease";
-    private const string PryingQuality = "Prying";
+    private static readonly ProtoId<ToolQualityPrototype> PryingQuality = "Prying";
 
     /// <summary>Loose bodies lighter than this are not worth sinking a harpoon into.</summary>
     private const float MinAnchorMass = 50f;

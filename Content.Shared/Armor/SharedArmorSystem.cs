@@ -131,9 +131,9 @@ public abstract partial class SharedArmorSystem : EntitySystem
         {
             ent.Comp.Modifiers.Coefficients[addType] = addMod;
         }
-        foreach (var (addType, addMod) in newModifiers.FlatReduction)
+        foreach (var (addType, addMod) in newModifiers.FlatReductions)
         {
-            ent.Comp.Modifiers.FlatReduction[addType] = addMod;
+            ent.Comp.Modifiers.FlatReductions[addType] = addMod;
         }
 
         Dirty(ent.Owner, ent.Comp);

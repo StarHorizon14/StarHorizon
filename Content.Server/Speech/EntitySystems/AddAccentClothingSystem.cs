@@ -31,7 +31,7 @@ public sealed partial class AddAccentClothingSystem : EntitySystem
 
         // snowflake case for replacement accent
         if (accentComponent is ReplacementAccentComponent rep)
-            rep.Accent = component.ReplacementPrototype!;
+            rep.Accent = component.ReplacementPrototype!.Value;
 
         component.IsActive = true;
         component.Wearer = args.Wearer; // Frontier
@@ -91,7 +91,7 @@ public sealed partial class AddAccentClothingSystem : EntitySystem
 
             // snowflake case for replacement accent
             if (accentComponent is ReplacementAccentComponent rep)
-                rep.Accent = component.ReplacementPrototype!;
+                rep.Accent = component.ReplacementPrototype!.Value;
 
             component.IsActive = true;
         }

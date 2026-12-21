@@ -35,8 +35,8 @@ public sealed partial class FatExtractorComponent : Component
     /// <summary>
     /// Which machine part affects the nutrition rate
     /// </summary>
-    [DataField("machinePartNutritionRate", customTypeSerializer: typeof(PrototypeIdSerializer<MachinePartPrototype>))]
-    public string MachinePartNutritionRate = "Manipulator";
+    [DataField("machinePartNutritionRate")]
+    public ProtoId<MachinePartPrototype> MachinePartNutritionRate = "Manipulator";
 
     /// <summary>
     /// The increase in rate per each rating above 1.
