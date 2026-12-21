@@ -1,3 +1,4 @@
+using Robust.Shared.Prototypes;
 using System.Diagnostics.CodeAnalysis;
 using Content.Shared.Containers.ItemSlots;
 using Content.Shared.Examine;
@@ -19,8 +20,7 @@ public sealed partial class LabelSystem : EntitySystem
 
     public const string ContainerName = "paper_label";
 
-    [ValidatePrototypeId<TagPrototype>] // Frontier: label prevention
-    private const string PreventTag = "PreventLabel"; // Frontier: label prevention
+    private static readonly ProtoId<TagPrototype> PreventTag = "PreventLabel"; // Frontier: label prevention
 
     public override void Initialize()
     {

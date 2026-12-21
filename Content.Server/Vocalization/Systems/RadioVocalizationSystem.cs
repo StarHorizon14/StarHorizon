@@ -1,3 +1,4 @@
+using System.Linq;
 using Content.Server.Chat.Systems;
 using Content.Server.Radio.Components;
 using Content.Server.Vocalization.Components;
@@ -53,7 +54,7 @@ public sealed partial class RadioVocalizationSystem : EntitySystem
             if (!TryComp<ActiveRadioComponent>(item, out var radio))
                 continue;
 
-            potentialChannels.UnionWith(radio.Channels);
+            potentialChannels.UnionWith(radio.Channels.Select(c => c.Id));
         }
 
         if (potentialChannels.Count == 0)

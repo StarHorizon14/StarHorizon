@@ -122,17 +122,17 @@ public sealed class WGBorgRadioKeysServerSystem : EntitySystem
         return TryComp<AiRemoteControllerComponent>(uid, out var remote) && remote.AiHolder != null ? remote : null;
     }
 
-    // StarHorizon: radio channels are plain strings in this fork's radio components.
-    private static HashSet<string> Merge(HashSet<string> builtIn, HashSet<string> keys)
+
+    private static HashSet<ProtoId<RadioChannelPrototype>> Merge(HashSet<ProtoId<RadioChannelPrototype>> builtIn, HashSet<ProtoId<RadioChannelPrototype>> keys)
     {
-        var channels = new HashSet<string>(builtIn);
+        var channels = new HashSet<ProtoId<RadioChannelPrototype>>(builtIn);
         foreach (var key in keys)
             channels.Add(key);
 
         return channels;
     }
 
-    private static HashSet<string> ToSet(string[] channels)
+    private static HashSet<ProtoId<RadioChannelPrototype>> ToSet(ProtoId<RadioChannelPrototype>[] channels)
     {
         return channels.ToHashSet();
     }

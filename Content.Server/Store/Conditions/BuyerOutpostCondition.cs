@@ -2,7 +2,6 @@ using System.ComponentModel.DataAnnotations;
 using Content.Shared._Horizon.FlavorText;
 using Content.Shared._Horizon.OutpostCapture.Components;
 using Content.Shared.Store;
-using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom.Prototype.Set;
 
 namespace Content.Server.Store.Conditions;
 

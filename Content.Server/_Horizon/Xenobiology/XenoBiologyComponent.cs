@@ -1,7 +1,7 @@
+using Content.Shared.Polymorph;
 // Maded by Gorox. Discord - smeshinka112
 using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom;
-using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom.Prototype;
 
 namespace Content.Server._Horizon.Xenobiology;
 
@@ -31,12 +31,12 @@ public sealed partial class XenoBiologyComponent : Component
     public float SplitChance = 0.2f;
 
     /// Прототип при удачной мутации
-    [DataField("mutagen", customTypeSerializer: typeof(PrototypeIdSerializer<EntityPrototype>))]
-    public string MutationEntity = "MobSlimesPet";
+    [DataField("mutagen")]
+    public EntProtoId MutationEntity = "MobSlimesPet";
 
     /// Кем становится существо при делении, если имеет разум. Используйте прототип полиморфа
-    [DataField("onMind", customTypeSerializer: typeof(PrototypeIdSerializer<EntityPrototype>))]
-    public string PolymorphEntity = "RandomSlimePerson";
+    [DataField("onMind")]
+    public ProtoId<PolymorphPrototype> PolymorphEntity = "RandomSlimePerson";
 
     public string? CurrentSpecies;
 }

@@ -1,9 +1,9 @@
+using Robust.Shared.Prototypes;
 using Content.Server._NF.Radio.Systems;
 using Content.Server.Chat.Systems;
 using Content.Shared.Chat;
 using Content.Shared.Radio;
 using Content.Shared._NF.Radio;
-using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom.Prototype;
 
 namespace Content.Server._NF.Radio.Components;
 
@@ -16,8 +16,8 @@ namespace Content.Server._NF.Radio.Components;
 public sealed partial class HandheldRadioComponent : Component
 {
     [ViewVariables(VVAccess.ReadWrite)]
-    [DataField("channel", customTypeSerializer: typeof(PrototypeIdSerializer<RadioChannelPrototype>))]
-    public string Channel = SharedChatSystem.CommonChannel;
+    [DataField("channel")]
+    public ProtoId<RadioChannelPrototype> Channel = SharedChatSystem.CommonChannel;
 
     /// <summary>
     // The radio frequency on which the message will be transmitted

@@ -340,7 +340,7 @@ public sealed class WGCrewChefSystem : EntitySystem
 
             foreach (var uid in kitchen)
             {
-                if (stocked.Contains(uid) || MetaData(uid).EntityPrototype?.ID != recipe.Result || Claimed(uid, null)
+                if (stocked.Contains(uid) || MetaData(uid).EntityPrototype?.ID != recipe.Result.Id || Claimed(uid, null)
                     || _containers.IsEntityInContainer(uid))
                     continue;
 
@@ -392,7 +392,7 @@ public sealed class WGCrewChefSystem : EntitySystem
             {
                 if (needed <= 0)
                     break;
-                if (found.Contains(uid) || stocked.Contains(uid) || IngredientId(uid) != solid || !Loose(uid, null))
+                if (found.Contains(uid) || stocked.Contains(uid) || IngredientId(uid) != solid.Id || !Loose(uid, null))
                     continue;
 
                 found.Add(uid);
@@ -656,7 +656,7 @@ public sealed class WGCrewChefSystem : EntitySystem
     {
         foreach (var uid in _lookup.GetEntitiesInRange(_transform.GetMapCoordinates(job.Appliance), SpotRadius, LookupFlags.Uncontained))
         {
-            if (MetaData(uid).EntityPrototype?.ID == job.Recipe.Result && !Claimed(uid, job))
+            if (MetaData(uid).EntityPrototype?.ID == job.Recipe.Result.Id && !Claimed(uid, job))
                 return uid;
         }
 

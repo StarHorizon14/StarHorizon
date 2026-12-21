@@ -366,3 +366,15 @@ wg-encounter-trader-hail-stopping = Understood. Holding position for {$minutes} 
 wg-encounter-trader-hail-cannot = Sorry, we can't stop here.
 wg-encounter-trader-hail-farewell = Safe travels.
 wg-encounter-admin-target-anchor = reality anchor
+
+## StarHorizon: camps tab (the AI camp button from the admin tab)
+wg-encounter-admin-tab-camps = Camps
+wg-encounter-admin-camps = NPC camps
+wg-encounter-admin-camps-hint = The camp is set up where you stand (it needs a floor). Needs the Spawn flag.
+wg-encounter-admin-camp = Camp:
+wg-encounter-admin-camp-spawn = Set up here
+wg-encounter-admin-camp-sent = Command sent, the answer is in the console.
+wg-encounter-admin-camp-ship = Set a shuttle down beside it (planets only)
+wg-encounter-admin-camp-tents = Tents and props
+wg-encounter-admin-camp-guards = Own number of NPCs by the fire:
+wg-encounter-admin-camp-guards-hint = Unticked, the camp prototype's range is used. Guards on the shuttle are counted apart.

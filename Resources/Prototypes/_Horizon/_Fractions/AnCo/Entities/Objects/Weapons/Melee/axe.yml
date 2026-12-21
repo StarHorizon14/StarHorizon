@@ -49,17 +49,17 @@
   - type: MultipleTool
     statusShowBehavior: true
     entries:
-    - behavior: Prying
+    - behavior: [ Prying ]
       useSound:
         path: /Audio/Items/jaws_pry.ogg
       changeSound:
         path: /Audio/Items/change_drill.ogg
-    - behavior: Welding
+    - behavior: [ Welding ]
       useSound:
         collection: Welder
       changeSound:
         path: /Audio/Items/change_drill.ogg
-    - behavior: Cutting
+    - behavior: [ Cutting ]
       useSound:
         path: /Audio/Items/jaws_cut.ogg
       changeSound:

@@ -1,9 +1,9 @@
+using Robust.Shared.Prototypes;
 using System.Numerics;
 using Content.Shared.Containers.ItemSlots;
 using Content.Shared.Stacks;
 using Robust.Shared.Audio;
 using Robust.Shared.GameStates;
-using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom.Prototype;
 
 namespace Content.Shared._NF.Bank.Components;
 
@@ -11,8 +11,8 @@ namespace Content.Shared._NF.Bank.Components;
 
 public sealed partial class BankATMComponent : Component
 {
-    [ViewVariables(VVAccess.ReadWrite), DataField("cashType", customTypeSerializer: typeof(PrototypeIdSerializer<StackPrototype>))]
-    public string CashType = "Credit";
+    [ViewVariables(VVAccess.ReadWrite), DataField("cashType")]
+    public ProtoId<StackPrototype> CashType = "Credit";
 
     public static string CashSlotId = "bank-ATM-cashSlot";
 

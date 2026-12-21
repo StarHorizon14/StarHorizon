@@ -15,6 +15,9 @@ public sealed partial class WGAiCampPrototype : IPrototype
     [IdDataField]
     public string ID { get; private set; } = default!;
 
+    /// <summary>StarHorizon: the most guards an admin may ask of one camp (wg_aicamp guards=N).</summary>
+    public const int MaxAdminGuards = 20;
+
     /// <summary>Bodies, names and loadouts of the guards.</summary>
     [DataField(required: true)]
     public ProtoId<WGCrewProfilePrototype> Profile;

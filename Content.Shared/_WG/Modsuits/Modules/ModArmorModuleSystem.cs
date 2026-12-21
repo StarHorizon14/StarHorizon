@@ -56,7 +56,7 @@ public sealed partial class ModArmorModuleSystem : EntitySystem
         var modifiers = new DamageModifierSet
         {
             Coefficients = new(baseline.Modifiers.Coefficients),
-            FlatReduction = new(baseline.Modifiers.FlatReduction),
+            FlatReductions = new(baseline.Modifiers.FlatReductions),
             IgnoreArmorPierceFlags = baseline.Modifiers.IgnoreArmorPierceFlags,
         };
 
@@ -73,9 +73,9 @@ public sealed partial class ModArmorModuleSystem : EntitySystem
                 modifiers.Coefficients[type] = modifiers.Coefficients.TryGetValue(type, out var existing) ? existing * coefficient : coefficient;
             }
 
-            foreach (var (type, reduction) in moduleArmor.Modifiers.FlatReduction)
+            foreach (var (type, reduction) in moduleArmor.Modifiers.FlatReductions)
             {
-                modifiers.FlatReduction[type] = modifiers.FlatReduction.TryGetValue(type, out var existing) ? existing + reduction : reduction;
+                modifiers.FlatReductions[type] = modifiers.FlatReductions.TryGetValue(type, out var existing) ? existing + reduction : reduction;
             }
         }
 

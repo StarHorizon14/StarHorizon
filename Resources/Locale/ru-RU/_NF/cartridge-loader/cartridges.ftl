@@ -16,6 +16,7 @@ ledger-tab-Nfsd = ДШНФ
 ledger-tab-Medical = Мед. дисп.
 ledger-tab-Edison = Эдисон
 ledger-tab-Trauma = Trauma Team
+ledger-tab-GSecBank = Gorlex Sec.
 # Fallback, if this displays, something's wrong.
 ledger-tab-Unknown = Неизвестно
 ledger-entry-type-TickingIncome = Субсидии NT

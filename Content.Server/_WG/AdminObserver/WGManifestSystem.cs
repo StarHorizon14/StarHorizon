@@ -193,7 +193,7 @@ public sealed partial class WGManifestSystem : EntitySystem
         {
             var transmitter = AddComp<IntrinsicRadioTransmitterComponent>(uid);
             transmitter.Channels = _prototypes.EnumeratePrototypes<RadioChannelPrototype>()
-                .Select(c => c.ID)
+                .Select(c => new ProtoId<RadioChannelPrototype>(c.ID))
                 .ToHashSet();
             comp.AddedTransmitter = true;
         }

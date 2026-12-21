@@ -13,11 +13,11 @@ public sealed partial class WGBorgRadioKeysComponent : Component
     /// The channels the cyborg transmits on without keys: its prototype's, then its type's once one is picked.
     /// </summary>
     [ViewVariables]
-    public HashSet<string> BaseTransmit = new(); // StarHorizon: string channels, as this fork's radio components keep them
+    public HashSet<ProtoId<RadioChannelPrototype>> BaseTransmit = new();
 
     /// <summary>
     /// The channels the cyborg hears without keys.
     /// </summary>
     [ViewVariables]
-    public HashSet<string> BaseReceive = new(); // StarHorizon: string channels, as this fork's radio components keep them
+    public HashSet<ProtoId<RadioChannelPrototype>> BaseReceive = new();
 }

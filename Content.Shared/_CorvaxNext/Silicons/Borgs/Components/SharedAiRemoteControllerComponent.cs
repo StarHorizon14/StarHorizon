@@ -4,6 +4,7 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Shared.Radio;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization;
 
@@ -15,8 +16,8 @@ public sealed partial class AiRemoteControllerComponent : Component
     [DataField] public EntityUid? AiHolder;
     [DataField] public EntityUid? LinkedMind;
 
-    [DataField] public string[]? PreviouslyTransmitterChannels;
-    [DataField] public string[]? PreviouslyActiveRadioChannels;
+    [DataField] public ProtoId<RadioChannelPrototype>[]? PreviouslyTransmitterChannels;
+    [DataField] public ProtoId<RadioChannelPrototype>[]? PreviouslyActiveRadioChannels;
 
     [DataField] public EntProtoId BackToAiAction = "ActionBackToAi";
     [DataField] public EntityUid? BackToAiActionEntity;

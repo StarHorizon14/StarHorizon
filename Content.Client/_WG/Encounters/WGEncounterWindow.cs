@@ -3,6 +3,9 @@ using System.Linq;
 using System.Numerics;
 using System.Text;
 using Content.Client._WG.NpcCrew;
+using Content.Shared._WG.AiCamp; // StarHorizon
+using Robust.Client.Console; // StarHorizon
+using Robust.Shared.Prototypes; // StarHorizon
 using Content.Shared._WG.Encounters;
 using JetBrains.Annotations;
 using Robust.Client.UserInterface;
@@ -19,6 +22,8 @@ namespace Content.Client._WG.Encounters;
 public sealed partial class WGEncounterWindow : DefaultWindow
 {
     [Dependency] private IEntityManager _entities = default!;
+    [Dependency] private IPrototypeManager _protoManager = default!; // StarHorizon
+    [Dependency] private IClientConsoleHost _console = default!; // StarHorizon
 
     private readonly WGEncounterClientSystem _system;
     private readonly Label _status = new() { ClipText = true };
@@ -64,6 +69,14 @@ public sealed partial class WGEncounterWindow : DefaultWindow
     private readonly List<string> _presetIds = new();
     private bool _schedulerLoaded;
 
+    // StarHorizon: camps tab (the AI camp button that was on the admin tab)
+    private readonly OptionButton _camp = new() { HorizontalExpand = true };
+    private readonly List<string> _campIds = new();
+    private readonly CheckBox _campShip = new() { Pressed = true };
+    private readonly CheckBox _campTents = new() { Pressed = true };
+    private readonly CheckBox _campGuardsSet = new();
+    private readonly SpinBox _campGuards = new() { MinWidth = 100 };
+
     private WGEncounterAdminState? _last;
 
     public WGEncounterWindow()
@@ -78,9 +91,11 @@ public sealed partial class WGEncounterWindow : DefaultWindow
         tabs.AddChild(EncountersTab());
         tabs.AddChild(StartTab());
         tabs.AddChild(SchedulerTab());
+        tabs.AddChild(CampsTab()); // StarHorizon
         TabContainer.SetTabTitle(tabs.GetChild(0), Text("tab-encounters"));
         TabContainer.SetTabTitle(tabs.GetChild(1), Text("tab-start"));
         TabContainer.SetTabTitle(tabs.GetChild(2), Text("tab-scheduler"));
+        TabContainer.SetTabTitle(tabs.GetChild(3), Text("tab-camps")); // StarHorizon
 
         var body = Column(6);
         body.AddChild(tabs);
@@ -186,6 +201,50 @@ public sealed partial class WGEncounterWindow : DefaultWindow
             Button("start-round", () => Send(WGEncounterAdminAction.StartRound))));
         box.AddChild(Row(new Label { Text = Text("preset") }, _preset, _budget));
         return box;
+    }
+
+    // StarHorizon: NPC camps, spawned where the admin stands through wg_aicamp
+    private Control CampsTab()
+    {
+        var box = Column(8);
+        box.Margin = new Thickness(4);
+        foreach (var camp in _protoManager.EnumeratePrototypes<WGAiCampPrototype>().OrderBy(p => p.ID))
+        {
+            var name = Loc.TryGetString($"wg-ai-camp-name-{camp.ID}", out var named) ? named : camp.ID;
+            _camp.AddItem(name, _campIds.Count);
+            _campIds.Add(camp.ID);
+        }
+
+        _camp.OnItemSelected += args => _camp.SelectId(args.Id);
+        box.AddChild(Heading("camps"));
+        box.AddChild(new Label { Text = Text("camps-hint") });
+        _campShip.Text = Text("camp-ship");
+        _campTents.Text = Text("camp-tents");
+        _campGuardsSet.Text = Text("camp-guards");
+        _campGuards.InitDefaultButtons();
+        _campGuards.Value = 4;
+        _campGuards.IsValid = n => n is >= 0 and <= WGAiCampPrototype.MaxAdminGuards;
+        _campGuards.Visible = false;
+        _campGuardsSet.OnToggled += args => _campGuards.Visible = args.Pressed;
+        box.AddChild(Row(new Label { Text = Text("camp") }, _camp));
+        box.AddChild(Row(_campShip, _campTents));
+        box.AddChild(Row(_campGuardsSet, _campGuards));
+        box.AddChild(new Label { Text = Text("camp-guards-hint"), FontColorOverride = Color.Gray });
+        box.AddChild(Row(Button("camp-spawn", SpawnCamp)));
+        return box;
+    }
+
+    private void SpawnCamp()
+    {
+        if (_campIds.Count == 0)
+            return;
+
+        var command = $"wg_aicamp {_campIds[_camp.SelectedId]} ship={(_campShip.Pressed ? 1 : 0)} tents={(_campTents.Pressed ? 1 : 0)}";
+        if (_campGuardsSet.Pressed)
+            command += $" guards={_campGuards.Value}";
+
+        _console.ExecuteCommand(command);
+        _status.Text = Text("camp-sent");
     }
 
     private static string Text(string key, params (string, object)[] args)

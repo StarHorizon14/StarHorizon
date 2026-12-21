@@ -1,15 +1,14 @@
 using Robust.Shared.Prototypes;
 using Robust.Shared.GameStates;
 using Robust.Shared.Serialization;
-using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom.Prototype;
 
 namespace Content.Shared._Horizon.ERTJuggernaut;
 
 [RegisterComponent, NetworkedComponent, AutoGenerateComponentState]
 public sealed partial class JuggernautComponent : Component
 {
-    [DataField("juggernautAction", customTypeSerializer: typeof(PrototypeIdSerializer<EntityPrototype>))]
-    public string JuggernautAction = "JuggernautSettings";
+    [DataField("juggernautAction")]
+    public EntProtoId JuggernautAction = "JuggernautSettings";
 
     [DataField("juggernautEntity")]
     [AutoNetworkedField]

@@ -1,3 +1,4 @@
+using Robust.Shared.Prototypes;
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using Content.Server._NF.Contraband.Components;
@@ -25,8 +26,7 @@ public sealed partial class NFCargoSystem
 {
     [Dependency] private NameIdentifierSystem _nameIdentifier = default!;
 
-    [ValidatePrototypeId<NameIdentifierGroupPrototype>]
-    private const string PirateBountyNameIdentifierGroup = "Bounty"; // Use the bounty name ID group (0-999) for now.
+    private static readonly ProtoId<NameIdentifierGroupPrototype> PirateBountyNameIdentifierGroup = "Bounty"; // Use the bounty name ID group (0-999) for now.
 
     private EntityQuery<ContainerManagerComponent> _containerQuery;
     private EntityQuery<PirateBountyLabelComponent> _pirateBountyLabelQuery;

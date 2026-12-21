@@ -53,7 +53,7 @@ public sealed partial class HandheldRadioSystem : EntitySystem
         EnsureComp<ActiveListenerComponent>(uid).Range = component.ListenRange;
 
         var radioComp = EnsureComp<ActiveRadioComponent>(uid);
-        radioComp.Channels = new HashSet<String> { component.Channel };
+        radioComp.Channels = new HashSet<ProtoId<RadioChannelPrototype>> { component.Channel };
     }
 
     /// <summary>
