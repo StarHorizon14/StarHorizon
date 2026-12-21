@@ -37,6 +37,14 @@ public sealed partial class HTNComponent : NPCComponent
     [ViewVariables(VVAccess.ReadWrite)]
     public float PlanAccumulator = 0f;
 
+    // WOLFGATE(NpcCrew) START: Monolith field the Wolfgate crew prototypes set
+    /// <summary>
+    /// If not null, sleep this NPC when no player is within this range, instead of the distance pause cvar's range.
+    /// </summary>
+    [DataField]
+    public float? SleepPlayerCheckRangeOverride;
+    // WOLFGATE END
+
     [DataField]
     public bool ConstantlyReplan = true;
 

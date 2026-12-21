@@ -22,6 +22,9 @@ python -m pip install --upgrade pip
 
 echo.
 echo [2/2] Installing dependencies...
+rem The old "fluent" package shares its folder with fluent.syntax and must be removed first
+python -m pip uninstall -y fluent
+python -m pip install --force-reinstall --no-deps fluent.syntax==0.19.0
 python -m pip install -r "Tools/ss14_ru/requirements.txt"
 
 if errorlevel 1 (

@@ -138,6 +138,14 @@ public abstract partial class SharedArmorSystem : EntitySystem
         Dirty(ent.Owner, ent.Comp);
     }
 
+    // WOLFGATE(Modsuits) START: MOD armor plating recomputes the whole set, so it replaces it instead of merging.
+    public void SetModifiers(Entity<ArmorComponent> ent, DamageModifierSet modifiers)
+    {
+        ent.Comp.Modifiers = modifiers;
+        Dirty(ent.Owner, ent.Comp);
+    }
+    // WOLFGATE END
+
      [SuppressMessage("Performance", "CA1822:Пометьте члены как статические")] // Horizon Upstream
      public void ChangeExamineState(Entity<ArmorComponent> ent, bool state)
      {

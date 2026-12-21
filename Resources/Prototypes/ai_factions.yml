@@ -3,6 +3,7 @@
   friendly:
   - Crawford # Horizon
   hostile:
+    - WGCrew # WOLFGATE(NpcCrew): carps and dragons go for NPC crews
     - NanoTrasen
     - Syndicate
     - Xeno

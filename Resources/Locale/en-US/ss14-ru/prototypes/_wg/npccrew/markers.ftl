@@ -1,0 +1,12 @@
+ent-WGCrewSpawnPointBase = { ent-MarkerBase }
+    .desc = { ent-MarkerBase.desc }
+ent-WGCrewSpawnPointDeckhand = crew spawn point (deckhand)
+    .desc = An NPC deckhand spawns here at round start and treats this spot as their post.
+ent-WGCrewSpawnPointMarine = crew spawn point (marine)
+    .desc = An NPC marine spawns here at round start and treats this spot as their post.
+ent-WGCrewSpawnPointPilot = crew spawn point (pilot)
+    .desc = An NPC first officer spawns here at round start and treats this spot as their post.
+ent-WGCrewSpawnPointRadioOperator = crew spawn point (radio operator)
+    .desc = An NPC radio officer spawns here at round start and treats this spot as their post.
+ent-WGCrewSpawnPointCaptain = crew spawn point (captain)
+    .desc = An NPC captain spawns here at round start and treats this spot as their post.

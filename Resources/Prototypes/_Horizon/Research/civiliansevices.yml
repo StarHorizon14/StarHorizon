@@ -10,7 +10,7 @@
   - HydroponicsToolScytheAdv
   technologyPrerequisites:
   - NFAdvancedHydroponicsStorge
-  position: 3, 46
+  position: 3, 45
   researchTargets:
   - TechnologyDiscHydroponicsDNAManip
 
@@ -26,7 +26,7 @@
   - BotanicDNACircuitboard
   technologyPrerequisites:
   - HydroponicsAdv
-  position: 4, 46
+  position: 4, 45
 
 - type: technology
   id: UniversalTranslator
@@ -39,7 +39,7 @@
   - UniversalTranslator
   technologyPrerequisites:
   - NFAdvancedEntertainment
-  position: 3, 40
+  position: 3, 38
   researchTargets:
   - TechnologyDiscUniversalTranslator
 
@@ -54,7 +54,7 @@
   - RareTranslator
   technologyPrerequisites:
   - UniversalTranslator
-  position: 3, 39
+  position: 3, 37
 
 - type: technology
   id: TranslatorImplants
@@ -79,4 +79,4 @@
   - HarpySpeakTranslatorImplanter
   technologyPrerequisites:
   - UniversalTranslator
-  position: 3, 41
+  position: 3, 39

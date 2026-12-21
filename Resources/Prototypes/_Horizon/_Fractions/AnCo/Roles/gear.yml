@@ -81,3 +81,13 @@
     eyes: ClothingEyesGlassesAnCoAgent
     wallet: ClothingWalletAnCo
     id: PDAContractorAnCo
+
+- type: startingGear
+  id: BaseAnCoGearProdavan
+  equipment:
+    pocket2: AnCoFlippo
+    eyes: ClothingEyesGlassesAnCoAgent
+    wallet: ClothingWalletAnCo
+    id: PDAProdavanAnCo
+  inhand: 
+    - AnCoCaseLongFill

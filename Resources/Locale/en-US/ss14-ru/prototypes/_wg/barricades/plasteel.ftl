@@ -1,0 +1,11 @@
+ent-RMCBarricadePlasteel = plasteel barricade
+    .desc = A sturdy and easily assembled barricade made of reinforced plasteel plates, the pinnacle of strongpoints. Use a welder to repair.
+ent-RMCBarricadeBurnPlasteel = { ent-RMCBarricadePlasteel }
+    .suffix = Biohazard
+    .desc = { ent-RMCBarricadePlasteel.desc }
+ent-RMCBarricadeBrutePlasteel = { ent-RMCBarricadePlasteel }
+    .suffix = Reinforced
+    .desc = { ent-RMCBarricadePlasteel.desc }
+ent-RMCBarricadeExplosivePlasteel = { ent-RMCBarricadePlasteel }
+    .suffix = Composite
+    .desc = { ent-RMCBarricadePlasteel.desc }

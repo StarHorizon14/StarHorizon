@@ -22,6 +22,7 @@ marking-UndergarmentTopBinder = Биндер
 marking-UndergarmentTopBra = Классический бюстгальтер
 marking-UndergarmentTopSportsbra = Спортивный бюстгальтер
 marking-UndergarmentBottomBoxers = Боксеры
+marking-UndergarmentBottomBoxersVox_boxers_vox = Боксеры
 marking-UndergarmentBottomBriefs = Трусы
 marking-UndergarmentBottomSatin = Атлас
 marking-UndergarmentTopTanktopVox = Майка

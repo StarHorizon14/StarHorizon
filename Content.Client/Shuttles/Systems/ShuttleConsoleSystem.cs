@@ -24,6 +24,10 @@ namespace Content.Client.Shuttles.Systems
             shuttle.AddFunction(ContentKeyFunctions.ShuttleRotateLeft);
             shuttle.AddFunction(ContentKeyFunctions.ShuttleRotateRight);
             shuttle.AddFunction(ContentKeyFunctions.ShuttleBrake);
+            // WOLFGATE(Cockpit) START: the fire-group hotkeys work while piloting
+            foreach (var key in Content.Shared._WG.Cockpit.WGCockpitKeys.WeaponGroups)
+                shuttle.AddFunction(key);
+            // WOLFGATE END
         }
 
         public override void Shutdown()

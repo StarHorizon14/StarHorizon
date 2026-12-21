@@ -47,3 +47,5 @@ ent-ClothingHeadHatBrickwizard = brick wizard hat
     .desc = A wizard's hat with red dust on it.
 ent-ClothingHeadHatFakeWizard = fake wizard hat
     .desc = It has WIZZARD written across it in sequins. Comes with a cool beard.
+ent-ClothingHeadHatArcadia = arcadia beret
+    .desc = A beret produced by Arcadia Industries.

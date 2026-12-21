@@ -1,0 +1,26 @@
+# Name and description come from Fluent (ent-WGActionManifest).
+- type: entity
+  parent: BaseAction
+  id: WGActionManifest
+  components:
+  - type: Action
+    icon: Interface/Actions/eyeclose.png
+    iconOn: Interface/Actions/eyeopen.png
+    keywords: [ "admin", "observer", "avatar", "visible" ]
+    priority: -3
+    checkCanInteract: false
+  - type: InstantAction
+    event: !type:WGToggleManifestEvent
+
+# Name and description come from Fluent (ent-WGActionObserverPanel).
+- type: entity
+  parent: BaseAction
+  id: WGActionObserverPanel
+  components:
+  - type: Action
+    icon: Interface/Actions/eyeopen.png
+    keywords: [ "admin", "observer", "panel", "avatar", "kit" ]
+    priority: -2
+    checkCanInteract: false
+  - type: InstantAction
+    event: !type:WGOpenObserverPanelEvent

@@ -47,3 +47,5 @@ ent-ClothingHeadHatBrickwizard = шляпа кирпичного волшебн�
     .desc = Шляпа волшебника, покрытая красной пылью.
 ent-ClothingHeadHatFakeWizard = фальшивая шляпа волшебника
     .desc = На ней блестками написано "ВОЛШЕБНИК". Идёт с крутой бородой.
+ent-ClothingHeadHatArcadia = берет Arcadia
+    .desc = Берет производства Arcadia Industries.

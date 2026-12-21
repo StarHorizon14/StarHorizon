@@ -104,6 +104,14 @@ public sealed partial class NPCCombatSystem
                 continue;
             }
 
+            // WOLFGATE(NpcCrew) START: no shooting while Downed, crit, stunned or asleep
+            if (!CanNpcShoot(uid))
+            {
+                comp.ShootAccumulator = 0f;
+                continue;
+            }
+            // WOLFGATE END
+
             var ammoEv = new GetAmmoCountEvent();
             RaiseLocalEvent(gunUid, ref ammoEv);
 
@@ -165,6 +173,7 @@ public sealed partial class NPCCombatSystem
                 _audio.PlayPvs(comp.SoundTargetInLOS, uid);
             }
 
+            CrewSighted(uid, comp, !oldInLos); // WOLFGATE(NpcCrew): crew fire sooner on a target they saw moments ago or braced for
             comp.ShootAccumulator += frameTime;
 
             if (comp.ShootAccumulator < comp.ShootDelay)
@@ -213,7 +222,9 @@ public sealed partial class NPCCombatSystem
                 return;
             }
 
+            targetCordinates = CrewAim(uid, targetCordinates); // WOLFGATE(NpcCrew): Crew miss by their skill level.
             _gun.AttemptShoot(uid, gunUid, gun, targetCordinates, comp.Target);
+            PaceCrewFire(uid, gun, comp); // WOLFGATE(NpcCrew): crew pull a semi-automatic's trigger at a person's pace
         }
     }
 }

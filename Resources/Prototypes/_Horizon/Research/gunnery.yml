@@ -12,7 +12,7 @@
   - MachineGCSHighCircuitboard
   - MachineShieldLightCircuitboard
   - MachineShieldMediumCircuitboard
-  position: 0, 68
+  position: 0, 62
 
 - type: technology
   id: BasicShipWeapons
@@ -30,4 +30,4 @@
   technologyPrerequisites:
   - SpaceBattles
   prerequisiteLineType: Diagonal
-  position: 1, 66
+  position: 0, 61

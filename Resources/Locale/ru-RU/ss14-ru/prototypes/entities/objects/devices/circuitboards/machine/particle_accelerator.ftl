@@ -1,9 +1,9 @@
 ent-MachineParticleAcceleratorEndCapCircuitboard = торцевая заглушка УЧ (машинная плата)
-    .desc = { ent-BaseMachineCircuitboard.desc }
+    .desc = Машинная плата для торцевой заглушки ускорителя частиц.
 ent-MachineParticleAcceleratorFuelChamberCircuitboard = топливная камера УЧ (машинная плата)
-    .desc = { ent-BaseMachineCircuitboard.desc }
+    .desc = Машинная плата для топливной камеры ускорителя частиц.
 ent-MachineParticleAcceleratorPowerBoxCircuitboard = силовая установка УЧ (машинная плата)
-    .desc = { ent-BaseMachineCircuitboard.desc }
+    .desc = Машинная плата для блока питания ускорителя частиц.
 ent-MachineParticleAcceleratorEmitterPortCircuitboard = левый эмиттер УЧ (машинная плата)
     .desc = Машинная плата для левого эмиттера ускорителя частиц
 ent-MachineParticleAcceleratorEmitterForeCircuitboard = центральный эмиттер УЧ (машинная плата)

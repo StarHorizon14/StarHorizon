@@ -5,6 +5,9 @@
   description: "A floor-mounted device for projecting holographic images."
   categories: [ HideSpawnMenu ] # Frontier
   components:
+  - type: ShipRepairable # WOLFGATE(ShipRepair): repairable by crew and the Mono repair tool
+    repairTime: 3
+    repairCost: 6
   - type: Transform
     anchored: true
   - type: Fixtures

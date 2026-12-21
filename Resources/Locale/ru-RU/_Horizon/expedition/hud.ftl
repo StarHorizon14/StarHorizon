@@ -1,7 +1,7 @@
 expedition-hud-objectives = ЗАДАЧИ
 expedition-hud-objectives-done = ЗАДАЧИ ВЫПОЛНЕНЫ
-expedition-hud-objective-destroy = Уничтожить: {$name}
-expedition-hud-objective-eliminate = Устранить: {$name}
+expedition-hud-objective-destroy = Уничтожить: { $name }
+expedition-hud-objective-eliminate = Устранить: { $name }
 expedition-hud-extraction-in = ВОЗВРАЩЕНИЕ ЧЕРЕЗ
 expedition-hud-return = ВОЗВРАЩАЙТЕСЬ К ШАТТЛУ
 expedition-hud-aboard = ВЫ НА БОРТУ
@@ -10,5 +10,5 @@ expedition-hud-compass-n = С
 expedition-hud-compass-e = В
 expedition-hud-compass-s = Ю
 expedition-hud-compass-w = З
-expedition-hud-compass-target-dungeon = Комплекс · {$meters} м
-expedition-hud-compass-target-shuttle = Шаттл · {$meters} м
+expedition-hud-compass-target-dungeon = Комплекс · { $meters } м
+expedition-hud-compass-target-shuttle = Шаттл · { $meters } м

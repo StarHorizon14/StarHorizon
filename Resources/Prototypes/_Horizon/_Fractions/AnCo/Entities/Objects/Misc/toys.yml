@@ -141,3 +141,27 @@
       collection: ToySqueak
   - type: StaticPrice
     price: 500
+
+- type: entity
+  parent: BaseItem
+  id: LisPlushin
+  name: плюшевый лис медик
+  suffix: StarHorizon, AnCo
+  description: Карманный талисман штурмовой группы. Чёрный мех, натянутый до самых красных глаз гетр и тактический разгруз с алой линией пульса на груди. Внутри вместо стального характера - синтепон и пищалка, но пока этот парень рядом, твоя собственная кардиограмма точно не превратится в прямую линию. Пахнет кордитом, бинтами и спасением.
+  components:
+  - type: Sprite
+    sprite: _Horizon/_Fractions/AnCo/Objects/Fun/plushene.rsi
+    state: Lis
+  - type: EmitSoundOnActivate
+    sound:
+      collection: ToySqueak
+  - type: EmitSoundOnUse
+    sound:
+      collection: ToySqueak
+  - type: UseDelay
+    delay: 2
+  - type: EmitSoundOnLand
+    sound:
+      collection: ToySqueak
+  - type: StaticPrice
+    price: 500

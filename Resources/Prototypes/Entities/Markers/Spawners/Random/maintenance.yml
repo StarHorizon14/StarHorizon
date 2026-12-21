@@ -88,6 +88,12 @@
       - id: ClothingShoesTourist
       - id: ClothingUniformJumpsuitLoungewear
       - id: ClothingHeadHatCowboyRed
+      - id: WGScratchTicket # WOLFGATE(ScratchTickets): lost lottery tickets turn up in maintenance
+        weight: 3 # WOLFGATE(ScratchTickets)
+      - id: WGScratchTicketFoundry # WOLFGATE(ScratchTickets): the dearer tickets turn up less often
+        weight: 1 # WOLFGATE(ScratchTickets)
+      - id: WGScratchTicketTycoon # WOLFGATE(ScratchTickets)
+        weight: 0.25 # WOLFGATE(ScratchTickets)
     # Uncommon Group
     - !type:GroupSelector
       weight: 23

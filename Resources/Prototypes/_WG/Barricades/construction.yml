@@ -1,0 +1,372 @@
+# Construction graphs and recipes. Barricades face the way the ghost is rotated; one per facing per tile.
+- type: constructionGraph
+  id: BarricadeMetalGraph
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: nodeMetal
+      completed:
+      - !type:SnapToGrid
+      steps:
+      - material: Steel
+        amount: 4
+        doAfter: 2
+  - node: nodeMetal
+    entity: CMBarricadeMetal
+    edges:
+    - to: start
+      completed:
+      - !type:SpawnPrototype
+        prototype: SheetSteel1
+        amount: 3
+      - !type:DeleteEntity
+      conditions:
+      - !type:EntityAnchored
+        anchored: false
+      steps:
+      - tool: Screwing
+        doAfter: 1
+      - tool: Prying
+        doAfter: 2
+
+- type: constructionGraph
+  id: BarricadePlasteelGraph
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: nodePlasteel
+      completed:
+      - !type:SnapToGrid
+      steps:
+      - material: Plasteel
+        amount: 6
+        doAfter: 8
+  - node: nodePlasteel
+    entity: RMCBarricadePlasteel
+    edges:
+    - to: start
+      completed:
+      - !type:SpawnPrototype
+        prototype: SheetPlasteel1
+        amount: 6
+      - !type:DeleteEntity
+      conditions:
+      - !type:EntityAnchored
+        anchored: false
+      steps:
+      - tool: Screwing
+        doAfter: 1
+      - tool: Prying
+        doAfter: 2
+
+- type: constructionGraph
+  id: BarricadeMetalDoorGraph
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: nodeBarricadeMetalDoor
+      completed:
+      - !type:SnapToGrid
+      steps:
+      - material: Steel
+        amount: 6
+        doAfter: 3
+  - node: nodeBarricadeMetalDoor
+    entity: CMBarricadeMetalDoor
+    edges:
+    - to: start
+      completed:
+      - !type:SpawnPrototype
+        prototype: SheetSteel1
+        amount: 6
+      - !type:DeleteEntity
+      conditions:
+      - !type:EntityAnchored
+        anchored: false
+      steps:
+      - tool: Screwing
+        doAfter: 1
+      - tool: Prying
+        doAfter: 5
+
+- type: constructionGraph
+  id: BarricadePlasteelDoorGraph
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: nodeBarricadePlasteelDoor
+      completed:
+      - !type:SnapToGrid
+      steps:
+      - material: Plasteel
+        amount: 8
+        doAfter: 3
+  - node: nodeBarricadePlasteelDoor
+    entity: CMBarricadePlasteelDoor
+    edges:
+    - to: start
+      completed:
+      - !type:SpawnPrototype
+        prototype: SheetPlasteel1
+        amount: 8
+      - !type:DeleteEntity
+      conditions:
+      - !type:EntityAnchored
+        anchored: false
+      steps:
+      - tool: Screwing
+        doAfter: 1
+      - tool: Prying
+        doAfter: 5
+
+- type: constructionGraph
+  id: BarricadeWoodGraph
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: nodeWood
+      completed:
+      - !type:SnapToGrid
+      steps:
+      - material: WoodPlank
+        amount: 5
+        doAfter: 3
+  - node: nodeWood
+    entity: RMCBarricadeWood
+    edges:
+    - to: start
+      completed:
+      - !type:SpawnPrototype
+        prototype: MaterialWoodPlank1
+        amount: 4
+      - !type:DeleteEntity
+      steps:
+      - tool: Prying
+        doAfter: 3
+
+- type: constructionGraph
+  id: BarricadeTurnstileGraph
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: nodeTurnstile
+      completed:
+      - !type:SnapToGrid
+      steps:
+      - material: Steel
+        amount: 2
+        doAfter: 3
+  - node: nodeTurnstile
+    entity: CMBarricadeTurnstile
+    edges:
+    - to: start
+      completed:
+      - !type:SpawnPrototype
+        prototype: SheetSteel1
+        amount: 1
+      - !type:DeleteEntity
+      conditions:
+      - !type:EntityAnchored
+        anchored: false
+      steps:
+      - tool: Screwing
+        doAfter: 3
+
+- type: constructionGraph
+  id: BarricadeHandrailGraph
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: nodeHandrail
+      completed:
+      - !type:SnapToGrid
+      steps:
+      - material: Steel
+        amount: 2
+        doAfter: 3
+  - node: nodeHandrail
+    entity: RMCBarricadeHandrail
+    edges:
+    - to: start
+      completed:
+      - !type:SpawnPrototype
+        prototype: SheetSteel1
+        amount: 2
+      - !type:DeleteEntity
+      conditions:
+      - !type:EntityAnchored
+        anchored: false
+      steps:
+      - tool: Screwing
+        doAfter: 3
+
+- type: constructionGraph
+  id: RMCBarricadeHandrailPlasticGraph
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: nodeHandrail
+      completed:
+      - !type:SnapToGrid
+      steps:
+      - material: Plastic
+        amount: 2
+        doAfter: 3
+  - node: nodeHandrail
+    entity: RMCBarricadeHybrisaPlasticRoadBarrier
+    edges:
+    - to: start
+      completed:
+      - !type:DeleteEntity
+      conditions:
+      - !type:EntityAnchored
+        anchored: false
+      steps:
+      - tool: Screwing
+        doAfter: 3
+
+- type: constructionGraph
+  id: BarbedWireGraph
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: nodeBarbedWire
+      completed:
+      - !type:SetStackCount
+        amount: 1
+      steps:
+      - material: Steel
+        amount: 1
+  - node: nodeBarbedWire
+    entity: BarbedWire1
+
+- type: construction
+  name: wg-loc-construction-metal-barricade
+  id: CMBarricadeMetal
+  graph: BarricadeMetalGraph
+  startNode: start
+  targetNode: nodeMetal
+  category: construction-category-structures
+  description: wg-loc-construction-a-directional-metal-barricade-wire-it-weld-it-or
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+  - !type:TileBarricadeClear
+
+- type: construction
+  name: wg-loc-construction-plasteel-barricade
+  id: RMCBarricadePlasteel
+  graph: BarricadePlasteelGraph
+  startNode: start
+  targetNode: nodePlasteel
+  category: construction-category-structures
+  description: wg-loc-construction-a-hardened-directional-plasteel-barricade
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+  - !type:TileBarricadeClear
+
+- type: construction
+  name: wg-loc-construction-folding-metal-barricade
+  id: CMBarricadeMetalDoor
+  graph: BarricadeMetalDoorGraph
+  startNode: start
+  targetNode: nodeBarricadeMetalDoor
+  category: construction-category-structures
+  description: wg-loc-construction-a-directional-barricade-that-can-be-folded-open-
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+  - !type:TileBarricadeClear
+
+- type: construction
+  name: wg-loc-construction-folding-plasteel-barricade
+  id: CMBarricadePlasteelDoor
+  graph: BarricadePlasteelDoorGraph
+  startNode: start
+  targetNode: nodeBarricadePlasteelDoor
+  category: construction-category-structures
+  description: wg-loc-construction-a-plasteel-folding-barricade-link-a-row-of-them-
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+  - !type:TileBarricadeClear
+
+- type: construction
+  name: wg-loc-construction-wooden-barricade
+  id: RMCBarricadeWood
+  graph: BarricadeWoodGraph
+  startNode: start
+  targetNode: nodeWood
+  category: construction-category-structures
+  description: wg-loc-construction-a-makeshift-directional-barricade-of-wooden-plan
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+  - !type:TileBarricadeClear
+
+- type: construction
+  name: wg-loc-construction-turnstile
+  id: CMBarricadeTurnstile
+  graph: BarricadeTurnstileGraph
+  startNode: start
+  targetNode: nodeTurnstile
+  category: construction-category-structures
+  description: wg-loc-construction-a-railing-that-only-lets-people-through-from-beh
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+  - !type:TileBarricadeClear
+
+- type: construction
+  name: wg-loc-construction-handrail
+  id: RMCBarricadeHandrail
+  graph: BarricadeHandrailGraph
+  startNode: start
+  targetNode: nodeHandrail
+  category: construction-category-structures
+  description: wg-loc-construction-a-metal-railing
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+  - !type:TileBarricadeClear
+
+- type: construction
+  name: wg-loc-construction-plastic-road-barrier
+  id: RMCBarricadeHybrisaPlasticRoadBarrier
+  graph: RMCBarricadeHandrailPlasticGraph
+  startNode: start
+  targetNode: nodeHandrail
+  category: construction-category-structures
+  description: wg-loc-construction-a-plastic-road-barrier
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+  - !type:TileBarricadeClear
+
+- type: construction
+  name: wg-loc-construction-barbed-wire
+  id: BarbedWire
+  graph: BarbedWireGraph
+  startNode: start
+  targetNode: nodeBarbedWire
+  category: construction-category-materials
+  description: wg-loc-construction-barbed-wire-to-string-across-a-barricade
+  objectType: Item

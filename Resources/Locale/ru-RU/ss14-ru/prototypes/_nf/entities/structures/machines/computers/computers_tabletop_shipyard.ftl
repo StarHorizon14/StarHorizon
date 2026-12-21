@@ -12,3 +12,5 @@ ent-ComputerTabletopShipyardExpedition = { ent-ComputerShipyardExpedition }
     .desc = { ent-ComputerShipyardExpedition.desc }
 ent-ComputerTabletopShipyardScrap = { ent-ComputerShipyardScrap }
     .desc = { ent-ComputerShipyardScrap.desc }
+ent-ComputerTabletopShipyardCentcomm = консоль верфи ЦентКома
+    .desc = Используется для покупки судов, доступных только персоналу ЦентКома.

@@ -16,3 +16,6 @@ ent-RubberStampAnCoMiliGalax = печать МилиГалакс
 ent-RubberStampAnCoSubea = печать Сабеа
     .suffix = StarHorizon, AnCo
     .desc = { ent-RubberStampBase.desc }
+ent-RubberStampAnCoMpac = печать МпаК АнКо
+    .suffix = StarHorizon, AnCo
+    .desc = { ent-RubberStampBase.desc }

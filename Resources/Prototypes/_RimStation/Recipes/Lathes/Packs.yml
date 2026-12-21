@@ -1,0 +1,23 @@
+- type: latheRecipePack
+  id: WorkbenchRimStatic
+  recipes:
+  - CrateEngineeringThrusterRimWorld
+  - ModularReceiver
+  - BodyBag
+  - Pickaxe
+  - Shovel
+
+- type: latheRecipePack
+  id: StoneOreProcessorRimStatic
+  recipes:
+  - StoneSheetSteel
+  - StoneSheetGlass1
+  - StoneSheetRGlass
+  - StoneSheetPlasma1
+  - StoneSheetPGlass1
+  - StoneSheetRPGlass1
+  - StoneSheetUranium1
+  - StoneIngotGold1
+  - StoneIngotSilver1
+  - StoneMaterialBananium1
+  - StoneMaterialDiamond

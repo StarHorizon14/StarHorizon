@@ -18,6 +18,7 @@ using Robust.Shared.Map;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 using System.Numerics;
+using Content.Server._WG.Drydock; // WOLFGATE(Drydock)
 
 namespace Content.Server._NF.StationEvents.Events;
 
@@ -152,6 +153,7 @@ public sealed partial class BluespaceErrorRule : StationEventSystem<BluespaceErr
                 }
 
                 EntityManager.AddComponents(spawned, group.AddComponents);
+                EnsureComp<WGBluespaceEventGridComponent>(spawned); // WOLFGATE(Drydock): drydocks refuse to break event grids and their pieces
 
                 component.GridsUid.Add(spawned);
             }

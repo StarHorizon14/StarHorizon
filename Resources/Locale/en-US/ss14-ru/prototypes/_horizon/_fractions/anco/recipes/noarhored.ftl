@@ -13,3 +13,6 @@ ent-AnCoSuitFabricatorDisableToolUse = { ent-AnCoSuitFabricator }
 ent-AnCoOtherFabricatorDisableToolUse = { ent-AnCoOtherFabricator }
     .suffix = StarHorizon, AnCo, Dungeon
     .desc = { ent-AnCoOtherFabricator.desc }
+ent-AnCoNanitFabricatorDisableToolUse = { ent-AnCoNanitFabricator }
+    .suffix = StarHorizon, AnCo, Dungeon
+    .desc = { ent-AnCoNanitFabricator.desc }

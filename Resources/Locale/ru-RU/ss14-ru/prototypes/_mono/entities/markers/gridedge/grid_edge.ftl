@@ -1,0 +1,12 @@
+ent-RadarEdgeMarkerBase = маркер края грида
+    .desc = { ent-MarkerBase.desc }
+ent-RadarEdgeMarkerStraight = прямой маркер края радара
+    .desc = { ent-RadarEdgeMarkerBase.desc }
+ent-RadarEdgeMarkerDiagonal = диагональный маркер края радара
+    .desc = { ent-RadarEdgeMarkerBase.desc }
+ent-RadarEdgeMarkerHalftiltLeft = левый полунаклонный маркер края радара
+    .desc = { ent-RadarEdgeMarkerBase.desc }
+ent-RadarEdgeMarkerHalftiltRight = правый полунаклонный маркер края радара
+    .desc = { ent-RadarEdgeMarkerBase.desc }
+ent-RadarEdgeMarkerCenter = центральный маркер края радара
+    .desc = { ent-RadarEdgeMarkerBase.desc }

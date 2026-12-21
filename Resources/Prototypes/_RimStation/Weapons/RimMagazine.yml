@@ -1,0 +1,53 @@
+﻿#Магазины
+
+- type: entity
+  id: CartridgeMinigunRimWorld
+  suffix: RimStation
+  name: пуля от минигана (.5 калибр)
+  parent: BaseCartridgeHeavyRifle
+  components:
+  - type: CartridgeAmmo
+    proto: BulletMinigunRimWorld
+    deleteOnSpawn: true
+
+- type: entity
+  id: CartridgeLightRifleRimWorld
+  suffix: RimStation
+  name: пуля от винтовки (.35 калибр)
+  parent: BaseCartridgeLightRifle
+  components:
+  - type: CartridgeAmmo
+    proto: BulletLightRifleRimWorld
+
+- type: entity
+  id: SpeedLoaderLightRifleRimWorld
+  suffix: RimStation
+  name: "спидлоадер (.35 калибр)"
+  parent: SpeedLoaderLightRifle
+  components:
+  - type: Tag
+    tags:
+      - SpeedLoaderRifle
+  - type: SpeedLoader
+  - type: BallisticAmmoProvider
+    mayTransfer: true
+    whitelist:
+      tags:
+        - CartridgeLightRifleRimWorld
+    capacity: 5
+    proto: CartridgeLightRifleRimWorld
+
+- type: entity
+  id: MagazineShotgunBeanbagImprovised
+  suffix: RimStation
+  name: барабан (.50 Самодельные)
+  parent: BaseMagazineShotgun
+  components:
+  - type: BallisticAmmoProvider
+    proto: NFShellShotgunImprovised # Horizon: NF ammo
+  - type: Sprite
+    layers:
+    - state: slug
+      map: ["enum.GunVisualLayers.Base"]
+    - state: mag-1
+      map: ["enum.GunVisualLayers.Mag"]

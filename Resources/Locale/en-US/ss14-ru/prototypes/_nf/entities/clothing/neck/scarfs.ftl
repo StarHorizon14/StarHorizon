@@ -6,3 +6,5 @@ ent-ClothingNeckScarfNfsdGreen = NFSD striped green scarf
     .desc = A stylish NFSD officer green scarf, smells like marshmallows and Cappy.
 ent-ClothingNeckScarfNfsdBrown = NFSD striped brown scarf
     .desc = A stylish NFSD officer brown scarf, smells like hot chocolate and Cappy.
+ent-ClothingNeckScarfPirateAurecorsa = aurecorsa gilded scarf
+    .desc = A deep crimson scarf attached to a decorative golden pauldron. A touch of dread emanates from the embroidered skull.

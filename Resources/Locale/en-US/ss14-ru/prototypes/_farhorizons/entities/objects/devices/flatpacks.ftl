@@ -1,0 +1,10 @@
+ent-NuclearReactorFlatpack = плоскоблок реактора
+    .desc = A flatpack used for constructing an autolathe.
+ent-NuclearReactorMicroFlatpack = плоскоблок микро реактора
+    .desc = A flatpack used for constructing an autolathe.
+ent-NuclearReactorSmallFlatpack = плоскоблок маленького реактора
+    .desc = A flatpack used for constructing an autolathe.
+ent-GasTurbineFlatpack = плоскоблок турбины
+    .desc = A flatpack used for constructing an autolathe.
+ent-GasTurbineSmallFlatpack = плоскоблок маленькой турбины
+    .desc = A flatpack used for constructing an autolathe.

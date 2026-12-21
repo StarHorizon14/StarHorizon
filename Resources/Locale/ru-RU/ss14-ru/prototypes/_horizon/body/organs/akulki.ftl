@@ -1,5 +1,5 @@
 ent-OrganAkulkiStomach = { ent-OrganAnimalStomach }
-    .desc = { ent-OrganAnimalStomach.desc }
+    .desc = { ent-OrganHumanStomach.desc }
 ent-OrganAkulkiHeart = сердце
     .desc = Жаль ублюдка без сердца, что его потерял.
 ent-OrganAkulkiLiver = печень

@@ -1,0 +1,9 @@
+ent-WGRopeAttachPointDebug = крепёжное кольцо
+    .desc = Кольцо, прикрученное к корпусу. К нему можно привязать верёвку.
+    .suffix = Дебаг
+ent-WGRopeCoilDebug = моток верёвки
+    .desc = Моток обычной верёвки. Используйте на одном крепёжном кольце, затем на другом.
+    .suffix = Дебаг, Полный
+ent-WGRopeCoilDebug1 = { ent-WGRopeCoilDebug }
+    .suffix = Дебаг, 1
+    .desc = { ent-WGRopeCoilDebug.desc }

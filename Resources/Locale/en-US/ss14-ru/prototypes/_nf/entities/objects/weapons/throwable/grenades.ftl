@@ -1,4 +1,6 @@
-ent-ExGrenadeNfsd = { ent-BaseC2ContrabandUnredeemable }
-    .desc = { ent-BaseC2ContrabandUnredeemable.desc }
-ent-EmpGrenadeNfsd = { ent-BaseC2Contraband }
-    .desc = { ent-BaseC2Contraband.desc }
+ent-ExGrenadeNfsd = { ent-ExGrenade }
+    .desc = { ent-ExGrenade.desc }
+ent-EmpGrenadeNfsd = { ent-EmpGrenade }
+    .desc = { ent-EmpGrenade.desc }
+ent-NitrogenGrenade = nitrogen grenade
+    .desc = A special solid state chemical grenade used for quickly releasing nitrogen into a spaced area. Fills up to 30 tiles!

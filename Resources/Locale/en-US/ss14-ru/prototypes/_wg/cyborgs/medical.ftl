@@ -1,0 +1,15 @@
+ent-WGBrutepackBorg = { ent-Brutepack }
+    .suffix = Borg, Refilling
+    .desc = { ent-Brutepack.desc }
+ent-WGOintmentBorg = { ent-Ointment }
+    .suffix = Borg, Refilling
+    .desc = { ent-Ointment.desc }
+ent-WGGauzeBorg = { ent-Gauze }
+    .suffix = Borg, Refilling
+    .desc = { ent-Gauze.desc }
+ent-WGBloodpackBorg = { ent-Bloodpack }
+    .suffix = Borg, Refilling
+    .desc = { ent-Bloodpack.desc }
+ent-WGSutureBorg = { ent-MedicatedSuture }
+    .suffix = Borg, Refilling
+    .desc = { ent-MedicatedSuture.desc }

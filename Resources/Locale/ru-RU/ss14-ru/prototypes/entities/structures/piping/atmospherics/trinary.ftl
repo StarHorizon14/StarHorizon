@@ -1,5 +1,7 @@
 ent-GasTrinaryBase = { ent-GasPipeBase }
     .desc = { ent-GasPipeBase.desc }
+ent-GasFilterBase = газовый фильтр
+    .desc = Очень полезен для фильтрации газов.
 ent-GasFilter = газовый фильтр
     .desc = Очень полезен для фильтрации газов.
 ent-GasFilterFlipped = газовый фильтр

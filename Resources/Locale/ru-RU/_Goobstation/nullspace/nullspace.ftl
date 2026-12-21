@@ -1,0 +1,10 @@
+cmd-nullspace-desc = Отправляет игрока в nullspace: лабиринт от первого лица, где кто-то есть.
+cmd-nullspace-help = Использование: nullspace [игрок] [задержка появления клоуна в секундах]
+cmd-nullspace-hint-player = [игрок]
+cmd-nullspace-hint-delay = [задержка клоуна в секундах]
+cmd-nullspace-no-player = Нет игрока с именем { $player }.
+cmd-nullspace-bad-delay = { $delay } — неверная задержка.
+cmd-nullspace-sent = { $player } отправлен в nullspace.
+cmd-nullspace-not-in-game = Этот игрок не в игре.
+cmd-nullspace-already = Этот игрок уже в nullspace.
+cmd-nullspace-no-mind = У этого игрока нет разума, отправлять нечего.

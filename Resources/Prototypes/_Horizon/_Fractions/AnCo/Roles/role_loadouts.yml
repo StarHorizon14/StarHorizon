@@ -16,6 +16,27 @@
   - ContractorCartridge
   - ContractorImplanter
 
+- type: roleLoadout
+  id: JobAnCoProdavan
+  groups:
+  - AnCoOuterClothingProdavan
+  - AnCoJumpsuitProdavan
+  - AnCoBootsProdavan
+
+  - AnCoTop
+  - AnCoBottom
+  - AnCoSocks
+  - AnCoBack
+  - AnCoHead
+  - AnCoEars
+  - AnCoGloves
+  - AnCoBackpackItems 
+  - AnCoHandProdavan
+  # Contractor
+  - ContractorCartridge
+  - ContractorImplanter
+
+
 - type: loadoutGroup
   id: AnCoBackpackItems
   name: loadout-group-an-co-backpack-items-name
@@ -30,6 +51,7 @@
   - LumaPlushina
   - EngiPlushin
   - KnightPlushin
+  - LisPlushin
 
 - type: loadout
   id: ReliableContainerAnCoArdon
@@ -87,6 +109,13 @@
     back:
     - KnightPlushin
 
+- type: loadout
+  id: LisPlushin
+  price: 5000
+  storage:
+    back:
+    - LisPlushin
+
 - type: loadoutGroup
   id: AnCoGloves
   name: loadout-group-an-co-gloves-name
@@ -121,6 +150,26 @@
   loadouts:
   - AnCoBoots
   - AnCoClothingShoesBootsMag
+  - AnCoBootsHeavy
+  fallbacks:
+  - AnCoBoots
+
+- type: loadoutGroup
+  id: AnCoBootsProdavan
+  name: ботинки
+  loadouts:
+  - AnCoBoots
+  - AnCoClothingShoesBootsMag
+  - AnCoBootsHeavy
+  - AnCoShoes
+  fallbacks:
+  - AnCoShoes
+
+- type: loadout
+  id: AnCoShoes
+  price: 0
+  equipment:
+    shoes: AnCoShoes
 
 - type: loadout
   id: AnCoBoots
@@ -129,17 +178,23 @@
     shoes: AnCoBoots
 
 - type: loadout
+  id: AnCoBootsHeavy
+  price: 50000
+  equipment:
+    shoes: AnCoBootsHeavy
+
+- type: loadout
   id: AnCoClothingShoesBootsMag
   price: 10000
   equipment:
     shoes: AnCoClothingShoesBootsMag
 
-
-
 - type: loadoutGroup
   id: AnCoEars
   name: loadout-group-an-co-ears-name
   loadouts:
+  - ClothingHeadsetAnCo
+  fallbacks:
   - ClothingHeadsetAnCo
 
 - type: loadout
@@ -156,6 +211,24 @@
   loadouts:
   - ArdonDressAnCo
   - KazmieDressAnCo
+
+- type: loadoutGroup
+  id: AnCoOuterClothingProdavan
+  name: верхняя одежда
+  minLimit: 0
+  maxLimit: 1
+  loadouts:
+  - ArdonDressAnCo
+  - KazmieDressAnCo
+  - ArdonDiplomateVests
+  fallbacks:
+  - ArdonDiplomateVests
+
+- type: loadout
+  id: ArdonDiplomateVests
+  price: 0
+  equipment:
+    outerClothing: ArdonDiplomateVests
 
 - type: loadout
   id: ArdonDressAnCo
@@ -317,6 +390,30 @@
   - SkirtAnCo
   fallbacks:
   - SuitProtectiveAnCo
+
+- type: loadoutGroup
+  id: AnCoJumpsuitProdavan
+  name: комбенизоны
+  loadouts:
+  - TurtleneckLessPocketAnCo
+  - TurtleneckLessAnCo
+  - TurtleneckAnCo
+  - TurtleneckPocketAnCo
+  - HydrosuitAnCo
+  - HydrosuitLessAnCo
+  - SkirtProtectiveAnCo
+  - SuitProtectiveAnCo
+  - SuitAnCo
+  - SkirtAnCo
+  - AnCoDiplomateUniform
+  fallbacks:
+  - AnCoDiplomateUniform
+
+- type: loadout
+  id: AnCoDiplomateUniform
+  price: 0
+  equipment:
+    jumpsuit: AnCoDiplomateUniform
 
 - type: loadout
   id: TurtleneckLessPocketAnCo

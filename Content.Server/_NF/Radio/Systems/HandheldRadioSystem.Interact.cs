@@ -97,6 +97,6 @@ public sealed partial class HandheldRadioSystem
 
         var state = new HandheldRadioBoundUIState(micState, speakerState, frequency);
         if (TryComp<UserInterfaceComponent>(radio, out var uiComp))
-            _ui.SetUiState((radio.Owner, uiComp), HandheldRadioUiKey.Key, state);
+            _ui.SetUiState((radio.Owner, uiComp), NFHandheldRadioUiKey.Key, state); // Horizon: renamed
     }
 }

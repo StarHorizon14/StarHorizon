@@ -1,0 +1,36 @@
+# WG-PORT(ShipMaps): Wolfgate ship maps are not ported; these vessels would point to missing maps.
+# The whole file is commented out; remove the leading "# " to restore it.
+# #Author Info
+# #zy.dras (Discord)
+# - type: vessel
+#   id: Hermes
+#   parent: BaseVessel
+#   name: Hermes
+#   description: A mailing ship designed for speed above all. It comes with a "Mail cannon" that shoots off the starboard side, don't tell anyone it's just a disposal unit.
+#   price: 58958 #appraised at 51268, 15% markup
+#   category: Small
+#   group: Sr
+#   access: Mail
+#   shuttlePath: /SharedMaps/_WG/Shipyard/Shuttles/hermes.yml
+#   guidebookPage: Null
+#   class:
+#   - Cargo
+#   engine:
+#   - Plasma
+
+# - type: gameMap
+#   id: Hermes
+#   mapName: 'TPC Hermes'
+#   mapPath: /SharedMaps/_WG/Shipyard/Shuttles/hermes.yml
+#   minPlayers: 0
+#   stations:
+#     Hermes:
+#       stationProto: StandardFrontierVessel
+#       components:
+#         - type: StationNameSetup
+#           mapNameTemplate: 'Hermes SRV{1}'
+#           nameGenerator:
+#             !type:NanotrasenNameGenerator
+#             prefixCreator: '14'
+#         - type: StationJobs
+#           availableJobs: {}

@@ -1,0 +1,10 @@
+ent-WGVehicleTestSteeredChassis = { ent-WGVehicleTestChassis }
+    .desc = { ent-WGVehicleTestChassis.desc }
+ent-WGVehicleTestSteeredTracked = { ent-WGVehicleTestSteeredChassis }
+    .desc = { ent-WGVehicleTestSteeredChassis.desc }
+ent-WGVehicleTestPlow = { ent-BaseItem }
+    .desc = { ent-BaseItem.desc }
+ent-WGVehicleTestPlowChassis = { ent-WGVehicleTestChassis }
+    .desc = { ent-WGVehicleTestChassis.desc }
+ent-WGVehicleTestPlowGrinder = { ent-WGVehicleTestPlowChassis }
+    .desc = { ent-WGVehicleTestPlowChassis.desc }

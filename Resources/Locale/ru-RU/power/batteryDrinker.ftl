@@ -1,2 +1,2 @@
-battery-drinker-verb-drink = Drain
-battery-drinker-empty = { CAPATALIZE(THE($target)) } is already charged!
+battery-drinker-verb-drink = Высосать
+battery-drinker-empty = { CAPATALIZE($target) } уже заряжен!

@@ -3,3 +3,7 @@ construction-recipe-gas-pipe-bend = газовая труба угловая
 construction-recipe-gas-pipe-t-junction = газовая труба т-образная
 construction-recipe-gas-pipe-fourway = газовая труба четырехсторонняя
 construction-recipe-heat-exchanger-bend = радиатор угловой
+construction-recipe-gas-filter-flipped = Газовый фильтр (зеркальный)
+construction-recipe-gas-mixer-flipped = Газовый смеситель (зеркальный)
+construction-recipe-inline-gas-filter = Проточный газовый фильтр
+construction-recipe-inline-gas-filter-desc = Компактный проточный газовый фильтр для атмосферных труб. Устанавливается в линию для выборочной фильтрации определённых газов.

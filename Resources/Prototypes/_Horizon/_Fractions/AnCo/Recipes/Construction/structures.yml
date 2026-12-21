@@ -1,3 +1,4 @@
+# region стены начало
 - type: construction
   id: AnCoWindowArdon
   name: construction-an-co-window-ardon-name
@@ -217,6 +218,8 @@
             - tool: Prying
               doAfter: 1
 
+# region стены - столы
+
 - type: construction
   id: AnCoTableKazmie
   name: construction-an-co-table-kazmie-name
@@ -296,6 +299,8 @@
               doAfter: 1
             - tool: Anchoring
               doAfter: 1
+
+# region столы - шкафы
 
 - type: constructionGraph
   id: ClosetAnCo
@@ -413,3 +418,229 @@
   conditions:
     - !type:TileNotBlocked
 
+# region шкафы - стулья
+
+- type: constructionGraph
+  id: ChairAnCo
+  start: start
+  graph:
+    - node: start
+      edges:
+        - to: pilot
+          steps:
+            - material: KazmieSheetStack
+              amount: 3
+            - material: ArdonSheetStack
+              amount: 1
+              doAfter: 2
+        - to: chair
+          steps:
+            - material: KazmieSheetStack
+              amount: 2
+            - material: ArdonSheetStack
+              amount: 1
+              doAfter: 2
+    - node: pilot
+      entity: AnCoChairPilotSeat
+      edges:
+        - to: start
+          completed:
+            - !type:SpawnPrototype
+              prototype: KazmieSheet1
+              amount: 3
+            - !type:SpawnPrototype
+              prototype: ArdonSheet1
+              amount: 1
+            - !type:DeleteEntity {}
+          steps:
+            - tool: Screwing
+              doAfter: 3
+    - node: chair
+      entity: AnCoChair
+      edges:
+        - to: start
+          completed:
+            - !type:SpawnPrototype
+              prototype: KazmieSheet1
+              amount: 2
+            - !type:SpawnPrototype
+              prototype: ArdonSheet1
+              amount: 1
+            - !type:DeleteEntity {}
+          steps:
+            - tool: Screwing
+              doAfter: 3
+
+- type: construction
+  id: AnCoChairPilotSeat
+  graph: ChairAnCo
+  startNode: start
+  targetNode: pilot
+  category: construction-category-furniture
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+    - !type:TileNotBlocked
+
+- type: construction
+  id: AnCoChair
+  graph: ChairAnCo
+  startNode: start
+  targetNode: chair
+  category: construction-category-furniture
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+    - !type:TileNotBlocked
+
+- type: constructionGraph
+  id: AnCoFlag
+  start: start
+  graph:
+    - node: start
+      edges:
+        - to: flag
+          steps:
+            - material: KazmieSheetStack
+              amount: 10
+            - material: ArdonSheetStack
+              amount: 1
+              doAfter: 5
+        - to: banner
+          steps:
+            - material: KazmieSheetStack
+              amount: 3
+            - material: ArdonSheetStack
+              amount: 5
+              doAfter: 5
+        - to: statue
+          steps:
+            - material: KazmieSheetStack
+              amount: 5
+            - material: ArdonSheetStack
+              amount: 2
+              doAfter: 5
+    - node: statue
+      entity: AnCoRipsoidstatue
+      edges:
+        - to: start
+          completed:
+            - !type:SpawnPrototype
+              prototype: KazmieSheet1
+              amount: 5
+            - !type:SpawnPrototype
+              prototype: ArdonSheet1
+              amount: 2
+            - !type:DeleteEntity {}
+          steps:
+            - tool: Screwing
+              doAfter: 5
+    - node: flag
+      entity: AnCoFlag
+      edges:
+        - to: start
+          completed:
+            - !type:SpawnPrototype
+              prototype: KazmieSheet1
+              amount: 10
+            - !type:SpawnPrototype
+              prototype: ArdonSheet1
+              amount: 1
+            - !type:DeleteEntity {}
+          steps:
+            - tool: Screwing
+              doAfter: 5
+    - node: banner
+      entity: BannerAnCologo
+      edges:
+        - to: start
+          completed:
+            - !type:SpawnPrototype
+              prototype: KazmieSheet1
+              amount: 3
+            - !type:SpawnPrototype
+              prototype: ArdonSheet1
+              amount: 5
+            - !type:DeleteEntity {}
+          steps:
+            - tool: Screwing
+              doAfter: 5
+
+- type: constructionGraph
+  id: AnCoBed
+  start: start
+  graph:
+    - node: start
+      edges:
+        - to: bed
+          steps:
+            - material: KazmieSheetStack
+              amount: 2
+            - material: ArdonSheetStack
+              amount: 3
+              doAfter: 5
+    - node: bed
+      entity: AnCoBed
+      edges:
+        - to: start
+          completed:
+            - !type:SpawnPrototype
+              prototype: KazmieSheet1
+              amount: 2
+            - !type:SpawnPrototype
+              prototype: ArdonSheet1
+              amount: 3
+            - !type:DeleteEntity {}
+          steps:
+            - tool: Screwing
+              doAfter: 5
+
+- type: construction
+  id: AnCoBed
+  graph: AnCoBed
+  startNode: start
+  targetNode: bed
+  category: construction-category-furniture
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+    - !type:TileNotBlocked
+
+- type: construction
+  id: AnCoFlag
+  graph: AnCoFlag
+  startNode: start
+  targetNode: flag
+  category: construction-category-furniture
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+    - !type:TileNotBlocked
+
+- type: construction
+  id: BannerAnCologo
+  graph: AnCoFlag
+  startNode: start
+  targetNode: banner
+  category: construction-category-furniture
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+    - !type:TileNotBlocked
+
+- type: construction
+  id: AnCoRipsoidstatue
+  graph: AnCoFlag
+  startNode: start
+  targetNode: statue
+  category: construction-category-furniture
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+    - !type:TileNotBlocked

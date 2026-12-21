@@ -1,0 +1,16 @@
+﻿#тригера на уведомление об всяких смешных штуках
+
+- type: entity
+  parent: PlushieLizard
+  id: AnnouncementsBLA
+  name: Оповещение да ты чё б..
+  suffix: RimStation ОПОВЕЩЯЕТ ВСЕХ ЛЮДЕЙ ЛЕГЕНДАРНЫМ МЕМОМ, НЕ СПАСВНИТЬ ЕСЛИ НЕ ЗНАЕТЕ!!!!
+  components:
+  - type: TimedDespawn
+    lifetime: 10
+  - type: AnnounceOnSpawn
+    message: rim-announce-end-1
+    sender: rim-announce-sender-1
+    sound:
+      path: "/Audio/_RimStation/da tu zho BLA.ogg"
+    color: green

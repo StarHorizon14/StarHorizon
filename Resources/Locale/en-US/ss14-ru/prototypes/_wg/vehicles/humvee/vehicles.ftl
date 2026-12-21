@@ -1,0 +1,14 @@
+ent-VehicleHumveeBase = humvee
+    .desc = A fast armored utility vehicle outfitted for patrols and support.
+ent-VehicleHumvee = { ent-VehicleHumveeBase }
+    .suffix = Drivable, Humvee, Base, Tracked
+    .desc = { ent-VehicleHumveeBase.desc }
+ent-VehicleHumveeMedical = humvee (medical)
+    .desc = A medical-configured humvee outfitted for field triage.
+    .suffix = Drivable, Humvee, Base, Medical, Tracked
+ent-VehicleHumveeTransport = humvee (transport)
+    .desc = A transport humvee configured for passenger movement.
+    .suffix = Drivable, Humvee, Base, Transport, Tracked
+ent-VehicleHumveeARC = humvee (arc)
+    .desc = A humvee configured for ARC interior layout.
+    .suffix = Drivable, Humvee, Base, ARC, Tracked

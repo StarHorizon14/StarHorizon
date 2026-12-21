@@ -3,6 +3,9 @@
   name: reinforced window
   parent: Window
   components:
+  - type: ShipRepairable # WOLFGATE(ShipRepair): repairable by crew and the Mono repair tool
+    repairTime: 5
+    repairCost: 5
   - type: Sprite
     drawdepth: WallTops
     sprite: _NF/Structures/Windows/reinforced_window.rsi # Frontier
@@ -70,6 +73,9 @@
     snap:
     - Window
   components:
+  - type: ShipRepairable # WOLFGATE(ShipRepair): repairable by crew and the Mono repair tool
+    repairTime: 3
+    repairCost: 3
   - type: Sprite
     sprite: Structures/Windows/directional.rsi
     state: reinforced_window

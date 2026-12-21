@@ -110,6 +110,7 @@ public sealed partial class ActionUIController : UIController, IOnStateChanged<G
 
         UpdateFilterLabel();
         QueueWindowUpdate();
+        WgWatchPressedKeys(); // WOLFGATE(Cockpit): the hotbar needs to know which key a press is for
 
         _dragShadow.Orphan();
         UIManager.PopupRoot.AddChild(_dragShadow);
@@ -123,6 +124,10 @@ public sealed partial class ActionUIController : UIController, IOnStateChanged<G
             builder = builder.Bind(boundKey, new PointerInputCmdHandler((in PointerInputCmdArgs args) =>
             {
                 if (args.State != BoundKeyState.Down)
+                    return false;
+
+                // WOLFGATE(Cockpit): a fire-group key rebound onto the hotbar's goes to the cockpit
+                if (WgYieldsToFireGroup(boundKey))
                     return false;
 
                 TriggerAction(boundId);
@@ -249,6 +254,10 @@ public sealed partial class ActionUIController : UIController, IOnStateChanged<G
     private void OnActionAdded(EntityUid actionId)
     {
         if (_actionsSystem?.GetAction(actionId) is not {} action)
+            return;
+
+        // WOLFGATE(Vehicles): Keep panel-only vehicle controls out of the action hotbar.
+        if (!action.Comp.AutoPopulate)
             return;
 
         // TODO: event
@@ -840,7 +849,7 @@ public sealed partial class ActionUIController : UIController, IOnStateChanged<G
         if (!entity.CanTargetSelf)
             predicate = e => e != attachedEnt;
 
-        var range = target.CheckCanAccess ? target.Range : -1;
+        float? range = target.CheckCanAccess || target.Range > 0 ? target.Range : null;
 
         _interactionOutline?.SetEnabled(false);
         _targetOutline?.Enable(range, target.CheckCanAccess, predicate, entity.Whitelist, entity.Blacklist, null);

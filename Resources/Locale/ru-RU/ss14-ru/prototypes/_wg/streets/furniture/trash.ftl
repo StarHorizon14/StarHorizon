@@ -1,0 +1,13 @@
+ent-RMCPropTrashFull = полный мешок мусора
+    .desc = Прочный чёрный полимерный мешок, полный старого мусора. Трогать не хочется.
+ent-RMCPropBananaPeel = банановая кожура
+    .desc = Банановая кожура.
+    .suffix = RMC
+ent-RMCPropCuppaJoeLid = крышка стакана кофе The Daily Grind
+    .desc = Крышка одноразового стакана для кофе. Пластиковая, с маленьким отверстием, чтобы пить.
+ent-RMCPropCuppaJoeNoLid = пустой стакан кофе The Daily Grind
+    .desc = Пустой одноразовый стакан для кофе из The Daily Grind. В дне маленькая дырка, так что для жидкостей он уже не годится.
+ent-RMCPropCuppaJoeNoLidStack = стопка пустых стаканов The Daily Grind
+    .desc = Стопка пустых одноразовых стаканов для кофе из The Daily Grind.
+ent-RMCPropCuppaJoeLidStack = стопка крышек стаканов The Daily Grind
+    .desc = Стопка крышек для стаканов кофе из The Daily Grind.

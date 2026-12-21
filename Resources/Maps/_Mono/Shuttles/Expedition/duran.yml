@@ -2837,7 +2837,11 @@ entities:
       pos: 7.5,4.5
       parent: 1
     - type: Occluder
-      boundingBox: -0.3,-0.5,0.5,-0.2
+      polygon:
+      - -0.3,-0.2
+      - 0.5,-0.2
+      - 0.5,-0.5
+      - -0.3,-0.5
   - uid: 350
     components:
     - type: Transform
@@ -2867,7 +2871,11 @@ entities:
       pos: 8.5,3.5
       parent: 1
     - type: Occluder
-      boundingBox: 0.2,-0.5,0.5,0.3
+      polygon:
+      - 0.2,0.3
+      - 0.5,0.3
+      - 0.5,-0.5
+      - 0.2,-0.5
   - uid: 356
     components:
     - type: Transform

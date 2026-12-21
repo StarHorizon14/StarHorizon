@@ -28,15 +28,15 @@ ent-ActionLeviathingSpawn = [color=yellow]Spawn Argocyte[/color]
     .desc = Spawn an argocyte that will follow you. [color=yellow]60 second cooldown.[/color]
 ent-MobArgocyteLeviathingSpawned = { "" }
     .desc = { "" }
-ent-MobArgocyteMolderLeviathingSpawned = { ent-MobArgocyteLeviathingSpawned }
-    .desc = { ent-MobArgocyteLeviathingSpawned.desc }
-ent-MobArgocytePouncerLeviathingSpawned = { ent-MobArgocyteLeviathingSpawned }
-    .desc = { ent-MobArgocyteLeviathingSpawned.desc }
-ent-MobArgocyteGliderLeviathingSpawned = { ent-MobArgocyteLeviathingSpawned }
-    .desc = { ent-MobArgocyteLeviathingSpawned.desc }
-ent-MobArgocyteHarvesterLeviathingSpawned = { ent-MobArgocyteLeviathingSpawned }
-    .desc = { ent-MobArgocyteLeviathingSpawned.desc }
-ent-MobArgocyteCrawlerLeviathingSpawned = { ent-MobArgocyteLeviathingSpawned }
-    .desc = { ent-MobArgocyteLeviathingSpawned.desc }
+ent-MobArgocyteMolderLeviathingSpawned = { ent-MobArgocyteMolderExpeditions }
+    .desc = { ent-MobArgocyteMolderExpeditions.desc }
+ent-MobArgocytePouncerLeviathingSpawned = { ent-MobArgocytePouncerExpeditions }
+    .desc = { ent-MobArgocytePouncerExpeditions.desc }
+ent-MobArgocyteGliderLeviathingSpawned = { ent-MobArgocyteGliderExpeditions }
+    .desc = { ent-MobArgocyteGliderExpeditions.desc }
+ent-MobArgocyteHarvesterLeviathingSpawned = { ent-MobArgocyteHarvesterExpeditions }
+    .desc = { ent-MobArgocyteHarvesterExpeditions.desc }
+ent-MobArgocyteCrawlerLeviathingSpawned = { ent-MobArgocyteCrawlerExpeditions }
+    .desc = { ent-MobArgocyteCrawlerExpeditions.desc }
 ent-SpawnMobArgocyteLeviathingSpawned = { ent-MarkerBase }
     .desc = { ent-MarkerBase.desc }

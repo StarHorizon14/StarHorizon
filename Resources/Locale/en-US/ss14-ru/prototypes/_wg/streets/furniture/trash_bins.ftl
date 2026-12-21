@@ -1,0 +1,11 @@
+ent-WGStreetsTrashBinBase = trash bin
+    .desc = A street bin. Somebody will empty it one day.
+ent-WGStreetsTrashBin = { ent-WGStreetsTrashBinBase }
+    .suffix = Grey
+    .desc = { ent-WGStreetsTrashBinBase.desc }
+ent-WGStreetsTrashBinGreen = { ent-WGStreetsTrashBinBase }
+    .suffix = Green
+    .desc = { ent-WGStreetsTrashBinBase.desc }
+ent-WGStreetsTrashBinBlue = { ent-WGStreetsTrashBinBase }
+    .suffix = Blue
+    .desc = { ent-WGStreetsTrashBinBase.desc }

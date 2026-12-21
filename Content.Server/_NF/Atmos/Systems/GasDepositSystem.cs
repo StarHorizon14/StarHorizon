@@ -265,6 +265,9 @@ public sealed partial class GasDepositSystem : SharedGasDepositSystem
             return;
         }
 
+        if (WgShipRefuses(ent, args.Actor)) // WOLFGATE(ShipCommand): a commanded ship's gas sale doesn't buy from the barred
+            return; // WOLFGATE(ShipCommand)
+
         var amount = 0.0;
         foreach (var salePoint in GetNearbySalePoints(ent, gridUid))
         {

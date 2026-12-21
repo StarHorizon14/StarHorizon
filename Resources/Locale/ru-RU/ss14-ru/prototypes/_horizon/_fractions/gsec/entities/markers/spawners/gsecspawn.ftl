@@ -1,0 +1,10 @@
+ent-SpawnGSecOfficer = { ent-SpawnPointJobBase }
+    .desc = { ent-SpawnPointJobBase.desc }
+ent-SpawnGSecAgent = { ent-SpawnPointJobBase }
+    .desc = { ent-SpawnPointJobBase.desc }
+ent-SpawnGSecTech = { ent-SpawnPointJobBase }
+    .desc = { ent-SpawnPointJobBase.desc }
+ent-SpawnGSecMedic = { ent-SpawnPointJobBase }
+    .desc = { ent-SpawnPointJobBase.desc }
+ent-SpawnGSecRecruit = { ent-SpawnPointJobBase }
+    .desc = { ent-SpawnPointJobBase.desc }

@@ -1,5 +1,6 @@
 using System.Numerics;
 using Content.Server.NPC.HTN;
+using Content.Server._WG.NpcCrew.Systems; // WOLFGATE(NpcCrew)
 using Content.Shared._Horizon.CCVar;
 using Content.Shared.Ghost;
 using Content.Shared.Mind.Components;
@@ -17,6 +18,7 @@ public sealed partial class NPCSystem
 {
     [Dependency] private IPlayerManager _horizonPlayers = default!;
     [Dependency] private SharedTransformSystem _horizonTransform = default!;
+    [Dependency] private WGCrewSleepSystem _wgCrewSleep = default!; // WOLFGATE(NpcCrew)
 
     private const float HorizonDistanceCheckInterval = 2f;
 
@@ -78,10 +80,13 @@ public sealed partial class NPCSystem
         {
             if (HasComp<ActorComponent>(uid)
                 || HasComp<Content.Server._Horizon.Administration.RtsControl.RtsMoveOrderComponent>(uid) // Executing an admin RTS order
+                || HasComp<Content.Server._Horizon.ExpeditionWaves.ExpeditionWaveMobComponent>(uid) // Expedition wave mobs never sleep
                 || TryComp<MindContainerComponent>(uid, out var mind) && mind.HasMind)
                 continue;
 
-            if (!HorizonPlayerInRange(xform))
+            // WOLFGATE(NpcCrew): ship crews with something to do must work even without nearby player bodies.
+            // if (!HorizonPlayerInRange(xform))
+            if (!_wgCrewSleep.StaysAwake(uid) && !HorizonPlayerInRange(xform, WgPauseDistance(uid)))
                 _horizonScratch.Add(uid);
         }
 
@@ -100,7 +105,9 @@ public sealed partial class NPCSystem
                 continue;
             }
 
-            if (HorizonPlayerInRange(xform))
+            // WOLFGATE(NpcCrew): a crew that must stay awake wakes, whatever the distance
+            // if (HorizonPlayerInRange(xform))
+            if (_wgCrewSleep.StaysAwake(uid) || HorizonPlayerInRange(xform, WgPauseDistance(uid)))
                 _horizonScratch.Add(uid);
         }
 
@@ -120,11 +127,24 @@ public sealed partial class NPCSystem
         }
     }
 
-    private bool HorizonPlayerInRange(TransformComponent xform)
+    // WOLFGATE(NpcCrew) START: the HTN's own sleep range, as Monolith's SleepPlayerCheckRangeOverride
+    private float WgPauseDistance(EntityUid uid)
+    {
+        return TryComp<HTNComponent>(uid, out var htn) && htn.SleepPlayerCheckRangeOverride is { } range
+            ? range
+            : _horizonPauseDistance;
+    }
+    // WOLFGATE END
+
+    private bool HorizonPlayerInRange(TransformComponent xform, float distance) // WOLFGATE(NpcCrew): per-NPC distance
     {
         var map = xform.MapID;
         var pos = _horizonTransform.GetWorldPosition(xform);
-        var rangeSq = _horizonPauseDistance * _horizonPauseDistance;
+        // WOLFGATE(NpcCrew): a negative range means no player wakes this NPC, as for a crewman mounted in a vehicle
+        if (distance < 0f)
+            return false;
+
+        var rangeSq = distance * distance; // WOLFGATE(NpcCrew): was _horizonPauseDistance
 
         foreach (var (playerMap, playerPos) in _horizonPlayerPositions)
         {

@@ -1,0 +1,182 @@
+# WOLFGATE(Modsuits): MODsuit construction and module research, ported from GoobStation.
+
+- type: technology
+  id: ModsuitsTech
+  name: research-technology-modsuits
+  entityIcon: ModsuitCoreStandard
+  discipline: NFScience # Horizon: was Experimental, Frontier ignores /Prototypes/Research
+  tier: 1
+  cost: 5000
+  recipeUnlocks:
+  - ModsuitChestplate
+  - ModsuitBoots
+  - ModsuitHelmet
+  - ModsuitGauntlets
+  - ModsuitShell
+  - ModsuitPlatingExternal
+  - ModsuitCoreStandard
+  - ModsuitModuleStorageCompact
+  - ModsuitModuleStorageCase
+  - ModsuitModuleFlashlight
+  position: 1,-2
+  technologyPrerequisites:
+  - NFMagnetsTech # WG-PORT(Modsuits): Frontier ignores the upstream MagnetsTech (Research/experimental.yml); NFMagnetsTech is its magboots tech
+
+- type: technology
+  id: ModsuitEquipmentTech
+  name: research-technology-modsuit-equipment
+  entityIcon: ModsuitModuleThermalRegulator
+  discipline: NFScience # Horizon: was Experimental, Frontier ignores /Prototypes/Research
+  tier: 1
+  cost: 7500
+  recipeUnlocks:
+  - ModsuitCorePlasma
+  - ModsuitCoreStandardMicroreactor
+  - ModsuitModuleStorageLarge
+  - ModsuitModuleStorageBluespace
+  - ModsuitModuleStorageHolding
+  - ModsuitModuleWelding
+  - ModsuitModuleThermalRegulator
+  - ModsuitModuleGps
+  - ModsuitModuleVisorDiagnostic
+  - ModsuitModuleReagentScanner
+  - ModsuitModuleJointTorsion
+  - ModsuitModuleSpringlock
+  - ModsuitModuleMagneticDeployment
+  - ModsuitModuleGloveTranslator
+  - ModsuitModulePlasmaStabilizer
+  - ModsuitModuleHatStabilizer
+  - ModsuitModuleRecycler
+  - ModsuitModuleDonkRecycler
+  - ModsuitModuleKinesis
+  prerequisiteLineType: Diagonal
+  position: 0,-1
+  technologyPrerequisites:
+  - ModsuitsTech
+
+- type: technology
+  id: ModsuitEngineeringTech
+  name: research-technology-modsuit-engineering
+  entityIcon: ModsuitModuleMagboots
+  discipline: NFEngineering
+  tier: 2
+  cost: 10000
+  recipeUnlocks:
+  - ModsuitPlatingEngineer
+  - ModsuitModuleMagboots
+  - ModsuitModuleTRay
+  - ModsuitModuleTether
+  - ModsuitModuleMister
+  - ModsuitModuleHeadProtector
+  position: 2,-2
+  technologyPrerequisites:
+  - ModsuitsTech
+
+- type: technology
+  id: ModsuitAdvancedEngineeringTech
+  name: research-technology-modsuit-advanced-engineering
+  entityIcon: ModsuitModuleJetpack
+  discipline: NFEngineering
+  tier: 3
+  cost: 15000
+  recipeUnlocks:
+  - ModsuitPlatingAtmostech
+  - ModsuitModuleJetpack
+  - ModsuitModuleRadProtection
+  - ModsuitModuleResinMister
+  - ModsuitModuleAntiGravity
+  - ModsuitModuleJetpackAdvanced
+  - ModsuitModuleMagbootsAdvanced
+  - ModsuitModuleVoidBoots
+  - ModsuitModuleJumpJet
+  position: 3,-2
+  technologyPrerequisites:
+  - ModsuitEngineeringTech
+
+- type: technology
+  id: ModsuitSupplyTech
+  name: research-technology-modsuit-supply
+  entityIcon: ModsuitModuleDrill
+  discipline: NFSalvage
+  tier: 2
+  cost: 7500
+  recipeUnlocks:
+  - ModsuitPlatingMining
+  - ModsuitModuleDrill
+  - ModsuitModuleCandelaSpool
+  - ModsuitModuleOreBag
+  - ModsuitModuleClamp
+  position: 1,-1
+  technologyPrerequisites:
+  - ModsuitsTech
+
+- type: technology
+  id: ModsuitMedicalTech
+  name: research-technology-modsuit-medical
+  entityIcon: ModsuitModuleHealthAnalyzer
+  discipline: NFMedical # Horizon: was CivilianServices, Frontier ignores /Prototypes/Research
+  tier: 2
+  cost: 10000
+  recipeUnlocks:
+  - ModsuitPlatingParamedic
+  - ModsuitModuleHealthAnalyzer
+  - ModsuitModuleVisorMedical
+  - ModsuitModuleQuickCarry
+  - ModsuitModuleInjector
+  - ModsuitModuleDefibrillator
+  - ModsuitModulePatientTransport
+  - ModsuitModuleQuickCarryAdvanced
+  - ModsuitModuleNightVisor
+  prerequisiteLineType: Diagonal
+  position: 0,-3 # WG-PORT(Modsuits): was 3,6 (taken by NFSuperParts)
+  technologyPrerequisites:
+  - ModsuitsTech
+
+- type: technology
+  id: ModsuitServiceTech
+  name: research-technology-modsuit-service
+  entityIcon: ModsuitModuleBikeHorn
+  discipline: NFService # Horizon: was CivilianServices, Frontier ignores /Prototypes/Research
+  tier: 2
+  cost: 5000
+  recipeUnlocks:
+  - ModsuitModuleBikeHorn
+  - ModsuitModuleWaddle
+  - ModsuitModuleJanitorMister
+  - ModsuitModuleMouthhole
+  - ModsuitModuleBurgerDispenser
+  - ModsuitModulePaperDispenser
+  - ModsuitModuleBalloonBlower
+  - ModsuitModuleStamper
+  - ModsuitModuleFishingGlove
+  prerequisiteLineType: Diagonal
+  position: 2,-1 # WG-PORT(Modsuits): was 4,7 (taken by NFHardsuitsExperimentalProtection)
+  technologyPrerequisites:
+  - ModsuitsTech
+
+- type: technology
+  id: ModsuitSecurityTech
+  name: research-technology-modsuit-security
+  entityIcon: ModsuitModuleVisorSecurity
+  discipline: NFArsenalNfsd # Horizon: was Arsenal, Frontier ignores /Prototypes/Research
+  tier: 2
+  cost: 10000
+  recipeUnlocks:
+  - ModsuitModuleVisorSecurity
+  - ModsuitModuleHolster
+  - ModsuitModuleMegaphone
+  - ModsuitModulePepperShoulders
+  - ModsuitModuleRestraintAssist
+  - ModsuitModuleBulwark
+  - ModsuitModuleEmpShield
+  - ModsuitModuleThermalVisor
+  - ModsuitModuleShockAbsorber
+  - ModsuitModuleCriminalCapture
+  - ModsuitModuleMagneticHarness
+  - ModsuitModuleProjectileDampener
+  - ModsuitModuleShootingAssistant
+  - ModsuitPlatingSecurity
+  - ModsuitPlatingBrigMed
+  position: 0,-2 # WG-PORT(Modsuits): was 4,1 (taken by NFMatterEnergyConversion)
+  technologyPrerequisites:
+  - ModsuitsTech

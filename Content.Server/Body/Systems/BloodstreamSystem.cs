@@ -6,8 +6,12 @@ using Content.Shared.FixedPoint;
 
 namespace Content.Server.Body.Systems;
 
-public sealed class BloodstreamSystem : SharedBloodstreamSystem
+public sealed partial class BloodstreamSystem : SharedBloodstreamSystem
 {
+    [Dependency] private Content.Server._WG.Dormancy.WGDormancySystem _wgDormancy = default!; // WOLFGATE(Dormancy): skips NPC bodies nobody is near
+
+    protected override bool WgSleeps(EntityUid uid) => _wgDormancy.BodySleeps(uid); // WOLFGATE(Dormancy)
+
     public override void Initialize()
     {
         base.Initialize();

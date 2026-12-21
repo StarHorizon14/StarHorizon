@@ -293,3 +293,26 @@
   icon: { sprite: _Horizon/_Fractions/AnCo/Tiles/tile.rsi, state: processor }
   spawn: FloorTileItemProcessorArdon
   maxCount: 30
+# ----------
+# ардониевый стержень для реактора
+
+- type: entity
+  parent: [BaseItem, BaseTKAnCoContraband]
+  id: AnCoArdonFuelRod
+  name: ардониевый стержень
+  description: Топливный стержень из прессованного ардония для реактора АнКо. Распад в нём не прекращается никогда, его можно лишь сдержать.
+  suffix: StarHorizon, AnCo
+  components:
+  - type: Sprite
+    sprite: _Horizon/_Fractions/AnCo/Objects/Materials/ardon_rod.rsi
+    state: icon
+  - type: Item
+    size: Normal
+  - type: Tag
+    tags:
+    - AnCoArdonRod
+  - type: PointLight
+    radius: 1.2
+    energy: 0.6
+    color: "#f05a5a"
+    castShadows: false

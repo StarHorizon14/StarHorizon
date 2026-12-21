@@ -1,0 +1,10 @@
+names-raccoon-dataset-1 = Бандит
+names-raccoon-dataset-2 = Изгой
+names-raccoon-dataset-3 = Зорро
+names-raccoon-dataset-4 = Дымок
+names-raccoon-dataset-5 = Разведывательный
+names-raccoon-dataset-6 = Грабастик
+names-raccoon-dataset-7 = Шалтай
+names-raccoon-dataset-8 = Проказник
+names-raccoon-dataset-9 = Беда
+names-raccoon-dataset-10 = Керри

@@ -50,4 +50,4 @@ ent-NFTobaccoPouch = tobacco pouch
 ent-NFPouchPunk = punk pouch
     .desc = { ent-NFPouchBase.desc }
 ent-NFGoblinMadeTrashPouch = trashuch
-    .desc = { ent-RecyclableItemPlasticSmall.desc }
+    .desc = { ent-NFPouchBase.desc }

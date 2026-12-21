@@ -3,4 +3,4 @@ ent-HydroponicsSoilEmpty = почва
     .desc = { ent-hydroponicsSoil.desc }
 ent-HydroponicsSoilNutrition = { ent-HydroponicsSoilEmpty }
     .suffix = 0 воды, 100 питательных веществ
-    .desc = { ent-HydroponicsSoilEmpty.desc }
+    .desc = { ent-hydroponicsSoil.desc }

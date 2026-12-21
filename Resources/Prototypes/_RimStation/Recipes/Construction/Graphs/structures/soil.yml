@@ -1,0 +1,60 @@
+- type: constructionGraph
+  id: RimSoil
+  start: start
+  graph:
+    - node: start
+      edges:
+        - to: soil
+          steps:
+          - tag: DirtCraft
+            name: rim-construction-dirt-step
+            icon:
+              sprite: Objects/Misc/reagent_fillings.rsi
+              state: powderpile
+            doAfter: 1
+          - tool: Digging
+            doAfter: 3
+          completed:
+            - !type:SpawnPrototype
+              prototype: BigDirt
+              amount: 1
+            - !type:DeleteEntity {}
+
+    - node: soil
+
+- type: constructionGraph
+  id: BigSoil
+  start: start
+  graph:
+    - node: start
+      edges:
+        - to: soil
+          steps:
+          - tag: DirtCraft
+            name: rim-construction-dirt-step
+            icon:
+              sprite: Objects/Misc/reagent_fillings.rsi
+              state: powderpile
+            doAfter: 1
+          - tag: DirtCraft
+            name: rim-construction-dirt-step
+            icon:
+              sprite: Objects/Misc/reagent_fillings.rsi
+              state: powderpile
+            doAfter: 1
+          - tag: DirtCraft
+            name: rim-construction-dirt-step
+            icon:
+              sprite: Objects/Misc/reagent_fillings.rsi
+              state: powderpile
+            doAfter: 1
+          - tool: Digging
+            doAfter: 5
+          completed:
+            - !type:SpawnPrototype
+              prototype: hydroponicsSoil # RIMSTATION(Soil): this fork spells the id with a lowercase h
+              amount: 1
+            - !type:DeleteEntity {}
+
+    - node: soil
+

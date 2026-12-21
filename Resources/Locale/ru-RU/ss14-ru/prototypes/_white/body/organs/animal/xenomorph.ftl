@@ -29,4 +29,4 @@ ent-OrganXenomorphPlasmaVesselLargeQueen = { ent-OrganXenomorphPlasmaVesselLarge
 ent-OrganXenomorphPlasmaVesselSmall = маленькое хранилище плазмы
     .desc = { ent-OrganXenomorphPlasmaVessel.desc }
 ent-OrganXenomorphPlasmaVesselTiny = крошечное хранилище плазмы
-    .desc = { ent-OrganXenomorphPlasmaVesselTiny.desc }
+    .desc = { ent-OrganXenomorphPlasmaVessel.desc }

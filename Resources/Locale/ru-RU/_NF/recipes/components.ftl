@@ -25,3 +25,4 @@ construction-graph-component-computer-tabletop-board = любая настоль
 construction-graph-component-nf-pirate-toolbox = пиратский ремонтный ящик
 construction-graph-component-nf-weapon-charger-circuitboard = плата зарядной станции
 construction-graph-component-nf-glowshroom-spores = споры светогриба
+construction-graph-component-lantern = фонарь

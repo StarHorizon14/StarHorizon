@@ -3,7 +3,7 @@ using Robust.Shared.Serialization;
 namespace Content.Shared._NF.Radio;
 
 [Serializable, NetSerializable]
-public enum HandheldRadioUiKey : byte
+public enum NFHandheldRadioUiKey : byte // Horizon: unique name, engine 287+ can't resolve full enum names in yaml and _NC has the same name
 {
     Key,
 }

@@ -1,0 +1,103 @@
+# Base prototypes
+
+- type: latheRecipe
+  abstract: true
+  id: BaseWeaponRecipeRimWorld
+  category: Weapons
+  completetime: 300
+
+# Рецепты оружия
+
+- type: latheRecipe
+  parent: BaseWeaponRecipeRimWorld
+  id: WeaponSniperRimWorld
+  result: WeaponSniperRimWorld
+  materials:
+    Steel: 4000
+    Plastic: 1000
+
+- type: latheRecipe
+  parent: BaseWeaponRecipeRimWorld
+  id: WeaponPistolRimWorld
+  result: WeaponPistolRimWorld
+  materials:
+    Steel: 3000
+    Plastic: 1000
+
+- type: latheRecipe
+  parent: BaseWeaponRecipeRimWorld
+  id: WeaponShotgunRimWorld
+  result: WeaponShotgunRimWorld
+  materials:
+    Steel: 4000
+    Plastic: 1000
+
+- type: latheRecipe
+  parent: BaseWeaponRecipeRimWorld
+  id: WeaponRevolverRimWorld
+  result: WeaponRevolverRimWorld
+  materials:
+    Steel: 7000
+    Plastic: 1000
+
+- type: latheRecipe
+  parent: BaseWeaponRecipeRimWorld
+  id: WeaponRifleRimWorld
+  result: WeaponRifleRimWorld
+  materials:
+    Steel: 9000
+    Plastic: 1000
+
+- type: latheRecipe
+  parent: BaseWeaponRecipeRimWorld
+  id: WeaponHeavySMGRimWorld
+  result: WeaponHeavySMGRimWorld
+  materials:
+    Steel: 12000
+    Plastic: 3000
+
+# Другие рецепты
+
+- type: latheRecipe
+  id: MedicalTechFabCircuitboard
+  result: MedicalTechFabCircuitboard
+  completetime: 30
+  materials:
+    Steel: 5000
+    Plastic: 5000
+    Silver: 5000
+
+- type: latheRecipe
+  id: SprayBottleSpaceCleaner
+  result: SprayBottleSpaceCleaner
+  completetime: 10
+  materials:
+    Steel: 5000
+    Plastic: 5000
+    Glass: 2000
+
+- type: latheRecipe
+  id: CleanerGrenade
+  result: CleanerGrenade
+  completetime: 10
+  materials:
+    Steel: 5000
+    Plastic: 7000
+    Glass: 1000
+
+- type: latheRecipe
+  parent: BaseCircuitboardRecipe
+  id: SyndicateMicrowaveMachineCircuitboard
+  result: SyndicateMicrowaveMachineCircuitboard
+
+- type: latheRecipe
+  id: CrateEngineeringThrusterRimWorld
+  result: ThrusterFlatpack
+  completetime: 600
+  materials:
+    Steel: 3000
+    Plastic: 3000
+    Glass: 3000
+    Silver: 3000
+    Gold: 3000
+

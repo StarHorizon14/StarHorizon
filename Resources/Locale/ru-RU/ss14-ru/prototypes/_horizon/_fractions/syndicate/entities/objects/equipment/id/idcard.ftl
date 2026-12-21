@@ -1,0 +1,12 @@
+ent-SyndicateIDCardOfficer = { ent-SyndicateIDCard }
+    .suffix = Синдикат
+    .desc = { ent-SyndicateIDCard.desc }
+ent-SyndicateIDCardOperative = { ent-SyndicateIDCard }
+    .suffix = Синдикат
+    .desc = { ent-SyndicateIDCard.desc }
+ent-SyndicateIDCardMedic = { ent-SyndicateIDCard }
+    .suffix = Синдикат
+    .desc = { ent-SyndicateIDCard.desc }
+ent-SyndicateIDCardDelivery = { ent-SyndicateIDCard }
+    .suffix = Синдикат
+    .desc = { ent-SyndicateIDCard.desc }

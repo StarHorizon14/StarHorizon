@@ -1,3 +1,4 @@
+using Content.Shared.FixedPoint;
 using System.Linq;
 using System.Text;
 using Content.Client._NF.Lathe.UI; // Frontier
@@ -184,6 +185,27 @@ public sealed partial class LatheMenu : DefaultWindow
 
             sb.AppendLine(tooltipText);
         }
+
+        // Horizon: требуемые реагенты
+        if (prototype.RequiredReagents is { Count: > 0 } requiredReagents)
+        {
+            var lathe = _entityManager.GetComponent<LatheComponent>(Entity);
+            _lathe.TryGetReagentInputSolution(Entity, lathe, out _, out var inputSolution);
+
+            foreach (var (reagentId, needed) in requiredReagents)
+            {
+                if (!_prototypeManager.TryIndex(reagentId, out var reagentProto))
+                    continue;
+
+                var available = inputSolution?.GetTotalPrototypeQuantity(reagentId) ?? FixedPoint2.Zero;
+                var missing = FixedPoint2.Max(FixedPoint2.Zero, needed - available);
+
+                sb.AppendLine(missing > FixedPoint2.Zero
+                    ? Loc.GetString("lathe-menu-reagent-amount-missing", ("reagent", reagentProto.LocalizedName), ("amount", needed), ("missingAmount", missing))
+                    : Loc.GetString("lathe-menu-reagent-amount", ("reagent", reagentProto.LocalizedName), ("amount", needed)));
+            }
+        }
+        // End Horizon
 
         var desc = _lathe.GetRecipeDescription(prototype);
         if (!string.IsNullOrWhiteSpace(desc))

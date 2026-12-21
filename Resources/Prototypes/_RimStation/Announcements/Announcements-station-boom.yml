@@ -1,0 +1,172 @@
+﻿#тригера на уведомление об взрыве станции
+
+- type: entity
+  parent: PlushieLizard
+  id: AnnouncementsStart
+  name: Оповещение об уничтожение станции
+  suffix: RimStation ОПОВЕЩЯЕТ ВСЕХ ЛЮДЕЙ ОБ УНИЧТОЖЕНИИ СТАНЦИИ, НАЧАЛО РИМКИ, НЕ СПАСВНИТЬ ЕСЛИ НЕ ЗНАЕТЕ!!!!
+  components:
+  - type: TimedDespawn
+    lifetime: 7
+  - type: SpawnOnDespawn
+    prototype: AnnouncementsBccYdar
+  - type: AnnounceOnSpawn
+    message: rim-announce-station_boom-16
+    sender: rim-announce-sender-1
+    color: green
+
+- type: entity
+  parent: PlushieLizard
+  id: AnnouncementsBccYdar
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: TimedDespawn
+    lifetime: 10
+  - type: SpawnOnDespawn
+    prototype: AnnouncementsEvakStart
+  - type: AnnounceOnSpawn
+    message: rim-announce-station_boom-17
+    sender: rim-announce-sender-4
+    sound:
+      path: /Audio/Announcements/war.ogg
+    color: "#FFD700FF"
+
+- type: entity
+  parent: PlushieLizard
+  id: AnnouncementsEvakStart
+  categories: [ HideSpawnMenu ]
+  description: Вех!
+  components:
+  - type: TimedDespawn
+    lifetime: 5
+  - type: SpawnOnDespawn
+    prototype: AnnouncementsEVAKMuisc
+  - type: AnnounceOnSpawn
+    message: rim-announce-station_boom-18
+    sender: rim-announce-sender-5
+    sound:
+      path: /Audio/Announcements/shuttle_dock.ogg
+    color: red
+
+- type: entity
+  parent: PlushieLizard
+  id: AnnouncementsEVAKMuisc
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: TimedDespawn
+    lifetime: 20
+  - type: SpawnOnDespawn
+    prototype: AnnouncementsEVAKItem
+  - type: AnnounceOnSpawn
+    message: rim-announce-station_boom-19
+    sender: rim-announce-sender-5
+    sound:
+      path: /Audio/Announcements/attention.ogg
+    color: green
+
+- type: entity
+  parent: PlushieLizard
+  id: AnnouncementsEVAKItem
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: TimedDespawn
+    lifetime: 40
+  - type: SpawnOnDespawn
+    prototype: AnnouncementsEVAK2min
+  - type: AnnounceOnSpawn
+    message: rim-announce-station_boom-20
+    sender: rim-announce-sender-1
+    color: green
+
+- type: entity
+  parent: PlushieLizard
+  id: AnnouncementsEVAK2min
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: TimedDespawn
+    lifetime: 55
+  - type: SpawnOnDespawn
+    prototype: AnnouncementsEVAK1min
+  - type: AnnounceOnSpawn
+    message: rim-announce-station_boom-21
+    sender: rim-announce-sender-5
+    sound:
+      path: /Audio/Effects/explosionfar.ogg
+    color: red
+
+- type: entity
+  parent: PlushieLizard
+  id: AnnouncementsEVAK1min
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: TimedDespawn
+    lifetime: 30
+  - type: SpawnOnDespawn
+    prototype: AnnouncementsEVAK30sec
+  - type: AnnounceOnSpawn
+    message: rim-announce-station_boom-22
+    sender: rim-announce-sender-5
+    sound:
+      path: /Audio/Effects/explosionfar.ogg
+    color: red
+
+- type: entity
+  parent: PlushieLizard
+  id: AnnouncementsEVAK30sec
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: TimedDespawn
+    lifetime: 20
+  - type: SpawnOnDespawn
+    prototype: AnnouncementsEVAK10sec
+  - type: AnnounceOnSpawn
+    message: rim-announce-station_boom-23
+    sender: rim-announce-sender-5
+    sound:
+      path: /Audio/Effects/explosionfar.ogg
+    color: red
+
+- type: entity
+  parent: PlushieLizard
+  id: AnnouncementsEVAK10sec
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: TimedDespawn
+    lifetime: 15
+  - type: SpawnOnDespawn
+    prototype: AnnouncementsEVAKEnd
+  - type: AnnounceOnSpawn
+    message: rim-announce-station_boom-24
+    sender: rim-announce-sender-5
+    sound:
+      path: /Audio/Effects/explosionfar.ogg
+    color: red
+
+- type: entity
+  parent: PlushieLizard
+  id: AnnouncementsEVAKEnd
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: TimedDespawn
+    lifetime: 10
+  - type: AnnounceOnSpawn
+    message: rim-announce-station_boom-25
+    sender: rim-announce-sender-1
+    sound:
+      path: /Audio/Announcements/RoundEnd/notevenpaidforthis.ogg
+    color: green
+
+- type: entity
+  parent: PlushieLizard
+  id: AnnouncementsEvakERROR
+  name: Оповещение эвака ошибка
+  description: Вех!
+  components:
+  - type: TimedDespawn
+    lifetime: 10
+  - type: AnnounceOnSpawn
+    message: rim-announce-station_boom-26
+    sender: rim-announce-sender-6
+    sound:
+      path: /Audio/Announcements/shuttlecalled.ogg
+    color: "#FFD700FF"

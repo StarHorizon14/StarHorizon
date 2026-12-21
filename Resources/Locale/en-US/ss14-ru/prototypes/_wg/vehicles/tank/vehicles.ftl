@@ -1,0 +1,11 @@
+ent-VehicleTankBase = tank
+    .desc = A heavy armored tank built for battlefield dominance.
+ent-VehicleTank = { ent-VehicleTankBase }
+    .suffix = Drivable, Tank, Base, Tracked
+    .desc = { ent-VehicleTankBase.desc }
+ent-VehicleSPPTank = SPP tank
+    .desc = A heavy SPP battle tank.
+    .suffix = Drivable, Tank, SPP
+ent-VehicleSPPTankCommand = SPP command tank
+    .desc = A heavy SPP command tank.
+    .suffix = Drivable, Tank, SPP, Command Interior

@@ -1,6 +1,6 @@
 ent-BoxFolderStc = Папка диспетчера аванпоста
     .desc = Папка, наполненная шаблонами документов контроля трафика судов
-    .suffix = Forms
+    .suffix = Формы
 ent-PaperWrittenStcFormCitationParking = штраф за нарушение правил парковки
     .desc = { ent-Paper.desc }
 ent-PaperWrittenStcFormCitationTraffic = штраф за нарушение правил трафика
@@ -10,4 +10,6 @@ ent-PaperWrittenStcFormProsecutionRequest = запрос на возбужден
 ent-PaperWrittenStcFormTrafficLog = почасовой журнал движения
     .desc = { ent-Paper.desc }
 ent-PaperWrittenStcFormWellnessCheck = проверка благополучия
+    .desc = { ent-Paper.desc }
+ent-PaperWrittenStcTrafficWarning = предупреждение о нарушении ПДД
     .desc = { ent-Paper.desc }

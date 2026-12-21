@@ -197,14 +197,12 @@ weapon-wrap-draft-paper = Калька
 weapon-wrap-plating-gray = Серая обшивка
 weapon-wrap-cobalt-wear = Потёртый кобальт
 weapon-wrap-yellow-strike = Жёлтый удар
-
-weapon-wrap-popup-start = Вы начинаете оборачивать { THE($target) } плёнкой...
-weapon-wrap-popup-applied = Вы обернули { THE($target) } плёнкой.
-weapon-wrap-popup-removed = Вы сняли плёнку с { THE($target) }.
+weapon-wrap-popup-start = Вы начинаете оборачивать { $target } плёнкой...
+weapon-wrap-popup-applied = Вы обернули { $target } плёнкой.
+weapon-wrap-popup-removed = Вы сняли плёнку с { $target }.
 weapon-wrap-popup-same = Это оружие уже обёрнуто такой плёнкой.
 weapon-wrap-popup-factory = Заводское покрытие не снять — поверх ничего не нанести.
 weapon-wrap-verb-remove = Снять обёртку
-
 weapon-wrap-examine = Обёрнуто плёнкой: [color=yellow]{ $name }[/color].
 weapon-wrap-examine-factory = Заводское покрытие: [color=yellow]{ $name }[/color].
 weapon-wrap-item-examine = Узор плёнки: [color=yellow]{ $name }[/color].
@@ -230,7 +228,6 @@ weapon-wrap-trophy = Трофей
 weapon-wrap-trophy-veteran = Трофей: ветеран
 weapon-wrap-trophy-elite = Трофей: элита
 weapon-wrap-trophy-legend = Трофей: легенда
-
 weapon-wrap-examine-kills = Счётчик трофея: [color=gold]{ $kills }[/color] убийств — высшая ступень.
 weapon-wrap-examine-kills-next = Счётчик трофея: [color=gold]{ $kills }[/color] убийств, следующая ступень на { $next }.
 weapon-wrap-popup-trophy-up = Плёнка растёт: { $name }!

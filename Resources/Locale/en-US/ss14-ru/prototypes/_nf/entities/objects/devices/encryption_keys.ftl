@@ -5,4 +5,4 @@ ent-EncryptionKeyNfsd = NFSD encryption key
 ent-EncryptionKeyDoc = medical dispatch encryption key
     .desc = An encryption key for coordinating medical dispatch.
 ent-EncryptionKeyGreeting = greeting encryption key
-    .desc = An encryption key for the Frontier Outpost intercom.
+    .desc = An encryption key used to greet and onboard greenhorns.

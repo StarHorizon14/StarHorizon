@@ -1,10 +1,19 @@
 class YAMLEntity:
-    def __init__(self, id, name, description, suffix, parent_id = None):
+    def __init__(self, id, name, description, suffix, parent_id = None, desc_parent_id = None):
         self.id = id
         self.name = name
         self.description = description
         self.suffix = suffix
         self.parent_id = parent_id
+        # Родитель, от которого наследуется описание. Может отличаться от родителя, дающего имя
+        self.desc_parent_id = desc_parent_id
+
+    @property
+    def parents(self):
+        if not self.parent_id:
+            return []
+
+        return self.parent_id if isinstance(self.parent_id, list) else [self.parent_id]
 
 
 class YAMLElements:

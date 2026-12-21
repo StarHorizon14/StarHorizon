@@ -1,0 +1,17 @@
+ent-GSecIDCard = GSecID
+    .desc = { ent-IDCardStandard.desc }
+ent-GSecRecruitID = ID карта рекрут Горлекс
+    .desc = Удостоверение личности сотрудника «Gorlex Securities LLC».
+    .suffix = GSec
+ent-GSecAgentID = ID карта агента Горлекс
+    .desc = Удостоверение личности сотрудника «Gorlex Securities LLC».
+    .suffix = GSec
+ent-GSecTechID = ID карта техника Горлекс
+    .desc = Удостоверение личности сотрудника «Gorlex Securities LLC».
+    .suffix = GSec
+ent-GSecMedicID = ID карта санитара Горлекс
+    .desc = Удостоверение личности сотрудника «Gorlex Securities LLC».
+    .suffix = GSec
+ent-GSecOfficerID = ID карта офицера Горлекс
+    .desc = Удостоверение личности сотрудника «Gorlex Securities LLC».
+    .suffix = GSec

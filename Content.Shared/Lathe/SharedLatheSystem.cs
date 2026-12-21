@@ -1,5 +1,7 @@
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
+using Content.Shared.Chemistry.Components;
+using Content.Shared.Chemistry.EntitySystems;
 using Content.Shared.Emag.Systems;
 using Content.Shared.Examine;
 using Content.Shared.Lathe.Prototypes;
@@ -7,6 +9,7 @@ using Content.Shared.Localizations;
 using Content.Shared.Materials;
 using Content.Shared.Research.Prototypes;
 using JetBrains.Annotations;
+using Robust.Shared.Containers;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Utility;
 
@@ -20,6 +23,8 @@ public abstract partial class SharedLatheSystem : EntitySystem
     [Dependency] private IPrototypeManager _proto = default!;
     [Dependency] private SharedMaterialStorageSystem _materialStorage = default!;
     [Dependency] private EmagSystem _emag = default!;
+    [Dependency] private SharedContainerSystem _container = default!; // Horizon
+    [Dependency] private SharedSolutionContainerSystem _solution = default!; // Horizon
 
     public readonly Dictionary<string, List<LatheRecipePrototype>> InverseRecipes = new();
     public const int MaxItemsPerRequest = 10_000;
@@ -75,6 +80,9 @@ public abstract partial class SharedLatheSystem : EntitySystem
         if (ent.Comp.ReagentOutputSlotId != null)
             args.PushMarkup(Loc.GetString("lathe-menu-reagent-slot-examine"));
 
+        if (ent.Comp.ReagentInputSlotId != null) // Horizon
+            args.PushMarkup(Loc.GetString("lathe-menu-reagent-input-slot-examine"));
+
         if (ent.Comp.ProductValueModifier != null) // Frontier
             args.PushMarkup(Loc.GetString($"lathe-product-value-modifier", ("modifier", ent.Comp.ProductValueModifier))); // Frontier
 
@@ -105,7 +113,41 @@ public abstract partial class SharedLatheSystem : EntitySystem
             if (_materialStorage.GetMaterialAmount(uid, material) < adjustedAmount * amount)
                 return false;
         }
+
+        // Horizon: проверка реагентов во входной ёмкости
+        if (recipe.RequiredReagents is { Count: > 0 } requiredReagents)
+        {
+            if (!TryGetReagentInputSolution(uid, component, out _, out var solution))
+                return false;
+
+            foreach (var (reagent, needed) in requiredReagents)
+            {
+                if (solution.GetTotalPrototypeQuantity(reagent) < needed * amount)
+                    return false;
+            }
+        }
+        // End Horizon
+
         return true;
+    }
+
+    /// <summary>
+    /// Horizon. Получает раствор ёмкости, вставленной во входной слот реагентов станка.
+    /// </summary>
+    public bool TryGetReagentInputSolution(EntityUid uid,
+        LatheComponent component,
+        [NotNullWhen(true)] out Entity<SolutionComponent>? soln,
+        [NotNullWhen(true)] out Solution? solution)
+    {
+        soln = null;
+        solution = null;
+
+        if (component.ReagentInputSlotId is not { } slotId ||
+            !_container.TryGetContainer(uid, slotId, out var container) ||
+            container.ContainedEntities.Count != 1)
+            return false;
+
+        return _solution.TryGetFitsInDispenser(container.ContainedEntities[0], out soln, out solution);
     }
 
     private void OnEmagged(EntityUid uid, EmagLatheRecipesComponent component, ref GotEmaggedEvent args)

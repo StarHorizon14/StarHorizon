@@ -1,2 +1,2 @@
 ent-NFCookingBag = cooking bag
-    .desc = A bag for Cheffs to Keep their food off the floor.
+    .desc = A bag for chefs to keep their food off the floor.

@@ -12,6 +12,100 @@
       metabolismRate: 1
       effects:
       - !type:ModifyBleedAmount
+        amount: 0.5
+      - !type:HealthChange
+        damage:
+          groups:
+            Brute: 3
+          types:
+          Piercing: 2
+
+- type: reagent
+  id: AnConanitsMedTierOne
+  name: медицинские наниты
+  group: Medicine
+  desc: Вам возможно не стоит пить это
+  physicalDesc: Пульсирующее
+  flavor: medicine
+  color: "#f03c3c"
+  worksOnTheDead: true
+  metabolisms:
+    Medicine:
+      metabolismRate: 1
+      effects:
+      - !type:ModifyBleedAmount
+        amount: -3
+      - !type:HealthChange
+        damage:
+          groups:
+            Burn: -5
+            Brute: -5
+          types:
+          Piercing: -5
+          Heat: -5
+# создание репликантов наниты находят себя же в организме и реплицируют себя
+# "крит масс" критическая масса нанитов в организме
+
+- type: reagent
+  id: AnConanitsMedTierTwo
+  name: медицинские нестабильные наниты
+  group: Medicine
+  desc: Вам возможно не стоит пить это
+  physicalDesc: Пульсирующее
+  flavor: medicine
+  color: "#f03c3c"
+  worksOnTheDead: true
+  metabolisms:
+    Medicine:
+      metabolismRate: 1
+      effects:
+      - !type:ModifyBleedAmount
+        amount: -3
+      - !type:HealthChange
+        damage:
+          groups:
+            Burn: -5
+            Toxin: -5
+            Airloss: -5
+            Brute: -5
+          types:
+          Piercing: -5
+          Heat: -5
+# создание репликантов наниты находят себя же в организме и реплицируют себя
+      - !type:Jitter
+        conditions:
+        - !type:ReagentThreshold
+          min: 30.5
+      - !type:AdjustReagent
+        conditions:
+        - !type:ReagentThreshold
+          min: 30.5
+        reagent: AnConanitsMedTierTwo
+        amount: 1.5
+# "крит масс" критическая масса нанитов в организме
+      - !type:HealthChange
+        conditions:
+        - !type:ReagentThreshold
+          min: 70
+        damage:
+          types:
+            Blunt: 10
+
+
+- type: reagent
+  id: AnConanitsMedTierThree
+  name: медицинские эксперементальные наниты
+  group: Medicine
+  desc: Вам возможно не стоит пить это
+  physicalDesc: Пульсирующее
+  flavor: medicine
+  color: "#f03c3c"
+  worksOnTheDead: true
+  metabolisms:
+    Medicine:
+      metabolismRate: 1
+      effects:
+      - !type:ModifyBleedAmount
         amount: -3
       - !type:HealthChange
         damage:
@@ -32,7 +126,7 @@
         conditions:
         - !type:ReagentThreshold
           min: 20.5
-        reagent: AnConanits
+        reagent: AnConanitsMedTierThree
         amount: 1.5
 # "ускорение" если вы ускорились приняв медипен, скорее всего вы труп
       - !type:MovespeedModifier
@@ -49,6 +143,115 @@
         damage:
           types:
             Blunt: 15
+
+
+- type: reagent
+  id: AnConanitsStimTierOne
+  name: стимулирующие наниты
+  group: Medicine
+  desc: Вам возможно не стоит пить это
+  physicalDesc: Пульсирующее
+  flavor: medicine
+  color: "#f03c3c"
+  worksOnTheDead: true
+  metabolisms:
+    Medicine:
+      metabolismRate: 1
+      effects:
+      - !type:MovespeedModifier
+        walkSpeedModifier: 1.15
+        sprintSpeedModifier: 1.15
+
+- type: reagent
+  id: AnConanitsStimTierTwo
+  name: стимулирующие нестабильные наниты
+  group: Medicine
+  desc: Вам возможно не стоит пить это
+  physicalDesc: Пульсирующее
+  flavor: medicine
+  color: "#f03c3c"
+  worksOnTheDead: true
+  metabolisms:
+    Medicine:
+      metabolismRate: 1
+      effects:
+      - !type:MovespeedModifier
+        walkSpeedModifier: 1.30
+        sprintSpeedModifier: 1.30
+      - !type:HealthChange
+        damage:
+          groups:
+            Airloss: 2.5
+      - !type:MovespeedModifier
+        walkSpeedModifier: 1.5
+        sprintSpeedModifier: 1.5
+        conditions:
+        - !type:ReagentThreshold
+          min: 30.5
+      - !type:Jitter
+        conditions:
+        - !type:ReagentThreshold
+          min: 30.5
+      - !type:AdjustReagent
+        conditions:
+        - !type:ReagentThreshold
+          min: 30.5
+        reagent: AnConanitsStimTierTwo
+        amount: 1.5
+# "крит масс" критическая масса нанитов в организме
+      - !type:HealthChange
+        conditions:
+        - !type:ReagentThreshold
+          min: 70
+        damage:
+          types:
+            Blunt: 10
+
+- type: reagent
+  id: AnConanitsStimTierThree
+  name: стимулирующие эксперементальные наниты
+  group: Medicine
+  desc: Вам возможно не стоит пить это
+  physicalDesc: Пульсирующее
+  flavor: medicine
+  color: "#f03c3c"
+  worksOnTheDead: true
+  metabolisms:
+    Medicine:
+      metabolismRate: 1
+      effects:
+      - !type:MovespeedModifier
+        walkSpeedModifier: 1.5
+        sprintSpeedModifier: 1.5
+      - !type:HealthChange
+        damage:
+          groups:
+            Airloss: 5
+      - !type:MovespeedModifier
+        walkSpeedModifier: 2
+        sprintSpeedModifier: 2
+        conditions:
+        - !type:ReagentThreshold
+          min: 20.5
+      - !type:Jitter
+        conditions:
+        - !type:ReagentThreshold
+          min: 20.5
+      - !type:AdjustReagent
+        conditions:
+        - !type:ReagentThreshold
+          min: 20.5
+        reagent: AnConanitsStimTierThree
+        amount: 2
+# "крит масс" критическая масса нанитов в организме
+      - !type:HealthChange
+        conditions:
+        - !type:ReagentThreshold
+          min: 70
+        damage:
+          types:
+            Blunt: 10
+
 
 - type: reagent
   id: AnCoCompoundSpeed

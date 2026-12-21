@@ -25,3 +25,6 @@ ent-WallChromiteCobblebrickNeptunium = { ent-NFWallChromiteCobblebrick }
 ent-WallChromiteCobblebrickTorium = { ent-NFWallChromiteCobblebrick }
     .desc = Жила руды, богатая торием. Чрезвычайно твердая.
     .suffix = Торий
+ent-WallShuttleInteriorIndestructible = стена шаттла
+    .desc = Удерживает воздух внутри, а ассистентов снаружи.
+    .suffix = неразрушимый, Интерьер

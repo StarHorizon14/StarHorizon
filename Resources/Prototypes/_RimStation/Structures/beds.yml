@@ -1,0 +1,36 @@
+- type: entity
+  parent: Bed
+  id: BedWood
+  name: деревянная кровать
+  description: Обыкновенная кровать из дерева, но без матраса.
+  components:
+  - type: Sprite
+    sprite: _RimStation/Structures/furniture.rsi
+    state: bed-wood
+  - type: HealOnBuckle
+    damage:
+      types:
+        Poison: -0.2
+        Cold: -0.4
+        Blunt: -0.2
+  - type: Construction
+    graph: BedWood
+    node: BedWoodDone
+  - type: Damageable
+    damageModifierSet: Wood
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 75
+      behaviors:
+      - !type:DoActsBehavior
+        acts: ["Destruction"]
+      - !type:PlaySoundBehavior
+        sound:
+          collection: WoodDestroy
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          MaterialWoodPlank:
+            min: 1
+            max: 5

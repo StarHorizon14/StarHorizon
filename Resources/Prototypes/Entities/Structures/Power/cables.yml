@@ -26,6 +26,9 @@
   parent: CablePhysBase
   id: CableBase
   components:
+  - type: ShipRepairable # WOLFGATE(ShipRepair): repairable by crew and the Mono repair tool
+    repairTime: 0.5
+    repairCost: 1
   - type: Visibility
     layer: 1
   - type: Sprite

@@ -35,7 +35,13 @@ public sealed partial class ProjectileSystem : SharedProjectileSystem
             || component.ProjectileSpent || component is { Weapon: null, OnlyCollideWhenShot: true })
             return;
 
-        var target = args.OtherEntity;
+        ProjectileCollide((uid, component, args.OurBody), args.OtherEntity);
+    }
+
+    // WOLFGATE(Vehicles): the hit logic is callable without a physics contact, for rounds that stop at a fixed point.
+    public override void ProjectileCollide(Entity<ProjectileComponent, Robust.Shared.Physics.Components.PhysicsComponent> projectile, EntityUid target, Robust.Shared.Map.MapCoordinates? collisionCoordinates = null)
+    {
+        var (uid, component, ourBody) = projectile;
         // it's here so this check is only done once before possible hit
         var attemptEv = new ProjectileReflectAttemptEvent(uid, component, false);
         RaiseLocalEvent(target, ref attemptEv);
@@ -128,8 +134,8 @@ public sealed partial class ProjectileSystem : SharedProjectileSystem
         {
             _guns.PlayImpactSound(target, modifiedDamage, component.SoundHit, component.ForceSound);
 
-            if (!args.OurBody.LinearVelocity.IsLengthZero())
-                _sharedCameraRecoil.KickCamera(target, args.OurBody.LinearVelocity.Normalized());
+            if (!ourBody.LinearVelocity.IsLengthZero())
+                _sharedCameraRecoil.KickCamera(target, ourBody.LinearVelocity.Normalized());
         }
 
         if (component.DeleteOnCollide && component.ProjectileSpent)

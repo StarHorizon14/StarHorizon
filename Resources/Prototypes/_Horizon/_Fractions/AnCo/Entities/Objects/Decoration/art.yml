@@ -1,0 +1,194 @@
+- type: entity
+  abstract: true
+  parent: [NFBasePoster]
+  id: AnCoPosterRolledBase
+  description: A rolled up contraband poster.
+  suffix: rolled
+  components:
+  - type: Sprite
+    sprite: _Horizon/_Fractions/AnCo/Objects/Decoration/posters.rsi
+    state: poster-tube
+  - type: StaticPrice
+    price: 1000
+    vendPrice: 15000
+
+# region posters random
+- type: entity
+  parent: AnCoPosterRolledBase
+  id: AnCoPosterRolledMoney
+  name: Активы растут
+  description: Активы корпорации растут и все благодаря вам, вы наш лучший сотрудник!
+  components:
+  - type: NFWallmountable
+    spawn: AnCoPosterMoney
+
+- type: entity
+  parent: AnCoPosterRolledBase
+  id: AnCoPosterRolledCorporate
+  name: Корпорат помнит вас
+  description: Корпорат помнит героев. Героев несущих свет Ардония в каждый уголок галактики.
+  components:
+  - type: NFWallmountable
+    spawn: AnCoPosterCorporate
+
+- type: entity
+  parent: AnCoPosterRolledBase
+  id: AnCoPosterRolledErotic
+  name: Новый выпуск G&G
+  description: Встречайте новую модель журнала G&G. Ищите ее в 37 выпуске!
+  components:
+  - type: NFWallmountable
+    spawn: AnCoPosterErotic
+
+- type: entity
+  parent: AnCoPosterRolledBase
+  id: AnCoPosterRolledStarDust
+  name: СтарДаст
+  description: Каждый грам Ардония и Казмия который вы держите и видите произвели именно они
+  components:
+  - type: NFWallmountable
+    spawn: AnCoPosterStarDust
+
+- type: entity
+  parent: AnCoPosterRolledBase
+  id: AnCoPosterRolledCore
+  name: ядро 53743
+  description: Продукт под номером "53743", что был снят с производства.
+  components:
+  - type: NFWallmountable
+    spawn: AnCoPosterCore
+
+- type: entity
+  parent: AnCoPosterRolledBase
+  id: AnCoPosterRolledJoin
+  name: Вступай в АнКо
+  description: Вступи в АнКо, к лучшим из лучших, бесплатное проживание, пропитание и простой карьерный рост
+  components:
+  - type: NFWallmountable
+    spawn: AnCoPosterJoin
+
+- type: entity
+  parent: AnCoPosterRolledBase
+  id: AnCoPosterRolledMiliGalax
+  name: МилиГалакс
+  description: Они наше оружие, они наша защита, они наши великие воины
+  components:
+  - type: NFWallmountable
+    spawn: AnCoPosterMiliGalax
+
+- type: entity
+  parent: AnCoPosterRolledBase
+  id: AnCoPosterRolledSubea
+  name: Сабеа
+  description: Они производят лучшие лекарства, импланты, и спасают жизни даже обреченных на смерть сотрудников
+  components:
+  - type: NFWallmountable
+    spawn: AnCoPosterSubea
+
+- type: entity
+  parent: AnCoPosterRolledBase
+  id: AnCoPosterRolledCitadel
+  name: Цитадель
+  description: Цитадель место доступное только избранным, только для тех кто знает слишком много
+  components:
+  - type: NFWallmountable
+    spawn: AnCoPosterCitadel
+
+- type: entity
+  parent: AnCoPosterRolledBase
+  id: AnCoPosterRolledRipsoid
+  name: рипсоид
+  description: Флагманский  продукт "Рипсоид". Ни боли, ни страха.
+  components:
+  - type: NFWallmountable
+    spawn: AnCoPosterRipsoid
+
+- type: entity
+  parent: AnCoPosterRolledBase
+  id: AnCoPosterRolledDCS
+  name: Департамент КБ
+  description: ДКБ следит за вами, за каждым вашим шагом, все ради вашей же безопасности конечно
+  components:
+  - type: NFWallmountable
+    spawn: AnCoPosterDCS
+
+- type: entity
+  parent: AnCoPosterRolledBase
+  id: AnCoPosterRolledAnCo
+  name: Мы корпорация
+  description: Наши главные дочерние компании MiliGalax, StarDust и Subea, именно на этих трех китах держится корпорация
+  components:
+  - type: NFWallmountable
+    spawn: AnCoPosterAnCo
+
+- type: entity
+  parent: AnCoPosterRolledBase
+  id: AnCoPosterRolledShips
+  name: лучший флот
+  description: Лучшие шаттлы во всей галактике! Всего за-...
+  components:
+  - type: NFWallmountable
+    spawn: AnCoPosterShips
+
+- type: entity
+  parent: AnCoPosterRolledBase
+  id: AnCoPosterRolledAnCologo
+  name: любовь АнКо
+  description: Усердно работайте на лучшую корпорацию в галактике, и она полюбит вас!
+  components:
+  - type: NFWallmountable
+    spawn: AnCoPosterAnCologo
+
+- type: entity
+  parent: AnCoPosterRolledBase
+  id: AnCoPosterRolledReactor
+  name: лучшие продукты АнКо
+  description: Два лучших продукта АнКо! Реактор и мини-реактор на EFS. Меньше размер - больше энергии!
+  components:
+  - type: NFWallmountable
+    spawn: AnCoPosterReactor
+
+- type: entity
+  parent: AnCoPosterRolledBase
+  id: AnCoPosterRolledTemperature
+  name: осторожно горячо
+  description: Плакат предупреждает вас о том, что Ардоний очень горячий.
+  components:
+  - type: NFWallmountable
+    spawn: AnCoPosterTemperature
+
+- type: entity
+  parent: AnCoPosterRolledBase
+  id: AnCoPosterRolledPower
+  name: Сила корпората
+  description: Корпорат уничтожит каждого на своем пути, ради вас, ради корпорации
+  components:
+  - type: NFWallmountable
+    spawn: AnCoPosterPower
+
+- type: entity
+  parent: AnCoPosterRolledBase
+  id: AnCoPosterRolledSifina
+  name: Сифина
+  description: Мифический корабль который больше самого Горизонта Событий
+  components:
+  - type: NFWallmountable
+    spawn: AnCoPosterSifina
+
+- type: entity
+  parent: AnCoPosterRolledBase
+  id: AnCoPosterRolledLoading
+  name: Загрузка
+  description: Вот сейчас все будет. А. Постойте, это просто плакат
+  components:
+  - type: NFWallmountable
+    spawn: AnCoPosterLoading
+
+- type: entity
+  parent: AnCoPosterRolledBase
+  id: AnCoPosterRolledArdon
+  name: Наш Ардоний
+  description: Ардоний это достояние корпорации, он его кровь и нейроны, и мы должны защитить его любой ценой, от рук врагов корпорации
+  components:
+  - type: NFWallmountable
+    spawn: AnCoPosterArdon

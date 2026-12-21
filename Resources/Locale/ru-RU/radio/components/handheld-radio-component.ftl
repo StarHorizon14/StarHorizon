@@ -6,6 +6,8 @@ handheld-radio-component-channel-set = Включён { $channel } канал
 handheld-radio-component-chennel-examine = Выбранный канал: { $channel }.
 # Frontier
 handheld-radio-component-toggle = Переключить микрофон
+handheld-radio-button-label-speaker = Динамик
+handheld-radio-button-label-mic = Микрофон
 # Nuclear-14-Start
 handheld-radio-menu-title = Ручное радио
 handheld-radio-current-text-frequency = Частота вещания

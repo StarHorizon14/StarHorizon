@@ -54,6 +54,9 @@ public abstract partial class SharedBloodstreamSystem : EntitySystem
         SubscribeLocalEvent<BloodstreamComponent, RejuvenateEvent>(OnRejuvenate);
     }
 
+    // WOLFGATE(Dormancy): only the server knows where the players are.
+    protected virtual bool WgSleeps(EntityUid uid) => false;
+
     public override void Update(float frameTime)
     {
         base.Update(frameTime);
@@ -66,6 +69,7 @@ public abstract partial class SharedBloodstreamSystem : EntitySystem
                 continue;
 
             bloodstream.NextUpdate += bloodstream.AdjustedUpdateInterval;
+            if (WgSleeps(uid)) continue; // WOLFGATE(Dormancy): an NPC body no player is near on a planet skips its upkeep
             DirtyField(uid, bloodstream, nameof(BloodstreamComponent.NextUpdate)); // needs to be dirtied on the client so it can be rerolled during prediction
 
             if (!SolutionContainer.ResolveSolution(uid, bloodstream.BloodSolutionName, ref bloodstream.BloodSolution, out var bloodSolution))

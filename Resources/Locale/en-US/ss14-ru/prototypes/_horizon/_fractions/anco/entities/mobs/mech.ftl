@@ -10,3 +10,6 @@ ent-AnCoMechTitanDungeon = АМЕ Титан
 ent-AnCoMechBegemothDungeon = АМЕ Бегемот
     .desc = Большой, толстый, неповоротливый, его название говорит само за себя.
     .suffix = StarHorizon, AnCo, Dungeon
+ent-AnCoMechPredatorDungeon = АМЕ Охотник
+    .desc = Быстрый, тонкий, поворотливый, все что нужно для эффективной охоты.
+    .suffix = StarHorizon, AnCo, Dungeon

@@ -10,10 +10,14 @@ ent-MobCatElCapo = El Capo
     .desc = Wanted for countless cat crimes.
 ent-MobCatCurie = Curie
     .desc = Slime? Cat? What are you?
+ent-MobCatCaddy = Caddy
+    .desc = A cat with a medical degree!
 ent-MobCatClugg = Clugg
     .desc = A prehistoric saber-toothed cat. Loves steak.
 ent-MobCatMistake = Mistake
     .desc = ???
+ent-MobCatSiamese = Pasha
+    .desc = A precious and pampurred feline.
 ent-MobCatBloodCult = blood cult cat
     .desc = Founded the Blood Cult out of boredom.
 ent-EldritchPushGun = eldritch hand gun
@@ -22,3 +26,5 @@ ent-ActionEldritchPush = [color=yellow]Force Push[/color]
     .desc = Summon forth an eldritch hand. [color=yellow]5 minute cooldown.[/color]
 ent-MobKoboldYipyip = Yip Yip
     .desc = He lives in a pineapple on the Frontier!
+ent-MobMouse3 = { ent-MobMouse }
+    .desc = A cute multi-colored mousey support pet!

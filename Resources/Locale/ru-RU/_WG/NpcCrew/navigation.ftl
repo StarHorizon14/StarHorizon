@@ -1,0 +1,54 @@
+wg-crew-setup-navigation-tuning = Настройка полёта...
+wg-crew-setup-navigation-help = Настройте лётные ограничения этого сценария. Выбор профиля заменяет значения ниже; правки остаются локальными, пока вы не создадите экипаж или не сохраните его настройки. Зазор корпуса по-прежнему применяется к дистанциям орбиты.
+wg-crew-setup-navigation-profile = Навигационный профиль
+wg-crew-setup-navigation-custom = Свои значения
+wg-crew-setup-navigation-defaults = Безопасные значения
+wg-crew-navigation-freight = Грузовоз
+wg-crew-navigation-warship = Военный корабль
+wg-crew-navigation-raider = Налётчик
+wg-crew-navigation-hunter = Охотник
+wg-crew-setup-navigation-reset = Сбросить настройку полёта к безопасным значениям
+wg-crew-setup-navigation-bounds = Допустимый диапазон: от { $min } до { $max }
+wg-crew-setup-navigation-invalid-value = Настройка полёта: { $setting } должно быть конечным числом от { $min } до { $max }.
+wg-crew-setup-navigation-invalid-hold = Настройка полёта: допуск возврата на позицию не должен превышать предел дрейфа на позиции.
+wg-crew-setup-navigation-category-speeds = Скорости
+wg-crew-setup-navigation-category-handling = Управляемость
+wg-crew-setup-navigation-category-clearances = Зазоры
+wg-crew-setup-navigation-category-docking = Стыковка
+wg-crew-setup-navigation-cruise-speed = Скорость перелёта (м/с, 0 = максимум корпуса)
+wg-crew-setup-navigation-follow-speed = Скорость следования / сопровождения (м/с, 0 = максимум корпуса)
+wg-crew-setup-navigation-loiter-speed = Скорость барражирования (м/с)
+wg-crew-setup-navigation-circle-speed = Скорость кружения (м/с)
+wg-crew-setup-navigation-attack-speed = Скорость атаки (м/с, 0 = максимум корпуса)
+wg-crew-setup-navigation-hold-correction-speed = Скорость коррекции на позиции (м/с)
+wg-crew-setup-navigation-near-target-speed = Скорость у цели (м/с, 0 = максимум корпуса)
+wg-crew-setup-navigation-maximum-turn-rate = Максимальная скорость поворота (рад/с)
+wg-crew-setup-navigation-orbit-lookahead-angle = Угол упреждения на орбите (градусы)
+wg-crew-setup-navigation-thrust-multiplier = Множитель линейной тяги
+wg-crew-setup-navigation-angular-thrust-multiplier = Множитель тяги поворота
+wg-crew-setup-navigation-braking-lookahead = Упреждение торможения (секунды)
+wg-crew-setup-navigation-speed-tolerance = Допуск скорости (м/с)
+wg-crew-setup-navigation-arrival-speed = Допуск скорости прибытия (м/с)
+wg-crew-setup-navigation-hold-angular-speed = Допуск поворота на позиции (рад/с)
+wg-crew-setup-navigation-navigation-clearance = Зазор корпуса (метры)
+wg-crew-setup-navigation-hold-range = Предел дрейфа на позиции (метры)
+wg-crew-setup-navigation-hold-return-range = Допуск возврата на позицию (метры)
+wg-crew-setup-navigation-escort-range = Допуск строя (метры)
+wg-crew-setup-navigation-escort-heading-range = Дистанция курса в строю (метры)
+wg-crew-setup-navigation-attack-range = Минимальный радиус атаки (метры)
+wg-crew-setup-navigation-evasion-buffer = Зазор уклонения (метры)
+wg-crew-setup-navigation-evasion-lookahead = Упреждение уклонения (секунды)
+wg-crew-setup-navigation-dock-approach-speed = Скорость подхода к стыковке (м/с)
+wg-crew-setup-navigation-dock-creep-speed = Скорость финального подхода к стыковке (м/с)
+wg-crew-setup-navigation-undock-speed = Скорость расстыковки (м/с)
+wg-crew-setup-navigation-dock-evasion-buffer = Зазор уклонения при стыковке (метры)
+wg-crew-setup-navigation-dock-evasion-lookahead = Упреждение уклонения при стыковке (секунды)
+wg-crew-setup-navigation-dock-standoff = Дистанция подхода к стыковке (метры)
+wg-crew-setup-navigation-dock-alignment-range = Дистанция выравнивания для стыковки (метры)
+wg-crew-setup-navigation-dock-standoff-range = Допуск подхода к стыковке (метры)
+wg-crew-setup-navigation-dock-creep-range = Финальный допуск стыковки (метры)
+wg-crew-setup-navigation-dock-settle-speed = Допуск скорости при фиксации стыковки (м/с)
+wg-crew-setup-navigation-dock-settle-turn-rate = Допуск поворота при фиксации стыковки (рад/с)
+wg-crew-setup-navigation-dock-approach-timeout = Тайм-аут подхода к стыковке (секунды)
+wg-crew-setup-navigation-dock-settle-timeout = Тайм-аут фиксации стыковки (секунды)
+wg-crew-setup-navigation-dock-creep-timeout = Тайм-аут финального подхода к стыковке (секунды)

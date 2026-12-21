@@ -1,0 +1,11 @@
+marking-FelinidLeopard = Леопардовый хвост
+marking-FelinidLeopard-m_tail_leopard_primary = Основной
+marking-FelinidLeopard-m_tail_leopard_tertiary = Пятнышки
+marking-FelinidCatBig = Хвост большой кошки
+marking-FelinidCatBig-m_tail_catbig_primary = Основной
+marking-FelinidTigerDouble = Двойной тигриный хвост
+marking-FelinidTigerDouble-m_tail_tiger2_ = Основной
+marking-FelinidTigerDouble-m_tail_tiger2_secondary = Кончик
+marking-FelinidTigerDouble-m_tail_tiger2_tertiary = Полосы
+marking-FelinidDouble = Двойной кошачий хвост
+marking-FelinidDouble-m_tail_twocat = Основной

@@ -1,0 +1,9 @@
+ent-ClothingUnderwearBigBraAnCo = казмиевый топ
+    .desc = Стандартизированный топ из нановолокна казмия, такая же ткань, только еще и прочная.
+    .suffix = StarHorizon, AnCo
+ent-ClothingUnderwearMediumBraAnCo = казмиевый лифчик
+    .desc = Стандартизированный лифчик из нановолокна казмия, такая же ткань, только еще и прочная.
+    .suffix = StarHorizon, AnCo
+ent-ClothingUnderwearSmallBraAnCo = казмиевое бикини
+    .desc = Стандартизированный бикини из нановолокна казмия, такая же ткань, только еще и прочная.
+    .suffix = StarHorizon, AnCo

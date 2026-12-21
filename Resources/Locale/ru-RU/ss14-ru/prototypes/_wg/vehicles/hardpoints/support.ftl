@@ -1,0 +1,12 @@
+ent-VehicleTankWarningArray = встроенный оружейный сенсорный блок
+    .desc = Встроенный сенсорный блок, повышающий скорострельность бортового оружия.
+ent-VehicleTankOverdriveEnhancer = форсажный усилитель
+    .desc = Навесной форсажный усилитель поддержки для танка.
+ent-VehicleTankArtilleryModule = артиллерийский модуль
+    .desc = Модуль артиллерийской поддержки для танка.
+ent-VehicleHumveeSnowplow = снегоочиститель хамви
+    .desc = Усиленный отвал-насадка для хамви.
+ent-VehicleHumveeHatch = люк хамви
+    .desc = Узел люка для хамви.
+ent-RMCAPCFreightStorage = грузовой отсек БТР
+    .desc = Грузовой контейнер для слотов поддержки БТР.

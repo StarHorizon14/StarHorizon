@@ -104,9 +104,9 @@ public sealed class EntityHealthBarOverlay : Overlay
 
             // Hardcoded width of the progress bar because it doesn't match the texture.
             const float startX = 8f;
-            var endX = widthOfMob - 8f;
+            var endX = MathF.Max(startX, widthOfMob - 8f); // Horizon: mobs narrower than the margins
 
-            var xProgress = (endX - startX) * deathProgress.ratio + startX;
+            var xProgress = (endX - startX) * Math.Clamp(deathProgress.ratio, 0f, 1f) + startX; // Horizon: damage can pass the threshold before the state changes
 
             var boxBackground = new Box2(new Vector2(startX, 0f) / EyeManager.PixelsPerMeter, new Vector2(endX, 3f) / EyeManager.PixelsPerMeter);
             boxBackground = boxBackground.Translated(position);

@@ -1,0 +1,9 @@
+ent-CigaretteSparkler = бенгальская сигарета
+    .desc = Ненастоящая сигарета, потрескивающая крошечными искрами.
+    .suffix = foolssparkler
+ent-CigaretteBubble = сигарета с пузырями
+    .desc = Ненастоящая сигарета, выдувающая пузыри.
+    .suffix = foolsbubble
+ent-CigaretteBluespace = блюспейс сигарета
+    .desc = Ненастоящая сигарета, испускающая измельчённую блюспейс руду. Какое расточительство.
+    .suffix = foolsbluespace

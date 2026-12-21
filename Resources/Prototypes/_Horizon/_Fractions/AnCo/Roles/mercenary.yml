@@ -1,6 +1,39 @@
 - type: playTimeTracker
   id: JobAnCoMercenary
 
+- type: playTimeTracker
+  id: JobAnCoProdavan
+
+- type: job
+  id: AnCoProdavan
+  name: job-name-anco-prodavan
+  description: job-description-anco-prodavan
+  playTimeTracker: JobAnCoProdavan
+  salary: 80000
+  requirements:
+    - !type:OverallPlaytimeRequirement
+      time: 10 # бугагага
+  icon: "JobIconProdavanAnCo"
+  supervisors: job-supervisors-hire
+  weight: 2 # Prioritize station & department jobs
+  displayWeight: 20 # Second from the bottom
+  access:
+  - Mercenary
+  - AccessAnCoCadet
+  - AccessAnCoOfficer
+  accessGroups:
+  - GeneralAccess
+  forceFaction: FactionAnCo
+  startingGear: BaseAnCoGearProdavan
+  whitelisted: true # бугагага
+  newPlayerMessage: false
+  special:
+  - !type:GiveItemOnHolidaySpecial # Even pirates get a piece of cake.
+    holiday: FrontierBirthday
+    prototype: FrontierBirthdayGift
+  - !type:AddImplantSpecial
+    implants: [ AnCoImplantCorpLang ]
+
 - type: job
   id: AnCoMercenary
   name: job-name-anco-mercenary
@@ -8,8 +41,11 @@
   playTimeTracker: JobAnCoMercenary
   salary: 12500
   requirements:
-    - !type:OverallPlaytimeRequirement
-      time: 10 # бугагага
+  - !type:OverallPlaytimeRequirement
+    time: 86400 # 24 hours
+  - !type:DepartmentTimeRequirement
+    department: Security
+    time: 10800 # 3 hrs
   icon: "JobIconContractorAnCo"
   supervisors: job-supervisors-hire
   weight: 3 # Prioritize station & department jobs
@@ -22,7 +58,7 @@
   - GeneralAccess
   forceFaction: FactionAnCo
   startingGear: BaseAnCoGear
-  whitelisted: true # бугагага
+  whitelisted: false # бугагага
   newPlayerMessage: false
   special:
   - !type:GiveItemOnHolidaySpecial # Even pirates get a piece of cake.
@@ -43,3 +79,16 @@
         sprite: _Horizon/_Fractions/AnCo/Markers/markers.rsi
   - type: SpawnPoint
     job_id: AnCoMercenary
+
+- type: entity
+  id: SpawnPointAnCoProdavan
+  parent: SpawnPointPassenger
+  name: спавнер продаван АнКо
+  components:
+  - type: Sprite
+    layers:
+      - state: green
+      - state: cadet
+        sprite: _Horizon/_Fractions/AnCo/Markers/markers.rsi
+  - type: SpawnPoint
+    job_id: AnCoProdavan

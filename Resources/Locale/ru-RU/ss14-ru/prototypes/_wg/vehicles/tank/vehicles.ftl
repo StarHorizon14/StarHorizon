@@ -1,0 +1,11 @@
+ent-VehicleTankBase = танк
+    .desc = Тяжёлый бронированный танк для господства на поле боя.
+ent-VehicleTank = { ent-VehicleTankBase }
+    .suffix = Управляемый, Танк, Базовый, Гусеничный
+    .desc = { ent-VehicleTankBase.desc }
+ent-VehicleSPPTank = танк СПН
+    .desc = Тяжёлый боевой танк СПН.
+    .suffix = Управляемый, Танк, SPP
+ent-VehicleSPPTankCommand = командирский танк СПН
+    .desc = Тяжёлый командирский танк СПН.
+    .suffix = Управляемый, Танк, SPP, Интерьер командования

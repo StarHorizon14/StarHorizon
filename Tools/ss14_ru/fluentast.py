@@ -85,7 +85,7 @@ class FluentAstJunk:
 
 class FluentSerializedMessage:
     @classmethod
-    def from_yaml_element(cls, id, value, attributes, parent_id = None, raw_key = False):
+    def from_yaml_element(cls, id, value, attributes, parent_id = None, raw_key = False, desc_parent_id = None):
         if not value and not id and not parent_id:
             return None
 
@@ -95,9 +95,12 @@ class FluentSerializedMessage:
         if isinstance(parent_id, list):
             parent_id = parent_id[0]
 
+        if not desc_parent_id:
+            desc_parent_id = parent_id
+
         if len(list(filter(lambda attr: attr.id == 'desc', attributes))) == 0:
-            if parent_id:
-                attributes.append(FluentAstAttribute('desc', '{ ' + FluentSerializedMessage.get_key(parent_id) + '.desc' + ' }'));
+            if desc_parent_id:
+                attributes.append(FluentAstAttribute('desc', '{ ' + FluentSerializedMessage.get_key(desc_parent_id) + '.desc' + ' }'));
             else:
                 attributes.append(FluentAstAttribute('desc', '{ "" }'))
 
@@ -111,8 +114,8 @@ class FluentSerializedMessage:
                 full_message = cls.add_attr(full_message, attr.id, fluent_newlines, raw_key=raw_key)
 
             desc_attr = py_.find(attributes, lambda a: a.id == 'desc')
-            if not desc_attr and parent_id:
-                full_message = cls.add_attr(full_message, 'desc', '{ ' + FluentSerializedMessage.get_key(parent_id) + '.desc' + ' }')
+            if not desc_attr and desc_parent_id:
+                full_message = cls.add_attr(full_message, 'desc', '{ ' + FluentSerializedMessage.get_key(desc_parent_id) + '.desc' + ' }')
 
             return full_message
 

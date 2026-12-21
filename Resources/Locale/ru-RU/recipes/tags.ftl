@@ -92,6 +92,7 @@ construction-graph-tag-ripley-central-control-module = центральный м
 construction-graph-tag-ripley-peripherals-control-module = модуль управления периферией Рипли
 # структуры
 construction-graph-tag-door-electronics-circuit-board = плата электроники шлюза
+construction-graph-tag-station-ai-core-electronics = электроника ядра ИИ станции
 construction-graph-tag-firelock-electronics-circuit-board = плата электроники противопожарного шлюза
 construction-graph-tag-conveyor-belt-assembly = сборка конвейерной ленты
 # инструменты

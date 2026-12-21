@@ -1,4 +1,4 @@
-ent-BaseMothershipComputer = { ent-BaseStructureDisableToolUse }
+ent-BaseMothershipComputer = { ent-ComputerShipyard }
     .desc = Used on motherships to purchase and sell ships without returning to a station.
     .suffix = Mothership
 ent-SellOnlyMothershipComputer = sell only shipyard console
@@ -14,4 +14,6 @@ ent-GasbenderMothershipComputer = gasbender shipyard console
 ent-CrescentMothershipComputer = crescent shipyard console
     .desc = { ent-BaseMothershipComputer.desc }
 ent-EdisonMothershipComputer = edison shipyard console
+    .desc = { ent-BaseMothershipComputer.desc }
+ent-AmbitionMothershipComputer = Ambition shipyard console
     .desc = { ent-BaseMothershipComputer.desc }

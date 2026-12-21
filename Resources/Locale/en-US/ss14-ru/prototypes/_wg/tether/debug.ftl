@@ -1,0 +1,9 @@
+ent-WGRopeAttachPointDebug = tether eye
+    .desc = A ring bolted to the hull. Rope can be tied to it.
+    .suffix = Debug
+ent-WGRopeCoilDebug = rope coil
+    .desc = A coil of plain rope. Use it on one tether eye, then on another.
+    .suffix = Debug, Full
+ent-WGRopeCoilDebug1 = { ent-WGRopeCoilDebug }
+    .suffix = Debug, 1
+    .desc = { ent-WGRopeCoilDebug.desc }

@@ -8,6 +8,9 @@
     snap:
     - Window
   components:
+  - type: ShipRepairable # WOLFGATE(ShipRepair): repairable by crew and the Mono repair tool
+    repairTime: 3
+    repairCost: 3
   - type: Anchorable
     flags:
     - Anchorable
@@ -141,6 +144,9 @@
     snap:
     - Window
   components:
+  - type: ShipRepairable # WOLFGATE(ShipRepair): repairable by crew and the Mono repair tool
+    repairTime: 2
+    repairCost: 2
   - type: WallMount
     arc: 360 # interact despite grilles
   - type: Tag

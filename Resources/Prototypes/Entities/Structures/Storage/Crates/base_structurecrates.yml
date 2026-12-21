@@ -25,6 +25,7 @@
     - state: paper
       sprite: Structures/Storage/Crates/labels.rsi
       map: ["enum.PaperLabelVisuals.Layer"]
+  - type: Climbable # Horizon: crates can be climbed onto
   - type: InteractionOutline
   - type: Physics
   - type: Fixtures

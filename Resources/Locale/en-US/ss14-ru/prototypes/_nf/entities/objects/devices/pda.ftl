@@ -1,7 +1,7 @@
 ent-MusicBasePDA = { "" }
     .desc = { "" }
-ent-NFAdminPDA = { ent-MusicBasePDA }
-    .desc = { ent-MusicBasePDA.desc }
+ent-NFAdminPDA = { ent-AdminPDA }
+    .desc = { ent-AdminPDA.desc }
 ent-MercenaryPDA = mercenary PDA
     .desc = This PDA smells of war.
 ent-PilotPDA = pilot PDA

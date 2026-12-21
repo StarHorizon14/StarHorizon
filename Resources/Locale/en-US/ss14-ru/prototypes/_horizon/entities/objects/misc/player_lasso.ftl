@@ -1,0 +1,12 @@
+ent-BasePlayerLasso = { ent-BaseItem }
+    .desc = { ent-BaseItem.desc }
+ent-PlayerLassoShort = short lasso
+    .desc = A short length of sturdy rope for tethering another person to you. They can walk freely within its length before it pulls taut.
+ent-PlayerLasso = lasso
+    .desc = A length of sturdy rope for tethering another person to you. They can walk freely within its length before it pulls taut.
+ent-PlayerLassoLong = long lasso
+    .desc = A long length of sturdy rope for tethering another person to you. They can walk freely within its length before it pulls taut.
+ent-PlayerLassoGun = lasso gun
+    .desc = Shoots out a rope that ties itself to the first person it touches. They can walk freely within its length before it pulls taut. Use it in hand to drop the rope.
+ent-PlayerLassoHook = lasso rope end
+    .desc = { "" }

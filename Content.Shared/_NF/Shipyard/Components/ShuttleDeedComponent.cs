@@ -27,4 +27,19 @@ public sealed partial class ShuttleDeedComponent : Component
 
     [DataField, AutoNetworkedField]
     public bool PurchasedWithVoucher;
+
+    // WOLFGATE(Shipyard) START: Mono's deed fields, read by Wolfgate's deed handover and used-ship sales
+    /// <summary>
+    /// The EntityUid of the voucher used to purchase this ship, stored as a string.
+    /// Only relevant if PurchasedWithVoucher is true.
+    /// </summary>
+    [DataField]
+    public string? PurchaseVoucherUid;
+
+    /// <summary>
+    /// The ID card entity that holds this deed
+    /// </summary>
+    [DataField]
+    public EntityUid? DeedHolder;
+    // WOLFGATE END
 }

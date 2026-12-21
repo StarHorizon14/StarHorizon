@@ -230,6 +230,8 @@ ent-FloorTileItemDarkSquiggly = тёмная волнистая плитка
 
 ent-FloorTileItemSteelDarkGray = корабельная бронеплита
     .desc = бронированная плита использующаяся в особо защищенных точках.
+ent-FloorTilePlateLandingPad = посадочная площадка
+    .desc = { ent-FloorTileItemSteel.desc }
 ent-FloorTileItemSteelPlateDarkGray = корабельная бронированная моноплита
     .desc = бронированная плита использующаяся в особо защищенных точках.
 

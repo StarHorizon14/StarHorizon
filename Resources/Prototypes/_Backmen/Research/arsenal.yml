@@ -22,10 +22,6 @@
    cost: 10000
    recipeUnlocks:
    - MagazinePacketHeavyRifle50BMG
-   - MagazinePacketPistol9x17
-   - MagazinePacketPistolACP
-   - MagazinePacketPistol57x28
-   - MagazinePacketPistol50AE
    - MagazinePistolSubMachineGun57x28
    - MagazinePistolSubMachineGunVector45ACP
    - MagazinePistolSubMachineGun9x17
@@ -54,7 +50,7 @@
    - MagazinePacketRevolver38Special
    technologyPrerequisites:
    - NFBulkAmmo
-   position: 4, 68 # Horizon
+   position: 4, 65 # Horizon
    researchTargets:
    - TechnologyDiscGunsmith
 
@@ -84,9 +80,10 @@
    - MagazineBoxRifle556UEG
    - MagazineBoxRifle762UEG
    - MagazineBoxRifle762x39
+   prerequisiteLineType: Diagonal
    technologyPrerequisites:
    - MilitaryAmmonation
-   position: 5, 68 # Horizon
+   position: 5, 65 # Horizon
 
  - type: technology
    id: MilitaryGunsmith
@@ -103,7 +100,7 @@
    - WeaponRevolverR44
    technologyPrerequisites:
    - MilitaryAmmonation
-   position: 5, 69 # Horizon
+   position: 5, 66 # Horizon
 
  - type: technology
    id: MilitaryGunsmithSMG
@@ -117,9 +114,10 @@
    - WeaponSubMachineGunP90
    - WeaponSubMachineGunUzi
    - WeaponSubMachineGunMP7
+   prerequisiteLineType: Diagonal
    technologyPrerequisites:
    - MilitaryGunsmith
-   position: 6, 69 # Horizon
+   position: 6, 65 # Horizon
 
  - type: technology
    id: MilitaryGunsmithShotgun
@@ -133,7 +131,7 @@
    - WeaponShotgun39
    technologyPrerequisites:
    - MilitaryGunsmith
-   position: 6, 68 # Horizon
+   position: 6, 66 # Horizon
 
  - type: technology
    id: MilitaryGunsmithRifle
@@ -151,7 +149,7 @@
    - WeaponRifleAKSU
    technologyPrerequisites:
    - MilitaryGunsmithSMG
-   position: 6, 70 # Horizon
+   position: 6, 64 # Horizon
 
  - type: technology
    id: MilitaryGunsmithSniperRifle
@@ -165,4 +163,4 @@
    - WeaponRifleSR127
    technologyPrerequisites:
    - MilitaryGunsmithRifle
-   position: 6, 71 # Horizon
+   position: 6, 63 # Horizon

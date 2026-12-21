@@ -1,0 +1,20 @@
+# WOLFGATE(Cyborgs): CorvaxNext's AI remote control (SharedAiRemoteControllerComponent.BackToAiAction) spawns this
+# action on a cyborg the AI takes over, but StarHorizon never brought over its prototype, so taking control threw.
+# Ported from Wolfgate's _CorvaxNext/Actions/station_ai.yml in the v268 action format.
+# The ai_core icon of Wolfgate's actions_ai.rsi is not in StarHorizon; the core sprite stands in.
+
+- type: entity
+  id: ActionBackToAi
+  name: Back to AI
+  description: Sends your mind back to the core.
+  components:
+  - type: Action
+    checkConsciousness: false
+    checkCanInteract: false
+    priority: -9
+    itemIconStyle: BigAction
+    icon:
+      sprite: Mobs/Silicon/station_ai.rsi
+      state: ai
+  - type: InstantAction
+    event: !type:ReturnMindIntoAiEvent

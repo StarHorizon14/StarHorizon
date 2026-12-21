@@ -1,0 +1,10 @@
+ent-ClothingUnderwearSocksNormGSec = носки Горлекс
+    .desc = Прочные носки из влагоотводящей ткани.
+    .suffix = GSec
+ent-ClothingUnderwearSocksMedicGSec = носки санитара Горлекс
+    .desc = { ent-ClothingUnderwearSocksNormGSec.desc }
+ent-ClothingUnderwearSocksThighGSec = чулки Горлекс
+    .desc = Боевые чулки выполненные в приятном глазу дизайне. Покрыты влагоотводящей эмалью
+    .suffix = GSec
+ent-ClothingUnderwearSocksMedicThighGSec = чулки санитара Горлекс
+    .desc = { ent-ClothingUnderwearSocksThighGSec.desc }

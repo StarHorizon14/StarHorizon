@@ -37,6 +37,7 @@ public sealed partial class CleanDecalsReaction : ITileReaction
 
         var lookupSystem = entityManager.System<EntityLookupSystem>();
         var decalSystem = entityManager.System<DecalSystem>();
+        var cleaning = entityManager.System<Content.Server._WG.Cleaning.WGDecalCleaningSystem>(); // WOLFGATE(Cleaning): mapped decals saved with the flag off
         // Very generous hitbox.
         var decals = decalSystem
             .GetDecalsIntersecting(tile.GridUid, lookupSystem.GetLocalBounds(tile, grid.TileSize).Enlarged(0.5f).Translated(new Vector2(-0.5f, -0.5f)));
@@ -44,7 +45,8 @@ public sealed partial class CleanDecalsReaction : ITileReaction
 
         foreach (var decal in decals)
         {
-            if (!decal.Decal.Cleanable)
+            // if (!decal.Decal.Cleanable) // WOLFGATE(Cleaning): honour the prototype's defaultCleanable
+            if (!cleaning.IsCleanable(decal.Decal)) // WOLFGATE(Cleaning)
                 continue;
 
             if (amount + CleanCost > reactVolume)

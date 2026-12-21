@@ -1,6 +1,9 @@
 ent-BannerAnCologo = баннер АнКо
     .desc = Баннер с электронным логотипом корпорации АнКо.
-    .suffix = StarHorizon, AnCo, Structure
+    .suffix = StarHorizon, AnCo, Структура
 ent-AnCoRipsoidstatue = статуя Рипсоида
     .desc = Статуя неизвестного Рипсоида. Кажется, словно он живой.
-    .suffix = StarHorizon, AnCo, Structure
+    .suffix = StarHorizon, AnCo, Структура
+ent-AnCoFlag = флаг корпорации АнКо
+    .desc = Флаг корпорации АнКо, вы ощущаете гордость и желание приложить руку к сердцу.
+    .suffix = StarHorizon, AnCo, Структура

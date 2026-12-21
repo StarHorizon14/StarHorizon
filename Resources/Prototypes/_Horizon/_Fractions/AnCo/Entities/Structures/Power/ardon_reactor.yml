@@ -1,0 +1,124 @@
+- type: entity
+  parent: [BaseMachine, BaseTKAnCoContraband]
+  id: AnCoArdonReactor
+  name: ардониевый реактор
+  description: Реактор АнКо на распаде ардониевых стержней. Требует мощного розжига от сети и постоянного охлаждения ардоном. Не допускайте перегрева.
+  suffix: StarHorizon, AnCo, Structure
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: AnCoArdonReactor
+  - type: Sprite
+    sprite: _Horizon/_Fractions/AnCo/Structures/Machines/ardon_reactor.rsi
+    offset: 0.5,0.5
+    noRot: true
+    layers:
+    - state: icon
+    - state: working-unshaded
+      shader: unshaded
+      visible: false
+      map: ["enum.AnCoReactorVisualLayers.Working"]
+    drawdepth: Overdoors
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.AnCoReactorVisuals.Working:
+        enum.AnCoReactorVisualLayers.Working:
+          True: { visible: true }
+          False: { visible: false }
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.45,-0.45,1.45,1.45"
+        density: 400
+        mask:
+        - MachineMask
+        layer:
+        - MachineLayer
+  - type: PointLight
+    radius: 4
+    energy: 0.8
+    color: "#620505"
+    castShadows: false
+  - type: NodeContainer
+    examinable: true
+    nodes:
+      output:
+        !type:CableDeviceNode
+        nodeGroupID: HVPower
+  - type: PowerSupplier
+    supplyRate: 0
+    supplyRampRate: 50000
+    supplyRampTolerance: 20000
+  - type: PowerConsumer
+    voltage: High
+    drawRate: 0
+  - type: Explosive
+    explosionType: AnCoExplodes
+    maxIntensity: 100
+    intensitySlope: 2
+    totalIntensity: 400
+  - type: ItemSlots
+    slots:
+      rod_slot_1:
+        name: anco-ardon-reactor-slot-rod-1
+        whitelist:
+          tags:
+          - AnCoArdonRod
+      rod_slot_2:
+        name: anco-ardon-reactor-slot-rod-2
+        whitelist:
+          tags:
+          - AnCoArdonRod
+      rod_slot_3:
+        name: anco-ardon-reactor-slot-rod-3
+        whitelist:
+          tags:
+          - AnCoArdonRod
+      rod_slot_4:
+        name: anco-ardon-reactor-slot-rod-4
+        whitelist:
+          tags:
+          - AnCoArdonRod
+      coolant_slot:
+        name: anco-ardon-reactor-slot-coolant
+        whitelist:
+          components:
+          - AnCoReactorCoolantContainer
+  - type: ContainerContainer
+    containers:
+      rod_slot_1: !type:ContainerSlot
+      rod_slot_2: !type:ContainerSlot
+      rod_slot_3: !type:ContainerSlot
+      rod_slot_4: !type:ContainerSlot
+      coolant_slot: !type:ContainerSlot
+  - type: ActivatableUI
+    key: enum.AnCoArdonReactorUiKey.Key
+  - type: UserInterface
+    interfaces:
+      enum.AnCoArdonReactorUiKey.Key:
+        type: AnCoArdonReactorBoundUserInterface
+  - type: Damageable
+    damageContainer: StructuralInorganic
+    damageModifierSet: StructuralMetallic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 600
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+      - !type:DoActsBehavior
+        acts: ["Destruction"]
+  - type: AmbientSound
+    enabled: false
+    volume: -8
+    range: 6
+    sound:
+      path: /Audio/Ambience/Objects/engine_hum.ogg
+  - type: StaticPrice
+    price: 5000

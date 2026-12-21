@@ -1,0 +1,23 @@
+- type: entity
+  parent: BaseBulletTrigger
+  id: EmpBulletRimWorld
+  name: emp bullet
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: Objects/Weapons/Guns/Projectiles/projectiles_tg.rsi
+    layers:
+      - state: impact_laser_blue
+        shader: unshaded
+  - type: Ammo
+    muzzleFlash: null
+  - type: Projectile
+    damage:
+      types:
+        Shock: 0
+  - type: TimedDespawn
+    lifetime: 20
+  - type: EmpOnTrigger
+    range: 2
+    energyConsumption: 500000
+    disableDuration: 30

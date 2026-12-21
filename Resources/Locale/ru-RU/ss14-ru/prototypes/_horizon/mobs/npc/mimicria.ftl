@@ -11,7 +11,3 @@ ent-MobMimicTider = ассистент
 ent-MobMimicTiderAngry = ассистент
     .desc = Очень обычный ассистент.
     .suffix = Мимик, Злой
-ent-ClothingMaskStrider = костяная маска
-    .desc = Маска по-настоящему страшного существа.
-ent-FoodMeatMimic = плоть мимика
-    .desc = Подражает даже после смерти...

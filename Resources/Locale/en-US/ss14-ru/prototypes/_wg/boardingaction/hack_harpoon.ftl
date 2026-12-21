@@ -1,0 +1,9 @@
+ent-WGHackDart = hacking dart
+    .desc = A barbed intrusion probe for the ARACHNE hacking harpoon. A shield stops it until its ship runs half full of heat.
+ent-WGHackHarpoonGun = ARACHNE hacking harpoon
+    .desc = Fires a dart on a 250 m data cable. A hit cuts the target's FTL and stops its guns firing on you, but locks your own guns until the cable is gone. Loaded by hand.
+    .suffix = Small, T1
+ent-WGHackHarpoonGunFlatpack = ARACHNE flatpack
+    .desc = A flatpack used for constructing an ARACHNE hacking harpoon.
+ent-WGEffectHackArc = { "" }
+    .desc = { "" }

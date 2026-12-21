@@ -1,0 +1,13 @@
+# Gunner actions. One is granted per selectable mounted weapon to whoever sits in a weapons seat.
+# The name and description are in Resources/Locale/en-US/_WG/Vehicles/weapon-seats.ftl.
+
+- type: entity
+  id: ActionVehicleSelectHardpoint
+  categories: [ WGVehicles ]
+  components:
+  - type: Action
+    raiseOnUser: true
+    autoPopulate: false
+    itemIconStyle: BigItem
+  - type: InstantAction
+    event: !type:VehicleHardpointSelectActionEvent

@@ -1,4 +1,5 @@
 using System.Linq;
+using Content.Client.Graphics; // Horizon
 using Content.Server._NF.Roles.Systems;
 using Content.Shared._NF.Roles.Components;
 using Robust.Client.GameObjects;
@@ -14,6 +15,7 @@ public sealed partial class InterviewHologramSystem : SharedInterviewHologramSys
 {
     [Dependency] private IPrototypeManager _prototype = default!;
     [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private SpriteSystem _sprite = default!; // Horizon
 
     public override void Initialize()
     {
@@ -30,13 +32,13 @@ public sealed partial class InterviewHologramSystem : SharedInterviewHologramSys
 
     private void OnShaderRender(Entity<InterviewHologramComponent> entity, ref BeforePostShaderRenderEvent ev)
     {
-        if (ev.Sprite.PostShader == null)
+        if (ev.Id != ContentPostShaderIds.Holopad) // Horizon: new post-shader API, see #44735
             return;
 
-        UpdateHologramSprite(entity);
+        UpdateHologramSprite(entity, ev.Shader);
     }
 
-    private void UpdateHologramSprite(EntityUid hologram)
+    private void UpdateHologramSprite(EntityUid hologram, ShaderInstance? shader = null)
     {
         // Get required components
         if (!TryComp<SpriteComponent>(hologram, out var hologramSprite) ||
@@ -55,15 +57,15 @@ public sealed partial class InterviewHologramSystem : SharedInterviewHologramSys
                 hologramSprite.LayerSetShader(i, "unshaded");
         }
 
-        UpdateHologramShader(hologram, hologramSprite, hologramComp);
+        UpdateHologramShader(hologram, hologramSprite, hologramComp, shader);
     }
 
-    private void UpdateHologramShader(EntityUid uid, SpriteComponent sprite, InterviewHologramComponent hologramComp)
+    private void UpdateHologramShader(EntityUid uid, SpriteComponent sprite, InterviewHologramComponent hologramComp, ShaderInstance? shader = null)
     {
         // Find the texture height of the largest layer
         float texHeight = sprite.AllLayers.Max(x => x.PixelSize.Y);
 
-        var instance = _prototype.Index<ShaderPrototype>(hologramComp.ShaderName).InstanceUnique();
+        var instance = shader ?? _prototype.Index<ShaderPrototype>(hologramComp.ShaderName).InstanceUnique();
         instance.SetParameter("color1", new Vector3(hologramComp.Color1.R, hologramComp.Color1.G, hologramComp.Color1.B));
         instance.SetParameter("color2", new Vector3(hologramComp.Color2.R, hologramComp.Color2.G, hologramComp.Color2.B));
         instance.SetParameter("alpha", hologramComp.Alpha);
@@ -71,8 +73,13 @@ public sealed partial class InterviewHologramSystem : SharedInterviewHologramSys
         instance.SetParameter("texHeight", texHeight);
         instance.SetParameter("t", (float)_timing.CurTime.TotalSeconds * hologramComp.ScrollRate);
 
-        sprite.PostShader = instance;
-        sprite.RaiseShaderEvent = true;
+        // Horizon start: new post-shader API, see #44735
+        _sprite.SetPostShader((uid, sprite), new SpriteComponent.PostShaderArgs(ContentPostShaderIds.Holopad, instance)
+        {
+            RaiseShaderEvent = true,
+            Before = ContentPostShaderIds.BeforeOutlines,
+        });
+        // Horizon end
     }
 
     // NOOP, spawn logic handled on server.

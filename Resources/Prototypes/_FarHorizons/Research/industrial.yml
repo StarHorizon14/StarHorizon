@@ -21,11 +21,12 @@
   - SilverReactorHeatExchanger
   - PlasteelReactorHeatExchanger
   - PlasmaGlassReactorHeatExchanger
+  prerequisiteLineType: Diagonal
   technologyPrerequisites:
   - NFPowerGeneration
   - FuelGenerationPure
   - NFPortableFission
-  position: 5, 49 # FarHorizons
+  position: 4, 48 # FarHorizons
 
 - type: technology
   id: NuclearPowerRecycling
@@ -46,4 +47,4 @@
   - DiamondReactorHeatExchanger
   technologyPrerequisites:
   - NuclearPowerGeneration
-  position: 6, 49 # FarHorizons
+  position: 5, 48 # FarHorizons

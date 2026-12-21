@@ -647,7 +647,7 @@
   cost: 1000
   recipeUnlocks:
   - ClothingShoesBootsMagSci
-  position: 0, 22 # Horizon
+  position: 0, -4 # Horizon
 
 - type: technology
   id: NFGravityResistantTech
@@ -658,9 +658,10 @@
   cost: 5000
   recipeUnlocks:
   - NFClothingShoesBootsMoon
+  prerequisiteLineType: Diagonal
   technologyPrerequisites:
   - NFBasicMagnetsTech
-  position: 0, 23 # Horizon
+  position: 1, -5 # Horizon
 
 - type: technology
   id: NFMagnetsTech
@@ -671,9 +672,10 @@
   cost: 2500
   recipeUnlocks:
   - ClothingShoesBootsMag
+  prerequisiteLineType: Diagonal
   technologyPrerequisites:
   - NFBasicMagnetsTech
-  position: 1, 22 # Horizon
+  position: 1, -4 # Horizon
 
 - type: technology
   id: NFQuantumFiberWeaving
@@ -687,7 +689,7 @@
   - ClothingShoesBootsSpeed
   technologyPrerequisites:
   - NFMagnetsTechAdvanced
-  position: 2, 23 # Horizon
+  position: 3, -5 # Horizon
 
 - type: technology
   id: NFMagnetsTechCombat
@@ -701,7 +703,7 @@
   - ClothingShoesBootsMagMercenary
   technologyPrerequisites:
   - NFMagnetsTech
-  position: 2, 22 # Horizon
+  position: 2, -4 # Horizon
 
 - type: technology
   id: NFMagnetsTechAdvanced
@@ -713,9 +715,10 @@
   cost: 7500
   recipeUnlocks:
   - ClothingShoesBootsMagAdv
+  prerequisiteLineType: Diagonal
   technologyPrerequisites:
   - NFMagnetsTech
-  position: 1, 23 # Horizon
+  position: 2, -5 # Horizon
 
 # region Robotics & Mechs
 
@@ -730,7 +733,7 @@
   - VimHarness
   technologyPrerequisites:
   - NFBasicRobotics
-  position: 0, 27 # Horizon
+  position: 0, 24 # Horizon
 
 - type: technology
   id: NFBasicRobotics
@@ -741,7 +744,7 @@
   cost: 1000
   recipeUnlocks:
   - ProximitySensor
-  position: 0, 28 # Horizon
+  position: 0, 25 # Horizon
 
 - type: technology
   id: RemoteControl
@@ -755,7 +758,7 @@
   - RemoteControllerCircuitboard
   technologyPrerequisites:
   - NFBasicRobotics
-  position: 0, 29 # Horizon
+  position: 0, 26 # Horizon
 
 - type: technology
   id: NFRipleyAPLU
@@ -777,7 +780,7 @@
   - RipleyPeripheralsElectronics
   technologyPrerequisites:
   - NFBasicRobotics
-  position: 1, 28 # Horizon
+  position: 1, 25 # Horizon
 
 - type: technology
   id: NFCritterMechs
@@ -797,7 +800,7 @@
   prerequisiteLineType: Diagonal
   technologyPrerequisites:
   - NFVim
-  position: 0, 26 # Horizon
+  position: 0, 23 # Horizon
 
 - type: technology
   id: NFHONKMech
@@ -818,7 +821,7 @@
   - MechEquipmentHorn
   technologyPrerequisites:
   - NFCritterMechs
-  position: 0, 25 # Horizon
+  position: 0, 22 # Horizon
 
 # region Combat Cyborgs
 
@@ -837,7 +840,7 @@
   - TechnologyDiscCombatCyborgs
   technologyPrerequisites:
   - RemoteControl
-  position: 0, 30 # Horizon
+  position: 0, 27 # Horizon
 
 - type: technology
   id: ProtoKineticCyborgTech
@@ -853,7 +856,7 @@
   - BorgModuleCombatPKAShotgun
   technologyPrerequisites:
   - CombatCyborgs
-  position: 1, 30 # Horizon
+  position: 1, 27 # Horizon
 
 - type: technology
   id: OtherCombatModules
@@ -868,7 +871,7 @@
   - BorgModuleCombatL6C
   technologyPrerequisites:
   - CombatCyborgs
-  position: 1, 31 # Horizon
+  position: 1, 28 # Horizon
 
 # region Entertainment & Comms
 
@@ -883,7 +886,7 @@
   - TelecomServerCircuitboard
   technologyPrerequisites:
   - NFAudioVisualCommunication
-  position: 0, 39 # Horizon
+  position: 0, 37 # Horizon
 
 - type: technology
   id: NFAudioVisualCommunication
@@ -895,7 +898,7 @@
   recipeUnlocks:
   - SurveillanceCameraRouterCircuitboard
   - SurveillanceCameraMonitorCircuitboard
-  position: 0, 40 # Horizon
+  position: 0, 38 # Horizon
 
 - type: technology
   id: NFHologramCommunication
@@ -909,7 +912,7 @@
   - NFHolopadGridMachineCircuitboard
   technologyPrerequisites:
   - NFAudioVisualCommunication
-  position: 0, 41 # Horizon
+  position: 0, 39 # Horizon
 
 - type: technology
   id: NFAdvancedInstruments
@@ -925,7 +928,7 @@
   technologyPrerequisites:
   - NFAdvancedEntertainment
   # Horizon
-  position: 1, 39 # Horizon
+  position: 1, 37 # Horizon
 
 - type: technology
   id: NFAdvancedEntertainment
@@ -941,7 +944,7 @@
   - HandheldTelevision
   technologyPrerequisites:
   - NFAudioVisualCommunication
-  position: 1, 40 # Horizon
+  position: 1, 38 # Horizon
 
 - type: technology
   id: NFJournalism
@@ -954,7 +957,7 @@
   - MassMediaCircuitboard
   technologyPrerequisites:
   - NFAdvancedEntertainment
-  position: 1, 41 # Horizon
+  position: 1, 40 # Horizon
 
 - type: technology
   id: NFAdvancedCyborgInstruments
@@ -968,7 +971,7 @@
   - BorgModuleMutation
   technologyPrerequisites:
   - NFAdvancedInstruments
-  position: 3, 19
+  position: 2, 36
 
 - type: technology
   id: NFPushHorn
@@ -995,7 +998,7 @@
   cost: 1000
   recipeUnlocks:
   - MegaSprayBottle
-  position: 0, 42 # Horizon
+  position: 0, 41 # Horizon
 
 - type: technology
   id: NFJanicart
@@ -1009,7 +1012,7 @@
   - MailTrolleyFlatpack
   technologyPrerequisites:
   - NFBasicSpray
-  position: 0, 43 # Horizon
+  position: 0, 42 # Horizon
 
 - type: technology
   id: NFAdvancedSpray
@@ -1023,7 +1026,7 @@
   - ClothingBackpackWaterTank
   technologyPrerequisites:
   - NFBasicSpray
-  position: 1, 42 # Horizon
+  position: 1, 41 # Horizon
 
 - type: technology
   id: NFPortablePump
@@ -1037,7 +1040,7 @@
   prerequisiteLineType: Diagonal
   technologyPrerequisites:
   - NFAdvancedSpray
-  position: 1, 43 # Horizon
+  position: 1, 42 # Horizon
 
 - type: technology
   id: NFAdvancedCleaning
@@ -1050,7 +1053,7 @@
   - AdvMopItem
   technologyPrerequisites:
   - NFAdvancedSpray
-  position: 2, 42 # Horizon
+  position: 2, 41 # Horizon
 
 - type: technology
   id: NFAdvancedCleaningCyborg
@@ -1064,7 +1067,7 @@
   - BorgModuleAdvancedSprayNozzle
   technologyPrerequisites:
   - NFAdvancedCleaning
-  position: 3, 42 # Horizon
+  position: 3, 41 # Horizon
 
 # region Kitchen
 
@@ -1079,7 +1082,7 @@
   - ServiceSelectiveDropper
   technologyPrerequisites:
   - NFAdvancedHydroponicsEquipment
-  position: 0, 44 # Horizon
+  position: 0, 43 # Horizon
 
 - type: technology
   id: NFAdvancedHydroponicsEquipment
@@ -1091,7 +1094,7 @@
   recipeUnlocks:
   - PlantAnalyzer
   - NFCookingBag
-  position: 0, 45 # Horizon
+  position: 0, 44 # Horizon
 
 - type: technology
   id: NFHydroponics
@@ -1104,7 +1107,7 @@
   - HydroponicsTrayMachineCircuitboard
   technologyPrerequisites:
   - NFAdvancedHydroponicsEquipment
-  position: 0, 46 # Horizon
+  position: 0, 45 # Horizon
 
 - type: technology
   id: NFAdvancedHydroponicsStorge
@@ -1118,7 +1121,7 @@
   prerequisiteLineType: Diagonal
   technologyPrerequisites:
   - NFSeedExtractor
-  position: 2, 46 # Horizon
+  position: 2, 45 # Horizon
 
 - type: technology
   id: NFDeepFryer
@@ -1131,7 +1134,7 @@
   - DeepFryerMachineCircuitboard
   technologyPrerequisites:
   - NFFoodService
-  position: 1, 44 # Horizon
+  position: 1, 43 # Horizon
 
 - type: technology
   id: NFFoodService
@@ -1149,7 +1152,7 @@
   - ImpCoffeeMachineCircuitboard
   technologyPrerequisites:
   - NFAdvancedHydroponicsEquipment
-  position: 1, 45 # Horizon
+  position: 1, 44 # Horizon
 
 - type: technology
   id: NFSeedExtractor
@@ -1163,7 +1166,7 @@
   prerequisiteLineType: Diagonal
   technologyPrerequisites:
   - NFHydroponics
-  position: 1, 46 # Horizon
+  position: 1, 45 # Horizon
 
 - type: technology
   id: NFAdvancedFoodService
@@ -1179,7 +1182,7 @@
   - NFServiceDrinkShakerBluespace
   technologyPrerequisites:
   - NFFoodService
-  position: 2, 45 # Horizon
+  position: 2, 44 # Horizon
 
 - type: technology
   id: NFBiogenerator
@@ -1193,7 +1196,7 @@
   prerequisiteLineType: Diagonal
   technologyPrerequisites:
   - NFAdvancedFoodService
-  position: 3, 45 # Horizon
+  position: 3, 44 # Horizon
 
 - type: technology
   id: NFMeatManipulation
@@ -1206,7 +1209,7 @@
   - FatExtractorMachineCircuitboard
   technologyPrerequisites:
   - NFDeepFryer
-  position: 2, 44 # Horizon
+  position: 2, 43 # Horizon
 
 - type: technology
   id: NFBiomass
@@ -1219,7 +1222,7 @@
   - BiomassReclaimerMachineCircuitboard
   technologyPrerequisites:
   - NFBiogenerator
-  position: 4, 45 # Horizon
+  position: 4, 44 # Horizon
 
 # region Power / Shuttle
 
@@ -1232,7 +1235,7 @@
   cost: 2500
   recipeUnlocks:
   - PowerCellHigh
-  position: 0, 49 # Horizon
+  position: 0, 48 # Horizon
 
 - type: technology
   id: NFAdvancedSMES
@@ -1245,7 +1248,7 @@
   - SMESAdvancedMachineCircuitboard
   technologyPrerequisites:
   - NFAdvancedPowercells
-  position: 1, 47 # Horizon
+  position: 0, 47 # Horizon
 
 - type: technology
   id: NFAdvancedCharging
@@ -1259,7 +1262,7 @@
   prerequisiteLineType: Diagonal
   technologyPrerequisites:
   - NFAdvancedPowercells
-  position: 1, 48 # Horizon
+  position: 1, 47 # Horizon
 
 - type: technology
   id: NFTrashPowerGeneration
@@ -1272,7 +1275,7 @@
   - PortableGeneratorJrPacmanMachineCircuitboard
   technologyPrerequisites:
   - NFAdvancedPowercells
-  position: 1, 49 # Horizon
+  position: 1, 48 # Horizon
 
 - type: technology
   id: NFPowerSolar
@@ -1288,7 +1291,7 @@
   prerequisiteLineType: Diagonal
   technologyPrerequisites:
   - NFAdvancedPowercells
-  position: 1, 50 # Horizon
+  position: 0, 49 # Horizon
 
 - type: technology
   id: NFEmitter
@@ -1299,9 +1302,10 @@
   cost: 2500
   recipeUnlocks:
   - EmitterCircuitboard
+  prerequisiteLineType: Diagonal
   technologyPrerequisites:
   - NFAdvancedPowercells
-  position: 1, 51 # Horizon
+  position: 1, 49 # Horizon
 
 - type: technology
   id: NFFission
@@ -1312,9 +1316,10 @@
   cost: 7500
   recipeUnlocks:
   - PowerCellMicroreactor
+  prerequisiteLineType: Diagonal
   technologyPrerequisites:
   - NFAdvancedSMES
-  position: 2, 47 # Horizon
+  position: 1, 46 # Horizon
 
 - type: technology
   id: NFPortableFission
@@ -1327,7 +1332,7 @@
   - NFPortableRecharger
   technologyPrerequisites:
   - NFAdvancedCharging
-  position: 2, 48 # Horizon
+  position: 3, 47 # Horizon
 
 - type: technology
   id: NFBasicPowerGeneration
@@ -1341,7 +1346,7 @@
   - PowerComputerCircuitboard
   technologyPrerequisites:
   - NFTrashPowerGeneration
-  position: 2, 49 # Horizon
+  position: 2, 48 # Horizon
 
 # Placeholder for Edison
 # - type: technology
@@ -1370,7 +1375,7 @@
   - PortableGeneratorSuperPacmanMachineCircuitboard
   technologyPrerequisites:
   - NFBasicPowerGeneration
-  position: 3, 49 # Horizon
+  position: 3, 48 # Horizon
 
 - type: technology
   id: NFAdvancedPowerGeneration
@@ -1381,9 +1386,10 @@
   cost: 5000
   recipeUnlocks:
   - PortableGeneratorDKJrMachineCircuitboard
+  prerequisiteLineType: Diagonal
   technologyPrerequisites:
   - NFPowerGeneration
-  position: 4, 49 # Horizon
+  position: 2, 49 # Horizon
 
 # region Space
 
@@ -1396,7 +1402,7 @@
   cost: 2500
   recipeUnlocks:
   - RadarConsoleCircuitboard
-  position: 0, 72 # Horizon
+  position: 0, 66 # Horizon
 
 - type: technology
   id: NFSpaceHandHeldScanning
@@ -1409,7 +1415,7 @@
   - HandHeldMassScanner
   technologyPrerequisites:
   - NFSpaceScanning
-  position: 1, 71 # Horizon
+  position: 1, 66 # Horizon
 
 - type: technology
   id: NFShuttlecraft
@@ -1424,7 +1430,7 @@
   - MiniStationAnchorCircuitboard
   technologyPrerequisites:
   - NFSpaceScanning
-  position: 1, 72 # Horizon
+  position: 1, 67 # Horizon
 
 - type: technology
   id: NFShuttlecraftThrust
@@ -1439,7 +1445,7 @@
 #  prerequisiteLineType: Diagonal # Horizon
   technologyPrerequisites:
   - NFSpaceScanning
-  position: 1, 73 # Horizon
+  position: 1, 68 # Horizon
 
 - type: technology
   id: NFShuttlecraftThrustSmall
@@ -1453,7 +1459,7 @@
   - SmallGyroscopeMachineCircuitboard
   technologyPrerequisites:
   - NFShuttlecraftThrust
-  position: 2, 73 # Horizon
+  position: 2, 68 # Horizon
 
 - type: technology
   id: AdvancedThrusters
@@ -1469,7 +1475,7 @@
   - ThrusterHugeAssemblyFlatpack
   technologyPrerequisites:
   - NFShuttlecraftThrust
-  position: 3, 73 # Horizon
+  position: 3, 68 # Horizon
 
 # region Atmospherics
 
@@ -1488,7 +1494,7 @@
   - FanTinyElectronics # Horizon
   technologyPrerequisites:
   - NFAtmosphericTech
-  position: 0, 52 # Horizon
+  position: 0, 50 # Horizon
 
 - type: technology
   id: NFAtmosphericTech
@@ -1500,7 +1506,7 @@
   recipeUnlocks:
   - ThermomachineFreezerMachineCircuitBoard
   - GasRecyclerMachineCircuitboard
-  position: 0, 53 # Horizon
+  position: 0, 51 # Horizon
 
 - type: technology
   id: NFAtmosphericDrilling
@@ -1515,7 +1521,7 @@
 #  prerequisiteLineType: Diagonal # Horizon
   technologyPrerequisites:
   - NFAtmosphericTech
-  position: 1, 54 # Horizon
+  position: 1, 52 # Horizon
 
 - type: technology
   id: NFAdvancedAtmosphericsPortable
@@ -1529,7 +1535,7 @@
 #  prerequisiteLineType: Diagonal # Horizon
   technologyPrerequisites:
   - NFAdvancedAtmosphericsTools # Horizon
-  position: 1, 52 # Horizon
+  position: 1, 50 # Horizon
 
 - type: technology
   id: NFAdvancedAtmospherics
@@ -1542,7 +1548,7 @@
   - HellfireFreezerMachineCircuitBoard
   technologyPrerequisites:
   - NFAtmosphericTech
-  position: 1, 53
+  position: 1, 51
 
 # region Jetpack
 
@@ -1556,7 +1562,7 @@
   cost: 2500
   recipeUnlocks:
   - JetpackBlue
-  position: 0, 74 # Horizon
+  position: 0, 69 # Horizon
 
 - type: technology
   id: NFArsenalMercenaryPropulsion
@@ -1569,7 +1575,7 @@
   - JetpackSecurity
   technologyPrerequisites:
   - NFBasicPersonalPropulsion
-  position: 0, 75 # Horizon
+  position: 0, 70 # Horizon
 
 - type: technology
   id: NFPersonalPropulsion
@@ -1583,7 +1589,7 @@
   - JetpackCaptain
   technologyPrerequisites:
   - NFBasicPersonalPropulsion
-  position: 1, 74 # Horizon
+  position: 1, 69 # Horizon
 
 - type: technology
   id: NFAdvancedPersonalPropulsion
@@ -1597,7 +1603,7 @@
   - JetpackVoid
   technologyPrerequisites:
   - NFPersonalPropulsion
-  position: 2, 74 # Horizon
+  position: 2, 69 # Horizon
 
 - type: technology
   id: NFBootBasedPropulsion
@@ -1611,7 +1617,7 @@
   - NFClothingShoesBootsJetpack
   technologyPrerequisites:
   - NFAdvancedPersonalPropulsion
-  position: 2, 75 # Horizon
+  position: 2, 70 # Horizon
 # region Salvage
 
 - type: technology
@@ -1623,7 +1629,7 @@
   cost: 1000
   recipeUnlocks:
   - WeaponGrapplingGun
-  position: 0, 57 # Horizon
+  position: 0, 54 # Horizon
 
 - type: technology
   id: NFExcavation
@@ -1637,7 +1643,7 @@
   - MineralScannerEmpty
   technologyPrerequisites:
   - NFSalvageGrapplingEquipment
-  position: 1, 56 # Horizon
+  position: 1, 54 # Horizon
 
 - type: technology
   id: NFOreProcessor
@@ -1651,7 +1657,7 @@
   prerequisiteLineType: Diagonal
   technologyPrerequisites:
   - NFExcavation
-  position: 2, 55
+  position: 2, 53
 
 - type: technology
   id: NFIndustrialOreProcessor
@@ -1664,7 +1670,7 @@
   - OreProcessorIndustrialMachineCircuitboard
   technologyPrerequisites:
   - NFOreProcessor
-  position: 3, 55
+  position: 3, 53
 
 - type: technology
   id: NFSalvageWeapons
@@ -1680,7 +1686,7 @@
   prerequisiteLineType: Diagonal
   technologyPrerequisites:
   - NFSalvageGrapplingEquipment
-  position: 1, 57 # Horizon
+  position: 1, 55 # Horizon
 
 - type: technology
   id: NFMassExcavation
@@ -1695,7 +1701,7 @@
   - AdvancedMineralScannerEmpty
   technologyPrerequisites:
   - NFExcavation
-  position: 2, 56 # Horizon
+  position: 2, 54 # Horizon
 
 - type: technology
   id: NFAdvancedSalvageWeapons
@@ -1708,7 +1714,7 @@
   - WeaponCrusherGlaive
   technologyPrerequisites:
   - NFSalvageWeapons
-  position: 2, 57 # Horizon
+  position: 2, 55 # Horizon
 
 - type: technology
   id: NFBluespaceOreStorage
@@ -1721,7 +1727,7 @@
   - OreBagOfHolding
   technologyPrerequisites:
   - NFMassExcavation
-  position: 3, 56 # Horizon
+  position: 3, 54 # Horizon
 
 - type: technology
   id: NFImprovedSalvageWeapons
@@ -1734,7 +1740,7 @@
   - NFWeaponPkaCannon
   technologyPrerequisites:
   - NFAdvancedSalvageWeapons
-  position: 3, 57 # Horizon
+  position: 3, 55 # Horizon
 
 - type: technology
   id: NFAdvancedSalvageCyborg
@@ -1747,7 +1753,7 @@
   - BorgModuleAdvancedMining
   technologyPrerequisites:
   - NFBluespaceOreStorage
-  position: 4, 56 # Horizon
+  position: 4, 54 # Horizon
 
 - type: technology
   id: NFBluespaceGasTanks
@@ -1761,7 +1767,7 @@
   - SmallBluespaceAirTank
   technologyPrerequisites:
   - NFAdvancedPersonalPropulsion
-  position: 3, 74
+  position: 3, 69
 # region Munitions
 
 - type: technology
@@ -1783,7 +1789,7 @@
   - NFMagazineClipRifle20Empty
   - MagazineLightRifleLowCapacityEmpty
   - NFMagazinePistol35Empty
-  position: 0, 63 # Horizon
+  position: 0, 59 # Horizon
 
 - type: technology
   id: NFBountyHunting
@@ -1803,7 +1809,7 @@
   - FlashlightSecliteNF
   technologyPrerequisites:
   - NFBasicAmmunitionProduction
-  position: 1, 62 # Horizon
+  position: 1, 59 # Horizon
 
 - type: technology
   id: NFImprovedPistolAmmo
@@ -1822,7 +1828,7 @@
   prerequisiteLineType: Diagonal
   technologyPrerequisites:
   - NFBasicAmmunitionProduction
-  position: 1, 64 # Horizon
+  position: 1, 60 # Horizon
 
 - type: technology
   id: NFNonlethalAmmunition
@@ -1840,7 +1846,7 @@
   - NFAmmunitionBoxShellShotgunTranquilizer
   technologyPrerequisites:
   - NFBasicAmmunitionProduction
-  position: 1, 65 # Horizon
+  position: 0, 60 # Horizon
 
 - type: technology
   id: NFAdvancedRiotControl
@@ -1853,7 +1859,7 @@
   - NFTelescopicShield
   technologyPrerequisites:
   - NFBountyHunting
-  position: 2, 62 # Horizon
+  position: 2, 59 # Horizon
 
 - type: technology
   id: NFArsenalStyle
@@ -1863,7 +1869,6 @@
   tier: 1
   cost: 2500
   recipeUnlocks:
-  - ClothingEyesPunkInfoShades
   - ClothingOuterArmorPunkRandomized
   - ClothingOuterArmorPunkRed
   - ClothingOuterArmorPunkGreen
@@ -1883,7 +1888,7 @@
   prerequisiteLineType: Diagonal
   technologyPrerequisites:
   - NFBountyHunting
-  position: 2, 63 # Horizon
+  position: 2, 60 # Horizon
 
 - type: technology
   id: NFImprovedRifleAmmo
@@ -1904,7 +1909,7 @@
   - ArmoryTovar
   technologyPrerequisites:
   - NFImprovedPistolAmmo
-  position: 2, 64 # Horizon
+  position: 2, 61 # Horizon
 
 - type: technology
   id: NFExplosiveTechnology
@@ -1922,7 +1927,7 @@
   - ExplosivePayload
   technologyPrerequisites:
   - NFAdvancedRiotControl
-  position: 3, 61 # Horizon
+  position: 2, 58 # Horizon
 
 - type: technology
   id: NFDeterrenceTechnologies
@@ -1933,9 +1938,10 @@
   cost: 7500
   recipeUnlocks:
   - HoloprojectorField
+  prerequisiteLineType: Diagonal
   technologyPrerequisites:
   - NFAdvancedRiotControl
-  position: 3, 62 # Horizon
+  position: 3, 60 # Horizon
 
 - type: technology
   id: NFSpecialMeans
@@ -1949,7 +1955,7 @@
   prerequisiteLineType: Diagonal
   technologyPrerequisites:
   - NFAdvancedRiotControl
-  position: 3, 63 # Horizon
+  position: 3, 59 # Horizon
 
 - type: technology
   id: NFBulkAmmo
@@ -1971,7 +1977,7 @@
   - NFAmmunitionBoxBigShellShotgunOverpressure
   technologyPrerequisites:
   - NFImprovedRifleAmmo
-  position: 3, 64 # Horizon
+  position: 3, 61 # Horizon
   researchTargets:
   - TechnologyDiscArsenalAmmunition
 
@@ -1993,7 +1999,7 @@
   technologyPrerequisites:
   - NFImprovedSalvageWeapons
   - NFExplosiveTechnology
-  position: 4, 59 # Horizon
+  position: 3, 57 # Horizon
 
 - type: technology
   id: SuperInstruments
@@ -2006,4 +2012,4 @@
   - SuperHarmonicaInstrument
   technologyPrerequisites:
   - NFAdvancedInstruments
-  position: 2, 18
+  position: 2, 37

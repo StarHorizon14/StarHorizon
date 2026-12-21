@@ -6,6 +6,9 @@ port = 1212
 bindto = "0.0.0.0"
 log_late_msg = false
 
+[status]
+max_connections = 50
+
 [database]
 engine = "postgres"
 pg_host = "database"

@@ -179,7 +179,7 @@ public sealed partial class ConsoleEntityPickerSystem : EntitySystem
 
     private void SetOutline(EntityUid? uid, int renderScale)
     {
-        // Грид обводится рамкой в оверлее.
+        // Грид обводится контуром в оверлее.
         if (uid != null && HasComp<Robust.Shared.Map.Components.MapGridComponent>(uid))
             uid = null;
 

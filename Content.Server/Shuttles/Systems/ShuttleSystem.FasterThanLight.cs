@@ -260,7 +260,7 @@ public sealed partial class ShuttleSystem
         {
 
             // Too large to FTL
-            if (FTLMassLimit > 0 && shuttlePhysics.Mass > FTLMassLimit)
+            if (FTLMassLimit > 0 && shuttlePhysics.Mass > FTLMassLimit && !WgIgnoresFtlMassLimit(shuttleUid)) // WOLFGATE(ShipCommand): an unrestricted grid has no mass limit
             {
                 reason = Loc.GetString("shuttle-console-mass");
                 return false;
@@ -381,6 +381,9 @@ public sealed partial class ShuttleSystem
     private bool TrySetupFTL(EntityUid uid, ShuttleComponent? shuttle, [NotNullWhen(true)] out FTLComponent? component)
     {
         component = null;
+
+        if (WgDisruptedDeparture(uid)) // WOLFGATE(BoardingAction): a disrupted or hacked ship can't leave, whatever starts the jump.
+            return false;
 
         if (HasComp<FTLComponent>(uid))
         {
@@ -955,8 +958,8 @@ public sealed partial class ShuttleSystem
                 else
                 {
                     var margin = _random.NextFloat(-maxMargin, maxMargin);
-                    targetAABB.Left += margin;
-                    targetAABB.Right += margin;
+                    // Horizon: move the box as a whole, a margin wider than the box would put Left past Right.
+                    targetAABB = targetAABB.Translated(new Vector2(margin, 0f));
                 }
 
                 if (positiveY == true)
@@ -974,8 +977,7 @@ public sealed partial class ShuttleSystem
                 else
                 {
                     var margin = _random.NextFloat(-maxMargin, maxMargin);
-                    targetAABB.Bottom += margin;
-                    targetAABB.Top += margin;
+                    targetAABB = targetAABB.Translated(new Vector2(0f, margin)); // Horizon
                 }
             }
             iteration++;

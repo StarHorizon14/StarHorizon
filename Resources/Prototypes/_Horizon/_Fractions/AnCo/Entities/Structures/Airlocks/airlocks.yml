@@ -22,10 +22,16 @@
           spawn:
             KazmieSheet1:
               min: 1
-              max: 5
+              max: 3
             ArdonSheet1:
-              min: 3
-              max: 5
+              min: 1
+              max: 2
+  - type: ContainerFill
+    containers:
+      board: [ AnCoDoorElectronics ]
+  - type: Construction
+    graph: AnCoAirlock
+    node: airlockAnCoAirlockGlass
 
 - type: entity
   id: AnCoAirlockGlassOpen
@@ -51,13 +57,16 @@
           spawn:
             KazmieSheet1:
               min: 1
-              max: 5
+              max: 3
             ArdonSheet1:
-              min: 3
-              max: 5
+              min: 1
+              max: 2
   - type: Construction
-    graph: GraphAnCoAirlock
-    node: NodeAnCoAirlockGlassOpen
+    graph: AnCoAirlock
+    node: airlockAnCoAirlockGlassOpen
+  - type: ContainerFill
+    containers:
+      board: [ AnCoDoorElectronics ]
 
 - type: entity
   id: AnCoAirlockGlassDungeon
@@ -92,13 +101,16 @@
           spawn:
             KazmieSheet1:
               min: 1
-              max: 5
+              max: 3
             ArdonSheet1:
-              min: 3
-              max: 5
+              min: 1
+              max: 2
   - type: Construction
-    graph: GraphAnCoAirlock
-    node: NodeAnCoAirlockGlass
+    graph: AnCoAirlock
+    node: airlockAnCoAirlockGlass
+  - type: ContainerFill
+    containers:
+      board: [ AnCoDoorElectronics ]
 
 - type: entity
   id: AnCoAirlock
@@ -124,13 +136,16 @@
           spawn:
             KazmieSheet1:
               min: 1
-              max: 5
+              max: 3
             ArdonSheet1:
-              min: 3
-              max: 5
+              min: 1
+              max: 2
   - type: Construction
-    graph: GraphAnCoAirlock
-    node: NodeAnCoAirlock
+    graph: AnCoAirlock
+    node: airlockAnCoAirlock
+  - type: ContainerFill
+    containers:
+      board: [ AnCoDoorElectronics ]
 
 # для шаттлов йоу
 
@@ -164,8 +179,11 @@
       - !type:DoActsBehavior
         acts: ["Destruction"]
   - type: Construction
-    graph: GraphAnCoAirlock
-    node: NodeAnCoAirlockGlassShuttle
+    graph: AnCoAirlock
+    node: airlockAnCoAirlockGlassShuttle
+  - type: ContainerFill
+    containers:
+      board: [ AnCoDoorElectronics ]
 
 - type: entity
   id: AnCoAirlockShuttle
@@ -197,6 +215,151 @@
       - !type:DoActsBehavior
         acts: ["Destruction"]
   - type: Construction
-    graph: GraphAnCoAirlock
-    node: NodeAnCoAirlockShuttle
+    graph: AnCoAirlock
+    node: airlockAnCoAirlockShuttle
+  - type: ContainerFill
+    containers:
+      board: [ AnCoDoorElectronics ]
+
+- type: entity
+  id: AnCoAirlockOfficer
+  parent: AnCoAirlock
+  name: стеклянный шлюз АнКо
+  suffix: StarHorizon, AnCo, Structure, Officer
+  description: зачем им окна?
+  components:
+  - type: ContainerFill
+    containers:
+      board: [ AnCoDoorElectronicsOfficer ]
+
+- type: entity
+  id: AnCoAirlockGlassOfficer
+  parent: AnCoAirlockGlass
+  name: стеклянный шлюз АнКо
+  suffix: StarHorizon, AnCo, Structure, Officer
+  description: зачем им окна?
+  components:
+  - type: ContainerFill
+    containers:
+      board: [ AnCoDoorElectronicsOfficer ]
+
+- type: entity
+  id: AnCoAirlockGlassOpenOfficer
+  parent: AnCoAirlockGlassOpen
+  name: стеклянный шлюз АнКо
+  suffix: StarHorizon, AnCo, Structure, Officer
+  description: зачем им окна?
+  components:
+  - type: ContainerFill
+    containers:
+      board: [ AnCoDoorElectronicsOfficer ]
+
+- type: entity
+  id: AnCoAirlockShuttleOfficer
+  parent: AnCoAirlockShuttle
+  name: стеклянный шлюз АнКо
+  suffix: StarHorizon, AnCo, Structure, Officer
+  description: зачем им окна?
+  components:
+  - type: ContainerFill
+    containers:
+      board: [ AnCoDoorElectronicsOfficer ]
+
+- type: entity
+  id: AnCoAirlockGlassShuttleOfficer
+  parent: AnCoAirlockGlassShuttle
+  name: стеклянный шлюз АнКо
+  suffix: StarHorizon, AnCo, Structure, Officer
+  description: зачем им окна?
+  components:
+  - type: ContainerFill
+    containers:
+      board: [ AnCoDoorElectronicsOfficer ]
+
 # прочность казмиевой стены
+
+- type: entity
+  id: AnCoBlastDoor
+  parent: BaseShutter
+  name: гермозатвор АнКо
+  suffix: StarHorizon, AnCo, Structure
+  description: Одна дверца держит другую, пик прочности за свою цену.
+  components:
+  - type: AccessReader
+    containerAccessProvider: board
+  - type: Sprite
+    sprite: _Horizon/_Fractions/AnCo/Structures/Airlocks/blastdoor.rsi
+    layers:
+    - state: closed
+      map: ["enum.DoorVisualLayers.Base"]
+    - state: welded
+      map: ["enum.WeldableLayers.BaseWelded"]
+  - type: Door
+    closeTimeOne: 0.8
+    closeTimeTwo: 0.8
+    openTimeOne: 0.8
+    openTimeTwo: 0.8
+    openingAnimationTime: 1.0
+    closingAnimationTime: 1.0
+    canPry: false
+    crushDamage:
+      types:
+        Blunt: 25 # yowch
+    openSound:
+      path: /Audio/Machines/blastdoor.ogg
+    closeSound:
+      path: /Audio/Machines/blastdoor.ogg
+  - type: Occluder
+  - type: Appearance
+  - type: RadiationBlocker
+    resistance: 8
+  - type: Damageable
+    damageContainer: StructuralInorganic
+    damageModifierSet: StrongMetallic
+  - type: ContainerFill
+    containers:
+      board: [ AnCoDoorElectronics ]
+  - type: Construction
+    graph: AnCoAirlock
+    node: airlockAnCoBlastDoor
+    containers:
+    - board
+  - type: StaticPrice
+    price: 280 # Frontier: 500<280 - TODO: material value rework
+  - type: InteractionPopup
+    interactSuccessString: comp-window-knock
+    messagePerceivedByOthers: comp-window-knock
+    interactSuccessSound:
+      path: /Audio/Effects/glass_knock.ogg
+  # Frontier begin
+  - type: IconSmooth
+    key: walls
+    mode: NoSprite
+  # Frontier end
+
+- type: entity
+  id: AnCoBlastDoorOfficer
+  parent: AnCoBlastDoor
+  name: гермозатвор АнКо
+  suffix: StarHorizon, AnCo, Structure, Officer
+  description: Одна дверца держит другую, пик прочности за свою цену.
+  components:
+  - type: ContainerFill
+    containers:
+      board: [ AnCoDoorElectronicsOfficer ]
+
+- type: entity
+  id: AnCoBlastDoorOpen
+  parent: AnCoBlastDoor
+  suffix: StarHorizon, AnCo, Structure, Open
+  components:
+  - type: Door
+    state: Open
+  - type: Occluder
+    enabled: false
+  - type: Physics
+    canCollide: false
+  - type: Airtight
+    airBlocked: false
+  - type: RadiationBlocker
+    enabled: false

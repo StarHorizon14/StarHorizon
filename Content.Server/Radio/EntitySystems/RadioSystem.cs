@@ -110,7 +110,8 @@ public sealed partial class RadioSystem : EntitySystem
         {
             // Horizon start
             var language = languageOverride ?? _language.GetCurrentLanguage(messageSource);
-            if (language.LanguageType is not Generic gen)
+            if (language.LanguageType is not Generic gen
+                && !LanguageRadioOverride(messageSource, ref language, out gen)) // WOLFGATE(Modsuits): glove translator
                 return;
             // Horizon end
 
@@ -137,12 +138,14 @@ public sealed partial class RadioSystem : EntitySystem
                 ? FormattedMessage.EscapeText(message)
                 : message;
 
+            var wgChannelName = WGCompanyChannelName(messageSource, channel); // WOLFGATE(Companies): each company's channel carries its tag
+
             // Frontier: append frequency if the channel requests it
             string channelText;
             if (channel.ShowFrequency)
-                channelText = $"\\[{channel.LocalizedName} ({frequency})\\]";
+                channelText = $"\\[{wgChannelName} ({frequency})\\]"; // WOLFGATE(Companies)
             else
-                channelText = $"\\[{channel.LocalizedName}\\]";
+                channelText = $"\\[{wgChannelName}\\]"; // WOLFGATE(Companies)
             // End Frontier
 
             // Horizon Languages start
@@ -186,7 +189,7 @@ public sealed partial class RadioSystem : EntitySystem
                 ("verb", Loc.GetString(_random.Pick(verbStrings))),
                 ("defaultFont", speech.FontId),
                 ("defaultSize", speech.FontSize),
-                ("channel", $"\\[{channel.LocalizedName}\\]"),
+                ("channel", $"\\[{wgChannelName}\\]"), // WOLFGATE(Companies)
                 ("name", name),
                 ("message", content));
 
@@ -197,7 +200,7 @@ public sealed partial class RadioSystem : EntitySystem
                 ("verb", Loc.GetString(_random.Pick(verbStrings))),
                 ("defaultFont", speech.FontId),
                 ("defaultSize", speech.FontSize),
-                ("channel", $"\\[{channel.LocalizedName}\\]"),
+                ("channel", $"\\[{wgChannelName}\\]"), // WOLFGATE(Companies)
                 ("name", name),
                 ("message", languageEncodedContent));
 
@@ -296,4 +299,24 @@ public sealed partial class RadioSystem : EntitySystem
         }
         return false;
     }
+
+    // WOLFGATE(Modsuits) START: the glove translator relays a language the radio would otherwise drop (e.g. sign language).
+    private bool LanguageRadioOverride(EntityUid speaker, ref LanguagePrototype language, out Generic gen)
+    {
+        gen = default!;
+        var ev = new Content.Shared._WG.Modsuits.Modules.LanguageRadioAttemptEvent(language.ID);
+        RaiseLocalEvent(speaker, ref ev);
+        if (!ev.Allowed)
+            return false;
+
+        if (ev.TranslateTo != null && _prototype.TryIndex<LanguagePrototype>(ev.TranslateTo, out var translated))
+            language = translated;
+
+        if (language.LanguageType is not Generic translatedGen)
+            return false;
+
+        gen = translatedGen;
+        return true;
+    }
+    // WOLFGATE END
 }

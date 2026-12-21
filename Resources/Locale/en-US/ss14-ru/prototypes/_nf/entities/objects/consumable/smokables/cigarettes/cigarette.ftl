@@ -1,0 +1,9 @@
+ent-CigaretteSparkler = sparkler cigarette
+    .desc = A fake cigarette that crackles with tiny sparks.
+    .suffix = foolssparkler
+ent-CigaretteBubble = bubble cigarette
+    .desc = A fake cigarette that blows bubbles.
+    .suffix = foolsbubble
+ent-CigaretteBluespace = bluespace cigarette
+    .desc = A fake cigarette that emits crushed bluespace ore. How wasteful.
+    .suffix = foolsbluespace

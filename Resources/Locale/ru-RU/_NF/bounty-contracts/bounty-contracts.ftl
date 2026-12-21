@@ -57,6 +57,7 @@ bounty-contracts-ui-create-button-cancel = Отменить
 bounty-contracts-ui-create-button-create = Создать
 bounty-contracts-ui-create-error-invalid-price = Ошибка: Неправильная цена!
 bounty-contracts-ui-create-error-name-too-long = Ошибка: Слишком длинное имя!
+bounty-contracts-ui-create-error-vessel-name-too-long = Ошибка: слишком длинное название судна!
 bounty-contracts-ui-create-error-vessel-too-long = Ошибка: Судно слишком длинное!
 bounty-contracts-ui-create-error-description-too-long = Ошибка: Описание слишком длинное!
 bounty-contracts-ui-create-error-no-name = Ошибка: Неправильное название награды!

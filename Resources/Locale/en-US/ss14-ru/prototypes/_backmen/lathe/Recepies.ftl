@@ -1,6 +1,14 @@
 ent-BackmanAmmoBlueprint = ammonation blueprint
     .desc = It can be inserted into a protolathe or techfab.
-ent-BackmanWeaponBlueprint = weaponary blueprint
-    .desc = It can be inserted into a protolathe or techfab.
 ent-BackmanAmmoAdvBlueprint = ammonation advanced blueprint
+    .desc = It can be inserted into a protolathe or techfab.
+ent-BackmanPistolWeaponBlueprint = оружейный чертеж
+    .desc = Содержит универсальный чертеж военных пистолетов
+ent-BackmanSniperWeaponBlueprint = оружейный чертеж
+    .desc = Содержит универсальный чертеж военных снайперских винтовок
+ent-BackmanSmgWeaponBlueprint = оружейный чертеж
+    .desc = Содержит универсальный чертеж военных ПП
+ent-BackmanRifleWeaponBlueprint = оружейный чертеж
+    .desc = Содержит универсальный чертеж военных штурмовых винтовок
+ent-BackmanShotgunWeaponBlueprint = weaponary blueprint
     .desc = It can be inserted into a protolathe or techfab.

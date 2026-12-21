@@ -9,7 +9,11 @@
     sprite: Structures/Decoration/bonfire.rsi
     layers:
       - state: bonfire
+        # WOLFGATE(Bonfires): named so the sprite can show a burnt-out fire
+        map: ["base"]
       - state: burning
+        # WOLFGATE(Bonfires): named so the sprite can show a burnt-out fire
+        map: ["fire"]
   - type: PointLight
     radius: 5
     energy: 3
@@ -31,6 +35,19 @@
     sound:
       path: /Audio/Ambience/Objects/fireplace.ogg
   - type: AlwaysHot
+  # WOLFGATE(Bonfires) START: a fire burns its fuel down, goes out, and is fed and lit again
+  - type: WGBonfireFuel
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.WGBonfireVisuals.Lit:
+        base:
+          True: { state: bonfire }
+          False: { state: bonfire_extinguished }
+        fire:
+          True: { visible: true }
+          False: { visible: false }
+  # WOLFGATE END
   - type: Construction # Frontier
     graph: FiresGraph # Frontier
     node: BonfireNode # Frontier
@@ -46,3 +63,6 @@
       - state: legionnaire_bonfire
   - type: PointLight
     color: "#FF5601"
+  # WOLFGATE(Bonfires): lava-world decor with no logs to burn: it keeps burning
+  - type: WGBonfireFuel
+    infinite: true

@@ -1,5 +1,6 @@
 using System.Threading.Tasks;
 using Content.Client._Horizon.Sponsors.Systems;
+using Content.Shared._Horizon.Sponsors;
 using Content.Client.UserInterface.Controls;
 using Content.Client.UserInterface.Systems.MenuBar.Widgets;
 using Content.Shared._Horizon.Sponsors.Systems;
@@ -9,6 +10,7 @@ using Robust.Client.UserInterface.Controllers;
 using Robust.Client.UserInterface.Controls;
 using Content.Client.Launcher;
 using Robust.Shared.Network;
+using Robust.Shared.Prototypes;
 
 namespace Content.Client._Horizon.Sponsors.UI
 {
@@ -29,6 +31,7 @@ namespace Content.Client._Horizon.Sponsors.UI
         public override void Initialize()
         {
             base.Initialize();
+            _sawmill = Logger.GetSawmill("sponsor.shop");
             SubscribeNetworkEvent<SponsorCheckResponseEvent>(OnSponsorReceived);
             SubscribeNetworkEvent<SponsorBuyItemResponseEvent>(OnSponsorBuyItemReceived);
             _disconnectInfoManager.LastNetDisconnectedArgsChanged += OnReconnect;
@@ -40,9 +43,9 @@ namespace Content.Client._Horizon.Sponsors.UI
             _window?.UpdateBalance(_currentBalance);
         }
 
-        public void BuyItem(string playerName, int cost, NetEntity playerNetId, string itemPrototypeId)
+        public void BuyItem(ProtoId<SponsorShopListingPrototype> listingId)
         {
-            _sponsorConnectClientSystem.SendSponsorBuyItemRequest(playerName, cost, playerNetId, itemPrototypeId);
+            _sponsorConnectClientSystem.SendSponsorBuyItemRequest(listingId);
         }
 
         public void LoadButton()
@@ -52,12 +55,8 @@ namespace Content.Client._Horizon.Sponsors.UI
 
         private void CheckSponsorStatus()
         {
-            var playerName = _playerManager.LocalSession?.Name;
-
-            if (playerName != null)
-            {
-                _sponsorConnectClientSystem.SendSponsorCheckRequest(playerName);
-            }
+            if (_playerManager.LocalSession != null)
+                _sponsorConnectClientSystem.SendSponsorCheckRequest();
         }
 
         private void OnSponsorReceived(SponsorCheckResponseEvent ev, EntitySessionEventArgs args)
@@ -156,7 +155,7 @@ namespace Content.Client._Horizon.Sponsors.UI
             }
             catch (Exception ex)
             {
-                _sawmill.Error("SponsorShop", $"Error during re-subscription: {ex}");
+                _sawmill.Info($"Could not re-subscribe: {ex}");
             }
 
             CheckSponsorStatus();

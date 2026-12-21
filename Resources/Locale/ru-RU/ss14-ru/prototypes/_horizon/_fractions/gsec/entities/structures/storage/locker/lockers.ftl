@@ -1,0 +1,15 @@
+ent-LockerGSec = шкафчик Горлекс
+    .suffix = GSec, Заперт
+    .desc = { ent-LockerBase.desc }
+ent-LockerGSecTech = шкафчик техника Горлекс
+    .suffix = GSec, Заперт
+    .desc = { ent-LockerGSec.desc }
+ent-LockerGSecMedic = шкафчик санитара Горлекс
+    .suffix = GSec, Заперт
+    .desc = { ent-LockerGSec.desc }
+ent-LockerGSecOfficer = шкафчик офицера Горлекс
+    .suffix = GSec, Заперт
+    .desc = { ent-LockerGSec.desc }
+ent-GunSafeBaseGSec = оружейный сейф
+    .desc = Стандартное хранилище «Gorlex Securities LLC».
+    .suffix = GSec, Заперт

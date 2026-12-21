@@ -1,0 +1,16 @@
+# Half-plane light mask of the seamless portal proxy lights (wedge pointing down at no rotation).
+- type: lightMask
+  id: HorizonSeamlessPortalWedge90
+  maskPath: /Textures/_Horizon/Effects/LightMasks/SeamlessPortal/wedge_90.png
+  lightCones:
+  - direction: 0
+    innerWidth: 45
+    outerWidth: 90
+
+- type: lightMask
+  id: HorizonLightMaskSkull
+  maskPath: /Textures/_NF/Effects/LightMasks/skullmask.png
+  lightCones:
+  - direction: 0
+    innerWidth: 30
+    outerWidth: 60

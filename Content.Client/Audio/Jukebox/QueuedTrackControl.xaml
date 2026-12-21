@@ -21,11 +21,6 @@
             Name="Delete"
             Margin="0"
             Text="✖"
-            ToolTip="{Loc 'jukebox-menu-delete-item-tooltip'}">
-            <Button.StyleClasses>
-                <system:String>Caution</system:String>
-                <system:String>OpenLeft</system:String>
-            </Button.StyleClasses>
-        </Button>
+            ToolTip="{Loc 'jukebox-menu-delete-item-tooltip'}" StyleClasses="Caution OpenLeft" />
     </BoxContainer>
 </Control>
