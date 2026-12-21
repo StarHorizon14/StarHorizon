@@ -48,7 +48,8 @@ public sealed partial class WGShipAdminSystem : EntitySystem
     {
         base.Update(frameTime);
         UpdateFixes();
-        UpdateActions(frameTime);
+        // StarHorizon: Shipmaster opens from the admin tab (AdminTab.xaml), staff no longer get an action over a ship
+        // UpdateActions(frameTime);
         if (_panels.Count == 0)
             return;
 

@@ -351,3 +351,15 @@ wg-encounter-trader-hail-stopping = Понял. Держим позицию { $m
 wg-encounter-trader-hail-cannot = Простите, здесь мы остановиться не можем.
 wg-encounter-trader-hail-farewell = Счастливого пути.
 wg-encounter-admin-target-anchor = якорь реальности
+
+## StarHorizon: вкладка лагерей (кнопка «Лагерь ИИ» с админ-вкладки)
+wg-encounter-admin-tab-camps = Лагеря
+wg-encounter-admin-camps = Лагеря NPC
+wg-encounter-admin-camps-hint = Лагерь ставится там, где вы стоите (нужен пол). Нужен флаг Spawn.
+wg-encounter-admin-camp = Лагерь:
+wg-encounter-admin-camp-spawn = Поставить здесь
+wg-encounter-admin-camp-sent = Команда отправлена, ответ в консоли.
+wg-encounter-admin-camp-ship = Посадить шаттл рядом (только на планете)
+wg-encounter-admin-camp-tents = Палатки и реквизит
+wg-encounter-admin-camp-guards = Своё число NPC у костра:
+wg-encounter-admin-camp-guards-hint = Без галочки берётся число из прототипа лагеря. Охрана на шаттле считается отдельно.

@@ -53,6 +53,10 @@ public sealed partial class WGAiCampSystem : EntitySystem
     /// no floor under the player.
     /// </summary>
     public bool TrySpawnCamp(ICommonSession player, ProtoId<WGAiCampPrototype> id, out int guards)
+        => TrySpawnCamp(player, id, new WGAiCampOptions(), out guards);
+
+    /// <summary>StarHorizon: as above, with the admin's choices (a ship or not, how many guards, tents or not).</summary>
+    public bool TrySpawnCamp(ICommonSession player, ProtoId<WGAiCampPrototype> id, WGAiCampOptions options, out int guards)
     {
         guards = 0;
         if (player.AttachedEntity is not { } actor || !_prototypes.TryIndex(id, out var camp))
@@ -78,7 +82,7 @@ public sealed partial class WGAiCampSystem : EntitySystem
         if (planet)
         {
             ClearNature((gridUid, grid), biome!, new Box2(centre - new Vector2(CampRadius), centre + new Vector2(CampRadius)));
-            if (TryLandShip(camp, (gridUid, grid), biome!, here.MapId, centre) is { } ship)
+            if (options.Ship && TryLandShip(camp, (gridUid, grid), biome!, here.MapId, centre) is { } ship) // StarHorizon: options.Ship
                 guards += ManShip(camp, ship, group);
         }
 
@@ -99,6 +103,9 @@ public sealed partial class WGAiCampSystem : EntitySystem
 
         foreach (var prop in camp.Props)
         {
+            if (!options.Tents) // StarHorizon
+                break;
+
             var count = _random.Next(prop.Min, prop.Max + 1);
             var turn = _random.NextDouble() * Math.Tau;
             for (var i = 0; i < count && prop.Ids.Count > 0; i++)
@@ -109,7 +116,8 @@ public sealed partial class WGAiCampSystem : EntitySystem
             }
         }
 
-        var wanted = _random.Next(camp.MinGuards, camp.MaxGuards + 1);
+        var wanted = options.Guards is { } asked ? Math.Clamp(asked, 0, WGAiCampOptions.MaxGuards) // StarHorizon
+            : _random.Next(camp.MinGuards, camp.MaxGuards + 1);
         for (var i = 0; i < wanted; i++)
         {
             var angle = new Angle(Math.Tau * (i + 0.5f) / wanted);
@@ -125,7 +133,7 @@ public sealed partial class WGAiCampSystem : EntitySystem
             Spawn(vehicle, At(gridUid, parked));
 
         _adminLog.Add(LogType.AdminCommands, LogImpact.Medium,
-            $"{player:player} spawned the AI camp {camp.ID} at {here.Position} on map {here.MapId}");
+            $"{player:player} spawned the AI camp {camp.ID} at {here.Position} on map {here.MapId} (ship {options.Ship}, guards {options.Guards?.ToString() ?? "default"}, tents {options.Tents})");
         return true;
     }
 
@@ -333,4 +341,19 @@ public sealed partial class WGAiCampSystem : EntitySystem
         _factions.ClearFactions(guard, false);
         _factions.AddFaction(guard, camp.Faction);
     }
+}
+
+/// <summary>StarHorizon: what the admin chose for one camp (wg_aicamp guards=N ship=0|1 tents=0|1).</summary>
+public sealed class WGAiCampOptions
+{
+    public const int MaxGuards = WGAiCampPrototype.MaxAdminGuards;
+
+    /// <summary>Set a ship down beside a camp on a planet, if the camp has ships.</summary>
+    public bool Ship = true;
+
+    /// <summary>Guards round the fire; null takes the camp's own range. Deck guards on the ship are apart.</summary>
+    public int? Guards;
+
+    /// <summary>The camp's props: tents, lamps and the like.</summary>
+    public bool Tents = true;
 }
