@@ -1,0 +1,11 @@
+- type: entity
+  parent: CrateNfsdSecure2
+  id: CrateNfsdMG42
+  name: ящик "MG42"
+  description: Ящик с пулемётом MG42 и двумя запасными магазинами.
+  components:
+  - type: StorageFill
+    contents:
+    - id: WeaponLightMachineGunMG42
+    - id: MagazineHeavyMachineGunDrum
+      amount: 2

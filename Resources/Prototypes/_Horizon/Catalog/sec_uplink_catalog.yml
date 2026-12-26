@@ -1535,24 +1535,13 @@
 - type: listing
   id: UplinkSecurityMG42Bundle
   name: Набор "MG42"
-  description: Очень старый общевойсковой пулемет Объеденненого Правительства Земли, все оригинальные компоненты были заменены более усовршенственными, а барабан был дополнен БлюСпейс технологией, для более бесперебойной стрельбы. Имеет 1 магазин и 2 ящика патронов.
+  description: Очень старый общевойсковой пулемет Объеденненого Правительства Земли, все оригинальные компоненты были заменены более усовршенственными, а барабан был дополнен БлюСпейс технологией, для более бесперебойной стрельбы. Имеет 2 запасных магазина.
   icon: { sprite: Backmen/Objects/Weapons/Gunsx64/LMGs/mg42/big.rsi, state: icon }
-  productEntity: ClothingBackpackDuffelNfsdBrownFilledMG42
+  productEntity: CrateNfsdMG42
   cost:
     FrontierUplinkCoin: 30
   categories:
   - UplinkSecurityWeapons
-
-- type: entity
-  parent: ClothingBackpackDuffelNfsdBrown
-  id: ClothingBackpackDuffelNfsdBrownFilledMG42
-  name: набор "MG42"
-  components:
-  - type: StorageFill
-    contents:
-    - id: WeaponLightMachineGunMG42
-    - id: MagazineHeavyMachineGunDrum
-      amount: 2
 
 - type: listing
   id: UplinkSecurityBR64Bundle

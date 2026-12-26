@@ -51,7 +51,7 @@
   name: Набор Солнцепёка
   description: "Да сгинут враги синдиката в адском пламени термобарического снаряда"
   icon: { sprite:  /Textures/Objects/Weapons/Guns/Launchers/rocket.rsi, state: base }
-  productEntity: ClothingBackpackDuffelSyndicateFilledSunfire
+  productEntity: CrateSyndicateSunfire
   discountCategory: veryRareDiscounts
   discountDownTo:
     Telecrystal: 45

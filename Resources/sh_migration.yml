@@ -26,3 +26,9 @@ BoxSurvivalNFNitrogenExtended: BoxSurvivalSlotsNitrogenExtended
 BoxSurvivalNFOxygenExtended: BoxSurvivalSlotsOxygenExtended
 NFBoxSurvivalNitrogenExtended: BoxSurvivalSlotsNitrogenExtended
 NFBoxSurvivalExtendedSheleg: BoxSurvivalSlotsOxygenExtended
+
+# Horizon 2026-12-26: наборы не помещались в сумки, заменены на ящики и кейс
+ClothingBackpackDuffelSyndicateFilledSunfire: CrateSyndicateSunfire
+ClothingBackpackDuffelSyndicateFilledMG42: CrateSyndicateMG42
+ClothingBackpackDuffelNfsdBrownFilledMG42: CrateNfsdMG42
+BoxGrenadeFlashFullIHP: WeaponCaseHeavyGrenadeFlashIHP

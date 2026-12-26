@@ -1,0 +1,23 @@
+- type: entity
+  parent: CrateSyndicate
+  id: CrateSyndicateSunfire
+  name: ящик Солнцепёка
+  description: "Да сгинут враги синдиката в адском пламени термобарического снаряда"
+  components:
+  - type: StorageFill
+    contents:
+      - id: WeaponLauncherSunfire
+      - id: CartridgeTermobarRocket
+        amount: 4
+
+- type: entity
+  parent: CrateSyndicate
+  id: CrateSyndicateMG42
+  name: ящик "MG42"
+  description: Ящик с пулемётом MG42 и двумя запасными магазинами.
+  components:
+  - type: StorageFill
+    contents:
+    - id: WeaponLightMachineGunMG42
+    - id: MagazineHeavyMachineGunDrum
+      amount: 2

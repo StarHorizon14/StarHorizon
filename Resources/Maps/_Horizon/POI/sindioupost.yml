@@ -95606,7 +95606,7 @@ entities:
           sprite: /Textures/Objects/Weapons/Guns/Launchers/rocket.rsi
           state: base
         priority: 0
-        productEntity: ClothingBackpackDuffelSyndicateFilledSunfire
+        productEntity: CrateSyndicateSunfire
         productAction: null
         productUpgradeId: null
         productActionEntity: null
@@ -102224,7 +102224,7 @@ entities:
         disableRefund: False
         name: Набор "MG42"
         discountCategory: null
-        description: Очень старый общевойсковой пулемет Объеденненого Правительства Земли, все оригинальные компоненты были заменены более усовршенственными, а барабан был дополнен БлюСпейс технологией, для более бесперебойной стрельбы. Имеет 1 магазин и 2 ящика патронов.
+        description: Очень старый общевойсковой пулемет Объеденненого Правительства Земли, все оригинальные компоненты были заменены более усовршенственными, а барабан был дополнен БлюСпейс технологией, для более бесперебойной стрельбы. Имеет 2 запасных магазина.
         categories:
         - UplinkSecurityWeapons
         originalCost:
@@ -102234,7 +102234,7 @@ entities:
           sprite: Backmen/Objects/Weapons/Gunsx64/LMGs/mg42/big.rsi
           state: icon
         priority: 0
-        productEntity: ClothingBackpackDuffelNfsdBrownFilledMG42
+        productEntity: CrateNfsdMG42
         productAction: null
         productUpgradeId: null
         productActionEntity: null
@@ -102538,7 +102538,7 @@ entities:
         disableRefund: False
         name: Набор "MG42"
         discountCategory: null
-        description: Очень старый общевойсковой пулемет Объеденненого Правительства Земли, все оригинальные компоненты были заменены более усовршенственными, а барабан был дополнен БлюСпейс технологией, для более бесперебойной стрельбы. Имеет 1 магазин и 2 ящика патронов.
+        description: Очень старый общевойсковой пулемет Объеденненого Правительства Земли, все оригинальные компоненты были заменены более усовршенственными, а барабан был дополнен БлюСпейс технологией, для более бесперебойной стрельбы. Имеет 2 запасных магазина.
         categories:
         - UplinkWeaponry
         originalCost:
@@ -102556,7 +102556,7 @@ entities:
           sprite: Backmen/Objects/Weapons/Gunsx64/LMGs/mg42/big.rsi
           state: icon
         priority: 0
-        productEntity: ClothingBackpackDuffelSyndicateFilledMG42
+        productEntity: CrateSyndicateMG42
         productAction: null
         productUpgradeId: null
         productActionEntity: null
@@ -273443,7 +273443,7 @@ entities:
           sprite: /Textures/Objects/Weapons/Guns/Launchers/rocket.rsi
           state: base
         priority: 0
-        productEntity: ClothingBackpackDuffelSyndicateFilledSunfire
+        productEntity: CrateSyndicateSunfire
         productAction: null
         productUpgradeId: null
         productActionEntity: null
@@ -280061,7 +280061,7 @@ entities:
         disableRefund: False
         name: Набор "MG42"
         discountCategory: null
-        description: Очень старый общевойсковой пулемет Объеденненого Правительства Земли, все оригинальные компоненты были заменены более усовршенственными, а барабан был дополнен БлюСпейс технологией, для более бесперебойной стрельбы. Имеет 1 магазин и 2 ящика патронов.
+        description: Очень старый общевойсковой пулемет Объеденненого Правительства Земли, все оригинальные компоненты были заменены более усовршенственными, а барабан был дополнен БлюСпейс технологией, для более бесперебойной стрельбы. Имеет 2 запасных магазина.
         categories:
         - UplinkSecurityWeapons
         originalCost:
@@ -280071,7 +280071,7 @@ entities:
           sprite: Backmen/Objects/Weapons/Gunsx64/LMGs/mg42/big.rsi
           state: icon
         priority: 0
-        productEntity: ClothingBackpackDuffelNfsdBrownFilledMG42
+        productEntity: CrateNfsdMG42
         productAction: null
         productUpgradeId: null
         productActionEntity: null
@@ -280375,7 +280375,7 @@ entities:
         disableRefund: False
         name: Набор "MG42"
         discountCategory: null
-        description: Очень старый общевойсковой пулемет Объеденненого Правительства Земли, все оригинальные компоненты были заменены более усовршенственными, а барабан был дополнен БлюСпейс технологией, для более бесперебойной стрельбы. Имеет 1 магазин и 2 ящика патронов.
+        description: Очень старый общевойсковой пулемет Объеденненого Правительства Земли, все оригинальные компоненты были заменены более усовршенственными, а барабан был дополнен БлюСпейс технологией, для более бесперебойной стрельбы. Имеет 2 запасных магазина.
         categories:
         - UplinkWeaponry
         originalCost:
@@ -280393,7 +280393,7 @@ entities:
           sprite: Backmen/Objects/Weapons/Gunsx64/LMGs/mg42/big.rsi
           state: icon
         priority: 0
-        productEntity: ClothingBackpackDuffelSyndicateFilledMG42
+        productEntity: CrateSyndicateMG42
         productAction: null
         productUpgradeId: null
         productActionEntity: null

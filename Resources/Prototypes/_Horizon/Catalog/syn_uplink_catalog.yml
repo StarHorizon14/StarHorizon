@@ -1250,9 +1250,9 @@
 - type: listing
   id: UplinkMG42Bundle
   name: Набор "MG42"
-  description: Очень старый общевойсковой пулемет Объеденненого Правительства Земли, все оригинальные компоненты были заменены более усовршенственными, а барабан был дополнен БлюСпейс технологией, для более бесперебойной стрельбы. Имеет 1 магазин и 2 ящика патронов.
+  description: Очень старый общевойсковой пулемет Объеденненого Правительства Земли, все оригинальные компоненты были заменены более усовршенственными, а барабан был дополнен БлюСпейс технологией, для более бесперебойной стрельбы. Имеет 2 запасных магазина.
   icon: { sprite: Backmen/Objects/Weapons/Gunsx64/LMGs/mg42/big.rsi, state: icon }
-  productEntity: ClothingBackpackDuffelSyndicateFilledMG42
+  productEntity: CrateSyndicateMG42
   cost:
     Telecrystal: 60
   categories:
@@ -1262,17 +1262,6 @@
     whitelist:
       tags:
       - TelecomOfficerUplink
-
-- type: entity
-  parent: ClothingBackpackDuffelSyndicate
-  id: ClothingBackpackDuffelSyndicateFilledMG42
-  name: набор "MG42"
-  components:
-  - type: StorageFill
-    contents:
-    - id: WeaponLightMachineGunMG42
-    - id: MagazineHeavyMachineGunDrum
-      amount: 2
 
 - type: listing
   id: UplinkBR64Bundle
