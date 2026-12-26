@@ -220,6 +220,9 @@
   - type: EyeCursorOffset
     maxOffset: 10
     pvsIncrease: 1
+  - type: ContainerContainer
+    containers:
+      ballistic-ammo: !type:Container
 
 - type: entity
   name: Remington 700
