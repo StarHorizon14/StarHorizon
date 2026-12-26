@@ -1,0 +1,9 @@
+cmd-cryobodies-desc = Показывает тела в криосне и их игроков или телепортирует вашего призрака к телу.
+cmd-cryobodies-help = Использование: cryobodies [сикей или ID тела]
+cmd-cryobodies-hint = [сикей или ID тела]
+cmd-cryobodies-count = Тел в криосне: { $count }
+cmd-cryobodies-entry = { $player } → { $body } (ID { $id })
+cmd-cryobodies-no-player = (без игрока)
+cmd-cryobodies-not-found = В криосне нет тела «{ $target }».
+cmd-cryobodies-not-ghost = Телепортироваться к телу можно только призраком: сначала введите aghost.
+cmd-cryobodies-teleported = Вы перемещены к телу: { $body }.
