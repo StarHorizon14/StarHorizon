@@ -14,6 +14,7 @@
       - tag: MechRipleyMk2Upgrade
         name: construction-graph-tag-horizon-mech-ripley-mk2-upgrade
         doAfter: 10
+  - node: upgraded
 
 - type: constructionGraph
   id: UpgradeMechRipleyMk2
@@ -68,7 +69,7 @@
         - to: upgraded
           completed:
             - !type:SpawnPrototype
-              prototype: MechRipleyMk2TitanBattery
+              prototype: MechRipleyMk2Titan
               amount: 1
             - !type:TransferMechComponents {}
           steps:
@@ -119,6 +120,7 @@
           - tag: MechRipleyDeathUpgrade
             name: construction-graph-tag-horizon-mech-ripley-death-upgrade
             doAfter: 10
+    - node: upgraded
 
 - type: constructionGraph
   id: UpgradeMechClarke
@@ -169,6 +171,7 @@
           - tag: MechHarsonSpiderUpgrade
             name: construction-graph-tag-horizon-mech-harson-spider-upgrade
             doAfter: 10
+    - node: upgraded
 
 - type: constructionGraph
   id: UpgradeMechDurand
@@ -230,6 +233,7 @@
             - tag: AnCoUpgradeDurand
               name: construction-graph-tag-horizon-an-co-upgrade-durand
               doAfter: 10
+    - node: upgraded
 
 - type: constructionGraph
   id: UpgradeMechOdysseus
@@ -258,6 +262,7 @@
             - tag: MechOdysseusMurdyUpgrade
               name: construction-graph-tag-horizon-mech-odysseus-murdy-upgrade
               doAfter: 10
+    - node: upgraded
 
 - type: constructionGraph
   id: UpgradeMechGygax
@@ -319,6 +324,7 @@
             - tag: MechGygaxRecitenceUpgrade
               name: construction-graph-tag-horizon-mech-gygax-recitence-upgrade
               doAfter: 10
+    - node: upgraded
 
 - type: constructionGraph
   id: UpgradeMechPhazon
@@ -369,3 +375,4 @@
       - tag: MechPhazonPlazmusUpgrade
         name: construction-graph-tag-horizon-mech-phazon-plazmus-upgrade
         doAfter: 10
+  - node: upgraded

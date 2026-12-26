@@ -1615,7 +1615,7 @@
 # region Pirate
 
 - type: entity
-  id: MechRipleyMk2TitanBattery
+  id: MechRipleyMk2Titan
   parent: MechRipleyMk2
   name: Пиратский Рипли
   description: "Стоп... почему у этого Рипли боевого вооружение и что... это попугай?"
@@ -1641,6 +1641,12 @@
   - type: MovementSpeedModifier
     baseWalkSpeed: 2.5
     baseSprintSpeed: 3.5
+
+- type: entity
+  id: MechRipleyMk2TitanBattery
+  parent: MechRipleyMk2Titan
+  suffix: Battery
+  components:
   - type: ContainerFill
     containers:
       mech-battery-slot:
