@@ -1,5 +1,6 @@
 - type: entity
   id: BaseWeaponAnCo
+  abstract: true
   parent: [ManufacturerAnCo, BaseItem, BaseAnCoContraband]
   categories: [ HideSpawnMenu ]
   suffix: StarHorizon, AnCo, Weapon
@@ -41,6 +42,7 @@
 
 - type: entity
   id: BaseWeaponPowerCellAnCo
+  abstract: true
   parent: [ManufacturerAnCo, BaseItem, BaseAnCoContraband]
   categories: [ HideSpawnMenu ]
   suffix: StarHorizon, AnCo, Weapon

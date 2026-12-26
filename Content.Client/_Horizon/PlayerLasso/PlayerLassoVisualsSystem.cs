@@ -54,6 +54,10 @@ public sealed class PlayerLassoVisualsSystem : EntitySystem
         if (!_sprite.TryGetLayer((ent.Owner, sprite), 0, out var layer, false) || layer.State.Name == state)
             return;
 
+        // The lasso gun has its own sprite without coil states.
+        if (layer.State.Name?.StartsWith(StatePrefix) != true)
+            return;
+
         _sprite.LayerSetRsiState((ent.Owner, sprite), 0, state);
     }
 }
