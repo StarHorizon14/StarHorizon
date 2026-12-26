@@ -147,6 +147,7 @@
       - Crayon
   - type: ContainerContainer
     containers:
+      stash: !type:ContainerSlot
       storagebase: !type:Container
         ents: []
   - type: UserInterface
@@ -206,6 +207,7 @@
       - Seed
   - type: ContainerContainer
     containers:
+      stash: !type:ContainerSlot
       storagebase: !type:Container
         ents: []
   - type: UserInterface

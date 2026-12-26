@@ -47,6 +47,10 @@
   - type: Wieldable
   - type: UseDelay
     delay: 0.5
+  - type: ContainerContainer
+    containers:
+      gun_magazine: !type:ContainerSlot
+      gun_chamber: !type:ContainerSlot
 
 - type: entity
   name: MP7
@@ -106,6 +110,10 @@
   - type: Wieldable
   - type: UseDelay
     delay: 0.5
+  - type: ContainerContainer
+    containers:
+      gun_magazine: !type:ContainerSlot
+      gun_chamber: !type:ContainerSlot
 
 - type: entity
   name: Vector
@@ -164,6 +172,10 @@
   - type: Wieldable
   - type: UseDelay
     delay: 0.8
+  - type: ContainerContainer
+    containers:
+      gun_magazine: !type:ContainerSlot
+      gun_chamber: !type:ContainerSlot
 
 - type: entity
   name: Skorpion VZ-61
@@ -214,6 +226,10 @@
     steps: 1
     zeroVisible: true
   - type: Appearance
+  - type: ContainerContainer
+    containers:
+      gun_magazine: !type:ContainerSlot
+      gun_chamber: !type:ContainerSlot
 
 - type: entity
   name: MP-38
@@ -273,6 +289,10 @@
   - type: Wieldable
   - type: UseDelay
     delay: 0.8
+  - type: ContainerContainer
+    containers:
+      gun_magazine: !type:ContainerSlot
+      gun_chamber: !type:ContainerSlot
 
 - type: entity
   name: Uzi
@@ -323,6 +343,10 @@
     steps: 1
     zeroVisible: true
   - type: Appearance
+  - type: ContainerContainer
+    containers:
+      gun_magazine: !type:ContainerSlot
+      gun_chamber: !type:ContainerSlot
 
 - type: entity
   name: PPSH-41
@@ -384,6 +408,10 @@
   - type: Wieldable
   - type: UseDelay
     delay: 1.3
+  - type: ContainerContainer
+    containers:
+      gun_magazine: !type:ContainerSlot
+      gun_chamber: !type:ContainerSlot
 
 - type: entity
   name: P-90
@@ -436,6 +464,10 @@
   - type: Wieldable
   - type: UseDelay
     delay: 0.5
+  - type: ContainerContainer
+    containers:
+      gun_magazine: !type:ContainerSlot
+      gun_chamber: !type:ContainerSlot
 
 - type: entity
   name: ПП Витязь

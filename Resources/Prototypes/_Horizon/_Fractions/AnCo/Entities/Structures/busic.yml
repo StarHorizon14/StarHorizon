@@ -114,8 +114,10 @@
     uis:
       enum.RadarConsoleUiKey.Key:
         toggleAction: ActionAGhostShowRadar
+        toggleActionEntity: null
       enum.CrewMonitoringUIKey.Key:
         toggleAction: ActionAGhostShowCrewMonitoring
+        toggleActionEntity: null
   - type: UserInterface
     interfaces:
       enum.RadarConsoleUiKey.Key:
@@ -209,6 +211,7 @@
       - ActionSmoke
   - type: ContainerContainer
     containers:
+      storagebase: !type:Container
       entity_storage: !type:Container
       Shuttle: !type:ContainerSlot
       Shuttle2: !type:ContainerSlot
@@ -292,6 +295,7 @@
         type: CrewMonitoringBoundUserInterface
   - type: ContainerContainer
     containers:
+      storagebase: !type:Container
       tank_slot: !type:ContainerSlot
       entity_storage: !type:Container
       Shuttle: !type:ContainerSlot

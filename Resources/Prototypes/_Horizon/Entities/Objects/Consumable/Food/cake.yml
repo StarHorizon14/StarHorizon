@@ -33,6 +33,7 @@
   - type: LandAtCursor
   - type: ContainerContainer
     containers:
+      stash: !type:ContainerSlot
       payloadSlot: !type:ContainerSlot
   - type: ItemSlots
     slots:
@@ -72,6 +73,7 @@
   - type: LandAtCursor
   - type: ContainerContainer
     containers:
+      stash: !type:ContainerSlot
       payloadSlot: !type:ContainerSlot
   - type: ItemSlots
     slots:

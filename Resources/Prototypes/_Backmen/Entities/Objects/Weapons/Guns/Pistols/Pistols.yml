@@ -414,3 +414,7 @@
       path: /Audio/Weapons/Guns64/SMGs/uzi.ogg
   - type: NFWeaponDetails
     manufacturer: weapon-details-manufacturer-nanotrasen-munitions
+  - type: ContainerContainer
+    containers:
+      gun_magazine: !type:ContainerSlot
+      gun_chamber: !type:ContainerSlot

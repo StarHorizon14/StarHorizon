@@ -321,3 +321,7 @@
           tags:
             - PowerCell
             - PowerCellSmall
+  - type: ContainerContainer
+    containers:
+      cell_slot: !type:ContainerSlot
+      gun_magazine: !type:ContainerSlot

@@ -11,6 +11,7 @@
     maxItemSize: Huge
   - type: ContainerContainer
     containers:
+      storagebase: !type:Container
       Webbing: !type:ContainerSlot
       Webbing2: !type:ContainerSlot
   - type: Matchbox

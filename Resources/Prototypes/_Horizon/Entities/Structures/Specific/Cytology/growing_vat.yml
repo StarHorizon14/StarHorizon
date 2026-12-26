@@ -53,6 +53,8 @@
   - type: Appearance
   - type: ContainerContainer
     containers:
+      machine_board: !type:Container
+      machine_parts: !type:Container
       beakerSlot: !type:ContainerSlot
       petriDishSlot: !type:ContainerSlot
   - type: ItemSlots

@@ -70,6 +70,8 @@
     - type: Construction
       graph: StoneOreProcessor
       node: StoneOreProcessorDone
+    - type: Physics
+      bodyType: Static
 
 - type: latheRecipe
   id: StoneSheetSteel

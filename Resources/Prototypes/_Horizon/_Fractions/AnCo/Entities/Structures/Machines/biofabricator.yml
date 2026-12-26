@@ -72,6 +72,10 @@
   - type: StaticPrice
     price: 500
     vendPrice: 5000
+  - type: ContainerContainer
+    containers:
+      biofab-bodyContainer: !type:ContainerSlot
+      biofab-cardSlot: !type:ContainerSlot
 
 - type: entity
   parent: BaseMachine

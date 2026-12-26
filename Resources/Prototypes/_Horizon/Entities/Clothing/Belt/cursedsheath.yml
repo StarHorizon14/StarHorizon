@@ -28,6 +28,9 @@
           tags:
           - CursedKatana
   - type: Appearance
+  - type: ContainerContainer
+    containers:
+      item: !type:ContainerSlot
 
 - type: entity
   id: ClothingBeltCursedKatanaSheathFilled
