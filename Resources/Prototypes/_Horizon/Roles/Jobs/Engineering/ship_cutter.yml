@@ -3,7 +3,6 @@
   name: job-name-ship-cutter
   description: job-description-ship-cutter
   playTimeTracker: JobShipCutter
-  setPreference: false
   forceFaction: FactionEdison
   requirements:
     - !type:OverallPlaytimeRequirement
@@ -23,6 +22,17 @@
     jumpsuit: ClothingUniformJumpsuitSalvageSpecialist
     id: ShipCutterPDA
     ears: ClothingHeadsetCargo
+
+- type: chameleonOutfit
+  id: ShipCutterChameleonOutfit
+  job: ShipCutter
+  equipment:
+    head: ClothingHeadHatHardhatYellow
+    eyes: ClothingEyesGlassesCheapSunglasses
+    mask: ClothingMaskGasExplorer
+    outerClothing: ClothingOuterWinterMiner
+    neck: ClothingNeckScarfStripedBrown
+    gloves: ClothingHandsGlovesColorYellow
 
 - type: entity
   parent: SalvageIDCard
