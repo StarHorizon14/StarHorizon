@@ -16,7 +16,7 @@
   icon: "JobIconProdavanAnCo"
   supervisors: job-supervisors-hire
   weight: 2 # Prioritize station & department jobs
-  displayWeight: 20 # Second from the bottom
+  displayWeight: 21
   access:
   - Mercenary
   - AccessAnCoCadet

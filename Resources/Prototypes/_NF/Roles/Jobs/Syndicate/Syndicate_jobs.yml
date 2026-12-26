@@ -18,7 +18,7 @@
   icon: "JobIconSyndicateOfficer"
   supervisors: Офицеру теле-коммуникаций и Оперативнику
   weight: 20
-  displayWeight: 20
+  displayWeight: 23 # Horizon
   setPreference: true
   newPlayerMessage: false
   access:
@@ -66,7 +66,7 @@
   icon: "JobIconSyndicateOperative"
   supervisors: Офицеру теле-коммуникаций
   weight: 20
-  displayWeight: 20
+  displayWeight: 22 # Horizon
   setPreference: true
   newPlayerMessage: false
   access:
@@ -114,7 +114,7 @@
   icon: "JobIconSyndicateMedic"
   supervisors: Офицеру теле-коммуникаций
   weight: 20
-  displayWeight: 20
+  displayWeight: 21 # Horizon
   setPreference: true
   newPlayerMessage: false
   access:
