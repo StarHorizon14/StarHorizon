@@ -144,7 +144,6 @@
     - 0,0,1,1
     whitelist:
       components:
-      - Paint
       - Crayon
   - type: ContainerContainer
     containers:

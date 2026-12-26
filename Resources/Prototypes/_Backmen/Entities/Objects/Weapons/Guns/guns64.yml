@@ -15,7 +15,7 @@
   components:
     - type: StorageFill
       contents:
-        - id: GrenadeTearGas
+        - id: NFGrenadeTearGas
           amount: 4
 
 - type: entity

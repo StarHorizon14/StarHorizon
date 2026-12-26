@@ -1667,7 +1667,7 @@
         amount: 1
       - id: MagazineHeavyRifleBR64 # For BR64
         amount: 1
-      - id: MagazineShotgun # For Zauer and SPAS12
+      - id: NFMagazineShotgunDrum # For Zauer and SPAS12
         amount: 3
 
 - type: listing

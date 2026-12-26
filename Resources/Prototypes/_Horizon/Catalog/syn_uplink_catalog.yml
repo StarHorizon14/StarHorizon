@@ -1172,9 +1172,9 @@
     contents:
     - id: WeaponShotgunZauer
     - id: MagazineShotgunMagnum12Small
-    - id: MagazineShotgun
+    - id: NFMagazineShotgunDrum
       amount: 2
-    - id: MagazineShotgunSlug
+    - id: NFMagazineShotgunDrumSlug
       amount: 2
 
 - type: listing

@@ -17,7 +17,7 @@
   parent: PelletShotgun
   components:
   - type: ProjectileSpread
-    proto: NFBasePellet
+    proto: NFPelletShotgun
     count: 10
     spread: 16
 

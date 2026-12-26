@@ -2566,8 +2566,6 @@
         reagents:
         - ReagentId: JuiceGrape
           Quantity: 5
-        - ReagentId: JuiceGrape
-          Quantity: 5
         - ReagentId: Nutriment
           Quantity: 5
         - ReagentId: Vitamin
