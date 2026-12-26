@@ -44,7 +44,7 @@
   components:
   - type: TradeCrate
     valueAtDestination: 4500
-    valueElsewhere: 2200
+    valueElsewhere: 1500 # Horizon: 2200<1500
     expressDeliveryDuration: 1680 # twenty-eight minutes, go go (worst distance is ~6.5 km trade-cargo A, then 12 km to cargo b, 15.4 min at 20 m/s, giving ~10 minutes in adverse conditions for cargo pickup and dropoff)
     expressOnTimeBonus: 2500
     expressLatePenalty: 1500 # 0/1000

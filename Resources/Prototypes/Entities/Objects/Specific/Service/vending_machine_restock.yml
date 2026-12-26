@@ -44,7 +44,7 @@
       - !type:DoActsBehavior
         acts: [ "Destruction" ]
   - type: StaticPrice # Frontier
-    price: 400 # Frontier
+    price: 90 # Horizon: 400<90
 
 - type: entity
   parent: BaseVendingMachineRestock
