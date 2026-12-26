@@ -64,11 +64,11 @@ public sealed class CursedKatanaSystem : EntitySystem
 
     public void ApplyDamage(CursedKatanaComponent katanaComp)
     {
-        if (!EntityManager.TryGetComponent<DamageableComponent>(katanaComp.OwnerUid, out var damageableComp))
+        if (katanaComp.OwnerUid is not { } owner || !TryComp<DamageableComponent>(owner, out var damageableComp))
             return;
 
         var totalDamage = damageableComp.TotalDamage;
-        var critThreshold = _mobThreshold.GetThresholdForState(katanaComp.OwnerUid, MobState.Critical);
+        var critThreshold = _mobThreshold.GetThresholdForState(owner, MobState.Critical);
         var currentHealth = critThreshold - totalDamage;
 
         if (currentHealth.Float() <= critThreshold.Float() * 0.2f)
@@ -78,7 +78,7 @@ public sealed class CursedKatanaSystem : EntitySystem
             return;
 
         var damage = new DamageSpecifier(slashDamageType, FixedPoint2.New(1.5));
-        _damageable.TryChangeDamage(katanaComp.OwnerUid, damage);
+        _damageable.TryChangeDamage(owner, damage);
     }
 
     private void OnKatanaEquipped(EntityUid uid, CursedKatanaComponent component, GotEquippedHandEvent args)

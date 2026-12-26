@@ -47,9 +47,11 @@ public sealed partial class LungSystem : EntitySystem
 
     private void OnComponentInit(Entity<LungComponent> entity, ref ComponentInit args)
     {
-        if (_solutionContainerSystem.EnsureSolution(entity.Owner, entity.Comp.SolutionName, out var solution))
+        if (_solutionContainerSystem.EnsureSolution(entity.Owner, entity.Comp.SolutionName, out var existed, out var solution)) // Horizon: added existed
         {
-            solution.MaxVolume = 100.0f;
+            // Horizon: keep the volume set in the prototype, cybernetic lungs have a custom one
+            if (!existed || solution.MaxVolume <= 0)
+                solution.MaxVolume = 100.0f;
             solution.CanReact = false; // No dexalin lungs
         }
     }
