@@ -249,7 +249,7 @@
     - state: endi
   - type: Item
   - type: IdCard
-    jobTitle: Менеджер по Активам Корпорации
+    jobTitle: job-name-anco-prodavan
     jobIcon: JobIconProdavanAnCo
   - type: Access
     tags:

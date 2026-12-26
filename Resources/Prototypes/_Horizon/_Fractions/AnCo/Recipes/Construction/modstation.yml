@@ -28,6 +28,7 @@
         - to: donecerberus
           steps:
             - tag: AnCoUpgradeJuggernautCerberus
+              name: construction-graph-tag-horizon-an-co-upgrade-juggernaut-cerberus
               doAfter: 4
     - node: done
       entity: ClothingOuterHardsuitAnCoJuggernaut

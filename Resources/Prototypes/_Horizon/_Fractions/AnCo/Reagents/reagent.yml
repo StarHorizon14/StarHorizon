@@ -18,14 +18,14 @@
           groups:
             Brute: 3
           types:
-          Piercing: 2
+            Piercing: 2
 
 - type: reagent
   id: AnConanitsMedTierOne
-  name: медицинские наниты
+  name: reagent-an-conanits-med-tier-one-name
   group: Medicine
-  desc: Вам возможно не стоит пить это
-  physicalDesc: Пульсирующее
+  desc: reagent-an-conanits-desc
+  physicalDesc: reagent-an-conanits-physical-desc
   flavor: medicine
   color: "#f03c3c"
   worksOnTheDead: true
@@ -41,17 +41,17 @@
             Burn: -5
             Brute: -5
           types:
-          Piercing: -5
-          Heat: -5
+            Piercing: -5
+            Heat: -5
 # создание репликантов наниты находят себя же в организме и реплицируют себя
 # "крит масс" критическая масса нанитов в организме
 
 - type: reagent
   id: AnConanitsMedTierTwo
-  name: медицинские нестабильные наниты
+  name: reagent-an-conanits-med-tier-two-name
   group: Medicine
-  desc: Вам возможно не стоит пить это
-  physicalDesc: Пульсирующее
+  desc: reagent-an-conanits-desc
+  physicalDesc: reagent-an-conanits-physical-desc
   flavor: medicine
   color: "#f03c3c"
   worksOnTheDead: true
@@ -69,8 +69,8 @@
             Airloss: -5
             Brute: -5
           types:
-          Piercing: -5
-          Heat: -5
+            Piercing: -5
+            Heat: -5
 # создание репликантов наниты находят себя же в организме и реплицируют себя
       - !type:Jitter
         conditions:
@@ -94,10 +94,10 @@
 
 - type: reagent
   id: AnConanitsMedTierThree
-  name: медицинские эксперементальные наниты
+  name: reagent-an-conanits-med-tier-three-name
   group: Medicine
-  desc: Вам возможно не стоит пить это
-  physicalDesc: Пульсирующее
+  desc: reagent-an-conanits-desc
+  physicalDesc: reagent-an-conanits-physical-desc
   flavor: medicine
   color: "#f03c3c"
   worksOnTheDead: true
@@ -147,10 +147,10 @@
 
 - type: reagent
   id: AnConanitsStimTierOne
-  name: стимулирующие наниты
+  name: reagent-an-conanits-stim-tier-one-name
   group: Medicine
-  desc: Вам возможно не стоит пить это
-  physicalDesc: Пульсирующее
+  desc: reagent-an-conanits-desc
+  physicalDesc: reagent-an-conanits-physical-desc
   flavor: medicine
   color: "#f03c3c"
   worksOnTheDead: true
@@ -164,10 +164,10 @@
 
 - type: reagent
   id: AnConanitsStimTierTwo
-  name: стимулирующие нестабильные наниты
+  name: reagent-an-conanits-stim-tier-two-name
   group: Medicine
-  desc: Вам возможно не стоит пить это
-  physicalDesc: Пульсирующее
+  desc: reagent-an-conanits-desc
+  physicalDesc: reagent-an-conanits-physical-desc
   flavor: medicine
   color: "#f03c3c"
   worksOnTheDead: true
@@ -209,10 +209,10 @@
 
 - type: reagent
   id: AnConanitsStimTierThree
-  name: стимулирующие эксперементальные наниты
+  name: reagent-an-conanits-stim-tier-three-name
   group: Medicine
-  desc: Вам возможно не стоит пить это
-  physicalDesc: Пульсирующее
+  desc: reagent-an-conanits-desc
+  physicalDesc: reagent-an-conanits-physical-desc
   flavor: medicine
   color: "#f03c3c"
   worksOnTheDead: true

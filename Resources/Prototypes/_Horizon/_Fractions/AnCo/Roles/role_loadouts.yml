@@ -22,7 +22,6 @@
   - AnCoOuterClothingProdavan
   - AnCoJumpsuitProdavan
   - AnCoBootsProdavan
-
   - AnCoTop
   - AnCoBottom
   - AnCoSocks
@@ -30,9 +29,9 @@
   - AnCoHead
   - AnCoEars
   - AnCoGloves
-  - AnCoBackpackItems 
-  - AnCoHandProdavan
-  # Contractor
+  - AnCoBackpackItems
+  # - AnCoHandProdavan
+  # - Contractor
   - ContractorCartridge
   - ContractorImplanter
 
@@ -156,7 +155,7 @@
 
 - type: loadoutGroup
   id: AnCoBootsProdavan
-  name: ботинки
+  name: loadout-group-an-co-boots-name
   loadouts:
   - AnCoBoots
   - AnCoClothingShoesBootsMag
@@ -214,7 +213,7 @@
 
 - type: loadoutGroup
   id: AnCoOuterClothingProdavan
-  name: верхняя одежда
+  name: loadout-group-an-co-outer-clothing-name
   minLimit: 0
   maxLimit: 1
   loadouts:
@@ -393,7 +392,7 @@
 
 - type: loadoutGroup
   id: AnCoJumpsuitProdavan
-  name: комбенизоны
+  name: loadout-group-an-co-jumpsuit-name
   loadouts:
   - TurtleneckLessPocketAnCo
   - TurtleneckLessAnCo
