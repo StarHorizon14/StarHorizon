@@ -17,10 +17,56 @@ namespace Content.IntegrationTests.Tests._Horizon.Lathe;
 [TestFixture]
 public sealed class LatheReagentSlotsTest
 {
-    private const string LatheProto = "Autolathe";
+    private const string LatheProto = "HorizonTestLathe";
     private const string BeakerProto = "Beaker";
-    private static readonly ProtoId<LatheRecipePrototype> WaterRecipe = "HorizonTestLatheWater";
-    private static readonly ProtoId<LatheRecipePrototype> ItemRecipe = "HorizonTestLatheReagentItem";
+    private const string WaterRecipe = "HorizonTestLatheWater";
+    private const string ItemRecipe = "HorizonTestLatheReagentItem";
+
+    [TestPrototypes]
+    private const string Prototypes = $@"
+- type: latheRecipe
+  id: {WaterRecipe}
+  resultReagents:
+    Water: 50
+  completetime: 1
+  materials:
+    Glass: 100
+
+- type: latheRecipe
+  id: {ItemRecipe}
+  result: SheetSteel1
+  completetime: 1
+  materials:
+    Steel: 100
+  requiredReagents:
+    Water: 50
+
+- type: latheRecipePack
+  id: HorizonTestLathePack
+  recipes:
+  - {WaterRecipe}
+  - {ItemRecipe}
+
+- type: entity
+  parent: Autolathe
+  id: {LatheProto}
+  components:
+  - type: Lathe
+    reagentInputSlotId: beaker_input_slot
+    reagentOutputSlotId: beaker_slot
+    staticPacks:
+    - HorizonTestLathePack
+  - type: ItemSlots
+    slots:
+      beaker_input_slot:
+        whitelist:
+          components:
+          - FitsInDispenser
+      beaker_slot:
+        whitelist:
+          components:
+          - FitsInDispenser
+";
 
     [Test]
     public async Task AutolatheReagentInputAndOutput()
@@ -46,8 +92,8 @@ public sealed class LatheReagentSlotsTest
             Assert.That(materialSys.TryChangeMaterialAmount(lathe, "Glass", 10000));
             Assert.That(materialSys.TryChangeMaterialAmount(lathe, "Steel", 10000));
 
-            var waterRecipe = protoMan.Index(WaterRecipe);
-            var itemRecipe = protoMan.Index(ItemRecipe);
+            var waterRecipe = protoMan.Index<LatheRecipePrototype>(WaterRecipe);
+            var itemRecipe = protoMan.Index<LatheRecipePrototype>(ItemRecipe);
 
             // Без ёмкости во входном слоте рецепт с жидкостью недоступен.
             Assert.That(latheSys.CanProduce(lathe, itemRecipe, 1, latheComp), Is.False);
