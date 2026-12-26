@@ -23,3 +23,29 @@
     interactSuccessSpawn: EffectHearts
     interactSuccessSound:
       path: /Audio/Animals/cat_meow.ogg
+
+- type: entity
+  parent: AdminObserver
+  id: CatMistakeAdminObserver
+  name: "[ERROR]"
+  description: Если долго всматриваться в код, код начнет всматриваться в тебя.
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    color: "#521559dd"
+    overrideContainerOcclusion: true
+    drawdepth: Mobs
+    sprite: _NF/Mobs/Pets/cat.rsi
+    layers:
+    - map: ["enum.DamageStateVisualLayers.Base"]
+      state: mistakecat
+  - type: PointLight
+    color: "#521559dd"
+    radius: 1.1
+  - type: InteractionPopup
+    successChance: 0.1
+    interactSuccessString: petting-success-cat
+    interactFailureString: petting-failure-mistake
+    interactSuccessSpawn: EffectHearts
+    interactSuccessSound:
+      path: /Audio/Animals/cat_meow2.ogg
