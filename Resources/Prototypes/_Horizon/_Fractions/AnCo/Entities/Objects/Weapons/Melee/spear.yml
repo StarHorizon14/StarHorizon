@@ -71,13 +71,6 @@
   - type: AnCoIgniteOnThrowHit
     fireStacks: 2
   - type: Appearance
-  - type: SolutionContainerVisuals
-    maxFillLevels: 1
-    fillBaseName: spear
-    inHandsFillBaseName: -fill-
-    inHandsMaxFillLevels: 1
-    equippedFillBaseName: -fill-
-    equippedMaxFillLevels: 1
   - type: StaticPrice
     price: 500
     vendPrice: 15000

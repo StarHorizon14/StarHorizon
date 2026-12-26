@@ -451,7 +451,7 @@
   suffix: StarHorizon, AnCo, Structure
   components:
   - type: Computer
-    board: AnCoShuttleComputerCircuitboard
+    board: AnCoComputerScanMassCircuitboard
   - type: Sprite
     sprite: _Horizon/_Fractions/AnCo/Structures/Machines/Computers/computer.rsi
     layers:

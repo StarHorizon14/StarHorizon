@@ -1838,7 +1838,7 @@
     heldPrefix: darkgrayplate
 
 - type: entity
-  name: tiles-landing-pad
+  name: landing pad
   parent: FloorTileItemSteel
   id: FloorTilePlateLandingPad
   components:

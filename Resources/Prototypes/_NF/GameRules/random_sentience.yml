@@ -22,4 +22,4 @@
   id: NFRandomSentienceEventStrength
   values:
     prefix: random-sentience-event-strength-
-    count: 8
+    count: 9 # Horizon: 8<9

@@ -1988,6 +1988,7 @@
       100: 0.8
   - type: Stamina
     critThreshold: 50
+    animationThreshold: 25
 
   - type: MeleeWeapon
     soundHit:

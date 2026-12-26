@@ -52,6 +52,7 @@
       30: Dead
   - type: Stamina
     critThreshold: 10
+    animationThreshold: 5 # Horizon
   - type: MovementAlwaysTouching
   - type: DamageStateVisuals
     states:

@@ -4,7 +4,7 @@
   <GuideEntityEmbed Entity="MiningDrill"/>
   <GuideEntityEmbed Entity="OreBag"/>
   <GuideEntityEmbed Entity="VendingMachineSalvage"/>
-  <GuideEntityEmbed Entity="RipleyChassis"/>
+  <GuideEntityEmbed Entity="RipleyHarness"/>
   </Box>  
   <Box>
   <GuideEntityEmbed Entity="ShuttleMapKestrel" Caption=""/>
