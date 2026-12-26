@@ -62,7 +62,8 @@ public abstract class SharedWeaponWrapSystem : EntitySystem
             comp.Kills = 0;
         Dirty(uid, comp);
         _item.VisualsChanged(uid);
-        _gun.RefreshModifiers(uid);
+        if (CanWrap(uid))
+            _gun.RefreshModifiers(uid);
         OnWrapChanged((uid, comp));
     }
 
