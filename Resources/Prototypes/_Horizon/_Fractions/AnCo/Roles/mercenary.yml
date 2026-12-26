@@ -92,3 +92,20 @@
         sprite: _Horizon/_Fractions/AnCo/Markers/markers.rsi
   - type: SpawnPoint
     job_id: AnCoProdavan
+
+- type: chameleonOutfit
+  id: AnCoProdavanChameleonOutfit
+  job: AnCoProdavan
+  equipment:
+    outerClothing: ArdonDiplomateVests
+    gloves: AnCoGlovesKazmie
+
+- type: chameleonOutfit
+  id: AnCoMercenaryChameleonOutfit
+  job: AnCoMercenary
+  equipment:
+    head: ClothingAnCoHeadCombatHelmet
+    mask: AnCoClothingMaskCombat
+    outerClothing: ArdonDressAnCo
+    gloves: AnCoGloves
+    belt: ClothingBeltWebbingAnCo

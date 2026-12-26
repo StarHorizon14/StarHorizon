@@ -239,3 +239,53 @@
   - !type:GiveItemOnHolidaySpecial # Even pirates get a piece of cake.
     holiday: FrontierBirthday
     prototype: FrontierBirthdayGift
+
+- type: chameleonOutfit
+  id: GSecOfficerChameleonOutfit
+  job: GSecOfficer
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitMilitaryTurtleneckMercenaryCaptain
+    head: ClothingHeadHatBeretBlackGSec
+    mask: ClothingMaskGasAgent
+    gloves: GSecGloves
+    belt: ClothingBeltGSecWebbing
+
+- type: chameleonOutfit
+  id: GSecAgentChameleonOutfit
+  job: GSecAgent
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitMilitaryTurtleneckMercenary
+    head: ClothingHeadHatBeretGSec
+    mask: ClothingMaskGasAgent
+    gloves: GSecGloves
+    belt: ClothingBeltGSecWebbing
+
+- type: chameleonOutfit
+  id: GSecTechChameleonOutfit
+  job: GSecTech
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitMilitaryTurtleneckMercenary
+    head: ClothingHeadHatHardhatOrange
+    mask: ClothingMaskGasAgent
+    gloves: GSecGloves
+    belt: ClothingBeltGSecWebbing
+
+- type: chameleonOutfit
+  id: GSecMedicChameleonOutfit
+  job: GSecMedic
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitMilitaryTurtleneckMercenaryMedic
+    head: ClothingHeadHatBeretMedicGSec
+    mask: ClothingMaskGasMedic
+    gloves: GSecMedicGloves
+    belt: ClothingBeltWebbingMedic
+
+- type: chameleonOutfit
+  id: GSecRecruitChameleonOutfit
+  job: GSecRecruit
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitMercenary
+    head: ClothingHeadHatCorpsoft
+    mask: ClothingMaskGasAgent
+    gloves: GSecGloves
+    belt: ClothingBeltGSecWebbing
