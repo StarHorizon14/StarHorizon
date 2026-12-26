@@ -30,7 +30,8 @@ public sealed partial class GatherableSystem
             return;
         }
         // Too strong (e.g. overpen) - gathers ore but destroys it
-        if (TryComp<OreVeinComponent>(args.OtherEntity, out var oreVein)
+        if (!gathering.Comp.PreserveOre // Horizon: mining projectiles don't ruin ore
+            && TryComp<OreVeinComponent>(args.OtherEntity, out var oreVein)
             && _whitelistSystem.IsWhitelistPass(oreVein.GatherDestructionWhitelist, gathering.Owner))
         {
             oreVein.PreventSpawning = true;

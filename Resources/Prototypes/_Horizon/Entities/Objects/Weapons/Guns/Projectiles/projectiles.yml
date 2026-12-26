@@ -160,6 +160,7 @@
       shader: unshaded
   - type: GatheringProjectile
     amount: 30
+    preserveOre: true
   - type: MiningGatheringSoft
   - type: MiningGatheringHard
   - type: Projectile
