@@ -1,5 +1,6 @@
 ﻿using System.Linq;
 using Content.Client.UserInterface.Systems.Inventory.Controls;
+using Content.Shared.Hands.Components;
 using Robust.Client.UserInterface.Controls;
 
 namespace Content.Client.UserInterface.Systems.Hands.Controls;
@@ -38,9 +39,40 @@ public sealed class HandsContainer : ItemSlotUIContainer<HandButton>
             _grid.AddChild(newButton);
         }
 
+        // Horizon start: держим порядок рук по расположению (правая → средняя → левая),
+        // иначе пересозданная рука (кибер-протез, пришивание) встаёт в конец и руки меняются местами в HUD.
+        var newRank = GetLocationRank(newButton.HandLocation);
+        var index = 0;
+        foreach (var child in _grid.Children)
+        {
+            if (child == newButton)
+                continue;
+
+            if (child is HandButton hand && GetLocationRank(hand.HandLocation) > newRank)
+                break;
+
+            index++;
+        }
+
+        newButton.SetPositionInParent(index);
+        // Horizon end
+
         _grid.Columns = Math.Min(_grid.ChildCount, MaxButtonsPerRow);
         return base.AddButton(newButton);
     }
+
+    // Horizon start
+    private static int GetLocationRank(HandLocation location)
+    {
+        return location switch
+        {
+            HandLocation.Right => 0,
+            HandLocation.Middle => 1,
+            HandLocation.Left => 2,
+            _ => 3,
+        };
+    }
+    // Horizon end
 
     public override void RemoveButton(string handName)
     {
