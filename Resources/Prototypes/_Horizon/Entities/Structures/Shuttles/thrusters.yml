@@ -1,0 +1,57 @@
+- type: entity
+  id: BaseThrusterCable
+  parent: BaseStructureDynamic
+  name: thruster
+  description: A thruster that allows a shuttle to move.
+  abstract: true
+  components:
+    - type: AmbientSound
+      enabled: false
+      range: 4
+      volume: -4
+      sound:
+        path: /Audio/Effects/shuttle_thruster.ogg
+    - type: Transform
+      anchored: true
+    - type: Physics
+      bodyType: Static
+    - type: Rotatable
+      rotateWhileAnchored: true
+    - type: Thruster
+      damage:
+        types:
+          Heat: 5
+    - type: InteractionOutline
+    - type: Sprite
+    - type: Appearance
+    - type: ThrusterVisuals
+    - type: PowerConsumer
+      voltage: Medium
+      drawRate: 1500
+    - type: NodeContainer
+      examinable: true
+      nodes:
+        input:
+          !type:CableDeviceNode
+          nodeGroupID: MVPower
+    - type: Damageable
+      damageContainer: StructuralInorganic
+      damageModifierSet: Electronic
+    - type: Destructible
+      thresholds:
+      - trigger:
+          !type:DamageTrigger
+          damage: 300
+        behaviors:
+          - !type:DoActsBehavior
+            acts: ["Destruction"]
+          - !type:PlaySoundBehavior
+            sound:
+              collection: MetalBreak
+    - type: StaticPrice
+      price: 300
+    - type: GuideHelp
+      guides:
+      - ShuttleCraft
+  placement:
+    mode: SnapgridCenter

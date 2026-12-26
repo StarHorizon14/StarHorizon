@@ -66,6 +66,7 @@ public sealed partial class ThrusterSystem : EntitySystem
         SubscribeLocalEvent<ThrusterComponent, RefreshPartsEvent>(OnRefreshParts);
         SubscribeLocalEvent<ThrusterComponent, UpgradeExamineEvent>(OnUpgradeExamine);
         SubscribeLocalEvent<ThrusterComponent, SignalReceivedEvent>(OnSignalReceived); // Frontier
+        SubscribeLocalEvent<ThrusterComponent, PowerConsumerReceivedChanged>(OnPowerConsumerChange); // Horizon: MV/HV thrusters
     }
 
     // Frontier: signal handler
@@ -82,15 +83,14 @@ public sealed partial class ThrusterSystem : EntitySystem
 
         if (!component.Enabled)
         {
-            if (TryComp<ApcPowerReceiverComponent>(uid, out var apcPower) && component.OriginalLoad != 0 && apcPower.Load != 1)
-                apcPower.Load = 1;
+            SetThrusterLoad(uid, component, false); // Horizon: MV/HV thrusters
             DisableThruster(uid, component);
         }
-        else if (CanEnable(uid, component))
+        else
         {
-            if (TryComp<ApcPowerReceiverComponent>(uid, out var apcPower) && component.OriginalLoad != apcPower.Load)
-                apcPower.Load = component.OriginalLoad;
-            EnableThruster(uid, component);
+            SetThrusterLoad(uid, component, true); // Horizon: MV/HV thrusters
+            if (CanEnable(uid, component))
+                EnableThruster(uid, component);
         }
     }
     // End Frontier: signal handler
@@ -181,17 +181,18 @@ public sealed partial class ThrusterSystem : EntitySystem
 
         if (!component.Enabled)
         {
-            if (TryComp<ApcPowerReceiverComponent>(uid, out var apcPower) && component.OriginalLoad != 0 && apcPower.Load != 1) // Frontier
-                apcPower.Load = 1;  // Frontier
+            SetThrusterLoad(uid, component, false); // Frontier, Horizon: MV/HV thrusters
             DisableThruster(uid, component);
             args.Handled = true;
         }
-        else if (CanEnable(uid, component))
+        else
         {
-            if (TryComp<ApcPowerReceiverComponent>(uid, out var apcPower) && component.OriginalLoad != apcPower.Load) // Frontier
-                apcPower.Load = component.OriginalLoad; // Frontier
-            EnableThruster(uid, component);
-            args.Handled = true;
+            SetThrusterLoad(uid, component, true); // Frontier, Horizon: MV/HV thrusters
+            if (CanEnable(uid, component))
+            {
+                EnableThruster(uid, component);
+                args.Handled = true;
+            }
         }
     }
 
@@ -285,6 +286,14 @@ public sealed partial class ThrusterSystem : EntitySystem
         {
             component.OriginalLoad = apcPower.Load;
         }
+        // Horizon: MV/HV thrusters
+        else if (TryComp<PowerConsumerComponent>(uid, out var consumer) && component.OriginalLoad == 0)
+        {
+            component.OriginalLoad = consumer.DrawRate;
+            if (!component.Enabled)
+                consumer.DrawRate = 0;
+        }
+        // End Horizon
         // End Frontier: togglable thrusters
 
         _ambient.SetAmbience(uid, false);
@@ -325,6 +334,39 @@ public sealed partial class ThrusterSystem : EntitySystem
             DisableThruster(uid, component);
         }
     }
+
+    // Horizon: MV/HV thrusters
+    private void OnPowerConsumerChange(EntityUid uid, ThrusterComponent component, ref PowerConsumerReceivedChanged args)
+    {
+        if (CanEnable(uid, component))
+            EnableThruster(uid, component);
+        else
+            DisableThruster(uid, component);
+    }
+
+    /// <summary>
+    /// Sets the thruster's power draw depending on whether it is toggled on.
+    /// Works for both APC-powered (<see cref="ApcPowerReceiverComponent"/>) and MV/HV-powered (<see cref="PowerConsumerComponent"/>) thrusters.
+    /// </summary>
+    private void SetThrusterLoad(EntityUid uid, ThrusterComponent component, bool on)
+    {
+        if (component.OriginalLoad == 0)
+            return;
+
+        if (TryComp<ApcPowerReceiverComponent>(uid, out var apcPower))
+            apcPower.Load = on ? component.OriginalLoad : 1;
+        else if (TryComp<PowerConsumerComponent>(uid, out var consumer))
+            consumer.DrawRate = on ? component.OriginalLoad : 0;
+    }
+
+    private bool IsThrusterPowered(EntityUid uid)
+    {
+        if (TryComp<PowerConsumerComponent>(uid, out var consumer))
+            return consumer.DrawRate <= 0 || consumer.ReceivedPower >= consumer.DrawRate * 0.99f;
+
+        return this.IsPowered(uid, EntityManager);
+    }
+    // End Horizon
 
     /// <summary>
     /// Tries to enable the thruster and turn it on. If it's already enabled it does nothing.
@@ -493,7 +535,7 @@ public sealed partial class ThrusterSystem : EntitySystem
 
         var xform = Transform(uid);
 
-        if (!xform.Anchored || !this.IsPowered(uid, EntityManager))
+        if (!xform.Anchored || !IsThrusterPowered(uid)) // Horizon: MV/HV thrusters
         {
             return false;
         }

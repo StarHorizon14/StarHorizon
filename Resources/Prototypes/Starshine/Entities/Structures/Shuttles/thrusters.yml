@@ -1,6 +1,6 @@
 - type: entity
   id: ThrusterLargeStarshine
-  parent: [ BaseThruster, ConstructibleMachine ]
+  parent: [ BaseThrusterCable, ConstructibleMachine ]
   name: large thruster
   description: A larger and more powerful version of the regular thruster, used to propel very large ships. Better to avoid it when it is switched on.
   placement:
@@ -37,8 +37,6 @@
     damage:
       types:
         Heat: 10.5
-  - type: ApcPowerReceiver
-    powerLoad: 6000
   - type: Construction
     graph: ThrusterLargeGraph
     node: largeThruster
@@ -89,6 +87,9 @@
         - CapacitorStockPart5
   - type: StaticPrice
     price: 1200
+  - type: PowerConsumer
+    voltage: Medium
+    drawRate: 6000
 
 - type: entity
   id: ThrusterHuge
@@ -127,8 +128,15 @@
     damage:
       types:
         Heat: 15
-  - type: ApcPowerReceiver
-    powerLoad: 15000
+  - type: PowerConsumer
+    voltage: High
+    drawRate: 15000
+  - type: NodeContainer
+    examinable: true
+    nodes:
+      input:
+        !type:CableDeviceNode
+        nodeGroupID: HVPower
   - type: Construction
     graph: ThrusterHugeGraph
     node: hugeThruster
