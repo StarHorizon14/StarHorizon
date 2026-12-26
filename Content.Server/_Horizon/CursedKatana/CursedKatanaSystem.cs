@@ -51,7 +51,7 @@ public sealed class CursedKatanaSystem : EntitySystem
         foreach (var katanaComp in EntityManager.EntityQuery<CursedKatanaComponent>(true))
         {
             if (!katanaComp.IsActive)
-                return;
+                continue;
 
             katanaComp.DamageTimer -= frameTime;
             if (katanaComp.DamageTimer <= 0)
