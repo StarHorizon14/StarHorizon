@@ -49,6 +49,8 @@
   components:
   - type: Sprite
     sprite: _Horizon/_Fractions/AnCo/Clothing/Back/Satchels/satchel.rsi
+  - type: Item
+    size: Ginormous # Horizon: не меньше maxItemSize хранилища
   - type: Storage
     maxItemSize: Ginormous
     grid:
