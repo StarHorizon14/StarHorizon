@@ -483,6 +483,46 @@
               min: 3
               max: 5
 
+- type: entity
+  id: AnCoComputerExpedition
+  parent: [ComputerSalvageExpedition, BaseAnCoContraband]
+  name: консоль экспедиций
+  description: Сканер планетарных коллоний, ничего особенного.
+  suffix: StarHorizon, AnCo, Structure
+  components:
+  - type: Computer
+    board: AnCoComputerExpeditionCircuitboard
+  - type: Sprite
+    sprite: _Horizon/_Fractions/AnCo/Structures/Machines/Computers/computer.rsi
+    layers:
+    - state: monitor
+    - state: base
+    - map: ["computerLayerKeyboard"]
+      state: key
+    - map: ["computerLayerScreen"]
+      state: exped_screen
+    - map: ["computerLayerKeys"]
+      state: key
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 100
+      behaviors:
+        - !type:DoActsBehavior
+          acts: [ "Destruction" ]
+        - !type:PlaySoundBehavior
+          sound:
+            collection: MetalBreak
+        - !type:SpawnEntitiesBehavior
+          spawn:
+            KazmieSheet1:
+              min: 1
+              max: 5
+            ArdonSheet1:
+              min: 3
+              max: 5
+
 # region настольные версии компудахтеров
 
 - type: entity
@@ -648,6 +688,35 @@
       state: key
     - map: ["computerLayerScreen"]
       state: scan_screen
+    - map: ["computerLayerKeys"]
+      state: key
+    - type: Fixtures
+      fixtures:
+        fix1:
+          shape:
+            !type:PhysShapeAabb
+            bounds: "-0.25,-0.35,0.25,0.35"
+          density: 190
+          mask:
+            - TabletopMachineMask
+          layer:
+            - TabletopMachineLayer
+
+- type: entity
+  id: AnCoComputerExpeditionTable
+  parent: AnCoComputerExpedition
+  suffix: StarHorizon, AnCo, Structure
+  components:
+  - type: Sprite
+    drawdepth: SmallObjects
+    sprite: _Horizon/_Fractions/AnCo/Structures/Machines/Computers/computer.rsi
+    layers:
+    - state: monitor
+    - state: base_table
+    - map: ["computerLayerKeyboard"]
+      state: key
+    - map: ["computerLayerScreen"]
+      state: exped_screen
     - map: ["computerLayerKeys"]
       state: key
     - type: Fixtures
