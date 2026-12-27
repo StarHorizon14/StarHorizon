@@ -145,7 +145,7 @@
   description: Медицинский инструмент на батарейном питании.
   components:
   - type: Sprite
-    sprite: _Horizon/_Fractions/AnCo/Objects/Specific/Medical/medtool.rsi/mender-brute.rsi
+    sprite: _Horizon/_Fractions/AnCo/Objects/Specific/Medical/medtool/mender-brute.rsi
     layers:
     - state: base
       map: ["enum.GunVisualLayers.Base"]
@@ -176,7 +176,7 @@
   description: Медицинский инструмент на батарейном питании.
   components:
   - type: Sprite
-    sprite: _Horizon/_Fractions/AnCo/Objects/Specific/Medical/medtool.rsi/mender-pirs.rsi
+    sprite: _Horizon/_Fractions/AnCo/Objects/Specific/Medical/medtool/mender-pirs.rsi
     layers:
     - state: base
       map: ["enum.GunVisualLayers.Base"]

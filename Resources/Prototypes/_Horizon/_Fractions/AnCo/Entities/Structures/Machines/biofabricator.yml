@@ -5,16 +5,18 @@
   id: AnCoBiofabricator
   parent: BaseMachinePowered
   name: биофабрикатор
-  description: Восстанавливает тело игрока по карте памяти, если владелец карты мёртв и дал согласие. Тело восстанавливается голым, но с сохранёнными трейтами и имплантами.
-  suffix: AnCo
+  description: Восстанавливает тело субъекта записанного на диск, и запускает нервную систему согласно нейроморфной карте.
+  suffix: StarHorizon, AnCo, Structure
   components:
   - type: Sprite
+    noRot: True
     sprite: _Horizon/_Fractions/AnCo/Structures/Machines/cloning.rsi
     layers:
       - state: pod_0
         map: ["base"]
-    offset: 0.5, 0.5
+    offset: 0, 0.25
   - type: Transform
+    noRot: False
   - type: ApcPowerReceiver
     powerLoad: 300
   - type: Physics
@@ -24,7 +26,7 @@
       fix1:
         shape:
           !type:PhysShapeAabb
-          bounds: "0.0,0.5,1,1.5"
+          bounds: "-0.5,0.0,0.5,1"
         density: 190
         mask:
         - MachineMask
@@ -42,12 +44,6 @@
       - !type:PlaySoundBehavior
         sound:
           collection: MetalGlassBreak
-      - !type:AnCoBiofabricatorBreakBehavior
-      - !type:SpawnEntitiesBehavior
-        spawn:
-          AnCoBiofabricatorDestroyed:
-            min: 1
-            max: 1
       - !type:DoActsBehavior
         acts: ["Destruction"]
   - type: MaterialStorage
@@ -55,6 +51,7 @@
     - Biomass
   - type: WiresPanel
   - type: AnCoBiofabricator
+    restoreTime: 3
   - type: ItemSlots
     slots:
       biofab-cardSlot:
@@ -74,38 +71,12 @@
     vendPrice: 5000
 
 - type: entity
-  parent: BaseMachine
-  id: AnCoBiofabricatorDestroyed
-  name: сломанный биофабрикатор
-  description: Биофабрикатор, который повидал лучшие дни. Полностью нерабочий, годится только на металлолом.
+  id: AnCoBiofabricatorDebug
+  parent: AnCoBiofabricator
+  name: биофабрикатор
+  description: Восстанавливает тело субъекта записанного на диск, и запускает нервную систему согласно нейроморфной карте.
+  suffix: StarHorizon, AnCo, Structure, Debug
   components:
-  - type: Sprite
-    sprite: Structures/Machines/cloning.rsi
-    scale: "2,2"
-    state: pod_g
-  - type: Fixtures
-    fixtures:
-      fix1:
-        shape:
-          !type:PhysShapeAabb
-          bounds: "-1,-1,1,1"
-        density: 190
-        mask:
-        - MachineMask
-        layer:
-        - MachineLayer
-  - type: Destructible
-    thresholds:
-    - trigger:
-        !type:DamageTrigger
-        damage: 100
-      behaviors:
-      - !type:PlaySoundBehavior
-        sound:
-          collection: MetalGlassBreak
-      - !type:DoActsBehavior
-        acts: ["Destruction"]
-  - type: PhysicalComposition
-    materialComposition:
-      Steel: 2000
-      Glass: 1000
+  - type: AnCoBiofabricator
+    biomassCost: 0
+    restoreTime: 3
