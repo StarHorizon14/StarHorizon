@@ -3954,6 +3954,8 @@ entities:
           - 172
           - 173
           - 174
+    missingComponents:
+    - StorageFill
 - proto: BoxWarmLightbulb
   entities:
   - uid: 175
@@ -4017,6 +4019,8 @@ entities:
           - 185
           - 186
           - 187
+    missingComponents:
+    - StorageFill
   - uid: 188
     components:
     - type: Transform
@@ -4078,6 +4082,8 @@ entities:
           - 198
           - 199
           - 200
+    missingComponents:
+    - StorageFill
 - proto: Bucket
   entities:
   - uid: 201

@@ -12578,27 +12578,27 @@ entities:
       inventory:
         NFTankO2N2EqualFilled:
           amount: 10
-          iD: NFTankO2N2EqualFilled
+          id: NFTankO2N2EqualFilled
           type: Regular
         DoubleEmergencyTankO2N2EqualFilled:
           amount: 10
-          iD: DoubleEmergencyTankO2N2EqualFilled
+          id: DoubleEmergencyTankO2N2EqualFilled
           type: Regular
         OxygenTankFilled:
           amount: 10
-          iD: OxygenTankFilled
+          id: OxygenTankFilled
           type: Regular
         DoubleEmergencyOxygenTankFilled:
           amount: 10
-          iD: DoubleEmergencyOxygenTankFilled
+          id: DoubleEmergencyOxygenTankFilled
           type: Regular
         NitrogenTankFilled:
           amount: 10
-          iD: NitrogenTankFilled
+          id: NitrogenTankFilled
           type: Regular
         DoubleEmergencyNitrogenTankFilled:
           amount: 10
-          iD: DoubleEmergencyNitrogenTankFilled
+          id: DoubleEmergencyNitrogenTankFilled
           type: Regular
       ejectNextChargeTime: -663.0733142
       nextEmpEject: -663.0733142
