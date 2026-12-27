@@ -1,0 +1,73 @@
+# все и сразу
+
+- type: entity
+  parent: [BaseStructureDisableToolUse, BaseStructureIndestructible, BaseStructureComputerWallmount, ComputerBankATMDeposit]
+  id: AnCoComputerWallmountBankATM
+  suffix: StarHorizon, AnCo, Structures
+  name: корпоративный банкомат
+  description: Банкомат корпорации АнКо, чистая функция, ПО на 70% меньше чем у конкурентов.
+  components:
+  - type: Sprite
+    netsync: false
+    sprite: _Horizon/_Fractions/AnCo/Structures/Machines/wall_atm.rsi
+    layers:
+      - map: ["computerLayerBody"]
+        state: icon
+      - map: ["computerLayerScreen"]
+        state: unshaded
+
+- type: entity
+  parent: [BaseStructureDisableToolUse, BaseStructureIndestructible, ComputerBankATMDeposit]
+  id: AnCoComputerBankATM
+  suffix: StarHorizon, AnCo, Structures
+  name: корпоративный банкомат
+  description: Банкомат корпорации АнКо, чистая функция, ПО на 70% меньше чем у конкурентов.
+  components:
+  - type: Sprite
+    netsync: false
+    noRot: true
+    sprite: _Horizon/_Fractions/AnCo/Structures/Machines/atm.rsi
+    layers:
+    - map: ["computerLayerBody"]
+      state: icon
+    - map: ["computerLayerScreen"]
+      state: unshaded
+
+# онли вывод
+
+- type: entity
+  parent: ComputerBankATMWithdraw
+  id: AnCoComputerWithdrawBankATM
+  suffix: StarHorizon, AnCo, Structures, Draw
+  name: корпоративный банкомат
+  description: Банкомат корпорации АнКо, чистая функция, ПО на 70% меньше чем у конкурентов.
+  components:
+  - type: Sprite
+    netsync: false
+    noRot: true
+    sprite: _Horizon/_Fractions/AnCo/Structures/Machines/atm.rsi
+    layers:
+    - map: ["computerLayerBody"]
+      state: icon
+    - map: ["computerLayerScreen"]
+      state: unshaded
+  - type: Computer
+    board: AnCoComputerWithdrawBankATMComputerCircuitboard
+
+- type: entity
+  parent: [BaseStructureComputerWallmount, ComputerBankATMWithdraw]
+  id: AnCoComputerWallmountWithdrawBankATM
+  suffix: StarHorizon, AnCo, Structures, Draw
+  name: корпоративный банкомат
+  description: Банкомат корпорации АнКо, чистая функция, ПО на 70% меньше чем у конкурентов.
+  components:
+  - type: Sprite
+    netsync: false
+    sprite: _Horizon/_Fractions/AnCo/Structures/Machines/wall_atm.rsi
+    layers:
+      - map: ["computerLayerBody"]
+        state: icon
+      - map: ["computerLayerScreen"]
+        state: unshaded
+  - type: Computer
+    board: AnCoComputerWithdrawBankATMComputerCircuitboard

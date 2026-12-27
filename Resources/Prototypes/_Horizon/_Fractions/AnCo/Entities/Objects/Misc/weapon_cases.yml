@@ -37,7 +37,6 @@
     sound:
       path: /Audio/Items/toolbox_drop.ogg
 
-
 - type: entity
   name: оружейный кейс АнКо
   parent: [AnCoWeaponCaseBase, BaseAnCoContraband]
@@ -65,6 +64,10 @@
         type: StorageBoundUserInterface
       enum.AnCoHackUiKey.Key:
         type: AnCoWeaponCaseHackBoundUserInterface
+  - type: MeleeWeapon
+    damage:
+      types:
+        Blunt: 20
 
 - type: entity
   name: корпоративный кейс АнКо
@@ -74,9 +77,15 @@
   suffix: StarHorizon, AnCo, Long
   components:
   - type: Sprite
-    sprite: _Horizon/_Fractions/AnCo/Objects/Storage/Cases/guncaselong.rsi
+    sprite: _Horizon/_Fractions/AnCo/Objects/Storage/Cases/corpcase.rsi
+    layers:
+    - map: [ base ]
+      state: icon
+    - state: locked
+      map: ["enum.LockVisualLayers.Lock"]
+      shader: unshaded
   - type: Item
-    sprite: _Horizon/_Fractions/AnCo/Objects/Storage/Cases/guncaselong.rsi
+    sprite: _Horizon/_Fractions/AnCo/Objects/Storage/Cases/corpcase.rsi
   - type: Lock
     locked: true
   - type: LockedStorage
@@ -86,8 +95,9 @@
     interfaces:
       enum.StorageUiKey.Key:
         type: StorageBoundUserInterface
-      enum.AnCoHackUiKey.Key:
-        type: AnCoWeaponCaseHackBoundUserInterface
+  - type: Appearance
+  - type: LockVisuals
+
 
 - type: entity
   id: AnCoCaseLongFill

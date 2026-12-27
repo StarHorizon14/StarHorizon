@@ -287,6 +287,28 @@
       Kazmie: 10
 
 - type: entity
+  id: AnCoComputerExpeditionCircuitboard
+  parent: [BaseComputerCircuitboard, BaseAnCoContraband]
+  name: микросхема консоли экспедиций
+  description: Красная прозрачная микросхема. Вы ощущаете исходящее от неё тепло.
+  components:
+  - type: Sprite
+    sprite: _Horizon/_Fractions/AnCo/Objects/Misc/ciruitboard.rsi
+    state: boardconsole
+  - type: Item
+    storedRotation: -90
+  - type: StaticPrice
+    price: 100
+  - type: ComputerBoard
+    prototype: AnCoComputerExpedition
+  - type: ComputerTabletopBoard
+    prototype: AnCoComputerExpeditionTable
+  - type: PhysicalComposition
+    materialComposition:
+      Ardon: 100
+      Kazmie: 10
+
+- type: entity
   id: AnCoComputerGunneryConsoleCircuitboard
   parent: [BaseComputerCircuitboard, BaseAnCoContraband]
   name: микросхема консоли контроля орудиями
@@ -374,6 +396,54 @@
       requirements:
         MatterBin: 3
         Manipulator: 3
+
+- type: entity
+  id: AnCoGravityGeneratorMiniboard
+  parent: [BaseItem, BaseTKAnCoContraband]
+  name: микросхема генератора гравитации
+  suffix: StarHorizon, AnCo
+  description: Красная прозрачная микросхема. Вы ощущаете исходящее от неё тепло.
+  components:
+    - type: Sprite
+      sprite: _Horizon/_Fractions/AnCo/Objects/Misc/ciruitboard.rsi
+      state: boardprogrammator
+    - type: Item
+      storedRotation: -90
+    - type: StaticPrice
+      price: 100
+    - type: MachineBoard
+      prototype: AnCoGravityGeneratorMini
+      stackRequirements:
+        ArdonSheetStack: 20
+        KazmieSheetStack: 20
+      requirements:
+        MatterBin: 3
+        Manipulator: 3
+
+- type: entity
+  id: AnCoComputerWithdrawBankATMComputerCircuitboard
+  parent: [BaseItem, BaseTKAnCoContraband]
+  name: микросхема банкомата АнКо
+  suffix: StarHorizon, AnCo
+  description: Красная прозрачная микросхема. Вы ощущаете исходящее от неё тепло.
+  components:
+    - type: Sprite
+      sprite: _Horizon/_Fractions/AnCo/Objects/Misc/ciruitboard.rsi
+      state: boardconsole
+    - type: Item
+      storedRotation: -90
+    - type: StaticPrice
+      price: 100
+    - type: ComputerBoard
+      prototype: AnCoComputerWithdrawBankATM
+    - type: ComputerWallmountBoard # Frontier
+      prototype: AnCoComputerWallmountWithdrawBankATM # Frontier
+      stackRequirements:
+        ArdonSheetStack: 30
+        KazmieSheetStack: 10
+      requirements:
+        MatterBin: 5
+        Manipulator: 2
 
 - type: entity
   id: AnCoDoorElectronics

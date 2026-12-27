@@ -40,7 +40,7 @@
   price: 100000 # 34200 0.3 44460 Still short of 50k, but slightly less 
   category: Medium
   group: Custom
-  shuttlePath: /Maps/_Horizon/_Fraction/AnCo/Shuttle/CivilianDabber.yml
+  shuttlePath: /Maps/_Horizon/_Fraction/AnCo/Shuttle/ExpeditionDabber.yml
   guidebookPage: Null
   class: # Тип шаттла
   - Civilian 
@@ -50,11 +50,11 @@
 - type: gameMap
   id: AnCoDubberShuttle
   mapName: 'AC Dubber '
-  mapPath: /Maps/_Horizon/_Fraction/AnCo/Shuttle/CivilianDabber.yml
+  mapPath: /Maps/_Horizon/_Fraction/AnCo/Shuttle/ExpeditionDabber.yml
   minPlayers: 0
   stations:
     AnCoDubberShuttle: #тут нужно указать свой id шаттла
-      stationProto: StandardFrontierVessel
+      stationProto: StandardFrontierExpeditionVessel
       components:
         - type: StationNameSetup
           mapNameTemplate: 'Dubber {1}' # Имя шаттла которое генерируется и отображается в игре

@@ -175,6 +175,10 @@
         Heat: 0.6
   - type: ExplosionResistance
     damageCoefficient: 0.7
+  - type: Storage
+    maxItemSize: Normal
+    grid:
+    - 0,0,1,1
 
 - type: entity
   suffix: StarHorizon, AnCo
