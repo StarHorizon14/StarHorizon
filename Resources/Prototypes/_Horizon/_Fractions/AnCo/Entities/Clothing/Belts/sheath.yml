@@ -23,3 +23,6 @@
           - Sheathable
           - AnCoSheathable
   - type: Appearance
+  - type: ContainerContainer
+    containers:
+      item: !type:ContainerSlot

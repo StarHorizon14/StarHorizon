@@ -8,7 +8,7 @@ namespace Content.Shared._Horizon.CursedKatana;
 public sealed partial class CursedKatanaComponent : Component
 {
     [DataField("ownerUid")]
-    public EntityUid OwnerUid;
+    public EntityUid? OwnerUid;
 
     [DataField("isActive")]
     public bool IsActive { get; set; } = false;

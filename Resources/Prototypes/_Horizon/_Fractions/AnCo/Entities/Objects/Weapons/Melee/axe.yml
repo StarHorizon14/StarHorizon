@@ -45,7 +45,7 @@
     pryPowered: true
     force: true
     useSound: /Audio/Items/jaws_pry.ogg
-    enabled: false
+    enabled: true
   - type: MultipleTool
     statusShowBehavior: true
     entries:

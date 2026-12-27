@@ -285,6 +285,8 @@
   id: NFBulletKineticShuttleHard
   categories: [ HideSpawnMenu ]
   components:
+  - type: GatheringProjectile # Horizon
+    preserveOre: true
   - type: MiningGatheringHard
 
 - type: entity

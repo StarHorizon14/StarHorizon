@@ -2,6 +2,7 @@
   id: BaseAnCoMob
   suffix: StarHorizon, AnCo
   abstract: true
+  save: false # мобы не сохраняются на карту
   parent: [NFBaseMobRestrictions]
   categories: [ HideSpawnMenu ]
   components:

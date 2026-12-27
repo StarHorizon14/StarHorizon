@@ -58,5 +58,5 @@
   id: NeptuniumOre
   name: stack-rough-neptunium
   icon: { sprite: /Textures/_Horizon/Objects/Materials/ore.rsi, state: neptunium }
-  spawn: TopazOre1
+  spawn: NeptuniumOre1
   maxCount: 100

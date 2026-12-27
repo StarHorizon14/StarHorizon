@@ -64,6 +64,7 @@ public sealed partial class CryoSleepSystem : EntitySystem
     [Dependency] private IPlayerManager _player = default!;
     [Dependency] private InventorySystem _inventory = default!; //For cryosleep warnings
     [Dependency] private HandsSystem _hands = default!;
+    [Dependency] private MetaDataSystem _metaData = default!; // Horizon
 
     private readonly Dictionary<NetUserId, StoredBody?> _storedBodies = new();
     private EntityUid? _storageMap;
@@ -92,6 +93,7 @@ public sealed partial class CryoSleepSystem : EntitySystem
         {
             _storageMap = _map.CreateMap(out var map);
             _map.SetPaused(map, true);
+            _metaData.SetEntityName(_storageMap.Value, "Cryosleep storage"); // Horizon: findable with lsmap
         }
 
         return _storageMap.Value;
@@ -443,7 +445,7 @@ public sealed partial class CryoSleepSystem : EntitySystem
 
         var deleteEntity = false;
         NetUserId? id = null;
-        if (_mind.TryGetMind(bodyId, out var mindEntity, out var mind) && mind.CurrentEntity is { Valid: true } body)
+        if (_mind.TryGetMind(bodyId, out var mindEntity, out var mind) && mind.CurrentEntity is { Valid: true })
         {
             var argMind = mind;
             var ev = new CryosleepBeforeMindRemovedEvent(cryopod, argMind?.UserId);
@@ -457,7 +459,7 @@ public sealed partial class CryoSleepSystem : EntitySystem
                 if (deleteEntity)
                     _storedBodies.Remove(id.Value);
                 else
-                    _storedBodies[id.Value] = new StoredBody() { Body = body, Cryopod = cryopod };
+                    _storedBodies[id.Value] = new StoredBody() { Body = bodyId, Cryopod = cryopod }; // Horizon: not CurrentEntity, that is the temporary ghost while aghosting
             }
 
             _ghost.OnGhostAttempt(mindEntity, false, true, mind: mind);

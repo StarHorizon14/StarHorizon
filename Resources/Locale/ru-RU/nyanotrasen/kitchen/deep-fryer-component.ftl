@@ -30,18 +30,18 @@ deep-fryer-button-remove-all-items-tooltip = Удалите все предме�
 
 ## DeepFriedComponent
 
-deep-fried-crispy-item = хрустящий { $entity }
+deep-fried-crispy-item = хрустящий { $baseName }
 deep-fried-crispy-item-examine = Покрыт хрустящей, жирной корочкой.
-deep-fried-fried-item = жареный { $entity }
+deep-fried-fried-item = жареный { $baseName }
 deep-fried-fried-item-examine = Обволакивает толстый слой хрустящей корочки.
-deep-fried-burned-item = подгорелый { $entity }
+deep-fried-burned-item = подгорелый { $baseName }
 deep-fried-burned-item-examine = Почернел от нагара.
 # Frontier: deep fryier upgrade status popup
 deep-fryier-component-upgrade-storage = Хранилище
 # Frontier: cauldron definitions
-deep-fried-spooky-item = spooky { $entity }
+deep-fried-spooky-item = spooky { $baseName }
 deep-fried-spooky-item-examine = It's slick with oil and translucent.
-deep-fried-spectral-item = spectral { $entity }
+deep-fried-spectral-item = spectral { $baseName }
 deep-fried-spectral-item-examine = It's oily, transparent, and unnaturally light.
 reagent-name-oil-ghee = топлёное масло
 reagent-desc-oil-ghee = Густое и полупрозрачное.

@@ -8,7 +8,7 @@
 
 - type: stack
   id: AnCoRepCoin
-  name: Крипто-Енды
+  name: stack-an-co-rep-coin-name
   icon: _Horizon/_Fractions/AnCo/Objects/Misc/coin.rsi
   spawn: AnCoRepCoin1
 

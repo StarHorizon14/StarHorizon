@@ -25,6 +25,9 @@
       key_slots:
       - EncryptionKeyAnCo
       - EncryptionKeyCommon
+  - type: ContainerContainer
+    containers:
+      key_slots: !type:Container
 
 - type: entity
   parent: ClothingHeadsetAnCo

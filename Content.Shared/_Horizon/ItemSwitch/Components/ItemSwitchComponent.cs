@@ -12,7 +12,7 @@ public sealed partial class ItemSwitchComponent : Component
     ///     The item's toggle state.
     /// </summary>
     [DataField, AutoNetworkedField]
-    public string State;
+    public string State = string.Empty;
 
     [DataField(readOnly: true)]
     public Dictionary<string, ItemSwitchState> States = [];

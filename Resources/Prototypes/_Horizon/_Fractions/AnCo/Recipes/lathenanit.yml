@@ -65,7 +65,7 @@
 
 - type: latheRecipe
   id: AnCoNanitsMedOneRecipe
-  name: Медицинские наниты
+  name: lathe-recipe-an-conanits-med-tier-one-name
   resultReagents:
     AnConanitsMedTierOne: 1
   icon:
@@ -79,7 +79,7 @@
 
 - type: latheRecipe
   id: AnCoNanitsMedTwoRecipe
-  name: Медицинские нестабильные наниты
+  name: lathe-recipe-an-conanits-med-tier-two-name
   resultReagents:
     AnConanitsMedTierTwo: 1
   icon:
@@ -93,7 +93,7 @@
 
 - type: latheRecipe
   id: AnCoNanitsMedThreeRecipe
-  name: Медицинские эксперементальные наниты
+  name: lathe-recipe-an-conanits-med-tier-three-name
   resultReagents:
     AnConanitsMedTierThree: 1
   icon:
@@ -107,7 +107,7 @@
 
 - type: latheRecipe
   id: AnCoNanitsStimOneRecipe
-  name: Стимулирующие наниты
+  name: lathe-recipe-an-conanits-stim-tier-one-name
   resultReagents:
     AnConanitsStimTierOne: 1
   icon:
@@ -121,7 +121,7 @@
 
 - type: latheRecipe
   id: AnCoNanitsStimTwoRecipe
-  name: Cтимулирующие нестабильные наниты
+  name: lathe-recipe-an-conanits-stim-tier-two-name
   resultReagents:
     AnConanitsStimTierTwo: 1
   icon:
@@ -135,7 +135,7 @@
 
 - type: latheRecipe
   id: AnCoNanitsStimThreeRecipe
-  name: Cтимулирующие эксперементальные наниты
+  name: lathe-recipe-an-conanits-stim-tier-three-name
   resultReagents:
     AnConanitsStimTierThree: 1
   icon:

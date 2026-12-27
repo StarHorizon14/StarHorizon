@@ -144,10 +144,10 @@
     - 0,0,1,1
     whitelist:
       components:
-      - Paint
       - Crayon
   - type: ContainerContainer
     containers:
+      stash: !type:ContainerSlot
       storagebase: !type:Container
         ents: []
   - type: UserInterface
@@ -207,6 +207,7 @@
       - Seed
   - type: ContainerContainer
     containers:
+      stash: !type:ContainerSlot
       storagebase: !type:Container
         ents: []
   - type: UserInterface
@@ -1076,3 +1077,34 @@
     capacity: 2
     triggerContents: false
     velocity: 30
+
+- type: entity
+  parent: GrenadeBase
+  id: NuclearGrenadeFake
+  name: критическая масса
+  description: Критическая ошибка.
+  suffix: Игрушка
+  components:
+  - type: Sprite
+    sprite: Objects/Weapons/Grenades/nukenade.rsi
+  - type: TimerTrigger
+    delay: 3.8
+  - type: Appearance
+  - type: DeleteOnTrigger
+    keysIn:
+      - timer
+  - type: TimerTriggerVisuals
+    primingSound:
+      path: /Audio/Effects/countdown.ogg
+  - type: EmitSoundOnTrigger
+    positional: true
+    sound: !type:SoundCollectionSpecifier
+      collection: Explosion
+      params:
+        volume: 1
+    keysIn:
+      - timer
+  - type: SpawnOnTrigger
+    keysIn:
+      - timer
+    proto: NuclearExplosion

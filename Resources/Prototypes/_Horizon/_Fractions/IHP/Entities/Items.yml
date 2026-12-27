@@ -121,18 +121,6 @@
         - id: Flare
           amount: 16
 
-- type: entity
-  parent: BoxIHP
-  id: BoxGrenadeFlashFullIHP
-  name: Коробка светошумовых гранат
-  description: Небольшая коробка. Внутри что-то лежит...
-  suffix: IHP | Заполнено 
-  components:
-    - type: StorageFill
-      contents:
-        - id: GrenadeFlashBang
-          amount: 16
-
 # region Оборудование 
 
 - type: entity

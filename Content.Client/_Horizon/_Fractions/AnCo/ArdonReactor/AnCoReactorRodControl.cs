@@ -33,7 +33,7 @@ public sealed class AnCoReactorRodControl : Control
     {
         MinSize = new Vector2(Frame.X * 3, Frame.Y * 3 + LabelHeight);
         var cache = IoCManager.Resolve<IResourceCache>();
-        _rod = cache.GetResource<TextureResource>("/Textures/_Horizon/_Fractions/AnCo/Objects/Materials/ardon_rod.rsi/icon.png");
+        _rod = cache.GetResource<RSIResource>("/Textures/_Horizon/_Fractions/AnCo/Objects/Materials/ardon_rod.rsi").RSI["icon"].Frame0;
         _empty = cache.GetResource<TextureResource>(TexturePath + "rod_empty.png");
     }
 

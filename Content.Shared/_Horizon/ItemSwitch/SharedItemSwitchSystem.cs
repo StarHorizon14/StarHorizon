@@ -80,7 +80,7 @@ public abstract class SharedItemSwitchSystem : EntitySystem
 
     private void OnActivate(Entity<ItemSwitchComponent> ent, ref ActivateInWorldEvent args)
     {
-        if (args.Handled || !ent.Comp.OnActivate)
+        if (args.Handled || !ent.Comp.OnActivate || ent.Comp.States.Count == 0)
             return;
 
         args.Handled = true;
@@ -90,17 +90,19 @@ public abstract class SharedItemSwitchSystem : EntitySystem
     private static string Next(Entity<ItemSwitchComponent> ent)
     {
         var foundCurrent = false;
-        string firstState = null!;
+        string? firstState = null;
 
         foreach (var state in ent.Comp.States.Keys)
         {
+            firstState ??= state;
+
             if (foundCurrent)
                 return state;
 
             if (state == ent.Comp.State)
                 foundCurrent = true;
         }
-        return firstState;
+        return firstState ?? ent.Comp.State;
     }
 
     /// <summary>

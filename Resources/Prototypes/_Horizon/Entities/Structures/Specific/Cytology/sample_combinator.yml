@@ -55,6 +55,10 @@
   - type: Appearance
   - type: ContainerContainer
     containers:
+      diskSlot1: !type:ContainerSlot
+      diskSlot2: !type:ContainerSlot
+      diskSlot3: !type:ContainerSlot
+      board: !type:Container
       petriDishSlot: !type:ContainerSlot
   - type: ItemSlots
     slots:

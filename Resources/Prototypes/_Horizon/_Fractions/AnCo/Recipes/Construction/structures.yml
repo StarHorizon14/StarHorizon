@@ -327,6 +327,18 @@
             - material: KazmieSheetStack
               amount: 5
               doAfter: 2
+        - to: shelfwall
+          steps:
+            - material: KazmieSheetStack
+              amount: 3
+              doAfter: 2
+        - to: shelfwallfrezer
+          steps:
+            - material: KazmieSheetStack
+              amount: 5
+            - material: ArdonSheetStack
+              amount: 1
+              doAfter: 2
     - node: closet
       entity: ClosetBaseAnCo
       edges:
@@ -380,6 +392,38 @@
           steps:
             - tool: Screwing
               doAfter: 5
+    - node: shelfwall
+      entity: AnCoShelfBar
+      edges:
+        - to: start
+          completed:
+            - !type:GivePrototype
+              prototype: KazmieSheet1
+              amount: 3
+            - !type:DeleteEntity {}
+          steps:
+            - tool: Screwing
+              doAfter: 5
+    - node: shelfwallfrezer
+      entity: AnCoShelfWallFreezer
+      edges:
+        - to: start
+          conditions:
+          - !type:StorageWelded
+            welded: false
+          - !type:Locked
+            locked: false
+          completed:
+            - !type:GivePrototype
+              prototype: KazmieSheet1
+              amount: 5
+            - !type:GivePrototype
+              prototype: ArdonSheet1
+              amount: 1
+            - !type:DeleteEntity {}
+          steps:
+            - tool: Screwing
+              doAfter: 5
 
 - type: construction
   id: AnCoClosetWall
@@ -390,6 +434,31 @@
   objectType: Structure
   placementMode: SnapgridCenter
   canRotate: true
+  canBuildInImpassable: true
+  conditions:
+    - !type:WallmountCondition
+
+- type: construction
+  id: AnCoShelfBar
+  graph: ClosetAnCo
+  startNode: start
+  targetNode: shelfwall
+  category: construction-category-storage
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canRotate: true
+  canBuildInImpassable: true
+  conditions:
+    - !type:WallmountCondition
+
+- type: construction
+  id: AnCoShelfWallFreezer
+  graph: ClosetAnCo
+  startNode: start
+  targetNode: shelfwallfrezer
+  category: construction-category-storage
+  objectType: Structure
+  placementMode: SnapgridCenter
   canBuildInImpassable: true
   conditions:
     - !type:WallmountCondition

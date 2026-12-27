@@ -6,9 +6,7 @@
   suffix: AnCo
   components:
   - type: Sprite
-    sprite: Objects/Misc/module.rsi
+    sprite: _Horizon/_Fractions/AnCo/Objects/Devices/biodisk.rsi
     layers:
-    - state: datadisk_hydro
-      map: [ "enum.DamageStateVisualLayers.Base" ]
-    - state: datadisk_label
+    - state: crypto-base
   - type: AnCoMemoryCard

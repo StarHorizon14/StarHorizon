@@ -8,7 +8,7 @@ namespace Content.Shared._Horizon.CursedKatana;
 public sealed partial class DemonMaskComponent : Component
 {
     [DataField("ownerUid")]
-    public EntityUid OwnerUid;
+    public EntityUid? OwnerUid;
 
     [DataField("ownerIdentified")]
     public bool OwnerIdentified { get; set; } = false;

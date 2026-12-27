@@ -31,6 +31,7 @@ construction-graph-tag-horizon-mech-phazon-plazmus-upgrade = набор для �
 construction-graph-tag-horizon-hydroponics-tray-upgrade-kit = набор для улучшения гидропонного лотка
 construction-graph-tag-horizon-an-co-upgrade-maxim-prototype = станция модификации эксперементального скафандра
 construction-graph-tag-horizon-an-co-upgrade-juggernaut = станция модификации джагернаута
+construction-graph-tag-horizon-an-co-upgrade-juggernaut-cerberus = станция модификации джагернаута Цербер
 construction-graph-tag-horizon-an-co-upgrade-elite = станция модификации элитного скафандра
 construction-graph-tag-horizon-an-co-upgrade-syndie = станция модификации кровавого скафандра
 construction-graph-tag-horizon-an-co-plant-seed-grass = семена травы ардониевой пустоши

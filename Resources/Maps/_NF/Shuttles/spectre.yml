@@ -7430,8 +7430,8 @@ entities:
   - uid: 495
     components:
     - type: Transform
-      rot: -1.5707963267948966 rad
-      pos: -1.5,2.5
+      rot: 1.5707963267948966 rad
+      pos: -2.5,2.5
       parent: 3
   - uid: 504
     components:
@@ -7441,8 +7441,8 @@ entities:
   - uid: 508
     components:
     - type: Transform
-      rot: 1.5707963267948966 rad
-      pos: 2.5,2.5
+      rot: -1.5707963267948966 rad
+      pos: 3.5,2.5
       parent: 3
   - uid: 528
     components:
@@ -7457,17 +7457,20 @@ entities:
   - uid: 705
     components:
     - type: Transform
-      pos: 0.5,1.5
+      rot: 3.141592653589793 rad
+      pos: 0.5,0.5
       parent: 3
   - uid: 706
     components:
     - type: Transform
-      pos: 1.5,1.5
+      rot: 3.141592653589793 rad
+      pos: 1.5,0.5
       parent: 3
   - uid: 714
     components:
     - type: Transform
-      pos: -0.5,1.5
+      rot: 3.141592653589793 rad
+      pos: -0.5,0.5
       parent: 3
   - uid: 715
     components:

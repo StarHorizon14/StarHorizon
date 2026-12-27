@@ -24,3 +24,15 @@
     pocket2: PinpointerUniversal
     jumpsuit: ClothingUniformJumpsuitMilitaryColorTeal
     shoes: ClothingShoesSwat
+
+- type: chameleonOutfit
+  id: TraumaRessurectorChameleonOutfit
+  job: TraumaRessurector
+  hasMindShield: true
+  equipment:
+    head: TraumaTeamHelmetSur
+    mask: ClothingMaskBreathMedical
+    outerClothing: ClothingOuterHardsuitTraumaTeamSur
+    gloves: ClothingHandsGlovesNitrile
+    back: TraumaBackPack
+    belt: ClothingBeltMedical

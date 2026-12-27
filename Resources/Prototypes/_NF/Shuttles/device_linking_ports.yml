@@ -2,45 +2,45 @@
 
 - type: sourcePort
   id: device-button-1
-  name: Порт 1
-  description: "Порт 1"
+  name: signal-port-name-device-button-1
+  description: signal-port-name-device-button-1
 
 - type: sourcePort
   id: device-button-2
-  name: Порт 2
-  description: "Порт 2"
+  name: signal-port-name-device-button-2
+  description: signal-port-name-device-button-2
 
 - type: sourcePort
   id: device-button-3
-  name: Порт 3
-  description: "Порт 3"
+  name: signal-port-name-device-button-3
+  description: signal-port-name-device-button-3
 
 - type: sourcePort
   id: device-button-4
-  name: Порт 4
-  description: "Порт 4"
+  name: signal-port-name-device-button-4
+  description: signal-port-name-device-button-4
 
 - type: sourcePort
   id: device-button-5
-  name: Порт 5
-  description: "Порт 5"
+  name: signal-port-name-device-button-5
+  description: signal-port-name-device-button-5
 
 - type: sourcePort
   id: device-button-6
-  name: Порт 6
-  description: "Порт 6"
+  name: signal-port-name-device-button-6
+  description: signal-port-name-device-button-6
 
 - type: sourcePort
   id: device-button-7
-  name: Порт 7
-  description: "Порт 7"
+  name: signal-port-name-device-button-7
+  description: signal-port-name-device-button-7
 
 - type: sourcePort
   id: device-button-8
-  name: Порт 8
-  description: "Порт 8"
+  name: signal-port-name-device-button-8
+  description: signal-port-name-device-button-8
 
 - type: sourcePort
   id: device-button-9
-  name: Порт 9
-  description: "Порт 9"
+  name: signal-port-name-device-button-9
+  description: signal-port-name-device-button-9

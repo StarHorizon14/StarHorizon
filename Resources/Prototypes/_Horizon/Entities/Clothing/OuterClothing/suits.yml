@@ -73,6 +73,7 @@
     - PetOnly
   - type: ContainerContainer
     containers:
+      toggleable-clothing: !type:ContainerSlot
       Webbing: !type:ContainerSlot
   - type: Matchbox
   - type: ItemSlots
@@ -99,6 +100,7 @@
     - PetOnly
   - type: ContainerContainer
     containers:
+      toggleable-clothing: !type:ContainerSlot
       Webbing: !type:ContainerSlot
   - type: Matchbox
   - type: ItemSlots

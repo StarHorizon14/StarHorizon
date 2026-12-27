@@ -9,7 +9,7 @@
   suffix: StarHorizon, AnCo
   components:
   - type: Item
-    size: Large # Frontier: Ginormous<Large
+    size: Huge # Horizon: Large<Huge, не меньше maxItemSize хранилища
     shape: # Frontier
     - 0,0,6,3 # Frontier
   - type: Storage
@@ -36,7 +36,6 @@
   - type: EmitSoundOnLand
     sound:
       path: /Audio/Items/toolbox_drop.ogg
-
 
 - type: entity
   name: оружейный кейс АнКо
@@ -65,6 +64,10 @@
         type: StorageBoundUserInterface
       enum.AnCoHackUiKey.Key:
         type: AnCoWeaponCaseHackBoundUserInterface
+  - type: MeleeWeapon
+    damage:
+      types:
+        Blunt: 20
 
 - type: entity
   name: корпоративный кейс АнКо
@@ -74,9 +77,15 @@
   suffix: StarHorizon, AnCo, Long
   components:
   - type: Sprite
-    sprite: _Horizon/_Fractions/AnCo/Objects/Storage/Cases/guncaselong.rsi
+    sprite: _Horizon/_Fractions/AnCo/Objects/Storage/Cases/corpcase.rsi
+    layers:
+    - map: [ base ]
+      state: icon
+    - state: locked
+      map: ["enum.LockVisualLayers.Lock"]
+      shader: unshaded
   - type: Item
-    sprite: _Horizon/_Fractions/AnCo/Objects/Storage/Cases/guncaselong.rsi
+    sprite: _Horizon/_Fractions/AnCo/Objects/Storage/Cases/corpcase.rsi
   - type: Lock
     locked: true
   - type: LockedStorage
@@ -86,8 +95,9 @@
     interfaces:
       enum.StorageUiKey.Key:
         type: StorageBoundUserInterface
-      enum.AnCoHackUiKey.Key:
-        type: AnCoWeaponCaseHackBoundUserInterface
+  - type: Appearance
+  - type: LockVisuals
+
 
 - type: entity
   id: AnCoCaseLongFill
@@ -597,8 +607,8 @@
   components:
   - type: StorageFill
     contents:
-      - id: ArdonSheet1
-        amount: 120
+      - id: ArdonSheet # 4 полные стопки по 30
+        amount: 4
 
 - type: entity
   id: AnCoWeaponHeavyCaseGuardian
@@ -619,8 +629,8 @@
   components:
   - type: StorageFill
     contents:
-      - id: KazmieSheet1
-        amount: 120
+      - id: KazmieSheet # 4 полные стопки по 30
+        amount: 4
 
 - type: entity
   id: AnCoWeaponHeavyCaseDome
@@ -679,10 +689,10 @@
         amount: 1
       - id: AnCoWeaponCircuitboard
         amount: 1
-      - id: ArdonSheet1
-        amount: 60
-      - id: KazmieSheet1
-        amount: 60
+      - id: ArdonSheet # 2 полные стопки по 30
+        amount: 2
+      - id: KazmieSheet # 2 полные стопки по 30
+        amount: 2
 
 - type: entity
   id: AnCoWeaponHeavyCaseHelp

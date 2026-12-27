@@ -103,7 +103,7 @@
   parent: BaseComputer
   id: BaseComputerText
   name: компьютер
-  # abstract: true
+  abstract: true
   # categories: [HideSpawnMenu]
   components:
   - type: Paper

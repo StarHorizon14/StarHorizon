@@ -39,7 +39,7 @@
   id: LootGodPot
   table: !type:GroupSelector
     children:
-    - id: WeaponShotgunKammerer
+    - id: NFWeaponShotgunKammerer
     - id: TeslaMiniEnergyBall
 
 # Qm Slot machine

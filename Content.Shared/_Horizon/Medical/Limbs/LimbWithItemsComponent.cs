@@ -6,7 +6,7 @@ namespace Content.Shared._Horizon.Medical.Limbs;
 [RegisterComponent, NetworkedComponent, AutoGenerateComponentState]
 public sealed partial class LimbWithItemsComponent : Component, IWithAction
 {
-    [DataField(readOnly: true, required: true), AutoNetworkedField]
+    [DataField(required: true), AutoNetworkedField]
     public List<EntProtoId> Items;
 
     [DataField, AutoNetworkedField]
