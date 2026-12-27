@@ -5,7 +5,7 @@
   id: AnCoBiofabricator
   parent: BaseMachinePowered
   name: биофабрикатор
-  description: Востанавливает тело субъекта записанного на диск, и запускает нервную систему согласно нейроморфной карте.
+  description: Восстанавливает тело субъекта записанного на диск, и запускает нервную систему согласно нейроморфной карте.
   suffix: StarHorizon, AnCo, Structure
   components:
   - type: Sprite
@@ -74,7 +74,7 @@
   id: AnCoBiofabricatorDebug
   parent: AnCoBiofabricator
   name: биофабрикатор
-  description: Востанавливает тело субъекта записанного на диск, и запускает нервную систему согласно нейроморфной карте.
+  description: Восстанавливает тело субъекта записанного на диск, и запускает нервную систему согласно нейроморфной карте.
   suffix: StarHorizon, AnCo, Structure, Debug
   components:
   - type: AnCoBiofabricator

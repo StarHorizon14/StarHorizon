@@ -380,7 +380,7 @@
               max: 5
   - type: Paper
     editingDisabled: True
-    content: "[color=#f05a5a][/color]" 
+    content: "[color=#f05a5a][/color]"
     # красний нада
   - type: PaperLabelType
   - type: ActivatableUI
@@ -487,7 +487,7 @@
   id: AnCoComputerExpedition
   parent: [ComputerSalvageExpedition, BaseAnCoContraband]
   name: консоль экспедиций
-  description: Сканер планетарных коллоний, ничего особенного.
+  description: Сканер планетарных колоний, ничего особенного.
   suffix: StarHorizon, AnCo, Structure
   components:
   - type: Computer
