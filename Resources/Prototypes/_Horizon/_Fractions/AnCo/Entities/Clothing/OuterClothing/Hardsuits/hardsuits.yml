@@ -56,6 +56,7 @@
     fitsInCharger: false
   - type: ContainerContainer
     containers:
+      toggleable-clothing: !type:ContainerSlot
       cell_slot: !type:ContainerSlot
   - type: ItemSlots
     slots:
@@ -292,6 +293,7 @@
     allowedFactions: []
   - type: ContainerContainer
     containers:
+      toggleable-clothing: !type:ContainerSlot
       Webbing: !type:ContainerSlot
   - type: Matchbox
   - type: ItemSlots

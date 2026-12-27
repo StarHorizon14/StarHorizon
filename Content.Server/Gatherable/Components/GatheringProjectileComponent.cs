@@ -11,4 +11,10 @@ public sealed partial class GatheringProjectileComponent : Component
     /// </summary>
     [ViewVariables(VVAccess.ReadWrite), DataField("amount")]
     public int Amount = 1;
+
+    /// <summary>
+    /// Horizon: if true, this projectile never ruins the ore, even if it matches the vein's GatherDestructionWhitelist.
+    /// </summary>
+    [DataField]
+    public bool PreserveOre;
 }

@@ -6,7 +6,7 @@
   components:
   - type: StorageFill
     contents:
-    - id: WeaponLauncherChinaLake
+    - id: NFWeaponLauncherChinaLake
     - id: 40mmGrenadeBlast
       amount: 4
     - id: 40mmGrenadeHEAT

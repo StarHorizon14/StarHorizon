@@ -317,6 +317,10 @@
   - type: ItemActionGrant
     actions:
     - ActionGravityJump
+  - type: ContainerContainer
+    containers:
+      storagebase: !type:Container
+      cell_slot: !type:ContainerSlot
 - type: entity
   parent: [NFClothingBackpack, AllowSuitStorageClothing, BaseToggleClothing]
   id: ClothingJumpExoWoycehIHP
@@ -352,6 +356,7 @@
     fitsInCharger: false
   - type: ContainerContainer
     containers:
+      storagebase: !type:Container
       cell_slot: !type:ContainerSlot
   - type: ItemSlots
     slots:
@@ -434,6 +439,7 @@
     fitsInCharger: false
   - type: ContainerContainer
     containers:
+      storagebase: !type:Container
       cell_slot: !type:ContainerSlot
   - type: ItemSlots
     slots:
@@ -534,6 +540,7 @@
     fitsInCharger: false
   - type: ContainerContainer
     containers:
+      storagebase: !type:Container
       cell_slot: !type:ContainerSlot
   - type: ItemSlots
     slots:
@@ -1332,6 +1339,10 @@
   - type: HeldSpeedModifier
   - type: ToggleableClothing
     clothingPrototype: ClothingHeadHelmetHardsuitLaboratoruIHP
+  - type: ContainerContainer
+    containers:
+      toggleable-clothing: !type:ContainerSlot
+      storagebase: !type:Container
 
 - type: entity
   parent: ClothingHeadHardsuitBase

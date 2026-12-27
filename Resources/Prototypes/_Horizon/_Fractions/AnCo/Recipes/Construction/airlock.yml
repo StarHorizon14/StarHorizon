@@ -695,7 +695,7 @@
 
 - type: construction
   id: AnCoBlastDoor
-  name: гермозатвор АнКо
+  name: construction-an-co-blast-door-name
   graph: AnCoAirlock
   startNode: start
   targetNode: airlockAnCoBlastDoor

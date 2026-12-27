@@ -42,6 +42,7 @@ using Content.Shared.Power.Components;
 using Content.Shared.Power.EntitySystems;
 using Content.Shared.Research.Prototypes;
 using Content.Shared.Slippery;
+using Content.Shared.Stacks;
 using Content.Shared.Storage;
 using Content.Shared.Storage.EntitySystems;
 using Content.Shared.Tag;
@@ -1865,6 +1866,43 @@ public sealed class ModsuitModuleTest
         {
             Assert.That(entMan.GetComponent<BatteryComponent>(core).CurrentCharge, Is.GreaterThan(0f),
                 "the microreactor core did not recharge");
+        });
+
+        await pair.CleanReturnAsync();
+    }
+
+    /// <summary>A refuel that overshoots the capacity fills the core instead of throwing and eating the fuel.</summary>
+    [Test]
+    public async Task RefuellingAlmostFullCoreStopsAtMaxCharge()
+    {
+        await using var pair = await PoolManager.GetServerClient();
+        var server = pair.Server;
+        var entMan = server.EntMan;
+        var map = await pair.CreateTestMap();
+        var batteries = entMan.System<BatterySystem>();
+
+        await server.WaitAssertion(() =>
+        {
+            var user = entMan.SpawnEntity("MobHuman", map.GridCoords);
+            var core = entMan.SpawnEntity("ModsuitCorePlasma", map.GridCoords);
+            var plasma = entMan.SpawnEntity("SheetPlasma10", map.GridCoords);
+            var battery = entMan.GetComponent<BatteryComponent>(core);
+            var chargePerFuel = entMan.GetComponent<ModCoreRefuelableComponent>(core).ChargePerFuel;
+
+            // Less than one sheet is missing, so a single sheet overshoots the capacity.
+            batteries.SetCharge(core, battery.MaxCharge - chargePerFuel / 2f, battery);
+
+            var ev = new InteractUsingEvent(user, plasma, core, map.GridCoords);
+            entMan.EventBus.RaiseLocalEvent(core, ev);
+
+            Assert.That(ev.Handled, Is.True, "the core ignored its fuel");
+            Assert.That(battery.CurrentCharge, Is.EqualTo(battery.MaxCharge), "the core was not filled to capacity");
+            Assert.That(entMan.GetComponent<StackComponent>(plasma).Count, Is.EqualTo(9),
+                "topping up the core should use exactly one sheet");
+
+            Assert.That(batteries.ChangeCharge(core, chargePerFuel, battery), Is.Zero,
+                "a full battery reported accepting charge");
+            Assert.That(battery.CurrentCharge, Is.EqualTo(battery.MaxCharge));
         });
 
         await pair.CleanReturnAsync();

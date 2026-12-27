@@ -367,7 +367,7 @@
         pitch: 1.2
         variation: 0.08
   - type: BasicEntityAmmoProvider
-    proto: NFBulletKineticShuttle
+    proto: NFBulletKineticShuttleHard # Horizon: mines supercompacted rock
     capacity: 10
     count: 10
   - type: Machine

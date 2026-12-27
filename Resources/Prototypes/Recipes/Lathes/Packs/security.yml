@@ -132,7 +132,7 @@
   recipes:
   # Horizon
   - ExplosivePayload # Frontier
-  - GrenadeBlast # Frontier
+  - NFGrenadeBlast # Frontier: GrenadeBlast<NFGrenadeBlast
   - NFGrenadeEMP # Frontier: use NF prefix
   - NFGrenadeFlash # Frontier: use NF prefix
   - NFMagazineGrenadeEmpty # Frontier: use NF prefix

@@ -1,0 +1,11 @@
+gas-bz-abbreviation = BZ
+gas-pluoxium-abbreviation = PLX
+gas-hydrogen-abbreviation = H₂
+gas-nitrium-abbreviation = NTR
+gas-healium-abbreviation = HLM
+gas-hyper-noblium-abbreviation = HNb
+gas-proto-nitrate-abbreviation = PN
+gas-zauker-abbreviation = ZK
+gas-halon-abbreviation = HAL
+gas-anti-noblium-abbreviation = ANb
+gas-water-abbreviation = H₂O(ж)

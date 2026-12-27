@@ -13,7 +13,7 @@
   - type: Construction 
     graph: SofaAnCo
     node: DoneBenchSofaAnCoMiddle 
-  # - type: StaticPrice # Frontier
+  - type: StaticPrice # Frontier
     price: 25 # Frontier: 25
 
 - type: entity

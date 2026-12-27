@@ -4,6 +4,7 @@ using Content.Shared.Bed.Sleep;
 using Content.Shared.Database;
 using Content.Shared.Ghost;
 using Content.Shared.Mind;
+using Content.Shared.Mobs.Components;
 using Content.Shared._NF.CCVar;
 using Content.Shared.GameTicking;
 using Content.Shared.Players;
@@ -56,29 +57,36 @@ public sealed partial class CryoSleepSystem
 
         var cryopod = storedBody!.Value.Cryopod;
         var body = storedBody.Value.Body;
-        if (!Exists(cryopod) || Deleted(cryopod) || !TryComp<CryoSleepComponent>(cryopod, out var cryoComp))
+        // Horizon start: an occupied pod must not lock the player out of their body, they wake up next to it instead.
+        if (TerminatingOrDeleted(body))
+            return ReturnToBodyStatus.BodyMissing;
+
+        if (TerminatingOrDeleted(cryopod) || !TryComp<CryoSleepComponent>(cryopod, out var cryoComp))
         {
+            // The original pod is gone: use a free fallback pod, or any fallback pod if all of them are occupied.
+            EntityUid? fallback = null;
+            cryoComp = null;
             var fallbackQuery = EntityQueryEnumerator<CryoSleepFallbackComponent, CryoSleepComponent>();
-            bool foundFallback = false;
-            while (fallbackQuery.MoveNext(out cryopod, out _, out cryoComp))
+            while (fallbackQuery.MoveNext(out var uid, out _, out var comp))
             {
-                if (!IsOccupied(cryoComp) && _container.Insert(body, cryoComp.BodyContainer))
-                {
-                    foundFallback = true;
+                if (fallback != null && IsOccupied(comp))
+                    continue;
+
+                fallback = uid;
+                cryoComp = comp;
+                if (!IsOccupied(comp))
                     break;
-                }
             }
 
-            // No valid cryopod, all fallbacks occupied or missing.
-            if (!foundFallback)
+            if (fallback == null || cryoComp == null)
                 return ReturnToBodyStatus.NoCryopodAvailable;
+
+            cryopod = fallback.Value;
         }
-        else
-        {
-            // NOTE: if the pod is occupied but still exists, do not let the user teleport.
-            if (IsOccupied(cryoComp!) || !_container.Insert(body, cryoComp!.BodyContainer))
-                return ReturnToBodyStatus.Occupied;
-        }
+
+        if (IsOccupied(cryoComp) || !_container.Insert(body, cryoComp.BodyContainer))
+            _transform.DropNextTo(body, cryopod);
+        // Horizon end
 
         _storedBodies.Remove(id.Value);
         _mind.ControlMob(id.Value, body);
@@ -141,4 +149,36 @@ public sealed partial class CryoSleepSystem
             return false;
         }
     }
+
+    // Horizon start
+    /// <summary>
+    ///   Every body in cryosleep with the player who can return to it. The player is null when nobody can,
+    ///   e.g. because they have respawned as someone else since.
+    /// </summary>
+    public List<(EntityUid Body, NetUserId? User)> GetCryosleepingBodies()
+    {
+        var bodies = new List<(EntityUid Body, NetUserId? User)>();
+        var owned = new HashSet<EntityUid>();
+        foreach (var (user, stored) in _storedBodies)
+        {
+            if (stored is not { } value || TerminatingOrDeleted(value.Body))
+                continue;
+
+            owned.Add(value.Body);
+            bodies.Add((value.Body, user));
+        }
+
+        if (_storageMap is not { } map || TerminatingOrDeleted(map))
+            return bodies;
+
+        var children = Transform(map).ChildEnumerator;
+        while (children.MoveNext(out var child))
+        {
+            if (!owned.Contains(child) && HasComp<MobStateComponent>(child))
+                bodies.Add((child, null));
+        }
+
+        return bodies;
+    }
+    // Horizon end
 }

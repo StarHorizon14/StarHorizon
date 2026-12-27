@@ -5,10 +5,13 @@
   description: Тактический боевой разгрузочный жилет. Cпециально для котов.
   suffix: Только коты
   components:
+  - type: Item
+    size: Huge # не меньше maxItemSize хранилища
   - type: Storage
     maxItemSize: Huge
   - type: ContainerContainer
     containers:
+      storagebase: !type:Container
       Webbing: !type:ContainerSlot
       Webbing2: !type:ContainerSlot
   - type: Matchbox

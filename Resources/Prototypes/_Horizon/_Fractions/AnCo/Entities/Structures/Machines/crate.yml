@@ -48,6 +48,8 @@
   - type: StaticPrice
     price: 100
     vendPrice: 500
+  - type: Physics
+    bodyType: Static
 
 
 

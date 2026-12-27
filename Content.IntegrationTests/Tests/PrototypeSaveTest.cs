@@ -67,6 +67,11 @@ public sealed class PrototypeSaveTest
             if (!prototype.MapSavable)
                 continue;
 
+            // Horizon: NPC traders are humanoids that are deliberately savable (see WGBaseTrader). Their appearance, name
+            // and languages are set up on spawn, same as for all other humanoids, which are skipped by the check above.
+            if (prototype.Components.ContainsKey("Trader"))
+                continue;
+
             if (prototype.SetSuffix == "DEBUG")
                 continue;
 

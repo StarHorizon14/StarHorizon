@@ -1,0 +1,11 @@
+- type: entity
+  parent: WeaponCaseHeavy
+  id: WeaponCaseHeavyGrenadeFlashIHP
+  name: кейс светошумовых гранат
+  description: Усиленный кейс. Внутри 16 светошумовых гранат.
+  suffix: IHP | Заполнено
+  components:
+    - type: StorageFill
+      contents:
+        - id: GrenadeFlashBang
+          amount: 16

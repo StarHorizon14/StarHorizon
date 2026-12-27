@@ -34,6 +34,8 @@
   - type: TelecomServer
   - type: ContainerContainer
     containers:
+      storagebase: !type:Container
+      charger_slot: !type:ContainerSlot
       key_slots: !type:Container
   - type: Charger
     chargeRate: 50

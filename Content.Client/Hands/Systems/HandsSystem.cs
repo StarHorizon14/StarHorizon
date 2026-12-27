@@ -67,11 +67,30 @@ namespace Content.Client.Hands.Systems
                 RemoveHand(ent.AsNullable(), handId);
             }
 
-            foreach (var handId in state.SortedHands.Intersect(newHands))
+            var addedHands = state.SortedHands.Intersect(newHands).ToList(); // Horizon
+            foreach (var handId in addedHands)
             {
                 AddHand(ent.AsNullable(), handId, state.Hands[handId]);
             }
             ent.Comp.SortedHands = new (state.SortedHands);
+
+            // Horizon start: предмет мог попасть в контейнер руки раньше, чем пришло состояние с самой рукой
+            // (например, оружие кибер-руки). Тогда HandleEntityInserted его пропустил — догоняем визуал и HUD.
+            foreach (var handId in addedHands)
+            {
+                if (!TryGetHeldItem(ent.AsNullable(), handId, out var held))
+                    continue;
+
+                UpdateHandVisuals(ent.Owner, held.Value, handId);
+
+                if (ent.Owner != _playerManager.LocalEntity)
+                    continue;
+
+                OnPlayerItemAdded?.Invoke(handId, held.Value);
+                if (HasComp<VirtualItemComponent>(held.Value))
+                    OnPlayerHandBlocked?.Invoke(handId);
+            }
+            // Horizon end
 
             SetActiveHand(ent.AsNullable(), state.ActiveHandId);
 

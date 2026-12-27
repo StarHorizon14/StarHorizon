@@ -215,5 +215,7 @@
         Structural: 30
   - type: PointLight
     color: "#ffffff"
+  - type: GatheringProjectile # Horizon
+    preserveOre: true
   - type: MiningGatheringHard
   - type: PressureDamageModify # Horizon

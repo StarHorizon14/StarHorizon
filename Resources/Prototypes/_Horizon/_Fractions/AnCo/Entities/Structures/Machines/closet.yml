@@ -75,6 +75,8 @@
   - type: Construction
     graph: ClosetAnCo
     node: closet
+    containers:
+    - entity_storage
 
 - type: entity
   id: ClosetOfficer

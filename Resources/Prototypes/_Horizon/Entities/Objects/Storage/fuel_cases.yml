@@ -20,7 +20,7 @@
           False: { state: icon }
   - type: Item
     sprite: _NF/Objects/Storage/Cases/guncaselong.rsi
-    size: Large
+    size: Huge # не меньше maxItemSize хранилища
     shape:
     - 0,0,5,3
   - type: Storage

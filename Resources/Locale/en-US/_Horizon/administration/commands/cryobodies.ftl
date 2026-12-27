@@ -1,0 +1,9 @@
+cmd-cryobodies-desc = Lists the bodies in cryosleep and their players, or teleports your ghost to a body.
+cmd-cryobodies-help = Usage: cryobodies [player name or body ID]
+cmd-cryobodies-hint = [player name or body ID]
+cmd-cryobodies-count = Bodies in cryosleep: { $count }
+cmd-cryobodies-entry = { $player } → { $body } (ID { $id })
+cmd-cryobodies-no-player = (no player)
+cmd-cryobodies-not-found = There is no body "{ $target }" in cryosleep.
+cmd-cryobodies-not-ghost = You can only teleport to a body as a ghost: use aghost first.
+cmd-cryobodies-teleported = Teleported to the body: { $body }.

@@ -50,9 +50,6 @@
     layers:
       - state: hypo
       - state: hypo-anim
-  - type: SolutionContainerVisuals
-    maxFillLevels: 1
-    fillBaseName: cartridge
   - type: Appearance
   - type: SolutionContainerManager
     solutions:

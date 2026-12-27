@@ -50,7 +50,7 @@ public sealed partial class CyberLimbSystem
     private void InitializeLimbWithItems()
     {
         base.Initialize();
-        SubscribeLocalEvent<LimbWithItemsComponent, ComponentInit>(OnLimbWithItemsInit);
+        SubscribeLocalEvent<LimbWithItemsComponent, ActionProviderMapInitEvent>(OnLimbWithItemsMapInit);
         SubscribeLocalEvent<LimbWithItemsComponent, ToggleLimbEvent>(OnLimbToggle);
         SubscribeLocalEvent<BodyComponent, TargetHandcuffedEvent>(OnBodyHandcuffed);
     }
@@ -112,7 +112,7 @@ public sealed partial class CyberLimbSystem
         Dirty(ent);
     }
 
-    private void OnLimbWithItemsInit(Entity<LimbWithItemsComponent> limb, ref ComponentInit args)
+    private void OnLimbWithItemsMapInit(Entity<LimbWithItemsComponent> limb, ref ActionProviderMapInitEvent args)
     {
         if (limb.Comp.ItemEntities.Count == limb.Comp.Items.Count)
             return;

@@ -15,8 +15,9 @@ public sealed class GameShutdownController
     [Dependency] private readonly IEntityManager _entityManager = null!;
     [Dependency] private readonly IConfigurationManager _cfg = null!;
     [Dependency] private readonly IGameTiming _timing = null!;
+    [Dependency] private readonly ILogManager _logManager = null!;
 
-    private readonly ISawmill _sawmill = Logger.GetSawmill("ShutdownController");
+    private ISawmill _sawmill = null!;
     private bool _shuttleCalled;
     private bool _enabled;
 
@@ -27,6 +28,7 @@ public sealed class GameShutdownController
 
     public void Init()
     {
+        _sawmill = _logManager.GetSawmill("ShutdownController");
         _enabled = _cfg.GetCVar(HorizonCCVars.ShutdownEnabled);
     }
 

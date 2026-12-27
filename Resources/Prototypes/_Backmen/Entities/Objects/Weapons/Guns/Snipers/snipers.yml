@@ -146,6 +146,9 @@
   - type: EyeCursorOffset
     maxOffset: 10
     pvsIncrease: 1
+  - type: ContainerContainer
+    containers:
+      ballistic-ammo: !type:Container
 
 - type: entity
   name: M1 Garand
@@ -179,6 +182,9 @@
   - type: EyeCursorOffset
     maxOffset: 10
     pvsIncrease: 1
+  - type: ContainerContainer
+    containers:
+      ballistic-ammo: !type:Container
 
 - type: entity
   name: PTRD-M
@@ -214,6 +220,9 @@
   - type: EyeCursorOffset
     maxOffset: 10
     pvsIncrease: 1
+  - type: ContainerContainer
+    containers:
+      ballistic-ammo: !type:Container
 
 - type: entity
   name: Remington 700
@@ -248,3 +257,6 @@
   - type: EyeCursorOffset
     maxOffset: 10
     pvsIncrease: 1
+  - type: ContainerContainer
+    containers:
+      ballistic-ammo: !type:Container

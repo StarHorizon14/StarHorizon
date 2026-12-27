@@ -627,6 +627,7 @@
 - type: entity
   parent: [BaseItem, FoodMeatRawBase]
   id: BaseSporeItems
+  abstract: true
   name: Базовый Предмет Лута Спор
   description: ...
   suffix: НЕ СПАУНИТЬ

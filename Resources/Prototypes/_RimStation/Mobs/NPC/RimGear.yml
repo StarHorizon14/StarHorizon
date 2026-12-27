@@ -267,7 +267,7 @@
     belt:
     - FoodShakerPepper
     - FoodShakerSalt
-    - RandomFoodSingle
+    - FoodBurgerChicken # Horizon: was RandomFoodSingle, спавнер не кладётся в хранилище
     - KitchenKnife
     - FoodCondimentBottleEnzyme
     - FoodCondimentPacketSalt
@@ -390,7 +390,7 @@
     eyes: ClothingEyesGlassesSunglasses
     outerClothing: ClothingOuterCoatDetectiveLoadout
     gloves: ClothingHandsGlovesColorBrown
-    belt: ClothingBeltBandolier
+    belt: ClothingBeltMercenaryWebbing # Horizon: was ClothingBeltBandolier, у патронташа нет Storage
     mask: ClothingMaskBandBrown
     shoes: ClothingShoesBootsCowboyBrownFilled
     pocket1: NFWeaponShotgunHandmade # Horizon: was WeaponShotgunHandmade, ignored by Frontier
@@ -447,7 +447,7 @@
     outerClothing: ClothingOuterVestWebUnremoveable
     gloves: ClothingHandsGlovesFingerless
     shoes: ClothingShoesBootsSyndieFilled
-    belt: ClothingBeltBandolier
+    belt: ClothingBeltMercenaryWebbing # Horizon: was ClothingBeltBandolier, у патронташа нет Storage
     neck: ClothingNeckMantleQM
   storage:
     belt:

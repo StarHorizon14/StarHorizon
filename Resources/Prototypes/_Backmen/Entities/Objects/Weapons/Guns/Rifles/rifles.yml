@@ -241,6 +241,10 @@
     pvsIncrease: 0.25
   - type: NFWeaponDetails
     class: weapon-details-manufacturer-nanotrasen-munitions
+  - type: ContainerContainer
+    containers:
+      gun_magazine: !type:ContainerSlot
+      gun_chamber: !type:ContainerSlot
 
 - type: entity
   name: M-28
@@ -299,6 +303,10 @@
     delay: 0.2
   - type: NFWeaponDetails
     class: weapon-details-manufacturer-nanotrasen-munitions
+  - type: ContainerContainer
+    containers:
+      gun_magazine: !type:ContainerSlot
+      gun_chamber: !type:ContainerSlot
 
 - type: entity
   name: STG 44
@@ -662,6 +670,10 @@
     pvsIncrease: 0.25
   - type: NFWeaponDetails
     class: weapon-details-manufacturer-nanotrasen-munitions
+  - type: ContainerContainer
+    containers:
+      gun_magazine: !type:ContainerSlot
+      gun_chamber: !type:ContainerSlot
 
 - type: entity
   name: SCARAB
@@ -778,3 +790,7 @@
     delay: 0.2
   - type: NFWeaponDetails
     class: weapon-details-manufacturer-nanotrasen-munitions
+  - type: ContainerContainer
+    containers:
+      gun_magazine: !type:ContainerSlot
+      gun_chamber: !type:ContainerSlot

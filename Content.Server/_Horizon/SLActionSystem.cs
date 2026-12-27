@@ -38,5 +38,16 @@ public sealed partial class SLActionSystem : EntitySystem
             _actions.SetEntityIcon(new Entity<ActionComponent?>(actionEnt.Value, action), ent); // (╯‵□′)╯︵┻━┻ ┻━┻ ┻━┻
 
         ent.Comp.ActionEntity = actionEnt; //(ヘ･_･)ヘ┳━┳
+
+        var initEv = new ActionProviderMapInitEvent();
+        RaiseLocalEvent(ent, ref initEv);
     }
 }
+
+/// <summary>
+/// Raised on an entity with an <see cref="IWithAction"/> component on map init, after its action was created.
+/// <see cref="SLActionSystem"/> already owns the <see cref="MapInitEvent"/> subscription for these components,
+/// so systems that need to do something on map init should subscribe to this event instead.
+/// </summary>
+[ByRefEvent]
+public readonly record struct ActionProviderMapInitEvent;

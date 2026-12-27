@@ -25,3 +25,12 @@
     pocket2: CyberPen
     jumpsuit: ClothingUniformJumpsuitJournalist
     shoes: ClothingShoesBootsLaceup
+
+- type: chameleonOutfit
+  id: TraumaRepresentativeChameleonOutfit
+  job: TraumaRepresentative
+  hasMindShield: true
+  equipment:
+    outerClothing: ClothingOuterCoatLab
+    gloves: ClothingHandsGlovesColorWhite
+    back: ClothingBackpackSatchelLeather

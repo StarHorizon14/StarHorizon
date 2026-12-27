@@ -18,7 +18,7 @@
   icon: "JobIconSyndicateOfficer"
   supervisors: Офицеру теле-коммуникаций и Оперативнику
   weight: 20
-  displayWeight: 20
+  displayWeight: 23 # Horizon
   setPreference: true
   newPlayerMessage: false
   access:
@@ -66,7 +66,7 @@
   icon: "JobIconSyndicateOperative"
   supervisors: Офицеру теле-коммуникаций
   weight: 20
-  displayWeight: 20
+  displayWeight: 22 # Horizon
   setPreference: true
   newPlayerMessage: false
   access:
@@ -114,7 +114,7 @@
   icon: "JobIconSyndicateMedic"
   supervisors: Офицеру теле-коммуникаций
   weight: 20
-  displayWeight: 20
+  displayWeight: 21 # Horizon
   setPreference: true
   newPlayerMessage: false
   access:
@@ -233,3 +233,51 @@
     back:
     - CoordinatesDiskSyndicate
     - SecretTunnelNoteSyndicate
+
+- type: chameleonOutfit
+  id: SyndicateOfficerTeleCommunicationChameleonOutfit
+  job: SyndicateOfficerTeleCommunication
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitSyndieFormal
+    head: ClothingHeadHatSyndieMAA
+    mask: ClothingMaskGasSyndicate
+    outerClothing: ClothingOuterCoatSyndieCap
+    ears: ClothingHeadsetAltSyndicate
+    gloves: ClothingHandsGlovesCombat
+    shoes: ClothingShoesBootsJack
+
+- type: chameleonOutfit
+  id: SyndicateOperativeChameleonOutfit
+  job: SyndicateOperative
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitOperative
+    head: ClothingHeadHelmetSyndicate
+    mask: ClothingMaskGasSyndicate
+    outerClothing: ClothingOuterEVASuitSyndicate
+    ears: ClothingHeadsetAltSyndicate
+    gloves: ClothingHandsGlovesCombat
+    shoes: ClothingShoesBootsJack
+
+- type: chameleonOutfit
+  id: SyndicateMedicChameleonOutfit
+  job: SyndicateMedic
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitParamedicSyndieNF
+    head: ClothingHeadHatSyndie
+    mask: ClothingMaskGasSyndicate
+    outerClothing: ClothingOuterWinterSyndie
+    ears: ClothingHeadsetAltSyndicate
+    gloves: ClothingHandsGlovesCombat
+    shoes: ClothingShoesBootsJack
+
+- type: chameleonOutfit
+  id: SyndicateCargoChameleonOutfit
+  job: SyndicateCargo
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitRepairmanSyndieNF
+    head: ClothingHeadHatSyndie
+    mask: ClothingMaskGasSyndicate
+    outerClothing: ClothingOuterVestWeb
+    ears: ClothingHeadsetAltSyndicate
+    gloves: ClothingHandsGlovesCombat
+    shoes: ClothingShoesBootsJack
