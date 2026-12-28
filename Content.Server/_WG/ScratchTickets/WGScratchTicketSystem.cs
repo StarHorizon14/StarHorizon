@@ -11,7 +11,9 @@ using Content.Shared.Examine;
 using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Interaction;
 using Content.Shared.Interaction.Events;
+using Content.Shared.Shuttles.Components;
 using Content.Shared.Stacks;
+using Content.Shared.Tag;
 using Content.Shared.UserInterface;
 using Robust.Server.GameObjects;
 using Robust.Shared.Audio.Systems;
@@ -25,6 +27,8 @@ namespace Content.Server._WG.ScratchTickets;
 public sealed partial class WGScratchTicketSystem : EntitySystem
 {
     private static readonly ProtoId<StackPrototype> CashStack = "Credit";
+    private static readonly ProtoId<TagPrototype> TrashTag = "Trash";
+    private static readonly ProtoId<TagPrototype> RecyclableTag = "Recyclable";
 
     [Dependency] private IAdminLogManager _adminLog = default!;
     [Dependency] private IRobustRandom _random = default!;
@@ -37,6 +41,7 @@ public sealed partial class WGScratchTicketSystem : EntitySystem
     [Dependency] private SharedInteractionSystem _interaction = default!;
     [Dependency] private SharedAudioSystem _audio = default!;
     [Dependency] private StackSystem _stack = default!;
+    [Dependency] private TagSystem _tag = default!;
     [Dependency] private UserInterfaceSystem _ui = default!;
 
     public override void Initialize()
@@ -132,6 +137,13 @@ public sealed partial class WGScratchTicketSystem : EntitySystem
         Unstack(ent);
         UpdateLook(ent);
         UpdateUi(ent);
+
+        // Only a known loser is trash: a fresh ticket or an unpaid winner must not end up in a trash bag or a recycler.
+        if (ent.Comp.Prize <= 0)
+        {
+            _tag.AddTags(ent.Owner, TrashTag, RecyclableTag);
+            EnsureComp<SpaceGarbageComponent>(ent);
+        }
 
         if (ent.Comp.Prize <= 0 || user == null)
             return;
