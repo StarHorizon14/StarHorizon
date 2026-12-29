@@ -272,6 +272,10 @@ public abstract partial class SharedGunSystem : EntitySystem
         if (TryComp<AutoShootGunComponent>(gunUid, out var auto) && !auto.CanFire) // Frontier
             return; // Frontier
 
+        // Horizon: a gun saved after map init gets no MapInitEvent when loaded, so its modifiers are still unset.
+        if (gun.FireRateModified <= 0f && gun.FireRate > 0f)
+            RefreshModifiers((gunUid, gun));
+
         if (gun.FireRateModified <= 0f ||
             !_actionBlockerSystem.CanAttack(user))
         {

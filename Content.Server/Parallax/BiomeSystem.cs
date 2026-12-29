@@ -1069,6 +1069,17 @@ public sealed partial class BiomeSystem : SharedBiomeSystem
         _atmos.SetMapAtmosphere(mapUid, false, mixture);
     }
 
+    // Horizon start
+    /// <summary>
+    /// Was this anchored entity put on its tile by the biome itself (a tree, a rock), and not by a dungeon or a player?
+    /// </summary>
+    public bool IsBiomeEntity(BiomeComponent biome, EntityUid uid, Vector2i indices)
+    {
+        var chunk = SharedMapSystem.GetChunkIndices(indices, ChunkSize) * ChunkSize;
+        return biome.LoadedEntities.TryGetValue(chunk, out var loaded) && loaded.ContainsKey(uid);
+    }
+    // Horizon end
+
     /// <summary>
     /// Sets the specified tiles as relevant and marks them as modified.
     /// </summary>
