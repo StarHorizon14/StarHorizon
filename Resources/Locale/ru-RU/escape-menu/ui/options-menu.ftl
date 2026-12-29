@@ -396,3 +396,6 @@ ui-options-enable-overlay-starting-job = Показать начальную п�
 ui-options-overlay-merge-distance = Дистанция объединения стека
 ui-options-overlay-ghost-fade-distance = Дистанция исчезновения оверлея призраков от мыши
 ui-options-overlay-ghost-hide-distance = Дистанция скрытия оверлея призраков от мыши
+
+# StarHorizon: ключи, на которые ссылается код, но которых не было в локализации
+ui-options-language-fonts = Использовать особые шрифты для языков

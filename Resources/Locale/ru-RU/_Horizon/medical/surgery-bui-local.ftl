@@ -5,3 +5,6 @@ surgery-lost-tool = Не найден необходимый инструмен�
 surgery-disabled-tool = Инструмент выключен
 surgery-item-to-high = Слишком большой предмет
 surgery-lay-down = Переведите пациента в лежачее состояние
+
+# StarHorizon: ключи, на которые ссылается код, но которых не было в локализации
+surgery-required = Требуется операция

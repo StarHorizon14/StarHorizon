@@ -62,3 +62,6 @@ bounty-contracts-ui-create-error-vessel-too-long = Ошибка: Судно сл
 bounty-contracts-ui-create-error-description-too-long = Ошибка: Описание слишком длинное!
 bounty-contracts-ui-create-error-no-name = Ошибка: Неправильное название награды!
 bounty-contracts-ui-create-ready = Ваш контракт готов к публикации!
+
+# StarHorizon: ключи, на которые ссылается код, но которых не было в локализации
+bounty-contracts-ui-create-dna-unknown = Неизвестно

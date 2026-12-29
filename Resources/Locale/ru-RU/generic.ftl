@@ -14,3 +14,6 @@ generic-minutes = минут
 generic-seconds = секунд
 generic-playtime-title = Игрового времени
 generic-confirm = Подтвердить
+
+# StarHorizon: ключи, на которые ссылается код, но которых не было в локализации
+unknown = Неизвестно

@@ -2,3 +2,7 @@ cmd-setmind-desc = Transfers a mind to the specified entity. The entity must hav
 cmd-setmind-help = Usage: {$command} <entityUid> <username> [unvisit]
 cmd-setmind-command-target-has-no-content-data-message = Target player does not have content data (wtf?)
 cmd-setmind-command-target-has-no-mind-message = Target entity does not have a mind (did you forget to make sentient?)
+
+# StarHorizon: ключи, на которые ссылается код, но которых не было в локализации
+cmd-setmind-target-has-no-mind-message = Target entity does not have a mind container.
+cmd-setmind-target-has-no-content-data-message = Target player does not have content data.

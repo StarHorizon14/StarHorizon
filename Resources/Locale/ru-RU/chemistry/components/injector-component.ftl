@@ -28,3 +28,7 @@ injector-component-drawing-user = Вы начинаете набирать шп�
 injector-component-injecting-user = Вы начинаете вводить иглу.
 injector-component-drawing-target = { CAPITALIZE($user) } начинает набирать шприц из вас!
 injector-component-injecting-target = { CAPITALIZE($user) } пытается ввести вам иглу!
+
+# StarHorizon: ключи, на которые ссылается код, но которых не было в локализации
+injector-component-needle-injecting-user = Вы начинаете вводить иглу.
+injector-component-needle-injecting-target = { CAPITALIZE($user) } пытается ввести вам иглу!

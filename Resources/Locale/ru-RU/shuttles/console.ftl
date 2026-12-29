@@ -64,3 +64,7 @@ shuttle-console-map-ftl-concentrate = Концентрация
 shuttle-console-ftl-concentration-label = Концентрация
 shuttle-console-ftl-concentration-jump-radius = Радиус БСС: { $range } м
 shuttle-console-ftl-concentration-clear = Свободно: { $range } м
+
+# StarHorizon: ключи, на которые ссылается код, но которых не было в локализации
+shuttle-console-locked-examine = Консоль [color=red]заблокирована[/color].
+shuttle-console-unlocked-examine = Консоль [color=green]разблокирована[/color].

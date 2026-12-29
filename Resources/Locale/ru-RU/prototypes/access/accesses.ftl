@@ -40,3 +40,6 @@ id-card-access-level-station-ai = Искусственный Интеллект
 id-card-access-level-borg = Киборг
 id-card-access-level-basic-silicon = Синтетик
 id-card-access-level-basic-xenoborg = Ксеноборг
+
+# StarHorizon: ключи, на которые ссылается код, но которых не было в локализации
+id-card-access-level-ipc = КПБ

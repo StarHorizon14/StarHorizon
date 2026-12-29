@@ -394,3 +394,20 @@ reagent-effect-guidebook-plant-seeds-remove =
         [1] Убирает
        *[other] убирают
     } семена из растения
+
+# StarHorizon: ключи, на которые ссылается код, но которых не было в локализации
+reagent-effect-guidebook-deal-stamina-damage =
+    { $chance ->
+        [1] { $deltasign ->
+                [1] Наносит
+               *[other] Снимает
+            }
+       *[other] { $deltasign ->
+                [1] нанести
+               *[other] снять
+            }
+    } { $amount } ед. { $immediate ->
+        [true] мгновенного
+       *[false] постепенного
+    } урона выносливости
+pain-fade-effect = Притупляет боль

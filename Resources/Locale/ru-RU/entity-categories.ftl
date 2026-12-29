@@ -6,3 +6,7 @@ entity-category-name-mapping = Маппинг
 entity-category-name-donotmap = Не маппить
 entity-category-name-status-effects = Статус эффекты
 entity-category-suffix-donotmap = НЕ МАППИТЬ
+
+# StarHorizon: ключи, на которые ссылается код, но которых не было в локализации
+categories-surgeries = Операции
+categories-surgery-steps = Этапы операций

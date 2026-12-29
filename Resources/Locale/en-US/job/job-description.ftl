@@ -47,3 +47,7 @@ job-description-station-ai = Follow your laws, serve the crew.
 job-description-visitor = Enjoy your visit to the station.
 job-description-warden = Patrol the security department, ensure that no one is stealing from the armory, and make sure that all prisoners are processed and let out when their time is up.
 job-description-zookeeper = Put on a joyful display of cute animals and space carps for all the crew to see. Currently available on Oasis.
+
+# StarHorizon: ключи, на которые ссылается код, но которых не было в локализации
+job-description-cburn = Eliminate biological, chemical and radiological threats aboard the station.
+job-description-deathsquad = Carry out classified CentComm orders. Leave no witnesses.
