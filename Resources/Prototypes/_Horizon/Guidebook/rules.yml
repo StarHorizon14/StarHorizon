@@ -1,106 +1,106 @@
 - type: guideEntry
-  id: FrontierRuleset
-  name: guide-entry-frontier-rules
-  text: "/ServerInfo/_Horizon/Guidebook/Rules/FrontierRuleset.xml"
+  id: HorizonRuleset
+  name: guide-entry-Horizon-rules
+  text: "/ServerInfo/_Horizon/Guidebook/Rules/HorizonRuleset.xml"
   priority: -2
   ruleEntry: true
   children:
-  - FrontierRuleZeroTolerance
-  - FrontierRule1
-  - FrontierRule2
-  - FrontierRule3
-  - FrontierRule4
-  - FrontierRule5
-  - FrontierRule6
-  - FrontierRule7
-  - FrontierRule8
-  - FrontierRule9
-  - FrontierRule10
-  - FrontierRule11
-  - FrontierRule12
+  - HorizonRuleZeroTolerance
+  - HorizonRule1
+  - HorizonRule2
+  - HorizonRule3
+  - HorizonRule4
+  - HorizonRule5
+  - HorizonRule6
+  - HorizonRule7
+  - HorizonRule8
+  - HorizonRule9
+  - HorizonRule10
+  - HorizonRule11
+  - HorizonRule12
 
 - type: guideEntry
-  id: FrontierRuleZeroTolerance
-  name: guide-entry-frontier-rule-zero-tolerance
+  id: HorizonRuleZeroTolerance
+  name: guide-entry-Horizon-rule-zero-tolerance
   ruleEntry: true
   text: "/ServerInfo/_Horizon/Guidebook/Rules/Zero_Tolerance.xml"
 
 - type: guideEntry
-  id: FrontierRule1
-  name: guide-entry-frontier-rule-1
+  id: HorizonRule1
+  name: guide-entry-Horizon-rule-1
   ruleEntry: true
   text: "/ServerInfo/_Horizon/Guidebook/Rules/1_Community.xml"
 
 - type: guideEntry
-  id: FrontierRule2
-  name: guide-entry-frontier-rule-2
+  id: HorizonRule2
+  name: guide-entry-Horizon-rule-2
   ruleEntry: true
   text: "/ServerInfo/_Horizon/Guidebook/Rules/2_ICInfo.xml"
 
 - type: guideEntry
-  id: FrontierRule3
-  name: guide-entry-frontier-rule-3
+  id: HorizonRule3
+  name: guide-entry-Horizon-rule-3
   ruleEntry: true
   text: "/ServerInfo/_Horizon/Guidebook/Rules/3_Chat.xml"
 
 - type: guideEntry
-  id: FrontierRule4
-  name: guide-entry-frontier-rule-4
+  id: HorizonRule4
+  name: guide-entry-Horizon-rule-4
   ruleEntry: true
   text: "/ServerInfo/_Horizon/Guidebook/Rules/4_Character.xml"
 
 - type: guideEntry
-  id: FrontierRule5
-  name: guide-entry-frontier-rule-5
+  id: HorizonRule5
+  name: guide-entry-Horizon-rule-5
   ruleEntry: true
   text: "/ServerInfo/_Horizon/Guidebook/Rules/5_Zones.xml"
 
 - type: guideEntry
-  id: FrontierRule6
-  name: guide-entry-frontier-rule-6
+  id: HorizonRule6
+  name: guide-entry-Horizon-rule-6
   ruleEntry: true
   text: "/ServerInfo/_Horizon/Guidebook/Rules/6_Escalation.xml"
 
 - type: guideEntry
-  id: FrontierRule7
-  name: guide-entry-frontier-rule-7
+  id: HorizonRule7
+  name: guide-entry-Horizon-rule-7
   ruleEntry: true
   text: "/ServerInfo/_Horizon/Guidebook/Rules/7_Antag.xml"
   children:
-  - FrontierRulePirateCode
+  - HorizonRulePirateCode
 
 - type: guideEntry
-  id: FrontierRulePirateCode
-  name: guide-entry-frontier-rule-pirate-code
+  id: HorizonRulePirateCode
+  name: guide-entry-Horizon-rule-pirate-code
   ruleEntry: true
   text: "/ServerInfo/_Horizon/Guidebook/Rules/Pirate_Code.xml"
 
 - type: guideEntry
-  id: FrontierRule8
-  name: guide-entry-frontier-rule-8
+  id: HorizonRule8
+  name: guide-entry-Horizon-rule-8
   ruleEntry: true
   text: "/ServerInfo/_Horizon/Guidebook/Rules/8_Crimes.xml"
 
 - type: guideEntry
-  id: FrontierRule9
-  name: guide-entry-frontier-rule-9
+  id: HorizonRule9
+  name: guide-entry-Horizon-rule-9
   ruleEntry: true
   text: "/ServerInfo/_Horizon/Guidebook/Rules/9_Silicons.xml"
 
 - type: guideEntry
-  id: FrontierRule10
-  name: guide-entry-frontier-rule-10
+  id: HorizonRule10
+  name: guide-entry-Horizon-rule-10
   ruleEntry: true
   text: "/ServerInfo/_Horizon/Guidebook/Rules/10_Security.xml"
 
 - type: guideEntry
-  id: FrontierRule11
-  name: guide-entry-frontier-rule-11
+  id: HorizonRule11
+  name: guide-entry-Horizon-rule-11
   ruleEntry: true
   text: "/ServerInfo/_Horizon/Guidebook/Rules/11_Command.xml"
 
 - type: guideEntry
-  id: FrontierRule12
-  name: guide-entry-frontier-rule-12
+  id: HorizonRule12
+  name: guide-entry-Horizon-rule-12
   ruleEntry: true
   text: "/ServerInfo/_Horizon/Guidebook/Rules/12_ERP.xml"
