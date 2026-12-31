@@ -9,7 +9,7 @@ using Content.Server._WG.NpcIntents;
 using Content.Server.NPC.Components;
 using Content.Server.NPC.HTN;
 using Content.Shared._WG.NpcIntents;
-// using Content.Shared._WG.Wolfmed.Consciousness; // WG-PORT(Wolfmed)
+using Content.Shared._WG.Wolfmed.Consciousness;
 using Content.Shared.Body.Organ;
 using Content.Shared.Body.Part;
 using Content.Shared.Body.Systems;
@@ -114,19 +114,7 @@ public sealed class NpcIntentTest
 
     private static void PutDown(ServerIntegrationInstance server, EntityUid body, float level = DownedPressure)
     {
-        // WG-PORT(Wolfmed): downed is crit on this fork, and crit comes from damage: a state set by hand is undone by
-        // the next hit the body takes.
-        // server.System<SharedWolfmedConsciousnessSystem>().SetExternalPressure(body, "test", level);
-        var damageable = server.System<DamageableSystem>();
-        if (level <= 0f)
-        {
-            damageable.SetAllDamage(body, server.EntMan.GetComponent<Content.Shared.Damage.DamageableComponent>(body), 0);
-            return;
-        }
-
-        var crit = server.System<Content.Shared.Mobs.Systems.MobThresholdSystem>()
-            .GetThresholdForState(body, Content.Shared.Mobs.MobState.Critical);
-        damageable.TryChangeDamage(body, new DamageSpecifier(server.ProtoMan.Index(Blunt), crit + 5), ignoreResistances: true);
+        server.System<SharedWolfmedConsciousnessSystem>().SetExternalPressure(body, "test", level);
     }
 
     private static void Begin(ServerIntegrationInstance server, EntityUid npc, EntityUid target, WGNpcIntentKind kind)
