@@ -20,8 +20,8 @@ public sealed partial class WGCrewTest
         {
             var setup = Server.System<WGCrewSetupSystem>();
             var alerts = Server.System<WGCrewAlertSystem>();
-            setup.MarkProfile(node, "WGCrewProfileAds");
-            setup.MarkProfile(sentinel, "WGCrewProfileAds");
+            setup.MarkProfile(node, "WGTestCrewProfileForgiving");
+            setup.MarkProfile(sentinel, "WGTestCrewProfileForgiving");
             setup.MarkProfile(hauler, "WGCrewProfileHauler");
             setup.MarkProfile(other, "WGCrewProfileHauler");
             ConvoyCrew(node, "WGCrewGunner", "node");

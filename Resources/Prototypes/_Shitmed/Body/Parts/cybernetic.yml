@@ -100,6 +100,8 @@
   components:
   - type: BodyPart
     baseLayerId: MobCyberneticBishopLHand
+  - type: Icon
+    state: "l_hand"
 
 - type: entity
   parent: [ CyberneticPartBase, BaseEdibleCyberneticLimb, BaseRightHand ]
@@ -108,6 +110,8 @@
   components:
   - type: BodyPart
     baseLayerId: MobCyberneticBishopRHand
+  - type: Icon
+    state: "r_hand"
 
 - type: entity
   parent: [ CyberneticPartBase, BaseEdibleCyberneticLimb, BaseLeftFoot ]
@@ -116,6 +120,8 @@
   components:
   - type: BodyPart
     baseLayerId: MobCyberneticBishopLFoot
+  - type: Icon
+    state: "l_foot"
 
 - type: entity
   parent: [ CyberneticPartBase, BaseEdibleCyberneticLimb, BaseRightFoot ]
@@ -124,6 +130,8 @@
   components:
   - type: BodyPart
     baseLayerId: MobCyberneticBishopRFoot
+  - type: Icon
+    state: "r_foot"
 
 - type: entity
   parent: LeftArmCyberneticBase

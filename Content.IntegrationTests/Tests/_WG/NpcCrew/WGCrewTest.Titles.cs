@@ -15,11 +15,11 @@ namespace Content.IntegrationTests.Tests._WG.NpcCrew;
 
 public sealed partial class WGCrewTest
 {
-    // WOLFGATE(NpcCrew): stand-in for the ADS profile of the unported AdsIncursion module
+    // WOLFGATE(NpcCrew): a forgiving profile of its own, so the tests do not depend on AdsIncursion
     [TestPrototypes]
     private const string ForgivingPrototypes = @"
 - type: wgCrewProfile
-  id: WGCrewProfileAds
+  id: WGTestCrewProfileForgiving
   forgivesOwn: true
   bodies: [ WGMobCrewBodyHuman ]
   skills: [ Veteran ]
@@ -46,7 +46,7 @@ public sealed partial class WGCrewTest
             SEntMan.EnsureComponent<ShuttleComponent>(deck);
             var crew = Server.System<WGCrewSystem>();
             var unit = crew.SpawnCrewman("WGCrewPilot", new EntityCoordinates(deck, new Vector2(2.5f)), "titles",
-                null, null, "Orion Unit 07", "WGCrewProfileAds")!.Value;
+                null, null, "Orion Unit 07", "WGTestCrewProfileForgiving")!.Value;
             var spacer = crew.SpawnCrewman("WGCrewPilot", new EntityCoordinates(deck, new Vector2(4.5f)), "titles",
                 null, null, "Jane Doe", "WGCrewProfileHauler")!.Value;
             foreach (var member in new[] { unit, spacer })

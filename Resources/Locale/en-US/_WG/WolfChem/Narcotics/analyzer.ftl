@@ -1,6 +1,5 @@
 ## Health analyzer Conditions tab: drug levels, held effects, crashes and dependence, with what clears each.
 
-wg-analyzer-conditions-tab = Conditions
 wg-analyzer-conditions-unavailable = Conditions unavailable.
 wg-analyzer-conditions-none = Nothing active.
 wg-analyzer-time = { $minutes }:{ $seconds }

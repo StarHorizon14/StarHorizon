@@ -145,7 +145,7 @@
                                 VerticalAlignment="Top"
                                 StyleClasses="TargetDollButtonEyes">
                                 <TextureRect
-                                    TexturePath="/Textures/Interface/Targeting/Doll/eyes.png"
+                                    TexturePath="/Textures/_Shitmed/Interface/Targeting/Doll/eyes.png"
                                     Stretch="KeepAspectCentered"
                                     SetSize="15 9"/>
                             </TextureButton>
@@ -155,7 +155,7 @@
                                 VerticalAlignment="Bottom"
                                 StyleClasses="TargetDollButtonMouth">
                                 <TextureRect
-                                    TexturePath="/Textures/Interface/Targeting/Doll/mouth.png"
+                                    TexturePath="/Textures/_Shitmed/Interface/Targeting/Doll/mouth.png"
                                     Stretch="KeepAspectCentered"
                                     SetSize="9 6"/>
                             </TextureButton>

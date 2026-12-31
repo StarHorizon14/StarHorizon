@@ -1,4 +1,3 @@
-wg-analyzer-conditions-tab = Состояния
 wg-analyzer-conditions-unavailable = Состояния недоступны.
 wg-analyzer-conditions-none = Ничего активного.
 wg-analyzer-time = { $minutes }:{ $seconds }

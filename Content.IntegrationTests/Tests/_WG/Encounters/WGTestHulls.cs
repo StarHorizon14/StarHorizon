@@ -94,12 +94,6 @@ public static class WGTestHulls
   desc: Test stand-in for a Wolfgate company.
   roundstart: false
 
-- type: characterFaction
-  id: WGAshfallReavers
-  name: WGAshfallReavers
-  desc: Test stand-in for a Wolfgate company.
-  roundstart: false
-
 - type: npcFaction
   id: PirateNF
   hostile:

@@ -1,10 +1,10 @@
-using Content.Server.Chemistry.Containers.EntitySystems;
 using Content.Shared.Chemistry.Components;
+using Content.Shared.Chemistry.EntitySystems;
 using Content.Shared.Chemistry.Reaction;
 using Content.Shared.EntityEffects;
 using Robust.Shared.Prototypes;
 
-namespace Content.Server._WG.WolfChem.Purity;
+namespace Content.Shared._WG.WolfChem.Purity;
 
 /// <summary>
 /// Spawns a solid per unit reaction, as <c>CreateEntityReactionEffect</c> does, and grades every reagent in it at the
@@ -29,7 +29,7 @@ public sealed partial class WGCreateGradedEntity : EntityEffect
     {
         var entMan = args.EntityManager;
         var transform = entMan.System<SharedTransformSystem>();
-        var solutions = entMan.System<SolutionContainerSystem>();
+        var solutions = entMan.System<SharedSolutionContainerSystem>();
         var grade = entMan.System<ChemicalReactionSystem>().WGLastReactionGrade;
         var coords = transform.GetMapCoordinates(args.TargetEntity);
 

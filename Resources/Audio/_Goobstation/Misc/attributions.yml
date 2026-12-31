@@ -1,0 +1,4 @@
+- files: ["sande_start.ogg", "sande_end.ogg"]
+  license: "Custom"
+  copyright: "Copied from Wolfgate, which records no author; originally from Goob Station."
+  source: "https://github.com/Goob-Station/Goob-Station"

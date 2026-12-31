@@ -36,6 +36,7 @@
   - type: Sprite
     state: "skull_icon"
   - type: Icon
+    sprite: Mobs/Species/Skeleton/parts.rsi
     state: "skull_icon"
   - type: Input
     context: "human"
