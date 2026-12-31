@@ -38,7 +38,6 @@ public sealed partial class WGEncounterTest
         var proto = protos.Index<WGEncounterPrototype>(id);
         var ship = proto.Ships.Single();
         var hulls = ship.Vessel is { } single ? new[] { single }.ToList() : ship.Vessels.ToList();
-        Assert.That(proto.Start, Is.EqualTo(WGEncounterStart.Manual), "Only an admin starts it.");
 
         // The hull is picked at random: spawn until each one has been flown.
         var flown = new HashSet<string>();

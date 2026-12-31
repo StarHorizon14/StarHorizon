@@ -32,8 +32,8 @@
   components:
   - type: StorageFill
     contents:
-    - id: WeaponLaserCarbine
+    - id: NFWeaponEnergyRifleCarbine # WG-PORT(IgnoredPrototypes): was WeaponLaserCarbine
       amount: 2
     - id: NFWeaponEnergyPistolLaser
       amount: 2
-    - id: WeaponAdvancedLaser
+    - id: NFWeaponEnergyPistolLaserAdvanced # WG-PORT(IgnoredPrototypes): was WeaponAdvancedLaser

@@ -855,7 +855,7 @@ public sealed class ModsuitModuleTest
         await server.WaitAssertion(() =>
         {
             var text = entMan.System<ExamineSystemShared>().GetExamineText(shell, viewer).ToMarkup();
-            Assert.That(text, Does.Contain("MOD core"));
+            Assert.That(text, Does.Contain(Loc.GetString("construction-graph-tag-mod-core")));
             Assert.That(text, Does.Not.Contain("construction-graph-tag-mod-core"));
         });
 

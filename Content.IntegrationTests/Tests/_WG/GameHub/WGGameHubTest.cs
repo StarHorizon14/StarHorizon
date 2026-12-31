@@ -13,6 +13,7 @@ using Content.Shared.Construction.Components;
 using Content.Shared.VendingMachines;
 using Robust.Shared.ContentPack;
 using Robust.Shared.GameObjects;
+using Robust.Shared.Prototypes;
 using Robust.Shared.Utility;
 using Robust.UnitTesting;
 using ServerHub = Content.Server._WG.GameHub.WGGameHubSystem;
@@ -383,13 +384,13 @@ public sealed class WGGameHubTest
         await server.WaitAssertion(() =>
         {
             var inventory = server.ProtoMan.Index<VendingMachineInventoryPrototype>("WGWolfgateVendInventory");
-            Assert.That(inventory.StartingInventory, Does.ContainKey("WGDoomArcadeFlatpack"));
+            Assert.That(inventory.StartingInventory, Does.ContainKey(new EntProtoId("WGDoomArcadeFlatpack")));
 
             var flatpack = server.EntMan.SpawnEntity("WGDoomArcadeFlatpack", map.GridCoords);
             var entity = server.EntMan.GetComponent<FlatpackComponent>(flatpack).Entity;
             Assert.That(entity?.Id, Is.EqualTo(Cabinet));
 
-            Assert.That(inventory.StartingInventory, Does.ContainKey("WGFreedoom2ArcadeFlatpack"));
+            Assert.That(inventory.StartingInventory, Does.ContainKey(new EntProtoId("WGFreedoom2ArcadeFlatpack")));
             var phase2Pack = server.EntMan.SpawnEntity("WGFreedoom2ArcadeFlatpack", map.GridCoords);
             var phase2 = server.EntMan.GetComponent<FlatpackComponent>(phase2Pack).Entity;
             Assert.That(phase2?.Id, Is.EqualTo("WGFreedoom2Arcade"));

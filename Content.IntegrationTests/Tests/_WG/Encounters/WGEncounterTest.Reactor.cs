@@ -73,7 +73,8 @@ public sealed partial class WGEncounterTest
         {
             var fission = SEntMan.GetComponent<NuclearReactorComponent>(reactor);
             Assert.That(fission.InletEnt, Is.Not.Null, "The reactor has grown its inlet.");
-            Assert.That(Server.System<NodeContainerSystem>().TryGetNode(fission.InletEnt!.Value, fission.PipeName, out PipeNode? inlet), Is.True);
+            Assert.That(Server.System<NodeContainerSystem>().TryGetNode(fission.InletEnt!.Value, fission.PipeName, out PipeNode? inlet), Is.True,
+                $"Inlet {SEntMan.ToPrettyString(fission.InletEnt.Value)}, reactor {SEntMan.ToPrettyString(reactor)} anchored {SEntMan.GetComponent<TransformComponent>(reactor).Anchored}, melted {fission.Melted}, on {SEntMan.GetComponent<TransformComponent>(reactor).GridUid} of {ship}");
             Assert.That(Server.System<NodeContainerSystem>().TryGetNode(fission.OutletEnt!.Value, fission.PipeName, out PipeNode? outlet), Is.True);
             // The core pumps the inlet's charge through to the outlet; with no pipes between them it piles up there.
             Assert.That(inlet!.Air.GetMoles(Gas.Nitrogen) + outlet!.Air.GetMoles(Gas.Nitrogen), Is.GreaterThan(0f), "The coolant loop is charged with nitrogen.");

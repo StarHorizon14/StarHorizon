@@ -15,5 +15,5 @@
 - type: startingGear
   id: WGCrewAdsSentry
   equipment:
-    back: WeaponLaserCarbine
+    back: NFWeaponEnergyRifleCarbine # WG-PORT(IgnoredPrototypes): was WeaponLaserCarbine
     belt: NFWeaponEnergyPistolLaser

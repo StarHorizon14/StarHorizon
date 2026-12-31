@@ -14,6 +14,7 @@ using Content.Shared.Mind;
 using Content.Shared.Preferences;
 using Robust.Shared.Enums;
 using Robust.Shared.GameObjects;
+using Robust.Shared.Localization;
 using Robust.Shared.Network;
 using Robust.Shared.Player;
 
@@ -180,8 +181,10 @@ public sealed partial class WGCompanyTest
                 var report = new RoundEndTextAppendEvent();
                 em.EventBus.RaiseEvent(EventSource.Local, report);
                 Assert.That(report.Text, Does.Contain("Payday Works"));
-                Assert.That(report.Text, Does.Contain("Wages paid 1000, payments 40, cuts earned 200, deposits 1000"), report.Text);
-                Assert.That(report.Text, Does.Contain("1 member played 2"), report.Text);
+                Assert.That(report.Text, Does.Contain(Loc.GetString("wg-company-round-end-money",
+                    ("wages", 1000L), ("payments", 40L), ("cuts", 200L), ("deposits", 1000L), ("withdrawals", 0L),
+                    ("start", 0L), ("end", 200L), ("change", 200L)).Trim()), report.Text);
+                Assert.That(report.Text, Does.Match(": 1 [^.\\n]* 2 "), report.Text);
             });
         }
         finally

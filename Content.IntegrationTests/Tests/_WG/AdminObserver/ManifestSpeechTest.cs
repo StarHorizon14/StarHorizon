@@ -10,6 +10,7 @@ using Content.Shared.Chat;
 using Content.Shared.Inventory;
 using Robust.Client.UserInterface;
 using Robust.Shared.GameObjects;
+using Robust.Shared.Localization;
 
 namespace Content.IntegrationTests.Tests._WG.AdminObserver;
 
@@ -55,11 +56,12 @@ public sealed class ManifestSpeechTest
             manifest.Manifest(observer, new WGAvatarPreset { DisplayName = "Inspector", EntryStyle = WGEntryStyle.Silent }, null);
             chatSys.TrySendInGameICMessage(observer, "hello there", InGameICChatType.Speak, ChatTransmitRange.Normal);
         });
+        var staff = server.ResolveDependency<ILocalizationManager>().GetString("wg-staff-marker-label-staff");
         var said = await WaitFor(pair, chat, ChatChannel.Local, "hello there", "a living player to hear a manifested observer");
         Assert.Multiple(() =>
         {
             Assert.That(said.WrappedMessage, Does.Contain("Inspector"), "The avatar's name should be on the line.");
-            Assert.That(said.WrappedMessage, Does.Contain("Staff"), "The staff tag should be on the line.");
+            Assert.That(said.WrappedMessage, Does.Contain(staff), "The staff tag should be on the line.");
         });
 
         await server.WaitPost(() =>
@@ -69,7 +71,7 @@ public sealed class ManifestSpeechTest
         await server.WaitPost(() =>
             chatSys.TrySendInGameICMessage(observer, ";radio check", InGameICChatType.Speak, ChatTransmitRange.Normal));
         var radio = await WaitFor(pair, chat, ChatChannel.Radio, "radio check", "a headset to pick up a manifested observer");
-        Assert.That(radio.WrappedMessage, Does.Contain("Staff"), "The staff tag should be on the radio line too.");
+        Assert.That(radio.WrappedMessage, Does.Contain(staff), "The staff tag should be on the radio line too.");
 
         await pair.CleanReturnAsync();
     }

@@ -4,7 +4,9 @@ using Content.Shared._WG.AdminObserver;
 using Content.Shared.Chat;
 using Content.Shared.Examine;
 using Robust.Shared.GameObjects;
+using Robust.Shared.Localization;
 using Robust.Shared.Maths;
+using Robust.Shared.Utility;
 
 namespace Content.IntegrationTests.Tests._WG.AdminObserver;
 
@@ -32,8 +34,8 @@ public sealed class StaffMarkerFloorTest
             Assert.Multiple(() =>
             {
                 Assert.That(marker.Label(WGMarkerWording.Rank, "Head Admin", "moon"), Is.EqualTo("Head Admin"));
-                Assert.That(marker.Label(WGMarkerWording.Rank, null, "moon"), Is.EqualTo("Staff"));
-                Assert.That(marker.Label(WGMarkerWording.Staff, "Head Admin", "moon"), Is.EqualTo("Staff"));
+                Assert.That(marker.Label(WGMarkerWording.Rank, null, "moon"), Is.EqualTo(Loc.GetString("wg-staff-marker-label-staff")));
+                Assert.That(marker.Label(WGMarkerWording.Staff, "Head Admin", "moon"), Is.EqualTo(Loc.GetString("wg-staff-marker-label-staff")));
                 Assert.That(marker.Label(WGMarkerWording.Name, "Head Admin", "moon"), Is.EqualTo("moon"));
                 Assert.That(marker.Label(WGMarkerWording.RankAndName, "Head Admin", "moon"), Is.EqualTo("Head Admin moon"));
             });
@@ -56,7 +58,8 @@ public sealed class StaffMarkerFloorTest
 
             marker.Mark(marked, settings, "Head Admin", "moon", host: false);
             var text = examine.GetExamineText(marked, onlooker).ToString();
-            Assert.That(text, Does.Contain("a member of staff: Head Admin"), "The examine line names the staff wording.");
+            Assert.That(text, Does.Contain(FormattedMessage.RemoveMarkupPermissive(
+                Loc.GetString("wg-staff-marker-examine", ("ent", marked), ("label", "Head Admin")))), "The examine line names the staff wording.");
 
             var name = new TransformSpeakerNameEvent(marked, "Inspector");
             entMan.EventBus.RaiseLocalEvent(marked, name);

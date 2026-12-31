@@ -97,7 +97,8 @@ public sealed partial class WGCompanyTest
             icon[3] = 255;
             // The owner sets up their own rank: title, base job and icon.
             var topRank = state.Own!.OwnerRank!.Id;
-            Assert.That(state.Own.OwnerRank.Title, Is.EqualTo("Owner"));
+            Assert.That(state.Own.OwnerRank.Title,
+                Is.EqualTo(server.ResolveDependency<Robust.Shared.Localization.ILocalizationManager>().GetString("wg-company-owner")));
             state = await Send(new(WGCompanyAction.UpsertRank) { CompanyId = id.Value, RankId = topRank, Name = "Captain", BaseJob = "Contractor" });
             Assert.That(state.Own!.OwnerRank!.Title, Is.EqualTo("Captain"), state.Message);
             state = await Send(new(WGCompanyAction.SetRankIcon) { CompanyId = id.Value, RankId = topRank, Logo = icon });

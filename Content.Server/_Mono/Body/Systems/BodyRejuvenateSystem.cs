@@ -204,6 +204,10 @@ public sealed partial class BodyRejuvenateSystem : EntitySystem
 
         foreach (var (organSlotId, organPrototype) in requiredOrgans)
         {
+            // WG-PORT(Wolfmed): a slot a body leaves empty on purpose (a cavity, say) has no organ to restore
+            if (string.IsNullOrEmpty(organPrototype) || organPrototype == "null") // "null" as in SharedBodySystem.SetupOrgans
+                continue;
+
             // Check if organ already exists
             var containerId = SharedBodySystem.GetOrganContainerId(organSlotId);
             if (_containerSystem.TryGetContainer(partEntity, containerId, out var container)

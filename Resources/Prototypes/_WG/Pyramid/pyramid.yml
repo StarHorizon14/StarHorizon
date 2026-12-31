@@ -139,8 +139,9 @@
   # WG-PORT(SpaceCleanup): CleanupImmune, nothing sweeps loose entities here
   - type: Sprite
     sprite: _WG/Pyramid/missile.rsi
-    state: missile
-    shader: unshaded
+    layers:
+    - state: missile
+      shader: unshaded
     noRot: true
     scale: 1.6, 1.6
     drawdepth: Effects
