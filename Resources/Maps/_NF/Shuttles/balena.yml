@@ -5,7 +5,7 @@ meta:
   forkId: ""
   forkVersion: ""
   time: 06/14/2026 12:03:29
-  entityCount: 1246
+  entityCount: 1241
 maps: []
 grids:
 - 1
@@ -6631,12 +6631,6 @@ entities:
       parent: 1
 - proto: Railing
   entities:
-  - uid: 857
-    components:
-    - type: Transform
-      rot: -1.5707963267948966 rad
-      pos: -2.5,-6.5
-      parent: 1
   - uid: 858
     components:
     - type: Transform
@@ -6649,12 +6643,6 @@ entities:
       rot: 1.5707963267948966 rad
       pos: 1.5,-4.5
       parent: 1
-  - uid: 860
-    components:
-    - type: Transform
-      rot: 1.5707963267948966 rad
-      pos: 1.5,-3.5
-      parent: 1
   - uid: 861
     components:
     - type: Transform
@@ -6666,12 +6654,6 @@ entities:
     - type: Transform
       rot: 1.5707963267948966 rad
       pos: 1.5,-2.5
-      parent: 1
-  - uid: 863
-    components:
-    - type: Transform
-      rot: -1.5707963267948966 rad
-      pos: -2.5,-3.5
       parent: 1
   - uid: 864
     components:
@@ -6690,12 +6672,6 @@ entities:
     - type: Transform
       rot: -1.5707963267948966 rad
       pos: -2.5,-7.5
-      parent: 1
-  - uid: 867
-    components:
-    - type: Transform
-      rot: 1.5707963267948966 rad
-      pos: 1.5,-6.5
       parent: 1
   - uid: 868
     components:
@@ -9119,14 +9095,6 @@ entities:
     - type: Transform
       rot: 3.141592653589793 rad
       pos: 2.5,-23.5
-      parent: 1
-- proto: WindowDirectional
-  entities:
-  - uid: 1237
-    components:
-    - type: Transform
-      rot: -1.5707963267948966 rad
-      pos: -5.5,-18.5
       parent: 1
 - proto: WindowReinforcedDirectional
   entities:
