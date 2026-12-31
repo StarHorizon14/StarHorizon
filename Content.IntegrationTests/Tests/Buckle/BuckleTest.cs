@@ -33,6 +33,7 @@ namespace Content.IntegrationTests.Tests.Buckle
   - type: InputMover
   - type: Body
     prototype: Human
+    requiredLegs: 2 # WOLFGATE(Wolfmed): a body that needs no legs does not fall without them
   - type: StandingState
 
 - type: entity

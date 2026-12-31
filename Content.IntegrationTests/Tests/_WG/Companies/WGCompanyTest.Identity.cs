@@ -144,7 +144,7 @@ public sealed partial class WGCompanyTest
             {
                 var body = owner.AttachedEntity!.Value;
                 Assert.That(em.GetComponent<ActiveRadioComponent>(body).Channels, Does.Contain(WGCompanySystem.CompanyChannel));
-                Assert.That(companies.CompanyRadioName(body), Is.EqualTo("Company · RANK"));
+                Assert.That(companies.CompanyRadioName(body), Is.EqualTo(Robust.Shared.Localization.Loc.GetString("wg-company-radio-channel", ("tag", "RANK"))));
                 // The channel's key has to reach it; `:h` is taken by the headset default and never would.
                 var radio = server.ProtoMan.Index<RadioChannelPrototype>(WGCompanySystem.CompanyChannel);
                 server.System<ChatSystem>().TryProccessRadioMessage(body, $"{SharedChatSystem.RadioChannelPrefix}{radio.KeyCode} hello", out _, out var typed, quiet: true);

@@ -51,7 +51,7 @@ None of this needs an incision. Scan, match the finding to the tool, and work.
 
 [bold]Fluid:[/bold] a [bold]hydraulic fluid pack[/bold] used on the chassis refills it. So does an IV, and so does the autodoc. Never oil; a chassis refuses it. A standard chassis also regenerates fluid slowly by itself. Below half its fluid a synth is down; below about a third its pump has nothing to move and it shuts down ([bold]hydraulic pressure lost[/bold]) until refilled.
 
-A [bold]nanite applicator[/bold] does the welder's job on a chassis and runs on its own fuel. The [bold]autodoc[/bold] handles all of it, surgery included.
+The [bold]autodoc[/bold] handles all of it, surgery included.
   <Box>
     <GuideEntityEmbed Entity="Welder"/>
     <GuideEntityEmbed Entity="Wrench"/>
@@ -60,7 +60,6 @@ A [bold]nanite applicator[/bold] does the welder's job on a chassis and runs on 
     <GuideEntityEmbed Entity="SheetGlass"/>
     <GuideEntityEmbed Entity="FireExtinguisher"/>
     <GuideEntityEmbed Entity="WGWolfmedHydraulicFluidPack"/>
-    <GuideEntityEmbed Entity="NaniteApplicator"/>
   </Box>
 
 ## The chassis bay

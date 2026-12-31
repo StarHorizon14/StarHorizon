@@ -176,6 +176,7 @@ public sealed class VesselShipyardTest
     {
         "Velvet", "Wasp", "libertia", "Barnacle", "Vagabond", "CrescentLostVoid", "Gourd", "Kilderkin", "Sapphire",
         "Ambition", "Anchor", "BisonLostVoid", "Firefighter", "Gazebo", "Ophiophagus", "Retort", "Stronghold",
+        "WGAdsWyvern", // flies the Wasp hull
     };
 
     /// <summary>Every seat on every vessel keeps whoever buckles into it, so none is jammed against a table or wall.</summary>

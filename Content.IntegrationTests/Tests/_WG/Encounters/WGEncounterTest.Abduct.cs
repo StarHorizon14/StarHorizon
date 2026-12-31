@@ -38,6 +38,7 @@ public sealed partial class WGEncounterTest
     /// <summary>A free deck tile on the Bastion, outside its cell: in through the engineering hatch.</summary>
     private static readonly Vector2 AbductorDeck = new(0.5f, -1.5f);
 
+#if WG_PORT_MAPS // WG-PORT(Maps): the abductors' hull is not ported
     [TestPrototypes]
     private const string AbductPrototypes = @"
 - type: wgEncounter
@@ -66,6 +67,7 @@ public sealed partial class WGEncounterTest
       markMax: 100000
       holdTime: 100000
 ";
+#endif
 
 #if WG_PORT_MAPS // WG-PORT(Maps): the abductors' hull, with its cell, is not ported
     /// <summary>Every hull an abductor can fly has a cell chair with a door to bolt.</summary>

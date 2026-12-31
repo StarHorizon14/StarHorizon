@@ -25,6 +25,7 @@ namespace Content.IntegrationTests.Tests._WG.Encounters;
 /// <summary>Raiders stop a ship before boarding it: an ion disruptor knocks its engines out, then a harpoon hacks it.</summary>
 public sealed partial class WGEncounterTest
 {
+#if WG_PORT_WGCONTENT // WG-PORT(WGContent): the raider's hull is not in StarHorizon
     [TestPrototypes]
     private const string DisablePrototypes = @"
 - type: wgEncounter
@@ -39,6 +40,7 @@ public sealed partial class WGEncounterTest
     deckhands: 1
     disablers: [ WGIonDisruptor, WGHackHarpoonGunRaider ]
 ";
+#endif
 
 #if WG_PORT_HARDPOINTS // WG-PORT(Hardpoints): Rejected: Crescent hardpoints.
     /// <summary>Every hull a raider with disablers flies has a hardpoint for each of them.</summary>

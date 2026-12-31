@@ -33,19 +33,18 @@ However if you want to transplant an organ, you'll need to apply the respective 
 ## Where do I get more organs?
 
 Normally when your patients come in needing new organs, they'll need to get a new one, as their old ones will be either missing, or damaged beyond repair.
-For this you can use the Medical Biofabricator with some Biomass. Which can manufacture Biosynthetic organs for all species.
+For this you can use the biocube fabricator with some Biomass. Which can manufacture Biosynthetic organs for all species.
 
 <Box>
-<GuideEntityEmbed Entity="MedicalBiofabricator" Caption="medical biofabricator"/>
-<GuideEntityEmbed Entity="MedicalBiofabMachineBoard" Caption="biofabricator board"/>
+<GuideEntityEmbed Entity="Biofabricator"/>
+<GuideEntityEmbed Entity="BiofabricatorMachineCircuitboard"/>
 <GuideEntityEmbed Entity="MaterialBiomass" Caption="biomass"/>
 </Box>
 
-By default, every Chief Medical Officer has access to a Medical Biofabricator board in their locker.
 
 ## Why didn't the organ transplant
 ## do anything?
 
-Your patient's body rejected the organ as it is in a bad shape, try using a fresh organ from a donor, or getting a new one from the Medical Biofabricator.
+Your patient's body rejected the organ as it is in a bad shape, try using a fresh organ from a donor, or getting a new one from the biocube fabricator.
 
 </Document>

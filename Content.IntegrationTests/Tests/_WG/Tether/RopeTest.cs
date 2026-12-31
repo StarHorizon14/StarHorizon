@@ -43,7 +43,7 @@ public sealed class RopeTest
 
 - type: stack
   id: WGTestRopeStack
-  name: test rope
+  name: stack-steel
   spawn: WGTestRopeCoil1
   maxCount: 60
 
