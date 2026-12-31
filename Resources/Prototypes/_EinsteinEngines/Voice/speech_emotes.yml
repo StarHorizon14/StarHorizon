@@ -1,0 +1,38 @@
+- type: emote
+  id: SiliconDeathgasp
+  name: chat-emote-name-deathgasp
+  icon: Interface/Emotes/deathgasp.png
+  chatMessages: ["chat-emote-msg-deathgasp-silicon"]
+  whitelist:
+    components:
+    - Silicon
+    - BorgChassis
+  chatTriggers:
+  - sdeathgasp
+
+- type: emote
+  id: Whirr
+  name: chat-emote-name-whirr
+  icon: Interface/Emotes/vocal.png
+  category: Vocal
+  chatMessages: ["chat-emote-msg-whirr"]
+  whitelist: # only chassis have the sound
+    components:
+    - Silicon
+  chatTriggers:
+  - whirrs
+  - rattles
+  - жужжит
+
+- type: emote
+  id: Boop
+  name: chat-emote-name-boop
+  icon: Interface/Emotes/beep.png
+  category: Vocal
+  chatMessages: ["chat-emote-msg-boop"]
+  whitelist:
+    components:
+    - Silicon
+  chatTriggers:
+  - boops
+  - бупает

@@ -1,0 +1,3 @@
+chat-emote-msg-boop = издаёт короткий гудок.
+chat-emote-msg-whirr = жужжит.
+chat-emote-msg-deathgasp-silicon = внезапно замолкает: шипят стёртые сервоприводы, скрежещут умирающие приводы...

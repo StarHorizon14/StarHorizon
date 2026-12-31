@@ -19,7 +19,7 @@
 
 - type: entity
   id: OrganIPCEyes
-  parent: [BaseIPCOrgan, BaseOrganEyes]
+  parent: [BaseIPCOrgan, WGWolfmedOrganEyes] # WOLFGATE(Wolfmed): not BaseOrganEyes, its damage is biological
   name: robotic eyes
   description: "01001001 00100000 01110011 01100101 01100101 00100000 01111001 01101111 01110101 00100001"
   components:
@@ -27,6 +27,9 @@
     layers:
       - state: eyeball-l
       - state: eyeball-r
+  - type: Organ
+    slotId: eyes
+  - type: Eyes
   - type: Item
     size: Small
     heldPrefix: eyeballs

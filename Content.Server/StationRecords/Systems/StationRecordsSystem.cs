@@ -416,6 +416,11 @@ public sealed partial class StationRecordsSystem : SharedStationRecordsSystem
         if (filter.Value.Length == 0)
             return false;
 
+        // WG-PORT(IPC): a record without prints or DNA never matches a search by them
+        if (filter.Type == StationRecordFilterType.Prints && someRecord.Fingerprint == null
+            || filter.Type == StationRecordFilterType.DNA && someRecord.DNA == null)
+            return true;
+
         var filterLowerCaseValue = filter.Value.ToLower();
 
         return filter.Type switch

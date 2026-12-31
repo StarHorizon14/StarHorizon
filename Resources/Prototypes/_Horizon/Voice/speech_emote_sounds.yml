@@ -238,6 +238,14 @@
         variation: 0.125
     Beep:      # normal
       path: /Audio/Voice/IPC/beep_2000.ogg
+    Boop:
+      path: /Audio/Voice/IPC/beep_500.ogg
+    Whirr:
+      collection: IPCWhirrs
+    Chitter:
+      path: /Audio/Voice/Talk/pai.ogg
+    Squeak:
+      path: /Audio/Voice/Talk/pai.ogg
     Buzz:
       path: /Audio/Machines/buzz-sigh.ogg
     Honk:

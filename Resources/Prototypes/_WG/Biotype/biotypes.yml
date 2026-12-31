@@ -158,6 +158,7 @@
       types:
         Heat: 0
   - type: Deathgasp
+    prototype: SiliconDeathgasp
   - type: RangedDamageSound
     soundGroups:
       Brute:
