@@ -13,12 +13,9 @@
     entity: WGBaggie
 
 - type: construction
-  name: baggie
   id: WGBaggie
   graph: WGBaggie
   startNode: start
   targetNode: baggie
   category: construction-category-misc
-  description: A small zip baggie for powders.
-  icon: { sprite: _WG/WolfChem/Narcotics/Objects/baggie.rsi, state: icon }
   objectType: Item

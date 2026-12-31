@@ -68,6 +68,7 @@
   - type: Tag
     tags:
       - HideContextMenu
+      - UnavoidableTrap # WOLFGATE(Augments): TrapAvoider gives no immunity to this
   # Horizon start
   - type: FishingSpot
     fishList: !type:NestedSelector

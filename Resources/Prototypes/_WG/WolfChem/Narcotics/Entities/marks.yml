@@ -9,7 +9,7 @@
   - type: Contraband
     severity: Class3Chem
     turnInValues:
-      FederationMilitaryCredit: 0 # no flat reward: a hand-in pays by street value (wg.narcotics.turn_in_value)
+      FrontierUplinkCoin: 0 # no flat reward: a hand-in pays by street value (wg.narcotics.turn_in_value)
   # WG-PORT(CargoSales): sales here have no per-item taxes.
   # - type: ItemTax
   #   taxAccounts:

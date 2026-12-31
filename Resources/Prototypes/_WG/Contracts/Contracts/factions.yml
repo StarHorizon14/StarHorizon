@@ -288,7 +288,7 @@
     goods:
     - stack: Plasteel
       count: 20, 40
-    - stack: Plastitanium
+    - stack: ReinforcedGlass # WG-PORT(Contracts): no plastitanium sheets here
       count: 10, 20
     - stack: Uranium
       count: 10, 20
@@ -885,7 +885,7 @@
       name: wg-contract-goods-ammo
       count: 6, 10
       value: 400
-    - stack: Plastitanium
+    - stack: ReinforcedGlass # WG-PORT(Contracts): no plastitanium sheets here
       count: 10, 20
 
 - type: wgContract

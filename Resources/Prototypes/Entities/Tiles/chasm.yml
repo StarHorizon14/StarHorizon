@@ -1,4 +1,4 @@
-﻿- type: entity
+- type: entity
   id: FloorChasmEntity
   name: chasm
   description: You can't even see the bottom.
@@ -47,6 +47,7 @@
   - type: Tag
     tags:
     - HideContextMenu
+    - UnavoidableTrap # WOLFGATE(Augments): TrapAvoider gives no immunity to this
 
 - type: entity
   parent: FloorChasmEntity

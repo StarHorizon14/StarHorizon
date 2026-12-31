@@ -109,7 +109,7 @@
     goods:
     - stack: Plasteel
       count: 30, 50
-    - stack: Plastitanium
+    - stack: ReinforcedGlass # WG-PORT(Contracts): no plastitanium sheets here
       count: 10, 20
     - stack: Uranium
       count: 10, 20

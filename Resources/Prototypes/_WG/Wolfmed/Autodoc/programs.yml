@@ -94,7 +94,6 @@
   - WGSurgeryHealEyes
   # M6: a machine's core, the positronic brain's repair (OD10). The IPC's is in the chassis, a synth's in the head.
   - WGSurgeryRepairCore
-  - WGSurgeryRepairSynthCore
   - WGSurgeryRepairChassisEyes
   - WGSurgeryRepairChassisPump
   - WGSurgeryRepairSynthPump
@@ -152,11 +151,6 @@
 # M6: a chassis has no blood to dose.
 - type: autodocProcedure
   id: WGSurgeryRepairCore
-  anaesthetic: 0
-  antibiotic: 0
-
-- type: autodocProcedure
-  id: WGSurgeryRepairSynthCore
   anaesthetic: 0
   antibiotic: 0
 

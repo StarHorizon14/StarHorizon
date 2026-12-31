@@ -10,3 +10,5 @@ wolfmed-antiseptic-spray-other = You spray { THE($target) } down.
 wolfmed-stack-suture = suture
 wolfmed-stack-makeshift-suture = makeshift suture
 
+wg-wolfmed-construction-jumpsuit = a jumpsuit
+wg-wolfmed-makeshift-tourniquet-recipe = Tear a jumpsuit into a strap. Stops a limb bleeding, but a hard hit knocks it loose. Hold the jumpsuit to tear, or it takes the one you are wearing.

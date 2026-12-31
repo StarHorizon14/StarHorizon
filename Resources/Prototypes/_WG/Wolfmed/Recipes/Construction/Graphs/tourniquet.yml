@@ -8,7 +8,7 @@
       steps:
       # Every jumpsuit with suit sensors, and nothing else carries them.
       - component: SuitSensor
-        name: a jumpsuit
+        name: wg-wolfmed-construction-jumpsuit
         icon:
           sprite: Clothing/Uniforms/Jumpsuit/color.rsi
           state: icon

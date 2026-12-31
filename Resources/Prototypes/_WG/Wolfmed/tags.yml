@@ -1,0 +1,7 @@
+# Tags the ported medicine and augments need.
+- type: Tag
+  id: MantisBlade
+
+# A step trap TrapAvoider gives no immunity to: lava, chasms.
+- type: Tag
+  id: UnavoidableTrap

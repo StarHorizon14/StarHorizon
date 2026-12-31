@@ -87,13 +87,7 @@
 
 - type: construction
   id: MedicalPatchMakeshift
-  # WOLFGATE(Wolfmed): the recipe showed blank in the crafting menu
-  name: makeshift patch
-  description: A cloth patch that slowly feeds whatever it holds to whoever wears it.
   graph: MedicalPatchMakeshift
-  icon: # WOLFGATE(Wolfmed): Wolfgate's construction prototype requires an icon; Onyx's linter did not
-    sprite: _Onyx/Objects/Medical/medical_patch.rsi
-    state: MakeshiftPatch
   startNode: start
   targetNode: medicalPatchMakeshift
   category: construction-category-tools
@@ -115,13 +109,7 @@
 
 - type: construction
   id: SilkPatchMakeshift
-  # WOLFGATE(Wolfmed): the recipe showed blank in the crafting menu
-  name: makeshift silk patch
-  description: A makeshift patch woven from spider silk.
   graph: SilkPatchMakeshift
-  icon: # WOLFGATE(Wolfmed): Wolfgate's construction prototype requires an icon; Onyx's linter did not
-    sprite: _Onyx/Objects/Medical/medical_patch.rsi
-    state: MakeshiftPatch
   startNode: start
   targetNode: silkPatchMakeshift
   category: construction-category-tools

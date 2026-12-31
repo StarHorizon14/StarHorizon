@@ -200,7 +200,6 @@
     ui: !type:ContractsUi
   - type: Cartridge
     programName: wg-contract-program-name
-    size: 16
     icon: { sprite: Objects/Misc/clipboard.rsi, state: clipboard_paper }
     readonly: false
   - type: WGContractCartridge

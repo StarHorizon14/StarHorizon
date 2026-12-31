@@ -31,10 +31,7 @@ public sealed partial class WolfmedIvDripComponent : Component
     /// its blood reagent. A blood reagent not listed takes <see cref="DefaultVolumeFluids"/> if blood packs treat it.
     /// </summary>
     [DataField]
-    public Dictionary<ProtoId<ReagentPrototype>, List<ProtoId<ReagentPrototype>>> VolumeFluids = new()
-    {
-        ["AvaliBlood"] = new List<ProtoId<ReagentPrototype>> { "Amoxla" },
-    };
+    public Dictionary<ProtoId<ReagentPrototype>, List<ProtoId<ReagentPrototype>>> VolumeFluids = new(); // WG-PORT(Avali): AvaliBlood took Amoxla
 
     /// <summary>The volume fluids of a flesh body whose blood reagent <see cref="VolumeFluids"/> doesn't list.</summary>
     [DataField]

@@ -15,12 +15,9 @@
     entity: WGBong
 
 - type: construction
-  name: bong
   id: WGBong
   graph: WGBong
   startNode: start
   targetNode: bong
   category: construction-category-misc
-  description: A glass water pipe. Fill it with water and pack the bowl.
-  icon: { sprite: _WG/WolfChem/Narcotics/Objects/bong.rsi, state: icon }
   objectType: Item

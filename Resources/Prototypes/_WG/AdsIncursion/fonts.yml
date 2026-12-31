@@ -1,5 +1,5 @@
-# The Automated Defense System's face: Minecraftia (already shipped under Resources/Fonts), a pixel font that reads as a
-# machine readout. The synth speech verb and the system's banners use it; size 10 sits at chat height.
+# The Automated Defense System's face, a pixel font that reads as a machine readout. The synth speech verb and the
+# system's banners use it. WG-PORT(AdsIncursion): Wolfgate uses its Minecraftia font.
 - type: font
   id: WGAdsSynth
-  path: /Fonts/Minecraftia.ttf
+  path: /Fonts/_Horizon/Pixelizer.ttf

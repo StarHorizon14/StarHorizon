@@ -970,11 +970,9 @@
       components:
       - type: Stealth
         enabledOnDeath: false
-        enabledOnCrit: false
       - type: StealthOnMove
         passiveVisibilityRate: -0.5
         movementVisibilityRate: 0.6
-        maxInvisibilityPenalty: 0.4
 
 - type: entity
   parent: BaseAutosurgeon

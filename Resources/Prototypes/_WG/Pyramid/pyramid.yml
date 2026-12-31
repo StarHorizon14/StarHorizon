@@ -115,8 +115,9 @@
   - type: WGPyramidMark
   - type: Sprite
     sprite: _WG/Pyramid/mark.rsi
-    state: mark
-    shader: unshaded
+    layers:
+    - state: mark
+      shader: unshaded
     scale: 3, 3
     drawdepth: Effects
   - type: PointLight

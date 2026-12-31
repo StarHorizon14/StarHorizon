@@ -13,7 +13,6 @@
     ui: !type:JudgeLineUi
   - type: Cartridge
     programName: wg-judgeline-program-name
-    size: 16
     icon:
       sprite: Objects/Misc/books.rsi
       state: icon_law
@@ -64,7 +63,7 @@
     extra: [ WGCrewParamedic ] # no judge ship has a medbay post
     side: judges
     faction: WGCrew
-    company: WGJudges
+    # company: WGJudges # WG-PORT(Company): the judges fly no company flag here
     profile: WGCrewProfileJudge
     boarding: Ignore # the caller may come aboard
     docking: Ignore

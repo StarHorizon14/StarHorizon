@@ -484,7 +484,7 @@
   kind: Upgrade
   autosurgeon: WGAutosurgeonLeftThreatSole
   price: 300000
-  speciesBlacklist: [ Felinid, Tajaran, Harpy ]
+  speciesBlacklist: [ Felinid, TajaranSpecies, Harpy ]
 
 - type: wgAugment
   id: WGAugmentRightThreatSole
@@ -495,7 +495,7 @@
   kind: Upgrade
   autosurgeon: WGAutosurgeonRightThreatSole
   price: 300000
-  speciesBlacklist: [ Felinid, Tajaran, Harpy ]
+  speciesBlacklist: [ Felinid, TajaranSpecies, Harpy ]
 
 - type: wgAugment
   id: WGAugmentNutrimentPump
