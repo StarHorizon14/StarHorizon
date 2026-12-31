@@ -22,6 +22,8 @@
   - Ointment
   - Gauze
   - Tourniquet
+  - WGWolfmedSkinGraft # WOLFGATE(Wolfmed)
+  - WGWolfmedSuture # WOLFGATE(Wolfmed)
 
 - type: latheRecipePack
   id: NFMedicalClothingStatic
@@ -87,6 +89,7 @@
   - MedkitAdvanced
   - MedkitRadiation
   - MedkitCombat
+  - WGMedkitSynthetic # WOLFGATE(Wolfmed)
 
 - type: latheRecipePack
   id: NFMedicalArchetypeStatic
@@ -118,3 +121,5 @@
   - HotplateMachineCircuitboard
   - ElectrolysisUnitMachineCircuitboard
   - CentrifugeMachineCircuitboard
+  - WGAutodocMachineCircuitboard # WOLFGATE(Wolfmed)
+  - OperatingTableCircuitboard # WOLFGATE(Wolfmed)

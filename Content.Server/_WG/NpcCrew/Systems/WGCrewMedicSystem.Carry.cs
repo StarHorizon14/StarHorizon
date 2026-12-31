@@ -1,5 +1,3 @@
-// WG-PORT(Wolfmed): needs Wolfgate's Wolfmed, not ported to StarHorizon yet. Define WG_PORT_WOLFMED once it is.
-#if WG_PORT_WOLFMED
 using Content.Server.Carrying;
 using Content.Shared.Movement.Pulling.Components;
 
@@ -45,4 +43,3 @@ public sealed partial class WGCrewMedicSystem
                || CompOrNull<PullableComponent>(patient)?.Puller is { } puller && puller != mob;
     }
 }
-#endif

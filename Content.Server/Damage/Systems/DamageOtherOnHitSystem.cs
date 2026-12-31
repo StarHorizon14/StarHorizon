@@ -47,7 +47,7 @@ namespace Content.Server.Damage.Systems
             }
             // Frontier end
 
-            var dmg = _damageable.TryChangeDamage(args.Target, damage * _damageable.UniversalThrownDamageModifier, component.IgnoreResistances, origin: args.Component.Thrower); // Frontier component.Damage<damage
+            var dmg = _damageable.TryChangeDamage(args.Target, damage * _damageable.UniversalThrownDamageModifier, component.IgnoreResistances, origin: args.Component.Thrower, tool: uid); // WOLFGATE(Wolfmed): tool, the wound's cause. // Frontier component.Damage<damage
 
             // Log damage only for mobs. Useful for when people throw spears at each other, but also avoids log-spam when explosions send glass shards flying.
             if (dmg != null && HasComp<MobStateComponent>(args.Target))

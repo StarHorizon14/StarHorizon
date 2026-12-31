@@ -2,7 +2,7 @@
 # The judges keep the station's approaches clear of the sector's threats and leave every captain alone.
 - type: wgStanding
   id: WGJudges
-  atWar: [] # WG-PORT(MissingProto): WGAshfallReavers, WGAds, RedSailCorsairs
+  atWar: [ WGAshfallReavers, WGAds, FactionPirate ]
 
 # Judges in station guard blues and robes, sidearms only, guards with a rifle. No ID: a dead judge's card would open the station.
 - type: startingGear

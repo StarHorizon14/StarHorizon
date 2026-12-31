@@ -15,6 +15,7 @@
     color: "#00FFFF"
     radius: 10
   - type: Armor
+    coverage: [Head] # WOLFGATE(Wolfmed): locational armour coverage
     modifiers:
       coefficients:
         Blunt: 0.95
@@ -43,6 +44,7 @@
     color: "#00FFFF"
     radius: 10
   - type: Armor
+    coverage: [Head] # WOLFGATE(Wolfmed): locational armour coverage
     modifiers:
       coefficients:
         Blunt: 0.8
@@ -71,6 +73,7 @@
     color: "#00FFFF"
     radius: 10
   - type: Armor
+    coverage: [Head] # WOLFGATE(Wolfmed): locational armour coverage
     modifiers:
       coefficients:
         Blunt: 0.8
@@ -98,6 +101,7 @@
     color: "#00FFFF"
     radius: 10
   - type: Armor
+    coverage: [Head] # WOLFGATE(Wolfmed): locational armour coverage
     modifiers:
       coefficients:
         Blunt: 0.8

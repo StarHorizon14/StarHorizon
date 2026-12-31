@@ -1,6 +1,9 @@
 - type: vendingMachineInventory
   id: RoboticsInventory
   startingInventory:
+    # WOLFGATE(Wolfmed) START: field medicine
+    WGMedkitSyntheticFilled: 2
+    # WOLFGATE END
     CableApcStack: 4
     SciFlash: 4
     ProximitySensor: 3

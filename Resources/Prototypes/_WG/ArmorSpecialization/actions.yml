@@ -1,0 +1,14 @@
+- type: entity
+  id: WGActionSuitThrusters
+  name: Emergency thrusters
+  description: Fires your suit's thrusters once, pushing you the way you're facing. Only works in zero gravity.
+  parent: BaseAction
+  components:
+  - type: Action
+    useDelay: 90
+    itemIconStyle: NoItem
+    icon:
+      sprite: Objects/Tanks/Jetpacks/blue.rsi
+      state: icon-on
+  - type: InstantAction
+    event: !type:WGSuitThrustersEvent

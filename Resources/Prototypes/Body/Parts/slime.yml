@@ -1,9 +1,12 @@
 # TODO BODY: Part damage
 - type: entity
   id: PartSlime
-  parent: [BaseItem, BasePart]
+  parent: [WGWolfmedPartSlime, BasePart]
   name: "slime body part"
   abstract: true
+  components:
+  - type: BodyPart # Shitmed
+    species: SlimePerson
 
 - type: entity
   id: TorsoSlime
@@ -22,7 +25,9 @@
     - type: Sprite
       sprite: Mobs/Species/Slime/parts.rsi
       state: "head_m"
-  
+    - type: BodyPart # WOLFGATE(Wolfmed): the brain is in the torso
+      vital: false
+
 - type: entity
   id: LeftArmSlime
   name: "left slime arm"

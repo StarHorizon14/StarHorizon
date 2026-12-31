@@ -10,6 +10,7 @@
   - type: Clothing
     sprite: _Horizon/Events/Mechs/armor_november.rsi
   - type: Armor
+    coverage: [Torso, Arm, Leg] # WOLFGATE(Wolfmed): locational armour coverage
     modifiers:
       coefficients:
         Blunt: 0.40
@@ -33,6 +34,7 @@
   - type: Clothing
     sprite: _Horizon/Events/Mechs/armor_sierra.rsi
   - type: Armor
+    coverage: [Torso, Arm, Leg] # WOLFGATE(Wolfmed): locational armour coverage
     modifiers:
       coefficients:
         Blunt: 0.40
@@ -56,6 +58,7 @@
   - type: Clothing
     sprite: _Horizon/Events/Mechs/armor_sierra.rsi
   - type: Armor
+    coverage: [Torso, Arm, Leg] # WOLFGATE(Wolfmed): locational armour coverage
     modifiers:
       coefficients:
         Blunt: 0.40
@@ -81,6 +84,7 @@
   - type: Clothing
     sprite: _Horizon/Events/Mechs/gas_mask_november.rsi
   - type: Armor
+    coverage: [Head] # WOLFGATE(Wolfmed): locational armour coverage
     modifiers:
       coefficients:
         Blunt: 0.80
@@ -103,6 +107,7 @@
   - type: Clothing
     sprite: _Horizon/Events/Mechs/gas_mask_sierra.rsi
   - type: Armor
+    coverage: [Head] # WOLFGATE(Wolfmed): locational armour coverage
     modifiers:
       coefficients:
         Blunt: 0.80
@@ -125,6 +130,7 @@
   - type: Clothing
     sprite: _Horizon/Events/Mechs/gas_mask_sierra.rsi
   - type: Armor
+    coverage: [Head] # WOLFGATE(Wolfmed): locational armour coverage
     modifiers:
       coefficients:
         Blunt: 0.80

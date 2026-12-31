@@ -52,6 +52,7 @@
     sprite: _StarHorizon/Clothing/Mask/blueshield_mask.rsi
   - type: FlashImmunity
   - type: Armor
+    coverage: [Head] # WOLFGATE(Wolfmed): locational armour coverage
     modifiers:
       coefficients:
         Blunt: 0.95

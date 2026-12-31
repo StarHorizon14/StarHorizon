@@ -1,8 +1,10 @@
 - type: entity
   abstract: true
-  parent: BasePart
+  parent: [BasePart]
   id: PartFelinidBase
   components:
+  - type: BodyPart # Shitmed
+    species: Felinid
   - type: Sprite
     sprite: Mobs/Species/Human/parts.rsi
   - type: Icon
@@ -11,7 +13,7 @@
   #   species: Felinid # Frontier: no shitmed
 
 - type: entity
-  parent: [ PartFelinidBase, BaseTorso ]
+  parent: [PartFelinidBase, BaseTorso]
   id: TorsoFelinid
   name: "felinid torso"
   # Frontier: add sprites
@@ -23,7 +25,7 @@
   # End Frontier: add sprites
 
 - type: entity
-  parent: [ PartFelinidBase, BaseHead ]
+  parent: [PartFelinidBase, BaseHead]
   id: HeadFelinid
   name: "felinid head"
   # Frontier: add sprites
@@ -35,7 +37,7 @@
   # End Frontier: add sprites
 
 - type: entity
-  parent: [ PartFelinidBase, BaseLeftArm ]
+  parent: [PartFelinidBase, BaseLeftArm]
   id: LeftArmFelinid
   name: "left felinid arm"
   # Frontier: add sprites
@@ -47,7 +49,7 @@
   # End Frontier: add sprites
 
 - type: entity
-  parent: [ PartFelinidBase, BaseRightArm ]
+  parent: [PartFelinidBase, BaseRightArm]
   id: RightArmFelinid
   name: "right felinid arm"
   # Frontier: add sprites
@@ -59,7 +61,7 @@
   # End Frontier: add sprites
 
 - type: entity
-  parent: [ PartFelinidBase, BaseLeftHand ]
+  parent: [PartFelinidBase, BaseLeftHand]
   id: LeftHandFelinid
   name: "left felinid hand"
   # Frontier: add sprites
@@ -71,7 +73,7 @@
   # End Frontier: add sprites
 
 - type: entity
-  parent: [ PartFelinidBase, BaseRightHand ]
+  parent: [PartFelinidBase, BaseRightHand]
   id: RightHandFelinid
   name: "right felinid hand"
   # Frontier: add sprites
@@ -83,7 +85,7 @@
   # End Frontier: add sprites
 
 - type: entity
-  parent: [ PartFelinidBase, BaseLeftLeg ]
+  parent: [PartFelinidBase, BaseLeftLeg]
   id: LeftLegFelinid
   name: "left felinid leg"
   # Frontier: add sprites
@@ -95,7 +97,7 @@
   # End Frontier: add sprites
 
 - type: entity
-  parent: [ PartFelinidBase, BaseRightLeg ]
+  parent: [PartFelinidBase, BaseRightLeg]
   id: RightLegFelinid
   name: "right felinid leg"
   # Frontier: add sprites
@@ -107,7 +109,7 @@
   # End Frontier: add sprites
 
 - type: entity
-  parent: [ PartFelinidBase, BaseLeftFoot ]
+  parent: [PartFelinidBase, BaseLeftFoot]
   id: LeftFootFelinid
   name: "left felinid foot"
   # Frontier: add sprites
@@ -119,7 +121,7 @@
   # End Frontier: add sprites
 
 - type: entity
-  parent: [ PartFelinidBase, BaseRightFoot ]
+  parent: [PartFelinidBase, BaseRightFoot]
   id: RightFootFelinid
   name: "right felinid foot"
   # Frontier: add sprites

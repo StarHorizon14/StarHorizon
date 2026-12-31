@@ -1,3 +1,4 @@
+using Content.Shared._WG.Wolfmed.Gore;
 using System.Linq;
 using Content.Server._WG.Cleaning;
 using Content.Server.Decals;
@@ -65,7 +66,16 @@ public sealed partial class WGShipAdminSystem
     private int RemoveStains(EntityUid grid)
     {
         var count = 0;
-        // WG-PORT(Wolfmed): blood splats aren't ported, only decals are washed.
+        var splats = EntityQueryEnumerator<WolfmedCleanableComponent, TransformComponent>();
+        while (splats.MoveNext(out var uid, out _, out var xform))
+        {
+            if (xform.GridUid != grid)
+                continue;
+
+            QueueDel(uid);
+            count++;
+        }
+
         if (!TryComp<DecalGridComponent>(grid, out var decalGrid) || !TryComp<MapGridComponent>(grid, out var map))
             return count;
 

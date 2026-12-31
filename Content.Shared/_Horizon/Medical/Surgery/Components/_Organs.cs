@@ -6,36 +6,36 @@ using Robust.Shared.GameStates;
 using Robust.Shared.Prototypes;
 namespace Content.Shared._Horizon.Medical.Surgery.Components;
 
-[RegisterComponent, NetworkedComponent, Access(typeof(SharedSurgerySystem))]
+[RegisterComponent, NetworkedComponent]
 public sealed partial class EyeImplantComponent : Component;
-[RegisterComponent, NetworkedComponent, Access(typeof(SharedSurgerySystem))]
+[RegisterComponent, NetworkedComponent]
 public sealed partial class SkinImplantComponent : Component;
-[RegisterComponent, NetworkedComponent, Access(typeof(SharedSurgerySystem))]
+[RegisterComponent, NetworkedComponent]
 public sealed partial class BoneImplantComponent : Component;
-[RegisterComponent, NetworkedComponent, Access(typeof(SharedSurgerySystem))]
+[RegisterComponent, NetworkedComponent]
 public sealed partial class VesselsImplantComponent : Component;
-[RegisterComponent, NetworkedComponent, Access(typeof(SharedSurgerySystem))]
+[RegisterComponent, NetworkedComponent]
 public sealed partial class BloodPumpImplantComponent : Component;
-[RegisterComponent, NetworkedComponent, Access(typeof(SharedSurgerySystem))]
+[RegisterComponent, NetworkedComponent]
 public sealed partial class HandImplantComponent : Component;
 
 
 
-[RegisterComponent, NetworkedComponent, Access(typeof(SharedSurgerySystem))]
+[RegisterComponent, NetworkedComponent]
 public sealed partial class OrganBrainComponent : Component;
-[RegisterComponent, NetworkedComponent, Access(typeof(SharedSurgerySystem))]
+[RegisterComponent, NetworkedComponent]
 public sealed partial class OrganAppendixComponent : Component;
-[RegisterComponent, NetworkedComponent, Access(typeof(SharedSurgerySystem))]
+[RegisterComponent, NetworkedComponent]
 public sealed partial class OrganEarsComponent : Component;
-[RegisterComponent, NetworkedComponent, Access(typeof(SharedSurgerySystem))]
+[RegisterComponent, NetworkedComponent]
 public sealed partial class OrganLungsComponent : Component;
-[RegisterComponent, NetworkedComponent, Access(typeof(SharedSurgerySystem))]
+[RegisterComponent, NetworkedComponent]
 public sealed partial class OrganHeartComponent : Component;
-[RegisterComponent, NetworkedComponent, Access(typeof(SharedSurgerySystem))]
+[RegisterComponent, NetworkedComponent]
 public sealed partial class OrganStomachComponent : Component;
-[RegisterComponent, NetworkedComponent, Access(typeof(SharedSurgerySystem))]
+[RegisterComponent, NetworkedComponent]
 public sealed partial class OrganLiverComponent : Component;
-[RegisterComponent, NetworkedComponent, Access(typeof(SharedSurgerySystem))]
+[RegisterComponent, NetworkedComponent]
 public sealed partial class OrganKidneysComponent : Component;
 
 
@@ -44,16 +44,6 @@ public sealed partial class OrganTongueComponent : Component
 {
     [DataField]
     public bool IsMuted;
-}
-
-
-[RegisterComponent, NetworkedComponent]
-public sealed partial class OrganEyesComponent : Component
-{
-    [DataField]
-    public int? EyeDamage;
-    [DataField]
-    public int? MinDamage;
 }
 
 
@@ -67,7 +57,7 @@ public sealed partial class OrganVisualizationComponent : Component
 }
 
 
-[RegisterComponent, NetworkedComponent, Access(typeof(SharedSurgerySystem))]
+[RegisterComponent, NetworkedComponent]
 public sealed partial class FunctionalOrganComponent : Component
 {
     [DataField("comps")]
@@ -82,7 +72,7 @@ public sealed partial class FunctionalOrganComponent : Component
 
 
 [RegisterComponent, NetworkedComponent]
-public sealed partial class OrganDamageComponent : Component
+public sealed partial class OrganTransplantDamageComponent : Component
 {
     [DataField]
     public DamageSpecifier? InsertDamage;

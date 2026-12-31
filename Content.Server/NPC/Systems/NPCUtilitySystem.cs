@@ -172,6 +172,9 @@ public sealed partial class NPCUtilitySystem : EntitySystem
         {
             case FoodValueCon:
             {
+                if (HasComp<Content.Shared.Body.Part.BodyPartComponent>(targetUid)) // WOLFGATE(Wolfmed): no severed limbs
+                    return 0f;
+
                 // do we have a mouth available? Is the food item opened?
                 if (!_ingestion.CanConsume(owner, targetUid))
                     return 0f;
@@ -337,7 +340,7 @@ public sealed partial class NPCUtilitySystem : EntitySystem
             }
             case TargetIsAliveCon:
             {
-                return _mobState.IsAlive(targetUid) || WgIsOccupiedVehicle(targetUid) ? 1f : 0f; // WOLFGATE(Vehicles): an occupied vehicle is a live target.
+                return _mobState.IsAlive(targetUid) || WgIsOccupiedVehicle(targetUid) || WgIsLivePyramid(targetUid) ? 1f : 0f; // WOLFGATE(Vehicles): an occupied vehicle is a live target.
             }
             case TargetIsCritCon:
             {

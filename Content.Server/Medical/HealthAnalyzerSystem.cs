@@ -22,6 +22,12 @@ using Content.Server._NF.Medical; // Frontier
 using Content.Server._NF.Traits.Assorted;
 using Content.Server.Body.Systems; // Frontier
 
+// Shitmed Change
+using Content.Shared.Body.Part;
+using Content.Shared.Body.Systems;
+using Content.Shared._Shitmed.Targeting;
+using System.Linq;
+
 namespace Content.Server.Medical;
 
 public sealed partial class HealthAnalyzerSystem : EntitySystem
@@ -30,6 +36,7 @@ public sealed partial class HealthAnalyzerSystem : EntitySystem
     [Dependency] private PowerCellSystem _cell = default!;
     [Dependency] private SharedAudioSystem _audio = default!;
     [Dependency] private SharedDoAfterSystem _doAfterSystem = default!;
+    [Dependency] private SharedBodySystem _bodySystem = default!; // Shitmed Change
     [Dependency] private ItemToggleSystem _toggle = default!;
     [Dependency] private SharedSolutionContainerSystem _solutionContainerSystem = default!;
     [Dependency] private UserInterfaceSystem _uiSystem = default!;
@@ -44,6 +51,12 @@ public sealed partial class HealthAnalyzerSystem : EntitySystem
         SubscribeLocalEvent<HealthAnalyzerComponent, EntGotInsertedIntoContainerMessage>(OnInsertedIntoContainer);
         SubscribeLocalEvent<HealthAnalyzerComponent, ItemToggledEvent>(OnToggled);
         SubscribeLocalEvent<HealthAnalyzerComponent, DroppedEvent>(OnDropped);
+        // Shitmed Change Start
+        Subs.BuiEvents<HealthAnalyzerComponent>(HealthAnalyzerUiKey.Key, subs =>
+        {
+            subs.Event<HealthAnalyzerPartMessage>(OnHealthAnalyzerPartSelected);
+        });
+        // Shitmed Change End
     }
 
     public override void Update(float frameTime)
@@ -63,6 +76,17 @@ public sealed partial class HealthAnalyzerSystem : EntitySystem
                 StopAnalyzingEntity((uid, component), patient);
                 continue;
             }
+
+            // Shitmed Change Start
+            if (component.CurrentBodyPart != null
+                && (Deleted(component.CurrentBodyPart)
+                    || TryComp(component.CurrentBodyPart, out BodyPartComponent? bodyPartComponent)
+                    && bodyPartComponent.Body is null))
+            {
+                BeginAnalyzingEntity((uid, component), patient, null);
+                continue;
+            }
+            // Shitmed Change End
 
             component.NextUpdate = _timing.CurTime + component.UpdateInterval;
 
@@ -156,10 +180,12 @@ public sealed partial class HealthAnalyzerSystem : EntitySystem
     /// </summary>
     /// <param name="healthAnalyzer">The health analyzer that should receive the updates</param>
     /// <param name="target">The entity to start analyzing</param>
-    private void BeginAnalyzingEntity(Entity<HealthAnalyzerComponent> healthAnalyzer, EntityUid target)
+    /// <param name="part">Shitmed Change: The body part to analyze, if any</param>
+    public void BeginAnalyzingEntity(Entity<HealthAnalyzerComponent> healthAnalyzer, EntityUid target, EntityUid? part = null)
     {
         //Link the health analyzer to the scanned entity
         healthAnalyzer.Comp.ScannedEntity = target;
+        healthAnalyzer.Comp.CurrentBodyPart = part; // Shitmed Change
 
         _toggle.TryActivate(healthAnalyzer.Owner);
 
@@ -171,15 +197,38 @@ public sealed partial class HealthAnalyzerSystem : EntitySystem
     /// </summary>
     /// <param name="healthAnalyzer">The health analyzer that's receiving the updates</param>
     /// <param name="target">The entity to analyze</param>
-    private void StopAnalyzingEntity(Entity<HealthAnalyzerComponent> healthAnalyzer, EntityUid target)
+    public void StopAnalyzingEntity(Entity<HealthAnalyzerComponent> healthAnalyzer, EntityUid target)
     {
         //Unlink the analyzer
         healthAnalyzer.Comp.ScannedEntity = null;
+        healthAnalyzer.Comp.CurrentBodyPart = null; // Shitmed Change
 
         _toggle.TryDeactivate(healthAnalyzer.Owner);
 
         UpdateScannedUser(healthAnalyzer, target, false);
     }
+
+    // Shitmed Change Start
+    /// <summary>
+    /// Handle the selection of a body part on the health analyzer
+    /// </summary>
+    private void OnHealthAnalyzerPartSelected(Entity<HealthAnalyzerComponent> healthAnalyzer, ref HealthAnalyzerPartMessage args)
+    {
+        if (!TryGetEntity(args.Owner, out var owner) || owner != healthAnalyzer.Comp.ScannedEntity)
+            return;
+
+        EntityUid? selected = null;
+        if (args.BodyPart is { } bodyPart)
+        {
+            var (targetType, targetSymmetry) = _bodySystem.ConvertTargetBodyPart(bodyPart);
+            selected = _bodySystem.GetBodyChildrenOfType(owner.Value, targetType, symmetry: targetSymmetry).FirstOrDefault().Id;
+            if (selected == EntityUid.Invalid)
+                selected = null;
+        }
+
+        BeginAnalyzingEntity(healthAnalyzer, owner.Value, selected);
+    }
+    // Shitmed Change End
 
     /// <summary>
     /// Send an update for the target to the healthAnalyzer
@@ -251,7 +300,19 @@ public sealed partial class HealthAnalyzerSystem : EntitySystem
             unrevivable,
             unclonable, // Frontier
             printable // Frontier
-        );
+        )
+        {
+            // Shitmed Change Start
+            Body = HasComp<TargetingComponent>(entity) ? _bodySystem.GetBodyPartStatus(entity) : null,
+            Part = CompOrNull<HealthAnalyzerComponent>(healthAnalyzer)?.CurrentBodyPart is { } currentPart ? GetNetEntity(currentPart) : null,
+            // Shitmed Change End
+            // WOLFGATE(Wolfmed) START: HOOK 23
+            WoundDiagnostics = BuildWoundDiagnostics(entity),
+            Organs = BuildOrganInfo(entity),
+            Chemicals = BuildChemicalInfo(entity, bloodstream),
+            VitalDamage = BuildVitalDamage(entity),
+            // WOLFGATE END
+        };
 
         _uiSystem.ServerSendUiMessage(healthAnalyzer, HealthAnalyzerUiKey.Key, new HealthAnalyzerScannedUserMessage(state));
 

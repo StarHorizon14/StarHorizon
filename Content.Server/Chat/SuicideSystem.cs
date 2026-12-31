@@ -28,6 +28,7 @@ public sealed partial class SuicideSystem : EntitySystem
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private GhostSystem _ghostSystem = default!;
     [Dependency] private SharedSuicideSystem _suicide = default!;
+    [Dependency] private Content.Server._WG.Wolfmed.Life.WolfmedDyingActionsSystem _wolfmedEndings = default!; // WOLFGATE(Wolfmed)
 
     private static readonly ProtoId<TagPrototype> CannotSuicideTag = "CannotSuicide";
 
@@ -72,6 +73,7 @@ public sealed partial class SuicideSystem : EntitySystem
         // It looks like TriggerOnMobstateChange is supposed to prevent you from suiciding
         var suicideEvent = new SuicideEvent(victim);
         RaiseLocalEvent(victim, suicideEvent);
+        _wolfmedEndings.EndDeliberately(victim); // WOLFGATE(Wolfmed): the damage total does not kill a wound host
 
         // Since the player is already dead the log will not contain their username.
         if (session != null)

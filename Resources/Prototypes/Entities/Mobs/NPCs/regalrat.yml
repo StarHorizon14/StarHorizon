@@ -4,6 +4,11 @@
   parent: [ SimpleMobBase, MobCombat ]
   description: He's da rat. He make da roolz.
   components:
+  - type: UserInterface # Shitmed
+    interfaces:
+      enum.SurgeryUIKey.Key:
+        type: SurgeryBui
+  - type: SurgeryTarget # WOLFGATE(Wolfmed)
   - type: CombatMode
   - type: MovementSpeedModifier
     baseWalkSpeed : 3.00

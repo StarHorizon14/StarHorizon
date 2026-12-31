@@ -2,10 +2,12 @@
 # TODO BODY: Part damage
 - type: entity
   id: PartMoth
-  parent: [BaseItem, BasePart]
+  parent: [BasePart]
   name: "moth body part"
   abstract: true
   components:
+  - type: BodyPart # Shitmed
+    species: Moth
   - type: Extractable
     juiceSolution:
       reagents:

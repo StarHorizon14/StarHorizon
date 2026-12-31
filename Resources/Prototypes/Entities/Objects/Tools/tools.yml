@@ -4,6 +4,10 @@
   id: Wirecutter
   description: This kills the wire.
   components:
+  - type: Hemostat # WOLFGATE(Wolfmed)
+    speed: 0.6
+  - type: Retractor # WOLFGATE(Wolfmed)
+    speed: 0.35
   - type: EmitSoundOnLand
     sound:
       path: /Audio/Items/wirecutter_drop.ogg
@@ -45,7 +49,6 @@
     price: 30
   - type: Scalpel
   - type: SurgeryTool
-    successRate: 0.35
     startSound:
       path: /Audio/_Horizon/Medical/Surgery/scalpel1.ogg
     endSound:
@@ -57,6 +60,15 @@
   id: Screwdriver
   description: Industrial grade torque in a small screwdriving package.
   components:
+  - type: SurgeryTool # WOLFGATE(Wolfmed)
+    startSound:
+      collection: Screwdriver
+    endSound:
+      path: /Audio/_Horizon/Medical/Surgery/retractor2.ogg
+  - type: Tending # WOLFGATE(Wolfmed)
+    speed: 0.65
+  - type: Retractor # WOLFGATE(Wolfmed)
+    speed: 0.45
   - type: EmitSoundOnLand
     sound:
       path: /Audio/Items/screwdriver_drop.ogg
@@ -101,6 +113,26 @@
   id: Wrench
   description: 'A common tool for assembly and disassembly. Remember: lefty latchy, righty removey.'
   components:
+  - type: Execution # WOLFGATE(Wolfmed): bludgeoning lines
+    internalMeleeExecutionMessage: wolfmed-execution-bludgeon-initial-internal
+    externalMeleeExecutionMessage: wolfmed-execution-bludgeon-initial-external
+    completeInternalMeleeExecutionMessage: wolfmed-execution-bludgeon-complete-internal
+    completeExternalMeleeExecutionMessage: wolfmed-execution-bludgeon-complete-external
+    internalSelfExecutionMessage: wolfmed-execution-bludgeon-self-initial-internal
+    externalSelfExecutionMessage: wolfmed-execution-bludgeon-self-initial-external
+    completeInternalSelfExecutionMessage: wolfmed-execution-bludgeon-self-complete-internal
+    completeExternalSelfExecutionMessage: wolfmed-execution-bludgeon-self-complete-external
+  - type: WeldingHealing # WOLFGATE(Wolfmed): panel-beating, takes dents out of a chassis without fuel
+    qualityNeeded: Anchoring
+    fuelCost: 0
+    damageContainers:
+    - WGSiliconWolfmed
+    - WGInorganicWolfmed
+    damage:
+      types:
+        Blunt: -15
+  - type: WolfmedRepairSound # WOLFGATE(Wolfmed)
+  - type: WolfmedHullPlate # WOLFGATE(Wolfmed)
   - type: EmitSoundOnLand
     sound:
       path: /Audio/Items/wrench_drop.ogg
@@ -143,6 +175,7 @@
   id: Multitool
   description: An advanced tool to copy, store, and send electrical pulses and signals through wires and machines.
   components:
+  - type: WolfmedCoreProbe # WOLFGATE(Wolfmed)
   - type: EmitSoundOnLand
     sound:
       path: /Audio/Items/multitool_drop.ogg
@@ -250,6 +283,14 @@
   id: PowerDrill
   description: A simple powered hand drill.
   components:
+  - type: WolfmedHullPlate # WOLFGATE(Wolfmed)
+  - type: SurgeryTool # WOLFGATE(Wolfmed)
+    startSound:
+      path: /Audio/Items/drill_use.ogg
+  - type: Hemostat # WOLFGATE(Wolfmed)
+    speed: 0.6
+  - type: Retractor # WOLFGATE(Wolfmed)
+    speed: 0.35
   - type: Tag
     tags:
     - Powerdrill
@@ -410,6 +451,13 @@
   id: Omnitool
   description: A drone's best friend.
   components:
+  - type: WolfmedCoreProbe # WOLFGATE(Wolfmed)
+  - type: WolfmedHullPlate # WOLFGATE(Wolfmed)
+  - type: SurgeryTool # WOLFGATE(Wolfmed)
+  - type: Hemostat # WOLFGATE(Wolfmed)
+    speed: 0.6
+  - type: Retractor # WOLFGATE(Wolfmed)
+    speed: 0.35
   - type: Sprite
     sprite: Objects/Tools/omnitool.rsi
     state: omnitool-screwing
@@ -476,6 +524,15 @@
   id: Shovel
   description: A large tool for digging and moving dirt.
   components:
+  - type: Execution # WOLFGATE(Wolfmed): bludgeoning lines
+    internalMeleeExecutionMessage: wolfmed-execution-bludgeon-initial-internal
+    externalMeleeExecutionMessage: wolfmed-execution-bludgeon-initial-external
+    completeInternalMeleeExecutionMessage: wolfmed-execution-bludgeon-complete-internal
+    completeExternalMeleeExecutionMessage: wolfmed-execution-bludgeon-complete-external
+    internalSelfExecutionMessage: wolfmed-execution-bludgeon-self-initial-internal
+    externalSelfExecutionMessage: wolfmed-execution-bludgeon-self-initial-external
+    completeInternalSelfExecutionMessage: wolfmed-execution-bludgeon-self-complete-internal
+    completeExternalSelfExecutionMessage: wolfmed-execution-bludgeon-self-complete-external
   - type: Sprite
     sprite: Objects/Tools/shovel.rsi
     state: icon
@@ -515,6 +572,15 @@
   name: rolling pin
   description: A tool used to shape and flatten dough.
   components:
+  - type: Execution # WOLFGATE(Wolfmed): bludgeoning lines
+    internalMeleeExecutionMessage: wolfmed-execution-bludgeon-initial-internal
+    externalMeleeExecutionMessage: wolfmed-execution-bludgeon-initial-external
+    completeInternalMeleeExecutionMessage: wolfmed-execution-bludgeon-complete-internal
+    completeExternalMeleeExecutionMessage: wolfmed-execution-bludgeon-complete-external
+    internalSelfExecutionMessage: wolfmed-execution-bludgeon-self-initial-internal
+    externalSelfExecutionMessage: wolfmed-execution-bludgeon-self-initial-external
+    completeInternalSelfExecutionMessage: wolfmed-execution-bludgeon-self-complete-internal
+    completeExternalSelfExecutionMessage: wolfmed-execution-bludgeon-self-complete-external
   - type: Sprite
     sprite: Objects/Tools/rolling_pin.rsi
     state: icon

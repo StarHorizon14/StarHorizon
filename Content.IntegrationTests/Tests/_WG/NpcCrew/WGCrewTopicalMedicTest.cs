@@ -1,4 +1,5 @@
-#if !WG_PORT_WOLFMED
+// WG-PORT(Wolfmed): the topical-only medic is gone, the crew medic of Wolfgate works again.
+#if WG_PORT_TOPICALS
 #nullable enable
 using System;
 using Content.IntegrationTests.Pair;

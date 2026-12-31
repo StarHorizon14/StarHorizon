@@ -1,3 +1,6 @@
+using System.Text.Json.Serialization;
+using Content.Shared._WG.Wolfmed.Medical;
+using Content.Shared._Onyx.Wounds;
 using Content.Shared.Damage;
 using Content.Shared.Damage.Prototypes;
 using Content.Shared.EntityEffects;
@@ -32,6 +35,11 @@ public sealed partial class EvenHealthChange : EntityEffect
     /// </summary>
     [DataField]
     public bool IgnoreResistances = true;
+
+    /// <summary>WOLFGATE(Wolfmed): what kind of tissue this heals.</summary>
+    [DataField]
+    [JsonIgnore]
+    public HashSet<TreatmentCapability> TreatmentCapabilities = [TreatmentCapability.Biological];
 
     protected override string ReagentEffectGuidebookText(IPrototypeManager prototype, IEntitySystemManager entSys)
     {
@@ -130,10 +138,6 @@ public sealed partial class EvenHealthChange : EntityEffect
             }
         }
 
-        damagableSystem.TryChangeDamage(
-            args.TargetEntity,
-            dspec * scale,
-            IgnoreResistances,
-            interruptsDoAfters: false);
+        WolfmedReagentHealing.Apply(args, dspec * scale, IgnoreResistances, TreatmentCapabilities); // WOLFGATE(Wolfmed): HOOK 9
     }
 }

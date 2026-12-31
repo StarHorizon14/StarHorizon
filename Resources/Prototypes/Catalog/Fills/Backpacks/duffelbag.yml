@@ -14,6 +14,9 @@
       - id: Scalpel
       - id: BoneGel
       - id: BoneSetter
+      - id: ClothingHandsGlovesNitrile # WOLFGATE(Wolfmed)
+      - id: ClothingMaskBreath # WOLFGATE(Wolfmed)
+      - id: WGWolfmedSkinGraft # WOLFGATE(Wolfmed)
       
 - type: entity
   parent: ClothingBackpackDuffelSyndicateMedicalBundle
@@ -33,6 +36,8 @@
       - id: EmergencyRollerBedSpawnFolded
       - id: BoneGel
       - id: BoneSetterAdvanced
+      - id: ClothingMaskBreath # WOLFGATE(Wolfmed)
+      - id: WGWolfmedSkinGraft # WOLFGATE(Wolfmed)
 
 - type: entity
   parent: ClothingBackpackDuffelSyndicateBundle

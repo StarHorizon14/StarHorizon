@@ -4,6 +4,13 @@
   id: ArmBlade
   description: A grotesque blade made out of bone and flesh that can pry open doors and cleaves through people as a hot knife through butter.
   components:
+  - type: SurgeryTool # WOLFGATE(Wolfmed)
+    startSound:
+      path: /Audio/_Horizon/Medical/Surgery/saw.ogg
+  - type: BoneSaw # WOLFGATE(Wolfmed)
+    speed: 0.75
+  - type: Scalpel # WOLFGATE(Wolfmed)
+    speed: 0.3
   - type: Sharp
   - type: Execution
     doAfterDuration: 4.0

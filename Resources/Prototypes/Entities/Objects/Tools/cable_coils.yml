@@ -9,6 +9,9 @@
   name: cable stack
   suffix: Full
   components:
+  - type: WolfmedKitItem # WOLFGATE(Wolfmed)
+  - type: SurgeryTool # WOLFGATE(Wolfmed)# a tool without it has no Surgery verb, so nobody could start the servo step with a coil
+  - type: WolfmedServoKit # WOLFGATE(Wolfmed)
   - type: Tag
     tags:
     - CableCoil
@@ -37,10 +40,13 @@
     delay: 0.6
     damageContainers:
     - Silicon
+    - WGSiliconWolfmed # WOLFGATE(Wolfmed): the IPC
+    - WGInorganicWolfmed # WOLFGATE(Wolfmed): IPC parts and cybernetic limbs
+    treatmentCapabilities: [Electrical] # WOLFGATE(Wolfmed): mends wiring, not flesh
     damage:
       types: # these are all split across multiple types
-        Heat: -1.66
-        Shock: -1.66
+        Heat: -3
+        Shock: -3
 
 - type: entity
   id: CableHVStack

@@ -14,6 +14,7 @@
   - type: Item
     size: Normal
   - type: Armor
+    coverage: [Torso, Arm, Leg] # WOLFGATE(Wolfmed): locational armour coverage
     modifiers:
       coefficients:
         Slash: 0.95
@@ -234,6 +235,7 @@
       outerClothing:
       - state: CHEM-equipped-OUTERCLOTHING
   - type: Armor
+    coverage: [Torso, Arm, Leg] # WOLFGATE(Wolfmed): locational armour coverage
     modifiers:
       coefficients:
         Slash: 0.95
@@ -264,6 +266,7 @@
       outerClothing:
       - state: CMO-equipped-OUTERCLOTHING
   - type: Armor
+    coverage: [Torso, Arm, Leg] # WOLFGATE(Wolfmed): locational armour coverage
     modifiers:
       coefficients:
         Slash: 0.95
@@ -327,6 +330,7 @@
       outerClothing:
       - state: GENE-equipped-OUTERCLOTHING
   - type: Armor
+    coverage: [Torso, Arm, Leg] # WOLFGATE(Wolfmed): locational armour coverage
     modifiers:
       coefficients:
         Slash: 0.95
@@ -443,6 +447,7 @@
       outerClothing:
       - state: JANI-equipped-OUTERCLOTHING
   - type: Armor
+    coverage: [Torso, Arm, Leg] # WOLFGATE(Wolfmed): locational armour coverage
     modifiers:
       coefficients:
         Slash: 0.95
@@ -473,6 +478,7 @@
       outerClothing:
       - state: MED-equipped-OUTERCLOTHING
   - type: Armor
+    coverage: [Torso, Arm, Leg] # WOLFGATE(Wolfmed): locational armour coverage
     modifiers:
       coefficients:
         Slash: 0.95
@@ -549,6 +555,7 @@
       outerClothing:
       - state: PARA-equipped-OUTERCLOTHING
   - type: Armor
+    coverage: [Torso, Arm, Leg] # WOLFGATE(Wolfmed): locational armour coverage
     modifiers:
       coefficients:
         Slash: 0.95
@@ -603,6 +610,7 @@
       outerClothing:
       - state: RD-equipped-OUTERCLOTHING
   - type: Armor
+    coverage: [Torso, Arm, Leg] # WOLFGATE(Wolfmed): locational armour coverage
     modifiers:
       coefficients:
         Slash: 0.95
@@ -657,6 +665,7 @@
       outerClothing:
       - state: SCI-equipped-OUTERCLOTHING
   - type: Armor
+    coverage: [Torso, Arm, Leg] # WOLFGATE(Wolfmed): locational armour coverage
     modifiers:
       coefficients:
         Slash: 0.95
@@ -710,6 +719,7 @@
       outerClothing:
       - state: VIRO-equipped-OUTERCLOTHING
   - type: Armor
+    coverage: [Torso, Arm, Leg] # WOLFGATE(Wolfmed): locational armour coverage
     modifiers:
       coefficients:
         Slash: 0.95

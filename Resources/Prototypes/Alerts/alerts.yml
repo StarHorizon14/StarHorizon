@@ -5,6 +5,7 @@
   id: BaseAlertOrder
   order:
     - category: Health
+    - category: WGWolfmedPain # WOLFGATE(Wolfmed): the pain HUD sits under the health doll
     - category: Stamina
     - alertType: SuitPower
     - category: Internals

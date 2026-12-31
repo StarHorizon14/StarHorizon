@@ -18,6 +18,7 @@
       heatingCoefficient: 1.1
       coolingCoefficient: 0.1
     - type: Armor
+      coverage: [Torso, Arm, Leg] # WOLFGATE(Wolfmed): locational armour coverage
       modifiers:
         coefficients:
           Slash: 0.95

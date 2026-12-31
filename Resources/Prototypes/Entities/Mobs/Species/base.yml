@@ -9,6 +9,8 @@
   id: BaseMobSpecies
   abstract: true
   components:
+  - type: Targeting # Shitmed
+  - type: CPRTraining # WOLFGATE(Wolfmed): every species gives CPR; one with no lungs gives chest compressions alone.
   - type: SurgeryTarget
   - type: Sprite
     layers:
@@ -71,10 +73,10 @@
     - "enum.HumanoidVisualLayers.RLeg"
     damageOverlayGroups:
       Brute:
-        sprite: Mobs/Effects/brute_damage.rsi
+        sprite: _Onyx/Wounds/brute_damage.rsi # WOLFGATE(Wolfmed)
         color: "#FF0000"
       Burn:
-        sprite: Mobs/Effects/burn_damage.rsi
+        sprite: _Onyx/Wounds/burn_damage.rsi # WOLFGATE(Wolfmed)
   - type: GenericVisualizer
     visuals:
       enum.CreamPiedVisuals.Creamed:
@@ -125,6 +127,12 @@
       methods: [Touch]
       effects:
       - !type:WashCreamPieReaction
+      - !type:WashChemicalBurns # WOLFGATE(Wolfmed)
+      - !type:WolfmedCoolOverheating # WOLFGATE(Wolfmed)
+    - reagents: [Ethanol, Bleach, Spaceacillin] # WOLFGATE(Wolfmed): antiseptics clean open wounds
+      methods: [Touch]
+      effects:
+      - !type:WolfmedCleanWounds
   - type: StatusEffects
     allowed:
     - Electrocution
@@ -233,6 +241,26 @@
   id: BaseMobSpeciesOrganic
   abstract: true
   components:
+  # WOLFGATE(Wolfmed) START: wounds, pain and a higher gib threshold: the damage of all parts adds up on the body.
+  - type: WoundHost
+  - type: PainShockTarget
+  - type: EmoteOnDamage
+    emotesThreshold:
+      50: [ Scream ]
+      80: [ Scream, Crying ]
+    emoteChance: 0.6
+    withChat: true
+    hiddenFromChatWindow: true
+    emoteCooldown: 8
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTypeTrigger
+        damageType: Blunt
+        damage: 1500
+      behaviors:
+      - !type:GibBehavior { }
+  # WOLFGATE END
   - type: Barotrauma
     damage:
       types:
@@ -242,13 +270,7 @@
     allowedStates:
     - Alive
     damageCap: 20
-    damage:
-      types:
-        Heat: -0.07
-        Shock: -0.07 # Frontier
-        Cold: -0.07 # Frontier
-      groups:
-        Brute: -0.07
+    damage: {} # WOLFGATE(Wolfmed): wound hosts recover per part, see _Onyx/Wounds
   - type: Fingerprint
   - type: Blindable
   # Other

@@ -51,6 +51,7 @@
     shape:
     - 0,0,0,1 # Fits into same profile as departmental EVA when stored with suit
   - type: Armor
+    coverage: [Head] # WOLFGATE(Wolfmed): locational armour coverage
     modifiers:
       coefficients:
         Blunt: 0.95
@@ -120,6 +121,7 @@
     heatingCoefficient: 0.1
     coolingCoefficient: 0.1
   - type: Armor
+    coverage: [Head] # WOLFGATE(Wolfmed): locational armour coverage
     modifiers:
       coefficients:
         Heat: 0.90

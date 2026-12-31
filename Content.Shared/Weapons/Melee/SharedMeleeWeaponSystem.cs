@@ -1,3 +1,4 @@
+using Content.Shared._WG.Wolfmed.Sounds;
 using Content.Shared._Horizon.Parry; // _Horizon
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
@@ -69,6 +70,7 @@ public abstract partial class SharedMeleeWeaponSystem : EntitySystem
     [Dependency] protected readonly SharedPopupSystem PopupSystem = default!;
     [Dependency] protected readonly SharedTransformSystem TransformSystem = default!;
     [Dependency] private   readonly SharedStaminaSystem _stamina = default!;
+    [Dependency] private   WolfmedOrganicSoundSystem _wolfmedSounds = default!; // WOLFGATE(Wolfmed): stab and melee hit sounds on flesh
     [Dependency] private   readonly TagSystem _tagSystem = default!; // cats-shield
     [Dependency] private   readonly BarricadeMeleeBlockSystem _barricadeMelee = default!; // WOLFGATE(Barricades): melee hits on barricades in the way
 
@@ -603,7 +605,7 @@ public abstract partial class SharedMeleeWeaponSystem : EntitySystem
         RaiseLocalEvent(target.Value, attackedEvent);
 
         var modifiedDamage = DamageSpecifier.ApplyModifierSets(damage + hitEvent.BonusDamage + attackedEvent.BonusDamage, hitEvent.ModifiersList);
-        var damageResult = Damageable.TryChangeDamage(target, modifiedDamage, origin:user, ignoreResistances:resistanceBypass, armorPenetration: component.ArmorPenetration); // Goobstation added ArmorPenetration
+        var damageResult = Damageable.TryChangeDamage(target, modifiedDamage, origin:user, ignoreResistances:resistanceBypass, armorPenetration: component.ArmorPenetration, tool: meleeUid, partMultiplier: component.ClickPartDamageMultiplier); // Shitmed Change, WOLFGATE(Wolfmed): W1: tool = the weapon. // Goobstation added ArmorPenetration
 
         if (damageResult is {Empty: false})
         {
@@ -628,7 +630,8 @@ public abstract partial class SharedMeleeWeaponSystem : EntitySystem
 
         }
 
-        _meleeSound.PlayHitSound(target.Value, user, GetHighestDamageSound(modifiedDamage, _protoManager), hitEvent.HitSoundOverride, component);
+        _meleeSound.PlayHitSound(target.Value, user, GetHighestDamageSound(modifiedDamage, _protoManager), hitEvent.HitSoundOverride ?? _wolfmedSounds.GetHitSound(target.Value, modifiedDamage, meleeUid, user, component), component); // WOLFGATE(Wolfmed): flesh takes a stab or melee sound
+        _wolfmedSounds.PlayHitOverlays(target.Value, user, meleeUid, modifiedDamage); // WOLFGATE(Wolfmed)
 
         if (damageResult?.GetTotal() > FixedPoint2.Zero)
         {
@@ -758,7 +761,7 @@ public abstract partial class SharedMeleeWeaponSystem : EntitySystem
             RaiseLocalEvent(entity, attackedEvent);
             var modifiedDamage = DamageSpecifier.ApplyModifierSets(damage + hitEvent.BonusDamage + attackedEvent.BonusDamage, hitEvent.ModifiersList);
 
-            var damageResult = Damageable.TryChangeDamage(entity, modifiedDamage, origin: user, ignoreResistances: resistanceBypass, armorPenetration: component.ArmorPenetration); // Goobstation added ArmorPenetration
+            var damageResult = Damageable.TryChangeDamage(entity, modifiedDamage, origin: user, ignoreResistances: resistanceBypass, armorPenetration: component.ArmorPenetration, tool: meleeUid, partMultiplier: component.HeavyPartDamageMultiplier); // Shitmed Change, WOLFGATE(Wolfmed): W1: tool = the weapon. // Goobstation added ArmorPenetration
 
             if (damageResult != null && damageResult.GetTotal() > FixedPoint2.Zero)
             {
@@ -798,7 +801,8 @@ public abstract partial class SharedMeleeWeaponSystem : EntitySystem
         if (entities.Count != 0)
         {
             var target = entities.First();
-            _meleeSound.PlayHitSound(target, user, GetHighestDamageSound(appliedDamage, _protoManager), hitEvent.HitSoundOverride, component);
+            _meleeSound.PlayHitSound(target, user, GetHighestDamageSound(appliedDamage, _protoManager), hitEvent.HitSoundOverride ?? _wolfmedSounds.GetHitSound(target, appliedDamage, meleeUid, user, component), component); // WOLFGATE(Wolfmed)
+            _wolfmedSounds.PlayHitOverlays(target, user, meleeUid, appliedDamage); // WOLFGATE(Wolfmed)
         }
 
         if (appliedDamage.GetTotal() > FixedPoint2.Zero)

@@ -12,6 +12,15 @@ public sealed partial class BloodstreamSystem : SharedBloodstreamSystem
 
     protected override bool WgSleeps(EntityUid uid) => _wgDormancy.BodySleeps(uid); // WOLFGATE(Dormancy)
 
+    // WOLFGATE(Wolfmed) START
+    [Dependency] private Content.Server._WG.Wolfmed.Consciousness.WolfmedConsciousnessSystem _wolfmedConsciousness = default!; // CONSC
+    [Dependency] private Content.Server._WG.Wolfmed.Life.WolfmedLifeSystem _wolfmedLife = default!; // M3
+
+    protected override float WgBloodRegenFactor(EntityUid uid) => _wolfmedLife.BloodRegenFactor(uid);
+
+    protected override void WgBloodLevelChanged(EntityUid uid, float percentage) => _wolfmedConsciousness.OnBloodLevelChanged(uid, percentage);
+    // WOLFGATE END
+
     public override void Initialize()
     {
         base.Initialize();

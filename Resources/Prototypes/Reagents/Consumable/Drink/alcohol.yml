@@ -120,6 +120,8 @@
   metabolisms:
     Drink:
       effects:
+      - !type:SuppressPain # WOLFGATE(Wolfmed)
+        amount: 0.25
       - !type:SatiateThirst
         factor: 2
       - !type:AdjustReagent

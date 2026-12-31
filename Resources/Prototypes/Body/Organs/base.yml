@@ -1,15 +1,21 @@
 - type: entity
   id: BaseOrganBrain
+  parent: WGWolfmedOrganBrain # WOLFGATE(Wolfmed)
   abstract: true
   components:
+  - type: Organ # Shitmed
+    slotId: brain
   - type: OrganBrain
 
 - type: entity
   id: BaseOrganEyes
+  parent: WGWolfmedOrganEyes # WOLFGATE(Wolfmed)
   abstract: true
   components:
-  - type: OrganEyes
-  - type: OrganDamage
+  - type: Organ # Shitmed
+    slotId: eyes
+  - type: Eyes # Shitmed
+  - type: OrganTransplantDamage
   - type: Damageable
     damageContainer: Biological
 
@@ -17,8 +23,10 @@
   id: BaseOrganTongue
   abstract: true
   components:
+  - type: Organ # Shitmed
+    slotId: tongue
   - type: OrganTongue
-  - type: OrganDamage
+  - type: OrganTransplantDamage
   - type: Damageable
     damageContainer: Biological
 
@@ -26,8 +34,10 @@
   id: BaseOrganAppendix
   abstract: true
   components:
+  - type: Organ # Shitmed
+    slotId: appendix
   - type: OrganAppendix
-  - type: OrganDamage
+  - type: OrganTransplantDamage
   - type: Damageable
     damageContainer: Biological
 
@@ -35,17 +45,23 @@
   id: BaseOrganEars
   abstract: true
   components:
+  - type: Organ # Shitmed
+    slotId: ears
+  - type: Ears # Shitmed
   - type: OrganEars
-  - type: OrganDamage
+  - type: OrganTransplantDamage
   - type: Damageable
     damageContainer: Biological
 
 - type: entity
   id: BaseOrganLungs
+  parent: WGWolfmedOrganLungs # WOLFGATE(Wolfmed)
   abstract: true
   components:
+  - type: Organ # Shitmed
+    slotId: lungs
   - type: OrganLungs
-  - type: OrganDamage
+  - type: OrganTransplantDamage
     insertDamage:
       types:
         Asphyxiation: -65
@@ -57,10 +73,14 @@
 
 - type: entity
   id: BaseOrganHeart
+  parent: WGWolfmedOrganHeart # WOLFGATE(Wolfmed)
   abstract: true
   components:
+  - type: Organ # Shitmed
+    slotId: heart
+  - type: Heart # Shitmed
   - type: OrganHeart
-  - type: OrganDamage
+  - type: OrganTransplantDamage
     insertDamage:
       types:
         Shock: -65
@@ -73,10 +93,13 @@
 
 - type: entity
   id: BaseOrganStomach
+  parent: WGWolfmedOrganStomach # WOLFGATE(Wolfmed)
   abstract: true
   components:
+  - type: Organ # Shitmed
+    slotId: stomach
   - type: OrganStomach
-  - type: OrganDamage
+  - type: OrganTransplantDamage
     insertDamage:
       types:
         Poison: -65
@@ -89,10 +112,14 @@
 
 - type: entity
   id: BaseOrganLiver
+  parent: WGWolfmedOrganLiver # WOLFGATE(Wolfmed)
   abstract: true
   components:
+  - type: Organ # Shitmed
+    slotId: liver
+  - type: Liver # Shitmed
   - type: OrganLiver
-  - type: OrganDamage
+  - type: OrganTransplantDamage
     insertDamage:
       types:
         Poison: -55
@@ -105,10 +132,13 @@
 
 - type: entity
   id: BaseOrganKidneys
+  parent: WGWolfmedOrganKidneys # WOLFGATE(Wolfmed)
   abstract: true
   components:
+  - type: Organ # Shitmed
+    slotId: kidneys
   - type: OrganKidneys
-  - type: OrganDamage
+  - type: OrganTransplantDamage
     insertDamage:
       types:
         Poison: -5

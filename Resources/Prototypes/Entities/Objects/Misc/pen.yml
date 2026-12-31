@@ -43,6 +43,13 @@
   id: PenEmbeddable
   abstract: true
   components:
+  - type: SurgeryTool # WOLFGATE(Wolfmed)
+    startSound:
+      path: /Audio/_Horizon/Medical/Surgery/retractor1.ogg
+    endSound:
+      path: /Audio/_Horizon/Medical/Surgery/hemostat1.ogg
+  - type: Tending # WOLFGATE(Wolfmed)
+    speed: 0.55
   - type: EmbeddableProjectile
     offset: 0.3,0.0
     removalTime: 0.0

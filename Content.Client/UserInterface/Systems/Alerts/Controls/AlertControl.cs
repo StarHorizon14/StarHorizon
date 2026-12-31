@@ -80,8 +80,9 @@ namespace Content.Client.UserInterface.Systems.Alerts.Controls
 
         private Control SupplyTooltip(Control? sender)
         {
-            var msg = FormattedMessage.FromMarkupOrThrow(Loc.GetString(Alert.Name));
-            var desc = FormattedMessage.FromMarkupOrThrow(Loc.GetString(Alert.Description));
+            // WOLFGATE(Wolfmed): the severity reaches the text, so the sepsis and pain alerts name their band
+            var msg = FormattedMessage.FromMarkupOrThrow(Loc.GetString(Alert.Name, ("severity", (int) (_severity ?? 0))));
+            var desc = FormattedMessage.FromMarkupOrThrow(Loc.GetString(Alert.Description, ("severity", (int) (_severity ?? 0))));
             return new ActionAlertTooltip(msg, desc) { Cooldown = Cooldown };
         }
 

@@ -31,6 +31,7 @@
     tags:
     - WhitelistChameleon
   - type: Armor
+    coverage: [Head] # WOLFGATE(Wolfmed): locational armour coverage
     # coverage:
     # - Head
   - type: HideLayerClothing
@@ -97,6 +98,7 @@
       head-hydrakin:
       - state: equipped-HEAD-sealed-hydrakin
   - type: Armor
+    coverage: [Head] # WOLFGATE(Wolfmed): locational armour coverage
     modifiers:
       coefficients:
         Blunt: 0.85
@@ -180,6 +182,7 @@
       head-hydrakin:
       - state: equipped-HEAD-sealed-hydrakin
   - type: Armor
+    coverage: [Head] # WOLFGATE(Wolfmed): locational armour coverage
     modifiers:
       coefficients:
         Blunt: 0.65
@@ -263,6 +266,7 @@
       head-hydrakin:
       - state: equipped-HEAD-sealed-hydrakin
   - type: Armor
+    coverage: [Head] # WOLFGATE(Wolfmed): locational armour coverage
     modifiers:
       coefficients:
         Blunt: 0.55
@@ -327,6 +331,7 @@
       head-hydrakin:
       - state: equipped-HEAD-sealed-hydrakin
   - type: Armor
+    coverage: [Head] # WOLFGATE(Wolfmed): locational armour coverage
     modifiers:
       coefficients:
         Blunt: 0.9
@@ -393,6 +398,7 @@
       head-hydrakin:
       - state: equipped-HEAD-sealed-hydrakin
   - type: Armor
+    coverage: [Head] # WOLFGATE(Wolfmed): locational armour coverage
     modifiers:
       coefficients:
         Blunt: 0.8
@@ -468,6 +474,7 @@
       head-hydrakin:
       - state: equipped-HEAD-sealed-hydrakin
   - type: Armor
+    coverage: [Head] # WOLFGATE(Wolfmed): locational armour coverage
     modifiers:
       coefficients:
         Blunt: 0.8
@@ -547,6 +554,7 @@
       head-hydrakin:
       - state: equipped-HEAD-sealed-hydrakin
   - type: Armor
+    coverage: [Head] # WOLFGATE(Wolfmed): locational armour coverage
     modifiers:
       coefficients:
         Blunt: 0.6
@@ -625,6 +633,7 @@
       head-hydrakin:
       - state: equipped-HEAD-sealed-hydrakin
   - type: Armor
+    coverage: [Head] # WOLFGATE(Wolfmed): locational armour coverage
     modifiers:
       coefficients:
         Blunt: 0.75
@@ -710,6 +719,7 @@
       head-hydrakin:
       - state: equipped-HEAD-sealed-hydrakin
   - type: Armor
+    coverage: [Head] # WOLFGATE(Wolfmed): locational armour coverage
     modifiers:
       coefficients:
         Blunt: 0.75

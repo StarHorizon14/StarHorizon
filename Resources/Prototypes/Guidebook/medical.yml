@@ -5,6 +5,9 @@
   children:
   - DirectorOfCare # Frontier
   - MedicalDoctor
+  - WGWounds # WOLFGATE(Wolfmed)
+  - WGWoundTreatment
+  - WGWolfmedAutodoc
   - Chemist
   - Cloning
   - Cryogenics # Note: Frontier changes inside

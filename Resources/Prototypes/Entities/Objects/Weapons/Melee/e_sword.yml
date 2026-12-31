@@ -3,6 +3,17 @@
   parent: BaseItem
   abstract: true
   components:
+  - type: SurgeryTool # WOLFGATE(Wolfmed)
+    startSound:
+      path: /Audio/Weapons/ebladehum.ogg
+    endSound:
+      path: /Audio/Weapons/eblade1.ogg
+      params:
+        variation: 0.250
+  - type: Cautery # WOLFGATE(Wolfmed)
+    speed: 0.2
+  - type: Scalpel # WOLFGATE(Wolfmed)
+    speed: 0.75
   # Horizon Durability start
   - type: WeaponWear
     maxDurability: 600
@@ -98,7 +109,6 @@
     sprite: Objects/Weapons/Melee/e_sword-inhands.rsi
   - type: Scalpel
   - type: SurgeryTool
-    successRate: 0.6
     startSound:
       path: /Audio/_Horizon/Medical/Surgery/scalpel1.ogg
     endSound:
@@ -171,7 +181,6 @@
     netsync: false
   - type: Scalpel
   - type: SurgeryTool
-    successRate: 0.6
     startSound:
       path: /Audio/_Horizon/Medical/Surgery/scalpel1.ogg
     endSound:
@@ -259,7 +268,6 @@
     hideValues: true # Frontier
   - type: Scalpel
   - type: SurgeryTool
-    successRate: 0.6
     startSound:
       path: /Audio/_Horizon/Medical/Surgery/scalpel1.ogg
     endSound:
@@ -373,7 +381,6 @@
     spread: 75
   - type: Scalpel
   - type: SurgeryTool
-    successRate: 0.6
     startSound:
       path: /Audio/_Horizon/Medical/Surgery/scalpel1.ogg
     endSound:
@@ -450,7 +457,6 @@
     freeHandsRequired: 0 # because borg has no off-hand to wield with.  Without this, it will be unable to activate the esword
   - type: Scalpel
   - type: SurgeryTool
-    successRate: 0.6
     startSound:
       path: /Audio/_Horizon/Medical/Surgery/scalpel1.ogg
     endSound:

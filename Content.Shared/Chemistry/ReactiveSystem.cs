@@ -16,6 +16,7 @@ public sealed partial class ReactiveSystem : EntitySystem
     [Dependency] private IPrototypeManager _prototypeManager = default!;
     [Dependency] private IRobustRandom _robustRandom = default!;
     [Dependency] private ISharedAdminLogManager _adminLogger = default!;
+    [Dependency] private Content.Shared._WG.ArmorSpecialization.WGCivilianSpecializationSystem _wgSpecs = default!; // WOLFGATE(ArmorSpecialization)
 
     public void DoEntityReaction(EntityUid uid, Solution solution, ReactionMethod method)
     {
@@ -37,6 +38,11 @@ public sealed partial class ReactiveSystem : EntitySystem
     {
         if (!TryComp(uid, out ReactiveComponent? reactive))
             return;
+
+        // WOLFGATE(ArmorSpecialization) START: a decon coating keeps splashed, sprayed and spilled chemicals off the wearer.
+        if (method == ReactionMethod.Touch && _wgSpecs.BlocksTouch(uid, proto))
+            return;
+        // WOLFGATE END
 
         // custom event for bypassing reactivecomponent stuff
         var ev = new ReactionEntityEvent(method, proto, reagentQuantity, source);

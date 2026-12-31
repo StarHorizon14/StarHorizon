@@ -17,6 +17,7 @@
           methods: [Touch]
           effects:
             - !type:WashCreamPieReaction
+            - !type:WolfmedCoolOverheating # WOLFGATE(Wolfmed)
     - type: DamageOnHighSpeedImpact
       damage:
         types:
@@ -216,12 +217,15 @@
     - type: Strippable
     - type: ComplexInteraction
     - type: SurgeryTarget
+    - type: Targeting # Shitmed
     - type: UserInterface
       interfaces:
         enum.HumanoidMarkingModifierKey.Key:
           type: HumanoidMarkingModifierBoundUserInterface
         enum.StrippingUiKey.Key:
           type: StrippableBoundUserInterface
+        enum.SurgeryUIKey.Key: # Shitmed
+          type: SurgeryBui
         enum.InstrumentUiKey.Key:
           type: InstrumentBoundUserInterface
           requireInputValidation: false

@@ -585,6 +585,7 @@
     - StarlightSurgeryOrgans # Starlight
     - StarlightSurgeryLimbs # Starlight
     - StarlightSurgeryImplants # Starlight
+    - WGWolfmedAutodocPrograms # WOLFGATE(Wolfmed): program disks and modules of the autodoc
     - CytologyEquipment
     - CytologyBoards
     - SyringeGuns # DeltaV

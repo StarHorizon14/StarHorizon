@@ -523,6 +523,8 @@
   name: shrapnel bolt
   description: A bolt with a buckshot shotgun shell attached to it.
   components:
+  - type: WolfmedDamageCause # WOLFGATE(Wolfmed): leaves fragments behind
+    cause: Fragment
   - type: Tag
     tags:
     - CrossbowBoltShrapnel

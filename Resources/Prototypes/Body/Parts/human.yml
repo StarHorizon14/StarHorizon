@@ -2,10 +2,12 @@
 # TODO BODY: Part damage
 - type: entity
   id: PartHuman
-  parent: [BaseItem, BasePart]
+  parent: [BasePart]
   name: "human body part"
   abstract: true
   components:
+  - type: BodyPart # Shitmed
+    species: Human
   - type: Extractable
     juiceSolution:
       reagents:

@@ -23,6 +23,8 @@
   categories: [ HideSpawnMenu ]
   parent: BaseBullet
   components:
+  - type: WolfmedDamageCause # WOLFGATE(Wolfmed)
+    cause: Fragment
   - type: Sprite
     sprite: Objects/Weapons/Guns/Projectiles/projectiles2.rsi
     state: buckshot

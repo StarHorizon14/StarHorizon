@@ -5,6 +5,13 @@
   description: It's a space carp.
   abstract: true
   components:
+    - type: UserInterface # Shitmed
+      interfaces:
+        enum.SurgeryUIKey.Key:
+          type: SurgeryBui
+    - type: Body # Shitmed
+      prototype: Carp
+    - type: SurgeryTarget # WOLFGATE(Wolfmed)
     - type: InputMover
     - type: MobMover
     - type: HTN
@@ -234,6 +241,11 @@
   description: A dangerous shark from the blackness of endless space, who loves to drink blood.
   categories: [ HideSpawnMenu ] # Frontier
   components:
+    - type: UserInterface # Shitmed
+      interfaces:
+        enum.SurgeryUIKey.Key:
+          type: SurgeryBui
+    - type: SurgeryTarget # WOLFGATE(Wolfmed)
     - type: Sprite
       sprite: Mobs/Aliens/Carps/sharkminnow.rsi
       layers:

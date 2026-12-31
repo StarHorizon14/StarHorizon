@@ -17,6 +17,13 @@
   id: Matchstick
   description: A simple match stick, used for lighting fine smokables.
   components:
+  - type: SurgeryTool # WOLFGATE(Wolfmed)
+    startSound:
+      path: /Audio/Weapons/Guns/Hits/energy_meat1.ogg
+    endSound:
+      path: /Audio/Weapons/Guns/Hits/energy_meat1.ogg
+  - type: Cautery # WOLFGATE(Wolfmed)
+    speed: 0.2
   - type: Tag
     tags:
     - Matchstick

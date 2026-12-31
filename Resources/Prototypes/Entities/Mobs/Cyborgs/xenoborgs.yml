@@ -49,6 +49,7 @@
     damageContainers:
     - Inorganic
     - Silicon
+    - WGSiliconWolfmed # WOLFGATE(Wolfmed): the IPC
   - type: ItemSlots
     slots:
       cell_slot:

@@ -171,6 +171,18 @@ public sealed partial class MeleeWeaponComponent : Component
     // Goobstation
     [DataField, AutoNetworkedField]
     public float ArmorPenetration;
+
+    /// <summary>
+    ///     Shitmed Change: Part damage is multiplied by this amount for single-target attacks
+    /// </summary>
+    [DataField, AutoNetworkedField]
+    public float ClickPartDamageMultiplier = 1.00f;
+
+    /// <summary>
+    ///     Shitmed Change: Part damage is multiplied by this amount for heavy swings
+    /// </summary>
+    [DataField, AutoNetworkedField]
+    public float HeavyPartDamageMultiplier = 1f; // WOLFGATE(MeleeCombat): a heavy lands whole on a wound host
 }
 
 /// <summary>

@@ -17,6 +17,7 @@
     - HeadSide
     hideOnToggle: true
   - type: Armor
+    coverage: [Head] # WOLFGATE(Wolfmed): locational armour coverage
     modifiers:
       coefficients:
         Blunt: 0.95
@@ -40,6 +41,7 @@
     - Snout
     hideOnToggle: true
   - type: Armor
+    coverage: [Head] # WOLFGATE(Wolfmed): locational armour coverage
     modifiers:
       coefficients:
         Blunt: 0.90

@@ -1,6 +1,22 @@
 - type: vendingMachineInventory
   id: NanoMedInventory
   startingInventory:
+    # WOLFGATE(Wolfmed) START: field medicine
+    WGWolfmedHydraulicFluidPack: 2
+    WGWolfmedSplint: 2
+    WGWolfmedAntisepticSpray: 2
+    WGWolfmedAnalgesicPill: 4
+    WGWolfmedAnalgesicPen: 4
+    WGWolfmedOpiatePen: 2
+    WGWolfmedNaloxonePen: 1
+    Tourniquet: 2
+    WGWolfmedSuture: 2
+    WGWolfmedAnalgesicPillCanister: 2
+    WGWolfmedIbuprofenPillCanister: 1
+    WGWolfmedKetorolacPillCanister: 1
+    WGWolfmedOsteogenPillCanister: 2
+    WGWolfmedOsteogenChemistryBottle: 1
+    # WOLFGATE END
     Brutepack: 6 # Frontier: 3<6
     Ointment: 6 # Frontier: 3<6
     Bloodpack: 6 # Frontier: 3<6

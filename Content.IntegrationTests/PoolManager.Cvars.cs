@@ -49,6 +49,7 @@ public static partial class PoolManager
     // WOLFGATE START: server-only cvars; the client doesn't register them and would warn about an unknown cvar
     public static readonly (string cvar, string value)[] ServerTestCvars =
     {
+        ("wg.planet_site_stash", "false"), // WOLFGATE(Dormancy): tests look at NPCs on a planet with nobody near
         ("wg.shipyard.async_purchase", "false"), // WOLFGATE(Performance): purchase tests check the ship the moment they buy it
     };
     // WOLFGATE END

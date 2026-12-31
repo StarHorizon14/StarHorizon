@@ -1,6 +1,29 @@
 - type: vendingMachineInventory
   id: CiviMedVendInventory
   startingInventory:
+    # WOLFGATE(Wolfmed) START: field medicine
+    WGWolfmedHydraulicFluidPack: 4294967295
+    WGWolfmedSplint: 4294967295
+    WGWolfmedAntisepticSpray: 4294967295
+    WGWolfmedAnalgesicPill: 4294967295
+    WGWolfmedStimPen: 20
+    WGWolfmedAnalgesicPen: 4294967295
+    WGWolfmedOpiatePen: 40
+    WGWolfmedNaloxonePen: 40
+    Tourniquet: 4294967295
+    WGWolfmedSuture: 4294967295
+    WGWolfmedAnalgesicPillCanister: 4294967295
+    WGWolfmedIbuprofenPillCanister: 4294967295
+    WGWolfmedKetorolacPillCanister: 4294967295
+    WGWolfmedOsteogenPillCanister: 4294967295
+    Cautery: 4294967295
+    Hemostat: 4294967295
+    BoneSetter: 4294967295
+    BoneGel: 4294967295
+    WGWolfmedIvDripFlatpack: 4294967295
+    WGWolfmedVentilatorFlatpack: 4294967295
+    WGMedkitSyntheticFilled: 4294967295
+    # WOLFGATE END
     HandheldHealthAnalyzer: 4294967295 # Infinite
     Brutepack: 4294967295 # Infinite
     Ointment: 4294967295 # Infinite

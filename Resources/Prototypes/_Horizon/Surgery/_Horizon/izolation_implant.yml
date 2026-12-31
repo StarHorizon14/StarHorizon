@@ -9,7 +9,7 @@
     sprite: _Horizon/Objects/Specific/Medical/implants.rsi
     state: implant
   - type: Organ
-  - type: OrganLiver
+    slotId: hands_implant # Shitmed
   - type: HandImplant
   - type: Gibbable
   - type: FunctionalOrgan

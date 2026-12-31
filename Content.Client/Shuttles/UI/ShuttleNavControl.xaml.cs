@@ -540,8 +540,10 @@ public partial class ShuttleNavControl : BaseShuttleControl // Mono
 
         // Draw shields
         DrawShields(handle, xform, worldToShuttle);
+        DrawSectorBorders(handle, worldToShuttle * shuttleToView, xform.MapID); // WOLFGATE(SectorControl): faction territory borders beneath radar contacts.
         DrawCrewGroups(handle, xform, worldToShuttle * shuttleToView); // WOLFGATE(NpcCrew): Admin tags and battlegroup lines for NPC-crewed ships.
         DrawEncounterMarkers(handle, xform, worldToShuttle * shuttleToView); // WOLFGATE(Encounters): Sector markers for visible encounters.
+        DrawWgWaypoints(handle, worldToShuttle * shuttleToView, xform.MapUid); // WOLFGATE(Waypoints): marks contracts put on the ship.
 
         // Horizon: the radius that must be clear around the shuttle while FTL concentration shrinks it
         DrawFtlConcentration(handle, xform, worldToShuttle, shuttleToView);

@@ -73,6 +73,7 @@ public sealed partial class EntityEffectSystem : EntitySystem
     [Dependency] private SharedTransformSystem _xform = default!;
     [Dependency] private VomitSystem _vomit = default!;
     [Dependency] private TurfSystem _turf = default!;
+    [Dependency] private Content.Shared._Onyx.Wounds.WoundBleedingSystem _woundBleeding = default!; // WOLFGATE(Wolfmed)
 
     // Frontier-Horizon: List of gasses
     private Gas[] _plantGasList =
@@ -813,6 +814,14 @@ public sealed partial class EntityEffectSystem : EntitySystem
                     amt *= reagentArgs.Quantity.Float();
                 amt *= reagentArgs.Scale.Float();
             }
+
+            // WOLFGATE(Wolfmed) START: a wound host bleeds from its wounds
+            if (HasComp<Content.Shared._Onyx.Wounds.WoundHostComponent>(args.Args.TargetEntity))
+            {
+                _woundBleeding.ApplyReagentBleeding(args.Args.TargetEntity, amt);
+                return;
+            }
+            // WOLFGATE END
 
             _bloodstream.TryModifyBleedAmount((args.Args.TargetEntity, blood), amt);
         }

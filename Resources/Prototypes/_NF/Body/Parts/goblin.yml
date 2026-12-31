@@ -1,9 +1,11 @@
 - type: entity
   id: PartGoblin
-  parent: [BaseItem, BasePart]
+  parent: [BasePart]
   name: "goblin body part"
   abstract: true
   components:
+  - type: BodyPart # Shitmed
+    species: Goblin
   - type: Extractable
     juiceSolution:
       reagents:

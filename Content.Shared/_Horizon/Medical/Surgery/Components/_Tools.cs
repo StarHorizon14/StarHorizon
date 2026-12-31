@@ -1,4 +1,5 @@
-﻿using Robust.Shared.Audio;
+#if HORIZON_SURGERY // StarHorizon: replaced by Shitmed + Wolfmed (_Shitmed/Surgery, _WG/Wolfmed)
+using Robust.Shared.Audio;
 using Robust.Shared.GameStates;
 // Based on the RMC14.
 // https://github.com/RMC-14/RMC-14
@@ -71,3 +72,4 @@ public sealed partial class SurgicalDrillComponent : Component, ISurgeryToolComp
 {
     public string ToolName => "a surgical drill";
 }
+#endif

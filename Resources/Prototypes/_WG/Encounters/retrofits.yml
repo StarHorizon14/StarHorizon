@@ -115,3 +115,42 @@
     WeaponTurretCyrexa, WeaponTurretBofors ]
   minGuns: 6
   maxGuns: 6
+
+# WG-PORT(ShipMaps): StarHorizon hulls come without guns a gunnery console can fire, so ships that keep their own guns
+# in Wolfgate are armed from these pools instead. Guns only, no grime.
+- type: wgPirateRetrofit
+  id: WGArmsLight
+  guns: [ WeaponTurretL85Autocannon, WeaponTurretM25, WeaponTurretAK570 ]
+  minGuns: 2
+  maxGuns: 3
+
+- type: wgPirateRetrofit
+  id: WGArmsMedium
+  guns: [ WeaponTurretL85Autocannon, WeaponTurretM25, WeaponTurretAK570, WeaponTurretDravon, WeaponTurretType54, WeaponTurretVespera ]
+  minGuns: 3
+  maxGuns: 5
+
+- type: wgPirateRetrofit
+  id: WGArmsHeavy
+  guns: [ WeaponTurretAK570, WeaponTurretDravon, WeaponTurretType54, WeaponTurretType35, WeaponTurretVespera, WeaponTurretCyrexa ]
+  minGuns: 6
+  maxGuns: 8
+
+# The Automated Defense System fires plasma.
+- type: wgPirateRetrofit
+  id: WGAdsArmsLight
+  guns: [ WeaponTurretType54, WeaponTurretType35 ]
+  minGuns: 3
+  maxGuns: 3
+
+- type: wgPirateRetrofit
+  id: WGAdsArmsMedium
+  guns: [ WeaponTurretType54, WeaponTurretType35 ]
+  minGuns: 5
+  maxGuns: 5
+
+- type: wgPirateRetrofit
+  id: WGAdsArmsHeavy
+  guns: [ WeaponTurretType54, WeaponTurretType35, WeaponTurretType241 ]
+  minGuns: 8
+  maxGuns: 10

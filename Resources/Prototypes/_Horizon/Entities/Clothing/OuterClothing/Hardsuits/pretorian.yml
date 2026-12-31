@@ -81,6 +81,7 @@
   - type: FireProtection
     reduction: 0.2
   - type: Armor
+    coverage: [Head] # WOLFGATE(Wolfmed): locational armour coverage
     modifiers:
       coefficients:
         Blunt: 0.85

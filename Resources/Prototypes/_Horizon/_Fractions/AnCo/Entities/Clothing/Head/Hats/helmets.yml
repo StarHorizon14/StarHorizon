@@ -10,6 +10,7 @@
   - type: Clothing
     sprite: _Horizon/_Fractions/AnCo/Clothing/Head/Helmets/helmet.rsi
   - type: Armor
+    coverage: [Head] # WOLFGATE(Wolfmed): locational armour coverage
     modifiers:
       coefficients:
         Blunt: 0.9
@@ -29,6 +30,7 @@
   - type: Clothing
     sprite: _Horizon/_Fractions/AnCo/Clothing/Head/Helmets/helmet_armor.rsi
   - type: Armor
+    coverage: [Head] # WOLFGATE(Wolfmed): locational armour coverage
     modifiers:
       coefficients:
         Blunt: 0.8

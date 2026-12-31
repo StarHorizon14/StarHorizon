@@ -502,6 +502,7 @@
   id: MobMothroach
   description: This is the adorable by-product of multiple attempts at genetically mixing mothpeople with cockroaches.
   components:
+  - type: SurgeryTarget # WOLFGATE(Wolfmed)
   - type: GhostRole
     makeSentient: true
     allowSpeech: true
@@ -632,6 +633,8 @@
   - type: Strippable
   - type: UserInterface
     interfaces:
+      enum.SurgeryUIKey.Key: # Shitmed
+        type: SurgeryBui
       enum.StrippingUiKey.Key:
         type: StrippableBoundUserInterface
   - type: InventorySlots
@@ -881,6 +884,11 @@
   id: MobCow
   description: Moo.
   components:
+  - type: UserInterface # Shitmed
+    interfaces:
+      enum.SurgeryUIKey.Key:
+        type: SurgeryBui
+  - type: SurgeryTarget # WOLFGATE(Wolfmed)
   - type: Sprite
     drawdepth: Mobs
     layers:
@@ -969,6 +977,11 @@
   id: MobCrab
   description: A folk legend goes around that his claw snaps spacemen out of existence over distasteful remarks. Be polite and tolerant for your own safety.
   components:
+  - type: UserInterface # Shitmed
+    interfaces:
+      enum.SurgeryUIKey.Key:
+        type: SurgeryBui
+  - type: SurgeryTarget # WOLFGATE(Wolfmed)
   - type: Sprite
     drawdepth: Mobs
     layers:
@@ -1039,6 +1052,11 @@
   id: MobGoat
   description: Her spine consists of long sharp segments, no wonder she is so grumpy.
   components:
+  - type: UserInterface # Shitmed
+    interfaces:
+      enum.SurgeryUIKey.Key:
+        type: SurgeryBui
+  - type: SurgeryTarget # WOLFGATE(Wolfmed)
   - type: Sprite
     drawdepth: Mobs
     layers:
@@ -1364,6 +1382,15 @@
   description: The genetic bipedal ancestor of... Uh... Something. Yeah, there's definitely something on the station that descended from whatever this is.
   abstract: true
   components:
+  - type: UserInterface # Shitmed
+    interfaces:
+      enum.SurgeryUIKey.Key:
+        type: SurgeryBui
+  - type: Body # Shitmed
+    prototype: Monkey
+    requiredLegs: 2
+  - type: Targeting # WOLFGATE(Wolfmed)
+  - type: SurgeryTarget # WOLFGATE(Wolfmed)
   - type: CombatMode
   - type: Inventory
     templateId: monkey
@@ -1416,9 +1443,6 @@
         clownedon:
           True: {visible: true}
           False: {visible: false}
-  - type: Body
-    prototype: Primate
-    requiredLegs: 1 # TODO: More than 1 leg
   - type: CreamPied
   - type: FireVisuals
     sprite: Mobs/Effects/onfire.rsi
@@ -1570,6 +1594,9 @@
   description: Cousins to the sentient race of lizard people, kobolds blend in with their natural habitat and are as nasty as monkeys; ready to pull out your hair and stab you to death.
   abstract: true
   components:
+  - type: Body # Shitmed
+    prototype: Kobold
+    requiredLegs: 2
   - type: NameIdentifier
     group: Kobold
   - type: LizardAccent
@@ -1742,6 +1769,11 @@
   id: MobMouse
   description: Squeak!
   components:
+  - type: UserInterface # Shitmed
+    interfaces:
+      enum.SurgeryUIKey.Key:
+        type: SurgeryBui
+  - type: SurgeryTarget # WOLFGATE(Wolfmed)
   - type: Body
     prototype: Mouse
   - type: GhostRole
@@ -2533,6 +2565,11 @@
   id: MobSpiderBase
   abstract: true
   components:
+  - type: UserInterface # Shitmed
+    interfaces:
+      enum.SurgeryUIKey.Key:
+        type: SurgeryBui
+  - type: SurgeryTarget # WOLFGATE(Wolfmed)
   - type: Carriable #DeltaV ##shiva deserves to be held
   - type: Physics
   - type: Fixtures

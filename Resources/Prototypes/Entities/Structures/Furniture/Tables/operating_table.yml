@@ -1,8 +1,8 @@
 - type: entity
   id: OperatingTable
-  parent: Bed
+  parent: [Bed, ConstructibleMachine] # Shitmed
   name: operating table
-  description: Special medical table for surgery. This one just seems to be a useless prop, though.
+  description: Used for advanced medical procedures.
   components:
   - type: Sprite
     sprite: Structures/Furniture/Tables/optable.rsi
@@ -12,3 +12,5 @@
     sprite: Structures/Furniture/Tables/optable.rsi
     state: operating_table
   - type: OperatingTable
+  - type: Machine # Shitmed
+    board: OperatingTableCircuitboard

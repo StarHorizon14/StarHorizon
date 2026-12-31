@@ -54,6 +54,7 @@ public sealed partial class ExplosionSystem : SharedExplosionSystem
     [Dependency] private SharedMapSystem _map = default!;
     [Dependency] private FlammableSystem _flammableSystem = default!;
     [Dependency] private DestructibleSystem _destructibleSystem = default!;
+    [Dependency] private Content.Server._WG.Wolfmed.Explosion.WolfmedExplosionSystem _wolfmedExplosion = default!; // WOLFGATE(Wolfmed)
 
     private EntityQuery<FlammableComponent> _flammableQuery;
     private EntityQuery<PhysicsComponent> _physicsQuery;

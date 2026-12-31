@@ -47,6 +47,7 @@ public sealed partial class MedicalBountySystem : EntitySystem
     [Dependency] StackSystem _stack = default!;
     [Dependency] TransformSystem _transform = default!;
     [Dependency] UserInterfaceSystem _ui = default!;
+    [Dependency] Content.Server._WG.Wolfmed.Life.WolfmedSpawnInjurySystem _wolfmedSpawnInjury = default!; // WOLFGATE(Wolfmed)
 
     private List<MedicalBountyPrototype> _cachedPrototypes = new();
 
@@ -90,7 +91,7 @@ public sealed partial class MedicalBountySystem : EntitySystem
         if (component.Bounty == null)
         {
             if (_cachedPrototypes.Count > 0)
-                component.Bounty = _random.Pick(_cachedPrototypes);
+                component.Bounty = PickBountyFor(entity); // WOLFGATE(Wolfmed): one this body can carry
             else
                 return; // Nothing to do, keep bounty at null.
         }
@@ -112,7 +113,8 @@ public sealed partial class MedicalBountySystem : EntitySystem
             bountyValueAccum += randomDamage * damageValue.ValuePerPoint;
             damageToApply += new DamageSpecifier(damageProto, randomDamage);
         }
-        _damageable.TryChangeDamage(entity, damageToApply, true, damageable: damageable);
+        if (!_wolfmedSpawnInjury.Defer(entity, damageToApply)) // WOLFGATE(Wolfmed): the body has no parts yet at startup
+            _damageable.TryChangeDamage(entity, damageToApply, true, damageable: damageable);
 
         // Inject reagents into chemical solution, if any
         foreach (var (reagentType, reagentValue) in component.Bounty.Reagents)

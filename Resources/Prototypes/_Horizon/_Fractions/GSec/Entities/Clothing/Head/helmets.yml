@@ -10,6 +10,7 @@
   - type: Clothing
     sprite: _Horizon/_Fractions/GSec/Clothing/Head/Helmets/helmetold.rsi
   - type: Armor
+    coverage: [Head] # WOLFGATE(Wolfmed): locational armour coverage
     modifiers:
       coefficients:
         Blunt: 0.80

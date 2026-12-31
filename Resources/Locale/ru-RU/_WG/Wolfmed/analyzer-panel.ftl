@@ -1,0 +1,32 @@
+# WOLFGATE(Wolfmed)
+health-analyzer-window-entity-vital-damage-text = Урон жизненным функциям:
+health-analyzer-window-damage-tab = Урон
+health-analyzer-window-wounds-tab = Раны
+health-analyzer-window-organs-tab = Органы
+health-analyzer-window-chemicals-tab = Вещества
+health-analyzer-window-organs-unavailable = Нет данных об органах.
+health-analyzer-window-organ-health = { $percent } %
+health-analyzer-window-chemicals-unavailable = Нет данных о веществах.
+health-analyzer-window-chemicals-no-vessels = Органы метаболизма не обнаружены.
+health-analyzer-window-solution-bloodstream = Кровоток
+health-analyzer-window-solution-metabolites = Вещества
+health-analyzer-window-solution-stomach = Желудок
+health-analyzer-window-solution-lung = Лёгкие
+health-analyzer-window-solution-empty = Реагенты не обнаружены
+health-analyzer-window-solution-reagent = { $reagent }: { $quantity } ед.
+health-analyzer-wound-diagnostics-title = Состояние
+health-analyzer-wound-diagnostics-inactive = Нет контакта с пациентом.
+health-analyzer-wound-diagnostics-unavailable = Диагностика для этого пациента недоступна.
+health-analyzer-wound-blood-level-dangerous = У пациента [color=red]опасно низкий[/color] уровень крови.
+health-analyzer-wound-count = x{ $count }
+health-analyzer-wound-fracture-short = перелом: { $grade }
+health-analyzer-wound-fracture-treated-short = перелом: { $grade } ({ $treatment })
+health-analyzer-wound-fracture-treatment-reduced = вправлен
+health-analyzer-wound-fracture-treatment-mended = сращён
+health-analyzer-wound-bleeding-short-mechanical = утечка жидкости
+health-analyzer-wound-fracture-short-frame = повреждение каркаса: { $grade }
+health-analyzer-wound-fracture-treated-short-frame = повреждение каркаса: { $grade } ({ $treatment })
+health-analyzer-wound-pain-short-mechanical = сигнал неисправности: { $pain }
+health-analyzer-wound-clotting-inprogress-mechanical = герметик застывает
+health-analyzer-wound-clotting-complete-mechanical = утечка устранена
+health-analyzer-wound-clotting-mixed-mechanical = утечка устранена частично

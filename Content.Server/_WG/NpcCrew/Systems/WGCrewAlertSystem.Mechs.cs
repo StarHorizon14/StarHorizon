@@ -9,7 +9,7 @@ public sealed partial class WGCrewAlertSystem
     private const int MechDepth = 4;
 
     /// <summary>A grid, a piloted, working mech flying free of any grid, or the Pyramid: what ship crews take for a vessel.</summary>
-    public bool IsVessel(EntityUid uid) => HasComp<MapGridComponent>(uid) || IsFreeMech(uid) /* WG-PORT(Pyramid): || IsLivePyramid(uid) */;
+    public bool IsVessel(EntityUid uid) => HasComp<MapGridComponent>(uid) || IsFreeMech(uid) || IsLivePyramid(uid);
 
     /// <summary>Whether a mech is piloted, working and off any grid.</summary>
     public bool IsFreeMech(EntityUid uid)

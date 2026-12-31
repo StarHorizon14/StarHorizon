@@ -1,5 +1,10 @@
 using System.Linq;
 using Content.Shared._Horizon.Medical.Damage;
+using Content.Shared._Shitmed.Targeting; // Shitmed Change
+using Content.Shared._WG.Wolfmed.Compat; // WOLFGATE(Wolfmed): Wolfmed routing seam event (DamageDealtEvent).
+using Content.Shared._Onyx.Wounds; // WOLFGATE(Wolfmed): Wolfmed routing seam gate (WoundHostComponent).
+using Content.Shared.Body.Systems; // Shitmed Change
+using static Content.Shared.Damage.DamageableSystem;
 using Content.Shared.CCVar;
 using Content.Shared.Chemistry;
 using Content.Shared.Damage.Prototypes;
@@ -28,6 +33,9 @@ namespace Content.Shared.Damage
         [Dependency] private SharedChemistryGuideDataSystem _chemistryGuideData = default!;
         [Dependency] private SharedExplosionSystem _explosion = default!;
 
+        [Dependency] private SharedBodySystem _body = default!; // Shitmed Change
+
+        private EntityQuery<WoundHostComponent> _woundHostQuery; // WOLFGATE(Wolfmed)
         private EntityQuery<AppearanceComponent> _appearanceQuery;
         private EntityQuery<DamageableComponent> _damageableQuery;
 
@@ -53,6 +61,7 @@ namespace Content.Shared.Damage
 
             _appearanceQuery = GetEntityQuery<AppearanceComponent>();
             _damageableQuery = GetEntityQuery<DamageableComponent>();
+            _woundHostQuery = GetEntityQuery<WoundHostComponent>(); // WOLFGATE(Wolfmed)
 
             // Damage modifier CVars are updated and stored here to be queried in other systems.
             // Note that certain modifiers requires reloading the guidebook.
@@ -150,7 +159,7 @@ namespace Content.Shared.Damage
         ///     The damage changed event is used by other systems, such as damage thresholds.
         /// </remarks>
         public void DamageChanged(EntityUid uid, DamageableComponent component, DamageSpecifier? damageDelta = null,
-            bool interruptsDoAfters = true, EntityUid? origin = null)
+            bool interruptsDoAfters = true, EntityUid? origin = null, bool? canSever = null) // Shitmed Change
         {
             component.Damage.GetDamagePerGroup(_prototypeManager, component.DamagePerGroup);
             component.TotalDamage = component.Damage.GetTotal();
@@ -164,7 +173,17 @@ namespace Content.Shared.Damage
 
             // TODO DAMAGE
             // byref struct event.
-            RaiseLocalEvent(uid, new DamageChangedEvent(component, damageDelta, interruptsDoAfters, origin));
+            RaiseLocalEvent(uid, new DamageChangedEvent(component, damageDelta, interruptsDoAfters, origin, canSever ?? true)); // Shitmed Change
+        }
+
+        // Mono: damage origin flags for if we can't or don't want to discern by UID
+        public enum DamageOriginFlag
+        {
+            Explosion, // flag set by ExplosionSystem.Processing
+            // WOLFGATE(Wolfmed) START: passive recovery origin flag for the wound rules.
+            Barotrauma, // flag set by BarotraumaSystem
+            PassiveRecovery // Explicitly distinguishes regeneration from treatment by a living healer.
+            // WOLFGATE END
         }
 
         /// <summary>
@@ -181,7 +200,10 @@ namespace Content.Shared.Damage
         /// </returns>
         public DamageSpecifier? TryChangeDamage(EntityUid? uid, DamageSpecifier damage, bool ignoreResistances = false,
             // Horizon: tool добавлен после armorPenetration (Frontier/Goobstation)
-            bool interruptsDoAfters = true, DamageableComponent? damageable = null, EntityUid? origin = null, float armorPenetration = 0f, EntityUid? tool = null) // Goobstation added ArmorPenetration, Horizon Attachments
+            bool interruptsDoAfters = true, DamageableComponent? damageable = null, EntityUid? origin = null, float armorPenetration = 0f, EntityUid? tool = null, // Goobstation added ArmorPenetration, Horizon Attachments
+            // Shitmed Change: appended after SH's own arguments, so positional callers keep working
+            bool? canSever = true, bool? canEvade = false, float? partMultiplier = 1.00f, TargetBodyPart? targetPart = null,
+            bool ignoreGlobalModifiers = false, DamageOriginFlag? originFlag = null)
         {
             if (!uid.HasValue || !_damageableQuery.Resolve(uid.Value, ref damageable, false))
             {
@@ -195,11 +217,23 @@ namespace Content.Shared.Damage
                 return damage;
             }
 
-            var before = new BeforeDamageChangedEvent(damage, origin, Tool: tool); // WOLFGATE(NpcCrew): the tool
+            var before = new BeforeDamageChangedEvent(damage, origin, TargetPart: targetPart, OriginFlag: originFlag,
+                ArmorPenetration: armorPenetration, Tool: tool, // WOLFGATE(Wolfmed): D23; WOLFGATE(NpcCrew): the tool
+                IgnoreResistances: ignoreResistances, InterruptsDoAfters: interruptsDoAfters, PartMultiplier: partMultiplier ?? 1f); // WOLFGATE(Wolfmed): M6: P25
             RaiseLocalEvent(uid.Value, ref before);
 
+            // WOLFGATE(Wolfmed): D27, Wolfmed routing applies the damage itself and reports it here.
+            // Every other cancelling handler leaves Applied null, so it still returns null.
             if (before.Cancelled)
+                return before.Applied;
+
+            // Shitmed Change Start
+            var partDamage = new TryChangePartDamageEvent(damage, origin, targetPart, ignoreResistances, canSever ?? true, canEvade ?? false, partMultiplier ?? 1.00f);
+            RaiseLocalEvent(uid.Value, ref partDamage);
+
+            if (partDamage.Evaded || partDamage.Cancelled)
                 return null;
+            // Shitmed Change End
 
             // Apply resistances
             if (!ignoreResistances)
@@ -214,7 +248,7 @@ namespace Content.Shared.Damage
                 }
 
                 // Horizon
-                var ev = new DamageModifyEvent(damage, origin, armorPenetration, tool); // Goobstation ArmorPenetration + Horizon Attachments
+                var ev = new DamageModifyEvent(damage, origin, armorPenetration, tool, targetPart); // Goobstation ArmorPenetration + Horizon Attachments
                 RaiseLocalEvent(uid.Value, ev);
                 damage = ev.Damage;
 
@@ -225,7 +259,8 @@ namespace Content.Shared.Damage
             }
 
             // Horizon
-            damage = ApplyUniversalAllModifiers(damage);
+            if (!ignoreGlobalModifiers) // WOLFGATE(Wolfmed)
+                damage = ApplyUniversalAllModifiers(damage);
             // Horizon start
             var finalEv = new DamageBeforeApplyEvent
             {
@@ -236,6 +271,20 @@ namespace Content.Shared.Damage
             if (finalEv.Cancelled)
                 return damage;
             // Horizon end
+
+            // WOLFGATE(Wolfmed) START: Wolfmed routing seam.
+            // A handler that clears the dict keeps the damage off this entity's own DamageableComponent and applies it
+            // to body parts instead. The copy matters: with ignoreResistances the local is still the caller's object,
+            // and many call sites pass a component datafield straight in.
+            if (_woundHostQuery.HasComp(uid.Value))
+            {
+                damage = new DamageSpecifier(damage);
+                var dealt = new DamageDealtEvent(damage, origin, interruptsDoAfters);
+                RaiseLocalEvent(uid.Value, ref dealt);
+                if (damage.Empty || dealt.Suppressed) // WOLFGATE(Wolfmed): P6, Suppressed skips the write but still reports the damage.
+                    return damage;
+            }
+            // WOLFGATE END
 
             // TODO DAMAGE PERFORMANCE
             // Consider using a local private field instead of creating a new dictionary here.
@@ -259,7 +308,7 @@ namespace Content.Shared.Damage
             }
 
             if (delta.DamageDict.Count > 0)
-                DamageChanged(uid.Value, damageable, delta, interruptsDoAfters, origin);
+                DamageChanged(uid.Value, damageable, delta, interruptsDoAfters, origin, canSever); // Shitmed Change
 
             return delta;
         }
@@ -317,6 +366,19 @@ namespace Content.Shared.Damage
             // Setting damage does not count as 'dealing' damage, even if it is set to a larger value, so we pass an
             // empty damage delta.
             DamageChanged(uid, component, new DamageSpecifier());
+
+            // Shitmed Change Start
+            if (HasComp<TargetingComponent>(uid))
+            {
+                foreach (var (part, _) in _body.GetBodyChildren(uid))
+                {
+                    if (!TryComp(part, out DamageableComponent? damageComp))
+                        continue;
+
+                    SetAllDamage(part, damageComp, newValue);
+                }
+            }
+            // Shitmed Change End
         }
 
         public void SetDamageModifierSetId(EntityUid uid, string? damageModifierSetId, DamageableComponent? comp = null)
@@ -391,7 +453,33 @@ namespace Content.Shared.Damage
     ///     Raised before damage is done, so stuff can cancel it if necessary.
     /// </summary>
     [ByRefEvent]
-    public record struct BeforeDamageChangedEvent(DamageSpecifier Damage, EntityUid? Origin = null, bool Cancelled = false, EntityUid? Tool = null); // WOLFGATE(NpcCrew): Tool
+    public record struct BeforeDamageChangedEvent(
+        DamageSpecifier Damage,
+        EntityUid? Origin = null,
+        bool Cancelled = false,
+        EntityUid? Tool = null, // WOLFGATE(NpcCrew): Tool
+        // WOLFGATE(Wolfmed) START: D23, D27 and M6 arguments for a handler that re-applies the damage itself.
+        TargetBodyPart? TargetPart = null, // Shitmed Change
+        DamageOriginFlag? OriginFlag = null, // Mono: OriginFlag
+        float ArmorPenetration = 0f, // D23
+        DamageSpecifier? Applied = null, // D27, what a cancelling handler actually applied; TryChangeDamage returns it.
+        bool IgnoreResistances = false, bool InterruptsDoAfters = true, float PartMultiplier = 1.00f); // M6: P25
+        // WOLFGATE END
+
+    /// <summary>
+    ///     Shitmed Change: Raised on parts before damage is done so we can cancel the damage if they evade.
+    /// </summary>
+    [ByRefEvent]
+    public record struct TryChangePartDamageEvent(
+        DamageSpecifier Damage,
+        EntityUid? Origin = null,
+        TargetBodyPart? TargetPart = null,
+        bool IgnoreResistances = false,
+        bool CanSever = true,
+        bool CanEvade = false,
+        float PartMultiplier = 1.00f,
+        bool Evaded = false,
+        bool Cancelled = false);
 
     /// <summary>
     ///     Raised on an entity when damage is about to be dealt,
@@ -411,6 +499,7 @@ namespace Content.Shared.Damage
         public float ArmorPenetration; // Goobstation
         // Horizon
         public EntityUid? Tool; // Horizon Attachments
+        public readonly TargetBodyPart? TargetPart; // Shitmed Change
 
         // Horizon
         public DamageModifyEvent(DamageSpecifier damage, EntityUid? origin, EntityUid? tool) // Horizon Attachments
@@ -418,7 +507,7 @@ namespace Content.Shared.Damage
         {
         }
 
-        public DamageModifyEvent(DamageSpecifier damage, EntityUid? origin = null, float armorPenetration = 0, EntityUid? tool = null) // Goobstation add armorPenetration
+        public DamageModifyEvent(DamageSpecifier damage, EntityUid? origin = null, float armorPenetration = 0, EntityUid? tool = null, TargetBodyPart? targetPart = null) // Goobstation add armorPenetration, Shitmed Change
         {
             ArmorPenetration = armorPenetration; // Goobstation
             OriginalDamage = damage;
@@ -426,6 +515,7 @@ namespace Content.Shared.Damage
             Origin = origin;
             // Horizon
             Tool = tool; // Horizon Attachments
+            TargetPart = targetPart; // Shitmed Change
         }
     }
 
@@ -464,8 +554,14 @@ namespace Content.Shared.Damage
         /// </summary>
         public readonly EntityUid? Origin;
 
-        public DamageChangedEvent(DamageableComponent damageable, DamageSpecifier? damageDelta, bool interruptsDoAfters, EntityUid? origin)
+        /// <summary>
+        ///     Shitmed Change: Can this damage event sever parts?
+        /// </summary>
+        public readonly bool CanSever;
+
+        public DamageChangedEvent(DamageableComponent damageable, DamageSpecifier? damageDelta, bool interruptsDoAfters, EntityUid? origin, bool canSever = true) // Shitmed Change
         {
+            CanSever = canSever; // Shitmed Change
             Damageable = damageable;
             DamageDelta = damageDelta;
             Origin = origin;

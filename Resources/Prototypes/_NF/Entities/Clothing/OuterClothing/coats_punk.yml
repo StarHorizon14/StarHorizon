@@ -11,6 +11,7 @@
   - type: Clothing
     sprite: _NF/Clothing/OuterClothing/Coats/acid_raincoat.rsi
   - type: Armor
+    coverage: [Torso, Arm, Leg] # WOLFGATE(Wolfmed): locational armour coverage
     modifiers:
       coefficients:
         Caustic: 0.4

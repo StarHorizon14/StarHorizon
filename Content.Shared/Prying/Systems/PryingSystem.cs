@@ -135,6 +135,16 @@ public sealed partial class PryingSystem : EntitySystem
         var modEv = new GetPryTimeModifierEvent(user);
 
         RaiseLocalEvent(target, ref modEv);
+
+        // WOLFGATE(ArmorSpecialization) START: worn gear (servo assist) speeds prying with a tool, like other tool work.
+        if (tool != null && tool != user)
+        {
+            var wgSpeed = new Content.Shared._WG.ArmorSpecialization.WGToolSpeedEvent();
+            RaiseLocalEvent(user, ref wgSpeed);
+            toolModifier *= MathF.Max(wgSpeed.Multiplier, 0.1f);
+        }
+        // WOLFGATE END
+
         var doAfterArgs = new DoAfterArgs(EntityManager, user, modEv.BaseTime * modEv.PryTimeModifier / toolModifier, new DoorPryDoAfterEvent(), target, target, tool)
         {
             BreakOnDamage = true,

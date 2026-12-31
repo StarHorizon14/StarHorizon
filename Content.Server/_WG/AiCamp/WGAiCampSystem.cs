@@ -1,5 +1,6 @@
 using System.Linq;
 using System.Numerics;
+using Content.Server._WG.Dormancy;
 using Content.Server._WG.NpcCrew.Components;
 using Content.Server._WG.NpcCrew.Systems;
 using Content.Shared._WG.AiCamp;
@@ -38,6 +39,7 @@ public sealed partial class WGAiCampSystem : EntitySystem
     [Dependency] private ShuttleSystem _shuttle = default!;
     [Dependency] private TurfSystem _turf = default!;
     [Dependency] private WGCrewSystem _crew = default!;
+    [Dependency] private WGSiteStashSystem _stash = default!;
 
     /// <summary>Tiles of ground laid round a camp's centre on a planet.</summary>
     private const float CampRadius = 9f;
@@ -83,7 +85,10 @@ public sealed partial class WGAiCampSystem : EntitySystem
         {
             ClearNature((gridUid, grid), biome!, new Box2(centre - new Vector2(CampRadius), centre + new Vector2(CampRadius)));
             if (options.Ship && TryLandShip(camp, (gridUid, grid), biome!, here.MapId, centre) is { } ship) // StarHorizon: options.Ship
+            {
                 guards += ManShip(camp, ship, group);
+                _stash.RegisterHull(ship); // WOLFGATE(Dormancy): the ship sleeps while nobody is near
+            }
         }
 
         var taken = new HashSet<Vector2i>();

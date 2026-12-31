@@ -1,0 +1,15 @@
+# WG-PORT(Company): Mono companies are Horizon character factions here. Nobody can pick these at character setup.
+- type: characterFaction
+  id: WGAshfallReavers
+  name: wg-company-reavers-name
+  desc: wg-company-reavers-description
+  color: "#D84A3A"
+  roundstart: false
+
+# The flag of the black market's people. The Reavers leave its ships and crews alone.
+- type: characterFaction
+  id: WGUnderground
+  name: wg-company-underground-name
+  desc: wg-company-underground-description
+  color: "#991111"
+  roundstart: false

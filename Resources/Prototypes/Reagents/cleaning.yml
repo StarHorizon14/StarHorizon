@@ -37,6 +37,7 @@
   tileReactions:
     - !type:CleanTileReaction {}
     - !type:CleanDecalsReaction {}
+    - !type:WolfmedCleanSplats {} # WOLFGATE(Wolfmed): blood splats on walls are entities, not decals
 
 - type: reagent
   id: SoapReagent

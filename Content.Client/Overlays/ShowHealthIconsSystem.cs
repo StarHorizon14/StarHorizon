@@ -80,6 +80,8 @@ public sealed partial class ShowHealthIconsSystem : EquipmentHudSystem<ShowHealt
                 // Since there is no MobState for a rotting mob, we have to deal with this case first.
                 if (HasComp<RottingComponent>(entity) && _prototypeMan.TryIndex(damageableComponent.RottingIcon, out var rottingIcon))
                     result.Add(rottingIcon);
+                else if (WolfmedArrestIcon(entity.Owner) is { } arrestIcon) // WOLFGATE(Wolfmed): a stopped heart reads as a flatline
+                    result.Add(arrestIcon);
                 else if (damageableComponent.HealthIcons.TryGetValue(state.CurrentState, out var value) && _prototypeMan.TryIndex(value, out var icon))
                     result.Add(icon);
             }

@@ -1,3 +1,4 @@
+using Content.Shared._Onyx.Wounds;
 using System.Numerics;
 using Content.Server._WG.CavernEncounters;
 using Content.Server._WG.NpcCrew.Components;
@@ -6,9 +7,8 @@ using Content.Server.Chat.Systems;
 using Content.Server.NPC.Components;
 using Content.Server.NPC.HTN;
 using Content.Server.NPC.Systems;
-// using Content.Shared._Onyx.Wounds; // WG-PORT(OnyxWounds)
 using Content.Shared._WG.NpcIntents;
-// using Content.Shared._WG.Wolfmed.Consciousness; // WG-PORT(Wolfmed)
+using Content.Shared._WG.Wolfmed.Consciousness;
 using Content.Shared.Chat;
 using Content.Shared.CombatMode;
 using Content.Shared.Damage;
@@ -52,7 +52,7 @@ public sealed partial class WGNpcIntentSystem : EntitySystem
     [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private WGCavernWalkerSystem _walker = default!;
     [Dependency] private WGCrewSystem _crew = default!;
-    // [Dependency] private WoundDamageRoutingSystem _wounds = default!; // WG-PORT(OnyxWounds)
+    [Dependency] private WoundDamageRoutingSystem _wounds = default!;
 
     /// <summary>The blackboard key that makes a brain with the hold branch stand and aim.</summary>
     public const string HoldKey = "WGIntentHold";
@@ -86,8 +86,8 @@ public sealed partial class WGNpcIntentSystem : EntitySystem
         base.Initialize();
 
         // Before the wound system cancels the hit and loses who threw it.
-        SubscribeLocalEvent<WGNpcIntentComponent, BeforeDamageChangedEvent>(OnBeforeDamage);
-            // WG-PORT(OnyxWounds): before: new[] { typeof(WoundDamageRoutingSystem) });
+        SubscribeLocalEvent<WGNpcIntentComponent, BeforeDamageChangedEvent>(OnBeforeDamage,
+            before: new[] { typeof(WoundDamageRoutingSystem) });
         SubscribeLocalEvent<WGNpcIntentComponent, AttackAttemptEvent>(OnAttackAttempt);
         SubscribeLocalEvent<WGNpcIntentComponent, ShotAttemptedEvent>(OnShotAttempted);
         SubscribeLocalEvent<WGNpcIntentComponent, MobStateChangedEvent>(OnMobState);
@@ -104,10 +104,8 @@ public sealed partial class WGNpcIntentSystem : EntitySystem
         if (TryComp(body, out MobStateComponent? mob) && mob.CurrentState != MobState.Alive)
             return true;
 
-        // WG-PORT(Wolfmed): down is crit or dead, above; Wolfgate also counts a body Wolfmed has knocked out
-        return false;
-        // return TryComp(body, out WolfmedConsciousnessComponent? consciousness)
-        //        && consciousness.State != WolfmedConsciousness.Up;
+        return TryComp(body, out WolfmedConsciousnessComponent? consciousness)
+               && consciousness.State != WolfmedConsciousness.Up;
     }
 
     /// <summary>Whether an NPC is currently leaving a target alone.</summary>
@@ -158,7 +156,7 @@ public sealed partial class WGNpcIntentSystem : EntitySystem
     private void OnBeforeDamage(Entity<WGNpcIntentComponent> ent, ref BeforeDamageChangedEvent args)
     {
         // The wound system's routed pass raises this again for the same hit.
-        if (args.Cancelled || /* WG-PORT(OnyxWounds): _wounds.IsRouting(ent) || */ !args.Damage.AnyPositive() || !_mobState.IsAlive(ent))
+        if (args.Cancelled || _wounds.IsRouting(ent) || !args.Damage.AnyPositive() || !_mobState.IsAlive(ent))
             return;
 
         if (args.Origin is not { } source || source == ent.Owner || TerminatingOrDeleted(source))

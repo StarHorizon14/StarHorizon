@@ -55,10 +55,13 @@
 
 - type: entity
   id: OrganIPCPump
-  parent: BaseIPCOrgan
+  parent: [BaseIPCOrgan, WGWolfmedOrganIpcPump]
   name: micro pump
   description: "A micro pump, used to circulate coolant."
   components:
+  - type: Organ # Shitmed
+    slotId: pump
+  - type: Heart # Shitmed
   - type: Sprite
     state: heart-on
   - type: Item
@@ -80,10 +83,14 @@
 # Horizon: brain organ for the IPC body (PositronicBrain is a robotics item, not an organ).
 - type: entity
   id: OrganIPCBrain
-  parent: [BaseIPCOrgan, BaseOrganBrain]
+  parent: [BaseIPCOrgan, WGWolfmedOrganPositronicBrain]
   name: positronic brain
   description: An artificial brain capable of spontaneous neural activity.
   components:
+  - type: Organ # Shitmed
+    slotId: posbrain
+  - type: OrganBrain
+  - type: BorgBrain # Shitmed: the positronic brain surgeries look for it
   - type: Sprite
     sprite: Objects/Specific/Robotics/mmi.rsi
     state: posibrain

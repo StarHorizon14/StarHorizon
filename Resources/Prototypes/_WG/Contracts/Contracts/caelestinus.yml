@@ -1,0 +1,669 @@
+# WG-PORT(Planets): contracts on planet surfaces and outpost construction are not ported.
+# Caelestinus Central: Port Authority freight and mail, Marshals bounties.
+
+# --- Port Authority ---
+
+- type: wgContract
+  id: WGContractCaelParcelRun
+  contractor: WGContractorCaelPort
+  category: Delivery
+  tier: 1
+  title: wg-contract-cael-parcel-run
+  briefing: wg-contract-cael-parcel-run-brief
+  reward: 6300, 9100
+  minutes: 40
+  weight: 3
+  objective: !type:WGContractCourier
+    package: WGContractParcel
+    count: 1, 2
+    from: Board
+    to: Other
+    perPackage: 1050
+    perKilometre: 1600
+
+- type: wgContract
+  id: WGContractCaelPriorityMail
+  contractor: WGContractorCaelPort
+  category: Delivery
+  tier: 2
+  title: wg-contract-cael-priority-mail
+  briefing: wg-contract-cael-priority-mail-brief
+  reward: 10500, 14700
+  deposit: 800
+  minutes: 35
+  weight: 2
+  objective: !type:WGContractCourier
+    package: WGContractParcelPriority
+    count: 2, 4
+    from: Board
+    to: Other
+    perPackage: 1400
+    perKilometre: 1900
+
+- type: wgContract
+  id: WGContractCaelFragile
+  contractor: WGContractorCaelPort
+  category: Delivery
+  tier: 2
+  title: wg-contract-cael-fragile
+  briefing: wg-contract-cael-fragile-brief
+  reward: 11200, 15750
+  deposit: 1000
+  minutes: 40
+  weight: 1.5
+  objective: !type:WGContractCourier
+    package: WGContractParcelFragile
+    count: 1, 3
+    from: Board
+    to: Other
+    perPackage: 1750
+    perKilometre: 2100
+
+- type: wgContract
+  id: WGContractCaelGeneralFreight
+  contractor: WGContractorCaelPort
+  category: Hauling
+  tier: 2
+  title: wg-contract-cael-general-freight
+  briefing: wg-contract-cael-general-freight-brief
+  reward: 19250, 26250
+  deposit: 2000
+  minutes: 50
+  weight: 4
+  objective: !type:WGContractCourier
+    package: WGContractFreightSupplies
+    count: 2, 4
+    from: Board
+    to: Other
+    perPackage: 3150
+    perKilometre: 2300
+
+- type: wgContract
+  id: WGContractCaelInboundFreight
+  contractor: WGContractorCaelPort
+  category: Hauling
+  tier: 2
+  title: wg-contract-cael-inbound-freight
+  briefing: wg-contract-cael-inbound-freight-brief
+  reward: 19250, 26250
+  deposit: 2000
+  minutes: 55
+  weight: 3
+  objective: !type:WGContractCourier
+    package: WGContractFreightComponents
+    count: 2, 4
+    from: Other
+    to: Board
+    perPackage: 3150
+    perKilometre: 2300
+
+- type: wgContract
+  id: WGContractCaelBulkFreight
+  contractor: WGContractorCaelPort
+  category: Hauling
+  tier: 3
+  title: wg-contract-cael-bulk-freight
+  briefing: wg-contract-cael-bulk-freight-brief
+  reward: 31500, 42000
+  deposit: 5000
+  minutes: 60
+  weight: 2
+  objective: !type:WGContractCourier
+    package: WGContractFreightEquipment
+    count: 4, 7
+    from: Board
+    to: Other
+    perPackage: 3850
+    perKilometre: 3000
+
+- type: wgContract
+  id: WGContractCaelLuxuryConvoy
+  contractor: WGContractorCaelPort
+  category: Hauling
+  tier: 4
+  title: wg-contract-cael-luxury-convoy
+  briefing: wg-contract-cael-luxury-convoy-brief
+  reward: 56000, 70000
+  deposit: 10000
+  minutes: 70
+  weight: 1.2
+  minPlayers: 4
+  objective: !type:WGContractCourier
+    package: WGContractFreightLuxury
+    count: 6, 10
+    from: Board
+    to: Other
+    perPackage: 4550
+    perKilometre: 3500
+
+- type: wgContract
+  id: WGContractCaelStationStores
+  contractor: WGContractorCaelPort
+  category: Supply
+  tier: 1
+  title: wg-contract-cael-station-stores
+  briefing: wg-contract-cael-station-stores-brief
+  reward: 15350, 21400
+  minutes: 45
+  weight: 3
+  objective: !type:WGContractSupply
+    pick: 2
+    premium: 1.5
+    goods:
+    - stack: Steel
+      count: 30, 60
+    - stack: Glass
+      count: 30, 60
+    - stack: Plastic
+      count: 20, 40
+    - stack: CableMV
+      count: 30, 60
+    - stack: CableHV
+      count: 20, 40
+
+- type: wgContract
+  id: WGContractCaelMedicalStock
+  contractor: WGContractorCaelPort
+  category: Supply
+  tier: 1
+  title: wg-contract-cael-medical-stock
+  briefing: wg-contract-cael-medical-stock-brief
+  reward: 30650, 37950
+  minutes: 45
+  weight: 2
+  objective: !type:WGContractSupply
+    pick: 2
+    premium: 1.5
+    goodsCap: 3500
+    goods:
+    - stack: Gauze
+      count: 8, 12
+    - stack: Ointment
+      count: 8, 12
+    - stack: Brutepack
+      count: 8, 12
+    - entity: MedkitFilled
+      count: 1, 2
+      value: 600
+
+# --- Marshals ---
+
+- type: wgContract
+  id: WGContractMarshalSkip
+  contractor: WGContractorCaelMarshals
+  category: Bounty
+  tier: 1
+  title: wg-contract-marshal-skip
+  briefing: wg-contract-marshal-skip-brief
+  reward: 21000, 28000
+  deposit: 500
+  minutes: 50
+  crewBonus: 0.25
+  weight: 2
+  objective: !type:WGContractBounty
+    encounters: [ WGContractTargetSkip ]
+    minDistance: 3000
+    maxDistance: 4500
+
+- type: wgContract
+  id: WGContractMarshalSmuggler
+  contractor: WGContractorCaelMarshals
+  category: Bounty
+  tier: 2
+  title: wg-contract-marshal-smuggler
+  briefing: wg-contract-marshal-smuggler-brief
+  reward: 42000, 52500
+  deposit: 2000
+  minutes: 55
+  crewBonus: 0.25
+  weight: 1.5
+  objective: !type:WGContractBounty
+    encounters: [ WGContractTargetSmuggler ]
+    minDistance: 3500
+    maxDistance: 5500
+
+- type: wgContract
+  id: WGContractMarshalRaiders
+  contractor: WGContractorCaelMarshals
+  category: Bounty
+  tier: 3
+  title: wg-contract-marshal-raiders
+  briefing: wg-contract-marshal-raiders-brief
+  reward: 77000, 94500
+  deposit: 4000
+  minutes: 60
+  crewBonus: 0.25
+  weight: 1
+  minPlayers: 3
+  objective: !type:WGContractBounty
+    encounters: [ WGContractTargetRaiderPair ]
+    minDistance: 4000
+    maxDistance: 6500
+
+- type: wgContract
+  id: WGContractMarshalGunship
+  contractor: WGContractorCaelMarshals
+  category: Bounty
+  tier: 4
+  title: wg-contract-marshal-gunship
+  briefing: wg-contract-marshal-gunship-brief
+  reward: 126000, 154000
+  deposit: 8000
+  minutes: 60
+  crewBonus: 0.25
+  weight: 0.6
+  minPlayers: 5
+  objective: !type:WGContractBounty
+    encounters: [ WGContractTargetGunship ]
+    minDistance: 4500
+    maxDistance: 7000
+
+- type: wgContract
+  id: WGContractMarshalWarlord
+  contractor: WGContractorCaelMarshals
+  category: Bounty
+  tier: 5
+  title: wg-contract-marshal-warlord
+  briefing: wg-contract-marshal-warlord-brief
+  reward: 245000, 297500
+  deposit: 15000
+  minutes: 75
+  crewBonus: 0.25
+  weight: 0.3
+  minPlayers: 8
+  objective: !type:WGContractBounty
+    encounters: [ WGContractTargetWarlord ]
+    minDistance: 5500
+    maxDistance: 8000
+
+- type: wgContract
+  id: WGContractMarshalEvidence
+  contractor: WGContractorCaelMarshals
+  category: Salvage
+  tier: 2
+  title: wg-contract-marshal-evidence
+  briefing: wg-contract-marshal-evidence-brief
+  reward: 24500, 31500
+  deposit: 1000
+  minutes: 50
+  crewBonus: 0.25
+  weight: 1
+  objective: !type:WGContractRecovery
+    item: WGContractCargoManifest
+    to: Board
+    minDistance: 3500
+    maxDistance: 5500
+    wrecks:
+    - /Maps/Salvage/small-syndicate.yml
+    - /Maps/Salvage/medium-pirate.yml
+    - /Maps/Salvage/small-ship-1.yml
+
+- type: wgContract
+  id: WGContractCaelEscortTrader
+  contractor: WGContractorCaelPort
+  category: Escort
+  tier: 1
+  title: wg-contract-cael-escort-trader
+  briefing: wg-contract-cael-escort-trader-brief
+  reward: 10500, 14700
+  minutes: 50
+  crewBonus: 0.25
+  weight: 1.5
+  objective: !type:WGContractEscort
+    encounters: [ WGContractEscortQuiet ]
+    perKilometre: 1200
+
+- type: wgContract
+  id: WGContractCaelEscortFreighter
+  contractor: WGContractorCaelPort
+  category: Escort
+  tier: 2
+  title: wg-contract-cael-escort-freighter
+  briefing: wg-contract-cael-escort-freighter-brief
+  reward: 28000, 38500
+  deposit: 1500
+  minutes: 60
+  crewBonus: 0.25
+  weight: 1.2
+  objective: !type:WGContractEscort
+    encounters: [ WGContractEscortLight ]
+    perKilometre: 1750
+
+- type: wgContract
+  id: WGContractCaelEscortConvoy
+  contractor: WGContractorCaelPort
+  category: Escort
+  tier: 3
+  title: wg-contract-cael-escort-convoy
+  briefing: wg-contract-cael-escort-convoy-brief
+  reward: 56000, 70000
+  deposit: 4000
+  minutes: 70
+  crewBonus: 0.25
+  weight: 0.8
+  minPlayers: 3
+  objective: !type:WGContractEscort
+    encounters: [ WGContractEscortHeavy ]
+    perKilometre: 2450
+
+- type: wgContract
+  id: WGContractCaelClearLane
+  contractor: WGContractorCaelPort
+  category: Salvage
+  tier: 1
+  title: wg-contract-cael-clear-lane
+  briefing: wg-contract-cael-clear-lane-brief
+  reward: 12600, 16800
+  minutes: 50
+  crewBonus: 0.25
+  weight: 1
+  requires:
+  - tag: WGTowRope
+    name: wg-contract-requires-rope
+  - entity: WGTetherInstaller
+    name: wg-contract-requires-tether-installer
+  objective: !type:WGContractTow
+    range: 150
+    minDistance: 2500
+    maxDistance: 4000
+    wrecks:
+    - /Maps/Salvage/small-cargo.yml
+    - /Maps/Salvage/small-ship-1.yml
+    - /Maps/Salvage/hauling-shuttle.yml
+    - /Maps/Salvage/small-ai-survey-drone.yml
+
+# Second batch.
+
+- type: wgContract
+  id: WGContractCaelRepossession
+  contractor: WGContractorCaelPort
+  category: Bounty
+  tier: 2
+  title: wg-contract-cael-repossession
+  briefing: wg-contract-cael-repossession-brief
+  reward: 31500, 39200
+  deposit: 1000
+  minutes: 55
+  crewBonus: 0.25
+  weight: 1
+  harms:
+    WGContractorCamelot: 1
+  objective: !type:WGContractBounty
+    encounters: [ WGContractTargetRepossession ]
+    minDistance: 3000
+    maxDistance: 5000
+
+- type: wgContract
+  id: WGContractMarshalsSmugglerConvoy
+  contractor: WGContractorCaelMarshals
+  category: Bounty
+  tier: 3
+  title: wg-contract-marshals-smuggler-convoy
+  briefing: wg-contract-marshals-smuggler-convoy-brief
+  reward: 66500, 80500
+  deposit: 3000
+  minutes: 65
+  crewBonus: 0.25
+  weight: 1
+  objective: !type:WGContractBounty
+    encounters: [ WGContractTargetSmugglerConvoy ]
+    minDistance: 3500
+    maxDistance: 6000
+
+- type: wgContract
+  id: WGContractMarshalsAce
+  contractor: WGContractorCaelMarshals
+  category: Bounty
+  tier: 3
+  title: wg-contract-marshals-ace
+  briefing: wg-contract-marshals-ace-brief
+  reward: 63000, 77000
+  deposit: 3000
+  minutes: 60
+  crewBonus: 0.25
+  weight: 0.8
+  objective: !type:WGContractBounty
+    encounters: [ WGContractTargetAce ]
+    minDistance: 4000
+    maxDistance: 6500
+
+- type: wgContract
+  id: WGContractMarshalsBlackBox
+  contractor: WGContractorCaelMarshals
+  category: Salvage
+  tier: 2
+  title: wg-contract-marshals-black-box
+  briefing: wg-contract-marshals-black-box-brief
+  reward: 31500, 39200
+  deposit: 1500
+  minutes: 55
+  crewBonus: 0.25
+  weight: 1
+  objective: !type:WGContractRecovery
+    item: WGContractFlightRecorder
+    to: Board
+    minDistance: 3500
+    maxDistance: 5500
+    infestation:
+    - entity: MobFleshClampSalvage
+      count: 2, 3
+    - entity: MobFleshJaredSalvage
+      count: 1, 3
+    - entity: MobFleshGolemSalvage
+      count: 0, 1
+    wrecks:
+    - /Maps/Salvage/medium-crashed-shuttle.yml
+    - /Maps/Salvage/medium-ruined-emergency-shuttle.yml
+    - /Maps/Salvage/medium-1.yml
+    - /Maps/Salvage/engineering-chunk.yml
+
+# New objectives.
+
+- type: wgContract
+  id: WGContractCaelMailSweep
+  contractor: WGContractorCaelPort
+  category: Delivery
+  tier: 1
+  title: wg-contract-cael-mail-sweep
+  briefing: wg-contract-cael-mail-sweep-brief
+  reward: 8400, 11200
+  minutes: 60
+  weight: 1.5
+  objective: !type:WGContractMailRun
+    package: WGContractParcel
+    stops: 3, 4
+    perStop: 2100
+    perKilometre: 1050
+
+- type: wgContract
+  id: WGContractCaelLaneSurvey
+  contractor: WGContractorCaelPort
+  category: Science
+  tier: 1
+  title: wg-contract-cael-lane-survey
+  briefing: wg-contract-cael-lane-survey-brief
+  reward: 7000, 9800
+  minutes: 45
+  weight: 1.5
+  objective: !type:WGContractSweep
+    points: 3, 4
+    perPoint: 2100
+    minDistance: 2000
+    maxDistance: 5000
+
+- type: wgContract
+  id: WGContractCaelBeacon
+  contractor: WGContractorCaelPort
+  category: Salvage
+  tier: 1
+  title: wg-contract-cael-beacon
+  briefing: wg-contract-cael-beacon-brief
+  reward: 14000, 19600
+  minutes: 50
+  crewBonus: 0.25
+  weight: 1.2
+  objective: !type:WGContractRepair
+    minDistance: 2500
+    maxDistance: 4500
+    stationClearance: 2000
+    wrecks:
+    - /Maps/Salvage/small-1.yml
+    - /Maps/Salvage/small-2.yml
+    - /Maps/Salvage/small-ai-survey-drone.yml
+
+- type: wgContract
+  id: WGContractMarshalsCarpNests
+  contractor: WGContractorCaelMarshals
+  category: Bounty
+  tier: 2
+  title: wg-contract-marshals-carp-nests
+  briefing: wg-contract-marshals-carp-nests-brief
+  reward: 28000, 36400
+  deposit: 1000
+  minutes: 55
+  crewBonus: 0.25
+  weight: 1
+  objective: !type:WGContractClear
+    targets:
+      entity: WGContractCarpNest
+      count: 2, 3
+    infestation:
+    - entity: MobCarpSalvage
+      count: 2, 4
+    wrecks:
+    - /Maps/Salvage/medium-crashed-shuttle.yml
+    - /Maps/Salvage/medium-1.yml
+    - /Maps/Salvage/cargo-1.yml
+
+- type: wgContract
+  id: WGContractMarshalsInspection
+  contractor: WGContractorCaelMarshals
+  category: Bounty
+  tier: 2
+  title: wg-contract-marshals-inspection
+  briefing: wg-contract-marshals-inspection-brief
+  reward: 30800, 39200
+  deposit: 1000
+  minutes: 55
+  crewBonus: 0.25
+  weight: 1
+  objective: !type:WGContractInspect
+    crew:
+    - entity: MobSyndicateFootsoldier
+      count: 2, 3
+    wrecks:
+    - /Maps/Salvage/small-ship-1.yml
+    - /Maps/Salvage/small-cargo.yml
+    - /Maps/Salvage/hauling-shuttle.yml
+
+- type: wgContract
+  id: WGContractMarshalsLieutenant
+  contractor: WGContractorCaelMarshals
+  category: Bounty
+  tier: 3
+  title: wg-contract-marshals-lieutenant
+  briefing: wg-contract-marshals-lieutenant-brief
+  reward: 63000, 77000
+  deposit: 2500
+  minutes: 60
+  crewBonus: 0.25
+  weight: 0.8
+  followUp: WGContractMarshalsWarlordChain
+  objective: !type:WGContractBounty
+    encounters: [ WGContractTargetRaiderPair ]
+    minDistance: 4000
+    maxDistance: 6000
+
+# Second link of the lieutenant chain: posted only for the crew that took the lieutenant down.
+- type: wgContract
+  id: WGContractMarshalsWarlordChain
+  contractor: WGContractorCaelMarshals
+  category: Bounty
+  tier: 3
+  title: wg-contract-marshals-warlord-chain
+  briefing: wg-contract-marshals-warlord-chain-brief
+  reward: 133000, 161000
+  deposit: 5000
+  minutes: 75
+  minCrew: 2
+  crewBonus: 0.25
+  weight: 0
+  objective: !type:WGContractBounty
+    encounters: [ WGContractTargetWarlord ]
+    minDistance: 5000
+    maxDistance: 7000
+
+- type: wgContract
+  id: WGContractCaelNavBuoys
+  contractor: WGContractorCaelPort
+  category: Delivery
+  tier: 1
+  title: wg-contract-cael-nav-buoys
+  briefing: wg-contract-cael-nav-buoys-brief
+  reward: 8400, 11200
+  minutes: 45
+  weight: 1.3
+  objective: !type:WGContractDeploy
+    buoy: WGContractRelayBuoy
+    points: 2, 3
+    perPoint: 2100
+    minDistance: 1500
+    maxDistance: 4000
+
+- type: wgContract
+  id: WGContractMarshalsPicket
+  contractor: WGContractorCaelMarshals
+  category: Bounty
+  tier: 2
+  title: wg-contract-marshals-picket
+  briefing: wg-contract-marshals-picket-brief
+  reward: 24500, 31500
+  deposit: 1000
+  minutes: 40
+  weight: 1.3
+  objective: !type:WGContractPicket
+    encounters: [ WGContractTargetClaimJumper ]
+    duration: 360
+    range: 400
+
+- type: wgContract
+  id: WGContractMarshalsHoldLine
+  contractor: WGContractorCaelMarshals
+  category: Bounty
+  tier: 3
+  title: wg-contract-marshals-hold-line
+  briefing: wg-contract-marshals-hold-line-brief
+  reward: 63000, 77000
+  deposit: 2500
+  minutes: 50
+  weight: 0.9
+  minCrew: 2
+  crewBonus: 0.25
+  excludePresets: [ WGContestedSector ]
+  objective: !type:WGContractPicket
+    encounters: [ WGContractTargetRaiderPair ]
+    duration: 480
+    range: 500
+
+- type: wgContract
+  id: WGContractMarshalsRescue
+  contractor: WGContractorCaelMarshals
+  category: Salvage
+  tier: 2
+  title: wg-contract-marshals-rescue
+  briefing: wg-contract-marshals-rescue-brief
+  reward: 28000, 36400
+  deposit: 1000
+  minutes: 55
+  minCrew: 2
+  crewBonus: 0.25
+  weight: 1.1
+  objective: !type:WGContractRecovery
+    wrecks:
+    - /Maps/Salvage/medium-crashed-shuttle.yml
+    - /Maps/Salvage/medium-ruined-emergency-shuttle.yml
+    item: WGContractStasisBag
+    count: 3, 4
+    infestation:
+    - entity: MobCarpSalvage
+      count: 2, 4

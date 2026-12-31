@@ -33,7 +33,7 @@ namespace Content.Server._WG.ShiftEnd;
 /// <summary>
 /// The emergency shift end: an admin calls it, the round-end countdown starts, and every player in a body gets a panel
 /// to sell their ship, bank their cash and go to cryo from anywhere. See the module README.
-/// StarHorizon: Wolfgate's panel also settles station wages, calls off contracts, and handles vehicles, savings,
+/// StarHorizon: Wolfgate's panel also settles station wages and handles vehicles, savings,
 /// scratch tickets and deposit boxes. Those modules are not ported, so only the ship, bank and cryo remain.
 /// </summary>
 public sealed class WGShiftEndSystem : EntitySystem
@@ -42,6 +42,7 @@ public sealed class WGShiftEndSystem : EntitySystem
     [Dependency] private BankSystem _bank = default!;
     [Dependency] private ChatSystem _chat = default!;
     [Dependency] private SharedContainerSystem _containers = default!;
+    [Dependency] private Content.Server._WG.Contracts.WGContractSystem _contracts = default!;
     [Dependency] private CryoSleepSystem _cryo = default!;
     [Dependency] private EuiManager _eui = default!;
     [Dependency] private SharedHandsSystem _hands = default!;
@@ -124,6 +125,7 @@ public sealed class WGShiftEndSystem : EntitySystem
         }
 
         Active = true;
+        _contracts.VoidAllActive("wg-shift-end-contract-reason");
 
         foreach (var session in _players.Sessions)
             Offer(session);

@@ -11,7 +11,7 @@ using Content.Server.Shuttles.Events;
 using Content.Server.Shuttles.Systems;
 using Content.Shared._NF.Shuttles.Events;
 using Content.Shared._WG.NpcCrew;
-// using Content.Shared._WG.Wolfmed.Consciousness; // WG-PORT(Wolfmed)
+using Content.Shared._WG.Wolfmed.Consciousness;
 using Content.Shared.Mobs.Systems;
 using Content.Shared.Interaction;
 using Content.Shared.Shuttles.Components;
@@ -389,7 +389,7 @@ public sealed partial class WGPilotDutySystem : EntitySystem
     {
         if (!TryComp<WGPilotDutyComponent>(mob, out var duty)
             || Transform(mob).GridUid is not { } grid
-            // || HasComp<WolfmedDownedComponent>(mob) // WG-PORT(Wolfmed)
+            || HasComp<WolfmedDownedComponent>(mob)
             || !HasComp<ShuttleComponent>(grid)
             || !IsUsableHelm(console, grid)
             || !_interaction.InRangeUnobstructed(mob, console)
@@ -500,7 +500,7 @@ public sealed partial class WGPilotDutySystem : EntitySystem
             || Transform(ent).GridUid is not { } grid
             || !IsUsableHelm(held, grid)
             || _mobState.IsIncapacitated(ent)
-            // || HasComp<WolfmedDownedComponent>(ent) // WG-PORT(Wolfmed)
+            || HasComp<WolfmedDownedComponent>(ent)
             || HasComp<ActorComponent>(ent))
             return false;
 

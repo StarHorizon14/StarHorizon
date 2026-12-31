@@ -458,7 +458,9 @@ public sealed partial class ExplosionSystem
                 }
 
                 // TODO EXPLOSIONS turn explosions into entities, and pass the the entity in as the damage origin.
-                _damageableSystem.TryChangeDamage(entity, damage, ignoreResistances: true);
+                // WOLFGATE(Wolfmed): HOOK 22, a wound host takes the blast over its body parts
+                if (!_wolfmedExplosion.TryApplyExplosionDamage(entity, damage))
+                    _damageableSystem.TryChangeDamage(entity, damage, ignoreResistances: true);
 
             }
         }

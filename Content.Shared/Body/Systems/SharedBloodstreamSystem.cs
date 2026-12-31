@@ -1,3 +1,7 @@
+using Content.Shared._WG.Wolfmed.Wounds;
+using Content.Shared._WG.Wolfmed.Medical;
+using Content.Shared._WG.Wolfmed.Damage;
+using Content.Shared._Onyx.Wounds;
 using Content.Shared.Alert;
 using Content.Shared.Body.Components;
 using Content.Shared.Body.Events;
@@ -38,6 +42,7 @@ public abstract partial class SharedBloodstreamSystem : EntitySystem
     [Dependency] private AlertsSystem _alertsSystem = default!;
     [Dependency] private MobStateSystem _mobStateSystem = default!;
     [Dependency] private DamageableSystem _damageableSystem = default!;
+    [Dependency] private WolfmedBleedGateSystem _wgBleedGate = default!; // WOLFGATE(Wolfmed)
 
     public override void Initialize()
     {
@@ -56,6 +61,16 @@ public abstract partial class SharedBloodstreamSystem : EntitySystem
 
     // WOLFGATE(Dormancy): only the server knows where the players are.
     protected virtual bool WgSleeps(EntityUid uid) => false;
+
+    // WOLFGATE(Wolfmed) START: the heart and consciousness systems are on the server
+    /// <summary>M3: an impaired heart regenerates blood at its band's factor.</summary>
+    protected virtual float WgBloodRegenFactor(EntityUid uid) => 1f;
+
+    /// <summary>CONSC: blood volume is a consciousness input and the bloodstream raises no event when it changes.</summary>
+    protected virtual void WgBloodLevelChanged(EntityUid uid, float percentage)
+    {
+    }
+    // WOLFGATE END
 
     public override void Update(float frameTime)
     {
@@ -78,7 +93,7 @@ public abstract partial class SharedBloodstreamSystem : EntitySystem
             // Adds blood to their blood level if it is below the maximum; Blood regeneration. Must be alive.
             if (bloodSolution.Volume < bloodSolution.MaxVolume && !_mobStateSystem.IsDead(uid))
             {
-                TryModifyBloodLevel((uid, bloodstream), bloodstream.BloodRefreshAmount);
+                TryModifyBloodLevel((uid, bloodstream), bloodstream.BloodRefreshAmount * WgBloodRegenFactor(uid)); // WOLFGATE(Wolfmed): M3
             }
 
             // Removes blood from the bloodstream based on bleed amount (bleed rate)
@@ -97,6 +112,7 @@ public abstract partial class SharedBloodstreamSystem : EntitySystem
 
             // deal bloodloss damage if their blood level is below a threshold.
             var bloodPercentage = GetBloodLevelPercentage((uid, bloodstream));
+            WgBloodLevelChanged(uid, bloodPercentage); // WOLFGATE(Wolfmed): CONSC
             if (bloodPercentage < bloodstream.BloodlossThreshold && !_mobStateSystem.IsDead(uid))
             {
                 // bloodloss damage is based on the base value, and modified by how low your blood level is.
@@ -113,9 +129,12 @@ public abstract partial class SharedBloodstreamSystem : EntitySystem
             else if (!_mobStateSystem.IsDead(uid))
             {
                 // If they're healthy, we'll try and heal some bloodloss instead.
+                // WOLFGATE(Wolfmed): skip the damage pipeline when there is no bloodloss to heal.
+                var wgBloodHeal = bloodstream.BloodlossHealDamage * bloodPercentage;
+                if (WolfmedHealCheck.WouldHeal(CompOrNull<DamageableComponent>(uid), wgBloodHeal))
                 _damageableSystem.TryChangeDamage(
                     uid,
-                    bloodstream.BloodlossHealDamage * bloodPercentage,
+                    wgBloodHeal,
                     ignoreResistances: true, interruptsDoAfters: false);
 
                 _status.TryRemoveStatusEffect(uid, Bloodloss);
@@ -148,6 +167,14 @@ public abstract partial class SharedBloodstreamSystem : EntitySystem
     {
         if (args.Cancelled)
             return;
+
+        // WOLFGATE(Wolfmed) START: salted food and water must not form saline
+        if (WolfmedOralAbsorptionSystem.BlockedInBody(args.Reaction))
+        {
+            args.Cancelled = true;
+            return;
+        }
+        // WOLFGATE END
 
         foreach (var effect in args.Reaction.Effects)
         {
@@ -189,6 +216,10 @@ public abstract partial class SharedBloodstreamSystem : EntitySystem
         if (_timing.ApplyingState)
             return;
 
+        // WOLFGATE(Wolfmed): GUARD E, wound hosts get their bleeding from WoundBleedingSystem instead.
+        if (HasComp<WoundHostComponent>(ent))
+            return;
+
         if (args.DamageDelta is null || !args.DamageIncreased)
         {
             return;
@@ -210,6 +241,9 @@ public abstract partial class SharedBloodstreamSystem : EntitySystem
         var oldBleedAmount = ent.Comp.BleedAmount;
         var total = bloodloss.GetTotal();
         var totalFloat = total.Float();
+        if (totalFloat > 0 && !_wgBleedGate.CanStartBleeding(ent)) // WOLFGATE(Wolfmed): the body or its gear refused the bleed; cautery still works.
+            return;
+
         TryModifyBleedAmount(ent.AsNullable(), totalFloat);
 
         /// Critical hit. Causes target to lose blood, using the bleed rate modifier of the weapon, currently divided by 5
@@ -271,7 +305,7 @@ public abstract partial class SharedBloodstreamSystem : EntitySystem
         }
 
         // If the mob's blood level is below the damage threshhold, the pale message is added.
-        if (GetBloodLevelPercentage(ent.AsNullable()) < ent.Comp.BloodlossThreshold)
+        if (!HasComp<WoundHostComponent>(ent) && GetBloodLevelPercentage(ent.AsNullable()) < ent.Comp.BloodlossThreshold) // WOLFGATE(Wolfmed): GUARD E2
         {
             args.Message.PushNewline();
             args.Message.AddMarkupOrThrow(Loc.GetString("bloodstream-component-looks-pale", ("target", ent.Owner)));
@@ -407,9 +441,26 @@ public abstract partial class SharedBloodstreamSystem : EntitySystem
     /// Tries to make an entity bleed more or less.
     /// </summary>
     public bool TryModifyBleedAmount(Entity<BloodstreamComponent?> ent, float amount)
+    // WOLFGATE(Wolfmed) START: GUARD E3, a wound host's bleed amount is written only through the wound projection.
+    {
+        return TryModifyBleedAmount(ent, amount, woundProjection: false);
+    }
+
+    /// <summary>GUARD E3, sole write path for Wolfmed's WoundBleedingSystem once wounds own bleeding.</summary>
+    public bool TryModifyWoundBleedProjection(Entity<BloodstreamComponent?> ent, float amount)
+    {
+        return TryModifyBleedAmount(ent, amount, woundProjection: true);
+    }
+
+    private bool TryModifyBleedAmount(Entity<BloodstreamComponent?> ent, float amount, bool woundProjection)
     {
         if (!Resolve(ent, ref ent.Comp, logMissing: false))
             return false;
+
+        // This also silently no-ops the passive-decay call in Update(); that is deliberate.
+        if (HasComp<WoundHostComponent>(ent) && !woundProjection)
+            return false;
+    // WOLFGATE END
 
         ent.Comp.BleedAmount += amount;
         ent.Comp.BleedAmount = Math.Clamp(ent.Comp.BleedAmount, 0, ent.Comp.MaxBleedAmount);

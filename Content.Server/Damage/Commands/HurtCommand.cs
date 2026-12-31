@@ -50,6 +50,9 @@ namespace Content.Server.Damage.Commands
                 return CompletionResult.FromHint(Loc.GetString("damage-command-arg-target"));
             }
 
+            if (args.Length == 5) // WOLFGATE(Wolfmed)
+                return WolfmedPartCompletion(args);
+
             return CompletionResult.Empty;
         }
 
@@ -98,7 +101,7 @@ namespace Content.Server.Damage.Commands
 
         public void Execute(IConsoleShell shell, string argStr, string[] args)
         {
-            if (args.Length < 2 || args.Length > 4)
+            if (args.Length < 2 || args.Length > 5) // WOLFGATE(Wolfmed): 4 -> 5, the body part
             {
                 shell.WriteLine(Loc.GetString("damage-command-error-args"));
                 return;
@@ -106,7 +109,7 @@ namespace Content.Server.Damage.Commands
 
             EntityUid? target;
 
-            if (args.Length == 4)
+            if (args.Length >= 4) // WOLFGATE(Wolfmed): == -> >=
             {
                 if (!_entManager.TryParseNetEntity(args[3], out target) || !_entManager.EntityExists(target))
                 {
@@ -123,6 +126,14 @@ namespace Content.Server.Damage.Commands
                 shell.WriteLine(Loc.GetString("damage-command-error-player"));
                 return;
             }
+
+            // WOLFGATE(Wolfmed) START: damage one body part
+            if (args.Length == 5)
+            {
+                WolfmedHurtPart(shell, target.Value, args);
+                return;
+            }
+            // WOLFGATE END
 
             if (!TryParseDamageArgs(shell, target.Value, args, out var damageFunc))
                 return;

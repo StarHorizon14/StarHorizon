@@ -19,8 +19,8 @@
       - right leg
       - left leg
       organs:
-        brain: OrganIPCBrain
-        heart: OrganIPCPump
+        posbrain: OrganIPCBrain # WOLFGATE(Wolfmed): was brain
+        pump: OrganIPCPump # WOLFGATE(Wolfmed): was heart
         vessels_implant: null # Horizon
         blood_pump_implant: null
         skin_implant: null # Horizon

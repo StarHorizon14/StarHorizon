@@ -31,37 +31,17 @@ public sealed partial class LimbSystem : SharedLimbSystem
         }
         _humanoidAppearanceSystem.SetLayersVisibility(body!, layers, true);
     }
-    private void RemoveLimbVisual(Entity<TransformComponent, HumanoidAppearanceComponent, BodyComponent> body, Entity<TransformComponent, MetaDataComponent, BodyPartComponent> limb)
+    /// <summary>Forgets the sprite a cyber limb put on the body, so that a natural limb looks like the species again.</summary>
+    private void RemoveLimbVisual(Entity<HumanoidAppearanceComponent> body, Entity<BodyPartComponent> limb)
     {
-        if (!TryComp<HumanoidAppearanceComponent>(body, out var humanoid))
+        if (!TryComp<BaseLayerIdComponent>(limb, out var baseLayer) || baseLayer.Layer == null
+            || limb.Comp.ToHumanoidLayers() is not { } layer)
             return;
 
-        var layers = new List<HumanoidVisualLayers>();
-        foreach (var partLimbId in _body.GetBodyPartAdjacentParts(limb, limb).Concat([limb]))
-        {
-            if (!TryComp<BaseLayerIdComponent>(partLimbId, out var baseLayerStorage)
-                || !TryComp(partLimbId, out BodyPartComponent? partLimb))
-                continue;
-
-            var layer = partLimb.ToHumanoidLayers();
-            if (layer is null)
-                continue;
-
-            layers.Add(layer.Value);
-
-            if (humanoid.CustomBaseLayers.TryGetValue(layer.Value, out var customBaseLayer))
-                baseLayerStorage.Layer = customBaseLayer.Id;
-            else
-            {
-                var speciesProto = _prototype.Index(humanoid.Species);
-                var baseSprites = _prototype.Index<HumanoidSpeciesBaseSpritesPrototype>(speciesProto.SpriteSet);
-                if (baseSprites.Sprites.TryGetValue(layer.Value, out var baseLayer))
-                    baseLayerStorage.Layer = baseLayer;
-            }
-        }
-
-        _humanoidAppearanceSystem.SetLayersVisibility(new Entity<HumanoidAppearanceComponent>(body.Owner, body.Comp2)!, layers, false);
+        if (body.Comp.CustomBaseLayers.Remove(layer))
+            Dirty(body);
     }
+
     public void ToggleLimbVisual(Entity<HumanoidAppearanceComponent> body, Entity<BaseLayerIdComponent, BaseLayerIdToggledComponent, BodyPartComponent> limb, bool toggled)
     {
         var layer = limb.Comp3.ToHumanoidLayers();

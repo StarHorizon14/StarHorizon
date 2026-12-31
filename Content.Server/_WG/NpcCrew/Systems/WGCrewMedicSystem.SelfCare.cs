@@ -1,5 +1,4 @@
-// WG-PORT(Wolfmed): needs Wolfgate's Wolfmed, not ported to StarHorizon yet. Define WG_PORT_WOLFMED once it is.
-#if WG_PORT_WOLFMED
+using Content.Shared.Medical.Healing;
 using Content.Server._WG.NpcCrew.Components;
 using Content.Server.NPC.Components;
 using Content.Shared.Damage;
@@ -96,4 +95,3 @@ public sealed partial class WGCrewMedicSystem
         return spawned;
     }
 }
-#endif

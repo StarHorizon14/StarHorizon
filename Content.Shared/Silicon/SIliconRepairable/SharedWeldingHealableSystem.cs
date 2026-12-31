@@ -10,5 +10,13 @@ public abstract partial class SharedWeldingHealableSystem : EntitySystem
     {
         public float Delay;
     }
+
+    // WOLFGATE(Wolfmed): W6, a repair pass on one body part of a wound host.
+    [Serializable, NetSerializable]
+    protected sealed partial class WoundRepairFinishedEvent : SimpleDoAfterEvent
+    {
+        public NetEntity Part;
+        public float Delay;
+    }
 }
 

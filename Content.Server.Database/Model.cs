@@ -22,6 +22,7 @@ namespace Content.Server.Database
         public DbSet<Preference> Preference { get; set; } = null!;
         public DbSet<Profile> Profile { get; set; } = null!;
         public DbSet<WolfgateGameScore> WolfgateGameScore { get; set; } = null!; // WOLFGATE(GameHub): best level scores
+        public DbSet<WolfgateContractStanding> WolfgateContractStanding { get; set; } = null!; // WOLFGATE(Contracts): standing with contractors
         public DbSet<AssignedUserId> AssignedUserId { get; set; } = null!;
         public DbSet<Player> Player { get; set; } = default!;
         public DbSet<Admin> Admin { get; set; } = null!;
@@ -79,6 +80,12 @@ namespace Content.Server.Database
 
             modelBuilder.Entity<WolfgateGameScore>()
                 .HasIndex(s => s.Game);
+            // WOLFGATE END
+
+            // WOLFGATE(Contracts) START: one standing per character and contractor
+            modelBuilder.Entity<WolfgateContractStanding>()
+                .HasIndex(s => new { s.PlayerUserId, s.CharacterName, s.Contractor })
+                .IsUnique();
             // WOLFGATE END
 
             // WOLFGATE(Companies) START: names and tags are unique; a character's membership goes with the character
@@ -728,6 +735,29 @@ namespace Content.Server.Database
         public Profile Profile { get; set; } = null!;
 
         public int Number { get; set; }
+    }
+    // WOLFGATE END
+
+    // WOLFGATE(Contracts) START: a character's standing with one contractor of the contract board
+    public class WolfgateContractStanding
+    {
+        [Key]
+        public int Id { get; set; }
+
+        public Guid PlayerUserId { get; set; }
+
+        [Required, MaxLength(64)]
+        public string CharacterName { get; set; } = "";
+
+        [Required, MaxLength(64)]
+        public string Contractor { get; set; } = "";
+
+        public int Points { get; set; }
+
+        /// <summary>The last round its drift toward neutral was applied in.</summary>
+        public int LastRound { get; set; }
+
+        public DateTime Updated { get; set; }
     }
     // WOLFGATE END
 

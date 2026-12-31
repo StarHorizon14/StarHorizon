@@ -34,7 +34,7 @@
 
 - type: entity
   id: OrganAnimalLungs
-  parent: BaseAnimalOrgan
+  parent: [BaseAnimalOrgan, WGWolfmedOrganLungs]
   name: animal lungs
   categories: [ HideSpawnMenu ]
   components:
@@ -43,6 +43,7 @@
     - state: lung-l
     - state: lung-r
   - type: Organ
+    slotId: lungs # Shitmed
   - type: Lung
   - type: Metabolizer
     removeEmpty: true
@@ -68,13 +69,14 @@
 
 - type: entity
   id: OrganAnimalStomach
-  parent: BaseAnimalOrgan
+  parent: [BaseAnimalOrgan, WGWolfmedOrganStomach]
   name: animal stomach
   categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
     state: stomach
   - type: Organ
+    slotId: stomach # Shitmed
   - type: SolutionContainerManager
     solutions:
       stomach:
@@ -115,13 +117,15 @@
 
 - type: entity
   id: OrganAnimalLiver
-  parent: BaseAnimalOrgan
+  parent: [BaseAnimalOrgan, WGWolfmedOrganLiver]
   name: animal liver
   categories: [ HideSpawnMenu ]
   components:
+  - type: Liver # Shitmed
   - type: Sprite
     state: liver
   - type: Organ
+    slotId: liver # Shitmed
     # Frontier
   - type: SolutionContainerManager
     solutions:
@@ -143,13 +147,15 @@
 
 - type: entity
   id: OrganAnimalHeart
-  parent: BaseAnimalOrgan
+  parent: [BaseAnimalOrgan, WGWolfmedOrganHeart]
   name: animal heart
   categories: [ HideSpawnMenu ]
   components:
+  - type: Heart # Shitmed
   - type: Sprite
     state: heart-on
   - type: Organ
+    slotId: heart # Shitmed
     # Frontier
   - type: SolutionContainerManager
     solutions:
@@ -173,7 +179,7 @@
 
 - type: entity
   id: OrganAnimalKidneys
-  parent: BaseAnimalOrgan
+  parent: [BaseAnimalOrgan, WGWolfmedOrganKidneys]
   name: animal kidneys
   categories: [ HideSpawnMenu ]
   components:
@@ -182,6 +188,7 @@
     - state: kidney-l
     - state: kidney-r
   - type: Organ
+    slotId: kidneys # Shitmed
     # Frontier
   - type: SolutionContainerManager
     solutions:

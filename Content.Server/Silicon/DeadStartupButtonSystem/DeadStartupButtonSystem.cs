@@ -24,6 +24,7 @@ public sealed class DeadStartupButtonSystem : SharedDeadStartupButtonSystem
     [Dependency] private readonly LightningSystem _lightning = default!;
     [Dependency] private readonly SiliconChargeSystem _siliconChargeSystem = default!;
     [Dependency] private readonly PowerCellSystem _powerCell = default!;
+    [Dependency] private readonly Content.Server._WG.Wolfmed.Life.WolfmedRevivalSystem _wolfmedRevival = default!; // WOLFGATE(Wolfmed)
 
     /// <inheritdoc/>
     public override void Initialize()
@@ -43,6 +44,9 @@ public sealed class DeadStartupButtonSystem : SharedDeadStartupButtonSystem
             || !TryComp<MobThresholdsComponent>(uid, out var mobThresholdsComponent)
             || !TryComp<DamageableComponent>(uid, out var damageable)
             || !_mobThreshold.TryGetThresholdForState(uid, MobState.Critical, out var criticalThreshold, mobThresholdsComponent))
+            return;
+
+        if (_wolfmedRevival.TryRestart(uid, comp.BuzzSound)) // WOLFGATE(Wolfmed): a wound host restarts by its parts
             return;
 
         if (damageable.TotalDamage < criticalThreshold)

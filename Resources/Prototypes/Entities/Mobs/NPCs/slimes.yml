@@ -5,6 +5,11 @@
   abstract: true
   description: It looks so much like jelly. I wonder what it tastes like?
   components:
+  - type: UserInterface # Shitmed
+    interfaces:
+      enum.SurgeryUIKey.Key:
+        type: SurgeryBui
+  - type: SurgeryTarget # WOLFGATE(Wolfmed)
   - type: Sprite
     drawdepth: Mobs
     sprite: _Horizon/Mobs/Aliens/slimes.rsi # Horizon

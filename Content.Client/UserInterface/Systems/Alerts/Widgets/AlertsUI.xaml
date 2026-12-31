@@ -1,7 +1,12 @@
 ﻿<widgets:AlertsUI xmlns="https://spacestation14.io"
                   xmlns:widgets="clr-namespace:Content.Client.UserInterface.Systems.Alerts.Widgets"
+                  xmlns:partStatus="clr-namespace:Content.Client._Shitmed.UserInterface.Systems.PartStatus.Widgets"
                   MinSize="64 64">
-    <PanelContainer HorizontalAlignment="Right" VerticalAlignment="Top">
-        <BoxContainer Name="AlertContainer" Access="Public" Orientation="Vertical" />
-    </PanelContainer>
+    <!-- Shitmed Change: the part status doll sits under the alerts -->
+    <BoxContainer Orientation="Vertical" HorizontalAlignment="Right" VerticalAlignment="Top">
+        <PanelContainer HorizontalAlignment="Right">
+            <BoxContainer Name="AlertContainer" Access="Public" Orientation="Vertical" />
+        </PanelContainer>
+        <partStatus:PartStatusControl Name="PartStatus" Access="Protected"/>
+    </BoxContainer>
 </widgets:AlertsUI>

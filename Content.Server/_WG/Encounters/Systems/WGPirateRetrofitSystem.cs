@@ -163,8 +163,8 @@ public sealed partial class WGPirateRetrofitSystem : EntitySystem
             _fireControl.RefreshControllables(grid.Owner, control);
         return true;
 #else
-        // WG-PORT(Hardpoints): the body above needs Hardpoints
-        return false;
+        // WG-PORT(Hardpoints): StarHorizon hulls have no hardpoints, so the guns go on the outer plating instead.
+        return ArmOutside(grid, retrofit);
 #endif
     }
 
@@ -219,8 +219,8 @@ public sealed partial class WGPirateRetrofitSystem : EntitySystem
             _fireControl.RefreshControllables(grid, control);
         return spawnedGuns;
 #else
-        // WG-PORT(Hardpoints): the body above needs Hardpoints
-        return new List<EntityUid>();
+        // WG-PORT(Hardpoints): StarHorizon hulls have no hardpoints, so the guns go on the outer plating instead.
+        return MountOutside(grid, guns);
 #endif
     }
 

@@ -10,3 +10,4 @@ global using Robust.Shared.IoC;
 global using Robust.Shared.Maths;
 global using Robust.Shared.ViewVariables;
 global using Robust.Shared.Serialization.Manager.Attributes;
+global using ChatTransmitRange = Content.Shared.Chat.ChatTransmitRange; // StarHorizon: moved to Shared for Wolfmed

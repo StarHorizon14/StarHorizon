@@ -10,6 +10,7 @@
   - type: Clothing
     sprite: _Horizon/_Sponsor/Clothing/Head/Helmets/redeas_thelmet.rsi
   - type: Armor
+    coverage: [Head] # WOLFGATE(Wolfmed): locational armour coverage
     modifiers:
       coefficients:
         Blunt: 0.85

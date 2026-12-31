@@ -254,7 +254,9 @@ public sealed partial class SleepingSystem : EntitySystem
         if (args.NewMobState == MobState.Dead)
         {
             RemComp<SpamEmitSoundComponent>(ent);
-            RemComp<SleepingComponent>(ent);
+            // WOLFGATE(Wolfmed): playtest 5, a body that died asleep stayed stunned and knocked down once revived.
+            // RemComp<SleepingComponent>(ent);
+            Wake(ent);
             return;
         }
         if (TryComp<SpamEmitSoundComponent>(ent, out var spam))

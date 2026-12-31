@@ -229,7 +229,7 @@ public sealed partial class WGCrewShelterSystem : EntitySystem
 
         _nextCry[uid] = now + TimeSpan.FromSeconds(_random.NextFloat(7f, 14f));
         if (_random.NextFloat() < 0.5f)
-            _chat.TryEmoteWithChat(uid, "Scream", Content.Server.Chat.Systems.ChatTransmitRange.HideChat, hideLog: true);
+            _chat.TryEmoteWithChat(uid, "Scream", ChatTransmitRange.HideChat, hideLog: true);
         else
             _chat.TrySendInGameICMessage(uid, Loc.GetString($"wg-crew-coward-cry-{_random.Next(1, Cries + 1)}"),
                 Content.Server.Chat.Systems.InGameICChatType.Speak, hideChat: true, hideLog: true, checkRadioPrefix: false);

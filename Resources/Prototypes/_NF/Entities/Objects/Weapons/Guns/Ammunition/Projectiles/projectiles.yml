@@ -474,6 +474,9 @@
   parent: PelletGrapeshot
   id: NFPelletGrapeshot
   categories: [ HideSpawnMenu ]
+  components:
+  - type: WolfmedDamageCause # WOLFGATE(Wolfmed): leaves fragments behind
+    cause: Fragment
 
 - type: entity
   parent: NFPelletGrapeshot
@@ -489,6 +492,9 @@
   parent: PelletGlass
   id: NFPelletGlass
   categories: [ HideSpawnMenu ]
+  components:
+  - type: WolfmedDamageCause # WOLFGATE(Wolfmed): leaves fragments behind
+    cause: Fragment
 
 - type: entity
   parent: NFPelletGlass

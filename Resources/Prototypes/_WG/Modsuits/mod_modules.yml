@@ -289,6 +289,7 @@
       damageContainers:
       - Inorganic
       - Silicon
+      - WGSiliconWolfmed # WOLFGATE(Wolfmed): the IPC
 
 - type: entity
   parent: BaseModsuitModule

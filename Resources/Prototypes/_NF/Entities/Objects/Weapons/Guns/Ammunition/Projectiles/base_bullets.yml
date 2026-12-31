@@ -42,6 +42,8 @@
   parent: NFBaseBullet
   abstract: true
   components:
+  - type: WolfmedDamageCause # WOLFGATE(Wolfmed): leaves fragments behind
+    cause: Fragment
   - type: Sprite
     layers:
     - state: pellet

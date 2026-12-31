@@ -1,0 +1,7 @@
+# WG-PORT(Company): Mono companies are Horizon character factions here. Nobody can pick this at character setup.
+- type: characterFaction
+  id: WGAds
+  name: wg-company-ads-name
+  desc: wg-company-ads-description
+  color: "#9B4DFF"
+  roundstart: false

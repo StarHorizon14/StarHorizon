@@ -129,6 +129,7 @@
         - ReagentId: Fiber
           Quantity: 20
   - type: Armor
+    coverage: [Torso, Arm, Leg] # WOLFGATE(Wolfmed): locational armour coverage
     modifiers:
       coefficients:
         Blunt: 0.90
@@ -165,6 +166,7 @@
   - type: Clothing
     sprite: _StarHorizon/Clothing/OuterClothing/Coats/inspector_trenchcoat.rsi
   - type: Armor
+    coverage: [Torso, Arm, Leg] # WOLFGATE(Wolfmed): locational armour coverage
     modifiers:
       coefficients:
         Blunt: 0.80
@@ -193,6 +195,7 @@
     heatingCoefficient: 0.1
     coolingCoefficient: 0.1
   - type: Armor
+    coverage: [Torso, Arm, Leg] # WOLFGATE(Wolfmed): locational armour coverage
     modifiers:
       coefficients:
         Slash: 0.95
@@ -222,6 +225,7 @@
     heatingCoefficient: 0.1
     coolingCoefficient: 0.1
   - type: Armor
+    coverage: [Torso, Arm, Leg] # WOLFGATE(Wolfmed): locational armour coverage
     modifiers:
       coefficients:
         Slash: 0.95

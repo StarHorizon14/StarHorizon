@@ -438,7 +438,7 @@
     boarder: true
   - type: WGCrewSuitUp
   - type: PressureImmunity
-  # WG-PORT(Shitmed): - type: BreathingImmunity
+  - type: BreathingImmunity
   bodies:
   - WGMobCrewBodyHuman
   - WGMobCrewBodyHuman

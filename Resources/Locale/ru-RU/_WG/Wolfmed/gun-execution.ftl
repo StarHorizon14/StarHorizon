@@ -1,0 +1,11 @@
+execution-popup-gun-initial-internal = Вы приставляете дуло { $weapon } к голове { $victim }.
+execution-popup-gun-initial-external = { $attacker } приставляет дуло { $weapon } к голове { $victim }.
+execution-popup-gun-complete-internal = Вы стреляете { $victim } в голову!
+execution-popup-gun-complete-external = { $attacker } стреляет { $victim } в голову!
+execution-popup-gun-clumsy-internal = Вы промахиваетесь мимо головы { $victim } и попадаете себе в ногу!
+execution-popup-gun-clumsy-external = { $attacker } промахивается мимо { $victim } и попадает себе в ногу!
+execution-popup-gun-empty = { $weapon } щёлкает.
+suicide-popup-gun-initial-internal = Вы вставляете дуло { $weapon } себе в рот.
+suicide-popup-gun-initial-external = { $attacker } вставляет дуло { $weapon } себе в рот.
+suicide-popup-gun-complete-internal = Вы стреляете себе в голову!
+suicide-popup-gun-complete-external = { $attacker } стреляет себе в голову!

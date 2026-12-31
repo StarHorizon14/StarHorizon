@@ -1,4 +1,5 @@
-﻿using Robust.Shared.GameStates;
+#if HORIZON_SURGERY // StarHorizon: replaced by Shitmed + Wolfmed (_Shitmed/Surgery, _WG/Wolfmed)
+using Robust.Shared.GameStates;
 using Robust.Shared.Prototypes;
 // Based on the RMC14.
 // https://github.com/RMC-14/RMC-14
@@ -28,3 +29,4 @@ public sealed partial class SurgeryStepOrganInsertComponent : Component
     [DataField(required: true)]
     public string Slot;
 }
+#endif

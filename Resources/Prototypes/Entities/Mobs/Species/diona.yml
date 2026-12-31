@@ -5,6 +5,19 @@
   id: BaseMobDiona
   abstract: true
   components:
+  - type: Targeting
+    targetOdds:
+      Head: 0.1
+      Torso: 0.3
+      Groin: 0.1
+      LeftArm: 0.1
+      LeftHand: 0.05
+      RightArm: 0.1
+      RightHand: 0.05
+      LeftLeg: 0.1
+      LeftFoot: 0.05
+      RightLeg: 0.1
+      RightFoot: 0.05
   - type: HumanoidAppearance
     species: Diona
   - type: Hunger
@@ -44,6 +57,12 @@
       methods: [Touch]
       effects:
       - !type:WashCreamPieReaction
+      - !type:WashChemicalBurns # WOLFGATE(Wolfmed)
+      - !type:WolfmedCoolOverheating # WOLFGATE(Wolfmed)
+    - reagents: [Ethanol, Bleach, Spaceacillin] # WOLFGATE(Wolfmed): antiseptics clean open wounds
+      methods: [Touch]
+      effects:
+      - !type:WolfmedCleanWounds
     - reagents: [ PlantBGone ]
       methods: [ Touch ]
       effects:

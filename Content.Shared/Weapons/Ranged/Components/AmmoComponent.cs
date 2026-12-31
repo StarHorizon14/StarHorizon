@@ -29,6 +29,12 @@ public sealed partial class CartridgeAmmoComponent : AmmoComponent
     public EntProtoId Prototype;
 
     /// <summary>
+    /// WOLFGATE(Wolfmed): overrides the gun's sound when this cartridge is used in an execution.
+    /// </summary>
+    [DataField]
+    public SoundSpecifier? SoundGunshot;
+
+    /// <summary>
     /// Is this cartridge spent?
     /// </summary>
     [DataField, AutoNetworkedField]

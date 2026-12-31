@@ -5,6 +5,13 @@
   description: The pain of using this is almost too great to bear.
   suffix: DEBUG
   components:
+  - type: WolfmedCoreProbe # WOLFGATE(Wolfmed)
+  - type: WolfmedHullPlate # WOLFGATE(Wolfmed)
+  - type: SurgeryTool # WOLFGATE(Wolfmed)
+  - type: Hemostat # WOLFGATE(Wolfmed)
+    speed: 0.6
+  - type: Retractor # WOLFGATE(Wolfmed)
+    speed: 0.35
   - type: Tag
     tags:
       - Debug

@@ -16,6 +16,7 @@ namespace Content.Shared.Body.Part
         Hand,
         Leg,
         Foot,
-        Tail
+        Tail,
+        Segment, // WG-PORT(BodyRig): a large part of a custom body, nothing here has one
     }
 }

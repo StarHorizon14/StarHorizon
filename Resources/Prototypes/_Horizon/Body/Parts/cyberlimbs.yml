@@ -2,10 +2,27 @@
 
 - type: entity
   id: PartCyber
-  parent: [BaseItem, BasePart]
+  parent: [WGWolfmedPartCybernetic, BasePartInorganic] # WOLFGATE(Wolfmed): cybernetic wounds; must stay first
   name: "cyber body part"
   abstract: true
   components:
+  - type: Cybernetics # Shitmed
+  - type: Damageable
+    damageContainer: WGInorganicWolfmed
+  - type: Destructible # no ashing trigger
+    thresholds:
+    - trigger:
+        !type:DamageTypeTrigger
+        damageType: Blunt
+        damage: 190
+      behaviors:
+      - !type:GibPartBehavior { }
+    - trigger:
+        !type:DamageTypeTrigger
+        damageType: Slash
+        damage: 210
+      behaviors:
+      - !type:GibPartBehavior { }
   - type: Extractable
     juiceSolution:
       reagents:

@@ -83,4 +83,5 @@
     damageContainers:
     - Inorganic
     - Silicon
+    - WGSiliconWolfmed # WOLFGATE(Wolfmed): the IPC
     - Biological

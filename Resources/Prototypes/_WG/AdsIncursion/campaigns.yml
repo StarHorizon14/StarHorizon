@@ -1,0 +1,194 @@
+# One ADS campaign per votable storyteller preset. Lists by tier run 0 (dormant) to 5 (overrun). Credits use the Reaver
+# grant: its stronghold amount is paid for a node, its patrol amount for a sweep, sentinel, interdictor or picket.
+
+- type: wgAdsCampaign
+  id: WGAdsCampaignQuiet
+  preset: WGEncounterPresetQuiet
+  faction: WGSectorFactionAds
+  firstNodeDelay: 70m
+  regroupDelay: 45m
+  spreadInterval: 25m
+  quietMinutes: 15
+  deployInterval: 100m
+  cellsPerNode: 8
+  maxNodes: 2
+  supportRange: 2
+  sweeps: [ 0, 1, 1, 1, 1, 2 ]
+  sweepInterval: 18m
+  interdictDwell: 90s
+  interdictCooldown: 10m
+  interdicts: [ 0, 1, 1, 1, 1, 2 ]
+  sentinelInterval: 25m
+  maxSentinelsByTier: [ 0, 0, 1, 1, 1, 2 ]
+  challengeTier: 2
+  challengeInterval: 35m
+  challengeDeadline: 10m
+  maxChallenges: 1
+  maxPickets: 3
+  tierThresholds: [ 10, 22, 40, 60, 80 ]
+  nodeBounty: [ 150000, 225000, 300000, 375000, 450000, 550000 ]
+  sweepBounty: 45000
+  interdictorBounty: 70000
+  # Each paid attacking ship past the first adds half the bounty, to at most two and a half times it.
+  shipBountyScale: 0.5
+  maxShipBountyScale: 2.5
+  # What more living players on the sector map multiply every bounty by; the highest bracket reached applies.
+  population:
+  - minPlayers: 25
+    bountyScale: 1.15
+  - minPlayers: 40
+    bountyScale: 1.3
+  - minPlayers: 55
+    bountyScale: 1.5
+  # Each ship that helps also gets a free repair at the Drydock, bound to it, one unused at a time.
+  nodeVoucher: WGDrydockRepairVoucher
+  sweepVoucher: WGDrydockRepairVoucher
+  retakeBounty: [ 16000, 20000, 24000, 28000, 32000, 40000 ]
+  credits:
+  - entity: FrontierUplinkCoin1
+    companies: [ FactionNFSD ]
+    stronghold: 60
+    patrol: 20
+  - entity: Doubloon1
+    companies: [ FactionSyndicate ]
+    stronghold: 60
+    patrol: 20
+  dreadnought: WGAdsDreadnought
+  dreadnoughtDelay: 20m
+  dreadnoughtBounty: 1200000
+  risingSound:
+    path: /Audio/_WG/AdsIncursion/aimalf.ogg
+  fallingSound:
+    path: /Audio/Misc/notice1.ogg
+  capitalSound:
+    path: /Audio/Misc/gamma.ogg
+  risingColor: "#9B4DFF"
+  fallingColor: "#3FB8AF"
+
+- type: wgAdsCampaign
+  id: WGAdsCampaignStandard
+  preset: WGEncounterPresetStandard
+  faction: WGSectorFactionAds
+  firstNodeDelay: 35m
+  regroupDelay: 30m
+  spreadInterval: 15m
+  quietMinutes: 10
+  deployInterval: 70m
+  cellsPerNode: 7
+  maxNodes: 3
+  supportRange: 2
+  sweeps: [ 0, 1, 1, 1, 2, 2 ]
+  sweepInterval: 12m
+  interdictDwell: 90s
+  interdictCooldown: 10m
+  interdicts: [ 0, 1, 1, 1, 2, 2 ]
+  sentinelInterval: 15m
+  maxSentinelsByTier: [ 0, 0, 1, 1, 2, 2 ]
+  challengeTier: 2
+  challengeInterval: 25m
+  challengeDeadline: 10m
+  maxChallenges: 1
+  maxPickets: 3
+  tierThresholds: [ 10, 25, 45, 70, 95 ]
+  nodeBounty: [ 150000, 225000, 300000, 375000, 450000, 550000 ]
+  sweepBounty: 45000
+  interdictorBounty: 70000
+  # Each paid attacking ship past the first adds half the bounty, to at most two and a half times it.
+  shipBountyScale: 0.5
+  maxShipBountyScale: 2.5
+  # What more living players on the sector map multiply every bounty by; the highest bracket reached applies.
+  population:
+  - minPlayers: 25
+    bountyScale: 1.15
+  - minPlayers: 40
+    bountyScale: 1.3
+  - minPlayers: 55
+    bountyScale: 1.5
+  # Each ship that helps also gets a free repair at the Drydock, bound to it, one unused at a time.
+  nodeVoucher: WGDrydockRepairVoucher
+  sweepVoucher: WGDrydockRepairVoucher
+  retakeBounty: [ 20000, 24000, 28000, 34000, 40000, 50000 ]
+  credits:
+  - entity: FrontierUplinkCoin1
+    companies: [ FactionNFSD ]
+    stronghold: 60
+    patrol: 20
+  - entity: Doubloon1
+    companies: [ FactionSyndicate ]
+    stronghold: 60
+    patrol: 20
+  dreadnought: WGAdsDreadnought
+  dreadnoughtDelay: 10m
+  dreadnoughtBounty: 1200000
+  risingSound:
+    path: /Audio/_WG/AdsIncursion/aimalf.ogg
+  fallingSound:
+    path: /Audio/Misc/notice1.ogg
+  capitalSound:
+    path: /Audio/Misc/gamma.ogg
+  risingColor: "#9B4DFF"
+  fallingColor: "#3FB8AF"
+
+- type: wgAdsCampaign
+  id: WGAdsCampaignDangerous
+  preset: WGEncounterPresetDangerous
+  faction: WGSectorFactionAds
+  firstNodeDelay: 25m
+  regroupDelay: 20m
+  spreadInterval: 9m
+  quietMinutes: 6
+  deployInterval: 45m
+  cellsPerNode: 6
+  maxNodes: 4
+  supportRange: 3
+  sweeps: [ 0, 1, 1, 2, 2, 3 ]
+  sweepInterval: 8m
+  interdictDwell: 90s
+  interdictCooldown: 10m
+  interdicts: [ 0, 1, 1, 2, 2, 3 ]
+  sentinelInterval: 10m
+  maxSentinelsByTier: [ 0, 1, 1, 2, 2, 3 ]
+  challengeTier: 2
+  challengeInterval: 15m
+  challengeDeadline: 10m
+  maxChallenges: 2
+  maxPickets: 3
+  tierThresholds: [ 12, 30, 55, 85, 115 ]
+  nodeBounty: [ 150000, 225000, 300000, 375000, 450000, 550000 ]
+  sweepBounty: 45000
+  interdictorBounty: 70000
+  # Each paid attacking ship past the first adds half the bounty, to at most two and a half times it.
+  shipBountyScale: 0.5
+  maxShipBountyScale: 2.5
+  # What more living players on the sector map multiply every bounty by; the highest bracket reached applies.
+  population:
+  - minPlayers: 25
+    bountyScale: 1.15
+  - minPlayers: 40
+    bountyScale: 1.3
+  - minPlayers: 55
+    bountyScale: 1.5
+  # Each ship that helps also gets a free repair at the Drydock, bound to it, one unused at a time.
+  nodeVoucher: WGDrydockRepairVoucher
+  sweepVoucher: WGDrydockRepairVoucher
+  retakeBounty: [ 24000, 30000, 36000, 44000, 52000, 60000 ]
+  credits:
+  - entity: FrontierUplinkCoin1
+    companies: [ FactionNFSD ]
+    stronghold: 60
+    patrol: 20
+  - entity: Doubloon1
+    companies: [ FactionSyndicate ]
+    stronghold: 60
+    patrol: 20
+  dreadnought: WGAdsDreadnought
+  dreadnoughtDelay: 6m
+  dreadnoughtBounty: 1200000
+  risingSound:
+    path: /Audio/_WG/AdsIncursion/aimalf.ogg
+  fallingSound:
+    path: /Audio/Misc/notice1.ogg
+  capitalSound:
+    path: /Audio/Misc/gamma.ogg
+  risingColor: "#9B4DFF"
+  fallingColor: "#3FB8AF"

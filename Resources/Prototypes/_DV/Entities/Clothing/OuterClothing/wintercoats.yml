@@ -9,6 +9,7 @@
   - type: Clothing
     sprite: _DV/Clothing/OuterClothing/WinterCoats/cc_warden_winter_coat.rsi
   - type: Armor
+    coverage: [Torso, Arm, Leg] # WOLFGATE(Wolfmed): locational armour coverage
     modifiers:
       coefficients:
         Blunt: 0.6

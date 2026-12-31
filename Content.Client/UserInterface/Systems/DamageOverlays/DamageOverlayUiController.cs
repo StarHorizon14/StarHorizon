@@ -98,7 +98,7 @@ public sealed partial class DamageOverlayUiController : UIController
                 FixedPoint2 painLevel = 0;
                 _overlay.PainLevel = 0;
 
-                if (!EntityManager.HasComponent<PainNumbnessComponent>(entity))
+                if (!EntityManager.HasComponent<PainNumbnessComponent>(entity) && !WolfmedPainOwnsVignette(entity)) // WOLFGATE(Wolfmed): HOOK 16, pain owns the vignette
                 {
                     foreach (var painDamageType in damageable.PainDamageGroups)
                     {

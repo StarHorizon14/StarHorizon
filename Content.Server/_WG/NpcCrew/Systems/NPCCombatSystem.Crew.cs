@@ -1,7 +1,7 @@
 using Content.Server._WG.NpcCrew;
 using Content.Server._WG.NpcCrew.Components;
 using Content.Server._WG.NpcCrew.Systems;
-// using Content.Shared._WG.Wolfmed.Consciousness; // WG-PORT(Wolfmed)
+using Content.Shared._WG.Wolfmed.Consciousness;
 using Content.Server.NPC.Components;
 using Content.Shared.ActionBlocker;
 using Content.Shared.Weapons.Ranged.Components;
@@ -42,7 +42,7 @@ public sealed partial class NPCCombatSystem
     /// </summary>
     public bool CanNpcShoot(EntityUid uid)
     {
-        return /* WG-PORT(Wolfmed): !HasComp<WolfmedDownedComponent>(uid) && */ _blocker.CanAttack(uid);
+        return !HasComp<WolfmedDownedComponent>(uid) && _blocker.CanAttack(uid);
     }
 
     /// <summary>Holds a crewman's next semi-automatic shot back, so a pistol doesn't fire at its full rate like a machine gun.</summary>

@@ -10,6 +10,7 @@
   - type: Clothing
     sprite: Clothing/Head/Hoods/rad.rsi
   - type: Armor
+    coverage: [Head] # WOLFGATE(Wolfmed): locational armour coverage
     modifiers:
       coefficients:
         Heat: 0.95
@@ -47,6 +48,7 @@
   - type: Clothing
     sprite: _StarHorizon/Clothing/Head/Hoods/Coat/hood_blueshield.rsi
   - type: Armor
+    coverage: [Head] # WOLFGATE(Wolfmed): locational armour coverage
     modifiers:
       coefficients:
         Heat: 0.95

@@ -302,20 +302,20 @@
     Ointment: 4
     Bloodpack: 3
     Tourniquet: 4
-    # WG-PORT(MissingProto): WGWolfmedSplint: 3
-    # WG-PORT(MissingProto): WGWolfmedSuture: 4
-    # WG-PORT(MissingProto): WGWolfmedSkinGraft: 2
-    # WG-PORT(MissingProto): WGWolfmedAnalgesicPen: 3
-    # WG-PORT(MissingProto): WGWolfmedOpiatePen: 2
-    # WG-PORT(MissingProto): WGWolfmedStimPen: 2
-    # WG-PORT(MissingProto): WGWolfmedNaloxonePen: 2
-    # WG-PORT(MissingProto): WGWolfmedAnalgesicPillCanister: 2
-    # WG-PORT(MissingProto): WGWolfmedOsteogenPillCanister: 2
+    WGWolfmedSplint: 3
+    WGWolfmedSuture: 4
+    WGWolfmedSkinGraft: 2
+    WGWolfmedAnalgesicPen: 3
+    WGWolfmedOpiatePen: 2
+    WGWolfmedStimPen: 2
+    WGWolfmedNaloxonePen: 2
+    WGWolfmedAnalgesicPillCanister: 2
+    WGWolfmedOsteogenPillCanister: 2
     PillCanisterTricordrazine: 2
-    # WG-PORT(MissingProto): WGMedkitSyntheticFilled: 2
+    WGMedkitSyntheticFilled: 2
     Cautery: 2
     Hemostat: 2
-    # WG-PORT(MissingProto): Bonesetter: 2
+    BoneSetter: 2
     BodyBagFolded: 2
     Scalpel: 2
     Retractor: 2
@@ -356,10 +356,10 @@
     ClothingEyesHudMedical: 1
     HandheldCrewMonitor: 1
     HypoMini: 1
-    # WG-PORT(MissingProto): WGWolfmedIvDripFlatpack: 1
-    # WG-PORT(MissingProto): WGWolfmedVentilatorFlatpack: 1
-    # WG-PORT(MissingProto): WGMachineAutodocFlatpack: 1
-    # WG-PORT(MissingProto): WGAutodocProgramDiskTransplant: 1
+    WGWolfmedIvDripFlatpack: 1
+    WGWolfmedVentilatorFlatpack: 1
+    WGMachineAutodocFlatpack: 1
+    WGAutodocProgramDiskTransplant: 1
     DefibrillatorCompact: 1
     CryoPodFlatpack: 1
     ChemMasterFlatpack: 1

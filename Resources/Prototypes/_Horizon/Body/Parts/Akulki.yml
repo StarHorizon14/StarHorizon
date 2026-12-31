@@ -2,10 +2,12 @@
 # TODO BODY: Part damage
 - type: entity
   id: PartAkulki
-  parent: [BaseItem, BasePart]
+  parent: [BasePart]
   name: "Akulki body part"
   abstract: true
   components:
+  - type: BodyPart # Shitmed
+    species: Akulki
   - type: Extractable
     juiceSolution:
       reagents:

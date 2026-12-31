@@ -28,30 +28,29 @@
   - type: Loadout
     prototypes: [ WGCrewSurgeonGear ]
   # He scrubs in: without this every hand step at a table would poison the patient for unsterile surgery.
-  # WG-PORT(Wolfmed): - type: Sanitized
+  - type: Sanitized
 
 # What a surgeon works from at an operating table, held off the map: a pod's library, triage, tools, tray and
 # reservoirs. It never holds a patient, and it says nothing.
-# WG-PORT(Wolfmed): the surgeon works from a Wolfmed autodoc, which StarHorizon lacks.
-# - type: entity
-#   parent: WGMachineAutodoc
-#   id: WGCrewSurgeonInstruments
-#   name: surgeon's instruments
-#   categories: [ HideSpawnMenu, DoNotMap ]
-#   components:
-#   # WG-PORT(Wolfmed): - type: Autodoc
-#   #   voice: WGCrewSurgeonSilent
-#   #   basePrograms:
-#   #   - WGWolfmedAutodocProgramBase
-#   #   - WGWolfmedAutodocProgramTransplant
-#   #   - WGWolfmedAutodocProgramLimb
-#   #   - WGWolfmedAutodocProgramNeuro
-#   #   - WGWolfmedAutodocProgramCavity
-#
-# - type: autodocVoice
-#   id: WGCrewSurgeonSilent
-#   lines: {}
-#   events: {}
+- type: entity
+  parent: WGMachineAutodoc
+  id: WGCrewSurgeonInstruments
+  name: surgeon's instruments
+  categories: [ HideSpawnMenu, DoNotMap ]
+  components:
+  - type: Autodoc
+    voice: WGCrewSurgeonSilent
+    basePrograms:
+    - WGWolfmedAutodocProgramBase
+    - WGWolfmedAutodocProgramTransplant
+    - WGWolfmedAutodocProgramLimb
+    - WGWolfmedAutodocProgramNeuro
+    - WGWolfmedAutodocProgramCavity
+
+- type: autodocVoice
+  id: WGCrewSurgeonSilent
+  lines: {}
+  events: {}
 
 - type: startingGear
   id: WGCrewParamedicGear

@@ -101,6 +101,9 @@ public sealed partial class IngestionSystem : EntitySystem
         if (ev.Handled)
             return;
 
+        if (HasComp<Content.Shared.Body.Part.BodyPartComponent>(entity)) // WOLFGATE(Wolfmed): a severed limb in hand is for reattaching
+            return;
+
         ev.Handled = TryIngest(ev.User, entity);
     }
 
@@ -110,6 +113,9 @@ public sealed partial class IngestionSystem : EntitySystem
     private void OnEdibleInteract(Entity<EdibleComponent> entity, ref AfterInteractEvent args)
     {
         if (args.Handled || args.Target == null || !args.CanReach)
+            return;
+
+        if (HasComp<Content.Shared.Body.Part.BodyPartComponent>(entity)) // WOLFGATE(Wolfmed): a severed limb in hand is for reattaching
             return;
 
         args.Handled = TryIngest(args.User, args.Target.Value, entity);

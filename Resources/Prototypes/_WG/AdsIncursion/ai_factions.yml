@@ -1,0 +1,12 @@
+# The Automated Defense System's crews, set up as WGPdvNavy is: hostile to every faction that is not neutral to it.
+# Neutral to pets and the harmless, but not to PirateNF: the Reavers are its enemy.
+- type: npcFaction
+  id: WGAds
+  friendly:
+  - WGAds
+  neutral:
+  - Cat
+  - PetsNT
+  - Mouse
+  - SimpleNeutral
+  defaultHostile: true

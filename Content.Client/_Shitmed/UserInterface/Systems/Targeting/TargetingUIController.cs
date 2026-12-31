@@ -1,0 +1,93 @@
+using Content.Client.Gameplay;
+using Content.Client._Shitmed.UserInterface.Systems.Targeting.Widgets;
+using Content.Shared._Shitmed.Targeting;
+using Content.Client._Shitmed.Targeting;
+using Content.Shared._Shitmed.Targeting.Events;
+using Robust.Client.UserInterface.Controllers;
+using Robust.Client.Player;
+
+namespace Content.Client._Shitmed.UserInterface.Systems.Targeting;
+
+public sealed partial class TargetingUIController : UIController, IOnStateEntered<GameplayState>, IOnSystemChanged<TargetingSystem>
+{
+    [Dependency] private IEntityManager _entManager = default!;
+    [Dependency] private IEntityNetworkManager _net = default!;
+    [Dependency] private IPlayerManager _playerManager = default!;
+
+    private TargetingComponent? _targetingComponent;
+    private TargetingControl? TargetingControl => UIManager.GetActiveUIWidgetOrNull<TargetingControl>();
+
+    public void OnSystemLoaded(TargetingSystem system)
+    {
+        system.TargetingStartup += AddTargetingControl;
+        system.TargetingShutdown += RemoveTargetingControl;
+        system.TargetChange += CycleTarget;
+    }
+
+    public void OnSystemUnloaded(TargetingSystem system)
+    {
+        system.TargetingStartup -= AddTargetingControl;
+        system.TargetingShutdown -= RemoveTargetingControl;
+        system.TargetChange -= CycleTarget;
+    }
+
+    public void OnStateEntered(GameplayState state)
+    {
+        if (TargetingControl == null)
+            return;
+
+        TargetingControl.SetTargetDollVisible(_targetingComponent != null);
+
+        if (_targetingComponent != null)
+            TargetingControl.SetBodyPartsVisible(_targetingComponent.Target);
+
+        // WOLFGATE(LimbTargeting): which of the zone's limbs
+        if (_targetingComponent != null)
+            WgShowTarget(_targetingComponent);
+    }
+
+    public void AddTargetingControl(TargetingComponent component)
+    {
+        _targetingComponent = component;
+
+        if (TargetingControl != null)
+        {
+            TargetingControl.SetTargetDollVisible(_targetingComponent != null);
+
+            if (_targetingComponent != null)
+                TargetingControl.SetBodyPartsVisible(_targetingComponent.Target);
+
+            WgShowTarget(component); // WOLFGATE(LimbTargeting): which of the zone's limbs
+        }
+
+    }
+
+    public void RemoveTargetingControl()
+    {
+        if (TargetingControl != null)
+            TargetingControl.SetTargetDollVisible(false);
+
+        _targetingComponent = null;
+    }
+
+    public void CycleTarget(TargetBodyPart bodyPart)
+    {
+        if (_playerManager.LocalEntity is not { } user
+            || !_entManager.TryGetComponent<TargetingComponent>(user, out var targetingComponent) // WOLFGATE(Wolfmed): GetComponent threw for an aghost using the analyzer doll
+            || TargetingControl == null)
+            return;
+
+        var player = _entManager.GetNetEntity(user);
+        if (bodyPart != targetingComponent.Target || _wgAimed.Part != bodyPart) // WOLFGATE(LimbTargeting): the server's answer to the last pick may not be here yet
+        {
+            var msg = new TargetChangeEvent(player, bodyPart);
+            _net.SendSystemNetworkMessage(msg);
+            TargetingControl?.SetBodyPartsVisible(bodyPart);
+            WgTargeted(bodyPart); // WOLFGATE(LimbTargeting): any of the zone's limbs
+        }
+        // WOLFGATE(LimbTargeting) START: the same zone again is the next of its limbs
+        else
+            WgCycleLimb(bodyPart);
+        // WOLFGATE END
+    }
+}

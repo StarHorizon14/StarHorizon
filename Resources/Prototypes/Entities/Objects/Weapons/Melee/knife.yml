@@ -33,8 +33,8 @@
     useSound:
       path: /Audio/Items/Culinary/chop.ogg
   - type: Scalpel
+    speed: 0.65
   - type: SurgeryTool
-    successRate: 0.9
     startSound:
       path: /Audio/_Horizon/Medical/Surgery/scalpel1.ogg
     endSound:
@@ -68,6 +68,10 @@
   id: ButchCleaver
   description: A huge blade used for chopping and chopping up meat. This includes clowns and clown-by-products.
   components:
+  - type: BoneSaw # WOLFGATE(Wolfmed)
+    speed: 0.5
+  - type: Scalpel # WOLFGATE(Wolfmed)
+    speed: 0.3
   - type: Tag
     tags:
     - Knife
@@ -240,7 +244,6 @@
   - type: DisarmMalus
     malus: 0.225
   - type: SurgeryTool
-    successRate: 0.7
     startSound:
       path: /Audio/_Horizon/Medical/Surgery/scalpel1.ogg
     endSound:

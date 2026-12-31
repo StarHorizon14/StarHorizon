@@ -45,6 +45,7 @@ public abstract partial class SharedBedSystem : EntitySystem
     private void OnHealMapInit(Entity<HealOnBuckleComponent> ent, ref MapInitEvent args)
     {
         _actConts.EnsureAction(ent.Owner, ref ent.Comp.SleepAction, SleepingSystem.SleepActionId);
+        EnsureComp<Content.Shared._WG.Wolfmed.Compat.WolfmedBedHealMarkerComponent>(ent); // WOLFGATE(Wolfmed): WolfmedBedHealMarkerSystem, this pair takes one subscriber
         Dirty(ent);
     }
 

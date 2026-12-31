@@ -29,6 +29,12 @@
   - type: HeldSpeedModifier
   - type: ToggleableClothing
     clothingPrototype: ClothingHeadHelmetHardsuitMercenary
+  # WOLFGATE(ArmorSpecialization)
+  - type: WGWoundWard
+    examine: wg-armor-spec-spall-liner-examine
+    blocks:
+    - WGWolfmedLodgedRoundWound
+    - WGWolfmedShrapnelWound
 
 - type: entity
   parent: ClothingOuterHardsuitMercenary
@@ -69,6 +75,14 @@
   - type: HeldSpeedModifier
   - type: ToggleableClothing
     clothingPrototype: ClothingHeadHelmetHardsuitPilot
+  # WOLFGATE(ArmorSpecialization)
+  - type: WGSuitThrusters
+  - type: WGWoundWard
+    examine: wg-armor-spec-impact-dampers-examine
+    blockRules:
+    - WGWolfmedRuleDislocationThrown
+    hardens:
+      WGWolfmedConcussionWound: 2
 
 #ERT Mail Carrier Hardsuit
 - type: entity
@@ -117,6 +131,13 @@
   - type: Construction
     graph: AnCoUpgradeMaximPrototype
     node: start
+  # WOLFGATE(ArmorSpecialization)
+  - type: WGAblativeCoat
+    damageType: Heat
+    maxCharge: 80
+    charge: 80
+    regenRate: 10
+    examine: wg-armor-spec-fire-rated-examine
 
 # Syndicate NPC hard suit, unremoveable
 - type: entity
@@ -217,6 +238,11 @@
     sprite: _Horizon/Clothing/OuterClothing/Hardsuits/NFSDSuits/nfsd_sheriff.rsi #_NF/Clothing/OuterClothing/Hardsuits/nfsd_sheriff.rsi
   - type: ToggleableClothing
     clothingPrototype: ClothingHeadHelmetHardsuitNfsdSheriff
+  # WOLFGATE(ArmorSpecialization)
+  - type: WGWoundWard
+    examine: wg-armor-spec-concussion-ward-examine
+    blocks:
+    - WGWolfmedConcussionWound
 
 - type: entity
   parent: ClothingOuterHardsuitNfsdBronze
@@ -355,6 +381,12 @@
     clothingPrototype: ClothingHeadHelmetHardsuitScaf
   - type: PirateBountyItem
     id: ClothingOuterHardsuitScaf
+  # WOLFGATE(ArmorSpecialization)
+  - type: WGWoundWard
+    examine: wg-armor-spec-spall-liner-examine
+    blocks:
+    - WGWolfmedLodgedRoundWound
+    - WGWolfmedShrapnelWound
 
 # Tactical Maid Hardsuit
 
@@ -388,6 +420,12 @@
   - type: HeldSpeedModifier
   - type: ToggleableClothing
     clothingPrototype: ClothingHeadHelmetHardsuitTacticalMaid
+  # WOLFGATE(ArmorSpecialization)
+  - type: WGDeconCoating
+  - type: WGWoundWard
+    examine: wg-armor-spec-tendon-ward-examine
+    blocks:
+    - WGWolfmedTendonCutWound
 
 - type: entity
   parent: [BaseC3PirateContraband, ClothingOuterHardsuitBaseNF, ContrabandClothing]
@@ -417,6 +455,9 @@
   - type: ClothingSpeedModifier
     walkModifier: 0.85
     sprintModifier: 0.75
+  # WOLFGATE(ArmorSpecialization)
+  - type: WGLimbLock
+    breakthrough: 40
 
 #Rogue Suit
 - type: entity

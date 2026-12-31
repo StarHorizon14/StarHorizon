@@ -31,6 +31,15 @@
   id: HydroponicsToolClippers
   description: A tool used to take samples from plants.
   components:
+  - type: SurgeryTool # WOLFGATE(Wolfmed)
+    startSound:
+      path: /Audio/_Horizon/Medical/Surgery/retractor1.ogg
+    endSound:
+      path: /Audio/_Horizon/Medical/Surgery/retractor2.ogg
+  - type: Hemostat # WOLFGATE(Wolfmed)
+    speed: 0.6
+  - type: Retractor # WOLFGATE(Wolfmed)
+    speed: 0.35
   - type: WorldItem # Horizon Bothany
     overridePrefix: icon_world # Horizon Bothany
   - type: Tag
@@ -87,6 +96,11 @@
   id: HydroponicsToolHatchet
   description: A very sharp axe blade upon a short fibremetal handle. It has a long history of chopping things, but now it is used for chopping wood.
   components:
+  - type: SurgeryTool # WOLFGATE(Wolfmed)
+    startSound:
+      path: /Audio/_Horizon/Medical/Surgery/saw.ogg
+  - type: BoneSaw # WOLFGATE(Wolfmed)
+    speed: 0.35
   - type: WorldItem # Horizon Bothany
     overridePrefix: icon_world # Horizon Bothany
   - type: Tag

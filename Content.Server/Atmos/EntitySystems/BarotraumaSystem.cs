@@ -219,6 +219,10 @@ namespace Content.Server.Atmos.EntitySystems
                 if (totalDamage >= barotrauma.MaxDamage)
                     continue;
 
+                // WOLFGATE(Wolfmed): M3: P23, a wound host takes pressure damage with no origin, so it lands on a part by
+                // weight and under the ambient per-part ceiling like any environmental harm, not on its own doll's pick.
+                EntityUid? origin = HasComp<Content.Shared._Onyx.Wounds.WoundHostComponent>(uid) ? null : uid;
+
                 var pressure = 1f;
 
                 if (_atmosphereSystem.GetContainingMixture(uid) is {} mixture)
@@ -237,7 +241,7 @@ namespace Content.Server.Atmos.EntitySystems
                 if (pressure <= Atmospherics.HazardLowPressure)
                 {
                     // Deal damage and ignore resistances. Resistance to pressure damage should be done via pressure protection gear.
-                    _damageableSystem.TryChangeDamage(uid, barotrauma.Damage * Atmospherics.LowPressureDamage, true, false);
+                    _damageableSystem.TryChangeDamage(uid, barotrauma.Damage * Atmospherics.LowPressureDamage, true, false, origin: origin, canSever: false, originFlag: DamageableSystem.DamageOriginFlag.Barotrauma); // WOLFGATE(Wolfmed): M3: origin
 
                     if (!barotrauma.TakingDamage)
                     {
@@ -252,7 +256,7 @@ namespace Content.Server.Atmos.EntitySystems
                     var damageScale = MathF.Min(((pressure / Atmospherics.HazardHighPressure) - 1) * Atmospherics.PressureDamageCoefficient, Atmospherics.MaxHighPressureDamage);
 
                     // Deal damage and ignore resistances. Resistance to pressure damage should be done via pressure protection gear.
-                    _damageableSystem.TryChangeDamage(uid, barotrauma.Damage * damageScale, true, false);
+                    _damageableSystem.TryChangeDamage(uid, barotrauma.Damage * damageScale, true, false, origin: origin, canSever: false, originFlag: DamageableSystem.DamageOriginFlag.Barotrauma); // WOLFGATE(Wolfmed): M3: origin
 
                     if (!barotrauma.TakingDamage)
                     {

@@ -1,4 +1,4 @@
-// using Content.Shared._WG.Wolfmed.Autodoc; // WG-PORT(Wolfmed)
+using Content.Shared._WG.Wolfmed.Autodoc;
 using Content.Shared.DoAfter;
 using Robust.Shared.Prototypes;
 
@@ -84,9 +84,6 @@ public enum WGCrewMedicAction : byte
     /// <summary>A surgeon operated by hand at a table, the pod being busy or missing.</summary>
     TableSurgery,
 
-    /// <summary>WG-PORT(Wolfmed): a blood pack for lost blood, used by StarHorizon's medics.</summary>
-    Blood,
-
     /// <summary>A brute auto-injector for heavy brute damage.</summary>
     BrutePen,
 
@@ -117,10 +114,6 @@ public sealed partial class WGCrewMedicComponent : Component
     /// <summary>The item whose effect dresses a bleeding part.</summary>
     [DataField]
     public EntProtoId Gauze = "Gauze";
-
-    /// <summary>WG-PORT(Wolfmed): the item that restores lost blood, used by StarHorizon's medics.</summary>
-    [DataField]
-    public EntProtoId Bloodpack = "Bloodpack";
 
     /// <summary>The item whose effect patches brute damage.</summary>
     [DataField]
@@ -179,8 +172,7 @@ public sealed partial class WGCrewMedicComponent : Component
     /// antibiotic. Whatever is in the reservoirs he tops back up to full before each run.
     /// </summary>
     [DataField]
-    // WG-PORT(Wolfmed): Wolfgate fills these from "WGWolfmedOpiateChemistryBottle" and "WGSpaceacillinChemistryBottle".
-    public List<EntProtoId> Reservoirs = new();
+    public List<EntProtoId> Reservoirs = new() { "WGWolfmedOpiateChemistryBottle", "WGSpaceacillinChemistryBottle" };
 
     /// <summary>Autodoc runs a surgeon starts for one patient before he takes them back to a bed.</summary>
     [DataField]
@@ -191,8 +183,7 @@ public sealed partial class WGCrewMedicComponent : Component
     /// are his hands' tools, its reservoirs his anaesthetic.
     /// </summary>
     [DataField]
-    // WG-PORT(Wolfmed): "WGCrewSurgeonInstruments" in Wolfgate, a Wolfmed autodoc; restore with the surgeon.
-    public EntProtoId? Instruments;
+    public EntProtoId Instruments = "WGCrewSurgeonInstruments";
 
     /// <summary>Procedures a surgeon does by hand for one patient before he takes them back to a bed.</summary>
     [DataField]
@@ -230,8 +221,8 @@ public sealed partial class WGCrewMedicComponent : Component
     public EntityUid? Kit;
 
     /// <summary>The procedure he is doing by hand.</summary>
-    // [ViewVariables]
-    // public AutodocProcedureEntry? Procedure; // WG-PORT(Wolfmed)
+    [ViewVariables]
+    public AutodocProcedureEntry? Procedure;
 
     /// <summary>The step of <see cref="Procedure"/> under way.</summary>
     [ViewVariables]

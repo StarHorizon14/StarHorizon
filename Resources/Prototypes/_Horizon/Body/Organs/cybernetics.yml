@@ -20,7 +20,7 @@
         reagents:
         - ReagentId: UncookedAnimalProteins
           Quantity: 5
-  - type: OrganDamage
+  - type: OrganTransplantDamage
     insertDamage:
       types:
         Poison: -80
@@ -55,7 +55,7 @@
         reagents:
         - ReagentId: UncookedAnimalProteins
           Quantity: 5
-  - type: OrganDamage
+  - type: OrganTransplantDamage
     insertDamage:
       types:
         Poison: -80
@@ -91,7 +91,7 @@
         reagents:
         - ReagentId: UncookedAnimalProteins
           Quantity: 5
-  - type: OrganDamage
+  - type: OrganTransplantDamage
     insertDamage:
       types:
         Poison: -120
@@ -122,7 +122,7 @@
     groups:
     - id: Gas
       rateModifier: 75.0
-  - type: OrganDamage
+  - type: OrganTransplantDamage
     insertDamage:
       types:
         Asphyxiation: -120
@@ -153,7 +153,7 @@
     groups:
     - id: Gas
       rateModifier: 50.0
-  - type: OrganDamage
+  - type: OrganTransplantDamage
     insertDamage:
       types:
         Asphyxiation: -90
@@ -184,7 +184,7 @@
     groups:
     - id: Gas
       rateModifier: 100.0
-  - type: OrganDamage
+  - type: OrganTransplantDamage
     insertDamage:
       types:
         Poison: -15
@@ -219,7 +219,7 @@
     - id: Medicine
     - id: Poison
     - id: Narcotic
-  - type: OrganDamage
+  - type: OrganTransplantDamage
     insertDamage:
       types:
         Shock: -80
@@ -249,7 +249,7 @@
     - id: Medicine
     - id: Poison
     - id: Narcotic
-  - type: OrganDamage
+  - type: OrganTransplantDamage
     insertDamage:
       types:
         Shock: -80
@@ -279,7 +279,7 @@
     - id: Medicine
     - id: Poison
     - id: Narcotic
-  - type: OrganDamage
+  - type: OrganTransplantDamage
     insertDamage:
       types:
         Shock: -100
@@ -309,7 +309,7 @@
     groups:
     - id: Alcohol
       rateModifier: 0.1
-  - type: OrganDamage
+  - type: OrganTransplantDamage
     insertDamage:
       types:
         Poison: -75
@@ -339,7 +339,7 @@
     groups:
     - id: Alcohol
       rateModifier: 0.2
-  - type: OrganDamage
+  - type: OrganTransplantDamage
     insertDamage:
       types:
         Poison: -75
@@ -369,7 +369,7 @@
     groups:
     - id: Alcohol
       rateModifier: 0.2
-  - type: OrganDamage
+  - type: OrganTransplantDamage
     insertDamage:
       types:
         Poison: -75
@@ -398,7 +398,7 @@
     maxReagents: 5
     metabolizerTypes: [Human]
     removeEmpty: true
-  - type: OrganDamage
+  - type: OrganTransplantDamage
     insertDamage:
       types:
         Poison: -5
@@ -428,7 +428,7 @@
     maxReagents: 5
     metabolizerTypes: [Human]
     removeEmpty: true
-  - type: OrganDamage
+  - type: OrganTransplantDamage
     insertDamage:
       types:
         Poison: -10
@@ -458,7 +458,7 @@
     maxReagents: 10
     metabolizerTypes: [Arachnid]
     removeEmpty: true
-  - type: OrganDamage
+  - type: OrganTransplantDamage
     insertDamage:
       types:
         Poison: -20

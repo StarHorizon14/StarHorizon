@@ -608,6 +608,7 @@ public sealed partial class ShuttleMapControl : BaseShuttleControl
         var viewBox = GetVisibleWorldBox();
         DrawTacticalMapBackground(handle, matty, viewBox);
         // Horizon: border rings of stars (solar boost zone) and black holes (pull / hazard / event horizon)
+        DrawSectorTerritory(handle, matty); // WOLFGATE(SectorControl): faction territory fills, borders and legend on the sector map.
         SectorBodyRings.Draw(handle, EntManager, _xformSystem, ViewingMap, worldPoint => MapToScreen(worldPoint, matty), MinimapScale, PixelRect);
         _sectorIcons.Draw(handle, EntManager, _xformSystem, ViewingMap, worldPoint => MapToScreen(worldPoint, matty), MinimapScale, PixelRect);
         var viewportObjects = GetViewportMapObjects(matty, mapObjects);

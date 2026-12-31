@@ -4,6 +4,17 @@
   id: Welder
   description: "Melts anything as long as it's fueled, don't forget your eye protection!"
   components:
+  - type: SurgeryTool # WOLFGATE(Wolfmed)
+    startSound:
+      collection: Welder
+    endSound:
+      collection: WelderOff
+  - type: Cautery # WOLFGATE(Wolfmed)
+    speed: 0.7
+  - type: WolfmedRepairSound # WOLFGATE(Wolfmed)
+    endSound:
+      collection: WGWolfmedWoundBurn
+  - type: WolfmedHullWeld # WOLFGATE(Wolfmed)
   - type: EmitSoundOnLand
     sound:
       path: /Audio/Items/welder_drop.ogg
@@ -108,11 +119,15 @@
   - type: WeldingHealing # Same as Brutepack - Estacao Pirata IPCs
     damageContainers:
       - Silicon
+      - WGSiliconWolfmed # WOLFGATE(Wolfmed): the IPC
+      - WGInorganicWolfmed # WOLFGATE(Wolfmed): IPC parts and cybernetic limbs
     damage:
       types:
         Blunt: -15
         Piercing: -15
         Slash: -15
+        Cold: -15 # WOLFGATE(Wolfmed): frost-cracked and acid-eaten plating
+        Caustic: -15
 
 - type: entity
   name: industrial welding tool

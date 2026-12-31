@@ -1,3 +1,5 @@
+using Content.Server.Atmos.EntitySystems;
+using Content.Shared._Onyx.Wounds;
 using Content.Server.Silicon.WeldingHealing;
 using Content.Shared.Chemistry.Components;
 using Content.Shared.Silicon.WeldingHealing;
@@ -13,22 +15,26 @@ using SharedToolSystem = Content.Shared.Tools.Systems.SharedToolSystem;
 
 namespace Content.Server.Silicon.WeldingHealable;
 
-public sealed class WeldingHealableSystem : SharedWeldingHealableSystem
+public sealed partial class WeldingHealableSystem : SharedWeldingHealableSystem
 {
     [Dependency] private readonly SharedToolSystem _toolSystem = default!;
     [Dependency] private readonly DamageableSystem _damageableSystem = default!;
     [Dependency] private readonly SharedPopupSystem _popup = default!;
     [Dependency] private readonly SharedSolutionContainerSystem _solutionContainer = default!;
 
+    [Dependency] private readonly SharedBodySystem _bodySystem = default!; // WOLFGATE(Wolfmed)
+
     public override void Initialize()
     {
-        SubscribeLocalEvent<WeldingHealableComponent, InteractUsingEvent>(Repair);
+        InitializeWoundRepair(); // WOLFGATE(Wolfmed): W6, wound hosts repair through the _WG partial, ahead of FlammableSystem.
+        SubscribeLocalEvent<WeldingHealableComponent, InteractUsingEvent>(Repair,
+            before: [typeof(FlammableSystem)]); // WOLFGATE(Wolfmed)
         SubscribeLocalEvent<WeldingHealableComponent, SiliconRepairFinishedEvent>(OnRepairFinished);
     }
 
     private void OnRepairFinished(EntityUid uid, WeldingHealableComponent healableComponent, SiliconRepairFinishedEvent args)
     {
-        if (args.Cancelled || args.Used == null
+        if (HasComp<WoundHostComponent>(uid) || args.Cancelled || args.Used == null // WOLFGATE(Wolfmed): W6
             || !TryComp<DamageableComponent>(args.Target, out var damageable)
             || !TryComp<WeldingHealingComponent>(args.Used, out var component)
             || damageable.DamageContainerID is null
@@ -64,7 +70,7 @@ public sealed class WeldingHealableSystem : SharedWeldingHealableSystem
     }
     private void Repair(EntityUid uid, WeldingHealableComponent healableComponent, InteractUsingEvent args)
     {
-        if (args.Handled
+        if (HasComp<WoundHostComponent>(uid) || args.Handled // WOLFGATE(Wolfmed): W6
             || !EntityManager.TryGetComponent(args.Used, out WeldingHealingComponent? component)
             || !EntityManager.TryGetComponent(args.Target, out DamageableComponent? damageable)
             || damageable.DamageContainerID is null

@@ -158,6 +158,13 @@ public sealed partial class DoAfterArgs
     [DataField]
     public bool BlockDuplicate = true;
 
+    /// <summary>
+    /// Goobstation
+    /// Whether the delay multiplier event should be raised
+    /// </summary>
+    [DataField]
+    public bool MultiplyDelay = true;
+
     //TODO: User pref to not cancel on second use on specific doafters
     /// <summary>
     ///     If true, this will cancel any duplicate DoAfters when attempting to add a new DoAfter. See also
@@ -266,6 +273,7 @@ public sealed partial class DoAfterArgs
         RequireCanInteract = other.RequireCanInteract;
         AttemptFrequency = other.AttemptFrequency;
         BlockDuplicate = other.BlockDuplicate;
+        MultiplyDelay = other.MultiplyDelay; // Goobstation
         CancelDuplicate = other.CancelDuplicate;
         DuplicateCondition = other.DuplicateCondition;
 

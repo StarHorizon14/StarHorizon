@@ -7,6 +7,9 @@
   parent: PelletClusterLethal
   id: NFPelletClusterLethal
   categories: [ HideSpawnMenu ]
+  components:
+  - type: WolfmedDamageCause # WOLFGATE(Wolfmed): leaves fragments behind
+    cause: Fragment
 
 - type: entity
   parent: PelletClusterIncendiary

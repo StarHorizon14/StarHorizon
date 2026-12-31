@@ -6,6 +6,8 @@
   - Brutepack
   - Ointment
   - Gauze
+  - WGWolfmedSkinGraft # WOLFGATE(Wolfmed)
+  - WGWolfmedSuture # WOLFGATE(Wolfmed)
 
 - type: latheRecipePack
   id: BasicChemistryStatic
@@ -73,6 +75,7 @@
   - MedkitAdvanced
   - MedkitRadiation
   - MedkitCombat
+  - WGMedkitSynthetic # WOLFGATE(Wolfmed)
 
 - type: latheRecipePack
   id: MedicalBoardsStatic

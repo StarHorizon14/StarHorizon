@@ -88,6 +88,7 @@
   - type: ModifyStandingUpTime
     multiplier: 0.5
   - type: Armor
+    coverage: [Foot] # WOLFGATE(Wolfmed): locational armour coverage
     modifiers:
       coefficients:
         Blunt: 0.9
@@ -135,6 +136,7 @@
   - type: ModifyStandingUpTime
     multiplier: 0.5
   - type: Armor
+    coverage: [Foot] # WOLFGATE(Wolfmed): locational armour coverage
     modifiers:
       coefficients:
         Blunt: 0.9
@@ -369,6 +371,7 @@
   - type: ModifyStandingUpTime
     multiplier: 0.5
   - type: Armor
+    coverage: [Foot] # WOLFGATE(Wolfmed): locational armour coverage
     modifiers:
       coefficients:
         Blunt: 0.95

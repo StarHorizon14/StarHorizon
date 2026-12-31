@@ -33,8 +33,9 @@ public sealed partial class LimbSystem //: SharedLimbSystem
             });
     }
 
-    private void AddLimb(EntityUid bodyId, string slot, Entity<BodyPartComponent> limb)
+    private void AddLimb(EntityUid bodyId, Entity<BodyPartComponent> limb)
     {
+        // A hand of its own is given by HandsSystem; one that came inside an attached arm raises no event of its own.
         switch (limb.Comp.PartType)
         {
             case BodyPartType.Arm:
@@ -44,7 +45,8 @@ public sealed partial class LimbSystem //: SharedLimbSystem
                 foreach (var slotId in limb.Comp.Children.Keys)
                 {
                     var slotFullId = SharedBodySystem.GetPartSlotContainerId(slotId);
-                    var child = _containers.GetContainer(limb, slotFullId);
+                    if (!_containers.TryGetContainer(limb, slotFullId, out var child))
+                        continue;
 
                     foreach (var containedEnt in child.ContainedEntities)
                     {
@@ -54,22 +56,12 @@ public sealed partial class LimbSystem //: SharedLimbSystem
                     }
                 }
                 break;
-            case BodyPartType.Hand:
-                _hands.AddHand(bodyId, SharedBodySystem.GetPartSlotContainerId(slot), limb.Comp.Symmetry == BodyPartSymmetry.Left ? HandLocation.Left : HandLocation.Right);
-                break;
             case BodyPartType.Leg:
                 if (limb.Comp.Children.Keys.Count == 0)
                     _body.TryCreatePartSlot(limb, limb.Comp.Symmetry == BodyPartSymmetry.Left ? "left foot" : "right foot", BodyPartType.Foot, out _);
                 break;
-            case BodyPartType.Foot:
-            case BodyPartType.Other:
-            case BodyPartType.Torso:
-            case BodyPartType.Head:
-            case BodyPartType.Tail:
-                break;
-            default:
-                throw new ArgumentOutOfRangeException();
         }
+
         foreach (var comp in EntityManager.GetComponents(limb))
         {
             if (comp is not IImplantable)
@@ -99,45 +91,16 @@ public sealed partial class LimbSystem //: SharedLimbSystem
         }
     }
 
-    private void RemoveLimb(EntityUid bodyId, Entity<TransformComponent, MetaDataComponent, BodyPartComponent> limb)
+    // Hands and feet drop off a removed arm or leg by themselves, SharedBodySystem.RemovePartChildren.
+    private void RemoveLimb(EntityUid bodyId, EntityUid limb)
     {
-        switch (limb.Comp3.PartType)
-        {
-            case BodyPartType.Arm:
-                foreach (var limbSlotId in limb.Comp3.Children.Keys)
-                {
-                    var child = _containers.GetContainer(limb, SharedBodySystem.GetPartSlotContainerId(limbSlotId));
-
-                    foreach (var containedEnt in child.ContainedEntities)
-                    {
-                        if (TryComp(containedEnt, out BodyPartComponent? innerPart)
-                            && innerPart.PartType == BodyPartType.Hand)
-                            _hands.RemoveHand(bodyId, SharedBodySystem.GetPartSlotContainerId(limbSlotId));
-                    }
-                }
-                break;
-            case BodyPartType.Hand:
-                var parentSlot = _body.GetParentPartAndSlotOrNull(limb);
-                if (parentSlot is not null)
-                    _hands.RemoveHand(bodyId, SharedBodySystem.GetPartSlotContainerId(parentSlot.Value.Slot));
-                break;
-            case BodyPartType.Leg:
-            case BodyPartType.Foot:
-            case BodyPartType.Other:
-            case BodyPartType.Torso:
-            case BodyPartType.Head:
-            case BodyPartType.Tail:
-                break;
-            default:
-                throw new ArgumentOutOfRangeException();
-        }
         foreach (var comp in EntityManager.GetComponents(limb))
         {
             if (comp is not IImplantable)
                 continue;
             {
                 var eventType = typeof(LimbRemovedEvent<>).MakeGenericType(comp.GetType());
-                var limbAttachedEvent = Activator.CreateInstance(eventType, limb.Owner, comp);
+                var limbAttachedEvent = Activator.CreateInstance(eventType, limb, comp);
                 if (limbAttachedEvent != null)
                 {
                     var closedMethod = SRaiseLocalEventRefMethod!.MakeGenericMethod(eventType);
@@ -147,7 +110,7 @@ public sealed partial class LimbSystem //: SharedLimbSystem
             foreach (var face in comp.GetType().GetInterfaces().Where(x => x.IsAssignableTo(typeof(IImplantable))))
             {
                 var eventType = typeof(LimbRemovedEvent<>).MakeGenericType(face);
-                var limbAttachedEvent = Activator.CreateInstance(eventType, limb.Owner, comp);
+                var limbAttachedEvent = Activator.CreateInstance(eventType, limb, comp);
                 if (limbAttachedEvent == null)
                     continue;
 

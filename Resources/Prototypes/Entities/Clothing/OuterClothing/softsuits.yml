@@ -201,3 +201,6 @@
     - CorgiWearable
     - WhitelistChameleon
   - type: CatWearable # Frontier
+  # WOLFGATE(ArmorSpecialization)
+  - type: WGSteadyHands
+  - type: WGPlasmaReserve

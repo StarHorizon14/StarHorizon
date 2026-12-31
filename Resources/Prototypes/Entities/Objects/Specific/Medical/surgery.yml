@@ -46,11 +46,12 @@
   id: CauteryCyber
   parent: Cautery
   components:
+  - type: Cautery # WOLFGATE(Wolfmed)
+    speed: 2.0 # WOLFGATE(Wolfmed): Shitmed speeds, bigger is faster
   - type: Sprite
     sprite: _Horizon/Objects/Specific/Medical/surgery.rsi
     state: cautery
   - type: SurgeryTool
-    speed: 0.5
     startSound:
       path: /Audio/_Horizon/Medical/Surgery/cautery1.ogg
     endSound:
@@ -83,18 +84,19 @@
   - type: SurgeryTool
     startSound:
       path: /Audio/_Horizon/Medical/Surgery/saw.ogg
-  - type: SurgicalDrill
+  - type: Drill
 
 - type: entity
   name: кибернетическая дрель
   id: DrillCyber
   parent: Drill
   components:
+  - type: Drill # WOLFGATE(Wolfmed)
+    speed: 2.0 # WOLFGATE(Wolfmed): Shitmed speeds, bigger is faster
   - type: Sprite
     sprite: _Horizon/Objects/Specific/Medical/surgery.rsi
     state: drill
   - type: SurgeryTool
-    speed: 0.5
     startSound:
       path: /Audio/_Horizon/Medical/Surgery/saw.ogg
 
@@ -142,11 +144,12 @@
   id: ScalpelCyber
   parent: Scalpel
   components:
+  - type: Scalpel # WOLFGATE(Wolfmed)
+    speed: 2.5 # WOLFGATE(Wolfmed): Shitmed speeds, bigger is faster
   - type: Sprite
     sprite: _Horizon/Objects/Specific/Medical/surgery.rsi
     state: scalpel
   - type: SurgeryTool
-    speed: 0.2
     startSound:
       path: /Audio/_Horizon/Medical/Surgery/scalpel1.ogg
     endSound:
@@ -158,12 +161,13 @@
   parent: Scalpel
   description: Заострённый кусочек стекла, отшлифованный по краю и обмотанный скотчем для создания ручки. # Could become a decent tool or weapon with right tool mods.
   components:
+  - type: Scalpel # WOLFGATE(Wolfmed)
+    speed: 0.71 # WOLFGATE(Wolfmed): Shitmed speeds, bigger is faster
   - type: Sprite
     state: shiv
   - type: Item
     heldPrefix: shiv
   - type: SurgeryTool
-    speed: 1.4
     startSound:
       path: /Audio/_Horizon/Medical/Surgery/scalpel1.ogg
     endSound:
@@ -175,6 +179,8 @@
   parent: Scalpel
   description: Изготовлен из более дорогих материалов, более острый и в целом более надежный.
   components:
+  - type: Scalpel # WOLFGATE(Wolfmed)
+    speed: 1.67 # WOLFGATE(Wolfmed): Shitmed speeds, bigger is faster
   - type: Sprite
     state: advanced
   - type: Item
@@ -184,7 +190,6 @@
       types:
         Slash: 12
   - type: SurgeryTool
-    speed: 0.6
     startSound:
       path: /Audio/_Horizon/Medical/Surgery/scalpel1.ogg
     endSound:
@@ -196,14 +201,17 @@
   parent: Scalpel
   description: Скальпель, который использует для разрезания направленный лазер вместо лезвия, что делает операцию более точной и позволяет одновременно прижигать место разреза.
   components:
+  - type: Scalpel # WOLFGATE(Wolfmed)
+    speed: 2.5 # WOLFGATE(Wolfmed): Shitmed speeds, bigger is faster
   - type: Sprite
     state: laser
   - type: Item
     heldPrefix: laser
   - type: Hemostat
+    speed: 2.5 # WOLFGATE(Wolfmed): Shitmed speeds, bigger is faster
   - type: Cautery
+    speed: 2.5 # WOLFGATE(Wolfmed): Shitmed speeds, bigger is faster
   - type: SurgeryTool
-    speed: 0.3
     startSound:
       path: /Audio/_Horizon/Medical/Surgery/scalpel1.ogg
     endSound:
@@ -240,13 +248,14 @@
   parent: Retractor
   description: Хирургический инструмент, используемый для удержания разрезов открытыми.
   components:
+  - type: Retractor # WOLFGATE(Wolfmed)
+    speed: 1.67 # WOLFGATE(Wolfmed): Shitmed speeds, bigger is faster
   - type: Sprite
     state: advanced-retractor
   - type: Item
     sprite: Objects/Specific/Medical/Surgery/scissors.rsi
     storedRotation: 45
   - type: SurgeryTool
-    speed: 0.6
     startSound:
       path: /Audio/_Horizon/Medical/Surgery/retractor1.ogg
     endSound:
@@ -258,11 +267,12 @@
   parent: Retractor
   description: A surgical tool used to hold open incisions.
   components:
+  - type: Retractor # WOLFGATE(Wolfmed)
+    speed: 2.5 # WOLFGATE(Wolfmed): Shitmed speeds, bigger is faster
   - type: Sprite
     sprite: _Horizon/Objects/Specific/Medical/surgery.rsi
     state: retractor
   - type: SurgeryTool
-    speed: 0.4
     startSound:
       path: /Audio/_Horizon/Medical/Surgery/retractor1.ogg
     endSound:
@@ -274,6 +284,8 @@
   parent: BaseScissors
   description: Хирургический инструмент, используемый для сжатия кровеносных сосудов с целью предотвращения кровотечения.
   components:
+  - type: Tending # WOLFGATE(Wolfmed)
+  - type: Tweezers # WOLFGATE(Wolfmed)
   - type: Sprite
     state: hemostat
   - type: Item
@@ -290,10 +302,11 @@
   parent: Hemostat
   description: Хирургический инструмент, используемый для сжатия кровеносных сосудов с целью предотвращения кровотечения.
   components:
+  - type: Hemostat # WOLFGATE(Wolfmed)
+    speed: 1.67 # WOLFGATE(Wolfmed): Shitmed speeds, bigger is faster
   - type: Sprite
     state: advanced-hemostat
   - type: SurgeryTool
-    speed: 0.6
     startSound:
       path: /Audio/_Horizon/Medical/Surgery/hemostat1.ogg
 
@@ -303,11 +316,12 @@
   parent: Hemostat
   description: A surgical tool used to compress blood vessels to prevent bleeding.
   components:
+  - type: Hemostat # WOLFGATE(Wolfmed)
+    speed: 2.5 # WOLFGATE(Wolfmed): Shitmed speeds, bigger is faster
   - type: Sprite
     sprite: _Horizon/Objects/Specific/Medical/surgery.rsi
     state: hemostat
   - type: SurgeryTool
-    speed: 0.4
     startSound:
       path: /Audio/_Horizon/Medical/Surgery/hemostat1.ogg
 
@@ -333,6 +347,8 @@
   parent: BoneSetter
   description: Хирургический инструмент, используемый для манипулирования костями. Также хорошо их ломает.
   components:
+  - type: BoneSetter # WOLFGATE(Wolfmed)
+    speed: 1.67 # WOLFGATE(Wolfmed): Shitmed speeds, bigger is faster
   - type: MeleeWeapon
     damage:
       groups:
@@ -343,7 +359,6 @@
     heldPrefix: setter
     storedRotation: 45
   - type: SurgeryTool
-    speed: 0.6
     startSound:
       path: /Audio/_Horizon/Medical/Surgery/bone_setter.ogg
 
@@ -353,11 +368,12 @@
   parent: BoneSetter
   description: A surgical tool used for setting bones. It also breaks them quite well.
   components:
+  - type: BoneSetter # WOLFGATE(Wolfmed)
+    speed: 2.5 # WOLFGATE(Wolfmed): Shitmed speeds, bigger is faster
   - type: Sprite
     sprite: _Horizon/Objects/Specific/Medical/surgery.rsi
     state: bonesetter
   - type: SurgeryTool
-    speed: 0.4
     startSound:
       path: /Audio/_Horizon/Medical/Surgery/bone_setter.ogg
 # Saws
@@ -409,10 +425,10 @@
   - type: Tool
     speedModifier: 0.5
   - type: SurgeryTool
-    speed: 0.8
     startSound:
       path: /Audio/_Horizon/Medical/Surgery/bone_saw.ogg
   - type: BoneSaw
+    speed: 1.25 # WOLFGATE(Wolfmed): Shitmed speeds, bigger is faster
 
 - type: entity
   name: циркулярная пила
@@ -420,6 +436,8 @@
   parent: Saw
   description: Для действительно тяжёлой резки.
   components:
+  - type: BoneSaw # WOLFGATE(Wolfmed)
+    speed: 2.0 # WOLFGATE(Wolfmed): Shitmed speeds, bigger is faster
   - type: Sprite
     state: electric
   - type: Item
@@ -433,7 +451,6 @@
   - type: Tool
     speedModifier: 1.5
   - type: SurgeryTool
-    speed: 0.5
     startSound:
       path: /Audio/_Horizon/Medical/Surgery/saw.ogg
     endSound:
@@ -445,6 +462,8 @@
   parent: [ BaseC3SyndicateContraband, SawElectric ] # Frontier: BaseSyndicateContraband<BaseC3SyndicateContraband
   description: Interdyne's state-of-the-art surgical saw. Guaranteed to stay spotless and sterile, no matter how messy the job.
   components:
+  - type: BoneSaw # WOLFGATE(Wolfmed)
+    speed: 2.5 # WOLFGATE(Wolfmed): Shitmed speeds, bigger is faster
   - type: Sprite
     state: advanced
   - type: Item
@@ -454,7 +473,6 @@
   - type: Tool
     speedModifier: 2.0
   - type: SurgeryTool
-    speed: 0.2
     startSound:
       path: /Audio/_Horizon/Medical/Surgery/saw.ogg
     endSound:
@@ -466,13 +484,14 @@
   parent: SawElectric
   description: You think you can cut anything with it.
   components:
+  - type: BoneSaw # WOLFGATE(Wolfmed)
+    speed: 2.5 # WOLFGATE(Wolfmed): Shitmed speeds, bigger is faster
   - type: Sprite
     sprite: _Horizon/Objects/Specific/Medical/surgery.rsi
     state: saw
   - type: Tool
     speedModifier: 0.4
   - type: SurgeryTool
-    speed: 0.1
     startSound:
       path: /Audio/_Horizon/Medical/Surgery/saw.ogg
     endSound:
@@ -490,3 +509,155 @@
     sprite: Objects/Specific/Medical/Surgery/bone_gel.rsi
     state: bone-gel
   - type: BoneGel
+
+# Shitmed's combined tools
+
+- type: entity
+  name: searing tool
+  id: EnergyCautery
+  parent: Cautery
+  description: A cautery with an energy tip, also serves as a drill in its powered state.
+  components:
+  - type: Sprite
+    sprite: _Shitmed/Objects/Specific/Medical/Surgery/e-cautery.rsi
+    state: e-cautery-on
+  - type: Item
+    sprite: _Shitmed/Objects/Specific/Medical/Surgery/e-cautery.rsi
+    inhandVisuals:
+      left:
+      - state: inhand-left-on
+      right:
+      - state: inhand-right-on
+  - type: SurgeryTool
+    startSound:
+      path: /Audio/_Horizon/Medical/Surgery/cautery1.ogg
+    endSound:
+      path: /Audio/_Horizon/Medical/Surgery/cautery2.ogg
+  - type: MeleeWeapon
+    damage:
+      types:
+        Piercing: 10
+        Heat: 1
+  - type: Cautery
+    speed: 1.5
+  - type: Drill
+    speed: 1.5
+  - type: StaticPrice # Mono
+    price: 120
+
+- type: entity
+  name: energy scalpel
+  id: EnergyScalpel
+  parent: Scalpel
+  description: A scalpel which uses an energy blade, also serves as a saw in its powered state.
+  components:
+  - type: Sprite
+    sprite: _Shitmed/Objects/Specific/Medical/Surgery/e-scalpel.rsi
+    state: e-scalpel-on
+  - type: Item
+    sprite: _Shitmed/Objects/Specific/Medical/Surgery/e-scalpel.rsi
+    inhandVisuals:
+      left:
+      - state: inhand-left-on
+      right:
+      - state: inhand-right-on
+  - type: SurgeryTool
+    startSound:
+      path: /Audio/_Horizon/Medical/Surgery/scalpel1.ogg
+    endSound:
+      path: /Audio/_Horizon/Medical/Surgery/scalpel2.ogg
+  - type: MeleeWeapon
+    damage:
+      types:
+        Slash: 10
+        Heat: 1
+  - type: Scalpel
+    speed: 1.5
+  - type: BoneSaw
+    speed: 1.5
+  - type: StaticPrice # Mono
+    price: 120
+
+- type: entity
+  name: mechanical pinches
+  id: AdvancedRetractor
+  parent: Retractor
+  description: A retractor with mechanical pinches, also serves as a hemostat in its powered state.
+  components:
+  - type: Sprite
+    sprite: _Shitmed/Objects/Specific/Medical/Surgery/adv-retractor.rsi
+    state: adv-retractor-on
+  - type: Item
+    sprite: _Shitmed/Objects/Specific/Medical/Surgery/adv-retractor.rsi
+    inhandVisuals:
+      left:
+      - state: inhand-left-on
+      right:
+      - state: inhand-right-on
+  - type: SurgeryTool
+    startSound:
+      path: /Audio/_Horizon/Medical/Surgery/retractor1.ogg
+    endSound:
+      path: /Audio/_Horizon/Medical/Surgery/retractor2.ogg
+  - type: MeleeWeapon
+    damage:
+      types:
+        Slash: 6.5
+        Heat: 1
+  - type: Hemostat
+    speed: 1.5
+  - type: Retractor
+    speed: 1.5
+  - type: Tweezers
+    speed: 1.5
+  - type: Tending
+    speed: 1.5
+  - type: StaticPrice # Mono
+    price: 120
+
+- type: entity
+  name: medical multitool
+  id: OmnimedTool
+  parent: BaseToolSurgery
+  description: Every surgical tool in one casing.
+  components:
+  - type: Sprite
+    sprite: _Shitmed/Objects/Specific/Medical/Surgery/omnimed.rsi
+    state: omnimed
+  - type: Item
+    sprite: _Shitmed/Objects/Specific/Medical/Surgery/omnimed.rsi
+  - type: SurgeryTool
+    startSound:
+      path: /Audio/_Horizon/Medical/Surgery/saw.ogg
+  - type: Hemostat
+    speed: 2
+  - type: Scalpel
+    speed: 2
+  - type: Drill
+    speed: 2
+  - type: BoneSetter
+    speed: 2
+  - type: Retractor
+    speed: 2
+  - type: Cautery
+    speed: 2
+  - type: BoneGel
+    speed: 2
+  - type: BoneSaw
+    speed: 2
+  - type: Tweezers
+    speed: 2
+  - type: Tending
+    speed: 2
+  - type: StaticPrice # Mono
+    price: 200
+
+- type: entity
+  parent: OmnimedTool
+  id: OmnimedToolSyndie
+  components:
+  - type: Sprite
+    state: evil
+  - type: Item
+    size: Small
+    heldPrefix: evil

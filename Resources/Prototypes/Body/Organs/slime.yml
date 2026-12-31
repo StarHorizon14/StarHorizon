@@ -4,6 +4,10 @@
   name: sentient slime core
   description: "The source of incredible, unending gooeyness."
   components:
+    - type: OrganDamage # WOLFGATE(Wolfmed): the core sits in the torso and takes a smaller share of its hits
+      selectionWeight: 0.4
+    - type: Organ # Shitmed
+      slotId: core
     - type: WorldItem
     - type: Sprite
       sprite: Mobs/Species/Slime/organs.rsi

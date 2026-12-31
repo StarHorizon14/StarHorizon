@@ -1,17 +1,25 @@
-# TODO: Add descriptions (many)
-# TODO BODY: Part damage
+# Shitmed Change: this entire file is reorganized for shitmed:
+# Instead of random species parts inheriting BaseItem and copy pasting stuff,
+# EVERYTHING inherits either BasePart or BasePartInorganic.
+# Then individual part LS just inherits from PartSBase and BaseL where S and L are the species and limb.
+# All limbs have the usual state, PartSBase just needs to set the rsi for sprite and icon
+# WOLFGATE(Wolfmed): StarHorizon takes this file from Wolfgate whole.
 - type: entity
-  id: BasePart
-  parent: BaseItem
-  name: "body part"
   abstract: true
+  parent: BaseItem
+  id: BasePartInorganic
+  name: "body part"
   components:
-  - type: SurgeryTarget
-  - type: BaseLayerId
   - type: Damageable
-    damageContainer: Biological
+    damageContainer: Inorganic # Shitmed Change
   - type: BodyPart
+  - type: SurgeryTool # Shitmed Change
+    startSound:
+      path: /Audio/_Shitmed/Medical/Surgery/organ1.ogg
+    endSound:
+      path: /Audio/_Shitmed/Medical/Surgery/organ2.ogg
   - type: Gibbable
+  - type: BaseLayerId # Horizon: limb visuals
   - type: ContainerContainer
     containers:
       bodypart: !type:Container
@@ -20,114 +28,322 @@
     price: 100
   - type: Tag
     tags:
-      - Trash
-  - type: UserInterface
-    interfaces:
-      enum.SurgeryUIKey.Key:
-        type: SurgeryBui #WTF?
+    - Trash
 
 - type: entity
-  id: BaseTorso
-  name: "torso"
-  parent: BasePart
   abstract: true
+  id: BaseTorsoInorganic
+  name: "torso"
   components:
+  - type: Sprite
+    state: "torso_m"
   - type: BodyPart
     partType: Torso
+    # Shitmed Change Start
+    toolName: "a torso"
+    containerName: "torso_slot"
+    children:
+      right arm:
+        id: right arm
+        type: Arm
+      left arm:
+        id: left arm
+        type: Arm
+      right leg:
+        id: right leg
+        type: Leg
+      left leg:
+        id: left leg
+        type: Leg
+      head:
+        id: head
+        type: Head
+    organs:
+      heart:
+        id: heart
+      lungs:
+        id: lungs
+      stomach:
+        id: stomach
+      liver:
+        id: liver
+      kidneys:
+        id: kidneys
+  - type: ContainerContainer
+    containers:
+      torso_slot: !type:ContainerSlot {}
+    # Shitmed Change End
 
 - type: entity
+  abstract: true
+  parent: WGWolfmedBaseHead # WOLFGATE(Wolfmed): WP7, D8: adds Wolfmed fracture/amputation data
   id: BaseHead
   name: "head"
-  parent: BasePart
-  abstract: true
+  description: "Doesn't make sense not to live for fun, your brain gets smart but your head gets dumb."
   components:
+  - type: Sprite
+    state: "head_m"
   - type: BodyPart
     partType: Head
+    toolName: "a head" # Shitmed Change
     vital: true
+    severIntegrity: 400 # Mono
+    organs: # Shitmed Change
+      brain:
+        id: brain
+      eyes:
+        id: eyes
   - type: Input
     context: "ghost"
   - type: Tag
     tags:
       - Head
+  - type: Destructible # Mono
+    thresholds:
+    - trigger:
+        !type:DamageTypeTrigger
+        damageType: Blunt
+        damage: 500 # 110->500
+      behaviors:
+      - !type:GibPartBehavior { }
+    - trigger:
+        !type:DamageTypeTrigger
+        damageType: Slash
+        damage: 600 # 150->600
+      behaviors:
+      - !type:GibPartBehavior { }
+    - trigger:
+        !type:DamageTypeTrigger
+        damageType: Heat
+        damage: 700 # 200->700
+      behaviors:
+      - !type:SpawnEntitiesBehavior
+        spawnInContainer: true
+        spawn:
+          Ash:
+            min: 1
+            max: 1
+      - !type:BurnBodyBehavior { }
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MeatLaserImpact
 
 - type: entity
+  abstract: true
+  parent: [MajorLimb, WGWolfmedBaseLeftArm, BaseEdibleLimb] # Mono, WOLFGATE(Wolfmed): WP7, D8: adds Wolfmed fracture/amputation data
   id: BaseLeftArm
   name: "left arm"
-  parent: BasePart
-  abstract: true
   components:
+  - type: Sprite
+    state: "l_arm"
   - type: BodyPart
     partType: Arm
     symmetry: Left
+    toolName: "a left arm" # Shitmed Change
+    children: # Shitmed Change
+      left hand:
+        id: left hand
+        type: Hand
 
 - type: entity
+  abstract: true
+  parent: [MajorLimb, WGWolfmedBaseRightArm, BaseEdibleLimb] # Mono, WOLFGATE(Wolfmed): WP7, D8: adds Wolfmed fracture/amputation data
   id: BaseRightArm
   name: "right arm"
-  parent: BasePart
-  abstract: true
   components:
+  - type: Sprite
+    state: "r_arm"
   - type: BodyPart
     partType: Arm
     symmetry: Right
+    toolName: "a right arm" # Shitmed Change
+    children: # Shitmed Change
+      right hand:
+        id: right hand
+        type: Hand
+    severIntegrity: 160 # Mono
 
 - type: entity
+  abstract: true
+  parent: [MinorLimb, WGWolfmedBaseLeftHand, BaseEdibleLimb] # Mono, WOLFGATE(Wolfmed): WP7, D8: adds Wolfmed fracture/amputation data
   id: BaseLeftHand
   name: "left hand"
-  parent: BasePart
-  abstract: true
   components:
+  - type: Sprite
+    state: "l_hand"
   - type: BodyPart
     partType: Hand
     symmetry: Left
+    toolName: "a left hand" # Shitmed Change
 
 - type: entity
+  abstract: true
+  parent: [MinorLimb, WGWolfmedBaseRightHand, BaseEdibleLimb] # Mono, WOLFGATE(Wolfmed): WP7, D8: adds Wolfmed fracture/amputation data
   id: BaseRightHand
   name: "right hand"
-  parent: BasePart
-  abstract: true
   components:
+  - type: Sprite
+    state: "r_hand"
   - type: BodyPart
     partType: Hand
     symmetry: Right
+    toolName: "a right hand" # Shitmed Change
 
 - type: entity
+  abstract: true
+  parent: [MajorLimb, WGWolfmedBaseLeftLeg, BaseEdibleLimb] # Mono, WOLFGATE(Wolfmed): WP7, D8: adds Wolfmed fracture/amputation data
   id: BaseLeftLeg
   name: "left leg"
-  parent: BasePart
-  abstract: true
   components:
+  - type: Sprite
+    state: "l_leg"
   - type: BodyPart
     partType: Leg
     symmetry: Left
+    toolName: "a left leg" # Shitmed Change
+    children: # Shitmed Change
+      left foot:
+        id: left foot
+        type: Foot
   - type: MovementBodyPart
 
 - type: entity
+  abstract: true
+  parent: [MajorLimb, WGWolfmedBaseRightLeg, BaseEdibleLimb] # Mono, WOLFGATE(Wolfmed): WP7, D8: adds Wolfmed fracture/amputation data
   id: BaseRightLeg
   name: "right leg"
-  parent: BasePart
-  abstract: true
   components:
+  - type: Sprite
+    state: "r_leg"
   - type: BodyPart
     partType: Leg
     symmetry: Right
+    toolName: "a right leg" # Shitmed Change
+    children: # Shitmed Change
+      right foot:
+        id: right foot
+        type: Foot
   - type: MovementBodyPart
 
 - type: entity
+  abstract: true
+  parent: [MinorLimb, WGWolfmedBaseLeftFoot, BaseEdibleLimb] # Mono, WOLFGATE(Wolfmed): WP7, D8: adds Wolfmed fracture/amputation data
   id: BaseLeftFoot
   name: "left foot"
-  parent: BasePart
-  abstract: true
   components:
+  - type: Sprite
+    state: "l_foot"
   - type: BodyPart
     partType: Foot
     symmetry: Left
+    toolName: "a left foot" # Shitmed Change
 
 - type: entity
+  abstract: true
+  parent: [MinorLimb, WGWolfmedBaseRightFoot, BaseEdibleLimb] # Mono, WOLFGATE(Wolfmed): WP7, D8: adds Wolfmed fracture/amputation data
   id: BaseRightFoot
   name: "right foot"
-  parent: BasePart
-  abstract: true
   components:
+  - type: Sprite
+    state: "r_foot"
   - type: BodyPart
     partType: Foot
     symmetry: Right
+    toolName: "a right foot" # Shitmed Change
+
+- type: entity # Mono
+  abstract: true
+  id: MajorLimb
+  components:
+  - type: BodyPart
+    severIntegrity: 160
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTypeTrigger
+        damageType: Blunt
+        damage: 400 # 110->190; WOLFGATE(Wolfmed): M3: 190->400, above the leg's Blunt sever 300 so a beaten limb comes off with a stump first (P19)
+      behaviors:
+      - !type:GibPartBehavior { }
+    - trigger:
+        !type:DamageTypeTrigger
+        damageType: Slash
+        damage: 210 # 150->210
+      behaviors:
+      - !type:GibPartBehavior { }
+    - trigger:
+        !type:DamageTypeTrigger
+        damageType: Heat
+        damage: 350 # 200->250; WOLFGATE(Wolfmed): M3: 250->350, above the Heat sever 250 (P19)
+      behaviors:
+      - !type:SpawnEntitiesBehavior
+        spawnInContainer: true
+        spawn:
+          Ash:
+            min: 1
+            max: 1
+      - !type:BurnBodyBehavior { }
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MeatLaserImpact
+
+
+- type: entity # Mono
+  abstract: true
+  id: MinorLimb
+  components:
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTypeTrigger
+        damageType: Blunt
+        damage: 270 # 110->150; WOLFGATE(Wolfmed): M3: 150->270, above the foot's Blunt sever 170 (P19)
+      behaviors:
+      - !type:GibPartBehavior { }
+    - trigger:
+        !type:DamageTypeTrigger
+        damageType: Slash
+        damage: 180 # 150->180
+      behaviors:
+      - !type:GibPartBehavior { }
+    - trigger:
+        !type:DamageTypeTrigger
+        damageType: Heat
+        damage: 320 # 200->230; WOLFGATE(Wolfmed): M3: 230->320, above the foot's Heat sever 220 (P19)
+      behaviors:
+      - !type:SpawnEntitiesBehavior
+        spawnInContainer: true
+        spawn:
+          Ash:
+            min: 1
+            max: 1
+      - !type:BurnBodyBehavior { }
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MeatLaserImpact
+
+- type: entity
+  id: BaseEdibleLimb
+  abstract: true
+  components:
+  - type: Edible
+  - type: Extractable
+    grindableSolutionName: limb
+  - type: SolutionContainerManager
+    solutions:
+      limb:
+        maxVol: 10
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 10
+      food:
+        maxVol: 5
+        reagents:
+        - ReagentId: UncookedAnimalProteins
+          Quantity: 5
+  - type: FlavorProfile
+    flavors:
+      - chicken
+  - type: Tag
+    tags:
+    - Meat

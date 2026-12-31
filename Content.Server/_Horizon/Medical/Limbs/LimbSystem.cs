@@ -25,13 +25,42 @@ public sealed partial class LimbSystem //: SharedLimbSystem
 
     private readonly EntProtoId _virtual = "PartVirtual";
 
+    // StarHorizon: Shitmed attaches and detaches limbs itself (surgery, wounds, gibbing), so what a limb does is hung on
+    // the body's part events instead of on this system's own AttachLimb and Amputate.
+    public override void Initialize()
+    {
+        base.Initialize();
+        SubscribeLocalEvent<HumanoidAppearanceComponent, BodyPartAddedEvent>(OnPartAdded, after: [typeof(BodySystem)]);
+        SubscribeLocalEvent<HumanoidAppearanceComponent, BodyPartRemovedEvent>(OnPartRemoved, after: [typeof(BodySystem)]);
+    }
+
+    private void OnPartAdded(Entity<HumanoidAppearanceComponent> body, ref BodyPartAddedEvent args)
+    {
+        if (TerminatingOrDeleted(body) || TerminatingOrDeleted(args.Part) || HasComp<CustomLimbComponent>(args.Part))
+            return;
+
+        AddLimbVisual(body, args.Part);
+        AddLimb(body, args.Part);
+    }
+
+    private void OnPartRemoved(Entity<HumanoidAppearanceComponent> body, ref BodyPartRemovedEvent args)
+    {
+        if (TerminatingOrDeleted(body) || TerminatingOrDeleted(args.Part))
+            return;
+
+        if (TryComp<CustomLimbComponent>(args.Part, out var virtualLimb))
+        {
+            AmputateItemLimb(body, args.Part, args.Slot, virtualLimb);
+            return;
+        }
+
+        RemoveLimbVisual(body, args.Part);
+        RemoveLimb(body, args.Part);
+    }
+
     public bool AttachLimb(Entity<HumanoidAppearanceComponent> body, string slot, Entity<BodyPartComponent> part, Entity<BodyPartComponent> limb)
     {
-        if (!_body.AttachPart(part, slot, limb, part.Comp, limb.Comp))
-            return false;
-        AddLimbVisual(body, limb);
-        AddLimb(body, slot, limb);
-        return true;
+        return _body.AttachPart(part, slot, limb, part.Comp, limb.Comp);
     }
 
     public bool TryAttachLimb(Entity<HumanoidAppearanceComponent?> body, string slot, Entity<BodyPartComponent> part, Entity<BodyPartComponent> limb)
@@ -55,6 +84,8 @@ public sealed partial class LimbSystem //: SharedLimbSystem
         virtualCustomLimb.Item = item;
 
         virtualBodyPart.PartType = BodyParts.GetBodyPart(slot);
+        virtualBodyPart.Symmetry = slot.StartsWith("left") ? BodyPartSymmetry.Left
+            : slot.StartsWith("right") ? BodyPartSymmetry.Right : BodyPartSymmetry.None;
 
         if (!_body.AttachPart(part, slot, virtualItem, part.Comp, virtualBodyPart))
         {
@@ -69,17 +100,10 @@ public sealed partial class LimbSystem //: SharedLimbSystem
     public void Amputate(Entity<TransformComponent, HumanoidAppearanceComponent, BodyComponent> body, Entity<TransformComponent, MetaDataComponent, BodyPartComponent> limb)
     {
         if (!_containers.TryGetContainingContainer((limb.Owner, limb.Comp1, limb.Comp2), out var container)
-         || _body.GetParentPartAndSlotOrNull(limb.Owner) is not var (_, slotId)
-         || !_containers.Remove(limb.Owner, container, destination: body.Comp1.Coordinates))
+         || _body.GetParentPartAndSlotOrNull(limb.Owner) is null)
             return;
 
-        if (TryComp<CustomLimbComponent>(limb, out var virtualLimb))
-            AmputateItemLimb((body, body.Comp1, body.Comp3), limb, slotId, virtualLimb);
-        else
-        {
-            RemoveLimbVisual(body, limb);
-            RemoveLimb(body, limb);
-        }
+        _containers.Remove(limb.Owner, container, destination: body.Comp1.Coordinates);
     }
 
     public bool TryAmputate(Entity<TransformComponent?, HumanoidAppearanceComponent?, BodyComponent?> body, Entity<TransformComponent?, MetaDataComponent?, BodyPartComponent?> limb)
@@ -102,16 +126,16 @@ public sealed partial class LimbSystem //: SharedLimbSystem
         Dirty(body, visualizer);
     }
 
-    private void AmputateItemLimb(Entity<TransformComponent, BodyComponent> body, Entity<TransformComponent, MetaDataComponent, BodyPartComponent> limb, string slotId, CustomLimbComponent virtualLimb)
+    private void AmputateItemLimb(EntityUid body, EntityUid limb, string containerId, CustomLimbComponent virtualLimb)
     {
-        RemoveItemLimb(body, virtualLimb.Item, SharedBodySystem.GetPartSlotContainerId(slotId));
+        RemoveItemLimb(body, virtualLimb.Item, containerId);
 
         var visualizer = EnsureComp<CustomLimbVisualizerComponent>(body);
 
-        var layer = VisualLayers.GetLayer(slotId);
+        var layer = VisualLayers.GetLayer(containerId.Replace(SharedBodySystem.PartSlotContainerIdPrefix, string.Empty));
         visualizer.Layers.Remove(layer);
         Dirty(body, visualizer);
-        QueueDel(limb.Owner);
+        QueueDel(limb);
     }
 
     private void AddItemHand(EntityUid bodyId, EntityUid itemId, string handId)
@@ -140,7 +164,7 @@ public sealed partial class LimbSystem //: SharedLimbSystem
             return;
 
         RemComp<UnremoveableComponent>(itemId);
-        _hands.DoDrop(itemId, handId);
+        _hands.DoDrop(bodyId, handId);
         _hands.RemoveHand(bodyId, handId);
     }
 }

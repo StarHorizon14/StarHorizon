@@ -1,4 +1,5 @@
-﻿using Content.Shared.Database;
+﻿using Content.Shared._Shitmed.Body.Organ;
+using Content.Shared.Database;
 using Content.Shared.Humanoid;
 using Content.Shared.Mobs.Components;
 using Robust.Shared.Player;
@@ -105,8 +106,12 @@ public partial class MobStateSystem
         if (oldState == newState || !component.AllowedStates.Contains(newState))
             return;
 
+        if (oldState == MobState.Dead && HasComp<DebrainedComponent>(target)) // Shitmed Change
+            return;
+
         OnExitState(target, component, oldState);
         component.CurrentState = newState;
+        component.PreviousState = oldState; // Mono
         OnEnterState(target, component, newState);
 
         var ev = new MobStateChangedEvent(target, component, oldState, newState, origin);

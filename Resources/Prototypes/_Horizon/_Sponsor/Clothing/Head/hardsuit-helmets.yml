@@ -9,6 +9,7 @@
   - type: Clothing
     sprite: _Horizon/_Sponsor/Clothing/Head/Helmet/Hardsuit/ARCHTech.rsi
   - type: Armor
+    coverage: [Head] # WOLFGATE(Wolfmed): locational armour coverage
     modifiers:
       coefficients:
         Blunt: 0.9

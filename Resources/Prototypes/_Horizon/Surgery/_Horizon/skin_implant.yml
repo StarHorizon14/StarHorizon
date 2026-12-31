@@ -6,6 +6,7 @@
   - type: Sprite
     sprite: _Horizon/Objects/Specific/Medical/implants.rsi
   - type: Organ
+    slotId: skin_implant # Shitmed
   - type: SkinImplant
   - type: Gibbable
 

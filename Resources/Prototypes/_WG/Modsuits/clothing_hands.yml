@@ -136,6 +136,7 @@
       gloves-hydrakin:
       - state: equipped-HAND-sealed-hydrakin
   - type: Armor
+    coverage: [Hand] # WOLFGATE(Wolfmed): locational armour coverage
     modifiers:
       coefficients:
         Blunt: 0.9
@@ -185,6 +186,7 @@
       gloves-hydrakin:
       - state: equipped-HAND-sealed-hydrakin
   - type: Armor
+    coverage: [Hand] # WOLFGATE(Wolfmed): locational armour coverage
     modifiers:
       coefficients:
         Blunt: 0.9
@@ -237,6 +239,7 @@
       gloves-hydrakin:
       - state: equipped-HAND-sealed-hydrakin
   - type: Armor
+    coverage: [Hand] # WOLFGATE(Wolfmed): locational armour coverage
     modifiers:
       coefficients:
         Blunt: 0.95
@@ -289,6 +292,7 @@
       gloves-hydrakin:
       - state: equipped-HAND-sealed-hydrakin
   - type: Armor
+    coverage: [Hand] # WOLFGATE(Wolfmed): locational armour coverage
     modifiers:
       coefficients:
         Blunt: 0.95
@@ -340,6 +344,7 @@
       gloves-hydrakin:
       - state: equipped-HAND-sealed-hydrakin
   - type: Armor
+    coverage: [Hand] # WOLFGATE(Wolfmed): locational armour coverage
     modifiers:
       coefficients:
         Blunt: 0.95
@@ -397,6 +402,7 @@
       gloves-hydrakin:
       - state: equipped-HAND-sealed-hydrakin
   - type: Armor
+    coverage: [Hand] # WOLFGATE(Wolfmed): locational armour coverage
     modifiers:
       coefficients:
         Blunt: 0.95

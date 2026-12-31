@@ -57,7 +57,8 @@ public sealed partial class WGCleanTileOperator : HTNOperator
 
         var tile = _map.TileIndicesFor(gridUid, grid, target);
         var spent = _cleaning.CleanTile(gridUid, grid, tile, Budget);
-        // WG-PORT(Wolfmed): Stains also washed Wolfmed gore off the tile.
+        if (Stains && spent < Budget)
+            spent += _entManager.System<Content.Server._WG.Wolfmed.Gore.WolfmedGoreSystem>().CleanTile(gridUid, grid, tile, Budget - spent);
         if (spent <= 0f)
             return HTNOperatorStatus.Failed;
 

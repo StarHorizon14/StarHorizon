@@ -1,4 +1,5 @@
-﻿using Content.Shared.Chat.Prototypes;
+#if HORIZON_SURGERY // StarHorizon: replaced by Shitmed + Wolfmed (_Shitmed/Surgery, _WG/Wolfmed)
+using Content.Shared.Chat.Prototypes;
 using Content.Shared.Damage;
 using Robust.Shared.GameStates;
 using Robust.Shared.Prototypes;
@@ -40,3 +41,4 @@ public sealed partial class SurgeryStepSpawnEffectComponent : Component
     [DataField(required: true), AutoNetworkedField]
     public EntProtoId Entity;
 }
+#endif

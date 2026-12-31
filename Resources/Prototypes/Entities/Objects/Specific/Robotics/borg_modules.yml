@@ -1043,6 +1043,12 @@
           tags:
           - Syringe
     # End Frontier
+    # WOLFGATE(Wolfmed) START: what wounds and chassis repairs call for
+    - item: WGWolfmedTourniquetBorg
+    - item: WGWolfmedSplintBorg
+    - item: WGWolfmedAntisepticSpray
+    - item: WGWolfmedHydraulicFluidPack
+    # WOLFGATE END
   - type: BorgModuleIcon
     icon: { sprite: Interface/Actions/actions_borg.rsi, state: treatment-module }
 

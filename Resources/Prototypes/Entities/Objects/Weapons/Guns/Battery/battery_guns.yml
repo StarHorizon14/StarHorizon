@@ -4,6 +4,11 @@
   parent: BaseItem
   abstract: true
   components:
+  - type: SurgeryTool # WOLFGATE(Wolfmed)
+    endSound:
+      path: /Audio/Weapons/Guns/Gunshots/laser.ogg
+  - type: Cautery # WOLFGATE(Wolfmed)
+    speed: 0.9
   # Horizon Durability start
   - type: WeaponWear
   # Horizon Durability end
@@ -35,6 +40,11 @@
   parent: BaseItem
   abstract: true
   components:
+  - type: SurgeryTool # WOLFGATE(Wolfmed)
+    endSound:
+      path: /Audio/Weapons/Guns/Gunshots/laser.ogg
+  - type: Cautery # WOLFGATE(Wolfmed)
+    speed: 0.9
   - type: Sprite
   - type: Item
     size: Huge

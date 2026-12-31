@@ -30,6 +30,7 @@
     damageContainers:
     - Inorganic
     - Silicon
+    - WGSiliconWolfmed # WOLFGATE(Wolfmed): the IPC
   - type: ShowAccessReaderSettings
 
 - type: entity

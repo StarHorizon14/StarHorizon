@@ -65,19 +65,21 @@ public sealed class BlindHealingSystem : SharedBlindHealingSystem
         return true;
     }
 
+    // WOLFGATE(Wolfmed): the optics of the one it is used on, not of the one holding it
     private void OnInteract(EntityUid uid, BlindHealingComponent component, ref AfterInteractEvent args)
     {
-
         if (args.Handled
-            || !TryComp<DamageableComponent>(args.User, out var damageable)
+            || !args.CanReach
+            || args.Target is not { } target
+            || !TryComp<DamageableComponent>(target, out var damageable)
             || damageable.DamageContainerID != null && !component.DamageContainers.Contains(damageable.DamageContainerID)
-            || !TryComp<BlindableComponent>(args.User, out var blindcomp)
+            || !TryComp<BlindableComponent>(target, out var blindcomp)
             || blindcomp.EyeDamage == 0
-            || args.User == args.Target && !component.AllowSelfHeal)
+            || args.User == target && !component.AllowSelfHeal)
             return;
 
-        TryHealBlindness(uid, args.User, args.User,
-            args.User == args.Target
+        args.Handled = TryHealBlindness(uid, args.User, target,
+            args.User == target
                 ? component.DoAfterDelay * component.SelfHealPenalty
                 : component.DoAfterDelay);
     }

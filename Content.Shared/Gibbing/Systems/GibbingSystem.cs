@@ -1,4 +1,7 @@
-﻿using System.Diagnostics.CodeAnalysis;
+﻿using Content.Shared.Chemistry.Components.SolutionManager;
+using Robust.Shared.Physics.Components;
+using System.Linq;
+using System.Diagnostics.CodeAnalysis;
 using System.Numerics;
 using Content.Shared.Gibbing.Components;
 using Content.Shared.Gibbing.Events;
@@ -117,9 +120,15 @@ public sealed partial class GibbingSystem : EntitySystem
         var gibContentsAttempt =
             new AttemptEntityContentsGibEvent(gibbable, gibContentsOption, allowedContainers, excludedContainers);
         RaiseLocalEvent(gibbable, ref gibContentsAttempt);
+        excludedContainers = gibContentsAttempt.ExcludedContainers; // WOLFGATE(Wolfmed): let subscribers veto containers (Wolfmed keeps wounds with the part)
 
         foreach (var container in _containerSystem.GetAllContainers(gibbable))
         {
+            // WOLFGATE(Wolfmed): a solution entity is not a thing to drop: it has no physics to fling and goes with its owner.
+            var containerId = container.ID;
+            if (containerId.StartsWith("solution@"))
+                continue;
+
             var valid = true;
             if (allowedContainers != null)
                 valid = allowedContainers.Contains(container.ID);
@@ -137,8 +146,11 @@ public sealed partial class GibbingSystem : EntitySystem
             {
                 foreach (var container in validContainers)
                 {
-                    foreach (var ent in container.ContainedEntities)
+                    foreach (var ent in container.ContainedEntities.ToArray()) // WOLFGATE(Wolfmed): snapshot, DropEntity/GibEntity mutate the container
                     {
+                        if (HasComp<ContainedSolutionComponent>(ent)) // WOLFGATE(Wolfmed)
+                            continue;
+
                         DropEntity(new Entity<GibbableComponent?>(ent, null), outerEntity, randomSpreadMod,
                             ref droppedEntities, launchGibs,
                             launchDirection, launchImpulse, launchImpulseVariance, launchCone);
@@ -151,8 +163,11 @@ public sealed partial class GibbingSystem : EntitySystem
             {
                 foreach (var container in validContainers)
                 {
-                    foreach (var ent in container.ContainedEntities)
+                    foreach (var ent in container.ContainedEntities.ToArray()) // WOLFGATE(Wolfmed): snapshot, DropEntity/GibEntity mutate the container
                     {
+                        if (HasComp<ContainedSolutionComponent>(ent)) // WOLFGATE(Wolfmed)
+                            continue;
+
                         GibEntity(new Entity<GibbableComponent?>(ent, null), outerEntity, randomSpreadMod,
                             ref droppedEntities, launchGibs,
                             launchDirection, launchImpulse, launchImpulseVariance, launchCone);
@@ -323,6 +338,9 @@ public sealed partial class GibbingSystem : EntitySystem
         var scatterAngle = direction?.ToAngle() ?? _random.NextAngle();
         var scatterVector = _random.NextAngle(scatterAngle - scatterConeAngle / 2, scatterAngle + scatterConeAngle / 2)
             .ToVec() * (impulse + _random.NextFloat(impulseVariance));
+        if (!HasComp<PhysicsComponent>(target)) // WOLFGATE(Wolfmed): bodiless dropped contents are skipped instead of flung.
+            return;
+
         _physicsSystem.ApplyLinearImpulse(target, scatterVector);
     }
 

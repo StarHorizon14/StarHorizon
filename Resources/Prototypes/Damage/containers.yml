@@ -74,3 +74,9 @@
   - Airloss
   - Genetic
   - Metaphysical
+
+- type: damageContainer # Shitmed
+  id: OrganicPart
+  supportedGroups:
+  - Brute
+  - Burn

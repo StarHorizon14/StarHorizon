@@ -1,11 +1,13 @@
 - type: entity
   id: BaseBloodFilter
   abstract: true
-  parent: [ BaseItem, BaseImplant ]
+  parent: [BaseItem, BaseImplant, WGWolfmedOrganLiver]
   components:
+  - type: Liver # Shitmed
   - type: Sprite
     sprite: _Horizon/Objects/Specific/Medical/implants.rsi
   - type: Organ
+    slotId: liver # Shitmed
   - type: OrganLiver
   - type: Gibbable
 

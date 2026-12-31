@@ -1,8 +1,14 @@
 using System.Numerics;
+using Content.Shared._WG.CCVar;
+using Content.Shared._WG.Dormancy;
+using Content.Shared.Body.Components;
 using Content.Shared.Body.Organ;
 using Content.Shared.Mind.Components;
+using Content.Shared.Mobs.Systems;
 using Content.Shared.Parallax.Biomes;
+using Content.Shared.Shuttles.Components;
 using Content.Shared._WG.Vehicles.Core;
+using Robust.Shared.Configuration;
 using Robust.Shared.Enums;
 using Robust.Shared.Physics.Components;
 using Robust.Shared.Player;
@@ -17,8 +23,10 @@ namespace Content.Server._WG.Dormancy;
 /// </summary>
 public sealed partial class WGDormancySystem : EntitySystem
 {
+    [Dependency] private IConfigurationManager _cfg = default!;
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private ISharedPlayerManager _players = default!;
+    [Dependency] private MobStateSystem _mobState = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
 
     /// <summary>Side of an activity chunk, in metres.</summary>
@@ -33,6 +41,13 @@ public sealed partial class WGDormancySystem : EntitySystem
     private readonly HashSet<EntityUid> _activeNetworks = new();
     private readonly Dictionary<EntityUid, List<Vector2>> _viewers = new();
     private TimeSpan _nextRefresh;
+
+    private readonly HashSet<(EntityUid Map, Vector2i Chunk)> _offPlanetActive = new();
+    private readonly HashSet<EntityUid> _pilotedGrids = new();
+    private readonly Dictionary<EntityUid, bool> _offPlanetSleeps = new();
+    private bool _offPlanetDormancy;
+    private EntityQuery<FTLComponent> _ftlQuery;
+    private EntityQuery<BloodstreamComponent> _bloodQuery;
 
     // WG-PORT(Planets): a planet here is a map with a biome, such as an expedition's.
     private EntityQuery<BiomeComponent> _biomeQuery;
@@ -52,8 +67,25 @@ public sealed partial class WGDormancySystem : EntitySystem
         _organQuery = GetEntityQuery<OrganComponent>();
         _mindQuery = GetEntityQuery<MindContainerComponent>();
         _physicsQuery = GetEntityQuery<PhysicsComponent>();
+        _ftlQuery = GetEntityQuery<FTLComponent>();
+        _bloodQuery = GetEntityQuery<BloodstreamComponent>();
+
+        Subs.CVar(_cfg, DormancyCVars.OffPlanetDormancy, OnOffPlanetDormancy, true);
 
         SubscribeLocalEvent<PlayerAttachedEvent>(_ => _nextRefresh = TimeSpan.Zero);
+        SubscribeLocalEvent<WGBodyUpkeepAttemptEvent>(OnUpkeepAttempt);
+    }
+
+    private void OnOffPlanetDormancy(bool enabled)
+    {
+        _offPlanetDormancy = enabled;
+        _nextRefresh = TimeSpan.Zero;
+    }
+
+    private void OnUpkeepAttempt(ref WGBodyUpkeepAttemptEvent args)
+    {
+        if (BodySleeps(args.Organ))
+            args.Cancelled = true;
     }
 
     /// <summary>Whether an entity is somewhere that should run: off-planet, or on a planet near a player.</summary>
@@ -83,7 +115,8 @@ public sealed partial class WGDormancySystem : EntitySystem
 
     /// <summary>
     /// Whether a body, or an organ in one, may skip its life upkeep (breath, blood, metabolism): an NPC on planet ground
-    /// no player is near. A body with a mind keeps going wherever it is.
+    /// no player is near, or with wg.off_planet_dormancy one off-planet (see <see cref="OffPlanetSleeps"/>). A body
+    /// with a mind keeps going wherever it is.
     /// </summary>
     public bool BodySleeps(EntityUid uid)
     {
@@ -93,7 +126,40 @@ public sealed partial class WGDormancySystem : EntitySystem
         if (_mindQuery.TryComp(uid, out var mind) && mind.HasMind)
             return false;
 
-        return !IsActive(uid);
+        if (!IsActive(uid))
+            return true;
+
+        return _offPlanetDormancy && OffPlanetSleeps(uid);
+    }
+
+    /// <summary>
+    /// Off-planet: a mindless body no player is near, on a grid nobody is flying, that is neither bleeding nor
+    /// critical. Decided once per refresh, so a body asked about by every upkeep system pays for it once.
+    /// </summary>
+    private bool OffPlanetSleeps(EntityUid uid)
+    {
+        Refresh();
+        if (_offPlanetSleeps.TryGetValue(uid, out var cached))
+            return cached;
+
+        var sleeps = DecideOffPlanet(uid);
+        _offPlanetSleeps[uid] = sleeps;
+        return sleeps;
+    }
+
+    private bool DecideOffPlanet(EntityUid uid)
+    {
+        // A planet has its own rule, and has just called this body awake.
+        if (!_xformQuery.TryComp(uid, out var xform) || xform.MapUid is not { } map || NetworkOf(map) != null)
+            return false;
+
+        if (xform.GridUid is { } grid && (_pilotedGrids.Contains(grid) || _ftlQuery.HasComp(grid)))
+            return false;
+
+        if (_offPlanetActive.Contains((map, ChunkOf(_transform.GetWorldPosition(xform)))))
+            return false;
+
+        return !_mobState.IsCritical(uid) && !(_bloodQuery.TryComp(uid, out var blood) && blood.BleedAmount > 0f);
     }
 
     /// <summary>Whether a mover's body is at rest on planet ground no player is near, so its movement needs no handling.</summary>
@@ -153,13 +219,15 @@ public sealed partial class WGDormancySystem : EntitySystem
             viewers.Clear();
         }
 
+        RefreshOffPlanet();
+
         var reach = (int) MathF.Ceiling(Range / ChunkSize);
         foreach (var session in _players.Sessions)
         {
             if (session.Status != SessionStatus.InGame || session.AttachedEntity is not { } body)
                 continue;
 
-            AddEyes(session);
+            AddEyes(session, reach);
 
             // In a vehicle's cabin a player is wherever the vehicle is.
             if (_occupantQuery.TryComp(body, out var occupant) && Exists(occupant.Vehicle))
@@ -169,7 +237,10 @@ public sealed partial class WGDormancySystem : EntitySystem
                 continue;
 
             if (NetworkOf(map) is not { } network)
+            {
+                AddOffPlanetViewer(map, _transform.GetWorldPosition(xform), reach);
                 continue;
+            }
 
             _activeNetworks.Add(network);
             var position = _transform.GetWorldPosition(xform);
@@ -183,13 +254,53 @@ public sealed partial class WGDormancySystem : EntitySystem
         }
     }
 
-    /// <summary>Notes the eyes a player watches through, such as a camera, as viewers of their planet.</summary>
-    private void AddEyes(ICommonSession session)
+    /// <summary>Notes the eyes a player watches through, such as a camera, as viewers of their planet or of space.</summary>
+    private void AddEyes(ICommonSession session, int reach)
     {
         foreach (var eye in session.ViewSubscriptions)
         {
-            if (_xformQuery.TryComp(eye, out var xform) && xform.MapUid is { } map && NetworkOf(map) is { } network)
+            if (!_xformQuery.TryComp(eye, out var xform) || xform.MapUid is not { } map)
+                continue;
+
+            if (NetworkOf(map) is { } network)
                 _viewers.GetOrNew(network).Add(_transform.GetWorldPosition(xform));
+            else
+                AddOffPlanetViewer(map, _transform.GetWorldPosition(xform), reach);
+        }
+    }
+
+    /// <summary>Starts a refresh window for the off-planet rule, noting the grids being flown.</summary>
+    private void RefreshOffPlanet()
+    {
+        _offPlanetActive.Clear();
+        _offPlanetSleeps.Clear();
+        _pilotedGrids.Clear();
+        if (!_offPlanetDormancy)
+            return;
+
+        var pilots = EntityQueryEnumerator<PilotComponent, TransformComponent>();
+        while (pilots.MoveNext(out _, out var pilot, out var pilotXform))
+        {
+            var xform = pilot.Console is { } console && _xformQuery.TryComp(console, out var consoleXform)
+                ? consoleXform
+                : pilotXform;
+
+            if (xform.GridUid is { } grid)
+                _pilotedGrids.Add(grid);
+        }
+    }
+
+    /// <summary>Marks the chunks round an off-planet viewer awake.</summary>
+    private void AddOffPlanetViewer(EntityUid map, Vector2 position, int reach)
+    {
+        if (!_offPlanetDormancy)
+            return;
+
+        var centre = ChunkOf(position);
+        for (var x = -reach; x <= reach; x++)
+        for (var y = -reach; y <= reach; y++)
+        {
+            _offPlanetActive.Add((map, centre + new Vector2i(x, y)));
         }
     }
 

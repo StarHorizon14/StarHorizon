@@ -141,6 +141,11 @@
   name: Cappy
   description: First cat to shoot a gun.
   components:
+  - type: UserInterface # Shitmed
+    interfaces:
+      enum.SurgeryUIKey.Key:
+        type: SurgeryBui
+  - type: SurgeryTarget # WOLFGATE(Wolfmed)
   - type: Sprite
     drawdepth: Mobs
     sprite: _NF/Mobs/Pets/cat.rsi

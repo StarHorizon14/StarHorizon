@@ -1,3 +1,4 @@
+using Content.Shared._Shitmed.Body.Organ;
 using Content.Shared._Horizon.Medical.Surgery.Components;
 using Content.Shared.Body.Components;
 using Content.Shared.Body.Systems;
@@ -60,7 +61,7 @@ public sealed partial class BlindableSystem : EntitySystem
         var forceBlind = false;
         if (TryComp<BodyComponent>(blindable.Owner, out var comp))
         {
-            var eyes = _bodySystem.GetBodyOrganEntityComps<OrganEyesComponent>((blindable.Owner, comp));
+            var eyes = _bodySystem.GetBodyOrganEntityComps<EyesComponent>((blindable.Owner, comp));
             forceBlind = eyes.Count == 0;
         }
 
@@ -115,6 +116,19 @@ public sealed partial class BlindableSystem : EntitySystem
         blindable.Comp.MinDamage = amount;
         UpdateEyeDamage(blindable, false);
     }
+
+    // Shitmed Change Start
+    public void TransferBlindness(BlindableComponent newSight, BlindableComponent oldSight, EntityUid newEntity)
+    {
+        newSight.IsBlind = oldSight.IsBlind;
+        newSight.EyeDamage = oldSight.EyeDamage;
+        newSight.LightSetup = oldSight.LightSetup;
+        newSight.GraceFrame = oldSight.GraceFrame;
+        newSight.MinDamage = oldSight.MinDamage;
+        newSight.MaxDamage = oldSight.MaxDamage;
+        UpdateEyeDamage((newEntity, newSight), true);
+    }
+    // Shitmed Change End
 }
 
 /// <summary>

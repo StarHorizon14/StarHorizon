@@ -1,4 +1,5 @@
-﻿using System.Linq;
+#if HORIZON_SURGERY // StarHorizon: replaced by Shitmed + Wolfmed (_Shitmed/Surgery, _WG/Wolfmed)
+using System.Linq;
 using Content.Server.Body.Systems;
 using Content.Server.Chat.Systems;
 using Content.Server.Popups;
@@ -130,3 +131,4 @@ public sealed partial class SurgerySystem : SharedSurgerySystem
         }
     }
 }
+#endif

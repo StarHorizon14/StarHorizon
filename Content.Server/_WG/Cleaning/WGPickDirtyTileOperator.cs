@@ -4,7 +4,7 @@ using System.Threading.Tasks;
 using Content.Server.NPC;
 using Content.Server.NPC.HTN;
 using Content.Server.NPC.HTN.PrimitiveTasks;
-// WG-PORT(Wolfmed): using Content.Shared._WG.Wolfmed.Gore;
+using Content.Shared._WG.Wolfmed.Gore;
 using Robust.Shared.Map;
 using Robust.Shared.Map.Components;
 
@@ -45,7 +45,13 @@ public sealed partial class WGPickDirtyTileOperator : HTNOperator
         var tiles = new List<Vector2i>();
         if (!_entManager.TryGetComponent<MapGridComponent>(grid, out var map))
             return tiles;
-        // WG-PORT(Wolfmed): no Wolfmed splats in StarHorizon, so there are no stain tiles.
+        var maps = _entManager.System<SharedMapSystem>();
+        var query = _entManager.EntityQueryEnumerator<WolfmedCleanableComponent, TransformComponent>();
+        while (query.MoveNext(out _, out _, out var xform))
+        {
+            if (xform.GridUid == grid)
+                tiles.Add(maps.TileIndicesFor(grid, map, xform.Coordinates));
+        }
         return tiles;
     }
 

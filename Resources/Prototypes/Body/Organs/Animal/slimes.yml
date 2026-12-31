@@ -4,6 +4,8 @@
   name: sentient slimes core
   description: "The source of incredible, unending gooeyness."
   components:
+    - type: Organ # Shitmed
+      slotId: core
     - type: Sprite
       sprite: Mobs/Species/Slime/organs.rsi
       state: brain-slime
@@ -33,7 +35,7 @@
 
 - type: entity
   id: OrganSlimesLungs
-  parent: BaseHumanOrgan
+  parent: [BaseHumanOrgan, BaseOrganLungs]
   name: slimes gas sacs
   description: "Collects nitrogen, which slime cells use for maintenance."
   components:

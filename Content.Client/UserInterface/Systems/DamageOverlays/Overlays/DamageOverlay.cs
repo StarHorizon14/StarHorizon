@@ -65,6 +65,11 @@ public sealed partial class DamageOverlay : Overlay
         if (args.Viewport.Eye != eyeComp.Eye)
             return;
 
+        if (WolfmedOwnsScreen()) // WOLFGATE(Wolfmed): the dead view and a synthetic body's readout are Wolfmed's
+            return;
+
+        TryApplyWolfmedPain(); // WOLFGATE(Wolfmed): HOOK 15
+
         /*
          * Here's the rundown:
          * 1. There's lerping for each level so the transitions are smooth.
@@ -157,7 +162,7 @@ public sealed partial class DamageOverlay : Overlay
 
             _bruteShader.SetParameter("time", pulse);
             _bruteShader.SetParameter("color", new Vector3(1f, 0f, 0f));
-            _bruteShader.SetParameter("darknessAlphaOuter", 0.8f);
+            _bruteShader.SetParameter("darknessAlphaOuter", 0.8f * level); // WOLFGATE(Wolfmed): HOOK 15
 
             _bruteShader.SetParameter("outerCircleRadius", outerRadius);
             _bruteShader.SetParameter("outerCircleMaxRadius", outerRadius + 0.2f * distance);

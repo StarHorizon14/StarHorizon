@@ -1,0 +1,21 @@
+# Sides that may help each other's contracts. A company in none is its own side.
+
+- type: wgContractFaction
+  id: WGContractFactionTSF
+  companies: [ FactionNFSD, FactionFrontier ]
+
+- type: wgContractFaction
+  id: WGContractFactionPDV
+  companies: [ FactionSyndicate ]
+
+- type: wgContractFaction
+  id: WGContractFactionUSSP
+  companies: [ FactionUAC ]
+
+- type: wgContractFaction
+  id: WGContractFactionASF
+  companies: [ FactionSIU ]
+
+- type: wgContractFaction
+  id: WGContractFactionVG
+  companies: [ FactionAnCo ]

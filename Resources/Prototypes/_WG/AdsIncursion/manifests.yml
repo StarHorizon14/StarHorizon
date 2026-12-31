@@ -1,0 +1,39 @@
+# What an Automated Defense System node carries: the repair devices that can mend its hulls, and the energy weapons its
+# crews were issued. The reason to board one.
+- type: wgEncounterManifest
+  id: WGManifestAdsTech
+  name: wg-ads-cargo-tech
+  crates:
+  - WGCrateAdsRepair
+  - WGCrateAdsRepair
+  - WGCrateAdsArms
+  - WGCrateAdsArms
+  # WG-PORT(TradeGoods): TradeGoodComponents, TradeGoodEquipment
+
+- type: entity
+  id: WGCrateAdsRepair
+  parent: CrateEngineering
+  name: pre-fracture repair crate
+  description: Repair stock from the stores of an Automated Defense System hull.
+  components:
+  - type: StorageFill
+    contents: # WG-PORT(ShipRepair): Wolfgate's ship repair devices are not here
+    - id: RCD
+    - id: RCDAmmo
+      amount: 4
+    - id: SheetPlasteel10
+      amount: 2
+
+- type: entity
+  id: WGCrateAdsArms
+  parent: CrateAmmoGeneric
+  name: ADS arms crate
+  description: Laser weapons from the armoury of an Automated Defense System hull.
+  components:
+  - type: StorageFill
+    contents:
+    - id: WeaponLaserCarbine
+      amount: 2
+    - id: NFWeaponEnergyPistolLaser
+      amount: 2
+    - id: WeaponAdvancedLaser

@@ -20,6 +20,7 @@ namespace Content.Server.Emp;
 public sealed partial class EmpSystem : SharedEmpSystem
 {
     [Dependency] private EntityLookupSystem _lookup = default!;
+    [Dependency] private Content.Shared._WG.ArmorSpecialization.WGCivilianSpecializationSystem _wgSpecs = default!; // WOLFGATE(ArmorSpecialization)
     [Dependency] private Robust.Shared.Containers.SharedContainerSystem _wgContainer = default!; // WOLFGATE(Modsuits)
 
     // WOLFGATE(Modsuits) START: true when a container holding this entity (a warded suit) cancels the pulse.
@@ -105,6 +106,11 @@ public sealed partial class EmpSystem : SharedEmpSystem
     /// <param name="duration">The duration of the EMP effects.</param>
     public void TryEmpEffects(EntityUid uid, float energyConsumption, float duration)
     {
+        // WOLFGATE(ArmorSpecialization) START: an EMP-hardened suit shields its wearer and what they carry.
+        if (_wgSpecs.ShieldsFromEmp(uid))
+            return;
+        // WOLFGATE END
+
         // WOLFGATE(Modsuits) START: the EMP ward module shields whatever container it sits in.
         if (IsEmpWardedByContainer(uid))
             return;

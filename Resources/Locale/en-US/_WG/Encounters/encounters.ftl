@@ -2,9 +2,9 @@ wg-encounter-ship-name = {$vessel} {$designation}
 wg-encounter-name-convoy = Convoy {$designation}
 wg-encounter-open-space = open space
 
-wg-encounter-name-patrol = TSF patrol {$designation}
+wg-encounter-name-patrol = NFSD patrol {$designation}
 wg-encounter-name-freighter = Independent freighter {$designation}
-wg-encounter-name-tsf-transport = TSF transport {$designation}
+wg-encounter-name-tsf-transport = NFSD transport {$designation}
 wg-encounter-cargo-none = no cargo
 wg-encounter-cargo-general = general cargo
 wg-encounter-cargo-food = foodstuffs
@@ -39,8 +39,8 @@ wg-encounter-pirate-zone-attack = Too slow, {$intruder}. Light them up.
 wg-encounter-name-pirates = Unidentified raiders {$designation}
 wg-encounter-name-boarders = Pirate boarders {$designation}
 wg-encounter-name-trader = Wandering trader {$designation}
-wg-encounter-name-backup = TSF patrol {$designation} under attack
-wg-encounter-announce-backup = Any vessel, any vessel, this is {$name}. We are engaged by pirate raiders and outgunned. Requesting immediate backup. The Federation pays its debts.
+wg-encounter-name-backup = NFSD patrol {$designation} under attack
+wg-encounter-announce-backup = Any vessel, any vessel, this is {$name}. We are engaged by pirate raiders and outgunned. Requesting immediate backup. The NFSD pays its debts.
 wg-encounter-kill-bounty-paid = {$amount} thalers paid into your account for killing one of the {$company}.
 wg-encounter-reward-capped = You hit the {$cap} thaler hourly payout cap, so your share for {$name} was cut.
 wg-encounter-reward-paid = For your help with {$name}, {$amount} { $amount ->
@@ -51,7 +51,7 @@ wg-encounter-reward-paid-credits = For your help with {$name}, {$amount} { $amou
         [one] thaler has
        *[other] thalers have
     } been paid into your account and you have been issued {$credits} military credits.
-wg-encounter-reward-thanks-tsf = All vessels that answered our call: the Federation thanks you. Payment has been made.
+wg-encounter-reward-thanks-tsf = All vessels that answered our call: the NFSD thanks you. Payment has been made.
 wg-encounter-reward-thanks-hauler = Whoever that was, thank you. We've sent what we can spare.
 wg-encounter-announce-trader = {$name} is passing through the sector, open for business to anyone who comes alongside. Small stock, low prices, no refunds.
 wg-encounter-name-ambush = Hauler {$designation} under attack
@@ -264,16 +264,16 @@ wg-encounter-announce-false-mayday-large = Mayday, mayday. This is an Olympus-cl
 
 # Skirmishes
 wg-encounter-name-skirmish-patrol = Patrol engaging raiders {$designation}
-wg-encounter-announce-skirmish-patrol = Traffic control to all vessels: {$name}. A TSF patrol has run pirate raiders to ground and the two are about to trade fire. Neither is taking calls. Keep clear, unless you mean to take a side.
+wg-encounter-announce-skirmish-patrol = Traffic control to all vessels: {$name}. A NFSD patrol has run pirate raiders to ground and the two are about to trade fire. Neither is taking calls. Keep clear, unless you mean to take a side.
 wg-encounter-name-skirmish-bands = Rival raiders {$designation}
 wg-encounter-announce-skirmish-bands = Traffic control to all vessels: {$name}. Two raider bands have found each other in open space and are settling an old score. Neither is taking calls. Stay clear of both, or pick one.
 wg-encounter-name-skirmish-corsairs = Patrol engaging corsairs {$designation}
-wg-encounter-announce-skirmish-corsairs = Traffic control to all vessels: {$name}. A TSF patrol has cornered a RedSail corsair crew in open space. Expect heavy fire. Anything that gets between them is on its own.
+wg-encounter-announce-skirmish-corsairs = Traffic control to all vessels: {$name}. A NFSD patrol has cornered a corsair crew in open space. Expect heavy fire. Anything that gets between them is on its own.
 wg-encounter-name-skirmish-hostile = Running battle {$designation}
 wg-encounter-announce-skirmish-hostile = Traffic control to all vessels: {$name}. Two armed parties are fighting it out in open space, and both are firing on anything that comes near. Do not approach either one.
-wg-encounter-reward-thanks-skirmish-tsf = TSF patrol to the vessels that stood with us: your help is noted, and it has been paid for.
+wg-encounter-reward-thanks-skirmish-tsf = NFSD patrol to the vessels that stood with us: your help is noted, and it has been paid for.
 wg-encounter-reward-thanks-skirmish-pirates = You fight well for a stranger. Here is a cut of what we took off them.
-wg-encounter-reward-thanks-skirmish-corsairs = RedSail remembers a favour. Take your share and fly on.
+wg-encounter-reward-thanks-skirmish-corsairs = remembers a favour. Take your share and fly on.
 
 # Black market transport. Only a rumour goes out, once someone has fought it.
 wg-encounter-name-blackmarket = Unregistered transport {$designation}
@@ -284,35 +284,35 @@ wg-encounter-blackmarket-zone-warn-3 = You are drifting into something that is n
 wg-encounter-blackmarket-zone-attack = {$intruder}, that was your last chance. Open fire.
 
 # Phaethon Dynasty navy. Its zone lines name nobody, because the hostile skirmishes use them on every ship.
-wg-encounter-name-pdv-patrol = Dynasty patrol {$designation}
-wg-encounter-name-pdv-transport = Dynasty supply convoy {$designation}
-wg-encounter-announce-pdv-transport = All vessels, this is {$name}, a Phaethon Dynasty supply convoy under Vanguard escort, inbound to {$destination}. All vessels, stay outside one kilometre. You will not be warned twice.
+wg-encounter-name-pdv-patrol = Syndicate patrol {$designation}
+wg-encounter-name-pdv-transport = Syndicate supply convoy {$designation}
+wg-encounter-announce-pdv-transport = All vessels, this is {$name}, a Syndicate supply convoy under Vanguard escort, inbound to {$destination}. All vessels, stay outside one kilometre. You will not be warned twice.
 wg-encounter-pdv-zone-warn-1 = {$intruder}, you are {$distance} metres off a Vanguard vessel. Open the range now, in the Sultan's name.
 wg-encounter-pdv-zone-warn-2 = {$intruder}, you are inside the Vanguard's warning zone. Turn away at once or be fired upon.
 wg-encounter-pdv-zone-warn-3 = Vessel {$intruder}, this is the Vanguard. Alter course and stay clear of us. This is your last courtesy.
 wg-encounter-pdv-zone-attack = {$intruder}, you were warned. The Sultan's guns are loose.
-wg-encounter-name-pdv-backup = Dynasty patrol {$designation} under attack
-wg-encounter-announce-pdv-backup = Any vessel, any vessel, this is {$name}. Federation fighters have jumped us and we are outgunned. Requesting immediate backup. The Vanguard repays its debts, and with interest.
+wg-encounter-name-pdv-backup = Syndicate patrol {$designation} under attack
+wg-encounter-announce-pdv-backup = Any vessel, any vessel, this is {$name}. NFSD fighters have jumped us and we are outgunned. Requesting immediate backup. The Vanguard repays its debts, and with interest.
 wg-encounter-reward-thanks-pdv = All vessels that answered our call: the Vanguard thanks you, and the Sultan remembers. Payment has been made.
 wg-encounter-announce-pdv-backup-reavers = Any vessel, any vessel, this is {$name}. Reaver raiders have jumped us and we are outgunned. Requesting immediate backup. The Vanguard repays its debts, and with interest.
 wg-encounter-announce-pdv-frigate-reavers = All vessels, all vessels, this is {$name}. A Reaver pack is on us from every side and we are taking hits faster than we can answer them. Any armed vessel, engage the Reavers. The Vanguard repays its debts, and with interest.
 wg-encounter-announce-pdv-capital-reavers = All vessels, all vessels, this is {$name}. A Reaver war band has thrown itself at us and our screens are failing. Any armed vessel, engage the Reavers. The Sultan does not forget a debt.
 wg-encounter-name-skirmish-navies = Rival patrols {$designation}
-wg-encounter-announce-skirmish-navies = Traffic control to all vessels: {$name}. A TSF patrol and a Dynasty patrol have met in open space and are about to trade fire. Neither is taking calls. Keep clear, unless you mean to take a side.
-wg-encounter-name-skirmish-pdv-corsairs = Dynasty patrol engaging corsairs {$designation}
-wg-encounter-announce-skirmish-pdv-corsairs = Traffic control to all vessels: {$name}. A Dynasty patrol has caught a RedSail corsair crew in open space and means to finish it. Expect heavy fire. Anything that gets between them is on its own.
+wg-encounter-announce-skirmish-navies = Traffic control to all vessels: {$name}. A NFSD patrol and a Syndicate patrol have met in open space and are about to trade fire. Neither is taking calls. Keep clear, unless you mean to take a side.
+wg-encounter-name-skirmish-pdv-corsairs = Syndicate patrol engaging corsairs {$designation}
+wg-encounter-announce-skirmish-pdv-corsairs = Traffic control to all vessels: {$name}. A Syndicate patrol has caught a corsair crew in open space and means to finish it. Expect heavy fire. Anything that gets between them is on its own.
 wg-encounter-reward-thanks-skirmish-pdv = Vanguard patrol to the vessels that stood with us: your help is noted, and the Sultan's purse has paid for it.
 
 # Frigates under attack
-wg-encounter-name-frigate = TSF frigate {$designation} under attack
-wg-encounter-announce-frigate = Mayday, mayday, all vessels, this is {$name}. A pirate pack has us surrounded, raiders and fighters on every quarter, and our guns can't hold them all. Any armed vessel, engage the pirates. The Federation will pay, and pay well.
-wg-encounter-name-pdv-frigate = Dynasty frigate {$designation} under attack
-wg-encounter-announce-pdv-frigate = All vessels, all vessels, this is {$name}. A Federation strike group is on us from every side and we are taking hits faster than we can answer them. Any armed vessel, engage the Federation fighters. The Vanguard repays its debts, and with interest.
+wg-encounter-name-frigate = NFSD frigate {$designation} under attack
+wg-encounter-announce-frigate = Mayday, mayday, all vessels, this is {$name}. A pirate pack has us surrounded, raiders and fighters on every quarter, and our guns can't hold them all. Any armed vessel, engage the pirates. The NFSD will pay, and pay well.
+wg-encounter-name-pdv-frigate = Syndicate frigate {$designation} under attack
+wg-encounter-announce-pdv-frigate = All vessels, all vessels, this is {$name}. A NFSD strike group is on us from every side and we are taking hits faster than we can answer them. Any armed vessel, engage the NFSD fighters. The Vanguard repays its debts, and with interest.
 
 # Heavier and stranger patrols
-wg-encounter-name-patrol-heavy = TSF heavy patrol {$designation}
-wg-encounter-announce-patrol-heavy = Traffic control to all vessels: {$name}. A Federation gunboat and escort are holding station off {$destination} for the next while. All traffic is advised to keep its distance.
-wg-encounter-name-pdv-patrol-heavy = Dynasty heavy patrol {$designation}
+wg-encounter-name-patrol-heavy = NFSD heavy patrol {$designation}
+wg-encounter-announce-patrol-heavy = Traffic control to all vessels: {$name}. A NFSD gunboat and escort are holding station off {$destination} for the next while. All traffic is advised to keep its distance.
+wg-encounter-name-pdv-patrol-heavy = Syndicate heavy patrol {$designation}
 wg-encounter-announce-pdv-patrol-heavy = Traffic control to all vessels: {$name}. A Vanguard gunboat and escort are holding station off {$destination} for the next while. All traffic is advised to keep its distance.
 wg-encounter-name-ussp-patrol = Union remnant {$designation}
 wg-encounter-announce-ussp-patrol = Traffic control to all vessels: {$name}. Union warships are holding a position in open space and answering nobody's hails. All traffic is advised to give them a wide berth.
@@ -323,39 +323,39 @@ wg-encounter-ussp-zone-attack = {$intruder}, for the Union. Fire.
 
 # Capital fleet battle
 wg-encounter-name-fleet-battle = Capital fleet action {$designation}
-wg-encounter-announce-fleet-battle = GAMMA ALERT. Traffic control to all vessels: {$name}. The Caelestinus Accord has broken. A Federation capital ship and its frigate screen have met a Dynasty battle group in open space and are engaging. All civilian traffic is to stay well clear. Both navies are calling for any armed vessel that will fight for them.
+wg-encounter-announce-fleet-battle = GAMMA ALERT. Traffic control to all vessels: {$name}. The Frontier Outpost Accord has broken. A NFSD capital ship and its frigate screen have met a Syndicate battle group in open space and are engaging. All civilian traffic is to stay well clear. Both navies are calling for any armed vessel that will fight for them.
 
 # Capitals under attack
-wg-encounter-name-capital = TSF capital ship {$designation} under attack
-wg-encounter-announce-capital = Mayday, mayday, all vessels, this is {$name}. A pirate flotilla has us surrounded, raiders and fighters from every quarter, and they are boarding our wounded sections. Any armed vessel in the sector, engage the pirates. The Federation will remember who came.
-wg-encounter-name-pdv-capital = Dynasty capital ship {$designation} under attack
-wg-encounter-announce-pdv-capital = All vessels, all vessels, this is {$name}. A Federation strike wing has thrown itself at us and our screens are failing. Any armed vessel, engage the Federation. The Sultan does not forget a debt.
+wg-encounter-name-capital = NFSD capital ship {$designation} under attack
+wg-encounter-announce-capital = Mayday, mayday, all vessels, this is {$name}. A pirate flotilla has us surrounded, raiders and fighters from every quarter, and they are boarding our wounded sections. Any armed vessel in the sector, engage the pirates. The NFSD will remember who came.
+wg-encounter-name-pdv-capital = Syndicate capital ship {$designation} under attack
+wg-encounter-announce-pdv-capital = All vessels, all vessels, this is {$name}. A NFSD strike wing has thrown itself at us and our screens are failing. Any armed vessel, engage the NFSD. The Sultan does not forget a debt.
 
 # Supercapitals under attack
-wg-encounter-name-supercapital = TSF supercapital {$designation} under attack
-wg-encounter-announce-supercapital = Mayday, mayday, all vessels, this is {$name}. The whole pirate flotilla has fallen on the Chengdu: heavies, raiders and fighters from every quarter, and our screens are going. This is the Federation's last carrier. Every armed vessel in the sector, engage the pirates. The Federation will not forget who came.
-wg-encounter-name-pdv-supercapital = Dynasty supercapital {$designation} under attack
-wg-encounter-announce-pdv-supercapital = All vessels, all vessels, this is {$name}. A Federation strike force has fallen on the Jupiter with everything it has and our screens are failing. This is the Vanguard's flagship. Every armed vessel in the sector, engage the Federation. The Sultan does not forget a debt, and she will not forget this.
+wg-encounter-name-supercapital = NFSD supercapital {$designation} under attack
+wg-encounter-announce-supercapital = Mayday, mayday, all vessels, this is {$name}. The whole pirate flotilla has fallen on the Chengdu: heavies, raiders and fighters from every quarter, and our screens are going. This is the NFSD's last carrier. Every armed vessel in the sector, engage the pirates. The NFSD will not forget who came.
+wg-encounter-name-pdv-supercapital = Syndicate supercapital {$designation} under attack
+wg-encounter-announce-pdv-supercapital = All vessels, all vessels, this is {$name}. A NFSD strike force has fallen on the Jupiter with everything it has and our screens are failing. This is the Vanguard's flagship. Every armed vessel in the sector, engage the NFSD. The Sultan does not forget a debt, and she will not forget this.
 
 # Supercapital fleet battle
 wg-encounter-name-fleet-battle-large = Grand fleet action {$designation}
-wg-encounter-announce-fleet-battle-large = EPSILON ALERT. Traffic control to all vessels: {$name}. The Caelestinus Accord has broken. The Federation and the Dynasty have committed their supercapitals, with their capital ships and fighter wings. A full fleet action is under way in open space. All civilian traffic is to clear the sector lanes at once. Both navies are calling for every armed vessel that will fight for them.
+wg-encounter-announce-fleet-battle-large = EPSILON ALERT. Traffic control to all vessels: {$name}. The Frontier Outpost Accord has broken. The NFSD and the Syndicate have committed their supercapitals, with their capital ships and fighter wings. A full fleet action is under way in open space. All civilian traffic is to clear the sector lanes at once. Both navies are calling for every armed vessel that will fight for them.
 wg-encounter-name-trader-exotic = Exotic dealers {$designation}
 wg-encounter-announce-trader-exotic = {$name} is in the sector under Blackhawk escort with ship guns, hardpoints and systems that don't reach any catalogue. Serious buyers may come alongside. Anyone else is advised that the escort is not for show.
 
 # Frigate, capital and supercapital patrols
-wg-encounter-name-frigate-patrol = TSF frigate patrol {$designation}
-wg-encounter-announce-frigate-patrol = Traffic control to all vessels: {$name}. A Federation frigate and fighter wing are holding station off {$destination} for the next while. Dynasty traffic is advised to keep well clear.
-wg-encounter-name-pdv-frigate-patrol = Dynasty frigate patrol {$designation}
-wg-encounter-announce-pdv-frigate-patrol = Traffic control to all vessels: {$name}. A Vanguard frigate and fighter wing are holding station off {$destination} for the next while. Federation traffic is advised to keep well clear.
-wg-encounter-name-capital-patrol = TSF capital patrol {$designation}
-wg-encounter-announce-capital-patrol = Traffic control to all vessels: {$name}. The Federation capital ship Flyssa and her fighter wing are holding station off {$destination}. Dynasty traffic is advised to keep well clear.
-wg-encounter-name-pdv-capital-patrol = Dynasty capital patrol {$designation}
-wg-encounter-announce-pdv-capital-patrol = Traffic control to all vessels: {$name}. The Vanguard capital ship Saturn and her fighter wing are holding station off {$destination}. Federation traffic is advised to keep well clear.
-wg-encounter-name-supercapital-patrol = TSF supercapital patrol {$designation}
-wg-encounter-announce-supercapital-patrol = Traffic control to all vessels: {$name}. The Federation supercapital Chengdu and her fighter wing are holding station off {$destination}. Dynasty traffic is advised to keep well clear.
-wg-encounter-name-pdv-supercapital-patrol = Dynasty supercapital patrol {$designation}
-wg-encounter-announce-pdv-supercapital-patrol = Traffic control to all vessels: {$name}. The Vanguard supercapital Jupiter and her fighter wing are holding station off {$destination}. Federation traffic is advised to keep well clear.
+wg-encounter-name-frigate-patrol = NFSD frigate patrol {$designation}
+wg-encounter-announce-frigate-patrol = Traffic control to all vessels: {$name}. A NFSD frigate and fighter wing are holding station off {$destination} for the next while. Syndicate traffic is advised to keep well clear.
+wg-encounter-name-pdv-frigate-patrol = Syndicate frigate patrol {$designation}
+wg-encounter-announce-pdv-frigate-patrol = Traffic control to all vessels: {$name}. A Vanguard frigate and fighter wing are holding station off {$destination} for the next while. NFSD traffic is advised to keep well clear.
+wg-encounter-name-capital-patrol = NFSD capital patrol {$designation}
+wg-encounter-announce-capital-patrol = Traffic control to all vessels: {$name}. The NFSD capital ship Flyssa and her fighter wing are holding station off {$destination}. Syndicate traffic is advised to keep well clear.
+wg-encounter-name-pdv-capital-patrol = Syndicate capital patrol {$designation}
+wg-encounter-announce-pdv-capital-patrol = Traffic control to all vessels: {$name}. The Vanguard capital ship Saturn and her fighter wing are holding station off {$destination}. NFSD traffic is advised to keep well clear.
+wg-encounter-name-supercapital-patrol = NFSD supercapital patrol {$designation}
+wg-encounter-announce-supercapital-patrol = Traffic control to all vessels: {$name}. The NFSD supercapital Chengdu and her fighter wing are holding station off {$destination}. Syndicate traffic is advised to keep well clear.
+wg-encounter-name-pdv-supercapital-patrol = Syndicate supercapital patrol {$designation}
+wg-encounter-announce-pdv-supercapital-patrol = Traffic control to all vessels: {$name}. The Vanguard supercapital Jupiter and her fighter wing are holding station off {$destination}. NFSD traffic is advised to keep well clear.
 
 # Traders answering a hail; the caller can ask them to hold position so they can dock.
 wg-encounter-trader-hail-greet = Trader here, under way. What can we do for you?

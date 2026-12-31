@@ -1,3 +1,4 @@
+#if HORIZON_SURGERY // StarHorizon: replaced by Shitmed + Wolfmed (_Shitmed/Surgery, _WG/Wolfmed)
 using System.Linq;
 using Content.Shared.Body.Part;
 using Content.Shared.Buckle.Components;
@@ -381,3 +382,4 @@ public abstract partial class SharedSurgerySystem
         return false;
     }
 }
+#endif

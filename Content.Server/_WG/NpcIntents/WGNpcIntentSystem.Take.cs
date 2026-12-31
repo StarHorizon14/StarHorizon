@@ -1,8 +1,6 @@
 using System.Numerics;
 using Content.Shared._WG.NpcIntents;
-#if WG_PORT_WOLFMED
 using Content.Shared._WG.Wolfmed.Compat;
-#endif
 using Content.Shared.Body.Part;
 using Content.Shared.Body.Systems;
 using Content.Shared.Cargo.Components;
@@ -21,9 +19,7 @@ public sealed partial class WGNpcIntentSystem
 {
     [Dependency] private InventorySystem _inventory = default!;
     [Dependency] private SharedBodySystem _body = default!;
-#if WG_PORT_WOLFMED
     [Dependency] private WolfmedBodySystem _wolfBody = default!;
-#endif
 
     private readonly List<(EntityUid Item, bool Worn)> _carried = new();
 
@@ -165,7 +161,6 @@ public sealed partial class WGNpcIntentSystem
 
     private bool TakeLimb(Entity<WGNpcIntentComponent> ent, EntityUid victim, WGNpcIntentSetPrototype set)
     {
-#if WG_PORT_WOLFMED
         var limbs = new List<EntityUid>();
         foreach (var type in set.HarvestLimbs)
         {
@@ -191,11 +186,6 @@ public sealed partial class WGNpcIntentSystem
         }
 
         return false;
-#else
-        // WG-PORT(Wolfmed): the body above needs Wolfmed
-        // Organs are still taken; a limb needs Wolfmed's body system to come off.
-        return false;
-#endif
     }
 
     /// <summary>Tiles round a downed body that count as what it dropped.</summary>

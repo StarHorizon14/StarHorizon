@@ -133,6 +133,7 @@
       - state: equipped-OUTERCLOTHING-unshaded
         shader: shaded
   - type: Armor
+    coverage: [Torso, Arm, Leg] # WOLFGATE(Wolfmed): locational armour coverage
     modifiers:
       coefficients:
         Blunt: 0.95

@@ -46,6 +46,11 @@
       - id: Drill
       - id: Hemostat
       - id: Retractor
+      - id: BoneSetter # WOLFGATE(Wolfmed)
+      - id: BoneGel # WOLFGATE(Wolfmed)
+      - id: ClothingHandsGlovesNitrile # WOLFGATE(Wolfmed)
+      - id: ClothingMaskBreath # WOLFGATE(Wolfmed)
+      - id: WGWolfmedSkinGraft # WOLFGATE(Wolfmed)
 
 - type: entity
   parent: ClothingBackpackDuffelNfsdBrown

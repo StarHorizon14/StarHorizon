@@ -1,3 +1,4 @@
+using Content.Shared._WG.Wolfmed.Consciousness;
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using Content.Shared.Alert;
@@ -13,6 +14,7 @@ public sealed partial class MobThresholdSystem : EntitySystem
 {
     [Dependency] private MobStateSystem _mobStateSystem = default!;
     [Dependency] private AlertsSystem _alerts = default!;
+    [Dependency] private SharedWolfmedConsciousnessSystem _wolfmedConsciousness = default!; // WOLFGATE(Wolfmed): CONSC
 
     public override void Initialize()
     {
@@ -122,7 +124,7 @@ public sealed partial class MobThresholdSystem : EntitySystem
         MobThresholdsComponent? thresholdComponent = null)
     {
         threshold = null;
-        if (!Resolve(target, ref thresholdComponent))
+        if (!Resolve(target, ref thresholdComponent, false)) // Goobstation
             return false;
 
         foreach (var pair in thresholdComponent.Thresholds)
@@ -328,6 +330,17 @@ public sealed partial class MobThresholdSystem : EntitySystem
         VerifyThresholds(uid, component);
     }
 
+    // WOLFGATE(Wolfmed) START: M1a, lets _WG code hand a wound host's health alerts to Wolfmed's condition alerts.
+    public void SetTriggersAlerts(EntityUid uid, bool value, MobThresholdsComponent? component = null)
+    {
+        if (!Resolve(uid, ref component, false) || component.TriggersAlerts == value)
+            return;
+
+        component.TriggersAlerts = value;
+        Dirty(uid, component);
+    }
+    // WOLFGATE END
+
     #endregion
 
     #region Private Implementation
@@ -335,9 +348,16 @@ public sealed partial class MobThresholdSystem : EntitySystem
     private void CheckThresholds(EntityUid target, MobStateComponent mobStateComponent,
         MobThresholdsComponent thresholdsComponent, DamageableComponent damageableComponent, EntityUid? origin = null)
     {
+        // WOLFGATE(Wolfmed): CONSC: a wound host's mob state belongs to consciousness, not to a damage total.
+        if (_wolfmedConsciousness.OwnsMobState(target))
+            return;
+
+        // WOLFGATE(Wolfmed): HOOK 11, wound hosts cross mob-state thresholds on vital-part plus systemic damage.
+        // CheckVitalDamage falls back to TotalDamage for everything else.
+        var vitalDamage = CheckVitalDamage(target, damageableComponent);
         foreach (var (threshold, mobState) in thresholdsComponent.Thresholds.Reverse())
         {
-            if (damageableComponent.TotalDamage < threshold)
+            if (vitalDamage < threshold)
                 continue;
 
             TriggerThreshold(target, mobState, mobStateComponent, thresholdsComponent, origin);
@@ -403,7 +423,7 @@ public sealed partial class MobThresholdSystem : EntitySystem
             }
 
             if (TryGetNextState(target, currentMobState, out var nextState, threshold) &&
-                TryGetPercentageForState(target, nextState.Value, damageable.TotalDamage, out var percentage))
+                TryGetPercentageForState(target, nextState.Value, CheckVitalDamage(target, damageable), out var percentage)) // WOLFGATE(Wolfmed): HOOK 11
             {
                 percentage = FixedPoint2.Clamp(percentage.Value, 0, 1);
 

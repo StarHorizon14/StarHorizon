@@ -23,7 +23,8 @@ namespace Content.Client.HealthAnalyzer.UI
 
             _window.Title = EntMan.GetComponent<MetaDataComponent>(Owner).EntityName;
 
-            _window.GetAnalyzerControl().OnPrintPatientRecord += () => SendMessage(new HealthAnalyzerPrintPatientRecordMessage()); // Frontier
+            _window.OnBodyPartSelected += (part, target) => SendMessage(new HealthAnalyzerPartMessage(EntMan.GetNetEntity(target), part)); // Shitmed Change
+            _window.OnPrintPatientRecord += () => SendMessage(new HealthAnalyzerPrintPatientRecordMessage()); // Frontier
         }
 
         protected override void ReceiveMessage(BoundUserInterfaceMessage message)

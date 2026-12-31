@@ -24,6 +24,7 @@ namespace Content.Server.Body.Systems
     {
         [Dependency] private Content.Server._WG.Dormancy.WGDormancySystem _wgDormancy = default!; // WOLFGATE(Dormancy): skips NPC bodies nobody is near
         [Dependency] private IGameTiming _gameTiming = default!;
+        private readonly List<(EntityUid Uid, MetabolizerComponent Component)> _wgDue = new(); // WOLFGATE(Wolfmed): reused due list
         [Dependency] private IPrototypeManager _prototypeManager = default!;
         [Dependency] private IRobustRandom _random = default!;
         [Dependency] private ISharedAdminLogManager _adminLogger = default!;
@@ -77,11 +78,14 @@ namespace Content.Server.Body.Systems
         {
             base.Update(frameTime);
 
-            var metabolizers = new ValueList<(EntityUid Uid, MetabolizerComponent Component)>(Count<MetabolizerComponent>());
+            // WOLFGATE(Wolfmed): reuse one list and buffer only the metabolizers that are due.
+            var metabolizers = _wgDue;
+            metabolizers.Clear();
             var query = EntityQueryEnumerator<MetabolizerComponent>();
 
             while (query.MoveNext(out var uid, out var comp))
             {
+                if (_gameTiming.CurTime < comp.NextUpdate) continue; // WOLFGATE(Wolfmed): the loop below skips these anyway.
                 metabolizers.Add((uid, comp));
             }
 

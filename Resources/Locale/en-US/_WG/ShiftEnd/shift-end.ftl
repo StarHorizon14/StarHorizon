@@ -67,3 +67,4 @@ wg-shift-end-no-cash = You aren't carrying any credits.
 wg-shift-end-cryo-not-alive = Only the living can go to cryo.
 wg-shift-end-cryo-passenger = Put { $name } down first.
 wg-shift-end-cryo-no-pod = No cryo pod is free.
+wg-shift-end-contract-reason = the shift is ending early.

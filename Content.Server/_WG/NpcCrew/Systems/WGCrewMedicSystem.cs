@@ -1,7 +1,6 @@
-// WG-PORT(Wolfmed): needs Wolfgate's Wolfmed, not ported to StarHorizon yet. Define WG_PORT_WOLFMED once it is.
-#if WG_PORT_WOLFMED
+using Content.Shared.Medical.Healing;
 using System.Linq;
-using Content.Server.Bed.Components;
+using Content.Shared.Bed.Components;
 using Content.Server.Body.Systems;
 using Content.Server.Chat.Systems;
 using Content.Server.EUI;
@@ -70,8 +69,8 @@ public sealed partial class WGCrewMedicSystem : EntitySystem
     [Dependency] private DockingSystem _docking = default!;
     [Dependency] private EntityStorageSystem _storage = default!;
     [Dependency] private EuiManager _eui = default!;
-    [Dependency] private HealingSystem _healing = default!;
-    [Dependency] private Content.Server.Chemistry.EntitySystems.HypospraySystem _hypospray = default!;
+    [Dependency] private WolfmedHealingSystem _healing = default!;
+    [Dependency] private Content.Shared.Chemistry.EntitySystems.HypospraySystem _hypospray = default!;
     [Dependency] private MobStateSystem _mobState = default!;
     [Dependency] private PullingSystem _pulling = default!;
     [Dependency] private SharedAudioSystem _audio = default!;
@@ -1054,4 +1053,3 @@ public sealed partial class WGCrewMedicSystem : EntitySystem
         _chat.TrySendInGameICMessage(medic, Loc.GetString($"{key}-{_random.Next(1, 4)}"), InGameICChatType.Speak, ChatTransmitRange.Normal);
     }
 }
-#endif

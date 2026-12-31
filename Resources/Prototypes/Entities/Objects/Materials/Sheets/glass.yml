@@ -90,6 +90,7 @@
   - type: BlindHealing
     damageContainers:
       - Silicon
+      - WGSiliconWolfmed # WOLFGATE(Wolfmed): the IPC
 
 - type: entity
   parent: SheetGlass
@@ -253,6 +254,7 @@
   - type: BlindHealing
     damageContainers:
       - Silicon
+      - WGSiliconWolfmed # WOLFGATE(Wolfmed): the IPC
   - type: StackPrice
     price: 2
 

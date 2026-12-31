@@ -73,6 +73,11 @@
     - MonkeyWearable
     - ScurretWearable
     - CorgiWearable
+  # WOLFGATE(ArmorSpecialization)
+  - type: WGWoundWard
+    examine: wg-armor-spec-cold-sealed-examine
+    blocks:
+    - WGWolfmedFrostbiteWound
 
 - type: entity
   parent: NFClothingOuterEVASuitBase

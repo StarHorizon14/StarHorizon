@@ -336,6 +336,9 @@
   parent: BaseBorgChassisNotIonStormable
   id: BaseBorgChassis
   components:
+  - type: Sanitized # WOLFGATE(Wolfmed)
+  - type: SurgeryTarget # WOLFGATE(Wolfmed)
+  - type: SurgerySpeedModifier # WOLFGATE(Wolfmed)
   - type: IonStormTarget
 
 - type: entity

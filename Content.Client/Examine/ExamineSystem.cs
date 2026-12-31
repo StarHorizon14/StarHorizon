@@ -201,7 +201,7 @@ namespace Content.Client.Examine
             }
 
             // Actually open the tooltip.
-            _examineTooltipOpen = new Popup { MaxWidth = 400 };
+            _examineTooltipOpen = new Popup { MaxWidth = 560 }; // WOLFGATE(Wolfmed): HOOK 14, was 400; the part-status boxes are 520 wide
             _userInterfaceManager.ModalRoot.AddChild(_examineTooltipOpen);
             var panel = new PanelContainer() { Name = "ExaminePopupPanel" };
             panel.AddStyleClass(StyleClassEntityTooltip);
@@ -278,9 +278,13 @@ namespace Content.Client.Examine
                 if (string.IsNullOrWhiteSpace(text))
                     continue;
 
-                var richLabel = new RichTextLabel() { Margin = new Thickness(4, 4, 0, 4)};
-                richLabel.SetMessage(message);
-                vBox.AddChild(richLabel);
+                // WOLFGATE(Wolfmed): HOOK 14, inspection rows or part-status boxes replace the plain label when the markup carries them
+                if (!TryAddWolfmedLookMessage(vBox, message) && !TryAddPartStatusMessage(vBox, message))
+                {
+                    var richLabel = new RichTextLabel() { Margin = new Thickness(4, 4, 0, 4)};
+                    richLabel.SetMessage(message);
+                    vBox.AddChild(richLabel);
+                }
                 break;
             }
 

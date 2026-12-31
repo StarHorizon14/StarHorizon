@@ -1,3 +1,6 @@
+using Content.Shared.FixedPoint;
+using Content.Shared._Onyx.Medical;
+using Content.Shared._Shitmed.Targeting;
 using Robust.Shared.Serialization;
 
 namespace Content.Shared.MedicalScanner;
@@ -30,6 +33,12 @@ public struct HealthAnalyzerUiState
     public bool? Unrevivable;
     public bool? Unclonable; // Frontier
     public bool Printable; // Frontier
+    public Dictionary<TargetBodyPart, TargetIntegrity>? Body; // Shitmed Change
+    public NetEntity? Part; // Shitmed Change
+    public HealthAnalyzerWoundDiagnostics? WoundDiagnostics; // WOLFGATE(Wolfmed): EXT 2, per-part wound findings, null for non-wound-hosts.
+    public List<HealthAnalyzerOrganInfo>? Organs; // WOLFGATE(Wolfmed): EXT 2, organ health rows, null for non-wound-hosts.
+    public List<HealthAnalyzerChemicalInfo>? Chemicals; // WOLFGATE(Wolfmed): EXT 2, bloodstream/chemical/stomach/lung contents.
+    public FixedPoint2? VitalDamage; // WOLFGATE(Wolfmed): EXT 2, the damage figure that decides crit on a wound host.
 
     public HealthAnalyzerUiState() {}
 
@@ -45,3 +54,12 @@ public struct HealthAnalyzerUiState
         Printable = printable; // Frontier
     }
 }
+
+// Shitmed Change Start
+[Serializable, NetSerializable]
+public sealed class HealthAnalyzerPartMessage(NetEntity? owner, TargetBodyPart? bodyPart) : BoundUserInterfaceMessage
+{
+    public readonly NetEntity? Owner = owner;
+    public readonly TargetBodyPart? BodyPart = bodyPart;
+}
+// Shitmed Change End

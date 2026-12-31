@@ -1,3 +1,4 @@
+using Content.Shared.Interaction;
 using Content.Shared.ActionBlocker;
 using Content.Shared.Chat;
 using Content.Shared.CombatMode;
@@ -79,6 +80,10 @@ public sealed partial class SharedExecutionSystem : EntitySystem
         if (!CanBeExecuted(victim, attacker))
             return;
 
+        // WOLFGATE(Wolfmed): a player is asked "are you sure?" first, and the server starts this on a yes
+        if (WolfmedAsksFirst(weapon, victim, attacker))
+            return;
+
         if (attacker == victim)
         {
             ShowExecutionInternalPopup(comp.InternalSelfExecutionMessage, attacker, victim, weapon);
@@ -95,7 +100,8 @@ public sealed partial class SharedExecutionSystem : EntitySystem
             {
                 BreakOnMove = true,
                 BreakOnDamage = true,
-                NeedHand = true
+                NeedHand = true,
+                DistanceThreshold = SharedInteractionSystem.InteractionRange, // WOLFGATE(Wolfmed): the swing must still reach a victim who was dragged away
             };
 
         _doAfter.TryStartDoAfter(doAfter);
@@ -121,7 +127,9 @@ public sealed partial class SharedExecutionSystem : EntitySystem
             return false;
 
         // The victim must be incapacitated to be executed
-        if (victim != attacker && _actionBlocker.CanInteract(victim, null))
+        // WOLFGATE(Wolfmed): a Downed wound host is helpless enough to execute
+        if (!HasComp<Content.Shared._WG.Wolfmed.Consciousness.WolfmedDownedComponent>(victim)
+            && victim != attacker && _actionBlocker.CanInteract(victim, null))
             return false;
 
         // All checks passed
@@ -151,10 +159,26 @@ public sealed partial class SharedExecutionSystem : EntitySystem
         if (!TryComp<DamageableComponent>(args.Victim, out var damageableComponent))
             return;
 
+        // WOLFGATE(Wolfmed) START: a weapon that does a body no harm is no way to die, so the command's default runs
+        // Structural comes out first: the lethal amount is shared out over the total, and its share was lost.
+        var wolfmedDamage = new DamageSpecifier(melee.Damage);
+        wolfmedDamage.DamageDict.Remove("Structural");
+        if (wolfmedDamage.GetTotal() <= 0)
+            return;
+        // WOLFGATE END
+
         ShowExecutionInternalPopup(internalMsg, args.Victim, args.Victim, entity, false);
         ShowExecutionExternalPopup(externalMsg, args.Victim, args.Victim, entity);
         _audio.PlayPredicted(melee.HitSound, args.Victim, args.Victim);
-        _suicide.ApplyLethalDamage((args.Victim, damageableComponent), melee.Damage);
+        _suicide.ApplyLethalDamage((args.Victim, damageableComponent), wolfmedDamage); // WOLFGATE(Wolfmed)
+        // WOLFGATE(Wolfmed) START: the suicide command with a blade in hand kills a wound host and leaves that blade's gore
+        // Not from the Execute do-after, which also lands here: it raises its own ending once the ghost has left.
+        if (!entity.Comp.Executing)
+        {
+            var wolfmedSuicided = new Content.Shared._WG.Wolfmed.Life.WolfmedEndingEvent(Content.Shared._WG.Wolfmed.Life.WolfmedEnding.Suicide, args.Victim, entity);
+            RaiseLocalEvent(args.Victim, ref wolfmedSuicided);
+        }
+        // WOLFGATE END
         args.Handled = true;
     }
 
@@ -221,10 +245,22 @@ public sealed partial class SharedExecutionSystem : EntitySystem
 
             var suicideGhostEvent = new SuicideGhostEvent(victim);
             RaiseLocalEvent(victim, suicideGhostEvent);
+
+            // WOLFGATE(Wolfmed) START: M2: OD17, on a wound host a suicide is brain 0 then death; the ghost above cannot return.
+            // Carries the weapon, so the server also leaves the gore that blade's strength buys.
+            var suicided = new Content.Shared._WG.Wolfmed.Life.WolfmedEndingEvent(Content.Shared._WG.Wolfmed.Life.WolfmedEnding.Suicide, attacker, weapon);
+            RaiseLocalEvent(victim, ref suicided);
+            // WOLFGATE END
         }
         else
         {
             _melee.AttemptLightAttack(attacker, weapon, meleeWeaponComp, victim);
+            // WOLFGATE(Wolfmed) START: M2: HOOK 13 rewritten (OD17), a wound host's execution is a catastrophic brain injury.
+            // Brain 0 then death, revivable. The old torso top-up (TryApplyLethalDamage) no longer killed anybody.
+            // Carries the weapon and the attacker, so the server also leaves the gore that blade's strength buys.
+            var executed = new Content.Shared._WG.Wolfmed.Life.WolfmedEndingEvent(Content.Shared._WG.Wolfmed.Life.WolfmedEnding.Execution, attacker, weapon);
+            RaiseLocalEvent(victim, ref executed);
+            // WOLFGATE END
         }
 
         _combat.SetInCombatMode(attacker, prev);

@@ -39,6 +39,8 @@
   description: Boo!
   categories: [ HideSpawnMenu ]
   components:
+  - type: Sanitized # WOLFGATE(Wolfmed)
+  - type: SurgeryTarget # WOLFGATE(Wolfmed)
   - type: Sprite
     sprite: Mobs/Ghosts/ghost_human.rsi
     color: "#fff8"

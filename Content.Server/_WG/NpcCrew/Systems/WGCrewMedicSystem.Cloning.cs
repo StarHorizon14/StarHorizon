@@ -1,13 +1,13 @@
-// WG-PORT(Wolfmed): needs Wolfgate's Wolfmed, not ported to StarHorizon yet. Define WG_PORT_WOLFMED once it is.
-#if WG_PORT_WOLFMED
+#if WG_PORT_GENETICCLONING
+using Content.Server._Mono.Cloning;
+using Content.Shared._Mono.Cloning;
+#endif
 using System.Linq;
 using Content.Server.Administration.Logs;
 using Content.Server.Chat.Systems;
 using Content.Server.Cloning.Components;
 using Content.Server.Power.Components;
-using Content.Server._Mono.Cloning;
 using Content.Server._WG.NpcCrew.Components;
-using Content.Shared._Mono.Cloning;
 using Content.Shared.Chat;
 using Content.Shared.Cloning;
 using Content.Shared.Database;
@@ -29,8 +29,10 @@ namespace Content.Server._WG.NpcCrew.Systems;
 public sealed partial class WGCrewMedicSystem
 {
     [Dependency] private IAdminLogManager _adminLog = default!;
+#if WG_PORT_GENETICCLONING
     [Dependency] private GeneticCloningSystem _geneticCloning = default!;
     [Dependency] private GeneticDatabaseSystem _database = default!;
+#endif
 
     private static readonly TimeSpan CloneCheckGap = TimeSpan.FromSeconds(5);
 
@@ -48,9 +50,13 @@ public sealed partial class WGCrewMedicSystem
 
     private void InitializeCloning()
     {
+#if WG_PORT_GENETICCLONING
         SubscribeLocalEvent<WGCrewMedicComponent, GetVerbsEvent<Verb>>(OnGetVerbs);
+#endif
     }
 
+    // WG-PORT(GeneticCloning): Monolith's genetic database is not in StarHorizon, so the surgeon doesn't clone.
+#if WG_PORT_GENETICCLONING
     private void OnGetVerbs(Entity<WGCrewMedicComponent> medic, ref GetVerbsEvent<Verb> args)
     {
         if (medic.Comp.Rank != WGCrewMedicRank.Surgeon || !args.CanAccess || !args.CanInteract || args.User == medic.Owner
@@ -134,6 +140,7 @@ public sealed partial class WGCrewMedicSystem
     {
         return db.Comp.Records.ContainsKey(mind);
     }
+#endif
 
     /// <summary>
     /// Every few seconds: the first player on file who is dead and ready to clone is cloned in a free pod aboard. One at
@@ -141,6 +148,7 @@ public sealed partial class WGCrewMedicSystem
     /// </summary>
     public void TickCloning(Entity<WGCrewMedicComponent> medic, WGCrewComponent crew)
     {
+#if WG_PORT_GENETICCLONING
         var now = _timing.CurTime;
         if (now < medic.Comp.NextCloneCheck)
             return;
@@ -199,6 +207,7 @@ public sealed partial class WGCrewMedicSystem
             RaiseLocalEvent(ref ev);
             return;
         }
+#endif
     }
 
     /// <summary>Forgets the waits and clone tries of minds that are gone.</summary>
@@ -246,6 +255,7 @@ public sealed partial class WGCrewMedicSystem
         return deadFor >= medic.Comp.CloneAfter && !_claims.ContainsKey(body);
     }
 
+#if WG_PORT_GENETICCLONING
     /// <summary>The powered, anchored genetic database on the surgeon's home grid; null when there is none.</summary>
     private Entity<GeneticDatabaseComponent>? Database(Entity<WGCrewMedicComponent> medic)
     {
@@ -261,6 +271,7 @@ public sealed partial class WGCrewMedicSystem
 
         return null;
     }
+#endif
 
     /// <summary>A powered, anchored cloning pod on the surgeon's home grid with nobody in it.</summary>
     private Entity<CloningPodComponent>? FreeCloningPod(Entity<WGCrewMedicComponent> medic)
@@ -294,4 +305,3 @@ public sealed partial class WGCrewMedicSystem
         _chat.TrySendInGameICMessage(medic, line, InGameICChatType.Speak, ChatTransmitRange.Normal);
     }
 }
-#endif

@@ -11,6 +11,10 @@
       - id: Gauze
       - id: PillCanisterTricordrazine
       # see https://github.com/tgstation/blob/master/code/game/objects/items/storage/firstaid.dm for example contents
+      - id: Tourniquet # WOLFGATE(Wolfmed)
+      - id: WGWolfmedSplint # WOLFGATE(Wolfmed)
+      - id: WGWolfmedSuture # WOLFGATE(Wolfmed)
+      - id: WGWolfmedAnalgesicPillCanister # WOLFGATE(Wolfmed)
 
 - type: entity
   id: MedkitBurnFilled
@@ -23,6 +27,7 @@
         amount: 2
       - id: PillCanisterKelotane
       - id: PillCanisterDermaline
+      - id: WGWolfmedSkinGraft # WOLFGATE(Wolfmed)
 
 - type: entity
   id: MedkitBruteFilled
@@ -35,6 +40,10 @@
       - id: Gauze
       - id: PillCanisterIron
       - id: PillCanisterCopper
+      - id: WGWolfmedSplint # WOLFGATE(Wolfmed)
+      - id: WGWolfmedOsteogenPillCanister # WOLFGATE(Wolfmed)
+      - id: Tourniquet # WOLFGATE(Wolfmed)
+      - id: WGWolfmedSuture # WOLFGATE(Wolfmed)
 
 - type: entity
   id: MedkitToxinFilled
@@ -85,6 +94,10 @@
       - id: RegenerativeMesh
       - id: Bloodpack
         amount: 2
+      - id: Tourniquet # WOLFGATE(Wolfmed)
+      - id: WGWolfmedSplint # WOLFGATE(Wolfmed)
+      - id: EmergencyMedipen # WOLFGATE(Wolfmed)
+      - id: WGWolfmedAnalgesicPen # WOLFGATE(Wolfmed)
 
 - type: entity
   id: MedkitCombatFilled
@@ -99,6 +112,9 @@
       - id: SyringeSaline
       - id: BruteAutoInjector
       - id: BurnAutoInjector
+      - id: Tourniquet # WOLFGATE(Wolfmed)
+      - id: WGWolfmedSplint # WOLFGATE(Wolfmed)
+      - id: EmergencyMedipen # WOLFGATE(Wolfmed)
 
 - type: entity
   id: StimkitFilled

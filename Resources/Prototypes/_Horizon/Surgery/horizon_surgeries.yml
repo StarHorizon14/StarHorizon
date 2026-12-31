@@ -1,0 +1,539 @@
+# Horizon's own surgeries on Shitmed's surgery system: the implants of _Horizon/Surgery/_Horizon and _Horizon/Body/Implants,
+# the organs Shitmed has no surgery for, and the vocal cords. The files *.yml.disabled beside this one are the old
+# surgeries of Horizon's previous surgery system; they do not load.
+
+- type: entity
+  parent: SurgeryBase
+  id: HorizonSurgeryRemoveVesselsImplant
+  name: Remove Bionic Vessels
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Surgery
+    requirement: SurgeryOpenRibcage
+    steps:
+    - SurgeryStepClampInternalBleeders
+    - SurgeryStepRemoveOrgan
+  - type: SurgeryPartCondition
+    part: Torso
+  - type: SurgeryOrganSlotCondition
+    organSlot: vessels_implant
+  - type: SurgeryOrganCondition
+    organ:
+    - type: VesselsImplant
+
+- type: entity
+  parent: SurgeryBase
+  id: HorizonSurgeryInsertVesselsImplant
+  name: Insert Bionic Vessels
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Surgery
+    requirement: SurgeryOpenRibcage
+    steps:
+    - HorizonSurgeryStepInsertVesselsImplant
+    - SurgeryStepSealOrganWound
+  - type: SurgeryPartCondition
+    part: Torso
+  - type: SurgeryOrganSlotCondition
+    organSlot: vessels_implant
+  - type: SurgeryOrganCondition
+    organ:
+    - type: VesselsImplant
+    inverse: true
+    reattaching: true
+
+- type: entity
+  parent: SurgeryStepInsertOrgan
+  id: HorizonSurgeryStepInsertVesselsImplant
+  name: Insert bionic vessels
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: SurgeryStep
+    tool:
+    - type: Organ
+    duration: 6
+  - type: Sprite
+    sprite: _Horizon/Objects/Specific/Medical/implants.rsi
+    state: implant
+
+- type: entity
+  parent: SurgeryBase
+  id: HorizonSurgeryRemoveBloodPumpImplant
+  name: Remove Bionic Blood Pump
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Surgery
+    requirement: SurgeryOpenRibcage
+    steps:
+    - SurgeryStepClampInternalBleeders
+    - SurgeryStepRemoveOrgan
+  - type: SurgeryPartCondition
+    part: Torso
+  - type: SurgeryOrganSlotCondition
+    organSlot: blood_pump_implant
+  - type: SurgeryOrganCondition
+    organ:
+    - type: BloodPumpImplant
+
+- type: entity
+  parent: SurgeryBase
+  id: HorizonSurgeryInsertBloodPumpImplant
+  name: Insert Bionic Blood Pump
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Surgery
+    requirement: SurgeryOpenRibcage
+    steps:
+    - HorizonSurgeryStepInsertBloodPumpImplant
+    - SurgeryStepSealOrganWound
+  - type: SurgeryPartCondition
+    part: Torso
+  - type: SurgeryOrganSlotCondition
+    organSlot: blood_pump_implant
+  - type: SurgeryOrganCondition
+    organ:
+    - type: BloodPumpImplant
+    inverse: true
+    reattaching: true
+
+- type: entity
+  parent: SurgeryStepInsertOrgan
+  id: HorizonSurgeryStepInsertBloodPumpImplant
+  name: Insert bionic blood pump
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: SurgeryStep
+    tool:
+    - type: Organ
+    duration: 6
+  - type: Sprite
+    sprite: _Horizon/Objects/Specific/Medical/implants.rsi
+    state: implant
+
+- type: entity
+  parent: SurgeryBase
+  id: HorizonSurgeryRemoveSkinImplant
+  name: Remove Subcutaneous Implant
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Surgery
+    requirement: SurgeryOpenIncision
+    steps:
+    - SurgeryStepClampInternalBleeders
+    - SurgeryStepRemoveOrgan
+  - type: SurgeryPartCondition
+    part: Torso
+  - type: SurgeryOrganSlotCondition
+    organSlot: skin_implant
+  - type: SurgeryOrganCondition
+    organ:
+    - type: SkinImplant
+
+- type: entity
+  parent: SurgeryBase
+  id: HorizonSurgeryInsertSkinImplant
+  name: Insert Subcutaneous Implant
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Surgery
+    requirement: SurgeryOpenIncision
+    steps:
+    - HorizonSurgeryStepInsertSkinImplant
+    - SurgeryStepSealOrganWound
+  - type: SurgeryPartCondition
+    part: Torso
+  - type: SurgeryOrganSlotCondition
+    organSlot: skin_implant
+  - type: SurgeryOrganCondition
+    organ:
+    - type: SkinImplant
+    inverse: true
+    reattaching: true
+
+- type: entity
+  parent: SurgeryStepInsertOrgan
+  id: HorizonSurgeryStepInsertSkinImplant
+  name: Insert subcutaneous implant
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: SurgeryStep
+    tool:
+    - type: Organ
+    duration: 6
+  - type: Sprite
+    sprite: _Horizon/Objects/Specific/Medical/implants.rsi
+    state: skin_implant
+
+- type: entity
+  parent: SurgeryBase
+  id: HorizonSurgeryRemoveBoneImplant
+  name: Remove Bone Implant
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Surgery
+    requirement: SurgeryOpenRibcage
+    steps:
+    - SurgeryStepClampInternalBleeders
+    - SurgeryStepRemoveOrgan
+  - type: SurgeryPartCondition
+    part: Torso
+  - type: SurgeryOrganSlotCondition
+    organSlot: bone_implant
+  - type: SurgeryOrganCondition
+    organ:
+    - type: BoneImplant
+
+- type: entity
+  parent: SurgeryBase
+  id: HorizonSurgeryInsertBoneImplant
+  name: Insert Bone Implant
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Surgery
+    requirement: SurgeryOpenRibcage
+    steps:
+    - HorizonSurgeryStepInsertBoneImplant
+    - SurgeryStepSealOrganWound
+  - type: SurgeryPartCondition
+    part: Torso
+  - type: SurgeryOrganSlotCondition
+    organSlot: bone_implant
+  - type: SurgeryOrganCondition
+    organ:
+    - type: BoneImplant
+    inverse: true
+    reattaching: true
+
+- type: entity
+  parent: SurgeryStepInsertOrgan
+  id: HorizonSurgeryStepInsertBoneImplant
+  name: Insert bone implant
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: SurgeryStep
+    tool:
+    - type: Organ
+    duration: 6
+  - type: Sprite
+    sprite: _Horizon/Objects/Specific/Medical/implants.rsi
+    state: bone_implant
+
+- type: entity
+  parent: SurgeryBase
+  id: HorizonSurgeryRemoveHandImplant
+  name: Remove Insulated Hand Implant
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Surgery
+    requirement: SurgeryOpenIncision
+    steps:
+    - SurgeryStepClampInternalBleeders
+    - SurgeryStepRemoveOrgan
+  - type: SurgeryPartCondition
+    part: Hand
+  - type: SurgeryOrganSlotCondition
+    organSlot: hands_implant
+  - type: SurgeryOrganCondition
+    organ:
+    - type: HandImplant
+
+- type: entity
+  parent: SurgeryBase
+  id: HorizonSurgeryInsertHandImplant
+  name: Insert Insulated Hand Implant
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Surgery
+    requirement: SurgeryOpenIncision
+    steps:
+    - HorizonSurgeryStepInsertHandImplant
+    - SurgeryStepSealOrganWound
+  - type: SurgeryPartCondition
+    part: Hand
+  - type: SurgeryOrganSlotCondition
+    organSlot: hands_implant
+  - type: SurgeryOrganCondition
+    organ:
+    - type: HandImplant
+    inverse: true
+    reattaching: true
+
+- type: entity
+  parent: SurgeryStepInsertOrgan
+  id: HorizonSurgeryStepInsertHandImplant
+  name: Insert insulated hand implant
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: SurgeryStep
+    tool:
+    - type: Organ
+    duration: 6
+  - type: Sprite
+    sprite: _Horizon/Objects/Specific/Medical/implants.rsi
+    state: implant
+
+- type: entity
+  parent: SurgeryBase
+  id: HorizonSurgeryRemoveEyeImplant
+  name: Remove Eye Implant
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Surgery
+    requirement: SurgeryOpenIncision
+    steps:
+    - SurgeryStepClampInternalBleeders
+    - SurgeryStepRemoveOrgan
+  - type: SurgeryPartCondition
+    part: Head
+  - type: SurgeryOrganSlotCondition
+    organSlot: eye_implant
+  - type: SurgeryOrganCondition
+    organ:
+    - type: EyeImplant
+
+- type: entity
+  parent: SurgeryBase
+  id: HorizonSurgeryInsertEyeImplant
+  name: Insert Eye Implant
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Surgery
+    requirement: SurgeryOpenIncision
+    steps:
+    - HorizonSurgeryStepInsertEyeImplant
+    - SurgeryStepSealOrganWound
+  - type: SurgeryPartCondition
+    part: Head
+  - type: SurgeryOrganSlotCondition
+    organSlot: eye_implant
+  - type: SurgeryOrganCondition
+    organ:
+    - type: EyeImplant
+    inverse: true
+    reattaching: true
+
+- type: entity
+  parent: SurgeryStepInsertOrgan
+  id: HorizonSurgeryStepInsertEyeImplant
+  name: Insert eye implant
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: SurgeryStep
+    tool:
+    - type: Organ
+    duration: 6
+  - type: Sprite
+    sprite: _Horizon/Objects/Specific/Medical/implants.rsi
+    state: eye_implant_medical
+
+- type: entity
+  parent: SurgeryBase
+  id: HorizonSurgeryRemoveTongue
+  name: Remove Tongue
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Surgery
+    requirement: SurgeryOpenIncision
+    steps:
+    - SurgeryStepClampInternalBleeders
+    - SurgeryStepRemoveOrgan
+  - type: SurgeryPartCondition
+    part: Head
+  - type: SurgeryOrganSlotCondition
+    organSlot: tongue
+  - type: SurgeryOrganCondition
+    organ:
+    - type: OrganTongue
+
+- type: entity
+  parent: SurgeryBase
+  id: HorizonSurgeryInsertTongue
+  name: Insert Tongue
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Surgery
+    requirement: SurgeryOpenIncision
+    steps:
+    - HorizonSurgeryStepInsertTongue
+    - SurgeryStepSealOrganWound
+  - type: SurgeryPartCondition
+    part: Head
+  - type: SurgeryOrganSlotCondition
+    organSlot: tongue
+  - type: SurgeryOrganCondition
+    organ:
+    - type: OrganTongue
+    inverse: true
+    reattaching: true
+
+- type: entity
+  parent: SurgeryStepInsertOrgan
+  id: HorizonSurgeryStepInsertTongue
+  name: Insert tongue
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: SurgeryStep
+    tool:
+    - type: Organ
+    duration: 6
+  - type: Sprite
+    sprite: Mobs/Species/Human/organs.rsi
+    state: tongue
+
+- type: entity
+  parent: SurgeryBase
+  id: HorizonSurgeryRemoveAppendix
+  name: Remove Appendix
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Surgery
+    requirement: SurgeryOpenRibcage
+    steps:
+    - SurgeryStepClampInternalBleeders
+    - SurgeryStepRemoveOrgan
+  - type: SurgeryPartCondition
+    part: Torso
+  - type: SurgeryOrganSlotCondition
+    organSlot: appendix
+  - type: SurgeryOrganCondition
+    organ:
+    - type: OrganAppendix
+
+- type: entity
+  parent: SurgeryBase
+  id: HorizonSurgeryInsertAppendix
+  name: Insert Appendix
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Surgery
+    requirement: SurgeryOpenRibcage
+    steps:
+    - HorizonSurgeryStepInsertAppendix
+    - SurgeryStepSealOrganWound
+  - type: SurgeryPartCondition
+    part: Torso
+  - type: SurgeryOrganSlotCondition
+    organSlot: appendix
+  - type: SurgeryOrganCondition
+    organ:
+    - type: OrganAppendix
+    inverse: true
+    reattaching: true
+
+- type: entity
+  parent: SurgeryStepInsertOrgan
+  id: HorizonSurgeryStepInsertAppendix
+  name: Insert appendix
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: SurgeryStep
+    tool:
+    - type: Organ
+    duration: 6
+  - type: Sprite
+    sprite: Mobs/Species/Human/organs.rsi
+    state: appendix
+
+- type: entity
+  parent: SurgeryBase
+  id: HorizonSurgeryRemoveSlimeCore
+  name: Remove Slime Core
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Surgery
+    requirement: SurgeryOpenRibcage
+    steps:
+    - SurgeryStepClampInternalBleeders
+    - SurgeryStepRemoveOrgan
+  - type: SurgeryPartCondition
+    part: Torso
+  - type: SurgeryOrganSlotCondition
+    organSlot: core
+  - type: SurgeryOrganCondition
+    organ:
+    - type: Brain
+
+- type: entity
+  parent: SurgeryBase
+  id: HorizonSurgeryInsertSlimeCore
+  name: Insert Slime Core
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Surgery
+    requirement: SurgeryOpenRibcage
+    steps:
+    - HorizonSurgeryStepInsertSlimeCore
+    - SurgeryStepSealOrganWound
+  - type: SurgeryPartCondition
+    part: Torso
+  - type: SurgeryOrganSlotCondition
+    organSlot: core
+  - type: SurgeryOrganCondition
+    organ:
+    - type: Brain
+    inverse: true
+    reattaching: true
+
+- type: entity
+  parent: SurgeryStepInsertOrgan
+  id: HorizonSurgeryStepInsertSlimeCore
+  name: Insert slime core
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: SurgeryStep
+    tool:
+    - type: Organ
+    duration: 6
+  - type: Sprite
+    sprite: Mobs/Species/Slime/organs.rsi
+    state: brain-slime
+
+- type: entity
+  parent: SurgeryBase
+  id: SurgeryEliminateVocalCordDefects
+  name: Eliminate Vocal Cord Defects
+  description: Removes speech defects and accents.
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Surgery
+    requirement: SurgeryOpenIncision
+    steps:
+    - HorizonSurgeryStepExposeVocalCords
+    - HorizonSurgeryStepAdjustVocalCords
+  - type: SurgeryPartCondition
+    part: Head
+  - type: SurgeryAnyAccentCondition
+
+- type: entity
+  parent: SurgeryStepBase
+  id: HorizonSurgeryStepExposeVocalCords
+  name: Expose the vocal cords
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: SurgeryStep
+    tool:
+    - type: Retractor
+    add:
+    - type: VocalCordsExposed
+    duration: 3
+  - type: Sprite
+    sprite: _Shitmed/Objects/Specific/Medical/Surgery/retractor.rsi
+    state: retractor
+
+- type: entity
+  parent: SurgeryStepBase
+  id: HorizonSurgeryStepAdjustVocalCords
+  name: Adjust the vocal cords
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: SurgeryStep
+    tool:
+    - type: Scalpel
+    remove:
+    - type: VocalCordsExposed
+    duration: 7
+  - type: SurgeryRemoveAccent
+  - type: Sprite
+    sprite: _Shitmed/Objects/Specific/Medical/Surgery/scalpel.rsi
+    state: scalpel
+  - type: SurgeryStepEmoteEffect

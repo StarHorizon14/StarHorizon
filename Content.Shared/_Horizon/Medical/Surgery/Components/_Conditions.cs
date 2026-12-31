@@ -1,4 +1,5 @@
-﻿using Content.Shared.Body.Part;
+#if HORIZON_SURGERY // StarHorizon: replaced by Shitmed + Wolfmed (_Shitmed/Surgery, _WG/Wolfmed)
+using Content.Shared.Body.Part;
 using Content.Shared.Humanoid.Prototypes;
 using Content.Shared.Item;
 using Robust.Shared.GameStates;
@@ -85,3 +86,4 @@ public sealed partial class SurgeryOrganDontExistConditionComponent : Component
     [DataField]
     public string? Container;
 }
+#endif

@@ -1,3 +1,5 @@
+using Content.Shared._Shitmed.Body.Organ;
+using Content.Shared._Shitmed.Body.Components;
 using Content.Server.Administration.Logs;
 using Content.Server.Atmos.EntitySystems;
 using Content.Server.Body.Components;
@@ -40,6 +42,9 @@ public sealed partial class RespiratorSystem : EntitySystem
     [Dependency] private ChatSystem _chat = default!;
     [Dependency] private EntityEffectSystem _entityEffect = default!;
 
+    [Dependency] private Content.Server._WG.Wolfmed.Life.WolfmedBreathingSystem _wolfmedBreathing = default!; // WOLFGATE(Wolfmed): M1a
+    [Dependency] private Content.Server._WG.Wolfmed.Life.WolfmedBreathingAlertSystem _wolfmedBreathingAlert = default!; // WOLFGATE(Wolfmed): M2
+
     private static readonly ProtoId<MetabolismGroupPrototype> GasId = new("Gas");
 
     public override void Initialize()
@@ -77,12 +82,14 @@ public sealed partial class RespiratorSystem : EntitySystem
             respirator.NextUpdate += respirator.AdjustedUpdateInterval;
             if (_wgDormancy.BodySleeps(uid)) continue; // WOLFGATE(Dormancy): an NPC body no player is near on a planet skips its upkeep
 
-            if (_mobState.IsDead(uid))
+            if (_mobState.IsDead(uid) || HasComp<BreathingImmunityComponent>(uid)) // Shitmed: BreathingImmunity
                 continue;
 
             UpdateSaturation(uid, -(float)respirator.UpdateInterval.TotalSeconds, respirator);
 
-            if (!_mobState.IsIncapacitated(uid)) // cannot breathe in crit.
+            // WOLFGATE(Wolfmed): M1a: a wound host breathes while unconscious; only arrest and death stop it there.
+            // Everything else keeps the incapacitated rule (WolfmedBreathingSystem).
+            if (!_wolfmedBreathing.BreathingSuppressed(uid) && !HasComp<DebrainedComponent>(uid)) // Shitmed Change - Cannot breathe in crit or when no brain.
             {
                 switch (respirator.Status)
                 {
@@ -99,7 +106,9 @@ public sealed partial class RespiratorSystem : EntitySystem
 
             if (respirator.Saturation < respirator.SuffocationThreshold)
             {
-                if (_gameTiming.CurTime >= respirator.LastGaspEmoteTime + respirator.GaspEmoteCooldown)
+                // WOLFGATE(Wolfmed): ARREST: a body whose heart has stopped looks dead, so it does not gasp.
+                if (!HasComp<Content.Shared._WG.Wolfmed.Life.WolfmedCardiacArrestComponent>(uid) &&
+                    _gameTiming.CurTime >= respirator.LastGaspEmoteTime + respirator.GaspEmoteCooldown)
                 {
                     respirator.LastGaspEmoteTime = _gameTiming.CurTime;
                     _chat.TryEmoteWithChat(uid,
@@ -180,7 +189,7 @@ public sealed partial class RespiratorSystem : EntitySystem
     /// </summary>
     public bool IsBreathing(Entity<RespiratorComponent?> ent)
     {
-        if (_mobState.IsIncapacitated(ent))
+        if (_wolfmedBreathing.BreathingSuppressed(ent)) // WOLFGATE(Wolfmed): was IsIncapacitated
             return false;
 
         if (!Resolve(ent, ref ent.Comp))
@@ -366,7 +375,7 @@ public sealed partial class RespiratorSystem : EntitySystem
         if (ent.Comp.SuffocationCycles == 2)
             _adminLogger.Add(LogType.Asphyxiation, $"{ToPrettyString(ent):entity} started suffocating");
 
-        _damageableSys.TryChangeDamage(ent, ent.Comp.Damage, interruptsDoAfters: false);
+        _damageableSys.TryChangeDamage(ent, HasComp<DebrainedComponent>(ent) ? ent.Comp.Damage * 4.5f : ent.Comp.Damage, interruptsDoAfters: false); // Shitmed Change
 
         if (ent.Comp.SuffocationCycles < ent.Comp.SuffocationCycleThreshold)
             return;
@@ -380,6 +389,8 @@ public sealed partial class RespiratorSystem : EntitySystem
         if (ent.Comp.SuffocationCycles >= 2)
             _adminLogger.Add(LogType.Asphyxiation, $"{ToPrettyString(ent):entity} stopped suffocating");
 
+        // WOLFGATE(Wolfmed): skip the damage pipeline when there is no suffocation damage to recover.
+        if (Content.Shared._WG.Wolfmed.Damage.WolfmedHealCheck.WouldHeal(CompOrNull<DamageableComponent>(ent), ent.Comp.DamageRecovery))
         _damageableSys.TryChangeDamage(ent, ent.Comp.DamageRecovery);
 
         var ev = new StopSuffocatingEvent();
@@ -392,7 +403,7 @@ public sealed partial class RespiratorSystem : EntitySystem
         var organs = _bodySystem.GetBodyOrganEntityComps<LungComponent>((ent, null));
         foreach (var entity in organs)
         {
-            _alertsSystem.ShowAlert(ent, entity.Comp1.Alert);
+            _alertsSystem.ShowAlert(ent, _wolfmedBreathingAlert.SuffocationAlert(ent, entity.Comp1.Alert)); // WOLFGATE(Wolfmed): M2: "Can't breathe: no air" on a wound host
         }
     }
 

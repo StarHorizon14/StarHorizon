@@ -1,3 +1,4 @@
+#if HORIZON_SURGERY // StarHorizon: replaced by Shitmed + Wolfmed (_Shitmed/Surgery, _WG/Wolfmed)
 using Content.Client.Administration.UI.CustomControls;
 using Content.Client.Hands.Systems;
 using Content.Shared._Horizon.Medical.Surgery;
@@ -461,3 +462,4 @@ public sealed class SurgeryBui : BoundUserInterface
         _hands.OnPlayerItemAdded -= OnPlayerItemAdded;
     }
 }
+#endif

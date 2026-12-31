@@ -6,6 +6,7 @@
   - type: Sprite
     sprite: _Horizon/Objects/Specific/Medical/implants.rsi
   - type: Organ
+    slotId: eye_implant # Shitmed
   - type: EyeImplant
   - type: Gibbable
   - type: FlavorProfile
@@ -38,6 +39,7 @@
       damageContainers:
       - Inorganic
       - Silicon
+      - WGSiliconWolfmed # WOLFGATE(Wolfmed): the IPC
 
 - type: entity
   id: EyeImplantMedical

@@ -1,9 +1,11 @@
 - type: entity
   id: PartSheleg
-  parent: [BaseItem, BasePart]
+  parent: [BasePart]
   name: "sheleg body part"
   abstract: true
   components:
+  - type: BodyPart # Shitmed
+    species: Sheleg
   - type: Extractable
     juiceSolution:
       reagents:

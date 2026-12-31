@@ -157,6 +157,34 @@
   id: NFShovel
   description: "An old relic from the Glorious Leader. Capable of 18 functions, including digging, chopping, cutting, picking, prying, wire cutting, shoveling."
   components:
+  - type: Execution # WOLFGATE(Wolfmed): bludgeoning lines
+    internalMeleeExecutionMessage: wolfmed-execution-bludgeon-initial-internal
+    externalMeleeExecutionMessage: wolfmed-execution-bludgeon-initial-external
+    completeInternalMeleeExecutionMessage: wolfmed-execution-bludgeon-complete-internal
+    completeExternalMeleeExecutionMessage: wolfmed-execution-bludgeon-complete-external
+    internalSelfExecutionMessage: wolfmed-execution-bludgeon-self-initial-internal
+    externalSelfExecutionMessage: wolfmed-execution-bludgeon-self-initial-external
+    completeInternalSelfExecutionMessage: wolfmed-execution-bludgeon-self-complete-internal
+    completeExternalSelfExecutionMessage: wolfmed-execution-bludgeon-self-complete-external
+  - type: Tending # WOLFGATE(Wolfmed)
+    speed: 0.5 # Mono end
+  - type: Tweezers # WOLFGATE(Wolfmed)
+    speed: 0.2
+  - type: BoneSaw # WOLFGATE(Wolfmed)
+    speed: 0.5
+  - type: Retractor # WOLFGATE(Wolfmed)
+    speed: 0.35
+  - type: BoneSetter # WOLFGATE(Wolfmed)
+    speed: 0.5
+  - type: Scalpel # WOLFGATE(Wolfmed)
+    speed: 0.5
+  - type: Hemostat # WOLFGATE(Wolfmed)
+    speed: 0.6
+  - type: SurgeryTool # WOLFGATE(Wolfmed)# Mono start: more meme than useful
+    startSound:
+      path: /Audio/_Horizon/Medical/Surgery/retractor1.ogg
+    endSound:
+      path: /Audio/_Horizon/Medical/Surgery/hemostat1.ogg
   - type: Sprite
     sprite: _NF/Objects/Tools/cm-shovel.rsi
   - type: MeleeWeapon

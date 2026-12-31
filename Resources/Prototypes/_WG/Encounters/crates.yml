@@ -410,13 +410,20 @@
       orGroup: lot2
     - id: PillCanisterCharcoal
       orGroup: lot2
-      # orGroup: lot3
-      # orGroup: lot3
-      # orGroup: lot3
-      # orGroup: lot3
-      # orGroup: lot3
-      # orGroup: lot3
-      # orGroup: lot3
+    - id: WGWolfmedSplint
+      orGroup: lot3
+    - id: WGWolfmedSuture
+      orGroup: lot3
+    - id: WGWolfmedSkinGraft
+      orGroup: lot3
+    - id: WGWolfmedAnalgesicPen
+      orGroup: lot3
+    - id: WGWolfmedOpiatePen
+      orGroup: lot3
+    - id: WGWolfmedStimPen
+      orGroup: lot3
+    - id: WGWolfmedNaloxonePen
+      orGroup: lot3
     - id: Scalpel
       orGroup: lot4
     - id: Retractor

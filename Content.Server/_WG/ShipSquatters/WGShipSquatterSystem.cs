@@ -71,7 +71,7 @@ public sealed partial class WGShipSquatterSystem : EntitySystem
         base.Initialize();
 
         SubscribeLocalEvent<WGShipSquatterComponent, MapInitEvent>(OnMapInit);
-        SubscribeLocalEvent<WGShipSquatterComponent, BeforeDamageChangedEvent>(OnBeforeDamage); // WG-PORT(OnyxWounds): no wound routing
+        SubscribeLocalEvent<WGShipSquatterComponent, BeforeDamageChangedEvent>(OnBeforeDamage, before: [typeof(Content.Shared._Onyx.Wounds.WoundDamageRoutingSystem)]);
         SubscribeLocalEvent<WGShipSquatterComponent, PullStartedMessage>(OnPullStarted);
         SubscribeLocalEvent<WGShipSquatterComponent, DisarmedEvent>(OnDisarmed);
         SubscribeLocalEvent<WGShipSquatterComponent, CuffedStateChangeEvent>(OnCuffed);

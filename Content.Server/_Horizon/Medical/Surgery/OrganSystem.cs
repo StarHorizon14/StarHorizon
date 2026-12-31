@@ -1,18 +1,14 @@
 ﻿using Content.Server._Horizon.Medical.Limbs;
 using Content.Server.Humanoid;
 using Content.Shared._Horizon.Medical.Surgery.Components;
-using Content.Shared._Horizon.Medical.Surgery.Events;
 using Content.Shared.Body.Events;
 using Content.Shared.Damage;
-using Content.Shared.Eye.Blinding.Components;
-using Content.Shared.Eye.Blinding.Systems;
 using Content.Shared.Speech.Muting;
 
 namespace Content.Server._Horizon.Medical.Surgery;
 
 public sealed class OrganSystem : EntitySystem
 {
-    [Dependency] private readonly BlindableSystem _blindable = null!;
     [Dependency] private readonly DamageableSystem _damageableSystem = null!;
     [Dependency] private readonly HumanoidAppearanceSystem _humanoidAppearanceSystem = null!;
     [Dependency] private readonly CyberLimbSystem _cyberLimbSystem = null!;
@@ -23,8 +19,7 @@ public sealed class OrganSystem : EntitySystem
         SubscribeLocalEvent<FunctionalOrganComponent, OrganAddedToBodyEvent>(OnFunctionalOrganImplanted);
         SubscribeLocalEvent<FunctionalOrganComponent, OrganRemovedFromBodyEvent>(OnFunctionalOrganExtracted);
 
-        SubscribeLocalEvent<OrganEyesComponent, OrganAddedToBodyEvent>(OnEyeImplanted);
-        SubscribeLocalEvent<OrganEyesComponent, OrganRemovedFromBodyEvent>(OnEyeExtracted);
+        // Eyes are Shitmed's EyesSystem now.
 
         SubscribeLocalEvent<OrganTongueComponent, OrganAddedToBodyEvent>(OnTongueImplanted);
         SubscribeLocalEvent<OrganTongueComponent, OrganRemovedFromBodyEvent>(OnTongueExtracted);
@@ -66,7 +61,7 @@ public sealed class OrganSystem : EntitySystem
 
     private void OnOrganImplanted(Entity<DamageableComponent> ent, ref OrganAddedToBodyEvent args)
     {
-        if (!TryComp<OrganDamageComponent>(ent.Owner, out var damageRule)
+        if (!TryComp<OrganTransplantDamageComponent>(ent.Owner, out var damageRule)
             || damageRule.InsertDamage is null
             || !TryComp<DamageableComponent>(args.Body, out var bodyDamageable))
             return;
@@ -75,7 +70,7 @@ public sealed class OrganSystem : EntitySystem
     }
     private void OnOrganExtracted(Entity<DamageableComponent> ent, ref OrganRemovedFromBodyEvent args)
     {
-        if (!TryComp<OrganDamageComponent>(ent.Owner, out var damageRule)
+        if (!TryComp<OrganTransplantDamageComponent>(ent.Owner, out var damageRule)
          || damageRule.RemoveDamage is null
          || !TryComp<DamageableComponent>(args.OldBody, out var bodyDamageable))
             return;
@@ -121,26 +116,6 @@ public sealed class OrganSystem : EntitySystem
             return;
 
         AddComp<MutedComponent>(args.OldBody);
-    }
-
-    //
-
-    private void OnEyeExtracted(Entity<OrganEyesComponent> ent, ref OrganRemovedFromBodyEvent args)
-    {
-        if (!TryComp<BlindableComponent>(args.OldBody, out var blindable))
-            return;
-
-        ent.Comp.EyeDamage = blindable.EyeDamage;
-        ent.Comp.MinDamage = blindable.MinDamage;
-        _blindable.UpdateIsBlind((args.OldBody, blindable));
-    }
-    private void OnEyeImplanted(Entity<OrganEyesComponent> ent, ref OrganAddedToBodyEvent args)
-    {
-        if (!TryComp<BlindableComponent>(args.Body, out var blindable))
-            return;
-
-        _blindable.SetMinDamage((args.Body, blindable), ent.Comp.MinDamage ?? 0);
-        _blindable.AdjustEyeDamage((args.Body, blindable), (ent.Comp.EyeDamage ?? 0) - blindable.MaxDamage);
     }
 
     //

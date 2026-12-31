@@ -4,6 +4,13 @@
   id: FireAxe
   description: Truly, the weapon of a madman. Who would think to fight fire with an axe?
   components:
+  - type: SurgeryTool # WOLFGATE(Wolfmed)
+    startSound:
+      path: /Audio/_Horizon/Medical/Surgery/saw.ogg
+  - type: BoneSaw # WOLFGATE(Wolfmed)
+    speed: 0.5
+  - type: Scalpel # WOLFGATE(Wolfmed)
+    speed: 0.3
   # Horizon Durability start
   - type: WeaponWear
     maxDurability: 300

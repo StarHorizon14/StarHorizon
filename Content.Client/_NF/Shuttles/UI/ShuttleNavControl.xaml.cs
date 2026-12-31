@@ -370,6 +370,9 @@ public partial class ShuttleNavControl // Mono
             case RadarBlipShape.Arrow:
                 DrawArrow(handle, position, size, color);
                 break;
+            case RadarBlipShape.WGPyramid: // WOLFGATE(Pyramid)
+                WgDrawPyramidBlip(handle, position, size, color);
+                break;
         }
     }
 

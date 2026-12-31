@@ -8,10 +8,11 @@ using Content.Shared.Damage.Components;
 
 namespace Content.Server._Goobstation.Temperature;
 
-public sealed class KillOnOverheatSystem : EntitySystem
+public sealed partial class KillOnOverheatSystem : EntitySystem
 {
     [Dependency] private readonly MobStateSystem _mob = default!;
     [Dependency] private readonly SharedPopupSystem _popup = default!;
+    [Dependency] private readonly Content.Server._WG.Wolfmed.Life.WolfmedOverheatSystem _wolfmedOverheat = default!; // WOLFGATE(Wolfmed)
 
     public override void Update(float frameTime)
     {
@@ -23,6 +24,9 @@ public sealed class KillOnOverheatSystem : EntitySystem
             if (mob.CurrentState == MobState.Dead
                 || temp.CurrentTemperature < comp.OverheatThreshold
                 || HasComp<GodmodeComponent>(uid))
+                continue;
+
+            if (_wolfmedOverheat.TryOverheat(uid, comp.OverheatPopup)) // WOLFGATE(Wolfmed): heat on the parts, not an instant kill
                 continue;
 
             var msg = Loc.GetString(comp.OverheatPopup, ("name", Identity.Name(uid, EntityManager)));

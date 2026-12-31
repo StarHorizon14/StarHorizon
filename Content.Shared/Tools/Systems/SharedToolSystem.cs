@@ -173,7 +173,12 @@ public abstract partial class SharedToolSystem : EntitySystem
             return false;
 
         var toolEvent = new ToolDoAfterEvent(fuel, doAfterEv, GetNetEntity(target));
-        var doAfterArgs = new DoAfterArgs(EntityManager, user, delay / toolComponent.SpeedModifier, toolEvent, tool, target: target, used: tool)
+        // WOLFGATE(ArmorSpecialization) START: worn gear (servo assist) may speed the user's tool work.
+        var wgSpeed = new Content.Shared._WG.ArmorSpecialization.WGToolSpeedEvent();
+        RaiseLocalEvent(user, ref wgSpeed);
+        var wgDelay = delay / toolComponent.SpeedModifier / MathF.Max(wgSpeed.Multiplier, 0.1f);
+        // WOLFGATE END
+        var doAfterArgs = new DoAfterArgs(EntityManager, user, wgDelay, toolEvent, tool, target: target, used: tool)
         {
             BreakOnDamage = true,
             BreakOnMove = true,

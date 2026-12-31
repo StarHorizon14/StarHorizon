@@ -160,6 +160,9 @@
   metabolisms:
     Medicine:
       effects:
+      - !type:SuppressPain # WOLFGATE(Wolfmed)
+        amount: 0.75
+        decayDuration: 18
       - !type:EvenHealthChange
         damage:
           Brute: -1.5
@@ -201,6 +204,10 @@
   metabolisms:
     Cryogenic: # Frontier: Medicine<Cryogenic
       effects:
+        - !type:WolfmedMendOrgans # WOLFGATE(Wolfmed)
+          conditions:
+          - !type:Temperature
+            max: 213.0
         - !type:HealthChange
           conditions:
           - !type:Temperature
@@ -348,6 +355,9 @@
   metabolisms:
     Medicine:
       effects:
+      - !type:WolfmedPainRelief # WOLFGATE(Wolfmed)
+        tier: Stimulant
+        strength: 6
       - !type:AdjustReagent
         conditions:
         - !type:ReagentThreshold
@@ -1002,6 +1012,7 @@
   metabolisms:
     Medicine:
       effects:
+      - !type:WolfmedMendEyes # WOLFGATE(Wolfmed)
       - !type:ChemHealEyeDamage
     Sheleg: # Frontier
       effects: # Frontier
@@ -1019,6 +1030,7 @@
   metabolisms:
     Medicine:
       effects:
+      - !type:WolfmedMendBrain # WOLFGATE(Wolfmed)
       - !type:MakeSentient
         conditions:
         - !type:ReagentThreshold

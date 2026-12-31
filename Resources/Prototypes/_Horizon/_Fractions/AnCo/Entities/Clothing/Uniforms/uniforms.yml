@@ -167,6 +167,7 @@
   - type: Clothing
     sprite:  _Horizon/_Fractions/AnCo/Clothing/OuterClothing/Vests/vest-diplomate.rsi
   - type: Armor
+    coverage: [Torso, Arm, Leg] # WOLFGATE(Wolfmed): locational armour coverage
     modifiers:
       coefficients:
         Blunt: 0.6

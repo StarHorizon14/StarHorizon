@@ -493,6 +493,8 @@
   boilingPoint: 100.0
   meltingPoint: 0.0
   friction: 0.4
+  tileReactions: # WOLFGATE(Wolfmed)
+    - !type:WolfmedCleanSplats {}
   metabolisms:
     Drink:
       effects:

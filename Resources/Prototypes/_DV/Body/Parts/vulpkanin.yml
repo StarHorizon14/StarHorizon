@@ -2,10 +2,12 @@
 # TODO BODY: Part damage
 - type: entity
   id: PartVulpkanin
-  parent: [BaseItem, BasePart] # Frontier: add BasePart, consistency with upstream
+  parent: [BasePart] # Frontier: add BasePart, consistency with upstream
   name: "vulpkanin body part"
   abstract: true
   components:
+  - type: BodyPart # Shitmed
+    species: Vulpkanin
   # Frontier: commented out lines below, inherited from BasePart
   # - type: Damageable
   #   damageContainer: Biological

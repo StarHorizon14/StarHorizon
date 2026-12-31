@@ -10,6 +10,7 @@
   - type: Clothing
     sprite: _StarHorizon/Clothing/OuterClothing/Armor/captain_carapace_gold.rsi
   - type: Armor
+    coverage: [Torso, Arm, Leg] # WOLFGATE(Wolfmed): locational armour coverage
     modifiers:
       coefficients:
         Blunt: 0.5
@@ -35,6 +36,7 @@
   - type: Item
     size: Huge
   - type: Armor
+    coverage: [Torso, Arm, Leg] # WOLFGATE(Wolfmed): locational armour coverage
     modifiers:
       coefficients:
         Blunt: 0.5

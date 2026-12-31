@@ -1,0 +1,76 @@
+# The Automated Defense System's hulls, copied from the pre-Fracture derelicts with their ghost-role spawners removed.
+# Never sold at a shipyard; only the ADS campaign and admins spawn them.
+- type: vessel
+  id: WGAdsNebula
+  parent: BaseVesselNonPlayer
+  name: ADS Nebula
+  description: A pre-Fracture Automated Defense System light cruiser, built to hold a position and burn down what crosses it. Not for sale; admins and the ADS only.
+  price: 1650000
+  category: Medium
+  shuttlePath: /Maps/_NF/Shuttles/Syndicate/voltage.yml # WG-PORT(ShipMaps): the Voltage hull
+  guidebookPage: null
+  class:
+  - Capital
+  engine:
+  - RTG
+  - APU
+
+- type: vessel
+  id: WGAdsWyrm
+  parent: BaseVesselNonPlayer
+  name: ADS Wyrm
+  description: A pre-Fracture Automated Defense System gunship with torpedo tubes and a long reach. Not for sale; admins and the ADS only.
+  price: 350000
+  category: Small
+  shuttlePath: /Maps/_Horizon/Shuttles/Shipyard/Syndicate/nighthawk.yml # WG-PORT(ShipMaps): the Nighthawk hull
+  guidebookPage: null
+  class:
+  - Pursuit
+  engine:
+  - RTG
+  - APU
+
+- type: vessel
+  id: WGAdsZenith
+  parent: BaseVesselNonPlayer
+  name: ADS Zenith
+  description: A pre-Fracture Automated Defense System fortress hull with a shield and four heavy batteries. Not for sale; admins and the ADS only.
+  price: 1950000
+  category: Medium
+  shuttlePath: /Maps/_Horizon/Shuttles/Shipyard/Syndicate/shine.yml # WG-PORT(ShipMaps): the Shine hull
+  guidebookPage: null
+  class:
+  - Capital
+  engine:
+  - RTG
+  - APU
+
+- type: vessel
+  id: WGAdsRazorN
+  parent: BaseVesselNonPlayer
+  name: ADS Razor N
+  description: A pre-Fracture Automated Defense System scuttle hull with no guns, only a charge to bring itself down. Not for sale; admins and the ADS only.
+  price: 175000
+  category: Small
+  shuttlePath: /Maps/_Horizon/Shuttles/Shipyard/Syndicate/iran.yml # WG-PORT(ShipMaps): the Iran hull
+  guidebookPage: null
+  class:
+  - Fighter
+  engine:
+  - RTG
+  - APU
+
+- type: vessel
+  id: WGAdsWyvern
+  parent: BaseVesselNonPlayer
+  name: ADS Wyvern
+  description: A pre-Fracture Automated Defense System dreadnought, a capital hull built to break fortresses. Not for sale; admins and the ADS only.
+  price: 11840000
+  category: Large
+  shuttlePath: /Maps/_Horizon/Shuttles/Shipyard/Nfsd/wasp.yml # WG-PORT(ShipMaps): the Wasp hull
+  guidebookPage: null
+  class:
+  - Capital
+  engine:
+  - RTG
+  - APU

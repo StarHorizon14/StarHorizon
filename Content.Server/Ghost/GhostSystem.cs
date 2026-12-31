@@ -72,6 +72,7 @@ namespace Content.Server.Ghost
         [Dependency] private NameModifierSystem _nameMod = default!;
         [Dependency] private IAdminManager _admin = default!; // Frontier
         [Dependency] private CryoSleepSystem _cryo = default!; // Frontier
+        [Dependency] private Content.Server._WG.Wolfmed.Life.WolfmedDyingActionsSystem _wolfmedEndings = default!; // WOLFGATE(Wolfmed)
 
         private EntityQuery<GhostComponent> _ghostQuery;
         private EntityQuery<PhysicsComponent> _physicsQuery;
@@ -567,6 +568,11 @@ namespace Content.Server.Ghost
             if (TryComp<GhostComponent>(playerEntity, out var comp) && !comp.CanGhostInteract)
                 return false;
 
+            // WOLFGATE(Wolfmed): a dying wound host is asked first
+            if (viaCommand && !forced && canReturnGlobal && playerEntity is { } wolfmedBody &&
+                _wolfmedEndings.TryOpenGhostDialog(wolfmedBody))
+                return true;
+
             if (mind.VisitingEntity != default)
             {
                 _mind.UnVisit(mindId, mind: mind);
@@ -590,6 +596,7 @@ namespace Content.Server.Ghost
             var canReturn = canReturnGlobal && _mind.IsCharacterDeadPhysically(mind);
 
             if (_configurationManager.GetCVar(CCVars.GhostKillCrit) &&
+                !_wolfmedEndings.OwnsEnding(playerEntity) && // WOLFGATE(Wolfmed)
                 canReturnGlobal &&
                 TryComp(playerEntity, out MobStateComponent? mobState))
             {

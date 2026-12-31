@@ -139,6 +139,12 @@
   - type: ToggleableClothing
     clothingPrototype: ClothingHeadEVAHelmetHydro
   - type: CatWearable
+  # WOLFGATE(ArmorSpecialization)
+  - type: WGDeconCoating
+  - type: WGWoundWard
+    examine: wg-armor-spec-tendon-ward-examine
+    blocks:
+    - WGWolfmedTendonCutWound
 
 - type: entity
   parent: NFDepartmentalEVASuit
@@ -306,6 +312,11 @@
   - type: ToggleableClothing
     clothingPrototype: ClothingHeadEVAHelmetSr
   - type: CatWearable
+  # WOLFGATE(ArmorSpecialization)
+  - type: WGWoundWard
+    examine: wg-armor-spec-concussion-ward-examine
+    blocks:
+    - WGWolfmedConcussionWound
 
 - type: entity
   parent: NFDepartmentalEVASuit
@@ -416,6 +427,9 @@
   - type: ToggleableClothing
     clothingPrototype: ClothingHeadEVAHelmetCaptain
   - type: CatWearable
+  # WOLFGATE(ArmorSpecialization)
+  - type: WGPainDampener
+    examine: wg-armor-spec-plush-lining-examine
 
 #region Engineering
 - type: entity
@@ -480,6 +494,12 @@
   - type: ToggleableClothing
     clothingPrototype: ClothingHeadEVAHelmetEngineer
   - type: CatWearable
+  # WOLFGATE(ArmorSpecialization)
+  - type: WGWoundWard
+    examine: wg-armor-spec-insulation-examine
+    blocks:
+    - WGWolfmedInternalBurnWound
+    - WGWolfmedShortCircuitWound
 
 - type: entity
   parent: NFDepartmentalEVASuit
@@ -535,6 +555,13 @@
   - type: ToggleableClothing
     clothingPrototype: ClothingHeadEVAHelmetAtmosTech
   - type: CatWearable
+  # WOLFGATE(ArmorSpecialization)
+  - type: WGAblativeCoat
+    damageType: Heat
+    maxCharge: 80
+    charge: 80
+    regenRate: 10
+    examine: wg-armor-spec-fire-rated-examine
 
 #region Supply
 - type: entity
@@ -702,6 +729,9 @@
   - type: ToggleableClothing
     clothingPrototype: ClothingHeadEVAHelmetMedic
   - type: CatWearable
+  # WOLFGATE(ArmorSpecialization)
+  - type: WGSterileWeave
+  - type: WGPlasmaReserve
 
 - type: entity
   parent: NFDepartmentalEVASuitShoulderLight
@@ -821,6 +851,8 @@
   - type: ToggleableClothing
     clothingPrototype: ClothingHeadEVAHelmetScientist
   - type: CatWearable
+  # WOLFGATE(ArmorSpecialization)
+  - type: WGDeconCoating
 
 #region Service
 - type: entity
@@ -877,6 +909,8 @@
   - type: ToggleableClothing
     clothingPrototype: ClothingHeadEVAHelmetJanitor
   - type: CatWearable
+  # WOLFGATE(ArmorSpecialization)
+  - type: WGDeconCoating
 
 - type: entity
   parent: NFDepartmentalEVASuit
@@ -1440,6 +1474,12 @@
   - type: ToggleableClothing
     clothingPrototype: ClothingHeadEVAHelmetMercenary
   - type: CatWearable
+  # WOLFGATE(ArmorSpecialization)
+  - type: WGWoundWard
+    examine: wg-armor-spec-spall-liner-examine
+    blocks:
+    - WGWolfmedLodgedRoundWound
+    - WGWolfmedShrapnelWound
 
 - type: entity
   parent: NFDepartmentalEVASuit
@@ -1495,6 +1535,12 @@
   - type: ToggleableClothing
     clothingPrototype: ClothingHeadEVAHelmetPrivateSec
   - type: CatWearable
+  # WOLFGATE(ArmorSpecialization)
+  - type: WGWoundWard
+    examine: wg-armor-spec-spall-liner-examine
+    blocks:
+    - WGWolfmedLodgedRoundWound
+    - WGWolfmedShrapnelWound
 
 #region NFSD
 - type: entity
@@ -1559,6 +1605,12 @@
   - type: ToggleableClothing
     clothingPrototype: ClothingHeadEVAHelmetNfsd
   - type: CatWearable
+  # WOLFGATE(ArmorSpecialization)
+  - type: WGWoundWard
+    examine: wg-armor-spec-spall-liner-examine
+    blocks:
+    - WGWolfmedLodgedRoundWound
+    - WGWolfmedShrapnelWound
 
 #region Pirate
 - type: entity
@@ -1740,6 +1792,11 @@
         shader: unshaded
   - type: ToggleableClothing
     clothingPrototype: ClothingHeadEVAHelmetLvhi
+  # WOLFGATE(ArmorSpecialization)
+  - type: WGWoundWard
+    examine: wg-armor-spec-cold-sealed-examine
+    blocks:
+    - WGWolfmedFrostbiteWound
 
 - type: entity
   parent: NFDepartmentalEVASuit
@@ -1806,6 +1863,11 @@
         color: "#8f1717"
   - type: ToggleableClothing
     clothingPrototype: ClothingHeadEVAHelmetArcadia
+  # WOLFGATE(ArmorSpecialization)
+  - type: WGWoundWard
+    examine: wg-armor-spec-cold-sealed-examine
+    blocks:
+    - WGWolfmedFrostbiteWound
 
 - type: entity
   parent: NFDepartmentalEVASuit

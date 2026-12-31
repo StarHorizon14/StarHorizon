@@ -1,4 +1,5 @@
-﻿using Robust.Shared.Prototypes;
+#if HORIZON_SURGERY // StarHorizon: replaced by Shitmed + Wolfmed (_Shitmed/Surgery, _WG/Wolfmed)
+using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization;
 
 namespace Content.Shared._Horizon.Medical.Surgery;
@@ -23,3 +24,4 @@ public sealed class SurgeryStepChosenBuiMsg : BoundUserInterfaceMessage
     public required EntProtoId Surgery { get; init; }
     public required EntProtoId Step { get; init; }
 }
+#endif

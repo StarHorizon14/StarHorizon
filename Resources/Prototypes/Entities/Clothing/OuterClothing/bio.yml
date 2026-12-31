@@ -13,6 +13,7 @@
     slots:
     - Tail
   - type: Armor
+    coverage: [Torso, Arm, Leg] # WOLFGATE(Wolfmed): locational armour coverage
     modifiers:
       coefficients:
         Caustic: 0.5 # Frontier: 0.75<0.5
@@ -49,6 +50,7 @@
   - type: Clothing
     sprite: Clothing/OuterClothing/Bio/janitor.rsi
   - type: Armor
+    coverage: [Torso, Arm, Leg] # WOLFGATE(Wolfmed): locational armour coverage
     modifiers:
       coefficients:
         Caustic: 0.4
@@ -77,6 +79,7 @@
   - type: Clothing
     sprite: Clothing/OuterClothing/Bio/security.rsi
   - type: Armor
+    coverage: [Torso, Arm, Leg] # WOLFGATE(Wolfmed): locational armour coverage
     modifiers:
       coefficients:
         Caustic: 0.8

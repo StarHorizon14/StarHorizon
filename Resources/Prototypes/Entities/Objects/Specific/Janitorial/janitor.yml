@@ -4,6 +4,15 @@
   id: MopItem
   description: A mop that can't be stopped, viscera cleanup detail awaits.
   components:
+  - type: Execution # WOLFGATE(Wolfmed): bludgeoning lines
+    internalMeleeExecutionMessage: wolfmed-execution-bludgeon-initial-internal
+    externalMeleeExecutionMessage: wolfmed-execution-bludgeon-initial-external
+    completeInternalMeleeExecutionMessage: wolfmed-execution-bludgeon-complete-internal
+    completeExternalMeleeExecutionMessage: wolfmed-execution-bludgeon-complete-external
+    internalSelfExecutionMessage: wolfmed-execution-bludgeon-self-initial-internal
+    externalSelfExecutionMessage: wolfmed-execution-bludgeon-self-initial-external
+    completeInternalSelfExecutionMessage: wolfmed-execution-bludgeon-self-complete-internal
+    completeExternalSelfExecutionMessage: wolfmed-execution-bludgeon-self-complete-external
   - type: Sprite
     sprite: Objects/Specific/Janitorial/mop.rsi
     layers:
@@ -63,6 +72,15 @@
   id: AdvMopItem
   description: Motorized mop that has a bigger reservoir and quickly replaces reagents inside with water. Automatic Clown Countermeasure not included.
   components:
+    - type: Execution # WOLFGATE(Wolfmed): bludgeoning lines
+      internalMeleeExecutionMessage: wolfmed-execution-bludgeon-initial-internal
+      externalMeleeExecutionMessage: wolfmed-execution-bludgeon-initial-external
+      completeInternalMeleeExecutionMessage: wolfmed-execution-bludgeon-complete-internal
+      completeExternalMeleeExecutionMessage: wolfmed-execution-bludgeon-complete-external
+      internalSelfExecutionMessage: wolfmed-execution-bludgeon-self-initial-internal
+      externalSelfExecutionMessage: wolfmed-execution-bludgeon-self-initial-external
+      completeInternalSelfExecutionMessage: wolfmed-execution-bludgeon-self-complete-internal
+      completeExternalSelfExecutionMessage: wolfmed-execution-bludgeon-self-complete-external
     - type: Sprite
       sprite: Objects/Specific/Janitorial/advmop.rsi
       layers:
@@ -134,6 +152,7 @@
     sprite: Objects/Specific/Janitorial/wet_floor_sign.rsi
     size: Normal
   - type: Armor
+    coverage: [Torso, Arm, Leg] # WOLFGATE(Wolfmed): locational armour coverage
     modifiers:
       coefficients:
         Blunt: 0.95

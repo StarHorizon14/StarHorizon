@@ -1,9 +1,11 @@
 - type: entity
   id: PartDiona
-  parent: [BaseItem, BasePart]
+  parent: [WGWolfmedPartDiona, BasePart]
   name: "diona body part"
   abstract: true
   components:
+  - type: BodyPart # Shitmed
+    species: Diona
   - type: Sprite
     sprite: Mobs/Species/Diona/parts.rsi
 

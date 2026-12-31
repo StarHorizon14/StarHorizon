@@ -10,7 +10,7 @@
   - type: Storage
     maxItemSize: Small
     grid:
-    - 0,0,3,1
+    - 0,0,6,1 # WOLFGATE(Wolfmed): 4x2<7x2, room for a tourniquet, a splint and a suture
   - type: Item
     size: Normal # Frontier: Large<Normal
     shape: # Frontier

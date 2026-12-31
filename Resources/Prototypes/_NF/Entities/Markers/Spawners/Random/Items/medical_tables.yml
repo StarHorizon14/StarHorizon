@@ -534,6 +534,7 @@
   table: !type:GroupSelector
     children:
     - id: Tourniquet
+    - id: WGWolfmedSuture # WOLFGATE(Wolfmed)
     - id: Bloodpack
     - !type:GroupSelector
       children:
@@ -562,6 +563,7 @@
     children:
     - id: Tourniquet
       weight: 0.05
+    - id: WGWolfmedSuture1 # WOLFGATE(Wolfmed)
     - id: Bloodpack1
     - id: Brutepack1
     - id: Ointment1

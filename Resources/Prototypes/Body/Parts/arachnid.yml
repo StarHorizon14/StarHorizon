@@ -2,10 +2,12 @@
 # TODO BODY: Part damage
 - type: entity
   id: PartArachnid
-  parent: [BaseItem, BasePart]
+  parent: [BasePart]
   name: "arachnid body part"
   abstract: true
   components:
+  - type: BodyPart # Shitmed
+    species: Arachnid
   - type: Extractable
     juiceSolution:
       reagents:

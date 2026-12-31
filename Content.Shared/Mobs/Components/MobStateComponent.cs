@@ -13,13 +13,17 @@ namespace Content.Shared.Mobs.Components
     /// </summary>
     [RegisterComponent]
     [NetworkedComponent]
-    [AutoGenerateComponentState]
+    [AutoGenerateComponentState(raiseAfterAutoHandleState: true)] // WOLFGATE(Wolfmed): crit heartbeat needs a client-side signal for a server-only MobState change
     [Access(typeof(MobStateSystem), typeof(MobThresholdSystem))]
     public sealed partial class MobStateComponent : Component
     {
         //default mobstate is always the lowest state level
         [AutoNetworkedField, ViewVariables]
         public MobState CurrentState { get; set; } = MobState.Alive;
+
+        /// <summary>The state before the last change. // Mono</summary>
+        [AutoNetworkedField, ViewVariables]
+        public MobState PreviousState { get; set; } = MobState.Alive;
 
         [DataField]
         [AutoNetworkedField]

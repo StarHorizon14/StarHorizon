@@ -1,3 +1,4 @@
+using Content.Shared._Onyx.Wounds;
 using Content.Shared.Administration.Logs;
 using Content.Shared.Body.Components;
 using Content.Shared.Body.Systems;
@@ -48,6 +49,14 @@ public sealed partial class HealingSystem : EntitySystem
 
         if (!TryComp(args.Used, out HealingComponent? healing))
             return;
+
+        // WOLFGATE(Wolfmed): HOOK 8, wound hosts heal through the server's WolfmedHealingSystem, never the flat path.
+        if (HasComp<WoundHostComponent>(target))
+        {
+            var ev = new WolfmedHealDoAfterEvent((args.Used.Value, healing), args);
+            RaiseLocalEvent(target, ref ev);
+            return;
+        }
 
         if (healing.DamageContainers is not null &&
             target.Comp.DamageContainerID is not null &&
@@ -180,6 +189,17 @@ public sealed partial class HealingSystem : EntitySystem
         if (!Resolve(target, ref target.Comp, false))
             return false;
 
+        // WOLFGATE(Wolfmed): HOOK 8, a wound host is treated on a body part, which only the server resolves.
+        if (HasComp<WoundHostComponent>(target))
+        {
+            if (user != target.Owner && !_interactionSystem.InRangeUnobstructed(user, target.Owner, popup: true))
+                return false;
+
+            var ev = new WolfmedTryHealEvent(healing, user);
+            RaiseLocalEvent(target, ref ev);
+            return ev.Handled;
+        }
+
         if (healing.Comp.DamageContainers is not null &&
             target.Comp.DamageContainerID is not null &&
             !healing.Comp.DamageContainers.Contains(target.Comp.DamageContainerID.Value))
@@ -248,3 +268,15 @@ public sealed partial class HealingSystem : EntitySystem
         return Math.Max(output, 1);
     }
 }
+
+/// <summary>
+/// WOLFGATE(Wolfmed): raised on a wound host someone tries to treat with a healing item. Only the server answers.
+/// </summary>
+[ByRefEvent]
+public record struct WolfmedTryHealEvent(Entity<HealingComponent> Healing, EntityUid User, bool Handled = false);
+
+/// <summary>
+/// WOLFGATE(Wolfmed): raised on a wound host when a healing do-after on it finishes. Only the server answers.
+/// </summary>
+[ByRefEvent]
+public readonly record struct WolfmedHealDoAfterEvent(Entity<HealingComponent> Healing, HealingDoAfterEvent Args);

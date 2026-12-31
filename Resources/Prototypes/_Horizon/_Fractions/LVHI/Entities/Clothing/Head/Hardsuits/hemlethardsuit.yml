@@ -12,6 +12,7 @@
     highPressureMultiplier: 0.1
     lowPressureMultiplier: 10000
   - type: Armor
+    coverage: [Head] # WOLFGATE(Wolfmed): locational armour coverage
     modifiers:
       coefficients:
         Blunt: 0.9

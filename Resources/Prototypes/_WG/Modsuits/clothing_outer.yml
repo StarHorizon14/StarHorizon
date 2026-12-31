@@ -73,6 +73,7 @@
   - type: StaminaResistance # StarHorizon: upstream equivalent of Goob StaminaDamageResistance
     damageCoefficient: 0.9
   - type: Armor
+    coverage: [Torso, Arm, Hand, Leg, Foot, Tail, Other] # WOLFGATE(Wolfmed): locational armour coverage
     # coverage:
     # - Torso
     # - Torso
@@ -99,6 +100,11 @@
       heatingCoefficient: 0.01
   - type: FireProtection
     reduction: 0.5
+  # WOLFGATE(ArmorSpecialization)
+  - type: WGWoundWard
+    examine: wg-armor-spec-cold-sealed-examine
+    blocks:
+    - WGWolfmedFrostbiteWound
 
 - type: entity
   parent: ClothingModsuitChestplateBase
@@ -143,6 +149,7 @@
   - type: StaminaResistance # StarHorizon: upstream equivalent of Goob StaminaDamageResistance
     damageCoefficient: 0.7
   - type: Armor
+    coverage: [Torso, Arm, Hand, Leg, Foot, Tail, Other] # WOLFGATE(Wolfmed): locational armour coverage
     # coverage:
     # - Torso
     # - Torso
@@ -169,6 +176,12 @@
       heatingCoefficient: 0.01
   - type: FireProtection
     reduction: 0.5
+  # WOLFGATE(ArmorSpecialization)
+  - type: WGWoundWard
+    examine: wg-armor-spec-spall-liner-examine
+    blocks:
+    - WGWolfmedLodgedRoundWound
+    - WGWolfmedShrapnelWound
 
 - type: entity
   parent: ClothingModsuitChestplateBase
@@ -213,6 +226,7 @@
   - type: StaminaResistance # StarHorizon: upstream equivalent of Goob StaminaDamageResistance
     damageCoefficient: 0.7
   - type: Armor
+    coverage: [Torso, Arm, Hand, Leg, Foot, Tail, Other] # WOLFGATE(Wolfmed): locational armour coverage
     # coverage:
     # - Torso
     # - Torso
@@ -240,6 +254,14 @@
       heatingCoefficient: 0.01
   - type: FireProtection
     reduction: 0.5
+  # WOLFGATE(ArmorSpecialization)
+  - type: WGBlastLiner
+  - type: WGWoundWard
+    examine: wg-armor-spec-bone-plating-examine
+    hardens:
+      InternalBleedingWound: 2
+      WGWolfmedCrushInjuryWound: 2
+      WGWolfmedDislocationWound: 2
 
 - type: entity
   parent: ClothingModsuitChestplateBase
@@ -279,6 +301,7 @@
   - type: ExplosionResistance
     damageCoefficient: 0.85
   - type: Armor
+    coverage: [Torso, Arm, Hand, Leg, Foot, Tail, Other] # WOLFGATE(Wolfmed): locational armour coverage
     # coverage:
     # - Torso
     # - Torso
@@ -308,6 +331,10 @@
       damageCoefficient: 0.9
   - type: FireProtection
     reduction: 0.5
+  # WOLFGATE(ArmorSpecialization)
+  - type: WGSteadyHands
+  - type: WGStasisWeave
+  - type: WGPlasmaReserve
 
 - type: entity
   parent: ClothingModsuitChestplateBase
@@ -347,6 +374,7 @@
   - type: ExplosionResistance
     damageCoefficient: 0.35
   - type: Armor
+    coverage: [Torso, Arm, Hand, Leg, Foot, Tail, Other] # WOLFGATE(Wolfmed): locational armour coverage
     # coverage:
     # - Torso
     # - Torso
@@ -377,6 +405,13 @@
       damageCoefficient: 0.9
   - type: FireProtection
     reduction: 0.7
+  # WOLFGATE(ArmorSpecialization)
+  - type: WGServoAssist
+  - type: WGWoundWard
+    examine: wg-armor-spec-insulation-examine
+    blocks:
+    - WGWolfmedInternalBurnWound
+    - WGWolfmedShortCircuitWound
 
 - type: entity
   parent: ClothingModsuitChestplateBase
@@ -416,6 +451,7 @@
   - type: ExplosionResistance
     damageCoefficient: 0.45
   - type: Armor
+    coverage: [Torso, Arm, Hand, Leg, Foot, Tail, Other] # WOLFGATE(Wolfmed): locational armour coverage
     # coverage:
     # - Torso
     # - Torso
@@ -444,6 +480,18 @@
       damageCoefficient: 0.9
   - type: FireProtection
     reduction: 0.75
+  # WOLFGATE(ArmorSpecialization)
+  - type: WGAblativeCoat
+    damageType: Heat
+    maxCharge: 80
+    charge: 80
+    regenRate: 10
+    examine: wg-armor-spec-fire-rated-examine
+  - type: WGWoundWard
+    examine: wg-armor-spec-sealed-examine
+    blocks:
+    - WGWolfmedChemicalBurnWound
+    - WGWolfmedFrostbiteWound
 
 - type: entity
   parent: ClothingModsuitChestplateBase
@@ -483,6 +531,7 @@
   - type: ExplosionResistance
     damageCoefficient: 0.1
   - type: Armor
+    coverage: [Torso, Arm, Hand, Leg, Foot, Tail, Other] # WOLFGATE(Wolfmed): locational armour coverage
     # coverage:
     # - Torso
     # - Torso
@@ -514,6 +563,9 @@
   - type: FireProtection
     reduction: 0.5
   - type: GroupExamine
+  # WOLFGATE(ArmorSpecialization)
+  - type: WGEmpHardened
+  - type: WGDeconCoating
 
 - type: entity
   parent: ClothingModsuitChestplateBase
@@ -557,6 +609,7 @@
   - type: ExplosionResistance
     damageCoefficient: 0.5
   - type: Armor
+    coverage: [Torso, Arm, Hand, Leg, Foot, Tail, Other] # WOLFGATE(Wolfmed): locational armour coverage
     # coverage:
     # - Torso
     # - Torso
@@ -586,6 +639,12 @@
       damageCoefficient: 0.6
   - type: FireProtection
     reduction: 0.5
+  # WOLFGATE(ArmorSpecialization)
+  - type: WGEmpHardened
+  - type: WGWoundWard
+    examine: wg-armor-spec-concussion-ward-examine
+    blocks:
+    - WGWolfmedConcussionWound
 
 - type: entity
   parent: ClothingModsuitChestplateBase
@@ -624,6 +683,7 @@
   - type: StaminaResistance # StarHorizon: upstream equivalent of Goob StaminaDamageResistance
     damageCoefficient: 0.7
   - type: Armor
+    coverage: [Torso, Arm, Hand, Leg, Foot, Tail, Other] # WOLFGATE(Wolfmed): locational armour coverage
     # coverage:
     # - Torso
     # - Torso

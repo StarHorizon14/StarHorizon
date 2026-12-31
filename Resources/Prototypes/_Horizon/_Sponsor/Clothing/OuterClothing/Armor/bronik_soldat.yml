@@ -10,6 +10,7 @@
   - type: Clothing
     sprite: _Horizon/_Sponsor/Clothing/OuterClothing/Armor/bronik_soldat.rsi
   - type: Armor
+    coverage: [Torso, Arm, Leg] # WOLFGATE(Wolfmed): locational armour coverage
     modifiers:
       coefficients:
         Blunt: 0.50

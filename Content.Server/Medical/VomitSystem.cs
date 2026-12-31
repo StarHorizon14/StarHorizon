@@ -48,6 +48,13 @@ namespace Content.Server.Medical
             if (stomachList.Count == 0)
                 return;
 
+            // WOLFGATE(Wolfmed) START
+            var wolfmedAttempt = new Content.Server._WG.Wolfmed.Life.WolfmedVomitAttemptEvent();
+            RaiseLocalEvent(uid, ref wolfmedAttempt);
+            if (wolfmedAttempt.Cancelled)
+                return;
+            // WOLFGATE END
+
             //  Vomit only if entity is alive
             //  Ignore condition if force was set to true
             if (!force && _mobstate.IsDead(uid))

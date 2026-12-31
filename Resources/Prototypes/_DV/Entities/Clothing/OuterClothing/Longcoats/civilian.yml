@@ -88,6 +88,7 @@
   - type: Clothing
     sprite: _Floof/Clothing/OuterClothing/Longcoats/warden.rsi
   - type: Armor # Frontier: added armor after reparent, values are set to match mercenary webvest
+    coverage: [Torso, Arm, Leg] # WOLFGATE(Wolfmed): locational armour coverage
     modifiers:
       coefficients:
         Blunt: 0.7 # Frontier
@@ -107,6 +108,7 @@
   - type: Clothing
     sprite: _Floof/Clothing/OuterClothing/Longcoats/medic.rsi
   - type: Armor # Frontier - Added poison resistance
+    coverage: [Torso, Arm, Leg] # WOLFGATE(Wolfmed): locational armour coverage
     modifiers:
       coefficients:
         Poison: 0.8 # Frontier: Added poison resist, previously had none
@@ -122,6 +124,7 @@
   - type: Clothing
     sprite: _Floof/Clothing/OuterClothing/Longcoats/head-of-security.rsi
   - type: Armor # Frontier: added armor after reparent, values are set to match mercenary webvest
+    coverage: [Torso, Arm, Leg] # WOLFGATE(Wolfmed): locational armour coverage
     modifiers:
       coefficients:
         Blunt: 0.7 # Frontier

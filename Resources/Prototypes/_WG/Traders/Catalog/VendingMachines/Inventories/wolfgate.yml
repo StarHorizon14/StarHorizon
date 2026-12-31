@@ -31,44 +31,44 @@
     WGPoolTableFlatpack: 2
     # WG-PORT(MissingProto): WGSettlersBoard: 4
     # Wolfmed field medicine.
-    # WG-PORT(MissingProto): WGWolfmedSplint: 6
-    # WG-PORT(MissingProto): WGWolfmedAntisepticSpray: 6
-    # WG-PORT(MissingProto): WGWolfmedSkinGraft: 4
-    # WG-PORT(MissingProto): WGWolfmedAnalgesicPill: 10
-    # WG-PORT(MissingProto): WGWolfmedOpiateChemistryBottle: 3
-    # WG-PORT(MissingProto): WGWolfmedStimPen: 4
-    # WG-PORT(MissingProto): WGWolfmedAnalgesicPen: 10
-    # WG-PORT(MissingProto): WGWolfmedOpiatePen: 6
-    # WG-PORT(MissingProto): WGWolfmedNaloxonePen: 4 # M2 (OD14): reverses an overdose.
-    # WG-PORT(MissingProto): WGWolfmedHydraulicFluidPack: 4 # Playtest 3 IPC 2: refills a chassis.
-    # WG-PORT(MissingProto): WGSpaceacillinChemistryBottle: 3
+    WGWolfmedSplint: 6
+    WGWolfmedAntisepticSpray: 6
+    WGWolfmedSkinGraft: 4
+    WGWolfmedAnalgesicPill: 10
+    WGWolfmedOpiateChemistryBottle: 3
+    WGWolfmedStimPen: 4
+    WGWolfmedAnalgesicPen: 10
+    WGWolfmedOpiatePen: 6
+    WGWolfmedNaloxonePen: 4 # M2 (OD14): reverses an overdose.
+    WGWolfmedHydraulicFluidPack: 4 # Playtest 3 IPC 2: refills a chassis.
+    WGSpaceacillinChemistryBottle: 3
     # Playtest 5 (ITEMS): the rest of the field kit, the pill forms and the surgical basics.
     Tourniquet: 6
     MedicatedSuture: 2
-    # WG-PORT(MissingProto): WGWolfmedSuture: 4 # Playtest 5: the plain suture.
+    WGWolfmedSuture: 4 # Playtest 5: the plain suture.
     RegenerativeMesh: 2
-    # WG-PORT(MissingProto): WGWolfmedAnalgesicPillCanister: 4
-    # WG-PORT(MissingProto): WGWolfmedIbuprofenPillCanister: 3
-    # WG-PORT(MissingProto): WGWolfmedKetorolacPillCanister: 3
-    # WG-PORT(MissingProto): WGWolfmedTramadolChemistryBottle: 3
-    # WG-PORT(MissingProto): WGWolfmedOxycodoneChemistryBottle: 2
-    # WG-PORT(MissingProto): WGWolfmedOsteogenPillCanister: 4
-    # WG-PORT(MissingProto): WGWolfmedOsteogenChemistryBottle: 3
+    WGWolfmedAnalgesicPillCanister: 4
+    WGWolfmedIbuprofenPillCanister: 3
+    WGWolfmedKetorolacPillCanister: 3
+    WGWolfmedTramadolChemistryBottle: 3
+    WGWolfmedOxycodoneChemistryBottle: 2
+    WGWolfmedOsteogenPillCanister: 4
+    WGWolfmedOsteogenChemistryBottle: 3
     Cautery: 2
     Hemostat: 2
-    # WG-PORT(MissingProto): Bonesetter: 2
+    BoneSetter: 2
     BoneGel: 2
-    # WG-PORT(MissingProto): WGMedkitSyntheticFilled: 3
-    # WG-PORT(MissingProto): WGWolfmedIvDripFlatpack: 3
-    # WG-PORT(MissingProto): WGWolfmedVentilatorFlatpack: 3
+    WGMedkitSyntheticFilled: 3
+    WGWolfmedIvDripFlatpack: 3
+    WGWolfmedVentilatorFlatpack: 3
     # The autodoc as a flatpack, for a ship without a medical lathe (its board is printed there), and its consumables.
-    # WG-PORT(MissingProto): WGMachineAutodocFlatpack: 1
-    # WG-PORT(MissingProto): WGAutodocProgramDiskTransplant: 1
-    # WG-PORT(MissingProto): WGAutodocProgramDiskLimb: 1
-    # WG-PORT(MissingProto): WGAutodocProgramDiskNeuro: 1
-    # WG-PORT(MissingProto): WGAutodocProgramDiskCavity: 1
-    # WG-PORT(MissingProto): WGAutodocDefibModule: 1
-    # WG-PORT(MissingProto): WGAutodocAutofixModule: 1
+    WGMachineAutodocFlatpack: 1
+    WGAutodocProgramDiskTransplant: 1
+    WGAutodocProgramDiskLimb: 1
+    WGAutodocProgramDiskNeuro: 1
+    WGAutodocProgramDiskCavity: 1
+    WGAutodocDefibModule: 1
+    WGAutodocAutofixModule: 1
     # Xenobiology gear and starter slimes.
     # WG-PORT(MissingProto): MobSlimeXenobioBabyGrey: 4
     # WG-PORT(MissingProto): SlimeScannerXenobio: 4

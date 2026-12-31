@@ -259,6 +259,26 @@ public sealed partial class GunComponent : Component
     [DataField]
     public bool ClumsyProof = false;
 
+    // WOLFGATE(Wolfmed) START: gun executions
+    /// <summary>
+    /// How long executing another person takes.
+    /// </summary>
+    [DataField]
+    public float ExecutionTime = 6.0f;
+
+    /// <summary>
+    /// How long executing yourself takes.
+    /// </summary>
+    [DataField]
+    public float SuicideTime = 2.0f;
+
+    /// <summary>
+    /// Damage multiplier when performing an execution.
+    /// </summary>
+    [DataField]
+    public float ExecutionModifier = 9.0f;
+    // WOLFGATE END
+
     /// <summary>
     /// Firing direction for an item not being held (e.g. shuttle cannons, thrown guns still firing).
     /// </summary>

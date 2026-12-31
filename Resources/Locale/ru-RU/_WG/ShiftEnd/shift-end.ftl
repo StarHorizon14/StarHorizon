@@ -62,3 +62,4 @@ wg-shift-end-no-cash = У вас нет при себе кредитов.
 wg-shift-end-cryo-not-alive = Уйти в криосон могут только живые.
 wg-shift-end-cryo-passenger = Сначала опустите { $name }.
 wg-shift-end-cryo-no-pod = Нет свободной криокапсулы.
+wg-shift-end-contract-reason = смена заканчивается досрочно.

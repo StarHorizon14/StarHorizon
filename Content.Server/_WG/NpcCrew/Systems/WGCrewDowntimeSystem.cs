@@ -5,7 +5,7 @@ using Content.Shared.Bed.Components; // StarHorizon: HealOnBuckleComponent is sh
 using Content.Server.NPC.HTN;
 using Content.Server.Nutrition.Components;
 using Content.Server.VendingMachines;
-using Content.Shared._Horizon.Medical.Surgery.Components; // StarHorizon: Horizon's surgery has the operating table, for Shitmed's
+using Content.Shared._Shitmed.Medical.Surgery;
 using Content.Shared._WG.NpcCrew;
 using Content.Shared.Buckle;
 using Content.Shared.Buckle.Components;

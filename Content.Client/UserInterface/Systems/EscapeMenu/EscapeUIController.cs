@@ -1,6 +1,7 @@
 ﻿using Content.Client.Gameplay;
 using Content.Client.UserInterface.Controls;
 using Content.Client.UserInterface.Systems.Guidebook;
+using Content.Client._WG.SectorControl; // WOLFGATE(SectorControl)
 using Content.Client.UserInterface.Systems.Info;
 using Content.Shared.CCVar;
 using JetBrains.Annotations;
@@ -97,6 +98,14 @@ public sealed partial class EscapeUIController : UIController, IOnStateEntered<G
         {
             _uri.OpenUri(_cfg.GetCVar(CCVars.InfoLinksWiki));
         };
+
+        // WOLFGATE(SectorControl) START: sector map entry in the game menu
+        _escapeWindow.SectorMapButton.OnPressed += _ =>
+        {
+            CloseEscapeWindow();
+            UIManager.GetUIController<WGSectorMapUIController>().ToggleWindow();
+        };
+        // WOLFGATE END
 
         _escapeWindow.GuidebookButton.OnPressed += _ =>
         {

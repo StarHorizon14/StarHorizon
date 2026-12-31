@@ -88,6 +88,7 @@
   - type: FlashImmunity
   - type: EyeProtection
   - type: Armor
+    coverage: [Head] # WOLFGATE(Wolfmed): locational armour coverage
     modifiers:
       coefficients:
         Blunt: 0.5

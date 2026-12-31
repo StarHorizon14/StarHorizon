@@ -4,6 +4,24 @@
   name: Urist McPositronic
   description: A positronic brain in a metal body.
   components:
+  # WOLFGATE(Wolfmed) START: IPCs are wound hosts with a hydraulic stream; losing the fluid deals no damage by itself.
+  - type: WoundHost
+  - type: PainShockTarget
+  - type: CPRTraining
+  - type: Bloodstream
+    bloodReagent: WGWolfmedHydraulicFluid
+    bloodMaxVolume: 250
+    bloodRefreshAmount: 0.5
+    bloodlossThreshold: 0.5
+    chemicalMaxVolume: 0 # WG-PORT(Synthetics): 30 together with WGChassisFilter
+    bloodlossDamage:
+      types: {}
+    bloodlossHealDamage:
+      types: {}
+  - type: Damageable
+    damageContainer: WGSiliconWolfmed
+    damageModifierSet: IPC
+  # WOLFGATE END
   - type: PowerCellSlot
     cellSlotId: cell_slot
     fitsInCharger: true
@@ -39,7 +57,7 @@
   - type: MobThresholds
     thresholds:
       0: Alive
-      114.999: Critical # TO make it almost impossible
+      # 114.999: Critical # WOLFGATE(Wolfmed): the consciousness of a wound host writes Critical itself
       125: Dead
     stateAlertDict:
       Alive: BorgHealth
@@ -52,7 +70,7 @@
       - trigger:
           !type:DamageTypeTrigger
           damageType: Blunt
-          damage: 400
+          damage: 1500 # WOLFGATE(Wolfmed): 400<1500, the damage of all parts adds up on the body
         behaviors:
           - !type:GibBehavior { }
   - type: SlowOnDamage

@@ -9,6 +9,7 @@
   - type: Clothing
     sprite: _NF/Clothing/OuterClothing/Coats/bounty_hunter_coat.rsi
   - type: Armor # ClothingOuterArmorBulletproof stats
+    coverage: [Torso, Arm, Leg] # WOLFGATE(Wolfmed): locational armour coverage
     modifiers:
       coefficients:
         Blunt: 0.9
@@ -148,6 +149,7 @@
   - type: Clothing
     sprite: _NF/Clothing/OuterClothing/Coats/arcadia_trench.rsi
   - type: Armor # ClothingOuterArmorBulletproof stats + caustic
+    coverage: [Torso, Arm, Leg] # WOLFGATE(Wolfmed): locational armour coverage
     modifiers:
       coefficients:
         Blunt: 0.9
@@ -164,6 +166,7 @@
   name: arcadia flak trenchcoat
   components:
   - type: Armor # Open = less armor
+    coverage: [Torso, Arm, Leg] # WOLFGATE(Wolfmed): locational armour coverage
     modifiers:
       coefficients:
         Blunt: 0.9
@@ -185,6 +188,7 @@
   - type: Clothing
     sprite: _NF/Clothing/OuterClothing/Misc/wizard/brickwizard.rsi
   - type: Armor # Open = less armor
+    coverage: [Torso, Arm, Leg] # WOLFGATE(Wolfmed): locational armour coverage
     modifiers:
       coefficients:
         Blunt: 0.9

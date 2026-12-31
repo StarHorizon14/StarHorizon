@@ -69,6 +69,16 @@ public partial class InventorySystem
         SubscribeLocalEvent<InventoryComponent, RefreshFrictionModifiersEvent>(RefRelayInventoryEvent);
         SubscribeLocalEvent<InventoryComponent, BeforeStaminaDamageEvent>(RefRelayInventoryEvent);
         SubscribeLocalEvent<InventoryComponent, GetExplosionResistanceEvent>(RefRelayInventoryEvent);
+        SubscribeLocalEvent<InventoryComponent, Content.Shared._WG.ArmorSpecialization.WGToolSpeedEvent>(RefRelayInventoryEvent); // WOLFGATE(ArmorSpecialization): worn gear may speed too
+        // WOLFGATE(Wolfmed): worn items may refuse a bleed, a wound or a lost limb, dull pain, steady treatment or keep wounds clean.
+        SubscribeLocalEvent<InventoryComponent, Content.Shared._WG.Wolfmed.Wounds.WolfmedBleedAttemptEvent>(RefRelayInventoryEvent);
+        SubscribeLocalEvent<InventoryComponent, Content.Shared._WG.Wolfmed.Wounds.WolfmedWoundRuleAttemptEvent>(RefRelayInventoryEvent);
+        SubscribeLocalEvent<InventoryComponent, Content.Shared._WG.Wolfmed.Wounds.WolfmedSeverAttemptEvent>(RefRelayInventoryEvent);
+        SubscribeLocalEvent<InventoryComponent, Content.Shared._WG.Wolfmed.Wounds.WolfmedArmorPainReliefEvent>(RefRelayInventoryEvent);
+        SubscribeLocalEvent<InventoryComponent, Content.Shared._WG.Wolfmed.Wounds.WolfmedSteadyHandsEvent>(RefRelayInventoryEvent);
+        SubscribeLocalEvent<InventoryComponent, Content.Shared._WG.Wolfmed.Wounds.WolfmedSterileEvent>(RefRelayInventoryEvent);
+        SubscribeLocalEvent<InventoryComponent, Content.Shared._WG.Wolfmed.Wounds.WolfmedPainNoiseAttemptEvent>(RefRelayInventoryEvent);
+        SubscribeLocalEvent<InventoryComponent, Content.Shared._WG.Wolfmed.Wounds.WolfmedOrganBlastAttemptEvent>(RefRelayInventoryEvent);
         SubscribeLocalEvent<InventoryComponent, IsWeightlessEvent>(RefRelayInventoryEvent);
         SubscribeLocalEvent<InventoryComponent, GetSpeedModifierContactCapEvent>(RefRelayInventoryEvent);
         SubscribeLocalEvent<InventoryComponent, GetSlowedOverSlipperyModifierEvent>(RefRelayInventoryEvent);

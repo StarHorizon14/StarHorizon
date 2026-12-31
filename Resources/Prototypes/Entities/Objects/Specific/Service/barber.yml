@@ -26,7 +26,6 @@
       path: "/Audio/Weapons/bladeslice.ogg"
   - type: Scalpel
   - type: SurgeryTool
-    successRate: 0.12
     startSound:
       path: /Audio/_Horizon/Medical/Surgery/scalpel1.ogg
     endSound:

@@ -40,6 +40,12 @@
       methods: [Touch]
       effects:
       - !type:WashCreamPieReaction
+      - !type:WashChemicalBurns # WOLFGATE(Wolfmed)
+      - !type:WolfmedCoolOverheating # WOLFGATE(Wolfmed)
+    - reagents: [Ethanol, Bleach, Spaceacillin] # WOLFGATE(Wolfmed): antiseptics clean open wounds
+      methods: [Touch]
+      effects:
+      - !type:WolfmedCleanWounds
   # Damage (Self)
   - type: Bloodstream
     bloodReagent: CopperBlood

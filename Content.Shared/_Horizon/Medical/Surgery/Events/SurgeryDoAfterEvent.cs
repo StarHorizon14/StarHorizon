@@ -1,4 +1,5 @@
-﻿using Content.Shared.DoAfter;
+#if HORIZON_SURGERY // StarHorizon: replaced by Shitmed + Wolfmed (_Shitmed/Surgery, _WG/Wolfmed)
+using Content.Shared.DoAfter;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization;
 // Based on the RMC14.
@@ -19,3 +20,4 @@ public sealed partial class SurgeryDoAfterEvent : SimpleDoAfterEvent
         SuccessRate = successRate;
     }
 }
+#endif

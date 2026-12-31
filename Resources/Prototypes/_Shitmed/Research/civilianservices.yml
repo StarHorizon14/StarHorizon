@@ -1,0 +1,27 @@
+# Tier 1
+
+# Tier 2
+
+# Tier 3
+
+- type: technology
+  id: HighEndSurgery
+  name: research-technology-high-end-surgery
+  entityIcon: OmnimedTool
+  discipline: NFMedical # Horizon
+  tier: 3
+  cost: 15000 # Horizon
+  recipeUnlocks:
+  - ShitmedOmnimedTool
+  # WOLFGATE(Wolfmed) START: AUTODOC: S.A.M. and its programs are tier 3
+  - WGAutodocMachineCircuitboard
+  - WGAutodocProgramDiskTransplant
+  - WGAutodocProgramDiskLimb
+  - WGAutodocProgramDiskNeuro
+  - WGAutodocProgramDiskCavity
+  - WGAutodocDefibModule
+  - WGAutodocAutofixModule
+  # WOLFGATE END
+  technologyPrerequisites:
+  - SurgeryTechAdvanced
+  position: 2, 13

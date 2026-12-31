@@ -3,6 +3,13 @@
   id: UtensilBase
   abstract: true
   components:
+  - type: SurgeryTool # WOLFGATE(Wolfmed)
+    startSound:
+      path: /Audio/_Horizon/Medical/Surgery/retractor1.ogg
+    endSound:
+      path: /Audio/_Horizon/Medical/Surgery/hemostat1.ogg
+  - type: Tweezers # WOLFGATE(Wolfmed)
+    speed: 0.2
   - type: Sprite
     sprite: Objects/Misc/utensils.rsi
   - type: Item # TODO add inhand sprites for all utensils
@@ -35,6 +42,8 @@
   name: fork
   description: An eating utensil, perfect for stabbing.
   components:
+  - type: Tweezers # WOLFGATE(Wolfmed)
+    speed: 0.35
   - type: Tag
     tags:
     - Hoe
@@ -57,6 +66,8 @@
   name: plastic fork
   description: An eating utensil, perfect for stabbing.
   components:
+  - type: Tweezers # WOLFGATE(Wolfmed)
+    speed: 0.35
   - type: Sprite
     state: plastic_fork
   - type: Utensil

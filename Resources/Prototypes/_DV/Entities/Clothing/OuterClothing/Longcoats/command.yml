@@ -10,6 +10,7 @@
   - type: Clothing
     sprite: _Floof/Clothing/OuterClothing/Longcoats/centcomm.rsi
   - type: Armor
+    coverage: [Torso, Arm, Leg] # WOLFGATE(Wolfmed): locational armour coverage
     modifiers:
       coefficients:
         Blunt: 0.6
@@ -32,6 +33,7 @@
   - type: Clothing
     sprite: _Floof/Clothing/OuterClothing/Longcoats/chief-medical-officer.rsi
   - type: Armor
+    coverage: [Torso, Arm, Leg] # WOLFGATE(Wolfmed): locational armour coverage
     modifiers:
       coefficients:
         Slash: 0.9

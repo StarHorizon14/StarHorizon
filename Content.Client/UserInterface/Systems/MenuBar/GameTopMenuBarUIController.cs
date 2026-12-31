@@ -9,6 +9,7 @@ using Content.Client.UserInterface.Systems.Emotes;
 using Content.Client.UserInterface.Systems.EscapeMenu;
 using Content.Client.UserInterface.Systems.Gameplay;
 using Content.Client.UserInterface.Systems.Guidebook;
+using Content.Client._WG.SectorControl; // WOLFGATE(SectorControl)
 using Content.Client.UserInterface.Systems.MenuBar.Widgets;
 using Content.Client.UserInterface.Systems.Sandbox;
 using Robust.Client.UserInterface.Controllers;
@@ -26,6 +27,7 @@ public sealed partial class GameTopMenuBarUIController : UIController
     [Dependency] private readonly ActionUIController _action = default!;
     [Dependency] private readonly SandboxUIController _sandbox = default!;
     [Dependency] private readonly GuidebookUIController _guidebook = default!;
+    [Dependency] private WGSectorMapUIController _sectorMap = default!; // WOLFGATE(SectorControl): sector map button
     [Dependency] private readonly EmotesUIController _emotes = default!;
     [Dependency] private readonly SponsorShopUIController _sponsorShop = default!;  // Horizon
     [Dependency] private readonly LanguageMenuUIController _language = default!;    // Horizon
@@ -45,6 +47,7 @@ public sealed partial class GameTopMenuBarUIController : UIController
     {
         _escape.UnloadButton();
         _guidebook.UnloadButton();
+        _sectorMap.UnloadButton(); // WOLFGATE(SectorControl): sector map button
         _admin.UnloadButton();
         _character.UnloadButton();
         _crafting.UnloadButton();
@@ -60,6 +63,7 @@ public sealed partial class GameTopMenuBarUIController : UIController
     {
         _escape.LoadButton();
         _guidebook.LoadButton();
+        _sectorMap.LoadButton(); // WOLFGATE(SectorControl): sector map button
         _admin.LoadButton();
         _character.LoadButton();
         _crafting.LoadButton();

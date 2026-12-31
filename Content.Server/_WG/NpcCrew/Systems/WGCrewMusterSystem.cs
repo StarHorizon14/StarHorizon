@@ -4,7 +4,7 @@ using Content.Server.Chat.Systems;
 using Content.Server.NPC.Components;
 using Content.Server.NPC.HTN;
 using Content.Shared._WG.NpcCrew;
-// using Content.Shared._WG.Wolfmed.Consciousness; // WG-PORT(Wolfmed)
+using Content.Shared._WG.Wolfmed.Consciousness;
 using Content.Shared.Chat;
 using Content.Shared.Doors.Components;
 using Content.Shared.GameTicking;
@@ -148,7 +148,7 @@ public sealed class WGCrewMusterSystem : EntitySystem
     {
         base.Initialize();
         SubscribeLocalEvent<WGCrewMemberDownEvent>(OnCrewDown);
-        // SubscribeLocalEvent<WGCrewComponent, WolfmedConsciousnessChangedEvent>(OnConsciousnessChanged); // WG-PORT(Wolfmed)
+        SubscribeLocalEvent<WGCrewComponent, WolfmedConsciousnessChangedEvent>(OnConsciousnessChanged);
         SubscribeLocalEvent<RoundRestartCleanupEvent>(_ =>
         {
             _musters.Clear();
@@ -184,13 +184,11 @@ public sealed class WGCrewMusterSystem : EntitySystem
     }
 
     /// <summary>A crewman on the floor is out of the fight while his mob state still says alive.</summary>
-    // WG-PORT(Wolfmed) START
-    // private void OnConsciousnessChanged(Entity<WGCrewComponent> ent, ref WolfmedConsciousnessChangedEvent args)
-    // {
-    //     if (args.OldState == WolfmedConsciousness.Up && args.NewState != WolfmedConsciousness.Up)
-    //         Lost(ent, ent.Comp);
-    // }
-    // WG-PORT END
+    private void OnConsciousnessChanged(Entity<WGCrewComponent> ent, ref WolfmedConsciousnessChangedEvent args)
+    {
+        if (args.OldState == WolfmedConsciousness.Up && args.NewState != WolfmedConsciousness.Up)
+            Lost(ent, ent.Comp);
+    }
 
     private void Lost(EntityUid mob, WGCrewComponent crew)
     {
@@ -453,8 +451,8 @@ public sealed class WGCrewMusterSystem : EntitySystem
     /// <summary>Alive and, for a body the consciousness system drives, on his feet.</summary>
     private bool Standing(EntityUid uid)
     {
-        return _mobs.IsAlive(uid);
-               // WG-PORT(Wolfmed): && CompOrNull<WolfmedConsciousnessComponent>(uid)?.State is null or WolfmedConsciousness.Up;
+        return _mobs.IsAlive(uid)
+               && CompOrNull<WolfmedConsciousnessComponent>(uid)?.State is null or WolfmedConsciousness.Up;
     }
 
     /// <summary>

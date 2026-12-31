@@ -104,6 +104,8 @@
         amount: 1
       - id: Gauze
       - id: EmergencyMedipen #You never know what people are going to latejoin into
+      - id: Tourniquet # WOLFGATE(Wolfmed)
+      - id: WGWolfmedSuture # WOLFGATE(Wolfmed)
 
 - type: entity
   id: ClothingBeltMedicalEMTFilled
@@ -118,6 +120,9 @@
       - id: Gauze
       - id: EmergencyMedipen #You never know what people are going to latejoin into
         amount: 3
+      - id: Tourniquet # WOLFGATE(Wolfmed)
+      - id: WGWolfmedSuture # WOLFGATE(Wolfmed)
+      - id: WGWolfmedAnalgesicPen # WOLFGATE(Wolfmed)
 
 - type: entity
   id: ClothingBeltPlantFilled

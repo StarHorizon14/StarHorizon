@@ -20,7 +20,7 @@ using Content.Shared.Mobs.Systems;
 using Content.Shared.Physics;
 using Content.Shared.Throwing;
 using Content.Shared.Wieldable.Components;
-// using Content.Shared._WG.Wolfmed.Consciousness; // WG-PORT(Wolfmed)
+using Content.Shared._WG.Wolfmed.Consciousness;
 using Robust.Shared.Map;
 using Robust.Shared.Map.Components;
 using Robust.Shared.Player;
@@ -244,8 +244,8 @@ public sealed partial class WGCrewGrenadeSystem : EntitySystem
         if (!HasComp<WGCrewComponent>(mob) || HasComp<ActorComponent>(mob))
             return false;
 
-        return !_mobs.IsAlive(mob.Owner, mob.Comp);
-               // WG-PORT(Wolfmed): || CompOrNull<WolfmedConsciousnessComponent>(mob)?.State is WolfmedConsciousness.Downed or WolfmedConsciousness.Unconscious;
+        return !_mobs.IsAlive(mob.Owner, mob.Comp)
+               || CompOrNull<WolfmedConsciousnessComponent>(mob)?.State is WolfmedConsciousness.Downed or WolfmedConsciousness.Unconscious;
     }
 
     /// <summary>Whether nobody in <see cref="_spared"/> is in the blast or in the grenade's way.</summary>

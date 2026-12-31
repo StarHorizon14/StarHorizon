@@ -1,3 +1,5 @@
+using Content.Shared._WG.Wolfmed.Medical;
+using Content.Shared.Chemistry.Reaction;
 using Content.Shared.Body.Components;
 using Content.Shared.Body.Events;
 using Content.Shared.Body.Organ;
@@ -15,6 +17,8 @@ namespace Content.Shared.Body.Systems
         [Dependency] private IGameTiming _gameTiming = default!;
         [Dependency] private SharedSolutionContainerSystem _solutionContainerSystem = default!;
 
+        [Dependency] private WolfmedOralAbsorptionSystem _wolfmedAbsorption = default!; // WOLFGATE(Wolfmed): playtest 1
+
         public const string DefaultSolutionName = "stomach";
 
         public override void Initialize()
@@ -23,7 +27,16 @@ namespace Content.Shared.Body.Systems
             SubscribeLocalEvent<StomachComponent, EntityUnpausedEvent>(OnUnpaused);
             SubscribeLocalEvent<StomachComponent, EntRemovedFromContainerMessage>(OnEntRemoved);
             SubscribeLocalEvent<StomachComponent, ApplyMetabolicMultiplierEvent>(OnApplyMetabolicMultiplier);
+            SubscribeLocalEvent<StomachComponent, SolutionRelayEvent<ReactionAttemptEvent>>(OnReactionAttempt); // WOLFGATE(Wolfmed): salted food and water must not form saline
         }
+
+        // WOLFGATE(Wolfmed) START: salted food and water must not form saline
+        private void OnReactionAttempt(Entity<StomachComponent> ent, ref SolutionRelayEvent<ReactionAttemptEvent> args)
+        {
+            if (args.Name == DefaultSolutionName && WolfmedOralAbsorptionSystem.BlockedInBody(args.Event.Reaction))
+                args.Event.Cancelled = true;
+        }
+        // WOLFGATE END
 
         private void OnMapInit(Entity<StomachComponent> ent, ref MapInitEvent args)
         {
@@ -55,8 +68,18 @@ namespace Content.Shared.Body.Systems
 
                 stomach.NextUpdate += stomach.AdjustedUpdateInterval;
 
+                // WOLFGATE(Dormancy): an NPC body no player is near on a planet skips its upkeep
+                var wgUpkeep = new Content.Shared._WG.Dormancy.WGBodyUpkeepAttemptEvent(uid);
+                RaiseLocalEvent(ref wgUpkeep);
+                if (wgUpkeep.Cancelled)
+                    continue;
+
                 // Get our solutions
                 if (!_solutionContainerSystem.ResolveSolution((uid, sol), DefaultSolutionName, ref stomach.Solution, out var stomachSolution))
+                    continue;
+
+                // WOLFGATE(Wolfmed): an empty stomach with nothing digesting has nothing to move.
+                if (stomach.ReagentDeltas.Count == 0 && stomachSolution.Contents.Count == 0)
                     continue;
 
                 if (organ.Body is not { } body || !_solutionContainerSystem.TryGetSolution(body, stomach.BodySolutionName, out var bodySolution))
@@ -64,11 +87,13 @@ namespace Content.Shared.Body.Systems
 
                 var transferSolution = new Solution();
 
+                _wolfmedAbsorption.TrackUntracked(stomach, stomachSolution); // WOLFGATE(Wolfmed): reaction products were stuck in the stomach for good
+
                 var queue = new RemQueue<StomachComponent.ReagentDelta>();
                 foreach (var delta in stomach.ReagentDeltas)
                 {
                     delta.Increment(stomach.AdjustedUpdateInterval);
-                    if (delta.Lifetime > stomach.DigestionDelay)
+                    if (delta.Lifetime > _wolfmedAbsorption.GetDigestionDelay(stomach, delta.ReagentQuantity.Reagent.Prototype)) // WOLFGATE(Wolfmed): playtest 1: painkillers absorb fast
                     {
                         if (stomachSolution.TryGetReagent(delta.ReagentQuantity.Reagent, out var reagent))
                         {

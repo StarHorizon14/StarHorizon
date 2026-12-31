@@ -41,6 +41,18 @@
     - CorgiWearable
     - Hardsuit
     - WhitelistChameleon
+  # WOLFGATE(ArmorSpecialization)
+  - type: WGAblativeCoat
+    damageType: Heat
+    maxCharge: 80
+    charge: 80
+    regenRate: 10
+    examine: wg-armor-spec-fire-rated-examine
+  - type: WGWoundWard
+    examine: wg-armor-spec-sealed-examine
+    blocks:
+    - WGWolfmedChemicalBurnWound
+    - WGWolfmedFrostbiteWound
 
 #Engineering Hardsuit
 - type: entity
@@ -81,6 +93,9 @@
   - type: ClothingGrantComponent # Goobstation - Make sure the CE doesn't get cooked by supermatter
     component:
     - type: SupermatterImmune
+  # WOLFGATE(ArmorSpecialization)
+  - type: WGServoAssist
+  - type: WGRadSink
 
 #Spationaut Hardsuit
 - type: entity
@@ -116,6 +131,14 @@
     - WhitelistChameleon
     - HardsuitSpatio
     - CorgiWearable
+  # WOLFGATE(ArmorSpecialization)
+  - type: WGSuitThrusters
+  - type: WGWoundWard
+    examine: wg-armor-spec-impact-dampers-examine
+    blockRules:
+    - WGWolfmedRuleDislocationThrown
+    hardens:
+      WGWolfmedConcussionWound: 2
 
 #Salvage Hardsuit
 - type: entity
@@ -154,6 +177,12 @@
     - CorgiWearable
     - Hardsuit
     - WhitelistChameleon
+  # WOLFGATE(ArmorSpecialization)
+  - type: WGWoundWard
+    examine: wg-armor-spec-mining-examine
+    hardens:
+      WGWolfmedCrushInjuryWound: 2
+      WGWolfmedOrganContusionWound: 2
 
 #Goliath Hardsuit
 - type: entity
@@ -195,6 +224,10 @@
     - Hardsuit
     - WhitelistChameleon
     - HardsuitGoliath # Horizon
+  # WOLFGATE(ArmorSpecialization)
+  - type: WGWildlifePadding
+    multiplier: 0.4
+  - type: WGHaulFrame
 
 #Maxim Hardsuit
 - type: entity
@@ -238,6 +271,14 @@
   - type: Tag
     tags:
     - HardsuitMaximize
+  # WOLFGATE(ArmorSpecialization)
+  - type: WGBlastLiner
+  - type: WGAblativeCoat
+    damageType: Heat
+    maxCharge: 80
+    charge: 80
+    regenRate: 10
+    examine: wg-armor-spec-fire-rated-examine
 # Horizon end
 
 #Security Hardsuit
@@ -277,6 +318,12 @@
     - CorgiWearable
     - Hardsuit
     - WhitelistChameleon
+  # WOLFGATE(ArmorSpecialization)
+  - type: WGWoundWard
+    examine: wg-armor-spec-spall-liner-examine
+    blocks:
+    - WGWolfmedLodgedRoundWound
+    - WGWolfmedShrapnelWound
 
 #Brigmedic Hardsuit
 - type: entity
@@ -304,6 +351,10 @@
   - type: HeldSpeedModifier
   - type: ToggleableClothing
     clothingPrototype: ClothingHeadHelmetHardsuitBrigmedic
+  # WOLFGATE(ArmorSpecialization)
+  - type: WGSteadyHands
+  - type: WGPlasmaReserve
+  - type: WGAutoTourniquet
 
 #Warden's Hardsuit
 - type: entity
@@ -337,6 +388,12 @@
   - type: HeldSpeedModifier
   - type: ToggleableClothing
     clothingPrototype: ClothingHeadHelmetHardsuitWarden
+  # WOLFGATE(ArmorSpecialization)
+  - type: WGWoundWard
+    examine: wg-armor-spec-shock-absorbers-examine
+    hardens:
+      WGWolfmedConcussionWound: 2
+      WGWolfmedOrganContusionWound: 2
 
 #Captain's Hardsuit
 - type: entity
@@ -374,6 +431,13 @@
     - CorgiWearable
     - Hardsuit
     - WhitelistChameleon
+  # WOLFGATE(ArmorSpecialization)
+  - type: WGWoundWard
+    examine: wg-armor-spec-concussion-ward-examine
+    blocks:
+    - WGWolfmedConcussionWound
+  - type: WGPainDampener
+    examine: wg-armor-spec-plush-lining-examine
 
 #Chief Engineer's Hardsuit
 - type: entity
@@ -417,6 +481,9 @@
   - type: ClothingGrantComponent # Goobstation - Make sure the CE doesn't get cooked by supermatter
     component:
     - type: SupermatterImmune
+  # WOLFGATE(ArmorSpecialization)
+  - type: WGServoAssist
+  - type: WGEmpHardened
 
 #Chief Medical Officer's Hardsuit
 - type: entity
@@ -454,6 +521,10 @@
     - CorgiWearable
     - Hardsuit
     - WhitelistChameleon
+  # WOLFGATE(ArmorSpecialization)
+  - type: WGSteadyHands
+  - type: WGStasisWeave
+  - type: WGPlasmaReserve
 
 #Research Director's Hardsuit
 - type: entity
@@ -505,6 +576,13 @@
   - type: ClothingGrantComponent # Goobstation - Make sure the CE doesn't get cooked by supermatter
     component:
     - type: SupermatterImmune
+  # WOLFGATE(ArmorSpecialization)
+  - type: WGEmpHardened
+  - type: WGWoundWard
+    examine: wg-armor-spec-insulation-examine
+    blocks:
+    - WGWolfmedInternalBurnWound
+    - WGWolfmedShortCircuitWound
 
 #Head of Security's Hardsuit
 - type: entity
@@ -539,6 +617,13 @@
   - type: HeldSpeedModifier
   - type: ToggleableClothing
     clothingPrototype: ClothingHeadHelmetHardsuitSecurityRed
+  # WOLFGATE(ArmorSpecialization)
+  - type: WGWoundWard
+    examine: wg-armor-spec-overseer-examine
+    blocks:
+    - WGWolfmedLodgedRoundWound
+    - WGWolfmedShrapnelWound
+    - WGWolfmedConcussionWound
 
 #Luxury Mining Hardsuit
 - type: entity
@@ -572,6 +657,9 @@
   - type: HeldSpeedModifier
   - type: ToggleableClothing
     clothingPrototype: ClothingHeadHelmetHardsuitLuxury
+  # WOLFGATE(ArmorSpecialization)
+  - type: WGPainDampener
+    examine: wg-armor-spec-plush-lining-examine
 
 #ANTAG HARDSUITS
 #Blood-red Hardsuit
@@ -622,6 +710,12 @@
   - type: Construction
     graph: AnCoUpgradeSyndie
     node: start
+  # WOLFGATE(ArmorSpecialization)
+  - type: WGWoundWard
+    examine: wg-armor-spec-spall-liner-examine
+    blocks:
+    - WGWolfmedLodgedRoundWound
+    - WGWolfmedShrapnelWound
 
 # Syndicate Medic Hardsuit
 - type: entity
@@ -650,6 +744,10 @@
         Radiation: 0.5
         Caustic: 0.5
         Poison: 0.5 # Frontier: Added as upgrade over Merc Bio-suit, zombies on Frontier deal direct poison instead of infection chance
+  # WOLFGATE(ArmorSpecialization)
+  - type: WGSteadyHands
+  - type: WGPlasmaReserve
+  - type: WGAutoTourniquet
 
 #Syndicate Elite Hardsuit
 - type: entity
@@ -725,6 +823,8 @@
   - type: ClothingGrantComponent # Goobstation - Make sure the CE doesn't get cooked by supermatter
     component:
     - type: SupermatterImmune
+  # WOLFGATE(ArmorSpecialization)
+  - type: WGAblativeCoat
 
 #Syndicate Commander Hardsuit
 - type: entity
@@ -769,6 +869,12 @@
   - type: ClothingGrantComponent # Goobstation - Make sure the CE doesn't get cooked by supermatter
     component:
     - type: SupermatterImmune
+  # WOLFGATE(ArmorSpecialization)
+  - type: WGWoundWard
+    examine: wg-armor-spec-commander-examine
+    blocks:
+    - WGWolfmedConcussionWound
+    - WGWolfmedArterialBleedWound
 
 
 #Cybersun Juggernaut Hardsuit
@@ -815,6 +921,8 @@
   - type: ClothingGrantComponent # Goobstation - Make sure the CE doesn't get cooked by supermatter
     component:
     - type: SupermatterImmune
+  # WOLFGATE(ArmorSpecialization)
+  - type: WGLimbLock
 
 #Wizard Hardsuit
 - type: entity
@@ -882,6 +990,8 @@
   - type: HeldSpeedModifier
   - type: ToggleableClothing
     clothingPrototype: ClothingHeadHelmetHardsuitLing
+  # WOLFGATE(ArmorSpecialization)
+  - type: WGLivingTissue
 
 #Pirate EVA Suit (Deep Space EVA Suit)
 #Despite visually appearing like a softsuit, it functions exactly like a hardsuit would (parents off of base hardsuit, has resistances and toggleable clothing, etc.) so it goes here.
@@ -916,6 +1026,11 @@
     clothingPrototype: ClothingHeadHelmetHardsuitPirateEVA
   - type: StaticPrice
     price: 0
+  # WOLFGATE(ArmorSpecialization)
+  - type: WGWoundWard
+    examine: wg-armor-spec-cold-sealed-examine
+    blocks:
+    - WGWolfmedFrostbiteWound
 
 #Pirate Captain Hardsuit
 - type: entity
@@ -952,6 +1067,13 @@
     clothingPrototype: ClothingHeadHelmetHardsuitPirateCap
   - type: StaticPrice
     price: 0
+  # WOLFGATE(ArmorSpecialization)
+  - type: WGWoundWard
+    examine: wg-armor-spec-concussion-ward-examine
+    blocks:
+    - WGWolfmedConcussionWound
+  - type: WGPainDampener
+    examine: wg-armor-spec-plush-lining-examine
 
 #CENTCOMM / ERT HARDSUITS
 #ERT Leader Hardsuit
@@ -970,6 +1092,12 @@
   - type: ClothingGrantComponent # Goobstation - Make sure the CE doesn't get cooked by supermatter
     component:
     - type: SupermatterImmune
+  # WOLFGATE(ArmorSpecialization)
+  - type: WGSteadyHands
+  - type: WGWoundWard
+    examine: wg-armor-spec-concussion-ward-examine
+    blocks:
+    - WGWolfmedConcussionWound
 
 #ERT Chaplain Hardsuit
 - type: entity
@@ -1006,6 +1134,13 @@
   - type: ClothingGrantComponent # Goobstation - Make sure the CE doesn't get cooked by supermatter
     component:
     - type: SupermatterImmune
+  # WOLFGATE(ArmorSpecialization)
+  - type: WGServoAssist
+  - type: WGWoundWard
+    examine: wg-armor-spec-insulation-examine
+    blocks:
+    - WGWolfmedInternalBurnWound
+    - WGWolfmedShortCircuitWound
 
 #ERT Medic Hardsuit
 - type: entity
@@ -1044,6 +1179,13 @@
   - type: ClothingGrantComponent # Goobstation - Make sure the CE doesn't get cooked by supermatter
     component:
     - type: SupermatterImmune
+  # WOLFGATE(ArmorSpecialization)
+  - type: WGBlastLiner
+  - type: WGWoundWard
+    examine: wg-armor-spec-spall-liner-examine
+    blocks:
+    - WGWolfmedLodgedRoundWound
+    - WGWolfmedShrapnelWound
 
 #ERT Janitor Hardsuit
 - type: entity
@@ -1061,6 +1203,8 @@
   - type: ClothingGrantComponent # Goobstation - Make sure the CE doesn't get cooked by supermatter
     component:
     - type: SupermatterImmune
+  # WOLFGATE(ArmorSpecialization)
+  - type: WGDeconCoating
 
 #Deathsquad
 - type: entity
@@ -1106,6 +1250,13 @@
   - type: ClothingGrantComponent # Goobstation - Make sure the CE doesn't get cooked by supermatter
     component:
     - type: SupermatterImmune
+  # WOLFGATE(ArmorSpecialization)
+  - type: WGLimbLock
+  - type: WGWoundWard
+    examine: wg-armor-spec-spall-liner-examine
+    blocks:
+    - WGWolfmedLodgedRoundWound
+    - WGWolfmedShrapnelWound
 
 #CBURN Hardsuit
 - type: entity
@@ -1147,6 +1298,13 @@
   - type: HeldSpeedModifier
   - type: ToggleableClothing
     clothingPrototype: ClothingHeadHelmetCBURN
+  # WOLFGATE(ArmorSpecialization)
+  - type: WGDeconCoating
+  - type: WGWoundWard
+    examine: wg-armor-spec-sealed-examine
+    blocks:
+    - WGWolfmedChemicalBurnWound
+    - WGWolfmedFrostbiteWound
 
 #MISC. HARDSUITS
 #Clown Hardsuit
@@ -1181,6 +1339,13 @@
     node: clownHardsuit
   - type: ToggleableClothing
     clothingPrototype: ClothingHeadHelmetHardsuitClown
+  # WOLFGATE(ArmorSpecialization)
+  - type: WGHonkOnHit
+  - type: WGWoundWard
+    examine: wg-armor-spec-comedic-examine
+    blocks:
+    - WGWolfmedConcussionWound
+    - WGWolfmedDislocationWound
 
 #Mime Hardsuit
 - type: entity
@@ -1198,6 +1363,8 @@
     node: mimeHardsuit
   - type: ToggleableClothing
     clothingPrototype: ClothingHeadHelmetHardsuitMime
+  # WOLFGATE(ArmorSpecialization)
+  - type: WGVowOfSilence
 
 #Santa's Hardsuit
 - type: entity
@@ -1228,3 +1395,10 @@
   - type: HeldSpeedModifier
   - type: ToggleableClothing
     clothingPrototype: ClothingHeadHelmetHardsuitSanta
+  # WOLFGATE(ArmorSpecialization)
+  - type: WGWoundWard
+    examine: wg-armor-spec-cold-sealed-examine
+    blocks:
+    - WGWolfmedFrostbiteWound
+  - type: WGPainDampener
+    examine: wg-armor-spec-plush-lining-examine

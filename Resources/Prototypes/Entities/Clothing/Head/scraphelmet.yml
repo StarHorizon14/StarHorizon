@@ -68,6 +68,7 @@
     unequipDelay: 3 #shorter on the helmet.
   - type: IngestionBlocker
   - type: Armor
+    coverage: [Head] # WOLFGATE(Wolfmed): locational armour coverage
     modifiers:
       coefficients:
         Blunt: 0.9

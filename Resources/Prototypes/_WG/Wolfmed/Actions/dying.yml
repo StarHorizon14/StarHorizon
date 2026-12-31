@@ -1,0 +1,35 @@
+# M1a (plan §5.4): Succumb and Last Words, granted only while Dying (cardiac arrest) and doing exactly what
+# their dialog says. Their own event types: upstream's CritSuccumbEvent runs the upstream ghost path.
+
+- type: entity
+  id: WGActionWolfmedSuccumb
+  parent: BaseAction
+  name: Let go
+  description: Your heart has stopped. Choose to let go; a dialog tells you exactly what happens first.
+  components:
+  - type: Action
+    itemIconStyle: NoItem
+    checkCanInteract: false
+    checkConsciousness: false
+    icon:
+      sprite: Mobs/Ghosts/ghost_human.rsi
+      state: icon
+  - type: InstantAction
+    event: !type:WolfmedSuccumbActionEvent
+
+- type: entity
+  id: WGActionWolfmedLastWords
+  parent: BaseAction
+  name: Last words
+  description: Choose whether to let go; if you do, whisper your last words to anyone nearby first.
+  components:
+  - type: Action
+    itemIconStyle: NoItem
+    checkCanInteract: false
+    checkConsciousness: false
+    icon:
+      sprite: Interface/Actions/actions_crit.rsi
+      state: lastwords
+  - type: InstantAction
+    event: !type:WolfmedLastWordsActionEvent
+      maxLength: 30

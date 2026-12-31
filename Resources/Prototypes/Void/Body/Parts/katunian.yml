@@ -1,9 +1,11 @@
 - type: entity
   id: PartKatunian
-  parent: [ BaseItem, BasePart ]
+  parent: [BasePart]
   name: часть тела катунианца
   abstract: true
   components:
+  - type: BodyPart # Shitmed
+    species: Katunian
   - type: Extractable
     juiceSolution:
       reagents:
@@ -18,7 +20,7 @@
 - type: entity
   id: TorsoKatunian
   name: торс катунианца
-  parent: [ PartKatunian, BaseTorso ]
+  parent: [PartKatunian, BaseTorso]
   components:
   - type: Sprite
     state: "torso_m"
@@ -33,7 +35,7 @@
 - type: entity
   id: HeadKatunian
   name: голова катунианца
-  parent: [ PartKatunian, BaseHead ]
+  parent: [PartKatunian, BaseHead]
   components:
   - type: Sprite
     state: "head_m"
@@ -41,7 +43,7 @@
 - type: entity
   id: LeftArmKatunian
   name: левая рука катунианцев
-  parent: [ PartKatunian, BaseLeftArm ]
+  parent: [PartKatunian, BaseLeftArm]
   components:
   - type: Sprite
     state: "l_arm"
@@ -49,7 +51,7 @@
 - type: entity
   id: RightArmKatunian
   name: правая рука катунианца
-  parent: [ PartKatunian, BaseRightArm ]
+  parent: [PartKatunian, BaseRightArm]
   components:
   - type: Sprite
     state: "r_arm"
@@ -57,7 +59,7 @@
 - type: entity
   id: LeftHandKatunian
   name: левая кисть катунианца
-  parent: [ PartKatunian, BaseLeftHand ]
+  parent: [PartKatunian, BaseLeftHand]
   components:
   - type: Sprite
     state: "l_hand"
@@ -65,7 +67,7 @@
 - type: entity
   id: RightHandKatunian
   name: правая кисть катунианца
-  parent: [ PartKatunian, BaseRightHand ]
+  parent: [PartKatunian, BaseRightHand]
   components:
   - type: Sprite
     state: "r_hand"
@@ -73,7 +75,7 @@
 - type: entity
   id: LeftLegKatunian
   name: левая нога катунианца
-  parent: [ PartKatunian, BaseLeftLeg ]
+  parent: [PartKatunian, BaseLeftLeg]
   components:
   - type: Sprite
     state: "l_leg"
@@ -84,7 +86,7 @@
 - type: entity
   id: RightLegKatunian
   name: правая нога катунианца
-  parent: [ PartKatunian, BaseRightLeg ]
+  parent: [PartKatunian, BaseRightLeg]
   components:
   - type: Sprite
     state: "r_leg"
@@ -95,7 +97,7 @@
 - type: entity
   id: LeftFootKatunian
   name: левая ступня катунианца
-  parent: [ PartKatunian, BaseLeftFoot ]
+  parent: [PartKatunian, BaseLeftFoot]
   components:
   - type: Sprite
     state: "l_foot"
@@ -103,7 +105,7 @@
 - type: entity
   id: RightFootKatunian
   name: правая ступня катунианца
-  parent: [ PartKatunian, BaseRightFoot ]
+  parent: [PartKatunian, BaseRightFoot]
   components:
   - type: Sprite
     state: "r_foot"

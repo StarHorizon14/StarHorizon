@@ -1,3 +1,4 @@
+using Content.Shared._Shitmed.Humanoid.Events;
 using System.IO;
 using System.Linq;
 using System.Numerics;
@@ -510,6 +511,7 @@ public abstract partial class SharedHumanoidAppearanceSystem : EntitySystem
         humanoid.AllMarkingsGradientSecondaryColor = profile.Appearance.AllMarkingsGradientSecondaryColor;
         humanoid.AllMarkingsGradientDirection = profile.Appearance.AllMarkingsGradientDirection;
 
+        RaiseLocalEvent(uid, new ProfileLoadFinishedEvent()); // Shitmed Change
         Dirty(uid, humanoid);
     }
 
