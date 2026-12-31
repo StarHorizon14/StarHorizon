@@ -10,6 +10,7 @@
   parent: MarkerBase
   id: WGAugmentScavengeSpawner
   name: scavenged augment spawner
+  categories: [ Spawner ]
   components:
   - type: Sprite
     layers:

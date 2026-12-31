@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Numerics;
@@ -279,9 +278,19 @@ namespace Content.IntegrationTests.Tests
                 mapSys.CreateMap(out mapId);
             });
 
-            var coords = new MapCoordinates(Vector2.Zero, mapId);
-
             await pair.RunTicksSync(3);
+
+            // StarHorizon: a new map for every batch and every prototype checked alone. What one of them leaves behind,
+            // an armed crew for one, would go on fighting and be counted against all the prototypes after it.
+            async Task NewMap()
+            {
+                await server.WaitPost(() =>
+                {
+                    mapSys.DeleteMap(mapId);
+                    mapSys.CreateMap(out mapId);
+                });
+                await pair.RunTicksSync(3);
+            }
 
             // We consider only non-audio entities, as some entities will just play sounds when they spawn.
             int Count(IEntityManager ent) => ent.EntityCount - ent.Count<AudioComponent>();
@@ -316,6 +325,7 @@ namespace Content.IntegrationTests.Tests
 
             async Task<bool> BatchComesOutEven(List<string> batch)
             {
+                await NewMap();
                 var serverBefore = new HashSet<EntityUid>(Entities(server.EntMan));
                 var clientBefore = new HashSet<EntityUid>(Entities(client.EntMan));
                 var spawned = new List<EntityUid>();
@@ -354,6 +364,8 @@ namespace Content.IntegrationTests.Tests
             {
                 foreach (var protoId in suspects) // StarHorizon: was protoIds
                 {
+                    await NewMap(); // StarHorizon
+                    var coords = new MapCoordinates(Vector2.Zero, mapId);
                     var count = Count(server.EntMan);
                     var clientCount = Count(client.EntMan);
                     var serverEntities = new HashSet<EntityUid>(Entities(server.EntMan));
