@@ -31,7 +31,7 @@ public sealed partial class WoundDamageProjectionSystem : EntitySystem
     {
         base.Initialize();
         // WOLFGATE(Wolfmed): InitialBodySystem is Nubody glue that does not exist here; Shitmed's SharedBodySystem builds the body.
-        SubscribeLocalEvent<WoundHostComponent, MapInitEvent>(OnMapInit, after: [typeof(SharedBodySystem)]);
+        SubscribeLocalEvent<WoundHostComponent, MapInitEvent>(OnMapInit, after: [typeof(SharedBodySystem), _body.GetType()]); // StarHorizon: ordering goes by the exact type, see LoadoutSystem
         SubscribeLocalEvent<WoundHostComponent, RejuvenateEvent>(OnRejuvenate);
         // WOLFGATE(Wolfmed): D11 - Wolfgate writes damage inline instead of subscribing, so one raise point cannot serve both
         // orderings. Routing keeps the pre-write DamageDealtEvent; the projection re-points to the post-write
