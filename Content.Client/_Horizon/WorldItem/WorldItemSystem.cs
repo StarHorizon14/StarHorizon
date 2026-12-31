@@ -151,20 +151,27 @@ public sealed class WorldItemSystem : EntitySystem
     {
         if (overridePrefix != null)
         {
-            foreach (var (layer, _) in worldItem.DefaultSpriteStates)
+            foreach (var (layer, state) in worldItem.DefaultSpriteStates)
             {
-                sprite.LayerSetState(layer, overridePrefix);
+                SetFloorState(sprite, layer, state, overridePrefix);
             }
         }
         else
         {
             foreach (var (layer, state) in worldItem.DefaultSpriteStates)
             {
-                // Horizon: an item without a sprite of its own for the floor keeps its usual one
-                var rsi = sprite[layer].ActualRsi;
-                sprite.LayerSetState(layer, rsi != null && rsi.TryGetState(state + prefix, out _) ? state + prefix : state);
+                SetFloorState(sprite, layer, state, state + prefix);
             }
         }
+    }
+
+    /// <summary>
+    /// Horizon: an item without a sprite of its own for the floor keeps its usual one.
+    /// </summary>
+    private static void SetFloorState(SpriteComponent sprite, int layer, string state, string floorState)
+    {
+        var rsi = sprite[layer].ActualRsi;
+        sprite.LayerSetState(layer, rsi != null && rsi.TryGetState(floorState, out _) ? floorState : state);
     }
 
     public string GetPrefixOrOverride(EntityUid uid)
