@@ -38,6 +38,9 @@ public sealed class DungeonSpawnSystem : EntitySystem
         if (xform.GridUid is not { Valid: true } grid || !TryComp<MapGridComponent>(grid, out var gridComp))
             return;
 
+        if (ent.Comp.Dungeons.Count == 0 || ent.Comp.MobFactions.Count == 0)
+            return;
+
         var dungeon = _proto.Index(_random.Pick(ent.Comp.Dungeons));
         var faction = _proto.Index(_random.Pick(ent.Comp.MobFactions));
 

@@ -7,7 +7,7 @@ namespace Content.Shared._White.Xenomorphs.Acid.Components;
 public sealed partial class XenomorphAcidComponent : Component
 {
     [DataField]
-    public EntProtoId AcidActionId = "ActionAcid";
+    public EntProtoId? AcidActionId; // StarHorizon: was "ActionAcid", which is commented out in xenomorph.yml until acid is fixed
 
     [DataField]
     public EntProtoId AcidId = "XenomorphAcid";

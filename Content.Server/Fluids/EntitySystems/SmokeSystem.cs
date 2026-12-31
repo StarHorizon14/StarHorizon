@@ -84,7 +84,7 @@ public sealed partial class SmokeSystem : EntitySystem
 
     private void OnStartCollide(Entity<SmokeComponent> entity, ref StartCollideEvent args)
     {
-        if (_smokeAffectedQuery.HasComponent(args.OtherEntity))
+        if (_smokeAffectedQuery.HasComponent(args.OtherEntity) || TerminatingOrDeleted(args.OtherEntity)) // StarHorizon: nothing is added to an entity being deleted
             return;
 
         var smokeAffected = AddComp<SmokeAffectedComponent>(args.OtherEntity);
@@ -94,6 +94,10 @@ public sealed partial class SmokeSystem : EntitySystem
 
     private void OnEndCollide(Entity<SmokeComponent> entity, ref EndCollideEvent args)
     {
+        // StarHorizon: an entity being deleted ends its contacts too, and no component can be added to it any more.
+        if (TerminatingOrDeleted(args.OtherEntity))
+            return;
+
         // if we are already in smoke, make sure the thing we are exiting is the current smoke we are in.
         if (_smokeAffectedQuery.TryGetComponent(args.OtherEntity, out var smokeAffectedComponent))
         {

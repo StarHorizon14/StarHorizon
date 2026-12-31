@@ -2301,6 +2301,8 @@
   description: "Полный набор виниловых обёрток для оружия."
   suffix: Обёртки, тест
   components:
+  - type: EntityStorage
+    capacity: 250 # every wrap there is
   - type: StorageFill
     contents:
       - id: WeaponWrapRollArctic

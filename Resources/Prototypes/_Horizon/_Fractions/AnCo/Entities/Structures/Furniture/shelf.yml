@@ -47,4 +47,4 @@
     - 0,3,5,4
   - type: Construction
     graph: ClosetAnCo
-    node: AnCoShelfBar
+    node: shelfwall

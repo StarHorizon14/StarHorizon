@@ -232,6 +232,9 @@ public sealed class StationJobsTest
             {
                 foreach (var mapProto in FrontierConstants.GameMapPrototypes) // Frontier: EnumeratePrototypes<GameMapPrototype> < FrontierConstants.GameMapPrototypes
                 {
+                    if (mapProto == "NFDev") // StarHorizon: the dev map offers every job there is
+                        continue;
+
                     // Frontier: get prototype from proto ID
                     if (!prototypeManager.TryIndex<GameMapPrototype>(mapProto, out var gameMap))
                     {

@@ -508,6 +508,7 @@
 - type: reaction
   id: SporeExctrateCentrifuge
   source: true
+  quantized: true # a full portion of mycelium at a time, or it is spun into extract as soon as it comes out of the blood
   requiredMixerCategories:
   - Centrifuge
   reactants:

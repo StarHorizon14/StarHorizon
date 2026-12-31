@@ -81,6 +81,7 @@ public sealed partial class NPCSystem
             if (HasComp<ActorComponent>(uid)
                 || HasComp<Content.Server._Horizon.Administration.RtsControl.RtsMoveOrderComponent>(uid) // Executing an admin RTS order
                 || HasComp<Content.Server._Horizon.ExpeditionWaves.ExpeditionWaveMobComponent>(uid) // Expedition wave mobs never sleep
+                || HasComp<Content.Server.Shuttles.Components.ShuttleConsoleComponent>(uid) // A flying autopilot: put to sleep it would leave the ship adrift. It sleeps by itself on arrival
                 || TryComp<MindContainerComponent>(uid, out var mind) && mind.HasMind)
                 continue;
 

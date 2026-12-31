@@ -34,7 +34,7 @@
 
 
                 <Label HorizontalAlignment="Right" Name="DurationLabel" Text="00:00 / 00:00"/>
-                <TextureButton Visible="False" SetHeight="32" HorizontalAlignment="Right" Name="VolumeButton" TexturePath="/Textures/_Horizon/Interface/volume_1.png"/>
+                <TextureButton Visible="False" SetHeight="32" HorizontalAlignment="Right" Name="VolumeButton" TexturePath="/Textures/_Horizon/Interface/Volume_1.png"/>
             </BoxContainer>
         </BoxContainer>
     </BoxContainer>

@@ -1966,8 +1966,6 @@ entities:
       - 1714
       - 1713
       - 1712
-      - invalid
-      - invalid
       - 3293
       - 3272
       - 3292
@@ -1977,7 +1975,6 @@ entities:
       - 1719
       - 1718
       - 551
-      - invalid
     - type: Fixtures
       fixtures: {}
   - uid: 3957
@@ -1990,13 +1987,11 @@ entities:
       devices:
       - 839
       - 2172
-      - invalid
       - 1750
       - 1751
       - 1752
       - 1749
       - 1748
-      - invalid
     - type: Fixtures
       fixtures: {}
   - uid: 4272
@@ -12740,9 +12735,6 @@ entities:
       parent: 2
     - type: DeviceList
       devices:
-      - invalid
-      - invalid
-      - invalid
       - 1723
       - 1722
       - 1721
@@ -12805,7 +12797,6 @@ entities:
       - 1752
       - 1749
       - 1748
-      - invalid
     - type: Fixtures
       fixtures: {}
 - proto: FireAxeCabinetFilled
@@ -12893,7 +12884,6 @@ entities:
     - type: DeviceNetwork
       deviceLists:
       - 3948
-      - invalid
   - uid: 1568
     components:
     - type: Transform
@@ -13049,9 +13039,7 @@ entities:
       parent: 2
     - type: DeviceNetwork
       deviceLists:
-      - invalid
       - 3124
-      - invalid
   - uid: 1588
     components:
     - type: Transform
@@ -13059,9 +13047,7 @@ entities:
       parent: 2
     - type: DeviceNetwork
       deviceLists:
-      - invalid
       - 3124
-      - invalid
   - uid: 1589
     components:
     - type: Transform
@@ -13070,7 +13056,6 @@ entities:
     - type: DeviceNetwork
       deviceLists:
       - 3124
-      - invalid
   - uid: 1590
     components:
     - type: Transform
@@ -13079,7 +13064,6 @@ entities:
     - type: DeviceNetwork
       deviceLists:
       - 3124
-      - invalid
   - uid: 1712
     components:
     - type: Transform
@@ -13179,7 +13163,6 @@ entities:
       deviceLists:
       - 3948
       - 3950
-      - invalid
       - 4347
   - uid: 1722
     components:
@@ -13190,7 +13173,6 @@ entities:
       deviceLists:
       - 3948
       - 3950
-      - invalid
       - 4347
   - uid: 1723
     components:
@@ -13201,7 +13183,6 @@ entities:
       deviceLists:
       - 3948
       - 3950
-      - invalid
       - 4347
   - uid: 1724
     components:
@@ -13210,7 +13191,6 @@ entities:
       parent: 2
     - type: DeviceNetwork
       deviceLists:
-      - invalid
       - 3950
       - 4347
   - uid: 1725
@@ -13220,7 +13200,6 @@ entities:
       parent: 2
     - type: DeviceNetwork
       deviceLists:
-      - invalid
       - 3950
       - 4347
   - uid: 1726
@@ -13230,7 +13209,6 @@ entities:
       parent: 2
     - type: DeviceNetwork
       deviceLists:
-      - invalid
       - 3950
       - 4347
   - uid: 1739
@@ -13406,7 +13384,6 @@ entities:
       parent: 2
     - type: DeviceNetwork
       deviceLists:
-      - invalid
   - uid: 1757
     components:
     - type: Transform
@@ -19556,7 +19533,6 @@ entities:
       parent: 2
     - type: DeviceNetwork
       deviceLists:
-      - invalid
     - type: AtmosPipeColor
       color: '#0055CCFF'
   - uid: 3292
@@ -19780,7 +19756,6 @@ entities:
       parent: 2
     - type: DeviceNetwork
       deviceLists:
-      - invalid
     - type: AtmosPipeColor
       color: '#990000FF'
   - uid: 3533

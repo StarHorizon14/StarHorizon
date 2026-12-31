@@ -5,7 +5,7 @@ meta:
   forkId: ""
   forkVersion: ""
   time: 11/08/2026 00:45:59
-  entityCount: 5220
+  entityCount: 5221
 maps:
 - 1
 grids:
@@ -35820,6 +35820,13 @@ entities:
     components:
     - type: Transform
       pos: 155.5,113.5
+      parent: 2
+- proto: SpawnPointAnCoMercenary
+  entities:
+  - uid: 5221
+    components:
+    - type: Transform
+      pos: 138.5,107.5
       parent: 2
 - proto: SpawnPointBorg
   entities:

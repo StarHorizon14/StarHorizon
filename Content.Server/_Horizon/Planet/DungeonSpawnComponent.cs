@@ -9,10 +9,10 @@ namespace Content.Server._Horizon.Planet;
 public sealed partial class DungeonSpawnComponent : Component
 {
     [DataField]
-    public List<ProtoId<DungeonConfigPrototype>> Dungeons;
+    public List<ProtoId<DungeonConfigPrototype>> Dungeons = new();
 
     [DataField]
-    public List<ProtoId<SalvageFactionPrototype>> MobFactions;
+    public List<ProtoId<SalvageFactionPrototype>> MobFactions = new();
 
     [DataField]
     public int MobBudget = 35;

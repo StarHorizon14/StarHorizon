@@ -180,6 +180,9 @@
     maxItemSize: Normal
     grid:
     - 0,0,1,1
+  - type: ContainerContainer
+    containers:
+      storagebase: !type:Container
 
 - type: entity
   suffix: StarHorizon, AnCo

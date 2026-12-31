@@ -158,17 +158,17 @@ public sealed partial class MediaPlayerMenu : FancyWindow
         switch (_volumeCounter)
         {
             case 0:
-                VolumeButton.TexturePath = "/Textures/_Horizon/Interface/volume_2.png";
+                VolumeButton.TexturePath = "/Textures/_Horizon/Interface/Volume_2.png";
                 _volume = -5;
                 break;
 
             case 1:
-                VolumeButton.TexturePath = "/Textures/_Horizon/Interface/volume_3.png";
+                VolumeButton.TexturePath = "/Textures/_Horizon/Interface/Volume_3.png";
                 _volume = 0;
                 break;
 
             case 2:
-                VolumeButton.TexturePath = "/Textures/_Horizon/Interface/volume_1.png";
+                VolumeButton.TexturePath = "/Textures/_Horizon/Interface/Volume_1.png";
                 _volume = -10;
                 _volumeCounter = -1;
                 break;
@@ -336,19 +336,19 @@ public sealed partial class MediaPlayerMenu : FancyWindow
         switch (volume)
         {
             case -5:
-                VolumeButton.TexturePath = "/Textures/_Horizon/Interface/volume_2.png";
+                VolumeButton.TexturePath = "/Textures/_Horizon/Interface/Volume_2.png";
                 _volume = volume;
                 _volumeCounter = 1;
                 return;
 
             case 0:
-                VolumeButton.TexturePath = "/Textures/_Horizon/Interface/volume_3.png";
+                VolumeButton.TexturePath = "/Textures/_Horizon/Interface/Volume_3.png";
                 _volume = volume;
                 _volumeCounter = 2;
                 return;
 
             case -10:
-                VolumeButton.TexturePath = "/Textures/_Horizon/Interface/volume_1.png";
+                VolumeButton.TexturePath = "/Textures/_Horizon/Interface/Volume_1.png";
                 _volume = volume;
                 _volumeCounter = 0;
                 return;

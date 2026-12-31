@@ -53,7 +53,8 @@ namespace Content.IntegrationTests.Tests.Fluids
             // Remove all tiles
             await server.WaitPost(() =>
             {
-                var tiles = mapSystem.GetAllTiles(grid.Owner, grid.Comp);
+                // StarHorizon: a copy, since the enumerator is lazy and clearing tiles removes its chunks.
+                var tiles = new System.Collections.Generic.List<TileRef>(mapSystem.GetAllTiles(grid.Owner, grid.Comp));
                 foreach (var tile in tiles)
                 {
                     mapSystem.SetTile(grid, tile.GridIndices, Tile.Empty);

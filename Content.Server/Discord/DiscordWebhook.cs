@@ -29,6 +29,13 @@ public sealed partial class DiscordWebhook : IPostInjectInit
     /// <returns>The webhook data returned from the url.</returns>
     public async Task<WebhookData?> GetWebhook(string url)
     {
+        // StarHorizon: a placeholder such as %webhook_ahelp% left in a config preset is not an error to report
+        if (!Uri.IsWellFormedUriString(url, UriKind.Absolute))
+        {
+            _sawmill.Warning("Discord webhook URL is not a valid address, ignoring it.");
+            return null;
+        }
+
         try
         {
             return await _http.GetFromJsonAsync<WebhookData>(url);

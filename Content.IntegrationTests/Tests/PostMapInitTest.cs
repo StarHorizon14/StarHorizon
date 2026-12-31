@@ -434,7 +434,9 @@ namespace Content.IntegrationTests.Tests
 
                     jobs.ExceptWith(spawnPoints);
 
-                    Assert.That(jobs, Is.Empty, $"There is no spawnpoints for {string.Join(", ", jobs)} on {mapProto}.");
+                    // StarHorizon: the dev map offers every job there is, without a spawn point for each.
+                    if (mapProto != "NFDev")
+                        Assert.That(jobs, Is.Empty, $"There is no spawnpoints for {string.Join(", ", jobs)} on {mapProto}.");
                 }
 
                 try
@@ -489,6 +491,7 @@ namespace Content.IntegrationTests.Tests
                 // Frontier: FIXME - hacky test fix
                 .Where(x =>
                     x.ID == PoolManager.TestMap || // Frontier: check test map
+                    x.MapPath.ToString().StartsWith("/Maps/_Horizon/Outpost") || // StarHorizon: the Frontier outpost has its own map here
                     (x.MapPath.ToString().StartsWith("/Maps/_NF") && // Frontier: check frontier maps only
                     !x.MapPath.ToString().StartsWith("/Maps/_NF/Shuttles") && // Frontier: skip shuttles (not loaded as maps)
                     !x.MapPath.ToString().StartsWith("/Maps/_NF/POI")) // Frontier: skip POIs (not loaded as maps)

@@ -116,6 +116,9 @@ namespace Content.IntegrationTests.Tests
                     .Where(p => !pair.IsTestPrototype(p))
                     .Where(p => !p.Components.ContainsKey("MapGrid")) // This will smash stuff otherwise.
                     .Where(p => !p.Components.ContainsKey("RoomFill")) // This comp can delete all entities, and spawn others
+                    .Where(p => p.Categories.All(x => x.ID != SpawnerCategory)) // mono, by way of Wolfgate
+                    .Where(p => !p.Components.ContainsKey("GridSpawner")) // Mono - We shouldn't spawn grids.
+                    .Where(p => !p.Components.ContainsKey("DungeonSpawn")) // StarHorizon: builds a dungeon over many ticks, on a grid the test deletes meanwhile
                     .Select(p => p.ID)
                     .ToList();
                 foreach (var protoId in protoIds)

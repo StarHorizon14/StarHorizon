@@ -24,7 +24,8 @@ public sealed class XenomorphAcidSystem : SharedXenomorphAcidSystem
     private void OnXenomorphAcidMapInit(EntityUid uid, XenomorphAcidComponent component, MapInitEvent args)
     {
         _sawmill.Debug($"OnXenomorphAcidMapInit: uid={uid}");
-        _actions.AddAction(uid, ref component.AcidAction, component.AcidActionId);
+        if (component.AcidActionId is { } action) // StarHorizon: no acid action for now
+            _actions.AddAction(uid, ref component.AcidAction, action);
     }
 
     private void OnXenomorphAcidShutdown(EntityUid uid, XenomorphAcidComponent component, ComponentShutdown args)
