@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Numerics;
@@ -19,6 +20,17 @@ namespace Content.IntegrationTests.Tests
     public sealed class EntityTest
     {
         private static readonly ProtoId<EntityCategoryPrototype> SpawnerCategory = "Spawner";
+
+        // StarHorizon START: SpawnAndDeleteEntityCountTest in batches
+        /// <summary>Prototypes spawned at once.</summary>
+        private const int CountTestBatch = 64;
+
+        /// <summary>A failed batch is halved down to this many, which are then checked one by one.</summary>
+        private const int CountTestSingles = 2;
+
+        /// <summary>Tiles between two prototypes of a batch.</summary>
+        private const float CountTestSpacing = 30f;
+        // StarHorizon END
 
         [Test]
         [Ignore("Test broken upstream, restore when working.")] // Frontier
@@ -273,11 +285,74 @@ namespace Content.IntegrationTests.Tests
 
             // We consider only non-audio entities, as some entities will just play sounds when they spawn.
             int Count(IEntityManager ent) => ent.EntityCount - ent.Count<AudioComponent>();
-            IEnumerable<EntityUid> Entities(IEntityManager entMan) => entMan.GetEntities().Where(entMan.HasComponent<AudioComponent>);
+            IEnumerable<EntityUid> Entities(IEntityManager entMan) => entMan.GetEntities().Where(e => !entMan.HasComponent<AudioComponent>(e)); // WOLFGATE(Ci): was inverted, so failures listed only sounds
+
+            // StarHorizon START: the prototypes go in batches, and only those of a batch that doesn't come out even are
+            // checked one by one below. One by one for all of them took two hours.
+            var suspects = new List<string>();
+            for (var first = 0; first < protoIds.Count; first += CountTestBatch)
+            {
+                await FindSuspects(protoIds.GetRange(first, Math.Min(CountTestBatch, protoIds.Count - first)));
+            }
+
+            await TestContext.Progress.WriteLineAsync($"Entity count: {suspects.Count} of {protoIds.Count} prototypes to check one by one.");
+
+            // Halves a batch that left something behind until few enough prototypes are left to check on their own.
+            async Task FindSuspects(List<string> batch)
+            {
+                if (batch.Count <= CountTestSingles)
+                {
+                    suspects.AddRange(batch);
+                    return;
+                }
+
+                if (await BatchComesOutEven(batch))
+                    return;
+
+                var half = batch.Count / 2;
+                await FindSuspects(batch.GetRange(0, half));
+                await FindSuspects(batch.GetRange(half, batch.Count - half));
+            }
+
+            async Task<bool> BatchComesOutEven(List<string> batch)
+            {
+                var serverBefore = new HashSet<EntityUid>(Entities(server.EntMan));
+                var clientBefore = new HashSet<EntityUid>(Entities(client.EntMan));
+                var spawned = new List<EntityUid>();
+                await server.WaitPost(() =>
+                {
+                    for (var i = 0; i < batch.Count; i++)
+                    {
+                        // Apart, so that they don't act on each other.
+                        spawned.Add(server.EntMan.SpawnEntity(batch[i], new MapCoordinates(new Vector2(i * CountTestSpacing, 0), mapId)));
+                    }
+                });
+                await pair.RunTicksSync(3);
+
+                // Whatever is still there has to have reached the client.
+                var even = spawned.All(uid => !server.EntMan.EntityExists(uid)
+                                              || client.EntMan.TryGetEntity(server.EntMan.GetNetEntity(uid), out _));
+
+                await server.WaitPost(() =>
+                {
+                    foreach (var uid in spawned)
+                    {
+                        if (server.EntMan.EntityExists(uid))
+                            server.EntMan.DeleteEntity(uid);
+                    }
+                });
+                await pair.RunTicksSync(3);
+
+                // The entities themselves are compared, not their number: one lost could hide one left behind.
+                return even
+                       && serverBefore.SetEquals(Entities(server.EntMan))
+                       && clientBefore.SetEquals(Entities(client.EntMan));
+            }
+            // StarHorizon END
 
             await Assert.MultipleAsync(async () =>
             {
-                foreach (var protoId in protoIds)
+                foreach (var protoId in suspects) // StarHorizon: was protoIds
                 {
                     var count = Count(server.EntMan);
                     var clientCount = Count(client.EntMan);
@@ -313,8 +388,8 @@ namespace Content.IntegrationTests.Tests
                     // Check that the number of entities has gone back to the original value.
                     Assert.That(Count(server.EntMan), Is.EqualTo(count), $"Server prototype {protoId} failed on deletion: count didn't reset properly\n" +
                         BuildDiffString(serverEntities, Entities(server.EntMan), server.EntMan));
-                    Assert.That(client.EntMan.EntityCount, Is.EqualTo(clientCount), $"Client prototype {protoId} failed on deletion: count didn't reset properly:\n" +
-                        $"Expected {clientCount} and found {client.EntMan.EntityCount}.\n" +
+                    Assert.That(Count(client.EntMan), Is.EqualTo(clientCount), $"Client prototype {protoId} failed on deletion: count didn't reset properly:\n" + // WOLFGATE(Ci): sounds left out here as well
+                        $"Expected {clientCount} and found {Count(client.EntMan)}.\n" +
                         $"Server count was {count}.\n" +
                         BuildDiffString(clientEntities, Entities(client.EntMan), client.EntMan));
                 }
