@@ -168,7 +168,15 @@ public sealed class CastawayRuleSystem : GameRuleSystem<CastawayRuleComponent>
 
     private async void GenerateDungeon(DungeonConfigPrototype dungeonProto, SalvageFactionPrototype faction, EntityUid grid, MapGridComponent gridComp, int budget)
     {
-        var dungeons = await _dungeon.GenerateDungeonAsync(dungeonProto, dungeonProto.ID, grid, gridComp, Vector2i.Zero, _random.Next());
+        List<Content.Shared.Procedural.Dungeon> dungeons;
+        try
+        {
+            dungeons = await _dungeon.GenerateDungeonAsync(dungeonProto, dungeonProto.ID, grid, gridComp, Vector2i.Zero, _random.Next());
+        }
+        catch (OperationCanceledException)
+        {
+            return; // The round ended meanwhile; nobody awaits this, so the exception would reach the main loop.
+        }
 
         if (dungeons.Count <= 0 || dungeons[0] is not { } dungeon || dungeon.Rooms.Count <= 0)
             return;

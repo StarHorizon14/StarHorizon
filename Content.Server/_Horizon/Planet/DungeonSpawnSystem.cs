@@ -49,7 +49,15 @@ public sealed class DungeonSpawnSystem : EntitySystem
 
     private async void Generate(DungeonConfigPrototype dungeonProto, SalvageFactionPrototype faction, EntityUid grid, MapGridComponent gridComp, Vector2i position, int budget)
     {
-        var dungeons = await _dungeon.GenerateDungeonAsync(dungeonProto, dungeonProto.ID, grid, gridComp, position, _random.Next());
+        List<Dungeon> dungeons;
+        try
+        {
+            dungeons = await _dungeon.GenerateDungeonAsync(dungeonProto, dungeonProto.ID, grid, gridComp, position, _random.Next());
+        }
+        catch (OperationCanceledException)
+        {
+            return; // The round ended meanwhile; nobody awaits this, so the exception would reach the main loop.
+        }
 
         if (dungeons.Count <= 0 || dungeons.First() is not { } dungeon || dungeon.Rooms.Count <= 0)
             return;
