@@ -27,6 +27,13 @@ public sealed class TechnologyTreeTests
                 .SelectMany(it => protoManager.TryIndex(it, out var proto) ? proto.Recipes : [])
                 .ToHashSet();
 
+            // StarHorizon: lathes take researched recipes from the server as well, so a blueprint is not the only way.
+            var latheSystem = server.System<Content.Server.Lathe.LatheSystem>();
+            var printable = pair.GetPrototypesWithComponent<Content.Shared.Lathe.LatheComponent>()
+                .SelectMany(it => latheSystem.GetAllPossibleRecipes(it.Item2))
+                .ToHashSet();
+            printable.UnionWith(blueprintablePrototypes);
+
             Assert.Multiple(() =>
             {
                 foreach (var tech in protoManager.EnumeratePrototypes<TechnologyPrototype>())
@@ -37,7 +44,7 @@ public sealed class TechnologyTreeTests
                     foreach (var recipe in tech.RecipeUnlocks)
                     {
                         Assert.That(protoManager.TryIndex(recipe, out var proto), Is.True, $"Technology {tech.ID} unlocks recipe {recipe} which does not exist.");
-                        Assert.That(blueprintablePrototypes, Contains.Item(recipe), $"Technology {tech.ID} unlocks recipe {recipe} which is not printable to any blueprint.");
+                        Assert.That(printable, Contains.Item(recipe), $"Technology {tech.ID} unlocks recipe {recipe} which neither a lathe nor a blueprint can print."); // StarHorizon: was blueprints alone
                     }
 
                     foreach (var prereq in tech.TechnologyPrerequisites)
