@@ -1,0 +1,15 @@
+guide-entry-frontier-rules = Правила сервера
+guide-entry-frontier-rule-zero-tolerance = 0. Правила нулевой терпимости
+guide-entry-frontier-rule-1 = 1. Ожидания от сообщества
+guide-entry-frontier-rule-2 = 2. Игровой контекст
+guide-entry-frontier-rule-3 = 3. Правила чата и языка
+guide-entry-frontier-rule-4 = 4. Правила персонажа
+guide-entry-frontier-rule-5 = 5. Правила зон и станций
+guide-entry-frontier-rule-6 = 6. Эскалация и конфликт
+guide-entry-frontier-rule-7 = 7. Антагонизм
+guide-entry-frontier-rule-pirate-code = Кодекс пиратов
+guide-entry-frontier-rule-8 = 8. Преступления и штрафы
+guide-entry-frontier-rule-9 = 9. Силиконы и законосвязанные сущности
+guide-entry-frontier-rule-10 = 10. Стандарты безопасности
+guide-entry-frontier-rule-11 = 11. Стандарты командования
+guide-entry-frontier-rule-12 = 12. Правила ЕРП

@@ -1,10 +1,11 @@
 - type: guideEntry
   id: FrontierRuleset
   name: guide-entry-frontier-rules
-  text: "/ServerInfo/_NF/Guidebook/Rules/FrontierRuleset.xml"
+  text: "/ServerInfo/_Horizon/Guidebook/Rules/FrontierRuleset.xml"
   priority: -2
   ruleEntry: true
   children:
+  - FrontierRuleZeroTolerance
   - FrontierRule1
   - FrontierRule2
   - FrontierRule3
@@ -17,82 +18,89 @@
   - FrontierRule10
   - FrontierRule11
   - FrontierRule12
-  - FrontierRule13
+
+- type: guideEntry
+  id: FrontierRuleZeroTolerance
+  name: guide-entry-frontier-rule-zero-tolerance
+  ruleEntry: true
+  text: "/ServerInfo/_Horizon/Guidebook/Rules/Zero_Tolerance.xml"
 
 - type: guideEntry
   id: FrontierRule1
   name: guide-entry-frontier-rule-1
   ruleEntry: true
-  text: "/ServerInfo/_NF/Guidebook/Rules/1_Community.xml"
+  text: "/ServerInfo/_Horizon/Guidebook/Rules/1_Community.xml"
 
 - type: guideEntry
   id: FrontierRule2
   name: guide-entry-frontier-rule-2
   ruleEntry: true
-  text: "/ServerInfo/_NF/Guidebook/Rules/2_ICInfo.xml"
+  text: "/ServerInfo/_Horizon/Guidebook/Rules/2_ICInfo.xml"
 
 - type: guideEntry
   id: FrontierRule3
   name: guide-entry-frontier-rule-3
   ruleEntry: true
-  text: "/ServerInfo/_NF/Guidebook/Rules/3_Escalation.xml"
+  text: "/ServerInfo/_Horizon/Guidebook/Rules/3_Chat.xml"
 
 - type: guideEntry
   id: FrontierRule4
   name: guide-entry-frontier-rule-4
   ruleEntry: true
-  text: "/ServerInfo/_NF/Guidebook/Rules/4_Chat.xml"
+  text: "/ServerInfo/_Horizon/Guidebook/Rules/4_Character.xml"
 
 - type: guideEntry
   id: FrontierRule5
   name: guide-entry-frontier-rule-5
   ruleEntry: true
-  text: "/ServerInfo/_NF/Guidebook/Rules/5_Roleplay.xml"
+  text: "/ServerInfo/_Horizon/Guidebook/Rules/5_Zones.xml"
 
 - type: guideEntry
   id: FrontierRule6
   name: guide-entry-frontier-rule-6
   ruleEntry: true
-  text: "/ServerInfo/_NF/Guidebook/Rules/6_Safezone.xml"
+  text: "/ServerInfo/_Horizon/Guidebook/Rules/6_Escalation.xml"
 
 - type: guideEntry
   id: FrontierRule7
   name: guide-entry-frontier-rule-7
   ruleEntry: true
-  text: "/ServerInfo/_NF/Guidebook/Rules/7_Antag.xml"
+  text: "/ServerInfo/_Horizon/Guidebook/Rules/7_Antag.xml"
+  children:
+  - FrontierRulePirateCode
+
+- type: guideEntry
+  id: FrontierRulePirateCode
+  name: guide-entry-frontier-rule-pirate-code
+  ruleEntry: true
+  text: "/ServerInfo/_Horizon/Guidebook/Rules/Pirate_Code.xml"
 
 - type: guideEntry
   id: FrontierRule8
   name: guide-entry-frontier-rule-8
   ruleEntry: true
-  text: "/ServerInfo/_NF/Guidebook/Rules/8_PVP.xml"
+  text: "/ServerInfo/_Horizon/Guidebook/Rules/8_Crimes.xml"
 
 - type: guideEntry
   id: FrontierRule9
   name: guide-entry-frontier-rule-9
   ruleEntry: true
-  text: "/ServerInfo/_NF/Guidebook/Rules/9_Pirates.xml"
+  text: "/ServerInfo/_Horizon/Guidebook/Rules/9_Silicons.xml"
 
 - type: guideEntry
   id: FrontierRule10
   name: guide-entry-frontier-rule-10
   ruleEntry: true
-  text: "/ServerInfo/_NF/Guidebook/Rules/10_Crimes.xml"
+  text: "/ServerInfo/_Horizon/Guidebook/Rules/10_Security.xml"
 
 - type: guideEntry
   id: FrontierRule11
   name: guide-entry-frontier-rule-11
   ruleEntry: true
-  text: "/ServerInfo/_NF/Guidebook/Rules/11_Silicons.xml"
+  text: "/ServerInfo/_Horizon/Guidebook/Rules/11_Command.xml"
 
 - type: guideEntry
   id: FrontierRule12
   name: guide-entry-frontier-rule-12
   ruleEntry: true
-  text: "/ServerInfo/_NF/Guidebook/Rules/12_Security.xml"
-
-- type: guideEntry
-  id: FrontierRule13
-  name: guide-entry-frontier-rule-13
-  ruleEntry: true
-  text: "/ServerInfo/_NF/Guidebook/Rules/13_Command.xml"
+  text: "/ServerInfo/_Horizon/Guidebook/Rules/12_ERP.xml"

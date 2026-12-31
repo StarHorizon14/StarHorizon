@@ -1,0 +1,15 @@
+guide-entry-frontier-rules = Server Rules
+guide-entry-frontier-rule-zero-tolerance = Zero Tolerance
+guide-entry-frontier-rule-1 = 1. Community
+guide-entry-frontier-rule-2 = 2. IC Info
+guide-entry-frontier-rule-3 = 3. Chat
+guide-entry-frontier-rule-4 = 4. Character
+guide-entry-frontier-rule-5 = 5. Zones and Stations
+guide-entry-frontier-rule-6 = 6. Escalation and Conflict
+guide-entry-frontier-rule-7 = 7. Antagonism
+guide-entry-frontier-rule-pirate-code = Pirate Code
+guide-entry-frontier-rule-8 = 8. Crimes
+guide-entry-frontier-rule-9 = 9. Silicons
+guide-entry-frontier-rule-10 = 10. Security
+guide-entry-frontier-rule-11 = 11. Command
+guide-entry-frontier-rule-12 = 12. ERP
