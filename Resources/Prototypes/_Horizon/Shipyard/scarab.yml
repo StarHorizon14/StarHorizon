@@ -13,7 +13,7 @@
   parent: BaseVessel
   name: NRZN Scarab
   description: Продвинутый шахтёрский шаттл с возможностью оперативной добычи большей части ресурсов в дальних зонах.
-  price: 87700 # 58713, наценка верфи 15% = 67519
+  price: 70000 # 58713, наценка верфи 15% = 67519
   category: Medium
   group: Shipyard
   shuttlePath: /Maps/_Horizon/Shuttles/Shipyard/scarab.yml

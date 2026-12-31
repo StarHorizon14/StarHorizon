@@ -13,7 +13,7 @@
   parent: BaseVessel
   name: NSF Hypnos
   description: Легкий средний шаттл поддержки с ЭМИ генератором на борту.
-  price: 36400
+  price: 34500
   category: Medium
   group: Security
   access: Sergeant

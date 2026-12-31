@@ -13,7 +13,7 @@
   parent: BaseVessel
   name: BM Anna-Revenge
   description: Легендарный Пиратский корабль прошедший не один десяток боёв, очень быстрый и хорошо вооруженный.
-  price: 83100 # 65000, наценка верфи 20% = 71000
+  price: 72000 # 65000, наценка верфи 20% = 71000
   category: Large
   group: BlackMarket
   shuttlePath: /Maps/_Horizon/Shuttles/Shipyard/BlackMarket/annarevenge.yml
