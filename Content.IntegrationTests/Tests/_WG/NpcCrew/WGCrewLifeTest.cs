@@ -5,7 +5,9 @@ using Content.Server.NPC.HTN;
 using Content.Server.NPC.Systems;
 using Content.Server._WG.NpcCrew.Components;
 using Content.Server._WG.NpcCrew.Systems;
+#if WG_PORT_ADMINVESSELS // WG-PORT(AdminVessels)
 using Content.Shared._WG.AdminVessels;
+#endif
 using Content.Shared._WG.NpcCrew;
 using Content.Shared._WG.ShipPa;
 using Content.Shared.Body.Part;
@@ -263,6 +265,7 @@ public sealed partial class WGCrewLifeTest
     }
 #endif
 
+#if WG_PORT_ADMINVESSELS // WG-PORT(AdminVessels): no holodoor in StarHorizon
     [Test]
     public async Task InterlockedDoorsCycle()
     {
@@ -301,4 +304,5 @@ public sealed partial class WGCrewLifeTest
 
         await scene.Pair.CleanReturnAsync();
     }
+#endif
 }

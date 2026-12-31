@@ -1,3 +1,5 @@
+// WG-PORT(GhostOrbit): needs the ghost orbit window of Wolfgate, which is not ported.
+#if WG_PORT_GHOSTORBIT
 #nullable enable
 using Content.IntegrationTests.Tests._WG.EngineCompat;
 using System.Collections.Concurrent;
@@ -248,3 +250,4 @@ public sealed partial class WGCrewTest
         }
     }
 }
+#endif

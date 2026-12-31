@@ -6,7 +6,9 @@ using Content.Server.Cloning.Components;
 using Content.Server.Materials;
 using Content.Server.NPC.HTN;
 using Content.Server.NPC.Systems;
+#if WG_PORT_GENETICCLONING // WG-PORT(GeneticCloning)
 using Content.Server._Mono.Cloning;
+#endif
 using Content.Server._WG.NpcCrew.Components;
 using Content.Server._WG.NpcCrew.Systems;
 using Content.Server._WG.Wolfmed.Autodoc;
@@ -45,29 +47,35 @@ public sealed class WGCrewSurgeonTest
     [TestPrototypes]
     private const string Prototypes = @"
 - type: entity
-  parent: WGLupercalAutodoc
+  parent: WGMachineAutodoc
   id: WGTestSurgeonAutodoc
   components:
+  # StarHorizon: as the autodoc of Wolfgate's Lupercal, an admin vessel that is not ported
+  - type: ContainerFill
+    containers:
+      autodoc_module:
+      - WGAutodocDefibModule
+      autodoc_autofix:
+      - WGAutodocAutofixModule
+      autodoc_beaker1:
+      - WGWolfmedOpiateChemistryBottle
+      autodoc_beaker2:
+      - WGSpaceacillinChemistryBottle
+      autodoc_blood:
+      - Bloodpack
   - type: Autodoc
+    basePrograms:
+    - WGWolfmedAutodocProgramBase
+    - WGWolfmedAutodocProgramTransplant
+    - WGWolfmedAutodocProgramLimb
+    - WGWolfmedAutodocProgramNeuro
+    - WGWolfmedAutodocProgramCavity
     stepTime: 0.02
     bestStepTime: 0.02
     malfunctionChance: 0
   - type: ApcPowerReceiver
     needsPower: false
 
-- type: entity
-  parent: GeneticDatabaseServer
-  id: WGTestSurgeonDatabase
-  components:
-  - type: ApcPowerReceiver
-    needsPower: false
-
-- type: entity
-  parent: WGLupercalCloningPod
-  id: WGTestSurgeonCloningPod
-  components:
-  - type: ApcPowerReceiver
-    needsPower: false
 ";
 
     /// <summary>He refills his own stock bottles and nothing a player left in the pod, however little of it there is.</summary>
@@ -312,6 +320,7 @@ public sealed class WGCrewSurgeonTest
         await scene.Pair.CleanReturnAsync();
     }
 
+#if WG_PORT_GENETICCLONING // WG-PORT(GeneticCloning): no genetic database in StarHorizon, so the surgeon does not clone
     [Test]
     public async Task PlayerOnFileIsCloned()
     {
@@ -375,4 +384,5 @@ public sealed class WGCrewSurgeonTest
 
         await scene.Pair.CleanReturnAsync();
     }
+#endif
 }
