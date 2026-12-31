@@ -13,7 +13,7 @@
   parent: BaseVessel
   name: NRZN Echis
   description: Малый транспортировочный шаттл для пилотирования в одиночку, используется для перемещения артефактов.
-  price: 11000 # 9894, наценка верфи 10% = 10883
+  price: 11600 # 9894, наценка верфи 10% = 10883
   access: Security
   mapchecker_group_override: Security
   category: Small

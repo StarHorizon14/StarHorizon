@@ -15,7 +15,7 @@
   parent: BaseVessel
   name: SLI Gourd
   description: The Gourd is a Science/Civilian vessel with a dedicated blast chamber.
-  price: 135000 # ~115000$ on mapinit + ~34000$ from 30% markup #StarHorizon -10%
+  price: 147400 # ~115000$ on mapinit + ~34000$ from 30% markup #StarHorizon -10%
   category: Large
   group: Shipyard
   shuttlePath: /Maps/_NF/Shuttles/gourd.yml

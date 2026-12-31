@@ -13,7 +13,7 @@
   parent: BaseVessel
   name: NSV Disciple
   description: A cheaply made amalgamation of religious ships. For the seasoned religious assistant.
-  price: 15000 # Appraises at 12179, ~25% margin - TODO: fix this value, getting tests to pass - Whatstone
+  price: 23400 # Appraises at 12179, ~25% margin - TODO: fix this value, getting tests to pass - Whatstone
   category: Small
   group: Scrap
   shuttlePath: /Maps/_Horizon/Shuttles/Shipyard/Scrap/disciple.yml  # Horizon - замена карты

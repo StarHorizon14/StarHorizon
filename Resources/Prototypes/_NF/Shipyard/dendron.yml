@@ -9,7 +9,7 @@
   parent: BaseVessel
   name: NT Dendron
   description: "An ideal vessel for cultivating and processing plants on a large scale."
-  price: 58000 #50805 * 1.15 = 58425.75
+  price: 61300 #50805 * 1.15 = 58425.75
   category: Medium
   group: Shipyard
   shuttlePath: /Maps/_NF/Shuttles/dendron.yml

@@ -3,7 +3,7 @@
   parent: BaseVessel
   name: SV Point
   description: Two wrecks welded together that are somehow capable of research.
-  price: 16100
+  price: 20700
   category: Small
   group: Custom
   shuttlePath: /Maps/_Horizon/Lostvoid/Shipyard/Shuttles/Scrap/point.yml

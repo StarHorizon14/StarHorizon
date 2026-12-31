@@ -13,7 +13,7 @@
   parent: BaseVessel
   name: DYS Dove
   description: Versatile expedition-capable multi-purpose light freighter.
-  price: 58000
+  price: 61500
   minPriceMarkup: 1.1
   category: Medium
   group: Expedition

@@ -13,7 +13,7 @@
   parent: BaseVessel
   name: KC Sprinter
   description: A light freighter often picked by bounty hunters due to its quick acceleration, expedition capable.
-  price: 60000 # 49452 0.2 59342.4
+  price: 63500 # 49452 0.2 59342.4
   minPriceMarkup: 1.1
   category: Medium
   group: Expedition

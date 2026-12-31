@@ -13,7 +13,7 @@
   parent: BaseVessel
   name: NE LightWork
   description: Малый грузовой шаттл для транспортировки товаров, использует С.У.П.Е.Р.П.А.К.М.А.Н
-  price: 29000 # 25718 1.1 28289,8
+  price: 30600 # 25718 1.1 28289,8
   category: Small
   group: Shipyard
   shuttlePath: /Maps/_Horizon/Shuttles/Shipyard/lightwork.yml

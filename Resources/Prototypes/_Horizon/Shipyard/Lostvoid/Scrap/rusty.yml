@@ -3,7 +3,7 @@
   parent: BaseVessel
   name: SSF Rusty
   description: A cheap old model transport shuttle, good enough to get to places.
-  price: 8500
+  price: 9200
   category: Micro
   group: Custom
   shuttlePath: /Maps/_Horizon/Lostvoid/Shipyard/Shuttles/Scrap/rusty.yml

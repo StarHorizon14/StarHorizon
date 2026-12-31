@@ -13,7 +13,7 @@
   parent: BaseVessel
   name: NRZN Cleaner
   description: Маленький шаттл для глобальной уборки.
-  price: 16000 # 14331, наценка верфи 10% = 15764
+  price: 20800 # 14331, наценка верфи 10% = 15764
   category: Small
   access: Janitor
   group: Sr

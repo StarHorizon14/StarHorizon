@@ -13,7 +13,7 @@
   parent: BaseVessel
   name: SV Nugget
   description: A flying hunk of wood and metal disguised as a kitchen shuttle. Not FDA approved.
-  price: 15950 # +1450 from 10% Markup
+  price: 27400 # +1450 from 10% Markup
   category: Small
   group: Scrap
   shuttlePath: /Maps/_Horizon/Shuttles/Shipyard/Scrap/nugget.yml  # Horizon - замена карты

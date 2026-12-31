@@ -3,7 +3,7 @@
   parent: BaseVessel
   name: NRZN Gnat
   description: "Истощи все газовые жилы в этом секторе!"
-  price: 16000 # 14400, наценка верфи 10% = 15840
+  price: 16500 # 14400, наценка верфи 10% = 15840
   category: Small
   group: Shipyard
   shuttlePath: /Maps/_Horizon/Shuttles/Shipyard/gnat.yml

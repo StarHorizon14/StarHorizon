@@ -13,7 +13,7 @@
   parent: BaseVessel
   name: NRZN Asper L
   description: Малый добывающй шаттл для пилотирования командой до двух человек, используется для добычи и переработки ресурсов.
-  price: 13700 # 12367, наценка верфи 10% = 13604
+  price: 14600 # 12367, наценка верфи 10% = 13604
   access: Security
   mapchecker_group_override: Security
   category: Micro
