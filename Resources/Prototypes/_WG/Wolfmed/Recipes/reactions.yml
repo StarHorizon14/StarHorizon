@@ -38,6 +38,7 @@
 
 - type: reaction
   id: WGWolfmedStim
+  minTemp: 370 # StarHorizon: mixed cold it would eat both parts of the tempered spore agent (335 K) before the third is in
   reactants:
     Ephedrine:
       amount: 1
