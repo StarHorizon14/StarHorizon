@@ -247,7 +247,8 @@ public sealed partial class GunSystem : SharedGunSystem
                         // Frontier end
                         var hitName = ToPrettyString(hitEntity);
                         if (dmg != null)
-                            dmg = Damageable.TryChangeDamage(hitEntity, dmg * Damageable.UniversalHitscanDamageModifier, origin: user);
+                            dmg = Damageable.TryChangeDamage(hitEntity, dmg * Damageable.UniversalHitscanDamageModifier, origin: user,
+                                originFlag: DamageableSystem.DamageOriginFlag.Hitscan); // WOLFGATE(EnergyShield): the flag
 
 
 

@@ -1,0 +1,16 @@
+- type: entity
+  parent: BaseAction
+  id: ActionActivatePersonalShield
+  name: Toggle energy shield
+  description: Raise or drop the suit's energy shield. It starts empty and fills up.
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Action
+    itemIconStyle: BigAction
+    icon:
+      sprite: Objects/Weapons/Melee/e_shield.rsi
+      state: eshield-on
+    useDelay: 1
+    priority: 3
+  - type: InstantAction
+    event: !type:PersonalShieldActionEvent

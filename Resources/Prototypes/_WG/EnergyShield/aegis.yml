@@ -1,0 +1,118 @@
+# WOLFGATE(EnergyShield): the Aegis modsuit, whose control unit projects an energy shield while the suit is sealed. In
+# Wolfgate it belongs to the ASF; StarHorizon has neither the faction nor its Pathfinder suit, so the Pathfinder's plating
+# is folded in here. Like the faction suits it can't be researched, printed or bought.
+
+- type: entity
+  parent: ClothingModsuitBase
+  id: WGAsfClothingModsuitAegis
+  name: Aegis modsuit control unit
+  description: A field modsuit with a hardlight emitter in the control unit. Seal the suit, then use the shield action or alt-click the unit to raise a personal shield that absorbs fire until it breaks.
+  components:
+  - type: Sprite
+    sprite: _WG/Asf/Clothing/Back/modsuit_aegis.rsi
+  - type: ModSuit
+    theme: ModThemeResearch
+    parts:
+      head: WGAsfClothingModsuitHelmetAegis
+      gloves: WGAsfClothingModsuitGauntletsAegis
+      outerClothing: WGAsfClothingModsuitChestplateAegis
+      shoes: WGAsfClothingModsuitBootsAegis
+    inbuiltModules:
+    - ModsuitModuleBuiltinInsulation
+    - ModsuitModuleBuiltinAegisShield
+    - ModsuitModuleBuiltinNightVision # StarHorizon: a module instead of Mono's NightVision on the helmet
+    - ModsuitModuleVoidBoots
+  - type: StaticPrice
+    price: 9000
+
+- type: entity
+  parent: WGAsfClothingModsuitAegis
+  id: WGAsfClothingModsuitAegisPowerCell
+  suffix: High-Capacity Battery
+  components:
+  - type: ModSuit
+    startingModules:
+    - ModsuitModuleStorageCompact
+    - ModsuitModuleFlashlight
+    - ModsuitModuleJetpack
+    - ModsuitModulePepperShoulders
+    - ModsuitModuleRestraintAssist
+    - ModsuitModuleHeadProtector
+  - type: ItemSlots
+    slots:
+      mod-core:
+        name: modsuit-core-slot-name
+        whitelistFailPopup: modsuit-core-slot-wrong-item
+        lockedFailPopup: modsuit-core-slot-locked
+        startingItem: ModsuitCoreStandardHighCapacity
+        whitelist:
+          components:
+          - ModCore
+
+- type: entity
+  parent: ClothingModsuitHelmetResearchDirector
+  id: WGAsfClothingModsuitHelmetAegis
+  name: Aegis modsuit helmet
+  description: A grey armored modsuit helmet. The visor glows while the emitter runs.
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WG/Asf/Clothing/Head/modsuit_aegis.rsi
+  - type: Armor
+    coverage: [Head]
+    modifiers:
+      coefficients:
+        Blunt: 0.85
+        Slash: 0.85
+        Piercing: 0.85
+        Heat: 0.9
+        Radiation: 0.5
+
+- type: entity
+  parent: ClothingModsuitGauntletsResearchDirector
+  id: WGAsfClothingModsuitGauntletsAegis
+  name: Aegis modsuit gauntlets
+  description: Armored modsuit gauntlets.
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WG/Asf/Clothing/Hands/modsuit_aegis.rsi
+
+- type: entity
+  parent: ClothingModsuitChestplateResearchDirector
+  id: WGAsfClothingModsuitChestplateAegis
+  name: Aegis modsuit chestplate
+  description: A grey-plated modsuit chestplate with violet hardlight seams.
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WG/Asf/Clothing/OuterClothing/modsuit_aegis.rsi
+  - type: ClothingSpeedModifier
+    walkModifier: 0.95
+    sprintModifier: 0.95
+  - type: ExplosionResistance
+    damageCoefficient: 0.6
+  - type: Armor
+    coverage: [Torso, Arm, Hand, Leg, Foot, Tail, Other]
+    modifiers:
+      coefficients:
+        Blunt: 0.65
+        Slash: 0.65
+        Piercing: 0.6
+        Heat: 0.65
+        Shock: 0.85
+        Radiation: 0.4
+        Caustic: 0.7
+  - type: StaminaResistance # StarHorizon: upstream equivalent of Goob StaminaDamageResistance
+    damageCoefficient: 0.3
+  - type: HarpyHideWings
+
+- type: entity
+  parent: ClothingModsuitBootsResearchDirector
+  id: WGAsfClothingModsuitBootsAegis
+  name: Aegis modsuit boots
+  description: Sealed, armored modsuit boots with void-rated mag clamps that hold on even off a hull.
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WG/Asf/Clothing/Shoes/modsuit_aegis.rsi

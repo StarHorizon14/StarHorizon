@@ -590,7 +590,67 @@
     components:
     - type: Insulated
 
-# StarHorizon: ModsuitModuleBuiltinAegisShield removed; it belongs to the Wolfgate Aegis suit and needs Mono PersonalShield and WG EnergyShield.
+- type: entity
+  parent: BaseModsuitModuleBuiltin
+  id: ModsuitModuleBuiltinAegisShield
+  name: integrated hardlight shield
+  description: A hardlight projector in the Aegis control unit. Seal the suit, then alt-use the unit to turn on an energy shield. The shield stops shots and thrown objects, but not melee attacks.
+  components:
+  - type: Sprite
+    state: module
+  - type: ModModule
+    removable: false
+  - type: ModGrantComponentsModule
+    target: Suit
+    components:
+    - type: PersonalShield
+      visuals:
+        fillLevel: 0.15
+        hexDensity: 3
+        pixelGrid: 96
+        color: "#A66BE0"
+        scale: 2.0
+      shield:
+        requiredSlot: BACK
+        maxCharge: 300
+        regenRate: 12
+        spinupTime: 1
+        breakCooldown: 15
+        powerDraw: 0.5
+        blockModifier:
+          coefficients:
+            Heat: 1.75
+            Shock: 1.75
+            Radiation: 1.5
+            Structural: 0
+    - type: WGEnergyShield
+      rechargeDelay: 3
+      empRetention: 0.25
+      speedModifier: 0.85
+    - type: ItemToggle
+      onUse: false
+      onAltUse: true
+      onActivate: false
+      soundActivate:
+        path: /Audio/_WG/EnergyShield/field_up.ogg
+        params:
+          volume: -4
+      soundDeactivate:
+        path: /Audio/_WG/EnergyShield/field_down.ogg
+        params:
+          volume: -4
+      soundFailToActivate:
+        path: /Audio/Machines/button.ogg
+        params:
+          variation: 0.250
+    - type: Battery
+      maxCharge: 100
+      startingCharge: 100
+    - type: BatterySelfRecharger
+      autoRecharge: true
+      autoRechargeRate: 5
+      autoRechargePauseTime: 5
+  - type: ModShieldActionModule
 
 - type: entity
   parent: BaseModsuitModuleBuiltin

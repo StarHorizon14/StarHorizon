@@ -294,10 +294,10 @@
 | Сопротивление оглушению | `StaminaDamageResistance` Goob | `StaminaResistance` upstream | то же самое под другим именем |
 | Стазис-мешок | старое событие множителя метаболизма | `GetMetabolicMultiplierEvent`, как у стазис-кровати | другой API |
 | Ассистент стрельбы | оружие знает своего держателя (`GunComponent.Holder`) | держатель ищется по контейнеру руки, оружие обновляется при подборе и сбросе | поля `Holder` нет |
-| Расход ранца по размеру тела | зависит от BodyRig | всегда 1× | BodyRig не перенесён |
-| Специализации брони (WGWoundWard, WGBlastLiner и т. п.) | есть на нагрудниках | убраны | это модули ArmorSpecialization и Wolfmed |
-| Встроенный щит Aegis | есть | убран | скафандр Aegis из лора Wolfgate, нужен PersonalShield Mono |
-| Rogue, Mercenary, Volta, USSP | есть | не перенесены, узлы в графе сборки убраны | это скафандры Mono, в StarHorizon их нет |
+| Расход ранца по размеру тела | зависит от BodyRig | так же | BodyRig перенесён |
+| Специализации брони (WGWoundWard, WGBlastLiner и т. п.) | есть на нагрудниках | так же | ArmorSpecialization перенесён |
+| Щит и скафандр Aegis | скафандр фракции ASF, исследуется и покупается | `WGAsfClothingModsuitAegis` (2026-12-31), только через админов и карты: нет в исследованиях, на станках и в продаже | фракции ASF в StarHorizon нет; броня Pathfinder записана прямо в Aegis. Луч здесь не сущность, поэтому `GunSystem` помечает его урон `DamageOriginFlag.Hitscan` |
+| Rogue, Mercenary, Volta, Varyag, Zastavnik | есть | `faction_suits.yml` (2026-12-31), только через админов и карты | скафандры фракций Mono; тепловизор, ночное зрение и ботинки Rogue сделаны встроенными модулями, перчатки Mercenary стреляют `NFCartridgePistol45` |
 | Покачивание при ходьбе | своя копия Waddle | `WaddleAnimation` DeltaV, уже есть в StarHorizon | то же самое |
 
 ## 3.3 Что ещё нужно сделать

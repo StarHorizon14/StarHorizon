@@ -182,8 +182,9 @@ namespace Content.Shared.Damage
             Explosion, // flag set by ExplosionSystem.Processing
             // WOLFGATE(Wolfmed) START: passive recovery origin flag for the wound rules.
             Barotrauma, // flag set by BarotraumaSystem
-            PassiveRecovery // Explicitly distinguishes regeneration from treatment by a living healer.
+            PassiveRecovery, // Explicitly distinguishes regeneration from treatment by a living healer.
             // WOLFGATE END
+            Hitscan // WOLFGATE(EnergyShield): set by GunSystem, whose beams are no entities and leave no tool to tell them by
         }
 
         /// <summary>
