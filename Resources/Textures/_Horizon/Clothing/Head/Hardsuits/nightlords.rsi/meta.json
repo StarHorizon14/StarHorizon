@@ -1,9 +1,7 @@
 {
   "version": 1,
-    "license": "CC BY-NC-ND-4.0",
-    "copyright": [
-      "Cvartet"
-    ],
+    "license": "CC-BY-NC-ND-4.0",
+    "copyright": "Cvartet",
   "size": {
     "x": 32,
     "y": 32

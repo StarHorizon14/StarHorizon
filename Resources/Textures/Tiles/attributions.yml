@@ -2,7 +2,7 @@
 # Finding individual authors is an unfeasible task. If you can reference the author please do so.
 
 - files: ["all"]
-  license: "CC BY-NC-ND 3.0"
+  license: "CC-BY-NC-ND-3.0"
   copyright: "ReSprites by TheGypsyBaron DS:701266770429739008"
 
 - files: ["tech_maint.png"]
