@@ -260,6 +260,10 @@ namespace Content.IntegrationTests.Tests
 
                 // makes an announcement on mapInit.
                 "AnnounceOnSpawn",
+
+                // StarHorizon: mapping markers, which rightly report an error without a grid or a second marker nearby
+                "SeamlessPortalMarker",
+                "AnCoDungeonMarker",
             };
 
             Assert.That(server.CfgMan.GetCVar(CVars.NetPVS), Is.False);

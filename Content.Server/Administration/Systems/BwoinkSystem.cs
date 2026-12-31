@@ -367,6 +367,10 @@ namespace Content.Server.Administration.Systems
 
         private async Task<WebhookData?> GetWebhookData(string url)
         {
+            // StarHorizon: a placeholder such as %webhook_ahelp% left in a config preset would bring the server down here
+            if (!Uri.IsWellFormedUriString(url, UriKind.Absolute))
+                return null;
+
             var response = await _httpClient.GetAsync(url);
 
             var content = await response.Content.ReadAsStringAsync();

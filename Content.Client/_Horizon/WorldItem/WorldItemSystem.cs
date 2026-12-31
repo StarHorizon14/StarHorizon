@@ -160,7 +160,9 @@ public sealed class WorldItemSystem : EntitySystem
         {
             foreach (var (layer, state) in worldItem.DefaultSpriteStates)
             {
-                sprite.LayerSetState(layer, state + prefix);
+                // Horizon: an item without a sprite of its own for the floor keeps its usual one
+                var rsi = sprite[layer].ActualRsi;
+                sprite.LayerSetState(layer, rsi != null && rsi.TryGetState(state + prefix, out _) ? state + prefix : state);
             }
         }
     }

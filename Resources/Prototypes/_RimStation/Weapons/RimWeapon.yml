@@ -311,7 +311,7 @@
   components:
   - type: ItemSlots
     slots:
-      gun_magazine:
+      cell_slot: # Horizon: was gun_magazine, which the gun doesn't draw its power from
         name: Magazine
         startingItem: PowerCellHyper
         insertSound: /Audio/Weapons/Guns/MagIn/batrifle_magin.ogg
@@ -324,4 +324,3 @@
   - type: ContainerContainer
     containers:
       cell_slot: !type:ContainerSlot
-      gun_magazine: !type:ContainerSlot
