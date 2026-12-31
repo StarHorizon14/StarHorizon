@@ -606,6 +606,7 @@ public abstract partial class SharedMeleeWeaponSystem : EntitySystem
         RaiseLocalEvent(target.Value, attackedEvent);
 
         var modifiedDamage = DamageSpecifier.ApplyModifierSets(damage + hitEvent.BonusDamage + attackedEvent.BonusDamage, hitEvent.ModifiersList);
+        modifiedDamage += hitEvent.PostModifierDamage; // WOLFGATE
         var damageResult = Damageable.TryChangeDamage(target, modifiedDamage, origin:user, ignoreResistances:resistanceBypass, armorPenetration: component.ArmorPenetration, tool: meleeUid, partMultiplier: component.ClickPartDamageMultiplier); // Shitmed Change, WOLFGATE(Wolfmed): W1: tool = the weapon. // Goobstation added ArmorPenetration
 
         if (damageResult is {Empty: false})
@@ -761,6 +762,7 @@ public abstract partial class SharedMeleeWeaponSystem : EntitySystem
             var attackedEvent = new AttackedEvent(meleeUid, user, GetCoordinates(ev.Coordinates));
             RaiseLocalEvent(entity, attackedEvent);
             var modifiedDamage = DamageSpecifier.ApplyModifierSets(damage + hitEvent.BonusDamage + attackedEvent.BonusDamage, hitEvent.ModifiersList);
+            modifiedDamage += hitEvent.PostModifierDamage; // WOLFGATE
 
             var damageResult = Damageable.TryChangeDamage(entity, modifiedDamage, origin: user, ignoreResistances: resistanceBypass, armorPenetration: component.ArmorPenetration, tool: meleeUid, partMultiplier: component.HeavyPartDamageMultiplier); // Shitmed Change, WOLFGATE(Wolfmed): W1: tool = the weapon. // Goobstation added ArmorPenetration
 

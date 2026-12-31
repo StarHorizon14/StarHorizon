@@ -1,0 +1,157 @@
+using System.Linq;
+using Content.Server._WG.Augments;
+using Content.Shared._WG.Augments;
+using Content.Shared.Preferences;
+using Robust.Shared.Network;
+using Robust.Shared.Prototypes;
+
+namespace Content.Server.Preferences.Managers;
+
+public sealed partial class ServerPreferencesManager
+{
+    [Dependency] private IComponentFactory _wgFactory = default!;
+
+    /// <summary>
+    /// Settles the augments of a profile a client saved. Unlocks only come from the stored profile. An unlocked augment
+    /// it no longer picks is given up first, sold back for <see cref="WGAugmentRules.RefundPercent"/> of its price if it
+    /// was paid for and its hardware hasn't been taken, else for nothing; then a priced augment it hasn't unlocked is
+    /// bought from the character's bank if the balance covers it, and dropped otherwise.
+    /// </summary>
+    /// <returns>
+    /// Whether the client's copy is out of date: something was bought, sold or dropped, or the unlocks or the
+    /// balance it sent aren't the settled ones.
+    /// </returns>
+    private bool SettleAugments(NetUserId userId,
+        int character,
+        ref HumanoidCharacterProfile profile,
+        HumanoidCharacterProfile? stored,
+        int? sentBalance)
+    {
+        var sent = profile;
+        var hardware = _entityManager.System<WGAugmentSystem>();
+        var storedUnlocks = stored?.AugmentUnlocks ?? new();
+        var found = stored?.AugmentFound ?? new();
+        var owned = WGAugmentRules.Copies(storedUnlocks);
+        var paid = WGAugmentRules.Copies(WGAugmentRules.Less(storedUnlocks, found));
+        var picked = WGAugmentRules.Picked(profile).ToHashSet();
+        var dropped = stored == null
+            ? new List<WGAugmentPick>()
+            : WGAugmentRules.Picked(stored).Where(pick => !picked.Contains(pick)).OrderByDescending(pick => pick.Index).ToList();
+        var unlocks = new List<ProtoId<WGAugmentPrototype>>();
+        var balance = profile.BankBalance;
+        var name = profile.Name;
+        var changed = false;
+
+        // Sells an owned copy back, a paid-for one if there is any; one never paid for, or whose hardware someone
+        // else has, pays nothing.
+        void Sell(ProtoId<WGAugmentPrototype> id)
+        {
+            owned[id]--;
+            if (!_prototypeManager.TryIndex(id, out var sold))
+                return;
+
+            var at = dropped.FindIndex(pick => pick.Augment == id);
+            byte? index = at < 0 ? null : dropped[at].Index;
+            if (at >= 0)
+                dropped.RemoveAt(at);
+
+            var copies = paid.GetValueOrDefault(id);
+            var refund = copies > 0 && hardware.SellPaid(userId, character, id, index, copies) ? WGAugmentRules.Refund(sold) : 0;
+            paid[id] = copies - 1;
+            balance += refund;
+            _sawmill.Info($"User {userId} sold augment {id} off {name} for {refund}.");
+        }
+
+        foreach (var id in WGAugmentRules.Less(storedUnlocks, picked.Select(pick => pick.Augment)).OrderBy(o => o.Id))
+        {
+            changed = true;
+            Sell(id);
+        }
+
+        // Buys a priced augment the character has no copy of left; false if the bank can't cover it.
+        bool Buy(WGAugmentPrototype augment)
+        {
+            if (augment.Price <= 0)
+                return true;
+            if (owned.GetValueOrDefault(augment.ID) > 0)
+            {
+                owned[augment.ID]--;
+                unlocks.Add(augment.ID);
+                return true;
+            }
+
+            changed = true;
+            if (balance < augment.Price)
+                return false;
+
+            balance -= augment.Price;
+            unlocks.Add(augment.ID);
+            _sawmill.Info($"User {userId} unlocked augment {augment.ID} on {name} for {augment.Price}.");
+            return true;
+        }
+
+        var choices = new Dictionary<WGAugmentPlace, WGAugmentChoice>();
+        foreach (var (place, choice) in profile.Augments.OrderBy(c => c.Key))
+        {
+            if (!_prototypeManager.TryIndex(choice.Augment, out var augment))
+                changed = true;
+            else if (Buy(augment))
+                choices[place] = choice;
+        }
+
+        // A limb dropped for want of money takes the implants it had room for.
+        var fitting = WGAugmentRules.ValidateImplants(profile.Species, choices, profile.AugmentImplants,
+            profile.TraitPreferences, _prototypeManager, _wgFactory, profile.Biotype, profile.BodyRig != null);
+        var implants = new HashSet<WGAugmentPick>();
+        foreach (var pick in profile.AugmentImplants.OrderBy(i => i.Augment.Id).ThenBy(i => i.Index))
+        {
+            if (fitting.Contains(pick) && _prototypeManager.TryIndex(pick.Augment, out var implant) && Buy(implant))
+            {
+                implants.Add(pick);
+                continue;
+            }
+
+            changed = true;
+            dropped.Add(pick);
+        }
+
+        // An owned implant that lost its part with that limb is sold too.
+        foreach (var (id, copies) in owned.OrderBy(o => o.Key.Id).ToList())
+        {
+            for (var i = 0; i < copies; i++)
+            {
+                Sell(id);
+            }
+        }
+
+        profile = profile.WithBankBalance(balance)
+            .WithAugmentUnlocks(unlocks)
+            .WithAugmentFound(found)
+            .WithAugments(choices)
+            .WithAugmentImplants(implants);
+        return changed
+               || sentBalance != balance
+               || !WGAugmentRules.SameCopies(sent.AugmentUnlocks, profile.AugmentUnlocks)
+               || !WGAugmentRules.SameCopies(sent.AugmentFound, profile.AugmentFound);
+    }
+
+    /// <summary>Sends a player their preferences again, so the creator shows what the server changed.</summary>
+    public void ResendPreferences(NetUserId userId)
+    {
+        if (_cachedPlayerPrefs.TryGetValue(userId, out var data) && data.Prefs is { } prefs)
+            ResendPreferences(userId, prefs);
+    }
+
+    /// <summary>Sends a player their preferences again, so the creator shows what the server changed.</summary>
+    private void ResendPreferences(NetUserId userId, PlayerPreferences prefs)
+    {
+        if (!_playerManager.TryGetSessionById(userId, out var session))
+            return;
+
+        _netManager.ServerSendMessage(new MsgPreferencesAndSettings
+        {
+            Preferences = prefs,
+            Settings = new GameSettings { MaxCharacterSlots = MaxCharacterSlots },
+        }, session.Channel);
+    }
+}

@@ -253,6 +253,7 @@ public sealed partial class HumanoidAppearanceSystem : SharedHumanoidAppearanceS
         humanoid.Species = profile.Species;
         humanoid.SkinColor = profile.Appearance.SkinColor;
         humanoid.EyeColor = profile.Appearance.EyeColor;
+        ApplyAugmentVisuals(uid, profile, humanoid); // WOLFGATE(Augments): the doll shows the picked augments, client-side only
 
         // _Horizon: Hair gradient
         humanoid.HairGradientEnabled = profile.Appearance.HairGradientEnabled;

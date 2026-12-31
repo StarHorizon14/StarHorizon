@@ -97,7 +97,10 @@ public sealed partial class SpaceLitterCleanupSystem : EntitySystem
             if (HasComp<ContainerManagerComponent>(uid)
                 || HasComp<MobStateComponent>(uid)
                 || HasComp<ActorComponent>(uid)
-                || HasComp<BrainComponent>(uid))
+                || HasComp<BrainComponent>(uid)
+                // WOLFGATE(Augments): cyberware and parts with paid-for augments are kept wherever they float
+                || HasComp<Content.Shared._Shitmed.Cybernetics.CyberneticsComponent>(uid)
+                || HasComp<Content.Server._WG.Augments.WGAugmentPaidComponent>(uid))
                 continue;
 
             _toDelete.Add(uid);

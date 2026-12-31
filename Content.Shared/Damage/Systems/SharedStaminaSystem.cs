@@ -288,7 +288,7 @@ public abstract partial class SharedStaminaSystem : EntitySystem
         if (!Resolve(uid, ref component, false))
             return;
 
-        var ev = new BeforeStaminaDamageEvent(value);
+        var ev = new BeforeStaminaDamageEvent(value, Source: source, With: with); // WOLFGATE(Augments)
         RaiseLocalEvent(uid, ref ev);
         if (ev.Cancelled)
             return;
@@ -366,6 +366,13 @@ public abstract partial class SharedStaminaSystem : EntitySystem
         {
             _audio.PlayPvs(sound, uid);
         }
+    }
+
+    /// <summary>WOLFGATE(Augments): ends a stamina crit early and gives all of the stamina back.</summary>
+    public void WGRestore(EntityUid uid, StaminaComponent component)
+    {
+        ExitStamCrit(uid, component);
+        TakeStaminaDamage(uid, -component.StaminaDamage, component, visual: false, ignoreResist: true);
     }
 
     public override void Update(float frameTime)

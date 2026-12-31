@@ -38,7 +38,6 @@ public sealed partial class HealthAnalyzerSystem
         if (HasComp<BodyComponent>(target))
             body = _bodySystem.GetBodyPartStatus(target);
 
-        // WG-PORT(Augments): the installed augment list is not ported yet.
         return new HealthAnalyzerScannedUserMessage(new HealthAnalyzerUiState(
             GetNetEntity(target),
             temperature,
@@ -49,6 +48,7 @@ public sealed partial class HealthAnalyzerSystem
             false)
         {
             Body = body,
+            Augments = _wgAugments.ReadInstalled(target),
             WoundDiagnostics = BuildWoundDiagnostics(target),
             Organs = BuildOrganInfo(target),
             Chemicals = BuildChemicalInfo(target, bloodstream),

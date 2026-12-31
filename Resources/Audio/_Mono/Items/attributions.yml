@@ -1,0 +1,4 @@
+- files: ["black_flash.ogg", "black_flash_fumble.ogg"]
+  license: "Custom"
+  copyright: "Taken from Monolith by way of Wolfgate, which records no author."
+  source: "https://github.com/Monolith-Station/Monolith"

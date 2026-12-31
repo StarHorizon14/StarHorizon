@@ -4,6 +4,7 @@
          xmlns:cc="clr-namespace:Content.Client.Administration.UI.CustomControls"
          xmlns:ui="clr-namespace:Content.Client.Lobby.UI"
          xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
+         xmlns:wga="clr-namespace:Content.Client._WG.Augments.UI"
          HorizontalExpand="True">
         <!-- Left side -->
         <BoxContainer Orientation="Vertical" Margin="10 10 10 10" HorizontalExpand="True">
@@ -250,6 +251,12 @@
                     </BoxContainer>
                 </BoxContainer>
                 <!-- Horizon end -->
+                <!-- WOLFGATE(Augments): augments tab, last so earlier tabs keep their indices (HumanoidProfileEditor.Augments.cs) -->
+                <BoxContainer Name="AugmentsTab" Orientation="Vertical" Margin="8">
+                    <ScrollContainer VerticalExpand="True" HScrollEnabled="False">
+                        <wga:WGAugmentEditor Name="AugmentEditor" HorizontalExpand="True" VerticalExpand="True" />
+                    </ScrollContainer>
+                </BoxContainer>
             </TabContainer>
         </BoxContainer>
         <!-- Right side -->

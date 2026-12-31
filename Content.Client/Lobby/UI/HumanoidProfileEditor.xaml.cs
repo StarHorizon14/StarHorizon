@@ -557,6 +557,7 @@ namespace Content.Client.Lobby.UI
 
             InitializeBiotype(); // WOLFGATE(Biotype)
             InitializeBodyRig(); // WOLFGATE(BodyRig)
+            InitializeAugments(); // WOLFGATE(Augments)
             RefreshTraits();
 
             #region Markings
@@ -749,6 +750,7 @@ namespace Content.Client.Lobby.UI
                             Profile = Profile?.WithoutTraitPreference(trait.ID, _prototypeManager);
                         }
 
+                        UpdateAugments(); // WOLFGATE(Augments): a trait with its own organs takes those slots
                         SetDirty();
                         RefreshTraits(); // If too many traits are selected, they will be reset to the real value.
                     };
@@ -965,6 +967,7 @@ namespace Content.Client.Lobby.UI
             UpdateGenderControls();
             UpdateBiotype(); // WOLFGATE(Biotype)
             UpdateBodyRig(); // WOLFGATE(BodyRig)
+            UpdateAugments(); // WOLFGATE(Augments)
             UpdateSkinColor();
             UpdateSpawnPriorityControls();
             UpdateAgeEdit();
@@ -1454,6 +1457,7 @@ namespace Content.Client.Lobby.UI
             Profile = Profile?.WithBiotype(Content.Shared._WG.Biotype.WGBiotype.Default); // WOLFGATE(Biotype): a new species starts on its own biotype
             UpdateBiotype(); // WOLFGATE(Biotype)
             UpdateBodyRigStats(); // WOLFGATE(BodyRig): a species has a size of its own
+            UpdateAugments(); // WOLFGATE(Augments): augments the new species can't take are dropped
             OnSkinColorOnValueChanged(); // Species may have special color prefs, make sure to update it.
             Markings.SetSpecies(newSpecies); // Repopulate the markings tab as well.
             // In case there's job restrictions for the species

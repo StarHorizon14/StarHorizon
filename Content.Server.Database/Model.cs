@@ -929,6 +929,10 @@ namespace Content.Server.Database
         // WOLFGATE(BodyRig): hash of the character's custom body; empty for the species' own.
         [Column("body_rig"), MaxLength(64)] public string BodyRig { get; set; } = "";
 
+        // WOLFGATE(Augments): augments picked per slot (slot:augment[:style] entries) and priced ones paid for.
+        [Column("augments")] public string Augments { get; set; } = "";
+        [Column("augment_unlocks")] public string AugmentUnlocks { get; set; } = "";
+
         public int SpawnPriority { get; set; } = 0;
         public List<Job> Jobs { get; } = new();
         public List<Antag> Antags { get; } = new();

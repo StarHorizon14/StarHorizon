@@ -1,0 +1,897 @@
+# Augment styles. Written by Tools/_WG/Augments/port.py; don't edit by hand.
+
+- type: wgAugmentStyle
+  id: WGAugmentStyleCyborg
+  name: wg-augment-style-cyborg
+  sprites:
+    Head: WGMobAugmentCyborgHead
+    Chest: WGMobAugmentCyborgChest
+    LArm: WGMobAugmentCyborgLArm
+    RArm: WGMobAugmentCyborgRArm
+    LHand: WGMobAugmentCyborgLHand
+    RHand: WGMobAugmentCyborgRHand
+    LLeg: WGMobAugmentCyborgLLeg
+    RLeg: WGMobAugmentCyborgRLeg
+    LFoot: WGMobAugmentCyborgLFoot
+    RFoot: WGMobAugmentCyborgRFoot
+  fitted:
+    WGAugmentShapeDionaLArm: WGMobAugmentCyborgDionaLArm
+    WGAugmentShapeDionaLFoot: WGMobAugmentCyborgDionaLFoot
+    WGAugmentShapeDionaLHand: WGMobAugmentCyborgDionaLHand
+    WGAugmentShapeDionaLLeg: WGMobAugmentCyborgDionaLLeg
+    WGAugmentShapeDionaRArm: WGMobAugmentCyborgDionaRArm
+    WGAugmentShapeDionaRFoot: WGMobAugmentCyborgDionaRFoot
+    WGAugmentShapeDionaRHand: WGMobAugmentCyborgDionaRHand
+    WGAugmentShapeDionaRLeg: WGMobAugmentCyborgDionaRLeg
+    WGAugmentShapeHarpyLLeg: WGMobAugmentCyborgHarpyLLeg
+    WGAugmentShapeHarpyRLeg: WGMobAugmentCyborgHarpyRLeg
+    WGAugmentShapeMothLFoot: WGMobAugmentCyborgMothLFoot
+    WGAugmentShapeMothLHand: WGMobAugmentCyborgMothLHand
+    WGAugmentShapeMothRFoot: WGMobAugmentCyborgMothRFoot
+    WGAugmentShapeMothRHand: WGMobAugmentCyborgMothRHand
+    WGAugmentShapeVoxLHand: WGMobAugmentCyborgVoxLHand
+    WGAugmentShapeVoxRHand: WGMobAugmentCyborgVoxRHand
+
+- type: wgAugmentStyle
+  id: WGAugmentStyleSurplus
+  name: wg-augment-style-surplus
+  sprites:
+    LArm: WGMobAugmentSurplusLArm
+    RArm: WGMobAugmentSurplusRArm
+    LHand: WGMobAugmentSurplusLHand
+    RHand: WGMobAugmentSurplusRHand
+    LLeg: WGMobAugmentSurplusLLeg
+    RLeg: WGMobAugmentSurplusRLeg
+    LFoot: WGMobAugmentSurplusLFoot
+    RFoot: WGMobAugmentSurplusRFoot
+  fitted:
+    WGAugmentShapeDionaLArm: WGMobAugmentSurplusDionaLArm
+    WGAugmentShapeDionaLFoot: WGMobAugmentSurplusDionaLFoot
+    WGAugmentShapeDionaLHand: WGMobAugmentSurplusDionaLHand
+    WGAugmentShapeDionaLLeg: WGMobAugmentSurplusDionaLLeg
+    WGAugmentShapeDionaRArm: WGMobAugmentSurplusDionaRArm
+    WGAugmentShapeDionaRFoot: WGMobAugmentSurplusDionaRFoot
+    WGAugmentShapeDionaRHand: WGMobAugmentSurplusDionaRHand
+    WGAugmentShapeDionaRLeg: WGMobAugmentSurplusDionaRLeg
+    WGAugmentShapeHarpyLLeg: WGMobAugmentSurplusHarpyLLeg
+    WGAugmentShapeHarpyRLeg: WGMobAugmentSurplusHarpyRLeg
+    WGAugmentShapeMothLFoot: WGMobAugmentSurplusMothLFoot
+    WGAugmentShapeMothLHand: WGMobAugmentSurplusMothLHand
+    WGAugmentShapeMothRFoot: WGMobAugmentSurplusMothRFoot
+    WGAugmentShapeMothRHand: WGMobAugmentSurplusMothRHand
+    WGAugmentShapeVoxLHand: WGMobAugmentSurplusVoxLHand
+    WGAugmentShapeVoxRHand: WGMobAugmentSurplusVoxRHand
+
+- type: wgAugmentStyle
+  id: WGAugmentStyleAdvanced
+  name: wg-augment-style-advanced
+  sprites:
+    LArm: WGMobAugmentAdvancedLArm
+    RArm: WGMobAugmentAdvancedRArm
+    LHand: WGMobAugmentAdvancedLHand
+    RHand: WGMobAugmentAdvancedRHand
+    LLeg: WGMobAugmentAdvancedLLeg
+    RLeg: WGMobAugmentAdvancedRLeg
+    LFoot: WGMobAugmentAdvancedLFoot
+    RFoot: WGMobAugmentAdvancedRFoot
+  fitted:
+    WGAugmentShapeDionaLArm: WGMobAugmentAdvancedDionaLArm
+    WGAugmentShapeDionaLFoot: WGMobAugmentAdvancedDionaLFoot
+    WGAugmentShapeDionaLHand: WGMobAugmentAdvancedDionaLHand
+    WGAugmentShapeDionaLLeg: WGMobAugmentAdvancedDionaLLeg
+    WGAugmentShapeDionaRArm: WGMobAugmentAdvancedDionaRArm
+    WGAugmentShapeDionaRFoot: WGMobAugmentAdvancedDionaRFoot
+    WGAugmentShapeDionaRHand: WGMobAugmentAdvancedDionaRHand
+    WGAugmentShapeDionaRLeg: WGMobAugmentAdvancedDionaRLeg
+    WGAugmentShapeHarpyLLeg: WGMobAugmentAdvancedHarpyLLeg
+    WGAugmentShapeHarpyRLeg: WGMobAugmentAdvancedHarpyRLeg
+    WGAugmentShapeMothLFoot: WGMobAugmentAdvancedMothLFoot
+    WGAugmentShapeMothLHand: WGMobAugmentAdvancedMothLHand
+    WGAugmentShapeMothRFoot: WGMobAugmentAdvancedMothRFoot
+    WGAugmentShapeMothRHand: WGMobAugmentAdvancedMothRHand
+    WGAugmentShapeVoxLHand: WGMobAugmentAdvancedVoxLHand
+    WGAugmentShapeVoxRHand: WGMobAugmentAdvancedVoxRHand
+
+- type: wgAugmentStyle
+  id: WGAugmentStyleEngineering
+  name: wg-augment-style-engineering
+  sprites:
+    Head: WGMobAugmentEngineeringHead
+    Chest: WGMobAugmentEngineeringChest
+    LArm: WGMobAugmentEngineeringLArm
+    RArm: WGMobAugmentEngineeringRArm
+    LHand: WGMobAugmentEngineeringLHand
+    RHand: WGMobAugmentEngineeringRHand
+    LLeg: WGMobAugmentEngineeringLLeg
+    RLeg: WGMobAugmentEngineeringRLeg
+    LFoot: WGMobAugmentEngineeringLFoot
+    RFoot: WGMobAugmentEngineeringRFoot
+  fitted:
+    WGAugmentShapeDionaLArm: WGMobAugmentEngineeringDionaLArm
+    WGAugmentShapeDionaLFoot: WGMobAugmentEngineeringDionaLFoot
+    WGAugmentShapeDionaLHand: WGMobAugmentEngineeringDionaLHand
+    WGAugmentShapeDionaLLeg: WGMobAugmentEngineeringDionaLLeg
+    WGAugmentShapeDionaRArm: WGMobAugmentEngineeringDionaRArm
+    WGAugmentShapeDionaRFoot: WGMobAugmentEngineeringDionaRFoot
+    WGAugmentShapeDionaRHand: WGMobAugmentEngineeringDionaRHand
+    WGAugmentShapeDionaRLeg: WGMobAugmentEngineeringDionaRLeg
+    WGAugmentShapeHarpyLLeg: WGMobAugmentEngineeringHarpyLLeg
+    WGAugmentShapeHarpyRLeg: WGMobAugmentEngineeringHarpyRLeg
+    WGAugmentShapeMothLFoot: WGMobAugmentEngineeringMothLFoot
+    WGAugmentShapeMothLHand: WGMobAugmentEngineeringMothLHand
+    WGAugmentShapeMothRFoot: WGMobAugmentEngineeringMothRFoot
+    WGAugmentShapeMothRHand: WGMobAugmentEngineeringMothRHand
+    WGAugmentShapeVoxLHand: WGMobAugmentEngineeringVoxLHand
+    WGAugmentShapeVoxRHand: WGMobAugmentEngineeringVoxRHand
+
+- type: wgAugmentStyle
+  id: WGAugmentStyleMining
+  name: wg-augment-style-mining
+  sprites:
+    Head: WGMobAugmentMiningHead
+    Chest: WGMobAugmentMiningChest
+    LArm: WGMobAugmentMiningLArm
+    RArm: WGMobAugmentMiningRArm
+    LHand: WGMobAugmentMiningLHand
+    RHand: WGMobAugmentMiningRHand
+    LLeg: WGMobAugmentMiningLLeg
+    RLeg: WGMobAugmentMiningRLeg
+    LFoot: WGMobAugmentMiningLFoot
+    RFoot: WGMobAugmentMiningRFoot
+  fitted:
+    WGAugmentShapeDionaLArm: WGMobAugmentMiningDionaLArm
+    WGAugmentShapeDionaLFoot: WGMobAugmentMiningDionaLFoot
+    WGAugmentShapeDionaLHand: WGMobAugmentMiningDionaLHand
+    WGAugmentShapeDionaLLeg: WGMobAugmentMiningDionaLLeg
+    WGAugmentShapeDionaRArm: WGMobAugmentMiningDionaRArm
+    WGAugmentShapeDionaRFoot: WGMobAugmentMiningDionaRFoot
+    WGAugmentShapeDionaRHand: WGMobAugmentMiningDionaRHand
+    WGAugmentShapeDionaRLeg: WGMobAugmentMiningDionaRLeg
+    WGAugmentShapeHarpyLLeg: WGMobAugmentMiningHarpyLLeg
+    WGAugmentShapeHarpyRLeg: WGMobAugmentMiningHarpyRLeg
+    WGAugmentShapeMothLFoot: WGMobAugmentMiningMothLFoot
+    WGAugmentShapeMothLHand: WGMobAugmentMiningMothLHand
+    WGAugmentShapeMothRFoot: WGMobAugmentMiningMothRFoot
+    WGAugmentShapeMothRHand: WGMobAugmentMiningMothRHand
+    WGAugmentShapeVoxLHand: WGMobAugmentMiningVoxLHand
+    WGAugmentShapeVoxRHand: WGMobAugmentMiningVoxRHand
+
+- type: wgAugmentStyle
+  id: WGAugmentStyleSecurity
+  name: wg-augment-style-security
+  sprites:
+    Head: WGMobAugmentSecurityHead
+    Chest: WGMobAugmentSecurityChest
+    LArm: WGMobAugmentSecurityLArm
+    RArm: WGMobAugmentSecurityRArm
+    LHand: WGMobAugmentSecurityLHand
+    RHand: WGMobAugmentSecurityRHand
+    LLeg: WGMobAugmentSecurityLLeg
+    RLeg: WGMobAugmentSecurityRLeg
+    LFoot: WGMobAugmentSecurityLFoot
+    RFoot: WGMobAugmentSecurityRFoot
+  fitted:
+    WGAugmentShapeDionaLArm: WGMobAugmentSecurityDionaLArm
+    WGAugmentShapeDionaLFoot: WGMobAugmentSecurityDionaLFoot
+    WGAugmentShapeDionaLHand: WGMobAugmentSecurityDionaLHand
+    WGAugmentShapeDionaLLeg: WGMobAugmentSecurityDionaLLeg
+    WGAugmentShapeDionaRArm: WGMobAugmentSecurityDionaRArm
+    WGAugmentShapeDionaRFoot: WGMobAugmentSecurityDionaRFoot
+    WGAugmentShapeDionaRHand: WGMobAugmentSecurityDionaRHand
+    WGAugmentShapeDionaRLeg: WGMobAugmentSecurityDionaRLeg
+    WGAugmentShapeHarpyLLeg: WGMobAugmentSecurityHarpyLLeg
+    WGAugmentShapeHarpyRLeg: WGMobAugmentSecurityHarpyRLeg
+    WGAugmentShapeMothLFoot: WGMobAugmentSecurityMothLFoot
+    WGAugmentShapeMothLHand: WGMobAugmentSecurityMothLHand
+    WGAugmentShapeMothRFoot: WGMobAugmentSecurityMothRFoot
+    WGAugmentShapeMothRHand: WGMobAugmentSecurityMothRHand
+    WGAugmentShapeVoxLHand: WGMobAugmentSecurityVoxLHand
+    WGAugmentShapeVoxRHand: WGMobAugmentSecurityVoxRHand
+
+- type: wgAugmentStyle
+  id: WGAugmentStyleScrappy
+  name: wg-augment-style-scrappy
+  sprites:
+    Head: WGMobAugmentScrappyHead
+    Chest: WGMobAugmentScrappyChest
+    LArm: WGMobAugmentScrappyLArm
+    RArm: WGMobAugmentScrappyRArm
+    LHand: WGMobAugmentScrappyLHand
+    RHand: WGMobAugmentScrappyRHand
+    LLeg: WGMobAugmentScrappyLLeg
+    RLeg: WGMobAugmentScrappyRLeg
+    LFoot: WGMobAugmentScrappyLFoot
+    RFoot: WGMobAugmentScrappyRFoot
+  fitted:
+    WGAugmentShapeDionaLArm: WGMobAugmentScrappyDionaLArm
+    WGAugmentShapeDionaLFoot: WGMobAugmentScrappyDionaLFoot
+    WGAugmentShapeDionaLHand: WGMobAugmentScrappyDionaLHand
+    WGAugmentShapeDionaLLeg: WGMobAugmentScrappyDionaLLeg
+    WGAugmentShapeDionaRArm: WGMobAugmentScrappyDionaRArm
+    WGAugmentShapeDionaRFoot: WGMobAugmentScrappyDionaRFoot
+    WGAugmentShapeDionaRHand: WGMobAugmentScrappyDionaRHand
+    WGAugmentShapeDionaRLeg: WGMobAugmentScrappyDionaRLeg
+    WGAugmentShapeHarpyLLeg: WGMobAugmentScrappyHarpyLLeg
+    WGAugmentShapeHarpyRLeg: WGMobAugmentScrappyHarpyRLeg
+    WGAugmentShapeMothLFoot: WGMobAugmentScrappyMothLFoot
+    WGAugmentShapeMothLHand: WGMobAugmentScrappyMothLHand
+    WGAugmentShapeMothRFoot: WGMobAugmentScrappyMothRFoot
+    WGAugmentShapeMothRHand: WGMobAugmentScrappyMothRHand
+    WGAugmentShapeVoxLHand: WGMobAugmentScrappyVoxLHand
+    WGAugmentShapeVoxRHand: WGMobAugmentScrappyVoxRHand
+
+- type: wgAugmentStyle
+  id: WGAugmentStyleScrappyTinted
+  name: wg-augment-style-scrappy-tinted
+  sprites:
+    Head: WGMobAugmentScrappyTintedHead
+    Chest: WGMobAugmentScrappyTintedChest
+    LArm: WGMobAugmentScrappyTintedLArm
+    RArm: WGMobAugmentScrappyTintedRArm
+    LHand: WGMobAugmentScrappyTintedLHand
+    RHand: WGMobAugmentScrappyTintedRHand
+    LLeg: WGMobAugmentScrappyTintedLLeg
+    RLeg: WGMobAugmentScrappyTintedRLeg
+    LFoot: WGMobAugmentScrappyTintedLFoot
+    RFoot: WGMobAugmentScrappyTintedRFoot
+  fitted:
+    WGAugmentShapeDionaLArm: WGMobAugmentScrappyTintedDionaLArm
+    WGAugmentShapeDionaLFoot: WGMobAugmentScrappyTintedDionaLFoot
+    WGAugmentShapeDionaLHand: WGMobAugmentScrappyTintedDionaLHand
+    WGAugmentShapeDionaLLeg: WGMobAugmentScrappyTintedDionaLLeg
+    WGAugmentShapeDionaRArm: WGMobAugmentScrappyTintedDionaRArm
+    WGAugmentShapeDionaRFoot: WGMobAugmentScrappyTintedDionaRFoot
+    WGAugmentShapeDionaRHand: WGMobAugmentScrappyTintedDionaRHand
+    WGAugmentShapeDionaRLeg: WGMobAugmentScrappyTintedDionaRLeg
+    WGAugmentShapeHarpyLLeg: WGMobAugmentScrappyTintedHarpyLLeg
+    WGAugmentShapeHarpyRLeg: WGMobAugmentScrappyTintedHarpyRLeg
+    WGAugmentShapeMothLFoot: WGMobAugmentScrappyTintedMothLFoot
+    WGAugmentShapeMothLHand: WGMobAugmentScrappyTintedMothLHand
+    WGAugmentShapeMothRFoot: WGMobAugmentScrappyTintedMothRFoot
+    WGAugmentShapeMothRHand: WGMobAugmentScrappyTintedMothRHand
+    WGAugmentShapeVoxLHand: WGMobAugmentScrappyTintedVoxLHand
+    WGAugmentShapeVoxRHand: WGMobAugmentScrappyTintedVoxRHand
+
+- type: wgAugmentStyle
+  id: WGAugmentStyleMorpheus
+  name: wg-augment-style-morpheus
+  sprites:
+    Head: WGMobAugmentMorpheusHead
+    Chest: WGMobAugmentMorpheusChest
+    LArm: WGMobAugmentMorpheusLArm
+    RArm: WGMobAugmentMorpheusRArm
+    LHand: WGMobAugmentMorpheusLHand
+    RHand: WGMobAugmentMorpheusRHand
+    LLeg: WGMobAugmentMorpheusLLeg
+    RLeg: WGMobAugmentMorpheusRLeg
+    LFoot: WGMobAugmentMorpheusLFoot
+    RFoot: WGMobAugmentMorpheusRFoot
+  fitted:
+    WGAugmentShapeDionaLArm: WGMobAugmentMorpheusDionaLArm
+    WGAugmentShapeDionaLFoot: WGMobAugmentMorpheusDionaLFoot
+    WGAugmentShapeDionaLHand: WGMobAugmentMorpheusDionaLHand
+    WGAugmentShapeDionaLLeg: WGMobAugmentMorpheusDionaLLeg
+    WGAugmentShapeDionaRArm: WGMobAugmentMorpheusDionaRArm
+    WGAugmentShapeDionaRFoot: WGMobAugmentMorpheusDionaRFoot
+    WGAugmentShapeDionaRHand: WGMobAugmentMorpheusDionaRHand
+    WGAugmentShapeDionaRLeg: WGMobAugmentMorpheusDionaRLeg
+    WGAugmentShapeHarpyLLeg: WGMobAugmentMorpheusHarpyLLeg
+    WGAugmentShapeHarpyRLeg: WGMobAugmentMorpheusHarpyRLeg
+    WGAugmentShapeMothLFoot: WGMobAugmentMorpheusMothLFoot
+    WGAugmentShapeMothLHand: WGMobAugmentMorpheusMothLHand
+    WGAugmentShapeMothRFoot: WGMobAugmentMorpheusMothRFoot
+    WGAugmentShapeMothRHand: WGMobAugmentMorpheusMothRHand
+    WGAugmentShapeVoxLHand: WGMobAugmentMorpheusVoxLHand
+    WGAugmentShapeVoxRHand: WGMobAugmentMorpheusVoxRHand
+
+- type: wgAugmentStyle
+  id: WGAugmentStyleBishop
+  name: wg-augment-style-bishop
+  sprites:
+    Head: WGMobAugmentBishopHead
+    Chest: WGMobAugmentBishopChest
+    LArm: WGMobAugmentBishopLArm
+    RArm: WGMobAugmentBishopRArm
+    LHand: WGMobAugmentBishopLHand
+    RHand: WGMobAugmentBishopRHand
+    LLeg: WGMobAugmentBishopLLeg
+    RLeg: WGMobAugmentBishopRLeg
+    LFoot: WGMobAugmentBishopLFoot
+    RFoot: WGMobAugmentBishopRFoot
+  fitted:
+    WGAugmentShapeDionaLArm: WGMobAugmentBishopDionaLArm
+    WGAugmentShapeDionaLFoot: WGMobAugmentBishopDionaLFoot
+    WGAugmentShapeDionaLHand: WGMobAugmentBishopDionaLHand
+    WGAugmentShapeDionaLLeg: WGMobAugmentBishopDionaLLeg
+    WGAugmentShapeDionaRArm: WGMobAugmentBishopDionaRArm
+    WGAugmentShapeDionaRFoot: WGMobAugmentBishopDionaRFoot
+    WGAugmentShapeDionaRHand: WGMobAugmentBishopDionaRHand
+    WGAugmentShapeDionaRLeg: WGMobAugmentBishopDionaRLeg
+    WGAugmentShapeHarpyLLeg: WGMobAugmentBishopHarpyLLeg
+    WGAugmentShapeHarpyRLeg: WGMobAugmentBishopHarpyRLeg
+    WGAugmentShapeMothLFoot: WGMobAugmentBishopMothLFoot
+    WGAugmentShapeMothLHand: WGMobAugmentBishopMothLHand
+    WGAugmentShapeMothRFoot: WGMobAugmentBishopMothRFoot
+    WGAugmentShapeMothRHand: WGMobAugmentBishopMothRHand
+    WGAugmentShapeVoxLHand: WGMobAugmentBishopVoxLHand
+    WGAugmentShapeVoxRHand: WGMobAugmentBishopVoxRHand
+
+- type: wgAugmentStyle
+  id: WGAugmentStyleBishop2
+  name: wg-augment-style-bishop2
+  sprites:
+    Head: WGMobAugmentBishop2Head
+    Chest: WGMobAugmentBishop2Chest
+    LArm: WGMobAugmentBishop2LArm
+    RArm: WGMobAugmentBishop2RArm
+    LHand: WGMobAugmentBishop2LHand
+    RHand: WGMobAugmentBishop2RHand
+    LLeg: WGMobAugmentBishop2LLeg
+    RLeg: WGMobAugmentBishop2RLeg
+    LFoot: WGMobAugmentBishop2LFoot
+    RFoot: WGMobAugmentBishop2RFoot
+  fitted:
+    WGAugmentShapeDionaLArm: WGMobAugmentBishop2DionaLArm
+    WGAugmentShapeDionaLFoot: WGMobAugmentBishop2DionaLFoot
+    WGAugmentShapeDionaLHand: WGMobAugmentBishop2DionaLHand
+    WGAugmentShapeDionaLLeg: WGMobAugmentBishop2DionaLLeg
+    WGAugmentShapeDionaRArm: WGMobAugmentBishop2DionaRArm
+    WGAugmentShapeDionaRFoot: WGMobAugmentBishop2DionaRFoot
+    WGAugmentShapeDionaRHand: WGMobAugmentBishop2DionaRHand
+    WGAugmentShapeDionaRLeg: WGMobAugmentBishop2DionaRLeg
+    WGAugmentShapeHarpyLLeg: WGMobAugmentBishop2HarpyLLeg
+    WGAugmentShapeHarpyRLeg: WGMobAugmentBishop2HarpyRLeg
+    WGAugmentShapeMothLFoot: WGMobAugmentBishop2MothLFoot
+    WGAugmentShapeMothLHand: WGMobAugmentBishop2MothLHand
+    WGAugmentShapeMothRFoot: WGMobAugmentBishop2MothRFoot
+    WGAugmentShapeMothRHand: WGMobAugmentBishop2MothRHand
+    WGAugmentShapeVoxLHand: WGMobAugmentBishop2VoxLHand
+    WGAugmentShapeVoxRHand: WGMobAugmentBishop2VoxRHand
+
+- type: wgAugmentStyle
+  id: WGAugmentStyleE3N
+  name: wg-augment-style-e3-n
+  sprites:
+    Head: WGMobAugmentE3NHead
+    Chest: WGMobAugmentE3NChest
+    LArm: WGMobAugmentE3NLArm
+    RArm: WGMobAugmentE3NRArm
+    LHand: WGMobAugmentE3NLHand
+    RHand: WGMobAugmentE3NRHand
+    LLeg: WGMobAugmentE3NLLeg
+    RLeg: WGMobAugmentE3NRLeg
+    LFoot: WGMobAugmentE3NLFoot
+    RFoot: WGMobAugmentE3NRFoot
+  fitted:
+    WGAugmentShapeDionaLArm: WGMobAugmentE3NDionaLArm
+    WGAugmentShapeDionaLFoot: WGMobAugmentE3NDionaLFoot
+    WGAugmentShapeDionaLHand: WGMobAugmentE3NDionaLHand
+    WGAugmentShapeDionaLLeg: WGMobAugmentE3NDionaLLeg
+    WGAugmentShapeDionaRArm: WGMobAugmentE3NDionaRArm
+    WGAugmentShapeDionaRFoot: WGMobAugmentE3NDionaRFoot
+    WGAugmentShapeDionaRHand: WGMobAugmentE3NDionaRHand
+    WGAugmentShapeDionaRLeg: WGMobAugmentE3NDionaRLeg
+    WGAugmentShapeHarpyLLeg: WGMobAugmentE3NHarpyLLeg
+    WGAugmentShapeHarpyRLeg: WGMobAugmentE3NHarpyRLeg
+    WGAugmentShapeMothLFoot: WGMobAugmentE3NMothLFoot
+    WGAugmentShapeMothLHand: WGMobAugmentE3NMothLHand
+    WGAugmentShapeMothRFoot: WGMobAugmentE3NMothRFoot
+    WGAugmentShapeMothRHand: WGMobAugmentE3NMothRHand
+    WGAugmentShapeVoxLHand: WGMobAugmentE3NVoxLHand
+    WGAugmentShapeVoxRHand: WGMobAugmentE3NVoxRHand
+
+- type: wgAugmentStyle
+  id: WGAugmentStyleHephaestus
+  name: wg-augment-style-hephaestus
+  sprites:
+    Head: WGMobAugmentHephaestusHead
+    Chest: WGMobAugmentHephaestusChest
+    LArm: WGMobAugmentHephaestusLArm
+    RArm: WGMobAugmentHephaestusRArm
+    LHand: WGMobAugmentHephaestusLHand
+    RHand: WGMobAugmentHephaestusRHand
+    LLeg: WGMobAugmentHephaestusLLeg
+    RLeg: WGMobAugmentHephaestusRLeg
+    LFoot: WGMobAugmentHephaestusLFoot
+    RFoot: WGMobAugmentHephaestusRFoot
+  fitted:
+    WGAugmentShapeDionaLArm: WGMobAugmentHephaestusDionaLArm
+    WGAugmentShapeDionaLFoot: WGMobAugmentHephaestusDionaLFoot
+    WGAugmentShapeDionaLHand: WGMobAugmentHephaestusDionaLHand
+    WGAugmentShapeDionaLLeg: WGMobAugmentHephaestusDionaLLeg
+    WGAugmentShapeDionaRArm: WGMobAugmentHephaestusDionaRArm
+    WGAugmentShapeDionaRFoot: WGMobAugmentHephaestusDionaRFoot
+    WGAugmentShapeDionaRHand: WGMobAugmentHephaestusDionaRHand
+    WGAugmentShapeDionaRLeg: WGMobAugmentHephaestusDionaRLeg
+    WGAugmentShapeHarpyLLeg: WGMobAugmentHephaestusHarpyLLeg
+    WGAugmentShapeHarpyRLeg: WGMobAugmentHephaestusHarpyRLeg
+    WGAugmentShapeMothLFoot: WGMobAugmentHephaestusMothLFoot
+    WGAugmentShapeMothLHand: WGMobAugmentHephaestusMothLHand
+    WGAugmentShapeMothRFoot: WGMobAugmentHephaestusMothRFoot
+    WGAugmentShapeMothRHand: WGMobAugmentHephaestusMothRHand
+    WGAugmentShapeVoxLHand: WGMobAugmentHephaestusVoxLHand
+    WGAugmentShapeVoxRHand: WGMobAugmentHephaestusVoxRHand
+
+- type: wgAugmentStyle
+  id: WGAugmentStyleHephaestus2
+  name: wg-augment-style-hephaestus2
+  sprites:
+    Head: WGMobAugmentHephaestus2Head
+    Chest: WGMobAugmentHephaestus2Chest
+    LArm: WGMobAugmentHephaestus2LArm
+    RArm: WGMobAugmentHephaestus2RArm
+    LHand: WGMobAugmentHephaestus2LHand
+    RHand: WGMobAugmentHephaestus2RHand
+    LLeg: WGMobAugmentHephaestus2LLeg
+    RLeg: WGMobAugmentHephaestus2RLeg
+    LFoot: WGMobAugmentHephaestus2LFoot
+    RFoot: WGMobAugmentHephaestus2RFoot
+  fitted:
+    WGAugmentShapeDionaLArm: WGMobAugmentHephaestus2DionaLArm
+    WGAugmentShapeDionaLFoot: WGMobAugmentHephaestus2DionaLFoot
+    WGAugmentShapeDionaLHand: WGMobAugmentHephaestus2DionaLHand
+    WGAugmentShapeDionaLLeg: WGMobAugmentHephaestus2DionaLLeg
+    WGAugmentShapeDionaRArm: WGMobAugmentHephaestus2DionaRArm
+    WGAugmentShapeDionaRFoot: WGMobAugmentHephaestus2DionaRFoot
+    WGAugmentShapeDionaRHand: WGMobAugmentHephaestus2DionaRHand
+    WGAugmentShapeDionaRLeg: WGMobAugmentHephaestus2DionaRLeg
+    WGAugmentShapeHarpyLLeg: WGMobAugmentHephaestus2HarpyLLeg
+    WGAugmentShapeHarpyRLeg: WGMobAugmentHephaestus2HarpyRLeg
+    WGAugmentShapeMothLFoot: WGMobAugmentHephaestus2MothLFoot
+    WGAugmentShapeMothLHand: WGMobAugmentHephaestus2MothLHand
+    WGAugmentShapeMothRFoot: WGMobAugmentHephaestus2MothRFoot
+    WGAugmentShapeMothRHand: WGMobAugmentHephaestus2MothRHand
+    WGAugmentShapeVoxLHand: WGMobAugmentHephaestus2VoxLHand
+    WGAugmentShapeVoxRHand: WGMobAugmentHephaestus2VoxRHand
+
+- type: wgAugmentStyle
+  id: WGAugmentStyleShellguard
+  name: wg-augment-style-shellguard
+  sprites:
+    Head: WGMobAugmentShellguardHead
+    Chest: WGMobAugmentShellguardChest
+    LArm: WGMobAugmentShellguardLArm
+    RArm: WGMobAugmentShellguardRArm
+    LHand: WGMobAugmentShellguardLHand
+    RHand: WGMobAugmentShellguardRHand
+    LLeg: WGMobAugmentShellguardLLeg
+    RLeg: WGMobAugmentShellguardRLeg
+    LFoot: WGMobAugmentShellguardLFoot
+    RFoot: WGMobAugmentShellguardRFoot
+  fitted:
+    WGAugmentShapeDionaLArm: WGMobAugmentShellguardDionaLArm
+    WGAugmentShapeDionaLFoot: WGMobAugmentShellguardDionaLFoot
+    WGAugmentShapeDionaLHand: WGMobAugmentShellguardDionaLHand
+    WGAugmentShapeDionaLLeg: WGMobAugmentShellguardDionaLLeg
+    WGAugmentShapeDionaRArm: WGMobAugmentShellguardDionaRArm
+    WGAugmentShapeDionaRFoot: WGMobAugmentShellguardDionaRFoot
+    WGAugmentShapeDionaRHand: WGMobAugmentShellguardDionaRHand
+    WGAugmentShapeDionaRLeg: WGMobAugmentShellguardDionaRLeg
+    WGAugmentShapeHarpyLLeg: WGMobAugmentShellguardHarpyLLeg
+    WGAugmentShapeHarpyRLeg: WGMobAugmentShellguardHarpyRLeg
+    WGAugmentShapeMothLFoot: WGMobAugmentShellguardMothLFoot
+    WGAugmentShapeMothLHand: WGMobAugmentShellguardMothLHand
+    WGAugmentShapeMothRFoot: WGMobAugmentShellguardMothRFoot
+    WGAugmentShapeMothRHand: WGMobAugmentShellguardMothRHand
+    WGAugmentShapeVoxLHand: WGMobAugmentShellguardVoxLHand
+    WGAugmentShapeVoxRHand: WGMobAugmentShellguardVoxRHand
+
+- type: wgAugmentStyle
+  id: WGAugmentStyleWardTakahashi
+  name: wg-augment-style-ward-takahashi
+  sprites:
+    Head: WGMobAugmentWardTakahashiHead
+    Chest: WGMobAugmentWardTakahashiChest
+    LArm: WGMobAugmentWardTakahashiLArm
+    RArm: WGMobAugmentWardTakahashiRArm
+    LHand: WGMobAugmentWardTakahashiLHand
+    RHand: WGMobAugmentWardTakahashiRHand
+    LLeg: WGMobAugmentWardTakahashiLLeg
+    RLeg: WGMobAugmentWardTakahashiRLeg
+    LFoot: WGMobAugmentWardTakahashiLFoot
+    RFoot: WGMobAugmentWardTakahashiRFoot
+  fitted:
+    WGAugmentShapeDionaLArm: WGMobAugmentWardTakahashiDionaLArm
+    WGAugmentShapeDionaLFoot: WGMobAugmentWardTakahashiDionaLFoot
+    WGAugmentShapeDionaLHand: WGMobAugmentWardTakahashiDionaLHand
+    WGAugmentShapeDionaLLeg: WGMobAugmentWardTakahashiDionaLLeg
+    WGAugmentShapeDionaRArm: WGMobAugmentWardTakahashiDionaRArm
+    WGAugmentShapeDionaRFoot: WGMobAugmentWardTakahashiDionaRFoot
+    WGAugmentShapeDionaRHand: WGMobAugmentWardTakahashiDionaRHand
+    WGAugmentShapeDionaRLeg: WGMobAugmentWardTakahashiDionaRLeg
+    WGAugmentShapeHarpyLLeg: WGMobAugmentWardTakahashiHarpyLLeg
+    WGAugmentShapeHarpyRLeg: WGMobAugmentWardTakahashiHarpyRLeg
+    WGAugmentShapeMothLFoot: WGMobAugmentWardTakahashiMothLFoot
+    WGAugmentShapeMothLHand: WGMobAugmentWardTakahashiMothLHand
+    WGAugmentShapeMothRFoot: WGMobAugmentWardTakahashiMothRFoot
+    WGAugmentShapeMothRHand: WGMobAugmentWardTakahashiMothRHand
+    WGAugmentShapeVoxLHand: WGMobAugmentWardTakahashiVoxLHand
+    WGAugmentShapeVoxRHand: WGMobAugmentWardTakahashiVoxRHand
+
+- type: wgAugmentStyle
+  id: WGAugmentStyleXion
+  name: wg-augment-style-xion
+  sprites:
+    Head: WGMobAugmentXionHead
+    Chest: WGMobAugmentXionChest
+    LArm: WGMobAugmentXionLArm
+    RArm: WGMobAugmentXionRArm
+    LHand: WGMobAugmentXionLHand
+    RHand: WGMobAugmentXionRHand
+    LLeg: WGMobAugmentXionLLeg
+    RLeg: WGMobAugmentXionRLeg
+    LFoot: WGMobAugmentXionLFoot
+    RFoot: WGMobAugmentXionRFoot
+  fitted:
+    WGAugmentShapeDionaLArm: WGMobAugmentXionDionaLArm
+    WGAugmentShapeDionaLFoot: WGMobAugmentXionDionaLFoot
+    WGAugmentShapeDionaLHand: WGMobAugmentXionDionaLHand
+    WGAugmentShapeDionaLLeg: WGMobAugmentXionDionaLLeg
+    WGAugmentShapeDionaRArm: WGMobAugmentXionDionaRArm
+    WGAugmentShapeDionaRFoot: WGMobAugmentXionDionaRFoot
+    WGAugmentShapeDionaRHand: WGMobAugmentXionDionaRHand
+    WGAugmentShapeDionaRLeg: WGMobAugmentXionDionaRLeg
+    WGAugmentShapeHarpyLLeg: WGMobAugmentXionHarpyLLeg
+    WGAugmentShapeHarpyRLeg: WGMobAugmentXionHarpyRLeg
+    WGAugmentShapeMothLFoot: WGMobAugmentXionMothLFoot
+    WGAugmentShapeMothLHand: WGMobAugmentXionMothLHand
+    WGAugmentShapeMothRFoot: WGMobAugmentXionMothRFoot
+    WGAugmentShapeMothRHand: WGMobAugmentXionMothRHand
+    WGAugmentShapeVoxLHand: WGMobAugmentXionVoxLHand
+    WGAugmentShapeVoxRHand: WGMobAugmentXionVoxRHand
+
+- type: wgAugmentStyle
+  id: WGAugmentStyleXion2
+  name: wg-augment-style-xion2
+  sprites:
+    Head: WGMobAugmentXion2Head
+    Chest: WGMobAugmentXion2Chest
+    LArm: WGMobAugmentXion2LArm
+    RArm: WGMobAugmentXion2RArm
+    LHand: WGMobAugmentXion2LHand
+    RHand: WGMobAugmentXion2RHand
+    LLeg: WGMobAugmentXion2LLeg
+    RLeg: WGMobAugmentXion2RLeg
+    LFoot: WGMobAugmentXion2LFoot
+    RFoot: WGMobAugmentXion2RFoot
+  fitted:
+    WGAugmentShapeDionaLArm: WGMobAugmentXion2DionaLArm
+    WGAugmentShapeDionaLFoot: WGMobAugmentXion2DionaLFoot
+    WGAugmentShapeDionaLHand: WGMobAugmentXion2DionaLHand
+    WGAugmentShapeDionaLLeg: WGMobAugmentXion2DionaLLeg
+    WGAugmentShapeDionaRArm: WGMobAugmentXion2DionaRArm
+    WGAugmentShapeDionaRFoot: WGMobAugmentXion2DionaRFoot
+    WGAugmentShapeDionaRHand: WGMobAugmentXion2DionaRHand
+    WGAugmentShapeDionaRLeg: WGMobAugmentXion2DionaRLeg
+    WGAugmentShapeHarpyLLeg: WGMobAugmentXion2HarpyLLeg
+    WGAugmentShapeHarpyRLeg: WGMobAugmentXion2HarpyRLeg
+    WGAugmentShapeMothLFoot: WGMobAugmentXion2MothLFoot
+    WGAugmentShapeMothLHand: WGMobAugmentXion2MothLHand
+    WGAugmentShapeMothRFoot: WGMobAugmentXion2MothRFoot
+    WGAugmentShapeMothRHand: WGMobAugmentXion2MothRHand
+    WGAugmentShapeVoxLHand: WGMobAugmentXion2VoxLHand
+    WGAugmentShapeVoxRHand: WGMobAugmentXion2VoxRHand
+
+- type: wgAugmentStyle
+  id: WGAugmentStyleZengHu
+  name: wg-augment-style-zeng-hu
+  sprites:
+    Head: WGMobAugmentZengHuHead
+    Chest: WGMobAugmentZengHuChest
+    LArm: WGMobAugmentZengHuLArm
+    RArm: WGMobAugmentZengHuRArm
+    LHand: WGMobAugmentZengHuLHand
+    RHand: WGMobAugmentZengHuRHand
+    LLeg: WGMobAugmentZengHuLLeg
+    RLeg: WGMobAugmentZengHuRLeg
+    LFoot: WGMobAugmentZengHuLFoot
+    RFoot: WGMobAugmentZengHuRFoot
+  fitted:
+    WGAugmentShapeDionaLArm: WGMobAugmentZengHuDionaLArm
+    WGAugmentShapeDionaLFoot: WGMobAugmentZengHuDionaLFoot
+    WGAugmentShapeDionaLHand: WGMobAugmentZengHuDionaLHand
+    WGAugmentShapeDionaLLeg: WGMobAugmentZengHuDionaLLeg
+    WGAugmentShapeDionaRArm: WGMobAugmentZengHuDionaRArm
+    WGAugmentShapeDionaRFoot: WGMobAugmentZengHuDionaRFoot
+    WGAugmentShapeDionaRHand: WGMobAugmentZengHuDionaRHand
+    WGAugmentShapeDionaRLeg: WGMobAugmentZengHuDionaRLeg
+    WGAugmentShapeHarpyLLeg: WGMobAugmentZengHuHarpyLLeg
+    WGAugmentShapeHarpyRLeg: WGMobAugmentZengHuHarpyRLeg
+    WGAugmentShapeMothLFoot: WGMobAugmentZengHuMothLFoot
+    WGAugmentShapeMothLHand: WGMobAugmentZengHuMothLHand
+    WGAugmentShapeMothRFoot: WGMobAugmentZengHuMothRFoot
+    WGAugmentShapeMothRHand: WGMobAugmentZengHuMothRHand
+    WGAugmentShapeVoxLHand: WGMobAugmentZengHuVoxLHand
+    WGAugmentShapeVoxRHand: WGMobAugmentZengHuVoxRHand
+
+- type: wgAugmentStyle
+  id: WGAugmentStyleMariinsky
+  name: wg-augment-style-mariinsky
+  sprites:
+    Head: WGMobAugmentMariinskyHead
+    Chest: WGMobAugmentMariinskyChest
+    LArm: WGMobAugmentMariinskyLArm
+    RArm: WGMobAugmentMariinskyRArm
+    LHand: WGMobAugmentMariinskyLHand
+    RHand: WGMobAugmentMariinskyRHand
+    LLeg: WGMobAugmentMariinskyLLeg
+    RLeg: WGMobAugmentMariinskyRLeg
+    LFoot: WGMobAugmentMariinskyLFoot
+    RFoot: WGMobAugmentMariinskyRFoot
+  fitted:
+    WGAugmentShapeDionaLArm: WGMobAugmentMariinskyDionaLArm
+    WGAugmentShapeDionaLFoot: WGMobAugmentMariinskyDionaLFoot
+    WGAugmentShapeDionaLHand: WGMobAugmentMariinskyDionaLHand
+    WGAugmentShapeDionaLLeg: WGMobAugmentMariinskyDionaLLeg
+    WGAugmentShapeDionaRArm: WGMobAugmentMariinskyDionaRArm
+    WGAugmentShapeDionaRFoot: WGMobAugmentMariinskyDionaRFoot
+    WGAugmentShapeDionaRHand: WGMobAugmentMariinskyDionaRHand
+    WGAugmentShapeDionaRLeg: WGMobAugmentMariinskyDionaRLeg
+    WGAugmentShapeHarpyLLeg: WGMobAugmentMariinskyHarpyLLeg
+    WGAugmentShapeHarpyRLeg: WGMobAugmentMariinskyHarpyRLeg
+    WGAugmentShapeMothLFoot: WGMobAugmentMariinskyMothLFoot
+    WGAugmentShapeMothLHand: WGMobAugmentMariinskyMothLHand
+    WGAugmentShapeMothRFoot: WGMobAugmentMariinskyMothRFoot
+    WGAugmentShapeMothRHand: WGMobAugmentMariinskyMothRHand
+    WGAugmentShapeVoxLHand: WGMobAugmentMariinskyVoxLHand
+    WGAugmentShapeVoxRHand: WGMobAugmentMariinskyVoxRHand
+
+- type: wgAugmentStyle
+  id: WGAugmentStyleZhenkov
+  name: wg-augment-style-zhenkov
+  sprites:
+    LLeg: WGMobAugmentZhenkovLLeg
+    RLeg: WGMobAugmentZhenkovRLeg
+    LFoot: WGMobAugmentZhenkovLFoot
+    RFoot: WGMobAugmentZhenkovRFoot
+  fitted:
+    WGAugmentShapeDionaLFoot: WGMobAugmentZhenkovDionaLFoot
+    WGAugmentShapeDionaLLeg: WGMobAugmentZhenkovDionaLLeg
+    WGAugmentShapeDionaRFoot: WGMobAugmentZhenkovDionaRFoot
+    WGAugmentShapeDionaRLeg: WGMobAugmentZhenkovDionaRLeg
+    WGAugmentShapeHarpyLLeg: WGMobAugmentZhenkovHarpyLLeg
+    WGAugmentShapeHarpyRLeg: WGMobAugmentZhenkovHarpyRLeg
+    WGAugmentShapeMothLFoot: WGMobAugmentZhenkovMothLFoot
+    WGAugmentShapeMothRFoot: WGMobAugmentZhenkovMothRFoot
+
+- type: wgAugmentStyle
+  id: WGAugmentStyleZhenkovDark
+  name: wg-augment-style-zhenkov-dark
+  sprites:
+    LLeg: WGMobAugmentZhenkovDarkLLeg
+    RLeg: WGMobAugmentZhenkovDarkRLeg
+    LFoot: WGMobAugmentZhenkovDarkLFoot
+    RFoot: WGMobAugmentZhenkovDarkRFoot
+  fitted:
+    WGAugmentShapeDionaLFoot: WGMobAugmentZhenkovDarkDionaLFoot
+    WGAugmentShapeDionaLLeg: WGMobAugmentZhenkovDarkDionaLLeg
+    WGAugmentShapeDionaRFoot: WGMobAugmentZhenkovDarkDionaRFoot
+    WGAugmentShapeDionaRLeg: WGMobAugmentZhenkovDarkDionaRLeg
+    WGAugmentShapeHarpyLLeg: WGMobAugmentZhenkovDarkHarpyLLeg
+    WGAugmentShapeHarpyRLeg: WGMobAugmentZhenkovDarkHarpyRLeg
+    WGAugmentShapeMothLFoot: WGMobAugmentZhenkovDarkMothLFoot
+    WGAugmentShapeMothRFoot: WGMobAugmentZhenkovDarkMothRFoot
+
+- type: wgAugmentStyle
+  id: WGAugmentStyleEEBishop
+  name: wg-augment-style-e-e-bishop
+  sprites:
+    Head: WGMobAugmentEEBishopHead
+    Chest: WGMobAugmentEEBishopChest
+    LArm: WGMobAugmentEEBishopLArm
+    RArm: WGMobAugmentEEBishopRArm
+    LHand: WGMobAugmentEEBishopLHand
+    RHand: WGMobAugmentEEBishopRHand
+    LLeg: WGMobAugmentEEBishopLLeg
+    RLeg: WGMobAugmentEEBishopRLeg
+    LFoot: WGMobAugmentEEBishopLFoot
+    RFoot: WGMobAugmentEEBishopRFoot
+  fitted:
+    WGAugmentShapeDionaLArm: WGMobAugmentEEBishopDionaLArm
+    WGAugmentShapeDionaLFoot: WGMobAugmentEEBishopDionaLFoot
+    WGAugmentShapeDionaLHand: WGMobAugmentEEBishopDionaLHand
+    WGAugmentShapeDionaLLeg: WGMobAugmentEEBishopDionaLLeg
+    WGAugmentShapeDionaRArm: WGMobAugmentEEBishopDionaRArm
+    WGAugmentShapeDionaRFoot: WGMobAugmentEEBishopDionaRFoot
+    WGAugmentShapeDionaRHand: WGMobAugmentEEBishopDionaRHand
+    WGAugmentShapeDionaRLeg: WGMobAugmentEEBishopDionaRLeg
+    WGAugmentShapeHarpyLLeg: WGMobAugmentEEBishopHarpyLLeg
+    WGAugmentShapeHarpyRLeg: WGMobAugmentEEBishopHarpyRLeg
+    WGAugmentShapeMothLFoot: WGMobAugmentEEBishopMothLFoot
+    WGAugmentShapeMothLHand: WGMobAugmentEEBishopMothLHand
+    WGAugmentShapeMothRFoot: WGMobAugmentEEBishopMothRFoot
+    WGAugmentShapeMothRHand: WGMobAugmentEEBishopMothRHand
+    WGAugmentShapeVoxLHand: WGMobAugmentEEBishopVoxLHand
+    WGAugmentShapeVoxRHand: WGMobAugmentEEBishopVoxRHand
+
+- type: wgAugmentStyle
+  id: WGAugmentStyleEEHephaestus
+  name: wg-augment-style-e-e-hephaestus
+  sprites:
+    Head: WGMobAugmentEEHephaestusHead
+    Chest: WGMobAugmentEEHephaestusChest
+    LArm: WGMobAugmentEEHephaestusLArm
+    RArm: WGMobAugmentEEHephaestusRArm
+    LHand: WGMobAugmentEEHephaestusLHand
+    RHand: WGMobAugmentEEHephaestusRHand
+    LLeg: WGMobAugmentEEHephaestusLLeg
+    RLeg: WGMobAugmentEEHephaestusRLeg
+    LFoot: WGMobAugmentEEHephaestusLFoot
+    RFoot: WGMobAugmentEEHephaestusRFoot
+  fitted:
+    WGAugmentShapeDionaLArm: WGMobAugmentEEHephaestusDionaLArm
+    WGAugmentShapeDionaLFoot: WGMobAugmentEEHephaestusDionaLFoot
+    WGAugmentShapeDionaLHand: WGMobAugmentEEHephaestusDionaLHand
+    WGAugmentShapeDionaLLeg: WGMobAugmentEEHephaestusDionaLLeg
+    WGAugmentShapeDionaRArm: WGMobAugmentEEHephaestusDionaRArm
+    WGAugmentShapeDionaRFoot: WGMobAugmentEEHephaestusDionaRFoot
+    WGAugmentShapeDionaRHand: WGMobAugmentEEHephaestusDionaRHand
+    WGAugmentShapeDionaRLeg: WGMobAugmentEEHephaestusDionaRLeg
+    WGAugmentShapeHarpyLLeg: WGMobAugmentEEHephaestusHarpyLLeg
+    WGAugmentShapeHarpyRLeg: WGMobAugmentEEHephaestusHarpyRLeg
+    WGAugmentShapeMothLFoot: WGMobAugmentEEHephaestusMothLFoot
+    WGAugmentShapeMothLHand: WGMobAugmentEEHephaestusMothLHand
+    WGAugmentShapeMothRFoot: WGMobAugmentEEHephaestusMothRFoot
+    WGAugmentShapeMothRHand: WGMobAugmentEEHephaestusMothRHand
+    WGAugmentShapeVoxLHand: WGMobAugmentEEHephaestusVoxLHand
+    WGAugmentShapeVoxRHand: WGMobAugmentEEHephaestusVoxRHand
+
+- type: wgAugmentStyle
+  id: WGAugmentStyleEEMorpheus
+  name: wg-augment-style-e-e-morpheus
+  sprites:
+    Head: WGMobAugmentEEMorpheusHead
+    Chest: WGMobAugmentEEMorpheusChest
+    LArm: WGMobAugmentEEMorpheusLArm
+    RArm: WGMobAugmentEEMorpheusRArm
+    LHand: WGMobAugmentEEMorpheusLHand
+    RHand: WGMobAugmentEEMorpheusRHand
+    LLeg: WGMobAugmentEEMorpheusLLeg
+    RLeg: WGMobAugmentEEMorpheusRLeg
+    LFoot: WGMobAugmentEEMorpheusLFoot
+    RFoot: WGMobAugmentEEMorpheusRFoot
+  fitted:
+    WGAugmentShapeDionaLArm: WGMobAugmentEEMorpheusDionaLArm
+    WGAugmentShapeDionaLFoot: WGMobAugmentEEMorpheusDionaLFoot
+    WGAugmentShapeDionaLHand: WGMobAugmentEEMorpheusDionaLHand
+    WGAugmentShapeDionaLLeg: WGMobAugmentEEMorpheusDionaLLeg
+    WGAugmentShapeDionaRArm: WGMobAugmentEEMorpheusDionaRArm
+    WGAugmentShapeDionaRFoot: WGMobAugmentEEMorpheusDionaRFoot
+    WGAugmentShapeDionaRHand: WGMobAugmentEEMorpheusDionaRHand
+    WGAugmentShapeDionaRLeg: WGMobAugmentEEMorpheusDionaRLeg
+    WGAugmentShapeHarpyLLeg: WGMobAugmentEEMorpheusHarpyLLeg
+    WGAugmentShapeHarpyRLeg: WGMobAugmentEEMorpheusHarpyRLeg
+    WGAugmentShapeMothLFoot: WGMobAugmentEEMorpheusMothLFoot
+    WGAugmentShapeMothLHand: WGMobAugmentEEMorpheusMothLHand
+    WGAugmentShapeMothRFoot: WGMobAugmentEEMorpheusMothRFoot
+    WGAugmentShapeMothRHand: WGMobAugmentEEMorpheusMothRHand
+    WGAugmentShapeVoxLHand: WGMobAugmentEEMorpheusVoxLHand
+    WGAugmentShapeVoxRHand: WGMobAugmentEEMorpheusVoxRHand
+
+- type: wgAugmentStyle
+  id: WGAugmentStyleEEShellguard
+  name: wg-augment-style-e-e-shellguard
+  sprites:
+    Head: WGMobAugmentEEShellguardHead
+    Chest: WGMobAugmentEEShellguardChest
+    LArm: WGMobAugmentEEShellguardLArm
+    RArm: WGMobAugmentEEShellguardRArm
+    LHand: WGMobAugmentEEShellguardLHand
+    RHand: WGMobAugmentEEShellguardRHand
+    LLeg: WGMobAugmentEEShellguardLLeg
+    RLeg: WGMobAugmentEEShellguardRLeg
+    LFoot: WGMobAugmentEEShellguardLFoot
+    RFoot: WGMobAugmentEEShellguardRFoot
+  fitted:
+    WGAugmentShapeDionaLArm: WGMobAugmentEEShellguardDionaLArm
+    WGAugmentShapeDionaLFoot: WGMobAugmentEEShellguardDionaLFoot
+    WGAugmentShapeDionaLHand: WGMobAugmentEEShellguardDionaLHand
+    WGAugmentShapeDionaLLeg: WGMobAugmentEEShellguardDionaLLeg
+    WGAugmentShapeDionaRArm: WGMobAugmentEEShellguardDionaRArm
+    WGAugmentShapeDionaRFoot: WGMobAugmentEEShellguardDionaRFoot
+    WGAugmentShapeDionaRHand: WGMobAugmentEEShellguardDionaRHand
+    WGAugmentShapeDionaRLeg: WGMobAugmentEEShellguardDionaRLeg
+    WGAugmentShapeHarpyLLeg: WGMobAugmentEEShellguardHarpyLLeg
+    WGAugmentShapeHarpyRLeg: WGMobAugmentEEShellguardHarpyRLeg
+    WGAugmentShapeMothLFoot: WGMobAugmentEEShellguardMothLFoot
+    WGAugmentShapeMothLHand: WGMobAugmentEEShellguardMothLHand
+    WGAugmentShapeMothRFoot: WGMobAugmentEEShellguardMothRFoot
+    WGAugmentShapeMothRHand: WGMobAugmentEEShellguardMothRHand
+    WGAugmentShapeVoxLHand: WGMobAugmentEEShellguardVoxLHand
+    WGAugmentShapeVoxRHand: WGMobAugmentEEShellguardVoxRHand
+
+- type: wgAugmentStyle
+  id: WGAugmentStyleEEWardTakahashi
+  name: wg-augment-style-e-e-ward-takahashi
+  sprites:
+    Head: WGMobAugmentEEWardTakahashiHead
+    Chest: WGMobAugmentEEWardTakahashiChest
+    LArm: WGMobAugmentEEWardTakahashiLArm
+    RArm: WGMobAugmentEEWardTakahashiRArm
+    LHand: WGMobAugmentEEWardTakahashiLHand
+    RHand: WGMobAugmentEEWardTakahashiRHand
+    LLeg: WGMobAugmentEEWardTakahashiLLeg
+    RLeg: WGMobAugmentEEWardTakahashiRLeg
+    LFoot: WGMobAugmentEEWardTakahashiLFoot
+    RFoot: WGMobAugmentEEWardTakahashiRFoot
+  fitted:
+    WGAugmentShapeDionaLArm: WGMobAugmentEEWardTakahashiDionaLArm
+    WGAugmentShapeDionaLFoot: WGMobAugmentEEWardTakahashiDionaLFoot
+    WGAugmentShapeDionaLHand: WGMobAugmentEEWardTakahashiDionaLHand
+    WGAugmentShapeDionaLLeg: WGMobAugmentEEWardTakahashiDionaLLeg
+    WGAugmentShapeDionaRArm: WGMobAugmentEEWardTakahashiDionaRArm
+    WGAugmentShapeDionaRFoot: WGMobAugmentEEWardTakahashiDionaRFoot
+    WGAugmentShapeDionaRHand: WGMobAugmentEEWardTakahashiDionaRHand
+    WGAugmentShapeDionaRLeg: WGMobAugmentEEWardTakahashiDionaRLeg
+    WGAugmentShapeHarpyLLeg: WGMobAugmentEEWardTakahashiHarpyLLeg
+    WGAugmentShapeHarpyRLeg: WGMobAugmentEEWardTakahashiHarpyRLeg
+    WGAugmentShapeMothLFoot: WGMobAugmentEEWardTakahashiMothLFoot
+    WGAugmentShapeMothLHand: WGMobAugmentEEWardTakahashiMothLHand
+    WGAugmentShapeMothRFoot: WGMobAugmentEEWardTakahashiMothRFoot
+    WGAugmentShapeMothRHand: WGMobAugmentEEWardTakahashiMothRHand
+    WGAugmentShapeVoxLHand: WGMobAugmentEEWardTakahashiVoxLHand
+    WGAugmentShapeVoxRHand: WGMobAugmentEEWardTakahashiVoxRHand
+
+- type: wgAugmentStyle
+  id: WGAugmentStyleEEXion
+  name: wg-augment-style-e-e-xion
+  sprites:
+    Head: WGMobAugmentEEXionHead
+    Chest: WGMobAugmentEEXionChest
+    LArm: WGMobAugmentEEXionLArm
+    RArm: WGMobAugmentEEXionRArm
+    LHand: WGMobAugmentEEXionLHand
+    RHand: WGMobAugmentEEXionRHand
+    LLeg: WGMobAugmentEEXionLLeg
+    RLeg: WGMobAugmentEEXionRLeg
+    LFoot: WGMobAugmentEEXionLFoot
+    RFoot: WGMobAugmentEEXionRFoot
+  fitted:
+    WGAugmentShapeDionaLArm: WGMobAugmentEEXionDionaLArm
+    WGAugmentShapeDionaLFoot: WGMobAugmentEEXionDionaLFoot
+    WGAugmentShapeDionaLHand: WGMobAugmentEEXionDionaLHand
+    WGAugmentShapeDionaLLeg: WGMobAugmentEEXionDionaLLeg
+    WGAugmentShapeDionaRArm: WGMobAugmentEEXionDionaRArm
+    WGAugmentShapeDionaRFoot: WGMobAugmentEEXionDionaRFoot
+    WGAugmentShapeDionaRHand: WGMobAugmentEEXionDionaRHand
+    WGAugmentShapeDionaRLeg: WGMobAugmentEEXionDionaRLeg
+    WGAugmentShapeHarpyLLeg: WGMobAugmentEEXionHarpyLLeg
+    WGAugmentShapeHarpyRLeg: WGMobAugmentEEXionHarpyRLeg
+    WGAugmentShapeMothLFoot: WGMobAugmentEEXionMothLFoot
+    WGAugmentShapeMothLHand: WGMobAugmentEEXionMothLHand
+    WGAugmentShapeMothRFoot: WGMobAugmentEEXionMothRFoot
+    WGAugmentShapeMothRHand: WGMobAugmentEEXionMothRHand
+    WGAugmentShapeVoxLHand: WGMobAugmentEEXionVoxLHand
+    WGAugmentShapeVoxRHand: WGMobAugmentEEXionVoxRHand
+
+- type: wgAugmentStyle
+  id: WGAugmentStyleEEZengHu
+  name: wg-augment-style-e-e-zeng-hu
+  sprites:
+    Head: WGMobAugmentEEZengHuHead
+    Chest: WGMobAugmentEEZengHuChest
+    LArm: WGMobAugmentEEZengHuLArm
+    RArm: WGMobAugmentEEZengHuRArm
+    LHand: WGMobAugmentEEZengHuLHand
+    RHand: WGMobAugmentEEZengHuRHand
+    LLeg: WGMobAugmentEEZengHuLLeg
+    RLeg: WGMobAugmentEEZengHuRLeg
+    LFoot: WGMobAugmentEEZengHuLFoot
+    RFoot: WGMobAugmentEEZengHuRFoot
+  fitted:
+    WGAugmentShapeDionaLArm: WGMobAugmentEEZengHuDionaLArm
+    WGAugmentShapeDionaLFoot: WGMobAugmentEEZengHuDionaLFoot
+    WGAugmentShapeDionaLHand: WGMobAugmentEEZengHuDionaLHand
+    WGAugmentShapeDionaLLeg: WGMobAugmentEEZengHuDionaLLeg
+    WGAugmentShapeDionaRArm: WGMobAugmentEEZengHuDionaRArm
+    WGAugmentShapeDionaRFoot: WGMobAugmentEEZengHuDionaRFoot
+    WGAugmentShapeDionaRHand: WGMobAugmentEEZengHuDionaRHand
+    WGAugmentShapeDionaRLeg: WGMobAugmentEEZengHuDionaRLeg
+    WGAugmentShapeHarpyLLeg: WGMobAugmentEEZengHuHarpyLLeg
+    WGAugmentShapeHarpyRLeg: WGMobAugmentEEZengHuHarpyRLeg
+    WGAugmentShapeMothLFoot: WGMobAugmentEEZengHuMothLFoot
+    WGAugmentShapeMothLHand: WGMobAugmentEEZengHuMothLHand
+    WGAugmentShapeMothRFoot: WGMobAugmentEEZengHuMothRFoot
+    WGAugmentShapeMothRHand: WGMobAugmentEEZengHuMothRHand
+    WGAugmentShapeVoxLHand: WGMobAugmentEEZengHuVoxLHand
+    WGAugmentShapeVoxRHand: WGMobAugmentEEZengHuVoxRHand

@@ -1,0 +1,4 @@
+- files: ["mantis_extend.ogg", "mantis_retract1.ogg", "mantis_retract2.ogg"]
+  license: "Custom"
+  copyright: "Taken from Goob Station by way of Wolfgate, which records no author."
+  source: "https://github.com/Goob-Station/Goob-Station"

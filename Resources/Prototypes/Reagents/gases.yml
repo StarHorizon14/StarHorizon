@@ -67,6 +67,10 @@
         time: 5
     Gas:
       effects:
+      - !type:Oxygenate # WOLFGATE(Augments): filter lungs breathe any gas
+        conditions:
+        - !type:OrganType
+          type: IAS
       - !type:Oxygenate
         conditions:
         - !type:OrganType
@@ -154,6 +158,10 @@
         amount: -2.0
     Gas:
       effects:
+      - !type:Oxygenate # WOLFGATE(Augments): filter lungs breathe any gas
+        conditions:
+        - !type:OrganType
+          type: IAS
       - !type:Oxygenate
         conditions:
         - !type:OrganType
@@ -166,6 +174,9 @@
             Poison:
               1
         conditions:
+        - !type:OrganType # WOLFGATE(Augments): filter lungs
+          type: IAS
+          shouldHave: false
         - !type:OrganType
           type: OrganBio
           shouldHave: false
@@ -173,6 +184,9 @@
       - !type:AdjustAlert
         alertType: Toxins
         conditions:
+          - !type:OrganType # WOLFGATE(Augments): filter lungs
+            type: IAS
+            shouldHave: false
           - !type:ReagentThreshold
             min: 1.5
           - !type:OrganType
@@ -274,6 +288,10 @@
         factor: -4
     Gas:
       effects:
+      - !type:Oxygenate # WOLFGATE(Augments): filter lungs breathe any gas
+        conditions:
+        - !type:OrganType
+          type: IAS
       - !type:Oxygenate
         conditions:
         - !type:OrganType
@@ -288,6 +306,9 @@
           type: Plant
       - !type:HealthChange
         conditions:
+        - !type:OrganType # WOLFGATE(Augments): filter lungs
+          type: IAS
+          shouldHave: false
         - !type:OrganType
           type: Plant
           shouldHave: false
@@ -306,6 +327,9 @@
               0.8
       - !type:Oxygenate # carbon dioxide displaces oxygen from the bloodstream, causing asphyxiation
         conditions:
+        - !type:OrganType # WOLFGATE(Augments): filter lungs
+          type: IAS
+          shouldHave: false
         - !type:OrganType
           type: Plant
           shouldHave: false
@@ -332,6 +356,10 @@
             Cold: 1 # liquid nitrogen is cold
     Gas:
       effects:
+      - !type:Oxygenate # WOLFGATE(Augments): filter lungs breathe any gas
+        conditions:
+        - !type:OrganType
+          type: IAS
       - !type:Oxygenate
         conditions:
         - !type:OrganType
@@ -382,6 +410,10 @@
             Poison: 2
     Gas:
       effects:
+      - !type:Oxygenate # WOLFGATE(Augments): filter lungs breathe any gas
+        conditions:
+        - !type:OrganType
+          type: IAS
       - !type:Emote
         conditions:
         - !type:ReagentThreshold
@@ -418,6 +450,9 @@
         probability: 0.1
       - !type:MovespeedModifier
         conditions:
+        - !type:OrganType # WOLFGATE(Augments): filter lungs
+          type: IAS
+          shouldHave: false
         - !type:ReagentThreshold
           reagent: NitrousOxide
           min: 1
@@ -428,6 +463,9 @@
         sprintSpeedModifier: 0.65
       - !type:ModifyStatusEffect
         conditions:
+        - !type:OrganType # WOLFGATE(Augments): filter lungs
+          type: IAS
+          shouldHave: false
         - !type:ReagentThreshold
           reagent: NitrousOxide
           min: 1.8
@@ -439,6 +477,9 @@
         type: Add
       - !type:HealthChange
         conditions:
+        - !type:OrganType # WOLFGATE(Augments): filter lungs
+          type: IAS
+          shouldHave: false
         - !type:ReagentThreshold
           reagent: NitrousOxide
           min: 3.5
@@ -496,6 +537,9 @@
       effects:
       - !type:HealthChange
         conditions:
+        - !type:OrganType # WOLFGATE(Augments): filter lungs
+          type: IAS
+          shouldHave: false
         - !type:ReagentThreshold
           reagent: Frezon
           min: 0.5
@@ -516,6 +560,9 @@
       - !type:Drunk
         boozePower: 500
         conditions:
+        - !type:OrganType # WOLFGATE(Augments): filter lungs
+          type: IAS
+          shouldHave: false
         - !type:ReagentThreshold
           reagent: Frezon
           min: 1
@@ -524,6 +571,9 @@
         messages: [ "frezon-lungs-cold" ]
         probability: 0.1
         conditions:
+        - !type:OrganType # WOLFGATE(Augments): filter lungs
+          type: IAS
+          shouldHave: false
         - !type:ReagentThreshold
           reagent: Frezon
           min: 0.5
@@ -533,6 +583,9 @@
         messages: [ "frezon-euphoric" ]
         probability: 0.1
         conditions:
+        - !type:OrganType # WOLFGATE(Augments): filter lungs
+          type: IAS
+          shouldHave: false
         - !type:ReagentThreshold
           reagent: Frezon
           min: 1

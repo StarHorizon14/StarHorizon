@@ -32,6 +32,11 @@ public sealed class MeleeHitEvent : HandledEntityEventArgs
     public DamageSpecifier BonusDamage = new();
 
     /// <summary>
+    ///     WOLFGATE: Damage added after modifiers.
+    /// </summary>
+    public DamageSpecifier PostModifierDamage = new();
+
+    /// <summary>
     ///     A set containing every hit entity. Can be zero.
     /// </summary>
     public IReadOnlySet<EntityUid> HitEntities;

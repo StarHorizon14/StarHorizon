@@ -32,10 +32,13 @@
     onAdd:
     - type: FlashImmunity
     - type: EyeProtection
-    # WG-PORT(Augments): WGHudEyes, an action that switches the HUD off
-    - type: ShowJobIcons
-    - type: ShowMindShieldIcons
-    - type: ShowCriminalRecordIcons
+    # WOLFGATE(Augments): the HUD can be switched off with an action
+    - type: WGHudEyes
+      action: WGActionToggleSecHudEyes
+      components:
+      - type: ShowJobIcons
+      - type: ShowMindShieldIcons
+      - type: ShowCriminalRecordIcons
 
 - type: entity
   parent: BaseCyberneticEyes
@@ -47,10 +50,13 @@
     onAdd:
     - type: FlashImmunity
     - type: EyeProtection
-    # WG-PORT(Augments): WGHudEyes, an action that switches the HUD off
-    - type: ShowHealthBars
-      damageContainers:
-      - Biological
-    - type: ShowHealthIcons
-      damageContainers:
-      - Biological
+    # WOLFGATE(Augments): the HUD can be switched off with an action
+    - type: WGHudEyes
+      action: WGActionToggleMedHudEyes
+      components:
+      - type: ShowHealthBars
+        damageContainers:
+        - Biological
+      - type: ShowHealthIcons
+        damageContainers:
+        - Biological

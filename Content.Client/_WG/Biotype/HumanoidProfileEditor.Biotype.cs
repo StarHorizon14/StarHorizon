@@ -91,7 +91,7 @@ public sealed partial class HumanoidProfileEditor
         RefreshLoadouts();
 
         // The other biotype's body has other parts and organs.
-        // WG-PORT(Augments): UpdateAugments();
+        UpdateAugments();
     }
 
     /// <summary>The tooltip line naming the biotypes that can't take the trait, or null when it lists none.</summary>

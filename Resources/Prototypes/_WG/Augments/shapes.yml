@@ -1,0 +1,83 @@
+# Limb outlines bodies draw that differ from the human's, each with the base sprites that draw it.
+# Written by Tools/_WG/Augments/port.py; don't edit by hand.
+
+- type: wgAugmentShape
+  id: WGAugmentShapeDionaLArm
+  baseSprites:
+  - MobDionaLArm
+
+- type: wgAugmentShape
+  id: WGAugmentShapeDionaLFoot
+  baseSprites:
+  - MobDionaLFoot
+
+- type: wgAugmentShape
+  id: WGAugmentShapeDionaLHand
+  baseSprites:
+  - MobDionaLHand
+
+- type: wgAugmentShape
+  id: WGAugmentShapeDionaLLeg
+  baseSprites:
+  - MobDionaLLeg
+
+- type: wgAugmentShape
+  id: WGAugmentShapeDionaRArm
+  baseSprites:
+  - MobDionaRArm
+
+- type: wgAugmentShape
+  id: WGAugmentShapeDionaRFoot
+  baseSprites:
+  - MobDionaRFoot
+
+- type: wgAugmentShape
+  id: WGAugmentShapeDionaRHand
+  baseSprites:
+  - MobDionaRHand
+
+- type: wgAugmentShape
+  id: WGAugmentShapeDionaRLeg
+  baseSprites:
+  - MobDionaRLeg
+
+- type: wgAugmentShape
+  id: WGAugmentShapeHarpyLLeg
+  baseSprites:
+  - MobHarpyLLeg
+
+- type: wgAugmentShape
+  id: WGAugmentShapeHarpyRLeg
+  baseSprites:
+  - MobHarpyRLeg
+
+- type: wgAugmentShape
+  id: WGAugmentShapeMothLFoot
+  baseSprites:
+  - MobMothLFoot
+
+- type: wgAugmentShape
+  id: WGAugmentShapeMothLHand
+  baseSprites:
+  - MobMothLHand
+
+- type: wgAugmentShape
+  id: WGAugmentShapeMothRFoot
+  baseSprites:
+  - MobMothRFoot
+
+- type: wgAugmentShape
+  id: WGAugmentShapeMothRHand
+  baseSprites:
+  - MobMothRHand
+
+- type: wgAugmentShape
+  id: WGAugmentShapeVoxLHand
+  baseSprites:
+  - MobVoxLHand
+
+- type: wgAugmentShape
+  id: WGAugmentShapeVoxRHand
+  baseSprites:
+  - MobVoxRHand
+

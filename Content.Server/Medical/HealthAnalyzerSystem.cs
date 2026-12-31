@@ -312,6 +312,7 @@ public sealed partial class HealthAnalyzerSystem : EntitySystem
             Chemicals = BuildChemicalInfo(entity, bloodstream),
             VitalDamage = BuildVitalDamage(entity),
             Conditions = _wgConditions.Build(entity), // WOLFGATE(WolfChem): drug levels, held effects and dependence
+            Augments = _wgAugments.ReadInstalled(entity), // WOLFGATE(Augments): the cyberware in the body
             // WOLFGATE END
         };
 

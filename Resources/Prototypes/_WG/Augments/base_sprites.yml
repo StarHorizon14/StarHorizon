@@ -1,0 +1,5778 @@
+# Base sprites for the augment styles. Written by Tools/_WG/Augments/port.py; don't edit by hand.
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentCyborgHead
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/cyborg.rsi
+    state: head
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentCyborgChest
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/cyborg.rsi
+    state: torso
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentCyborgLArm
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/cyborg.rsi
+    state: l_arm
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentCyborgRArm
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/cyborg.rsi
+    state: r_arm
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentCyborgLHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/cyborg.rsi
+    state: l_hand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentCyborgRHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/cyborg.rsi
+    state: r_hand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentCyborgLLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/cyborg.rsi
+    state: l_leg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentCyborgRLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/cyborg.rsi
+    state: r_leg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentCyborgLFoot
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/cyborg.rsi
+    state: l_foot
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentCyborgRFoot
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/cyborg.rsi
+    state: r_foot
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentCyborgDionaLArm
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/cyborg.rsi
+    state: l_arm_dionalarm
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentCyborgDionaLFoot
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/cyborg.rsi
+    state: l_foot_dionalfoot
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentCyborgDionaLHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/cyborg.rsi
+    state: l_hand_dionalhand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentCyborgDionaLLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/cyborg.rsi
+    state: l_leg_dionalleg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentCyborgDionaRArm
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/cyborg.rsi
+    state: r_arm_dionararm
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentCyborgDionaRFoot
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/cyborg.rsi
+    state: r_foot_dionarfoot
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentCyborgDionaRHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/cyborg.rsi
+    state: r_hand_dionarhand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentCyborgDionaRLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/cyborg.rsi
+    state: r_leg_dionarleg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentCyborgHarpyLLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/cyborg.rsi
+    state: l_leg_harpylleg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentCyborgHarpyRLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/cyborg.rsi
+    state: r_leg_harpyrleg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentCyborgMothLFoot
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/cyborg.rsi
+    state: l_foot_mothlfoot
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentCyborgMothLHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/cyborg.rsi
+    state: l_hand_mothlhand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentCyborgMothRFoot
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/cyborg.rsi
+    state: r_foot_mothrfoot
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentCyborgMothRHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/cyborg.rsi
+    state: r_hand_mothrhand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentCyborgVoxLHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/cyborg.rsi
+    state: l_hand_voxlhand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentCyborgVoxRHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/cyborg.rsi
+    state: r_hand_voxrhand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentSurplusLArm
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/surplus.rsi
+    state: l_arm
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentSurplusRArm
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/surplus.rsi
+    state: r_arm
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentSurplusLHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/surplus.rsi
+    state: l_hand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentSurplusRHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/surplus.rsi
+    state: r_hand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentSurplusLLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/surplus.rsi
+    state: l_leg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentSurplusRLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/surplus.rsi
+    state: r_leg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentSurplusLFoot
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/surplus.rsi
+    state: l_foot
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentSurplusRFoot
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/surplus.rsi
+    state: r_foot
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentSurplusDionaLArm
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/surplus.rsi
+    state: l_arm_dionalarm
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentSurplusDionaLFoot
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/surplus.rsi
+    state: l_foot_dionalfoot
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentSurplusDionaLHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/surplus.rsi
+    state: l_hand_dionalhand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentSurplusDionaLLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/surplus.rsi
+    state: l_leg_dionalleg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentSurplusDionaRArm
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/surplus.rsi
+    state: r_arm_dionararm
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentSurplusDionaRFoot
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/surplus.rsi
+    state: r_foot_dionarfoot
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentSurplusDionaRHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/surplus.rsi
+    state: r_hand_dionarhand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentSurplusDionaRLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/surplus.rsi
+    state: r_leg_dionarleg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentSurplusHarpyLLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/surplus.rsi
+    state: l_leg_harpylleg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentSurplusHarpyRLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/surplus.rsi
+    state: r_leg_harpyrleg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentSurplusMothLFoot
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/surplus.rsi
+    state: l_foot_mothlfoot
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentSurplusMothLHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/surplus.rsi
+    state: l_hand_mothlhand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentSurplusMothRFoot
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/surplus.rsi
+    state: r_foot_mothrfoot
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentSurplusMothRHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/surplus.rsi
+    state: r_hand_mothrhand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentSurplusVoxLHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/surplus.rsi
+    state: l_hand_voxlhand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentSurplusVoxRHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/surplus.rsi
+    state: r_hand_voxrhand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentAdvancedLArm
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/advanced.rsi
+    state: l_arm
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentAdvancedRArm
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/advanced.rsi
+    state: r_arm
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentAdvancedLHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/advanced.rsi
+    state: l_hand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentAdvancedRHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/advanced.rsi
+    state: r_hand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentAdvancedLLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/advanced.rsi
+    state: l_leg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentAdvancedRLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/advanced.rsi
+    state: r_leg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentAdvancedLFoot
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/advanced.rsi
+    state: l_foot
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentAdvancedRFoot
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/advanced.rsi
+    state: r_foot
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentAdvancedDionaLArm
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/advanced.rsi
+    state: l_arm_dionalarm
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentAdvancedDionaLFoot
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/advanced.rsi
+    state: l_foot_dionalfoot
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentAdvancedDionaLHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/advanced.rsi
+    state: l_hand_dionalhand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentAdvancedDionaLLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/advanced.rsi
+    state: l_leg_dionalleg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentAdvancedDionaRArm
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/advanced.rsi
+    state: r_arm_dionararm
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentAdvancedDionaRFoot
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/advanced.rsi
+    state: r_foot_dionarfoot
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentAdvancedDionaRHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/advanced.rsi
+    state: r_hand_dionarhand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentAdvancedDionaRLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/advanced.rsi
+    state: r_leg_dionarleg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentAdvancedHarpyLLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/advanced.rsi
+    state: l_leg_harpylleg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentAdvancedHarpyRLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/advanced.rsi
+    state: r_leg_harpyrleg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentAdvancedMothLFoot
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/advanced.rsi
+    state: l_foot_mothlfoot
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentAdvancedMothLHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/advanced.rsi
+    state: l_hand_mothlhand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentAdvancedMothRFoot
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/advanced.rsi
+    state: r_foot_mothrfoot
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentAdvancedMothRHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/advanced.rsi
+    state: r_hand_mothrhand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentAdvancedVoxLHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/advanced.rsi
+    state: l_hand_voxlhand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentAdvancedVoxRHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/advanced.rsi
+    state: r_hand_voxrhand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEngineeringHead
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/engineering.rsi
+    state: head
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEngineeringChest
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/engineering.rsi
+    state: torso
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEngineeringLArm
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/engineering.rsi
+    state: l_arm
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEngineeringRArm
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/engineering.rsi
+    state: r_arm
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEngineeringLHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/engineering.rsi
+    state: l_hand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEngineeringRHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/engineering.rsi
+    state: r_hand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEngineeringLLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/engineering.rsi
+    state: l_leg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEngineeringRLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/engineering.rsi
+    state: r_leg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEngineeringLFoot
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/engineering.rsi
+    state: l_foot
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEngineeringRFoot
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/engineering.rsi
+    state: r_foot
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEngineeringDionaLArm
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/engineering.rsi
+    state: l_arm_dionalarm
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEngineeringDionaLFoot
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/engineering.rsi
+    state: l_foot_dionalfoot
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEngineeringDionaLHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/engineering.rsi
+    state: l_hand_dionalhand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEngineeringDionaLLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/engineering.rsi
+    state: l_leg_dionalleg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEngineeringDionaRArm
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/engineering.rsi
+    state: r_arm_dionararm
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEngineeringDionaRFoot
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/engineering.rsi
+    state: r_foot_dionarfoot
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEngineeringDionaRHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/engineering.rsi
+    state: r_hand_dionarhand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEngineeringDionaRLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/engineering.rsi
+    state: r_leg_dionarleg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEngineeringHarpyLLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/engineering.rsi
+    state: l_leg_harpylleg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEngineeringHarpyRLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/engineering.rsi
+    state: r_leg_harpyrleg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEngineeringMothLFoot
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/engineering.rsi
+    state: l_foot_mothlfoot
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEngineeringMothLHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/engineering.rsi
+    state: l_hand_mothlhand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEngineeringMothRFoot
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/engineering.rsi
+    state: r_foot_mothrfoot
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEngineeringMothRHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/engineering.rsi
+    state: r_hand_mothrhand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEngineeringVoxLHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/engineering.rsi
+    state: l_hand_voxlhand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEngineeringVoxRHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/engineering.rsi
+    state: r_hand_voxrhand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentMiningHead
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/mining.rsi
+    state: head
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentMiningChest
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/mining.rsi
+    state: torso
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentMiningLArm
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/mining.rsi
+    state: l_arm
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentMiningRArm
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/mining.rsi
+    state: r_arm
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentMiningLHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/mining.rsi
+    state: l_hand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentMiningRHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/mining.rsi
+    state: r_hand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentMiningLLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/mining.rsi
+    state: l_leg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentMiningRLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/mining.rsi
+    state: r_leg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentMiningLFoot
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/mining.rsi
+    state: l_foot
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentMiningRFoot
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/mining.rsi
+    state: r_foot
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentMiningDionaLArm
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/mining.rsi
+    state: l_arm_dionalarm
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentMiningDionaLFoot
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/mining.rsi
+    state: l_foot_dionalfoot
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentMiningDionaLHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/mining.rsi
+    state: l_hand_dionalhand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentMiningDionaLLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/mining.rsi
+    state: l_leg_dionalleg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentMiningDionaRArm
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/mining.rsi
+    state: r_arm_dionararm
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentMiningDionaRFoot
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/mining.rsi
+    state: r_foot_dionarfoot
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentMiningDionaRHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/mining.rsi
+    state: r_hand_dionarhand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentMiningDionaRLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/mining.rsi
+    state: r_leg_dionarleg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentMiningHarpyLLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/mining.rsi
+    state: l_leg_harpylleg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentMiningHarpyRLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/mining.rsi
+    state: r_leg_harpyrleg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentMiningMothLFoot
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/mining.rsi
+    state: l_foot_mothlfoot
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentMiningMothLHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/mining.rsi
+    state: l_hand_mothlhand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentMiningMothRFoot
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/mining.rsi
+    state: r_foot_mothrfoot
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentMiningMothRHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/mining.rsi
+    state: r_hand_mothrhand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentMiningVoxLHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/mining.rsi
+    state: l_hand_voxlhand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentMiningVoxRHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/mining.rsi
+    state: r_hand_voxrhand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentSecurityHead
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/security.rsi
+    state: head
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentSecurityChest
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/security.rsi
+    state: torso
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentSecurityLArm
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/security.rsi
+    state: l_arm
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentSecurityRArm
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/security.rsi
+    state: r_arm
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentSecurityLHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/security.rsi
+    state: l_hand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentSecurityRHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/security.rsi
+    state: r_hand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentSecurityLLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/security.rsi
+    state: l_leg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentSecurityRLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/security.rsi
+    state: r_leg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentSecurityLFoot
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/security.rsi
+    state: l_foot
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentSecurityRFoot
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/security.rsi
+    state: r_foot
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentSecurityDionaLArm
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/security.rsi
+    state: l_arm_dionalarm
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentSecurityDionaLFoot
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/security.rsi
+    state: l_foot_dionalfoot
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentSecurityDionaLHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/security.rsi
+    state: l_hand_dionalhand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentSecurityDionaLLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/security.rsi
+    state: l_leg_dionalleg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentSecurityDionaRArm
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/security.rsi
+    state: r_arm_dionararm
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentSecurityDionaRFoot
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/security.rsi
+    state: r_foot_dionarfoot
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentSecurityDionaRHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/security.rsi
+    state: r_hand_dionarhand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentSecurityDionaRLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/security.rsi
+    state: r_leg_dionarleg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentSecurityHarpyLLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/security.rsi
+    state: l_leg_harpylleg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentSecurityHarpyRLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/security.rsi
+    state: r_leg_harpyrleg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentSecurityMothLFoot
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/security.rsi
+    state: l_foot_mothlfoot
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentSecurityMothLHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/security.rsi
+    state: l_hand_mothlhand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentSecurityMothRFoot
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/security.rsi
+    state: r_foot_mothrfoot
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentSecurityMothRHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/security.rsi
+    state: r_hand_mothrhand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentSecurityVoxLHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/security.rsi
+    state: l_hand_voxlhand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentSecurityVoxRHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/security.rsi
+    state: r_hand_voxrhand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentScrappyHead
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/scrappy.rsi
+    state: head
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentScrappyChest
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/scrappy.rsi
+    state: torso
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentScrappyLArm
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/scrappy.rsi
+    state: l_arm
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentScrappyRArm
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/scrappy.rsi
+    state: r_arm
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentScrappyLHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/scrappy.rsi
+    state: l_hand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentScrappyRHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/scrappy.rsi
+    state: r_hand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentScrappyLLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/scrappy.rsi
+    state: l_leg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentScrappyRLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/scrappy.rsi
+    state: r_leg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentScrappyLFoot
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/scrappy.rsi
+    state: l_foot
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentScrappyRFoot
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/scrappy.rsi
+    state: r_foot
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentScrappyDionaLArm
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/scrappy.rsi
+    state: l_arm_dionalarm
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentScrappyDionaLFoot
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/scrappy.rsi
+    state: l_foot_dionalfoot
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentScrappyDionaLHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/scrappy.rsi
+    state: l_hand_dionalhand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentScrappyDionaLLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/scrappy.rsi
+    state: l_leg_dionalleg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentScrappyDionaRArm
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/scrappy.rsi
+    state: r_arm_dionararm
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentScrappyDionaRFoot
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/scrappy.rsi
+    state: r_foot_dionarfoot
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentScrappyDionaRHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/scrappy.rsi
+    state: r_hand_dionarhand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentScrappyDionaRLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/scrappy.rsi
+    state: r_leg_dionarleg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentScrappyHarpyLLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/scrappy.rsi
+    state: l_leg_harpylleg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentScrappyHarpyRLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/scrappy.rsi
+    state: r_leg_harpyrleg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentScrappyMothLFoot
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/scrappy.rsi
+    state: l_foot_mothlfoot
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentScrappyMothLHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/scrappy.rsi
+    state: l_hand_mothlhand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentScrappyMothRFoot
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/scrappy.rsi
+    state: r_foot_mothrfoot
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentScrappyMothRHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/scrappy.rsi
+    state: r_hand_mothrhand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentScrappyVoxLHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/scrappy.rsi
+    state: l_hand_voxlhand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentScrappyVoxRHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/scrappy.rsi
+    state: r_hand_voxrhand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentScrappyTintedHead
+  matchSkin: true
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/scrappytinted.rsi
+    state: head
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentScrappyTintedChest
+  matchSkin: true
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/scrappytinted.rsi
+    state: torso
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentScrappyTintedLArm
+  matchSkin: true
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/scrappytinted.rsi
+    state: l_arm
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentScrappyTintedRArm
+  matchSkin: true
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/scrappytinted.rsi
+    state: r_arm
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentScrappyTintedLHand
+  matchSkin: true
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/scrappytinted.rsi
+    state: l_hand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentScrappyTintedRHand
+  matchSkin: true
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/scrappytinted.rsi
+    state: r_hand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentScrappyTintedLLeg
+  matchSkin: true
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/scrappytinted.rsi
+    state: l_leg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentScrappyTintedRLeg
+  matchSkin: true
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/scrappytinted.rsi
+    state: r_leg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentScrappyTintedLFoot
+  matchSkin: true
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/scrappytinted.rsi
+    state: l_foot
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentScrappyTintedRFoot
+  matchSkin: true
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/scrappytinted.rsi
+    state: r_foot
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentScrappyTintedDionaLArm
+  matchSkin: true
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/scrappytinted.rsi
+    state: l_arm_dionalarm
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentScrappyTintedDionaLFoot
+  matchSkin: true
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/scrappytinted.rsi
+    state: l_foot_dionalfoot
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentScrappyTintedDionaLHand
+  matchSkin: true
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/scrappytinted.rsi
+    state: l_hand_dionalhand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentScrappyTintedDionaLLeg
+  matchSkin: true
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/scrappytinted.rsi
+    state: l_leg_dionalleg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentScrappyTintedDionaRArm
+  matchSkin: true
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/scrappytinted.rsi
+    state: r_arm_dionararm
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentScrappyTintedDionaRFoot
+  matchSkin: true
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/scrappytinted.rsi
+    state: r_foot_dionarfoot
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentScrappyTintedDionaRHand
+  matchSkin: true
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/scrappytinted.rsi
+    state: r_hand_dionarhand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentScrappyTintedDionaRLeg
+  matchSkin: true
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/scrappytinted.rsi
+    state: r_leg_dionarleg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentScrappyTintedHarpyLLeg
+  matchSkin: true
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/scrappytinted.rsi
+    state: l_leg_harpylleg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentScrappyTintedHarpyRLeg
+  matchSkin: true
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/scrappytinted.rsi
+    state: r_leg_harpyrleg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentScrappyTintedMothLFoot
+  matchSkin: true
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/scrappytinted.rsi
+    state: l_foot_mothlfoot
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentScrappyTintedMothLHand
+  matchSkin: true
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/scrappytinted.rsi
+    state: l_hand_mothlhand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentScrappyTintedMothRFoot
+  matchSkin: true
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/scrappytinted.rsi
+    state: r_foot_mothrfoot
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentScrappyTintedMothRHand
+  matchSkin: true
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/scrappytinted.rsi
+    state: r_hand_mothrhand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentScrappyTintedVoxLHand
+  matchSkin: true
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/scrappytinted.rsi
+    state: l_hand_voxlhand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentScrappyTintedVoxRHand
+  matchSkin: true
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/scrappytinted.rsi
+    state: r_hand_voxrhand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentMorpheusHead
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/morpheus.rsi
+    state: head
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentMorpheusChest
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/morpheus.rsi
+    state: torso
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentMorpheusLArm
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/morpheus.rsi
+    state: l_arm
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentMorpheusRArm
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/morpheus.rsi
+    state: r_arm
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentMorpheusLHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/morpheus.rsi
+    state: l_hand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentMorpheusRHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/morpheus.rsi
+    state: r_hand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentMorpheusLLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/morpheus.rsi
+    state: l_leg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentMorpheusRLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/morpheus.rsi
+    state: r_leg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentMorpheusLFoot
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/morpheus.rsi
+    state: l_foot
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentMorpheusRFoot
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/morpheus.rsi
+    state: r_foot
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentMorpheusDionaLArm
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/morpheus.rsi
+    state: l_arm_dionalarm
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentMorpheusDionaLFoot
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/morpheus.rsi
+    state: l_foot_dionalfoot
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentMorpheusDionaLHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/morpheus.rsi
+    state: l_hand_dionalhand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentMorpheusDionaLLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/morpheus.rsi
+    state: l_leg_dionalleg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentMorpheusDionaRArm
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/morpheus.rsi
+    state: r_arm_dionararm
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentMorpheusDionaRFoot
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/morpheus.rsi
+    state: r_foot_dionarfoot
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentMorpheusDionaRHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/morpheus.rsi
+    state: r_hand_dionarhand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentMorpheusDionaRLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/morpheus.rsi
+    state: r_leg_dionarleg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentMorpheusHarpyLLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/morpheus.rsi
+    state: l_leg_harpylleg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentMorpheusHarpyRLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/morpheus.rsi
+    state: r_leg_harpyrleg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentMorpheusMothLFoot
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/morpheus.rsi
+    state: l_foot_mothlfoot
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentMorpheusMothLHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/morpheus.rsi
+    state: l_hand_mothlhand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentMorpheusMothRFoot
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/morpheus.rsi
+    state: r_foot_mothrfoot
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentMorpheusMothRHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/morpheus.rsi
+    state: r_hand_mothrhand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentMorpheusVoxLHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/morpheus.rsi
+    state: l_hand_voxlhand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentMorpheusVoxRHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/morpheus.rsi
+    state: r_hand_voxrhand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentBishopHead
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/bishop.rsi
+    state: head
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentBishopChest
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/bishop.rsi
+    state: torso
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentBishopLArm
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/bishop.rsi
+    state: l_arm
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentBishopRArm
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/bishop.rsi
+    state: r_arm
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentBishopLHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/bishop.rsi
+    state: l_hand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentBishopRHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/bishop.rsi
+    state: r_hand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentBishopLLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/bishop.rsi
+    state: l_leg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentBishopRLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/bishop.rsi
+    state: r_leg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentBishopLFoot
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/bishop.rsi
+    state: l_foot
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentBishopRFoot
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/bishop.rsi
+    state: r_foot
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentBishopDionaLArm
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/bishop.rsi
+    state: l_arm_dionalarm
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentBishopDionaLFoot
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/bishop.rsi
+    state: l_foot_dionalfoot
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentBishopDionaLHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/bishop.rsi
+    state: l_hand_dionalhand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentBishopDionaLLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/bishop.rsi
+    state: l_leg_dionalleg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentBishopDionaRArm
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/bishop.rsi
+    state: r_arm_dionararm
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentBishopDionaRFoot
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/bishop.rsi
+    state: r_foot_dionarfoot
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentBishopDionaRHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/bishop.rsi
+    state: r_hand_dionarhand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentBishopDionaRLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/bishop.rsi
+    state: r_leg_dionarleg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentBishopHarpyLLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/bishop.rsi
+    state: l_leg_harpylleg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentBishopHarpyRLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/bishop.rsi
+    state: r_leg_harpyrleg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentBishopMothLFoot
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/bishop.rsi
+    state: l_foot_mothlfoot
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentBishopMothLHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/bishop.rsi
+    state: l_hand_mothlhand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentBishopMothRFoot
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/bishop.rsi
+    state: r_foot_mothrfoot
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentBishopMothRHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/bishop.rsi
+    state: r_hand_mothrhand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentBishopVoxLHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/bishop.rsi
+    state: l_hand_voxlhand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentBishopVoxRHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/bishop.rsi
+    state: r_hand_voxrhand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentBishop2Head
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/bishop2.rsi
+    state: head
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentBishop2Chest
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/bishop2.rsi
+    state: torso
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentBishop2LArm
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/bishop2.rsi
+    state: l_arm
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentBishop2RArm
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/bishop2.rsi
+    state: r_arm
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentBishop2LHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/bishop2.rsi
+    state: l_hand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentBishop2RHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/bishop2.rsi
+    state: r_hand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentBishop2LLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/bishop2.rsi
+    state: l_leg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentBishop2RLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/bishop2.rsi
+    state: r_leg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentBishop2LFoot
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/bishop2.rsi
+    state: l_foot
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentBishop2RFoot
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/bishop2.rsi
+    state: r_foot
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentBishop2DionaLArm
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/bishop2.rsi
+    state: l_arm_dionalarm
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentBishop2DionaLFoot
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/bishop2.rsi
+    state: l_foot_dionalfoot
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentBishop2DionaLHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/bishop2.rsi
+    state: l_hand_dionalhand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentBishop2DionaLLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/bishop2.rsi
+    state: l_leg_dionalleg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentBishop2DionaRArm
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/bishop2.rsi
+    state: r_arm_dionararm
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentBishop2DionaRFoot
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/bishop2.rsi
+    state: r_foot_dionarfoot
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentBishop2DionaRHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/bishop2.rsi
+    state: r_hand_dionarhand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentBishop2DionaRLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/bishop2.rsi
+    state: r_leg_dionarleg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentBishop2HarpyLLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/bishop2.rsi
+    state: l_leg_harpylleg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentBishop2HarpyRLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/bishop2.rsi
+    state: r_leg_harpyrleg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentBishop2MothLFoot
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/bishop2.rsi
+    state: l_foot_mothlfoot
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentBishop2MothLHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/bishop2.rsi
+    state: l_hand_mothlhand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentBishop2MothRFoot
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/bishop2.rsi
+    state: r_foot_mothrfoot
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentBishop2MothRHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/bishop2.rsi
+    state: r_hand_mothrhand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentBishop2VoxLHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/bishop2.rsi
+    state: l_hand_voxlhand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentBishop2VoxRHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/bishop2.rsi
+    state: r_hand_voxrhand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentE3NHead
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/e3n.rsi
+    state: head
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentE3NChest
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/e3n.rsi
+    state: torso
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentE3NLArm
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/e3n.rsi
+    state: l_arm
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentE3NRArm
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/e3n.rsi
+    state: r_arm
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentE3NLHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/e3n.rsi
+    state: l_hand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentE3NRHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/e3n.rsi
+    state: r_hand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentE3NLLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/e3n.rsi
+    state: l_leg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentE3NRLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/e3n.rsi
+    state: r_leg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentE3NLFoot
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/e3n.rsi
+    state: l_foot
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentE3NRFoot
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/e3n.rsi
+    state: r_foot
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentE3NDionaLArm
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/e3n.rsi
+    state: l_arm_dionalarm
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentE3NDionaLFoot
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/e3n.rsi
+    state: l_foot_dionalfoot
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentE3NDionaLHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/e3n.rsi
+    state: l_hand_dionalhand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentE3NDionaLLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/e3n.rsi
+    state: l_leg_dionalleg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentE3NDionaRArm
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/e3n.rsi
+    state: r_arm_dionararm
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentE3NDionaRFoot
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/e3n.rsi
+    state: r_foot_dionarfoot
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentE3NDionaRHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/e3n.rsi
+    state: r_hand_dionarhand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentE3NDionaRLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/e3n.rsi
+    state: r_leg_dionarleg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentE3NHarpyLLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/e3n.rsi
+    state: l_leg_harpylleg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentE3NHarpyRLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/e3n.rsi
+    state: r_leg_harpyrleg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentE3NMothLFoot
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/e3n.rsi
+    state: l_foot_mothlfoot
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentE3NMothLHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/e3n.rsi
+    state: l_hand_mothlhand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentE3NMothRFoot
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/e3n.rsi
+    state: r_foot_mothrfoot
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentE3NMothRHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/e3n.rsi
+    state: r_hand_mothrhand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentE3NVoxLHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/e3n.rsi
+    state: l_hand_voxlhand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentE3NVoxRHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/e3n.rsi
+    state: r_hand_voxrhand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentHephaestusHead
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/hephaestus.rsi
+    state: head
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentHephaestusChest
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/hephaestus.rsi
+    state: torso
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentHephaestusLArm
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/hephaestus.rsi
+    state: l_arm
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentHephaestusRArm
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/hephaestus.rsi
+    state: r_arm
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentHephaestusLHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/hephaestus.rsi
+    state: l_hand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentHephaestusRHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/hephaestus.rsi
+    state: r_hand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentHephaestusLLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/hephaestus.rsi
+    state: l_leg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentHephaestusRLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/hephaestus.rsi
+    state: r_leg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentHephaestusLFoot
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/hephaestus.rsi
+    state: l_foot
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentHephaestusRFoot
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/hephaestus.rsi
+    state: r_foot
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentHephaestusDionaLArm
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/hephaestus.rsi
+    state: l_arm_dionalarm
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentHephaestusDionaLFoot
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/hephaestus.rsi
+    state: l_foot_dionalfoot
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentHephaestusDionaLHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/hephaestus.rsi
+    state: l_hand_dionalhand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentHephaestusDionaLLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/hephaestus.rsi
+    state: l_leg_dionalleg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentHephaestusDionaRArm
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/hephaestus.rsi
+    state: r_arm_dionararm
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentHephaestusDionaRFoot
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/hephaestus.rsi
+    state: r_foot_dionarfoot
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentHephaestusDionaRHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/hephaestus.rsi
+    state: r_hand_dionarhand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentHephaestusDionaRLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/hephaestus.rsi
+    state: r_leg_dionarleg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentHephaestusHarpyLLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/hephaestus.rsi
+    state: l_leg_harpylleg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentHephaestusHarpyRLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/hephaestus.rsi
+    state: r_leg_harpyrleg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentHephaestusMothLFoot
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/hephaestus.rsi
+    state: l_foot_mothlfoot
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentHephaestusMothLHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/hephaestus.rsi
+    state: l_hand_mothlhand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentHephaestusMothRFoot
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/hephaestus.rsi
+    state: r_foot_mothrfoot
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentHephaestusMothRHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/hephaestus.rsi
+    state: r_hand_mothrhand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentHephaestusVoxLHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/hephaestus.rsi
+    state: l_hand_voxlhand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentHephaestusVoxRHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/hephaestus.rsi
+    state: r_hand_voxrhand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentHephaestus2Head
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/hephaestus2.rsi
+    state: head
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentHephaestus2Chest
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/hephaestus2.rsi
+    state: torso
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentHephaestus2LArm
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/hephaestus2.rsi
+    state: l_arm
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentHephaestus2RArm
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/hephaestus2.rsi
+    state: r_arm
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentHephaestus2LHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/hephaestus2.rsi
+    state: l_hand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentHephaestus2RHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/hephaestus2.rsi
+    state: r_hand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentHephaestus2LLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/hephaestus2.rsi
+    state: l_leg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentHephaestus2RLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/hephaestus2.rsi
+    state: r_leg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentHephaestus2LFoot
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/hephaestus2.rsi
+    state: l_foot
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentHephaestus2RFoot
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/hephaestus2.rsi
+    state: r_foot
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentHephaestus2DionaLArm
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/hephaestus2.rsi
+    state: l_arm_dionalarm
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentHephaestus2DionaLFoot
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/hephaestus2.rsi
+    state: l_foot_dionalfoot
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentHephaestus2DionaLHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/hephaestus2.rsi
+    state: l_hand_dionalhand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentHephaestus2DionaLLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/hephaestus2.rsi
+    state: l_leg_dionalleg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentHephaestus2DionaRArm
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/hephaestus2.rsi
+    state: r_arm_dionararm
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentHephaestus2DionaRFoot
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/hephaestus2.rsi
+    state: r_foot_dionarfoot
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentHephaestus2DionaRHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/hephaestus2.rsi
+    state: r_hand_dionarhand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentHephaestus2DionaRLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/hephaestus2.rsi
+    state: r_leg_dionarleg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentHephaestus2HarpyLLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/hephaestus2.rsi
+    state: l_leg_harpylleg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentHephaestus2HarpyRLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/hephaestus2.rsi
+    state: r_leg_harpyrleg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentHephaestus2MothLFoot
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/hephaestus2.rsi
+    state: l_foot_mothlfoot
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentHephaestus2MothLHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/hephaestus2.rsi
+    state: l_hand_mothlhand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentHephaestus2MothRFoot
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/hephaestus2.rsi
+    state: r_foot_mothrfoot
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentHephaestus2MothRHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/hephaestus2.rsi
+    state: r_hand_mothrhand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentHephaestus2VoxLHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/hephaestus2.rsi
+    state: l_hand_voxlhand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentHephaestus2VoxRHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/hephaestus2.rsi
+    state: r_hand_voxrhand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentShellguardHead
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/shellguard.rsi
+    state: head
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentShellguardChest
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/shellguard.rsi
+    state: torso
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentShellguardLArm
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/shellguard.rsi
+    state: l_arm
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentShellguardRArm
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/shellguard.rsi
+    state: r_arm
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentShellguardLHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/shellguard.rsi
+    state: l_hand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentShellguardRHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/shellguard.rsi
+    state: r_hand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentShellguardLLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/shellguard.rsi
+    state: l_leg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentShellguardRLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/shellguard.rsi
+    state: r_leg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentShellguardLFoot
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/shellguard.rsi
+    state: l_foot
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentShellguardRFoot
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/shellguard.rsi
+    state: r_foot
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentShellguardDionaLArm
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/shellguard.rsi
+    state: l_arm_dionalarm
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentShellguardDionaLFoot
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/shellguard.rsi
+    state: l_foot_dionalfoot
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentShellguardDionaLHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/shellguard.rsi
+    state: l_hand_dionalhand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentShellguardDionaLLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/shellguard.rsi
+    state: l_leg_dionalleg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentShellguardDionaRArm
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/shellguard.rsi
+    state: r_arm_dionararm
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentShellguardDionaRFoot
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/shellguard.rsi
+    state: r_foot_dionarfoot
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentShellguardDionaRHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/shellguard.rsi
+    state: r_hand_dionarhand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentShellguardDionaRLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/shellguard.rsi
+    state: r_leg_dionarleg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentShellguardHarpyLLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/shellguard.rsi
+    state: l_leg_harpylleg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentShellguardHarpyRLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/shellguard.rsi
+    state: r_leg_harpyrleg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentShellguardMothLFoot
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/shellguard.rsi
+    state: l_foot_mothlfoot
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentShellguardMothLHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/shellguard.rsi
+    state: l_hand_mothlhand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentShellguardMothRFoot
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/shellguard.rsi
+    state: r_foot_mothrfoot
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentShellguardMothRHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/shellguard.rsi
+    state: r_hand_mothrhand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentShellguardVoxLHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/shellguard.rsi
+    state: l_hand_voxlhand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentShellguardVoxRHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/shellguard.rsi
+    state: r_hand_voxrhand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentWardTakahashiHead
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/wardtakahashi.rsi
+    state: head
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentWardTakahashiChest
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/wardtakahashi.rsi
+    state: torso
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentWardTakahashiLArm
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/wardtakahashi.rsi
+    state: l_arm
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentWardTakahashiRArm
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/wardtakahashi.rsi
+    state: r_arm
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentWardTakahashiLHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/wardtakahashi.rsi
+    state: l_hand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentWardTakahashiRHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/wardtakahashi.rsi
+    state: r_hand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentWardTakahashiLLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/wardtakahashi.rsi
+    state: l_leg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentWardTakahashiRLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/wardtakahashi.rsi
+    state: r_leg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentWardTakahashiLFoot
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/wardtakahashi.rsi
+    state: l_foot
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentWardTakahashiRFoot
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/wardtakahashi.rsi
+    state: r_foot
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentWardTakahashiDionaLArm
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/wardtakahashi.rsi
+    state: l_arm_dionalarm
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentWardTakahashiDionaLFoot
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/wardtakahashi.rsi
+    state: l_foot_dionalfoot
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentWardTakahashiDionaLHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/wardtakahashi.rsi
+    state: l_hand_dionalhand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentWardTakahashiDionaLLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/wardtakahashi.rsi
+    state: l_leg_dionalleg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentWardTakahashiDionaRArm
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/wardtakahashi.rsi
+    state: r_arm_dionararm
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentWardTakahashiDionaRFoot
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/wardtakahashi.rsi
+    state: r_foot_dionarfoot
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentWardTakahashiDionaRHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/wardtakahashi.rsi
+    state: r_hand_dionarhand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentWardTakahashiDionaRLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/wardtakahashi.rsi
+    state: r_leg_dionarleg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentWardTakahashiHarpyLLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/wardtakahashi.rsi
+    state: l_leg_harpylleg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentWardTakahashiHarpyRLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/wardtakahashi.rsi
+    state: r_leg_harpyrleg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentWardTakahashiMothLFoot
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/wardtakahashi.rsi
+    state: l_foot_mothlfoot
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentWardTakahashiMothLHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/wardtakahashi.rsi
+    state: l_hand_mothlhand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentWardTakahashiMothRFoot
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/wardtakahashi.rsi
+    state: r_foot_mothrfoot
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentWardTakahashiMothRHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/wardtakahashi.rsi
+    state: r_hand_mothrhand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentWardTakahashiVoxLHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/wardtakahashi.rsi
+    state: l_hand_voxlhand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentWardTakahashiVoxRHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/wardtakahashi.rsi
+    state: r_hand_voxrhand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentXionHead
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/xion.rsi
+    state: head
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentXionChest
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/xion.rsi
+    state: torso
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentXionLArm
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/xion.rsi
+    state: l_arm
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentXionRArm
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/xion.rsi
+    state: r_arm
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentXionLHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/xion.rsi
+    state: l_hand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentXionRHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/xion.rsi
+    state: r_hand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentXionLLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/xion.rsi
+    state: l_leg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentXionRLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/xion.rsi
+    state: r_leg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentXionLFoot
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/xion.rsi
+    state: l_foot
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentXionRFoot
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/xion.rsi
+    state: r_foot
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentXionDionaLArm
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/xion.rsi
+    state: l_arm_dionalarm
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentXionDionaLFoot
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/xion.rsi
+    state: l_foot_dionalfoot
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentXionDionaLHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/xion.rsi
+    state: l_hand_dionalhand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentXionDionaLLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/xion.rsi
+    state: l_leg_dionalleg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentXionDionaRArm
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/xion.rsi
+    state: r_arm_dionararm
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentXionDionaRFoot
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/xion.rsi
+    state: r_foot_dionarfoot
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentXionDionaRHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/xion.rsi
+    state: r_hand_dionarhand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentXionDionaRLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/xion.rsi
+    state: r_leg_dionarleg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentXionHarpyLLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/xion.rsi
+    state: l_leg_harpylleg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentXionHarpyRLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/xion.rsi
+    state: r_leg_harpyrleg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentXionMothLFoot
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/xion.rsi
+    state: l_foot_mothlfoot
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentXionMothLHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/xion.rsi
+    state: l_hand_mothlhand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentXionMothRFoot
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/xion.rsi
+    state: r_foot_mothrfoot
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentXionMothRHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/xion.rsi
+    state: r_hand_mothrhand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentXionVoxLHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/xion.rsi
+    state: l_hand_voxlhand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentXionVoxRHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/xion.rsi
+    state: r_hand_voxrhand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentXion2Head
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/xion2.rsi
+    state: head
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentXion2Chest
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/xion2.rsi
+    state: torso
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentXion2LArm
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/xion2.rsi
+    state: l_arm
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentXion2RArm
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/xion2.rsi
+    state: r_arm
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentXion2LHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/xion2.rsi
+    state: l_hand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentXion2RHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/xion2.rsi
+    state: r_hand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentXion2LLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/xion2.rsi
+    state: l_leg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentXion2RLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/xion2.rsi
+    state: r_leg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentXion2LFoot
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/xion2.rsi
+    state: l_foot
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentXion2RFoot
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/xion2.rsi
+    state: r_foot
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentXion2DionaLArm
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/xion2.rsi
+    state: l_arm_dionalarm
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentXion2DionaLFoot
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/xion2.rsi
+    state: l_foot_dionalfoot
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentXion2DionaLHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/xion2.rsi
+    state: l_hand_dionalhand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentXion2DionaLLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/xion2.rsi
+    state: l_leg_dionalleg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentXion2DionaRArm
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/xion2.rsi
+    state: r_arm_dionararm
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentXion2DionaRFoot
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/xion2.rsi
+    state: r_foot_dionarfoot
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentXion2DionaRHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/xion2.rsi
+    state: r_hand_dionarhand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentXion2DionaRLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/xion2.rsi
+    state: r_leg_dionarleg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentXion2HarpyLLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/xion2.rsi
+    state: l_leg_harpylleg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentXion2HarpyRLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/xion2.rsi
+    state: r_leg_harpyrleg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentXion2MothLFoot
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/xion2.rsi
+    state: l_foot_mothlfoot
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentXion2MothLHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/xion2.rsi
+    state: l_hand_mothlhand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentXion2MothRFoot
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/xion2.rsi
+    state: r_foot_mothrfoot
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentXion2MothRHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/xion2.rsi
+    state: r_hand_mothrhand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentXion2VoxLHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/xion2.rsi
+    state: l_hand_voxlhand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentXion2VoxRHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/xion2.rsi
+    state: r_hand_voxrhand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentZengHuHead
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/zenghu.rsi
+    state: head
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentZengHuChest
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/zenghu.rsi
+    state: torso
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentZengHuLArm
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/zenghu.rsi
+    state: l_arm
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentZengHuRArm
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/zenghu.rsi
+    state: r_arm
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentZengHuLHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/zenghu.rsi
+    state: l_hand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentZengHuRHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/zenghu.rsi
+    state: r_hand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentZengHuLLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/zenghu.rsi
+    state: l_leg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentZengHuRLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/zenghu.rsi
+    state: r_leg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentZengHuLFoot
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/zenghu.rsi
+    state: l_foot
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentZengHuRFoot
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/zenghu.rsi
+    state: r_foot
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentZengHuDionaLArm
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/zenghu.rsi
+    state: l_arm_dionalarm
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentZengHuDionaLFoot
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/zenghu.rsi
+    state: l_foot_dionalfoot
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentZengHuDionaLHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/zenghu.rsi
+    state: l_hand_dionalhand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentZengHuDionaLLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/zenghu.rsi
+    state: l_leg_dionalleg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentZengHuDionaRArm
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/zenghu.rsi
+    state: r_arm_dionararm
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentZengHuDionaRFoot
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/zenghu.rsi
+    state: r_foot_dionarfoot
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentZengHuDionaRHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/zenghu.rsi
+    state: r_hand_dionarhand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentZengHuDionaRLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/zenghu.rsi
+    state: r_leg_dionarleg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentZengHuHarpyLLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/zenghu.rsi
+    state: l_leg_harpylleg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentZengHuHarpyRLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/zenghu.rsi
+    state: r_leg_harpyrleg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentZengHuMothLFoot
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/zenghu.rsi
+    state: l_foot_mothlfoot
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentZengHuMothLHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/zenghu.rsi
+    state: l_hand_mothlhand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentZengHuMothRFoot
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/zenghu.rsi
+    state: r_foot_mothrfoot
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentZengHuMothRHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/zenghu.rsi
+    state: r_hand_mothrhand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentZengHuVoxLHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/zenghu.rsi
+    state: l_hand_voxlhand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentZengHuVoxRHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/zenghu.rsi
+    state: r_hand_voxrhand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentMariinskyHead
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/mariinsky.rsi
+    state: head
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentMariinskyChest
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/mariinsky.rsi
+    state: torso
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentMariinskyLArm
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/mariinsky.rsi
+    state: l_arm
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentMariinskyRArm
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/mariinsky.rsi
+    state: r_arm
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentMariinskyLHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/mariinsky.rsi
+    state: l_hand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentMariinskyRHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/mariinsky.rsi
+    state: r_hand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentMariinskyLLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/mariinsky.rsi
+    state: l_leg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentMariinskyRLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/mariinsky.rsi
+    state: r_leg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentMariinskyLFoot
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/mariinsky.rsi
+    state: l_foot
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentMariinskyRFoot
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/mariinsky.rsi
+    state: r_foot
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentMariinskyDionaLArm
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/mariinsky.rsi
+    state: l_arm_dionalarm
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentMariinskyDionaLFoot
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/mariinsky.rsi
+    state: l_foot_dionalfoot
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentMariinskyDionaLHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/mariinsky.rsi
+    state: l_hand_dionalhand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentMariinskyDionaLLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/mariinsky.rsi
+    state: l_leg_dionalleg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentMariinskyDionaRArm
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/mariinsky.rsi
+    state: r_arm_dionararm
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentMariinskyDionaRFoot
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/mariinsky.rsi
+    state: r_foot_dionarfoot
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentMariinskyDionaRHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/mariinsky.rsi
+    state: r_hand_dionarhand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentMariinskyDionaRLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/mariinsky.rsi
+    state: r_leg_dionarleg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentMariinskyHarpyLLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/mariinsky.rsi
+    state: l_leg_harpylleg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentMariinskyHarpyRLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/mariinsky.rsi
+    state: r_leg_harpyrleg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentMariinskyMothLFoot
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/mariinsky.rsi
+    state: l_foot_mothlfoot
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentMariinskyMothLHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/mariinsky.rsi
+    state: l_hand_mothlhand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentMariinskyMothRFoot
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/mariinsky.rsi
+    state: r_foot_mothrfoot
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentMariinskyMothRHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/mariinsky.rsi
+    state: r_hand_mothrhand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentMariinskyVoxLHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/mariinsky.rsi
+    state: l_hand_voxlhand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentMariinskyVoxRHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/mariinsky.rsi
+    state: r_hand_voxrhand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentZhenkovLLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/zhenkov.rsi
+    state: l_leg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentZhenkovRLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/zhenkov.rsi
+    state: r_leg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentZhenkovLFoot
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/zhenkov.rsi
+    state: l_foot
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentZhenkovRFoot
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/zhenkov.rsi
+    state: r_foot
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentZhenkovDionaLFoot
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/zhenkov.rsi
+    state: l_foot_dionalfoot
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentZhenkovDionaLLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/zhenkov.rsi
+    state: l_leg_dionalleg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentZhenkovDionaRFoot
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/zhenkov.rsi
+    state: r_foot_dionarfoot
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentZhenkovDionaRLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/zhenkov.rsi
+    state: r_leg_dionarleg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentZhenkovHarpyLLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/zhenkov.rsi
+    state: l_leg_harpylleg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentZhenkovHarpyRLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/zhenkov.rsi
+    state: r_leg_harpyrleg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentZhenkovMothLFoot
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/zhenkov.rsi
+    state: l_foot_mothlfoot
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentZhenkovMothRFoot
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/zhenkov.rsi
+    state: r_foot_mothrfoot
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentZhenkovDarkLLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/zhenkovdark.rsi
+    state: l_leg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentZhenkovDarkRLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/zhenkovdark.rsi
+    state: r_leg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentZhenkovDarkLFoot
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/zhenkovdark.rsi
+    state: l_foot
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentZhenkovDarkRFoot
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/zhenkovdark.rsi
+    state: r_foot
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentZhenkovDarkDionaLFoot
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/zhenkovdark.rsi
+    state: l_foot_dionalfoot
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentZhenkovDarkDionaLLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/zhenkovdark.rsi
+    state: l_leg_dionalleg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentZhenkovDarkDionaRFoot
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/zhenkovdark.rsi
+    state: r_foot_dionarfoot
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentZhenkovDarkDionaRLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/zhenkovdark.rsi
+    state: r_leg_dionarleg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentZhenkovDarkHarpyLLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/zhenkovdark.rsi
+    state: l_leg_harpylleg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentZhenkovDarkHarpyRLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/zhenkovdark.rsi
+    state: r_leg_harpyrleg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentZhenkovDarkMothLFoot
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/zhenkovdark.rsi
+    state: l_foot_mothlfoot
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentZhenkovDarkMothRFoot
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/zhenkovdark.rsi
+    state: r_foot_mothrfoot
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEBishopHead
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eebishop.rsi
+    state: head
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEBishopChest
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eebishop.rsi
+    state: torso
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEBishopLArm
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eebishop.rsi
+    state: l_arm
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEBishopRArm
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eebishop.rsi
+    state: r_arm
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEBishopLHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eebishop.rsi
+    state: l_hand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEBishopRHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eebishop.rsi
+    state: r_hand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEBishopLLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eebishop.rsi
+    state: l_leg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEBishopRLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eebishop.rsi
+    state: r_leg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEBishopLFoot
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eebishop.rsi
+    state: l_foot
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEBishopRFoot
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eebishop.rsi
+    state: r_foot
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEBishopDionaLArm
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eebishop.rsi
+    state: l_arm_dionalarm
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEBishopDionaLFoot
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eebishop.rsi
+    state: l_foot_dionalfoot
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEBishopDionaLHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eebishop.rsi
+    state: l_hand_dionalhand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEBishopDionaLLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eebishop.rsi
+    state: l_leg_dionalleg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEBishopDionaRArm
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eebishop.rsi
+    state: r_arm_dionararm
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEBishopDionaRFoot
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eebishop.rsi
+    state: r_foot_dionarfoot
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEBishopDionaRHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eebishop.rsi
+    state: r_hand_dionarhand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEBishopDionaRLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eebishop.rsi
+    state: r_leg_dionarleg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEBishopHarpyLLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eebishop.rsi
+    state: l_leg_harpylleg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEBishopHarpyRLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eebishop.rsi
+    state: r_leg_harpyrleg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEBishopMothLFoot
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eebishop.rsi
+    state: l_foot_mothlfoot
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEBishopMothLHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eebishop.rsi
+    state: l_hand_mothlhand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEBishopMothRFoot
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eebishop.rsi
+    state: r_foot_mothrfoot
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEBishopMothRHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eebishop.rsi
+    state: r_hand_mothrhand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEBishopVoxLHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eebishop.rsi
+    state: l_hand_voxlhand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEBishopVoxRHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eebishop.rsi
+    state: r_hand_voxrhand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEHephaestusHead
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eehephaestus.rsi
+    state: head
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEHephaestusChest
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eehephaestus.rsi
+    state: torso
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEHephaestusLArm
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eehephaestus.rsi
+    state: l_arm
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEHephaestusRArm
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eehephaestus.rsi
+    state: r_arm
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEHephaestusLHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eehephaestus.rsi
+    state: l_hand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEHephaestusRHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eehephaestus.rsi
+    state: r_hand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEHephaestusLLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eehephaestus.rsi
+    state: l_leg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEHephaestusRLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eehephaestus.rsi
+    state: r_leg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEHephaestusLFoot
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eehephaestus.rsi
+    state: l_foot
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEHephaestusRFoot
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eehephaestus.rsi
+    state: r_foot
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEHephaestusDionaLArm
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eehephaestus.rsi
+    state: l_arm_dionalarm
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEHephaestusDionaLFoot
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eehephaestus.rsi
+    state: l_foot_dionalfoot
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEHephaestusDionaLHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eehephaestus.rsi
+    state: l_hand_dionalhand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEHephaestusDionaLLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eehephaestus.rsi
+    state: l_leg_dionalleg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEHephaestusDionaRArm
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eehephaestus.rsi
+    state: r_arm_dionararm
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEHephaestusDionaRFoot
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eehephaestus.rsi
+    state: r_foot_dionarfoot
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEHephaestusDionaRHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eehephaestus.rsi
+    state: r_hand_dionarhand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEHephaestusDionaRLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eehephaestus.rsi
+    state: r_leg_dionarleg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEHephaestusHarpyLLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eehephaestus.rsi
+    state: l_leg_harpylleg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEHephaestusHarpyRLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eehephaestus.rsi
+    state: r_leg_harpyrleg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEHephaestusMothLFoot
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eehephaestus.rsi
+    state: l_foot_mothlfoot
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEHephaestusMothLHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eehephaestus.rsi
+    state: l_hand_mothlhand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEHephaestusMothRFoot
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eehephaestus.rsi
+    state: r_foot_mothrfoot
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEHephaestusMothRHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eehephaestus.rsi
+    state: r_hand_mothrhand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEHephaestusVoxLHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eehephaestus.rsi
+    state: l_hand_voxlhand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEHephaestusVoxRHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eehephaestus.rsi
+    state: r_hand_voxrhand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEMorpheusHead
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eemorpheus.rsi
+    state: head
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEMorpheusChest
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eemorpheus.rsi
+    state: torso
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEMorpheusLArm
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eemorpheus.rsi
+    state: l_arm
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEMorpheusRArm
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eemorpheus.rsi
+    state: r_arm
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEMorpheusLHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eemorpheus.rsi
+    state: l_hand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEMorpheusRHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eemorpheus.rsi
+    state: r_hand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEMorpheusLLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eemorpheus.rsi
+    state: l_leg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEMorpheusRLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eemorpheus.rsi
+    state: r_leg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEMorpheusLFoot
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eemorpheus.rsi
+    state: l_foot
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEMorpheusRFoot
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eemorpheus.rsi
+    state: r_foot
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEMorpheusDionaLArm
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eemorpheus.rsi
+    state: l_arm_dionalarm
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEMorpheusDionaLFoot
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eemorpheus.rsi
+    state: l_foot_dionalfoot
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEMorpheusDionaLHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eemorpheus.rsi
+    state: l_hand_dionalhand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEMorpheusDionaLLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eemorpheus.rsi
+    state: l_leg_dionalleg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEMorpheusDionaRArm
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eemorpheus.rsi
+    state: r_arm_dionararm
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEMorpheusDionaRFoot
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eemorpheus.rsi
+    state: r_foot_dionarfoot
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEMorpheusDionaRHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eemorpheus.rsi
+    state: r_hand_dionarhand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEMorpheusDionaRLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eemorpheus.rsi
+    state: r_leg_dionarleg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEMorpheusHarpyLLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eemorpheus.rsi
+    state: l_leg_harpylleg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEMorpheusHarpyRLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eemorpheus.rsi
+    state: r_leg_harpyrleg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEMorpheusMothLFoot
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eemorpheus.rsi
+    state: l_foot_mothlfoot
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEMorpheusMothLHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eemorpheus.rsi
+    state: l_hand_mothlhand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEMorpheusMothRFoot
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eemorpheus.rsi
+    state: r_foot_mothrfoot
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEMorpheusMothRHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eemorpheus.rsi
+    state: r_hand_mothrhand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEMorpheusVoxLHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eemorpheus.rsi
+    state: l_hand_voxlhand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEMorpheusVoxRHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eemorpheus.rsi
+    state: r_hand_voxrhand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEShellguardHead
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eeshellguard.rsi
+    state: head
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEShellguardChest
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eeshellguard.rsi
+    state: torso
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEShellguardLArm
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eeshellguard.rsi
+    state: l_arm
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEShellguardRArm
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eeshellguard.rsi
+    state: r_arm
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEShellguardLHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eeshellguard.rsi
+    state: l_hand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEShellguardRHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eeshellguard.rsi
+    state: r_hand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEShellguardLLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eeshellguard.rsi
+    state: l_leg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEShellguardRLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eeshellguard.rsi
+    state: r_leg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEShellguardLFoot
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eeshellguard.rsi
+    state: l_foot
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEShellguardRFoot
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eeshellguard.rsi
+    state: r_foot
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEShellguardDionaLArm
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eeshellguard.rsi
+    state: l_arm_dionalarm
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEShellguardDionaLFoot
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eeshellguard.rsi
+    state: l_foot_dionalfoot
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEShellguardDionaLHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eeshellguard.rsi
+    state: l_hand_dionalhand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEShellguardDionaLLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eeshellguard.rsi
+    state: l_leg_dionalleg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEShellguardDionaRArm
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eeshellguard.rsi
+    state: r_arm_dionararm
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEShellguardDionaRFoot
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eeshellguard.rsi
+    state: r_foot_dionarfoot
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEShellguardDionaRHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eeshellguard.rsi
+    state: r_hand_dionarhand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEShellguardDionaRLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eeshellguard.rsi
+    state: r_leg_dionarleg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEShellguardHarpyLLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eeshellguard.rsi
+    state: l_leg_harpylleg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEShellguardHarpyRLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eeshellguard.rsi
+    state: r_leg_harpyrleg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEShellguardMothLFoot
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eeshellguard.rsi
+    state: l_foot_mothlfoot
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEShellguardMothLHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eeshellguard.rsi
+    state: l_hand_mothlhand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEShellguardMothRFoot
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eeshellguard.rsi
+    state: r_foot_mothrfoot
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEShellguardMothRHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eeshellguard.rsi
+    state: r_hand_mothrhand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEShellguardVoxLHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eeshellguard.rsi
+    state: l_hand_voxlhand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEShellguardVoxRHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eeshellguard.rsi
+    state: r_hand_voxrhand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEWardTakahashiHead
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eewardtakahashi.rsi
+    state: head
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEWardTakahashiChest
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eewardtakahashi.rsi
+    state: torso
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEWardTakahashiLArm
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eewardtakahashi.rsi
+    state: l_arm
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEWardTakahashiRArm
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eewardtakahashi.rsi
+    state: r_arm
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEWardTakahashiLHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eewardtakahashi.rsi
+    state: l_hand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEWardTakahashiRHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eewardtakahashi.rsi
+    state: r_hand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEWardTakahashiLLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eewardtakahashi.rsi
+    state: l_leg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEWardTakahashiRLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eewardtakahashi.rsi
+    state: r_leg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEWardTakahashiLFoot
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eewardtakahashi.rsi
+    state: l_foot
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEWardTakahashiRFoot
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eewardtakahashi.rsi
+    state: r_foot
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEWardTakahashiDionaLArm
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eewardtakahashi.rsi
+    state: l_arm_dionalarm
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEWardTakahashiDionaLFoot
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eewardtakahashi.rsi
+    state: l_foot_dionalfoot
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEWardTakahashiDionaLHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eewardtakahashi.rsi
+    state: l_hand_dionalhand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEWardTakahashiDionaLLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eewardtakahashi.rsi
+    state: l_leg_dionalleg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEWardTakahashiDionaRArm
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eewardtakahashi.rsi
+    state: r_arm_dionararm
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEWardTakahashiDionaRFoot
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eewardtakahashi.rsi
+    state: r_foot_dionarfoot
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEWardTakahashiDionaRHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eewardtakahashi.rsi
+    state: r_hand_dionarhand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEWardTakahashiDionaRLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eewardtakahashi.rsi
+    state: r_leg_dionarleg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEWardTakahashiHarpyLLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eewardtakahashi.rsi
+    state: l_leg_harpylleg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEWardTakahashiHarpyRLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eewardtakahashi.rsi
+    state: r_leg_harpyrleg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEWardTakahashiMothLFoot
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eewardtakahashi.rsi
+    state: l_foot_mothlfoot
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEWardTakahashiMothLHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eewardtakahashi.rsi
+    state: l_hand_mothlhand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEWardTakahashiMothRFoot
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eewardtakahashi.rsi
+    state: r_foot_mothrfoot
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEWardTakahashiMothRHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eewardtakahashi.rsi
+    state: r_hand_mothrhand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEWardTakahashiVoxLHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eewardtakahashi.rsi
+    state: l_hand_voxlhand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEWardTakahashiVoxRHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eewardtakahashi.rsi
+    state: r_hand_voxrhand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEXionHead
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eexion.rsi
+    state: head
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEXionChest
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eexion.rsi
+    state: torso
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEXionLArm
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eexion.rsi
+    state: l_arm
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEXionRArm
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eexion.rsi
+    state: r_arm
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEXionLHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eexion.rsi
+    state: l_hand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEXionRHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eexion.rsi
+    state: r_hand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEXionLLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eexion.rsi
+    state: l_leg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEXionRLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eexion.rsi
+    state: r_leg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEXionLFoot
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eexion.rsi
+    state: l_foot
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEXionRFoot
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eexion.rsi
+    state: r_foot
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEXionDionaLArm
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eexion.rsi
+    state: l_arm_dionalarm
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEXionDionaLFoot
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eexion.rsi
+    state: l_foot_dionalfoot
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEXionDionaLHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eexion.rsi
+    state: l_hand_dionalhand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEXionDionaLLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eexion.rsi
+    state: l_leg_dionalleg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEXionDionaRArm
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eexion.rsi
+    state: r_arm_dionararm
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEXionDionaRFoot
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eexion.rsi
+    state: r_foot_dionarfoot
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEXionDionaRHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eexion.rsi
+    state: r_hand_dionarhand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEXionDionaRLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eexion.rsi
+    state: r_leg_dionarleg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEXionHarpyLLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eexion.rsi
+    state: l_leg_harpylleg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEXionHarpyRLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eexion.rsi
+    state: r_leg_harpyrleg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEXionMothLFoot
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eexion.rsi
+    state: l_foot_mothlfoot
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEXionMothLHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eexion.rsi
+    state: l_hand_mothlhand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEXionMothRFoot
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eexion.rsi
+    state: r_foot_mothrfoot
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEXionMothRHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eexion.rsi
+    state: r_hand_mothrhand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEXionVoxLHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eexion.rsi
+    state: l_hand_voxlhand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEXionVoxRHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eexion.rsi
+    state: r_hand_voxrhand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEZengHuHead
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eezenghu.rsi
+    state: head
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEZengHuChest
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eezenghu.rsi
+    state: torso
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEZengHuLArm
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eezenghu.rsi
+    state: l_arm
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEZengHuRArm
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eezenghu.rsi
+    state: r_arm
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEZengHuLHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eezenghu.rsi
+    state: l_hand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEZengHuRHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eezenghu.rsi
+    state: r_hand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEZengHuLLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eezenghu.rsi
+    state: l_leg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEZengHuRLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eezenghu.rsi
+    state: r_leg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEZengHuLFoot
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eezenghu.rsi
+    state: l_foot
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEZengHuRFoot
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eezenghu.rsi
+    state: r_foot
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEZengHuDionaLArm
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eezenghu.rsi
+    state: l_arm_dionalarm
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEZengHuDionaLFoot
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eezenghu.rsi
+    state: l_foot_dionalfoot
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEZengHuDionaLHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eezenghu.rsi
+    state: l_hand_dionalhand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEZengHuDionaLLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eezenghu.rsi
+    state: l_leg_dionalleg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEZengHuDionaRArm
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eezenghu.rsi
+    state: r_arm_dionararm
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEZengHuDionaRFoot
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eezenghu.rsi
+    state: r_foot_dionarfoot
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEZengHuDionaRHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eezenghu.rsi
+    state: r_hand_dionarhand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEZengHuDionaRLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eezenghu.rsi
+    state: r_leg_dionarleg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEZengHuHarpyLLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eezenghu.rsi
+    state: l_leg_harpylleg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEZengHuHarpyRLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eezenghu.rsi
+    state: r_leg_harpyrleg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEZengHuMothLFoot
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eezenghu.rsi
+    state: l_foot_mothlfoot
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEZengHuMothLHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eezenghu.rsi
+    state: l_hand_mothlhand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEZengHuMothRFoot
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eezenghu.rsi
+    state: r_foot_mothrfoot
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEZengHuMothRHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eezenghu.rsi
+    state: r_hand_mothrhand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEZengHuVoxLHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eezenghu.rsi
+    state: l_hand_voxlhand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEZengHuVoxRHand
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eezenghu.rsi
+    state: r_hand_voxrhand
+

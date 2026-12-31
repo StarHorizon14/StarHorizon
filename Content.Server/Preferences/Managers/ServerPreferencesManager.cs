@@ -109,6 +109,8 @@ namespace Content.Server.Preferences.Managers
 
             profile.EnsureValid(session, _dependencies);
 
+            var wgSentBalance = (profile as HumanoidCharacterProfile)?.BankBalance; // WOLFGATE(Augments): the balance the client last saw, to tell a stale copy
+
             // Frontier: check for profile modifications (based on Monolith's impl)
             if (validateFields && profile is HumanoidCharacterProfile humanProfile)
             {
@@ -132,6 +134,16 @@ namespace Content.Server.Preferences.Managers
             }
             // End Frontier: check for profile modifications (based on Monolith's impl)
 
+            // WOLFGATE(Augments) START: a client save can't unlock augments; new priced ones are bought from the bank here
+            var wgAugmentsSettled = false;
+            if (validateFields && profile is HumanoidCharacterProfile wgAugmented)
+            {
+                wgAugmentsSettled = SettleAugments(userId, slot, ref wgAugmented,
+                    curPrefs.Characters.GetValueOrDefault(slot) as HumanoidCharacterProfile, wgSentBalance);
+                profile = wgAugmented;
+            }
+            // WOLFGATE END
+
             var profiles = new Dictionary<int, ICharacterProfile>(curPrefs.Characters)
             {
                 [slot] = profile
@@ -146,6 +158,10 @@ namespace Content.Server.Preferences.Managers
 
             if (ShouldStorePrefs(session.Channel.AuthType))
                 await _db.SaveCharacterSlotAsync(userId, profile, slot);
+
+            // WOLFGATE(Augments): the creator shows the balance, unlocks and dropped augments the save left
+            if (wgAugmentsSettled)
+                ResendPreferences(userId, prefsData.Prefs);
         }
 
         public async Task SetConstructionFavorites(NetUserId userId, List<ProtoId<ConstructionPrototype>> favorites)

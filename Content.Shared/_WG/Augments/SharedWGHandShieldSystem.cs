@@ -1,0 +1,77 @@
+using System.Diagnostics.CodeAnalysis;
+using System.Numerics;
+using Content.Shared.Popups;
+using Content.Shared.Projectiles;
+using Content.Shared.Weapons.Ranged.Events;
+using Robust.Shared.Physics.Systems;
+using Robust.Shared.Timing;
+
+namespace Content.Shared._WG.Augments;
+
+/// <summary>
+/// Decides whether a raised hand shield covers a hit, on both sides, so a shooter's client stops its predicted shot at
+/// the shield instead of showing a hit the server will refuse.
+/// </summary>
+public abstract class SharedWGHandShieldSystem : EntitySystem
+{
+    [Dependency] private SharedPhysicsSystem _physics = default!;
+    [Dependency] private SharedPopupSystem _popup = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
+
+    private TimeSpan _nextShootPopup;
+
+    public override void Initialize()
+    {
+        base.Initialize();
+        SubscribeLocalEvent<WGHandShieldUserComponent, ProjectileReflectAttemptEvent>(OnProjectile);
+        SubscribeLocalEvent<WGHandShieldUserComponent, ShotAttemptedEvent>(OnShotAttempted);
+    }
+
+    /// <summary>Refuses a carried gun while the shield is up, as a held shield does, unless it is cleared for one.</summary>
+    private void OnShotAttempted(Entity<WGHandShieldUserComponent> ent, ref ShotAttemptedEvent args)
+    {
+        if (args.Cancelled
+            || HasComp<WGTwinLaserComponent>(args.Used) // StarHorizon: only the arm lasers fire beside the shield
+            || Transform(args.Used).ParentUid != ent.Owner
+            || !TryComp<WGHandShieldComponent>(ent.Comp.Part, out var shield)
+            || shield.Collapsed)
+            return;
+
+        args.Cancel();
+        // The attempt repeats every tick while the trigger is held.
+        if (!_timing.IsFirstTimePredicted || _timing.CurTime < _nextShootPopup)
+            return;
+
+        _nextShootPopup = _timing.CurTime + TimeSpan.FromSeconds(1);
+        _popup.PopupClient(Loc.GetString("wg-augment-hand-shield-no-shooting"), ent, ent);
+    }
+
+    private void OnProjectile(Entity<WGHandShieldUserComponent> ent, ref ProjectileReflectAttemptEvent args)
+    {
+        if (args.Cancelled)
+            return;
+
+        var travel = _physics.GetMapLinearVelocity(args.ProjUid) - _physics.GetMapLinearVelocity(ent);
+        if (!Covers(ent, -travel, out var shield))
+            return;
+
+        args.Cancelled = true;
+        ProjectileBlocked(ent, shield, args.ProjUid, args.Component.Damage.GetTotal().Float());
+    }
+
+    /// <summary>Whether the body's raised shield covers a hit coming at it from the given direction.</summary>
+    protected bool Covers(Entity<WGHandShieldUserComponent> ent, Vector2 from,
+        [NotNullWhen(true)] out WGHandShieldComponent? shield)
+    {
+        if (!TryComp(ent.Comp.Part, out shield) || shield.Collapsed || from.LengthSquared() < 1e-6f)
+            return false;
+
+        var facing = _transform.GetWorldRotation(ent).ToWorldVec();
+        return Vector2.Dot(facing, Vector2.Normalize(from)) >= Math.Cos(shield.Arc.Theta / 2);
+    }
+
+    /// <summary>A shot the shield covered, already refused.</summary>
+    protected abstract void ProjectileBlocked(Entity<WGHandShieldUserComponent> ent, WGHandShieldComponent shield,
+        EntityUid projectile, float damage);
+}

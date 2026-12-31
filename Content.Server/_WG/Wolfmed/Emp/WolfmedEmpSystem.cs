@@ -1,3 +1,4 @@
+using Content.Shared._WG.Augments;
 using Content.Server.Emp;
 using Content.Shared._Onyx.Body.Systems;
 using Content.Shared._Onyx.Wounds;
@@ -144,7 +145,10 @@ public sealed partial class WolfmedEmpSystem : EntitySystem
                 count++;
         }
 
-        // WG-PORT(Augments): the pain editor and reflex booster are not ported.
+        if (HasComp<WGPainEditorComponent>(body))
+            count += 2;
+        if (HasComp<WGReflexBoosterComponent>(body))
+            count += 2;
 
         var pain = MathF.Min(count * _config.GetCVar(WolfmedCVars.EmpCyberPain), _config.GetCVar(WolfmedCVars.EmpCyberPainMax));
         if (pain <= 0f)

@@ -28,6 +28,7 @@ public sealed partial class DashAbilitySystem : EntitySystem
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private PullingSystem _pullingSystem = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
+    [Dependency] private SharedActionsSystem _actions = default!; // WOLFGATE(Augments)
 
     public override void Initialize()
     {
@@ -36,13 +37,30 @@ public sealed partial class DashAbilitySystem : EntitySystem
         SubscribeLocalEvent<DashAbilityComponent, GetItemActionsEvent>(OnGetActions);
         SubscribeLocalEvent<DashAbilityComponent, DashEvent>(OnDash);
         SubscribeLocalEvent<DashAbilityComponent, MapInitEvent>(OnMapInit);
+        SubscribeLocalEvent<DashAbilityComponent, ComponentShutdown>(OnComponentShutdown); // WOLFGATE(Augments)
     }
 
     private void OnMapInit(Entity<DashAbilityComponent> ent, ref MapInitEvent args)
     {
         var (uid, comp) = ent;
+        // WOLFGATE(Augments) START: an implant's owner gets the action itself
+        if (comp.IsUser)
+        {
+            _actions.AddAction(uid, ref comp.DashActionEntity, comp.DashAction);
+            Dirty(uid, comp);
+            return;
+        }
+        // WOLFGATE END
+
         _actionContainer.EnsureAction(uid, ref comp.DashActionEntity, comp.DashAction);
         Dirty(uid, comp);
+    }
+
+    // WOLFGATE(Augments)
+    private void OnComponentShutdown(Entity<DashAbilityComponent> ent, ref ComponentShutdown args)
+    {
+        if (ent.Comp.IsUser)
+            _actions.RemoveAction(ent.Owner, ent.Comp.DashActionEntity);
     }
 
     private void OnGetActions(Entity<DashAbilityComponent> ent, ref GetItemActionsEvent args)
@@ -64,7 +82,7 @@ public sealed partial class DashAbilitySystem : EntitySystem
         if (!CheckDash(uid, user))
             return;
 
-        if (!_hands.IsHolding(user, uid, out var _))
+        if (ent.Comp.RequireItem && !_hands.IsHolding(user, uid, out var _)) // WOLFGATE(Augments): RequireItem
         {
             _popup.PopupClient(Loc.GetString("dash-ability-not-held", ("item", uid)), user, user);
             return;
@@ -79,7 +97,7 @@ public sealed partial class DashAbilitySystem : EntitySystem
             return;
         }
 
-        if (!_sharedCharges.TryUseCharge(uid))
+        if (HasComp<LimitedChargesComponent>(uid) && !_sharedCharges.TryUseCharge(uid)) // WOLFGATE(Augments): an implant has no charges, only a cooldown
         {
             _popup.PopupClient(Loc.GetString("dash-ability-no-charges", ("item", uid)), user, user);
             return;

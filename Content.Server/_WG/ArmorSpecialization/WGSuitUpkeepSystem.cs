@@ -127,7 +127,7 @@ public sealed partial class WGSuitUpkeepSystem : EntitySystem
     }
 
     /// <summary>Every bleeding wound recomputed against the hold. WG-PORT(AvaliStasis): from WolfmedStasisSystem, which is not ported.</summary>
-    private void RefreshBleeding(EntityUid body)
+    public void RefreshBleeding(EntityUid body)
     {
         foreach (var (part, _) in _body.GetBodyChildren(body))
         {

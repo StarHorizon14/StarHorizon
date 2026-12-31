@@ -23,6 +23,8 @@ public sealed partial class LimbSystem //: SharedLimbSystem
     [Dependency] private readonly MetaDataSystem _metadata = null!;
     [Dependency] private readonly IPrototypeManager _prototype = null!;
 
+    [Dependency] private readonly Content.Server._WG.Augments.WGAugmentSystem _wgAugments = null!; // WOLFGATE(Augments)
+
     private readonly EntProtoId _virtual = "PartVirtual";
 
     // StarHorizon: Shitmed attaches and detaches limbs itself (surgery, wounds, gibbing), so what a limb does is hung on
@@ -48,6 +50,7 @@ public sealed partial class LimbSystem //: SharedLimbSystem
         if (TerminatingOrDeleted(body) || TerminatingOrDeleted(args.Part))
             return;
 
+        _wgAugments.OnPartSevered(body, ref args); // WOLFGATE(Augments): warns the owner of paid-for augments
         if (TryComp<CustomLimbComponent>(args.Part, out var virtualLimb))
         {
             AmputateItemLimb(body, args.Part, args.Slot, virtualLimb);

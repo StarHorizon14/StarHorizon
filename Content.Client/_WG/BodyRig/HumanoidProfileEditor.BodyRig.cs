@@ -65,7 +65,7 @@ public sealed partial class HumanoidProfileEditor
 
         Profile = Profile.WithBodyRig(hash);
         UpdateBodyRigButton();
-        // WG-PORT(Augments): UpdateAugments();
+        UpdateAugments();
         SetDirty();
         ReloadPreview();
     }

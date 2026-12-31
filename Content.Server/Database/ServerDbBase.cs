@@ -1,3 +1,4 @@
+using Content.Shared._WG.Augments; // WOLFGATE(Augments)
 using System.Collections.Immutable;
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
@@ -313,6 +314,12 @@ namespace Content.Server.Database
             {
                 Biotype = (Content.Shared._WG.Biotype.WGBiotype) profile.Biotype, // WOLFGATE(Biotype)
                 BodyRig = string.IsNullOrEmpty(profile.BodyRig) ? null : profile.BodyRig, // WOLFGATE(BodyRig)
+                // WOLFGATE(Augments) START
+                Augments = WGAugmentRules.FromStored(profile.Augments),
+                AugmentImplants = WGAugmentRules.ImplantsFromStored(profile.Augments),
+                AugmentUnlocks = WGAugmentRules.UnlocksFromStored(profile.AugmentUnlocks),
+                AugmentFound = WGAugmentRules.FoundFromStored(profile.AugmentUnlocks),
+                // WOLFGATE END
             };
         }
 
@@ -332,6 +339,8 @@ namespace Content.Server.Database
             profile.Species = humanoid.Species;
             profile.Biotype = (int) humanoid.Biotype; // WOLFGATE(Biotype)
             profile.BodyRig = humanoid.BodyRig ?? ""; // WOLFGATE(BodyRig)
+            profile.Augments = WGAugmentRules.ToStored(humanoid.Augments, humanoid.AugmentImplants); // WOLFGATE(Augments)
+            profile.AugmentUnlocks = WGAugmentRules.ToStored(humanoid.AugmentUnlocks, humanoid.AugmentFound); // WOLFGATE(Augments)
             profile.Age = humanoid.Age;
             profile.Sex = humanoid.Sex.ToString();
             profile.Gender = humanoid.Gender.ToString();

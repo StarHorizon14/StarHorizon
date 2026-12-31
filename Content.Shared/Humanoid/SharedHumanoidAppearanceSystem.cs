@@ -517,6 +517,7 @@ public abstract partial class SharedHumanoidAppearanceSystem : EntitySystem
 
         _biotype.Apply(uid, profile, humanoid); // WOLFGATE(Biotype): converts the body before the profile-load handlers see it
         ApplyBodyRig(uid, profile); // WOLFGATE(BodyRig): fits the limbs to the custom body before anything goes in them
+        ApplyAugments(uid, profile, humanoid); // WOLFGATE(Augments): swaps in the augmented parts and draws their styles
         RaiseLocalEvent(uid, new ProfileLoadFinishedEvent()); // Shitmed Change
         Dirty(uid, humanoid);
     }

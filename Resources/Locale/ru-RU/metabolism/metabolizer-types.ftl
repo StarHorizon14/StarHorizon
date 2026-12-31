@@ -9,3 +9,4 @@ metabolizer-type-plant = Растение
 metabolizer-type-dwarf = Дворф
 metabolizer-type-moth = Ниан
 metabolizer-type-arachnid = Арахнид
+metabolizer-type-ias = Внутренняя система дыхания

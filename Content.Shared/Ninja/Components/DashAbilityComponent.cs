@@ -22,6 +22,16 @@ public sealed partial class DashAbilityComponent : Component
 
     [DataField, AutoNetworkedField]
     public EntityUid? DashActionEntity;
+
+    // WOLFGATE(Augments) START
+    /// <summary>Whether the user has to hold the item to dash.</summary>
+    [DataField]
+    public bool RequireItem = true;
+
+    /// <summary>Whether the component sits on the user itself, which then gets the action directly.</summary>
+    [DataField]
+    public bool IsUser;
+    // WOLFGATE END
 }
 
 public sealed partial class DashEvent : WorldTargetActionEvent;

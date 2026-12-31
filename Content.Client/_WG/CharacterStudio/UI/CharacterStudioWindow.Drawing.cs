@@ -997,7 +997,7 @@ public sealed partial class CharacterStudioWindow
 
         _dollsOf = now;
         if (now.Species == before.Species && now.Sex == before.Sex
-            // WG-PORT(Augments): && now.Augments.SequenceEqual(before.Augments)
+            && now.Augments.SequenceEqual(before.Augments)
             && now.Appearance.MemberwiseEquals(before.Appearance))
             return;
 

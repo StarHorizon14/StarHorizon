@@ -1,0 +1,12 @@
+- type: entity
+  id: ActionBlackFlash
+  parent: BaseAction
+  name: Black Flash
+  description: Throw a hit with all of your strength. This will drain a lot of stamina.
+  components:
+  - type: Action
+    # TODO: placeholder icon
+    icon: Interface/Actions/harmOff.png
+    iconOn: Interface/Actions/harm.png
+  - type: InstantAction
+    event: !type:BlackFlashActionEvent

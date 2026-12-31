@@ -125,6 +125,7 @@ public sealed partial class WolfmedDiagnosticPanel : BoxContainer
 
     private void DrawOrgans(HealthAnalyzerUiState msg)
     {
+        CyberwareList.Populate(msg.ScanMode == true ? msg.Augments : null);
         if (msg.ScanMode != true || msg.Organs == null)
         {
             if (_organsUnavailable)
