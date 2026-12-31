@@ -74,7 +74,8 @@ public sealed partial class WGEncounterTest
             var row = objectives.Snapshot().Single(crew => crew.Grid == SEntMan.GetNetEntity(one.Grid) && crew.Group == one.Group);
             Assert.That(row.Objectives, Is.Not.Empty, "A combatant with its target gone is given new orders.");
             Assert.That(row.Objectives[0].Kind, Is.EqualTo(WGCrewObjectiveKind.Attack));
-            Assert.That(row.Objectives[0].Target, Is.EqualTo(SEntMan.GetNetEntity(ships["three"].Grid)), "On the nearest enemy left.");
+            Assert.That(row.Objectives[0].Target, Is.EqualTo(SEntMan.GetNetEntity(ships["three"].Grid)),
+                $"On the nearest enemy left; orders {objectives.QueueStatus(one.Grid, one.Group)}, one in the fight {Server.System<WGEncounterSystem>().InFight(one)}, three in the fight {Server.System<WGEncounterSystem>().InFight(ships["three"])}.");
             Assert.That(SEntMan.GetComponent<WGEncounterComponent>(encounter).Resolution, Is.Null, "The battle goes on.");
 
             SEntMan.DeleteEntity(ships["three"].Grid);
