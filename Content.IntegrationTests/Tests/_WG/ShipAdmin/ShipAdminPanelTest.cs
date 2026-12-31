@@ -22,7 +22,7 @@ namespace Content.IntegrationTests.Tests._WG.ShipAdmin;
 /// <summary>
 /// The admin ship panel lists a deeded ship with its owner, shows its detail, runs a scan and drops it and any
 /// pending confirmation when another ship is selected, keeps one panel per admin and closes when the admin flag goes.
-/// Staff over a ship hold the Shipmaster action, and a panel opened with no ship named starts on that ship.
+/// Admin ghosts hold the Shipmaster action and staff in a body don't, and a panel opened with no ship named starts on that ship.
 /// </summary>
 [TestFixture]
 [TestOf(typeof(WGShipAdminSystem))]
@@ -31,6 +31,7 @@ public sealed class ShipAdminPanelTest
     private const string VesselProto = "Pioneer";
     private const string IdProto = "PassengerIDCard";
     private const string HumanProto = "MobHuman";
+    private const string GhostProto = "AdminObserver";
 
     [Test]
     public async Task PanelListsShowsAndCloses()
@@ -152,7 +153,7 @@ public sealed class ShipAdminPanelTest
     }
 
     [Test]
-    public async Task StaffOverAShipGetTheActionAndStartOnIt()
+    public async Task PanelStartsOnTheShipStaffAreOver()
     {
         await using var pair = await PoolManager.GetServerClient(new PoolSettings { Connected = true });
         var server = pair.Server;
@@ -164,7 +165,7 @@ public sealed class ShipAdminPanelTest
         var map = await pair.CreateTestMap();
         var session = server.PlayerMan.GetSessionById(pair.Client.Session!.UserId);
 
-        EntityUid grid = default, body = default;
+        EntityUid grid = default, body = default, ghost = default;
         var wasAdmin = false;
 
         await server.WaitAssertion(() =>
@@ -180,14 +181,15 @@ public sealed class ShipAdminPanelTest
             body = entMan.SpawnEntity(HumanProto, new EntityCoordinates(grid, new Vector2(floor.X + 0.5f, floor.Y + 0.5f)));
             server.PlayerMan.SetAttachedEntity(session, body);
             Assert.That(ships.ShipUnder(session), Is.EqualTo(grid));
-            Assert.That(ships.HasOpenAction(session), Is.False, "Precondition: the action is given on the next check.");
+            Assert.That(ships.HasOpenAction(session), Is.False);
         });
 
         await pair.RunTicksSync(60);
 
         await server.WaitAssertion(() =>
         {
-            Assert.That(ships.HasOpenAction(session), Is.True, "Staff over a ship get the Shipmaster action.");
+            // StarHorizon: only admin ghosts hold the action
+            Assert.That(ships.HasOpenAction(session), Is.False, "Staff playing in a body get no Shipmaster action.");
 
             ships.Open(session, null);
             var panel = ships.Panels.Single();
@@ -197,15 +199,28 @@ public sealed class ShipAdminPanelTest
             // Out in open space there is no ship to act on.
             xforms.SetCoordinates(body, new EntityCoordinates(map.MapUid, new Vector2(600, 600)));
             Assert.That(ships.ShipUnder(session), Is.Null);
+
+            ghost = entMan.SpawnEntity(GhostProto, new EntityCoordinates(map.MapUid, new Vector2(600, 600)));
+            server.PlayerMan.SetAttachedEntity(session, ghost);
         });
 
         await pair.RunTicksSync(60);
 
         await server.WaitAssertion(() =>
         {
-            Assert.That(ships.HasOpenAction(session), Is.False, "The action goes once the admin has left the ship.");
+            Assert.That(ships.ShipUnder(session), Is.Null);
+            Assert.That(ships.HasOpenAction(session), Is.True, "An admin ghost holds the action, over a ship or not.");
+            server.PlayerMan.SetAttachedEntity(session, body);
+        });
+
+        await pair.RunTicksSync(60);
+
+        await server.WaitAssertion(() =>
+        {
+            Assert.That(ships.HasOpenAction(session), Is.False, "Back in a body the action is taken away.");
 
             server.PlayerMan.SetAttachedEntity(session, null);
+            entMan.DeleteEntity(ghost);
             entMan.DeleteEntity(body);
             entMan.DeleteEntity(grid);
             if (!wasAdmin)

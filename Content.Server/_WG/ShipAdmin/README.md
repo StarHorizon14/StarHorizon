@@ -1,9 +1,9 @@
 # ShipAdmin
 
-Shipmaster, the admin ship panel: one window where staff see every ship and change one. It opens from the
-Shipmaster button on the Wolfgate admin tab, with `shipmaster [grid|here]`, from the Shipmaster verb (Admin
-category) on a grid or anything standing on one, or from the Shipmaster action staff hold while their body is
-over a ship. The verb and the action open it on that ship; opened with no ship named, it starts on the ship the
+Shipmaster, the admin ship panel: one window where staff see every ship and change one. It opens
+with `shipmaster [grid|here]`, from the Shipmaster verb (Admin category) on a grid or anything standing on one, or
+from the Shipmaster action, which on StarHorizon only admin ghosts hold, over a ship or not. The verb and the action
+open it on that ship; opened with no ship named, it starts on the ship the
 admin is over.
 
 Two big page buttons along the bottom of the window switch between the ships page and the spawn page. The spawn

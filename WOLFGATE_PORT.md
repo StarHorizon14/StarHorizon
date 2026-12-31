@@ -906,7 +906,7 @@ Hardpoints, Wolfmed, Planets, ShipModules, Company (обе системы), ка
 
 ### Файлы
 - `Content.Server/_WG/ShipAdmin/`, `Content.Shared/_WG/ShipAdmin/`, `Content.Client/_WG/ShipAdmin/`; `Resources/Prototypes/_WG/ShipAdmin/actions.yml`; `Resources/Locale/en-US/_WG/ShipAdmin/` (русского перевода у Wolfgate нет).
-- Открывается командой `shipmaster` (кнопки в админ-меню нет: в SH нет вкладки Wolfgate).
+- Открывается действием «Shipmaster» у админ-госта (2026-12-31: у админов в обычном теле действия нет, кнопка из админ-панели убрана), пунктом Shipmaster в меню правой кнопки (категория Admin) и командой `shipmaster`.
 - Страница спавна кораблей: перенесены окно `Content.Client/_WG/Administration/UI/VesselSpawn/`, команда `spawnvessel` (`SpawnVesselCommand`, константа в `WolfgateAdminCommands`), локаль `en-US/_WG/Administration/vessel-spawn.ftl`.
 - Добавлено: `LogType.WGShipAdmin = 12494`; у `ProtectedGridComponent` права записи для других типов (блокировка взрывов из панели); `AtmosphereSystem.WGShipAdmin.cs` (починка атмосферы).
 

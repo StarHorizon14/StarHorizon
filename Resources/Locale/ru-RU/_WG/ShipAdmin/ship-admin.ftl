@@ -3,7 +3,6 @@
 
 ## Открытие
 
-wg-ship-admin-button = Shipmaster
 wg-ship-admin-verb = Shipmaster
 wg-ship-admin-verb-description = Открыть Shipmaster на корабле { $ship }.
 cmd-shipmaster-desc = Открывает Shipmaster, админскую панель кораблей, на указанном корабле. Если корабль не указан, открывается на том, над которым вы находитесь; «spawn» открывает страницу создания.
@@ -16,7 +15,7 @@ cmd-shiprefit-hint-grid = <сущность грида | here>
 cmd-shiprefit-hint-refit = <ID модернизации>
 cmd-shiprefit-hint-tier = <уровень>
 ent-WGActionShipmaster = Shipmaster
-    .desc = Открыть Shipmaster на корабле, над которым вы находитесь.
+    .desc = Открыть Shipmaster, панель кораблей. Если вы над кораблём, она откроется на нём.
 
 ## Окно
 

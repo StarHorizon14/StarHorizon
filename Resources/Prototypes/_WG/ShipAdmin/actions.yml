@@ -1,4 +1,4 @@
-# Given to staff while they are over a ship; opens Shipmaster on it.
+# StarHorizon: given to admin ghosts only; opens Shipmaster, on the ship they are over if there is one.
 # Name and description come from Fluent (ent-WGActionShipmaster).
 - type: entity
   parent: BaseAction

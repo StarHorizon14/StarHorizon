@@ -1,5 +1,6 @@
 using Content.Shared._WG.ShipAdmin;
 using Content.Shared.Actions;
+using Content.Shared.Ghost;
 using Robust.Shared.Map.Components;
 using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
@@ -13,7 +14,7 @@ public sealed partial class WGShipAdminSystem
     private static readonly EntProtoId OpenAction = "WGActionShipmaster";
     private static readonly TimeSpan ActionInterval = TimeSpan.FromSeconds(0.5);
 
-    /// <summary>The body each admin holds the action on, and the action; an admin over no ship has no entry.</summary>
+    /// <summary>The body each admin holds the action on, and the action; an admin who is no admin ghost has no entry.</summary>
     private readonly Dictionary<ICommonSession, (EntityUid Body, EntityUid Action)> _openActions = new();
     private readonly List<ICommonSession> _staleActions = new();
     private TimeSpan _actionTimer;
@@ -37,8 +38,19 @@ public sealed partial class WGShipAdminSystem
     }
 
     /// <summary>
-    /// Gives each active admin the Shipmaster action while they are over a ship and takes it back when they leave
-    /// it, lose the flag or change body. Polled twice a second over the admins alone, so nothing rides on movement.
+    /// StarHorizon: whether the admin may hold the action: they have the flag and are an admin ghost, the one kind of
+    /// ghost that can interact. Staff playing in a body don't get it.
+    /// </summary>
+    private bool CanHoldAction(ICommonSession admin)
+    {
+        return _admin.HasAdminFlag(admin, WGShipAdminPermissions.Base)
+               && TryComp<GhostComponent>(admin.AttachedEntity, out var ghost)
+               && ghost.CanGhostInteract;
+    }
+
+    /// <summary>
+    /// Gives each active admin the Shipmaster action while they are an admin ghost, over a ship or not, and takes it
+    /// back when they lose the flag or change body. Polled twice a second over the admins alone, so nothing rides on movement.
     /// </summary>
     private void UpdateActions(float frameTime)
     {
@@ -49,7 +61,7 @@ public sealed partial class WGShipAdminSystem
         _actionTimer = TimeSpan.Zero;
         foreach (var (admin, held) in _openActions)
         {
-            if (admin.AttachedEntity != held.Body || !_admin.HasAdminFlag(admin, WGShipAdminPermissions.Base) || ShipUnder(admin) == null)
+            if (admin.AttachedEntity != held.Body || !CanHoldAction(admin))
                 _staleActions.Add(admin);
         }
 
@@ -70,7 +82,7 @@ public sealed partial class WGShipAdminSystem
         _staleActions.Clear();
         foreach (var admin in _admin.ActiveAdmins)
         {
-            if (_openActions.ContainsKey(admin) || !_admin.HasAdminFlag(admin, WGShipAdminPermissions.Base) || ShipUnder(admin) == null)
+            if (_openActions.ContainsKey(admin) || !CanHoldAction(admin))
                 continue;
 
             if (_actions.AddAction(admin.AttachedEntity!.Value, OpenAction) is { } action)
@@ -84,10 +96,11 @@ public sealed partial class WGShipAdminSystem
             return;
 
         var admin = actor.PlayerSession;
-        if (!_admin.HasAdminFlag(admin, WGShipAdminPermissions.Base) || ShipUnder(admin) is not { } ship)
+        if (!CanHoldAction(admin))
             return;
 
-        Open(admin, ship);
+        // With no ship below, the panel opens on the list, or stays on the ship it already shows.
+        Open(admin, ShipUnder(admin));
         args.Handled = true;
     }
 }

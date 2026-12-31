@@ -1,7 +1,6 @@
 # Shipmaster, the admin ship panel
 
 ## Opening it
-wg-ship-admin-button = Shipmaster
 wg-ship-admin-verb = Shipmaster
 wg-ship-admin-verb-description = Open Shipmaster on { $ship }.
 cmd-shipmaster-desc = Opens Shipmaster, the admin ship panel, on a ship when one is named. With no ship named it starts on the one you are over; "spawn" opens it on the spawn page.
@@ -15,7 +14,7 @@ cmd-shiprefit-hint-grid = <grid entity | here>
 cmd-shiprefit-hint-refit = <refit id>
 cmd-shiprefit-hint-tier = <tier>
 ent-WGActionShipmaster = Shipmaster
-    .desc = Open Shipmaster on the ship you are over.
+    .desc = Open Shipmaster, the ship panel, on the ship you are over if there is one.
 
 ## Window
 wg-ship-admin-title = Shipmaster
