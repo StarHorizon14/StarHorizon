@@ -100,8 +100,12 @@ namespace Content.Shared.Body.Systems
                             if (reagent.Quantity > delta.ReagentQuantity.Quantity)
                                 reagent = new(reagent.Reagent, delta.ReagentQuantity.Quantity);
 
+                            var wgGrade = stomachSolution.GetPurity(reagent.Reagent.Prototype); // WOLFGATE(WolfChem): read before the removal prunes it
                             stomachSolution.RemoveReagent(reagent);
-                            transferSolution.AddReagent(reagent);
+                            // WOLFGATE(WolfChem) START: a digested reagent keeps its grade
+                            // transferSolution.AddReagent(reagent);
+                            transferSolution.AddReagent(reagent.Reagent, reagent.Quantity, wgGrade);
+                            // WOLFGATE END
                         }
 
                         queue.Add(delta);

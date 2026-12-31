@@ -22,6 +22,7 @@ namespace Content.Server.Body.Systems
     /// <inheritdoc/>
     public sealed partial class MetabolizerSystem : SharedMetabolizerSystem
     {
+        [Dependency] private Content.Server._WG.WolfChem.Purity.WGPuritySystem _wgPurity = default!; // WOLFGATE(WolfChem): impurity damage
         [Dependency] private Content.Server._WG.Dormancy.WGDormancySystem _wgDormancy = default!; // WOLFGATE(Dormancy): skips NPC bodies nobody is near
         [Dependency] private IGameTiming _gameTiming = default!;
         private readonly List<(EntityUid Uid, MetabolizerComponent Component)> _wgDue = new(); // WOLFGATE(Wolfmed): reused due list
@@ -176,17 +177,21 @@ namespace Content.Server.Body.Systems
                     if (!proto.Metabolisms.TryGetValue(group.Id, out var entry))
                         continue;
 
-                    var rate = entry.MetabolismRate * group.MetabolismRateModifier;
-
-                    // Remove $rate, as long as there's enough reagent there to actually remove that much
-                    mostToRemove = FixedPoint2.Clamp(rate, 0, quantity);
+                    // WOLFGATE(WolfChem) START: a rate below 0.01 u a tick builds up instead of rounding to nothing
+                    // var rate = entry.MetabolismRate * group.MetabolismRateModifier;
+                    //
+                    // // Remove $rate, as long as there's enough reagent there to actually remove that much
+                    // mostToRemove = FixedPoint2.Clamp(rate, 0, quantity);
+                    mostToRemove = WGGranularRate(ent, reagent.Prototype, group.Id, entry.MetabolismRate, group.MetabolismRateModifier, quantity, out var scale);
+                    // WOLFGATE END
 
                     // Frontier: skip applying effects in metabolism
                     if (group.SkipEffects)
                         continue;
                     // End Frontier
 
-                    float scale = (float) mostToRemove / (float) rate;
+                    // float scale = (float) mostToRemove / (float) rate; // WOLFGATE(WolfChem): worked out above
+                    scale *= solution.GetPurity(reagent.Prototype); // WOLFGATE(WolfChem): a graded reagent works at its grade
 
                     // if it's possible for them to be dead, and they are,
                     // then we shouldn't process any effects, but should probably
@@ -225,12 +230,19 @@ namespace Content.Server.Body.Systems
                 // remove a certain amount of reagent
                 if (mostToRemove > FixedPoint2.Zero)
                 {
+                    _wgPurity.ApplyImpurity(ent.Comp2?.Body ?? solutionEntityUid.Value, mostToRemove, solution.GetPurity(reagent.Prototype), proto.Group); // WOLFGATE(WolfChem): the impure fraction is toxic
                     solution.RemoveReagent(reagent, mostToRemove);
                     // Frontier: do not count cryogenics chems against the reagent limit (to buff cryo meds)
                     if (!proto.Metabolisms.ContainsKey("Cryogenic"))
                         reagents++;
                     // End Frontier
                 }
+                // WOLFGATE(WolfChem) START: a tick that only carries a slow rate over still takes a slot
+                else if (WGTakeCarried() && !proto.Metabolisms.ContainsKey("Cryogenic"))
+                {
+                    reagents++;
+                }
+                // WOLFGATE END
             }
 
             _solutionContainerSystem.UpdateChemicals(soln.Value);

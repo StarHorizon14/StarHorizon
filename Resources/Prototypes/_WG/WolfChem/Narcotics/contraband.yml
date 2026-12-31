@@ -1,0 +1,4 @@
+# From Wolfgate's _Mono/contraband_severities.yml.
+- type: contrabandSeverity
+  id: Class3Chem
+  examineText: contraband-examine-text-Class3-Chemical

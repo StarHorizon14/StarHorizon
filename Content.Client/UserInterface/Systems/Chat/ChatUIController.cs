@@ -835,6 +835,11 @@ public sealed partial class ChatUIController : UIController
                 msg.WrappedMessage = SharedChatSystem.InjectTagInsideTag(msg, "Name", "color", GetNameColor(SharedChatSystem.GetStringInsideTag(msg, "Name")));
         }
 
+        // WOLFGATE(WolfChem) START: chat seen through the local player's high, before tags split the message text
+        if (_ent.EntitySysManager.TryGetEntitySystem<Content.Client._WG.WolfChem.Narcotics.WGDrugChatSystem>(out var drugChat))
+            drugChat.Distort(msg);
+        // WOLFGATE END
+
         // Color any words chosen by the client.
         foreach (var highlight in _highlights)
         {

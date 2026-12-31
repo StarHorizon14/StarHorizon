@@ -131,10 +131,10 @@
       metabolismRate: 0.1
       effects:
       # WOLFGATE(WolfChem) START: medical opioids build dependence slowly through the Opium profile
-      # WG-PORT(WolfChem): - !type:WGDose
-      #  profile: WGOpium
-      #  perUnit: 0.5
-      #  dependenceOnly: true
+      - !type:WGDose
+        profile: WGOpium
+        perUnit: 0.5
+        dependenceOnly: true
       # WOLFGATE END
       - !type:SuppressPain
         amount: 1.25
@@ -173,10 +173,10 @@
       metabolismRate: 0.1
       effects:
       # WOLFGATE(WolfChem) START: medical opioids build dependence slowly through the Heroin profile
-      # WG-PORT(WolfChem): - !type:WGDose
-      #  profile: WGHeroin
-      #  perUnit: 0.5
-      #  dependenceOnly: true
+      - !type:WGDose
+        profile: WGHeroin
+        perUnit: 0.5
+        dependenceOnly: true
       # WOLFGATE END
       - !type:SuppressPain
         amount: 2

@@ -4,6 +4,7 @@ using Content.Client._Onyx.Medical.HealthAnalyzer;
 using Content.Shared._Onyx.Medical;
 using Content.Shared._Onyx.Wounds;
 using Content.Shared._Shitmed.Targeting;
+using Content.Shared._WG.WolfChem.Purity;
 using Content.Shared._WG.Wolfmed.Body;
 using Content.Shared._WG.Wolfmed.Wounds;
 using Content.Shared.Chemistry.Reagent;
@@ -57,7 +58,6 @@ public sealed partial class WolfmedDiagnosticPanel : BoxContainer
         WoundsButton.OnPressed += _ => SelectTab(WolfmedDiagnosticTab.Wounds);
         OrgansButton.OnPressed += _ => SelectTab(WolfmedDiagnosticTab.Organs);
         ChemicalsButton.OnPressed += _ => SelectTab(WolfmedDiagnosticTab.Chemicals);
-        ConditionsButton.Visible = false; // WG-PORT(WolfChem)
         ConditionsButton.OnPressed += _ => SelectTab(WolfmedDiagnosticTab.Conditions);
 
         ApplyTab();
@@ -70,6 +70,7 @@ public sealed partial class WolfmedDiagnosticPanel : BoxContainer
         DrawWoundDiagnostics(msg);
         DrawOrgans(msg);
         DrawChemicals(msg);
+        DrawConditions(msg);
         ApplyTab();
     }
 
@@ -282,6 +283,7 @@ public sealed partial class WolfmedDiagnosticPanel : BoxContainer
                     var name = _prototypes.TryIndex(reagent.Prototype, out ReagentPrototype? prototype)
                         ? prototype.LocalizedName
                         : Loc.GetString("chem-master-window-unknown-reagent-text");
+                    name = WGPurityText.Name(name, reagent.Purity);
                     group.AddChild(CreateDiagnosticItemLabel(
                         $" - {Loc.GetString("health-analyzer-window-solution-reagent", ("reagent", name), ("quantity", reagent.Quantity))}"));
                 }

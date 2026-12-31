@@ -1,6 +1,6 @@
 using System.Text;
-// using Content.Server._WG.WolfChem.Narcotics; // WG-PORT(WolfChem)
-// using Content.Shared._WG.WolfChem.Narcotics; // WG-PORT(WolfChem)
+using Content.Server._WG.WolfChem.Narcotics;
+using Content.Shared._WG.WolfChem.Narcotics;
 using Content.Shared.Drunk;
 using Content.Shared.StatusEffectNew.Components;
 using Content.Shared.StatusEffectNew; // StarHorizon: drunkenness is a new-style status effect here
@@ -19,21 +19,20 @@ public sealed class NanoChatTypingSystem : EntitySystem
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private IRobustRandom _random = default!;
     [Dependency] private StatusEffectsSystem _status = default!;
-    // [Dependency] private WGDrugSpeechSystem _drugSpeech = default!; // WG-PORT(WolfChem)
-    // [Dependency] private WGIntoxicationSystem _intoxication = default!; // WG-PORT(WolfChem)
+    [Dependency] private WGDrugSpeechSystem _drugSpeech = default!;
+    [Dependency] private WGIntoxicationSystem _intoxication = default!;
 
     /// <summary>Typo chance per letter at the deepest drunkenness.</summary>
     private const float MaxDrunkRate = 0.12f;
 
-// WG-PORT(WolfChem) drug highs
-//     /// <summary>Typo chance per letter for each family's heavy and overdose phases.</summary>
-//     private static readonly Dictionary<WGDrugFamily, (float Heavy, float Overdose)> HighRates = new()
-//     {
-//         [WGDrugFamily.Stimulant] = (0.02f, 0.05f),
-//         [WGDrugFamily.Opioid] = (0.02f, 0.06f),
-//         [WGDrugFamily.Psychedelic] = (0.04f, 0.09f),
-//         [WGDrugFamily.Cannabinoid] = (0.02f, 0.04f),
-//     };
+    /// <summary>Typo chance per letter for each family's heavy and overdose phases.</summary>
+    private static readonly Dictionary<WGDrugFamily, (float Heavy, float Overdose)> HighRates = new()
+    {
+        [WGDrugFamily.Stimulant] = (0.02f, 0.05f),
+        [WGDrugFamily.Opioid] = (0.02f, 0.06f),
+        [WGDrugFamily.Psychedelic] = (0.04f, 0.09f),
+        [WGDrugFamily.Cannabinoid] = (0.02f, 0.04f),
+    };
 
     private static readonly Dictionary<char, string> Neighbours = new()
     {
@@ -46,17 +45,16 @@ public sealed class NanoChatTypingSystem : EntitySystem
     /// <summary>The text as the typist manages to type it.</summary>
     public string Impair(EntityUid typist, string text)
     {
-// WG-PORT(WolfChem)
-//         if (TryComp<WGIntoxicationComponent>(typist, out var high))
-//         {
-//             var stimulant = _intoxication.FamilyPhase(high, WGDrugFamily.Stimulant);
-//             if (stimulant >= WGDrugPhase.Heavy)
-//                 text = _drugSpeech.Rush(text, stimulant == WGDrugPhase.Overdose);
+        if (TryComp<WGIntoxicationComponent>(typist, out var high))
+        {
+            var stimulant = _intoxication.FamilyPhase(high, WGDrugFamily.Stimulant);
+            if (stimulant >= WGDrugPhase.Heavy)
+                text = _drugSpeech.Rush(text, stimulant == WGDrugPhase.Overdose);
 
-//             var opioid = _intoxication.FamilyPhase(high, WGDrugFamily.Opioid);
-//             if (opioid >= WGDrugPhase.Heavy)
-//                 text = _drugSpeech.Trail(text, opioid == WGDrugPhase.Overdose);
-//         }
+            var opioid = _intoxication.FamilyPhase(high, WGDrugFamily.Opioid);
+            if (opioid >= WGDrugPhase.Heavy)
+                text = _drugSpeech.Trail(text, opioid == WGDrugPhase.Overdose);
+        }
 
         var rate = TypoRate(typist);
         return rate > 0 ? Typos(text, rate) : text;
@@ -75,19 +73,18 @@ public sealed class NanoChatTypingSystem : EntitySystem
             rate = MaxDrunkRate * Math.Clamp((left - 80) / 1100, 0f, 1f);
         }
 
-// WG-PORT(WolfChem)
-//         if (TryComp<WGIntoxicationComponent>(typist, out var high))
-//         {
-//             foreach (var (family, (heavy, overdose)) in HighRates)
-//             {
-//                 rate = Math.Max(rate, _intoxication.FamilyPhase(high, family) switch
-//                 {
-//                     WGDrugPhase.Heavy => heavy,
-//                     WGDrugPhase.Overdose => overdose,
-//                     _ => 0f,
-//                 });
-//             }
-//         }
+        if (TryComp<WGIntoxicationComponent>(typist, out var high))
+        {
+            foreach (var (family, (heavy, overdose)) in HighRates)
+            {
+                rate = Math.Max(rate, _intoxication.FamilyPhase(high, family) switch
+                {
+                    WGDrugPhase.Heavy => heavy,
+                    WGDrugPhase.Overdose => overdose,
+                    _ => 0f,
+                });
+            }
+        }
 
         return rate;
     }

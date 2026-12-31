@@ -28,6 +28,11 @@
   metabolisms:
     Medicine:
       effects:
+      # WOLFGATE(WolfChem) START: Dylovene flushes combat drugs, Redline and Anvil
+      - !type:WGClearIntoxication
+        family: Combat
+        amount: 2
+      # WOLFGATE END
       - !type:HealthChange
         damage:
           types:
@@ -1487,6 +1492,14 @@
   metabolisms:
     Medicine:
       effects:
+      # WOLFGATE(WolfChem) START: Psicodine calms empathogen and cannabis highs
+      - !type:WGClearIntoxication
+        family: Empathogen
+        amount: 2
+      - !type:WGClearIntoxication
+        family: Cannabinoid
+        amount: 2
+      # WOLFGATE END
       - !type:HealthChange
         conditions:
         - !type:ReagentThreshold
@@ -1560,6 +1573,14 @@
   metabolisms:
     Medicine:
       effects:
+      # WOLFGATE(WolfChem) START: Haloperidol brings down stimulant and psychedelic highs
+      - !type:WGClearIntoxication
+        family: Stimulant
+        amount: 2
+      - !type:WGClearIntoxication
+        family: Psychedelic
+        amount: 2
+      # WOLFGATE END
       - !type:Emote
         emote: Yawn
         showInChat: true

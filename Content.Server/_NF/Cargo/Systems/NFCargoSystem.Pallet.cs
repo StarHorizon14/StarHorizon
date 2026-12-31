@@ -55,6 +55,7 @@ public sealed partial class NFCargoSystem
             amount *= priceMod.Mod;
         }
         amount += noModAmount;
+        amount = Math.Max(0, amount - WgAppraisalCut(ent, gridUid, actor, toSell)); // WOLFGATE(WolfChem): a buyer pays a hot seller less
 
         _ui.SetUiState(ent.Owner, CargoPalletConsoleUiKey.Sale,
             new NFCargoPalletConsoleInterfaceState((int)amount, toSell.Count, true));
@@ -149,6 +150,7 @@ public sealed partial class NFCargoSystem
 
         var ev = new NFEntitySoldEvent(toSell, gridUid, actor); // Horizon - добавил поле actor
         RaiseLocalEvent(ref ev);
+        _wgSaleCut = WgSaleCut(consoleUid, gridUid, actor, toSell); // WOLFGATE(WolfChem): a buyer pays a hot seller less
 
         foreach (var ent in toSell)
             Del(ent);
@@ -230,6 +232,10 @@ public sealed partial class NFCargoSystem
                     continue;
 
                 if (_blacklistQuery.HasComponent(ent))
+                    continue;
+
+                // WOLFGATE(WolfChem): a grid that refuses narcotics leaves them on the pallet
+                if (WgRefusesNarcotics(consoleUid, gridUid, ent))
                     continue;
 
                 var price = _pricing.GetPrice(ent, currency: consoleUid.Comp.CashType, user: actor);
@@ -353,6 +359,7 @@ public sealed partial class NFCargoSystem
             price *= priceMod.Mod;
         }
         price += noMultiplierPrice;
+        price = Math.Max(0, price - _wgSaleCut); // WOLFGATE(WolfChem): a buyer pays a hot seller less
         price = EntityManager.System<Content.Server._WG.Companies.WGCompanySystem>().TakeCut(args.Actor, (int) price, "cargo"); // WOLFGATE(Companies): the seller's company takes its cut
 
         var stackPrototype = _proto.Index(ent.Comp.CashType);

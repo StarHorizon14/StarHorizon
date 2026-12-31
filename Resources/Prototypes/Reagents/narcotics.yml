@@ -10,21 +10,26 @@
   meltingPoint: 170.0
   metabolisms:
     Poison:
+      metabolismRate: 0.01 # WOLFGATE(WolfChem): crystal stays in the blood for minutes, so per-tick numbers below are cut to match
       effects:
       - !type:HealthChange
         damage:
           types:
-            Poison: 0.75
+            Poison: 0.02 # WOLFGATE(WolfChem): was 0.75 a tick at 50x the clearance
       - !type:HealthChange
         conditions:
         - !type:ReagentThreshold
           min: 30
         damage:
           types:
-            Poison: 2 # this is added to the base damage of the meth.
-            Asphyxiation: 2
+            Poison: 0.04 # this is added to the base damage of the meth. # WOLFGATE(WolfChem): was 2
+            Asphyxiation: 0.04 # WOLFGATE(WolfChem): was 2
     Narcotic:
+      metabolismRate: 0.01 # WOLFGATE(WolfChem): the crystal high and its effects last while it stays in the blood
       effects:
+      - !type:WGDose # WOLFGATE(WolfChem): doses the Crystal profile for its overlay, dependence and crash
+        profile: WGCrystal
+        perUnit: 1
       - !type:SuppressPain # WOLFGATE(Wolfmed)
         amount: 0.75
         decayDuration: 9
@@ -32,21 +37,23 @@
       - !type:WolfmedPainRelief # WOLFGATE(Wolfmed)
         tier: Stimulant
         strength: 8
-      - !type:MovespeedModifier
-        walkSpeedModifier: 1.35
-        sprintSpeedModifier: 1.35
+      # WOLFGATE(WolfChem): the speed is on the Crystal profile's tiers, so tolerance and the Burst twin get it
+      # - !type:MovespeedModifier
+      #   walkSpeedModifier: 1.35
+      #   sprintSpeedModifier: 1.35
       - !type:GenericStatusEffect
         key: Stutter
         component: StutteringAccent
       - !type:Jitter
-      - !type:GenericStatusEffect
-        key: Stun
-        time: 3
-        type: Remove
-      - !type:GenericStatusEffect
-        key: KnockedDown
-        time: 3
-        type: Remove
+      # WOLFGATE(WolfChem): stun resistance is a trait of the Crystal profile's heavy tier
+      # - !type:GenericStatusEffect
+      #   key: Stun
+      #   time: 3
+      #   type: Remove
+      # - !type:GenericStatusEffect
+      #   key: KnockedDown
+      #   time: 3
+      #   type: Remove
       - !type:ModifyStatusEffect
         conditions:
         - !type:ReagentThreshold
@@ -57,7 +64,7 @@
         type: Remove
 # Horizon start
       - !type:AdjustReagent
-        probability: 0.6 # Chance of Addiction rising per tick
+        probability: 0.012 # WOLFGATE(WolfChem): was 0.6 at 50x the clearance # Chance of Addiction rising per tick
         conditions:
         - !type:ReagentThreshold
           reagent: Addictine
@@ -68,12 +75,13 @@
         amount: 0.2
 # Horizon end
     Medicine:
+      metabolismRate: 0.01 # WOLFGATE(WolfChem): clears with the rest of the crystal
       effects:
       - !type:ResetNarcolepsy
         conditions:
         - !type:ReagentThreshold
           min: 20
-  pricePerUnit: 5 # Horizon
+  pricePerUnit: 580 # WOLFGATE(WolfChem): crystal sells by grade; was 5 # Horizon
 
 - type: reagent
   id: Ephedrine
@@ -88,6 +96,10 @@
   metabolisms:
     Narcotic:
       effects:
+      - !type:WGDose # WOLFGATE(WolfChem): builds the stimulant habit; it keeps its own speed, so it doesn't raise Crystal's level
+        profile: WGCrystal
+        perUnit: 0.25
+        dependenceOnly: true
       - !type:WolfmedPainRelief # WOLFGATE(Wolfmed)
         tier: Stimulant
         strength: 6
@@ -222,15 +234,19 @@
     amount: -1
   metabolisms:
     Narcotic:
+      metabolismRate: 0.02 # WOLFGATE(WolfChem): a cannabis high lasts while the THC stays in the blood
       effects:
+      - !type:WGDose # WOLFGATE(WolfChem): doses the Cannabis profile
+        profile: WGCannabis
+        perUnit: 1
       - !type:ModifyStatusEffect
         effectProto: StatusEffectSeeingRainbow
         time: 16
         type: Add
-        refresh: false
+        refresh: true # WOLFGATE(WolfChem): held while THC is in the blood instead of piling up 16 s a tick
 # Horizon start
       - !type:AdjustReagent
-        probability: 0.4 # Chance of Addiction rising per tick
+        probability: 0.016 # WOLFGATE(WolfChem): was 0.4 at 25x the clearance # Chance of Addiction rising per tick
         conditions:
         - !type:ReagentThreshold
           reagent: Addictine
@@ -253,6 +269,13 @@
   plantMetabolism:
   - !type:PlantAdjustHealth
     amount: -5
+  metabolisms: # WOLFGATE(WolfChem)
+    Narcotic:
+      metabolismRate: 0.01 # nicotine builds up in the blood over a cigarette
+      effects:
+      - !type:WGDose
+        profile: WGNicotine
+        perUnit: 1
   pricePerUnit: 1 # Horizon
 
 # TODO: Replace these nonstandardized effects with generic brain damage

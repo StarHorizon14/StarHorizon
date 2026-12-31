@@ -129,6 +129,7 @@ public sealed partial class ContrabandTurnInSystem : SharedContrabandTurnInSyste
     {
         amount = 0;
         toSell = new HashSet<EntityUid>();
+        var street = 0.0; // WOLFGATE(WolfChem): the street value of the narcotics handed in, summed over the pallets
 
         foreach (var (palletUid, _) in GetContrabandPallets(gridUid))
         {
@@ -156,6 +157,7 @@ public sealed partial class ContrabandTurnInSystem : SharedContrabandTurnInSyste
 
                     toSell.Add(ent);
                     var value = comp.TurnInValues[console.RewardType.Id];
+                    value = EntityManager.System<Content.Server._WG.WolfChem.Narcotics.WGNarcoticGoodsSystem>().TurnIn(ent, value, ref street, toSell); // WOLFGATE(WolfChem): narcotics hand in for what they hold together
                     if (value <= 0)
                         continue;
                     amount += value;

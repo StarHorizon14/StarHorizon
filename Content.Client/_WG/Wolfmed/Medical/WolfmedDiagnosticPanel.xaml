@@ -74,7 +74,7 @@
                     <BoxContainer Name="ChemicalsContainer" Orientation="Vertical" HorizontalExpand="True" />
                 </ScrollContainer>
 
-                <!-- WG-PORT(WolfChem): empty until the narcotics module is ported; its button stays hidden. Narcotics: drug levels, held effects, crashes and dependence, with what clears each. -->
+                <!-- Narcotics: drug levels, held effects, crashes and dependence, with what clears each. -->
                 <ScrollContainer Name="ConditionsTab" VerticalExpand="True" HorizontalExpand="True" Visible="False" HScrollEnabled="False">
                     <BoxContainer Name="ConditionsContainer" Orientation="Vertical" HorizontalExpand="True" />
                 </ScrollContainer>

@@ -1,0 +1,15 @@
+wg-drug-speech-filler-1 = э-э
+wg-drug-speech-filler-2 = типа
+wg-drug-speech-filler-3 = ну
+wg-drug-speech-filler-4 = короче
+wg-drug-speech-tail-1 = чувак
+wg-drug-speech-tail-2 = или как-то так
+wg-drug-speech-tail-3 = братан
+wg-drug-speech-forget-1 = да.
+wg-drug-speech-forget-2 = стоп, что?
+wg-drug-speech-forget-3 = забудь.
+wg-drug-speech-forget-4 = к чему я это вообще?
+wg-drug-speech-gush-1 = обожаю это~
+wg-drug-speech-gush-2 = Всё такое тёплое~
+wg-drug-speech-gush-3 = Вы все такие классные, вы это знаете?
+wg-drug-speech-gush-4 = Это потрясающе!

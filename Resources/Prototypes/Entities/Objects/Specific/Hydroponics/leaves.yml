@@ -38,6 +38,9 @@
   - type: Sprite
     sprite: Objects/Specific/Hydroponics/tobacco.rsi
     state: dried
+  - type: Tag # WOLFGATE(WolfChem): fits a baggie
+    tags:
+    - WGBaggable
 
 - type: entity
   name: ground cannabis
@@ -64,6 +67,7 @@
   - type: Tag
     tags:
       - Smokable
+      - WGBaggable # WOLFGATE(WolfChem): fits a baggie
   - type: Item
     size: Tiny
 
@@ -237,6 +241,9 @@
   - type: Sprite
     sprite: Objects/Specific/Hydroponics/tobacco.rsi
     state: dried
+  - type: Tag # WOLFGATE(WolfChem): fits a baggie
+    tags:
+    - WGBaggable
 
 - type: entity
   name: ground tobacco

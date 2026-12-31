@@ -172,6 +172,8 @@ namespace Content.Shared.Chemistry.Reaction
 
             var energy = reaction.ConserveEnergy ? solution.GetThermalEnergy(_prototypeManager) : 0;
 
+            var wgGrade = WGReactionGrade(solution, reaction); // WOLFGATE(WolfChem): read before the reactants go
+
             //Remove reactants
             foreach (var reactant in reaction.Reactants)
             {
@@ -188,6 +190,7 @@ namespace Content.Shared.Chemistry.Reaction
             {
                 products.Add(product.Key);
                 solution.AddReagent(product.Key, product.Value * unitReactions);
+                WGGradeProduct(solution, product.Key, product.Value * unitReactions, wgGrade); // WOLFGATE(WolfChem): the product takes the reaction's grade
             }
 
             if (reaction.ConserveEnergy)

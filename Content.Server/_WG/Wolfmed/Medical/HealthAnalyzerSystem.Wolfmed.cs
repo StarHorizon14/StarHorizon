@@ -324,10 +324,9 @@ public sealed partial class HealthAnalyzerSystem
         HealthAnalyzerSolutionType type,
         Solution solution)
     {
-        // WG-PORT(WolfChem): reagents carry no purity in StarHorizon, so every one reads as pure.
         var reagents = new List<HealthAnalyzerReagentInfo>();
         foreach (var reagent in solution.Contents)
-            reagents.Add(new HealthAnalyzerReagentInfo(reagent.Reagent.Prototype, reagent.Quantity, 1f));
+            reagents.Add(new HealthAnalyzerReagentInfo(reagent.Reagent.Prototype, reagent.Quantity, solution.GetPurity(reagent.Reagent.Prototype)));
 
         result.Add(new HealthAnalyzerChemicalInfo(type, reagents));
     }

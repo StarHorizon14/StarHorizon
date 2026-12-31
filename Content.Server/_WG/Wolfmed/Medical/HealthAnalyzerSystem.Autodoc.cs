@@ -38,7 +38,7 @@ public sealed partial class HealthAnalyzerSystem
         if (HasComp<BodyComponent>(target))
             body = _bodySystem.GetBodyPartStatus(target);
 
-        // WG-PORT(WolfChem, Augments): the drug conditions and the installed augment list are not ported.
+        // WG-PORT(Augments): the installed augment list is not ported yet.
         return new HealthAnalyzerScannedUserMessage(new HealthAnalyzerUiState(
             GetNetEntity(target),
             temperature,
@@ -53,6 +53,7 @@ public sealed partial class HealthAnalyzerSystem
             Organs = BuildOrganInfo(target),
             Chemicals = BuildChemicalInfo(target, bloodstream),
             VitalDamage = BuildVitalDamage(target),
+            Conditions = _wgConditions.Build(target),
         });
     }
 }

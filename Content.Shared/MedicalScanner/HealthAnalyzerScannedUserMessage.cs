@@ -38,6 +38,7 @@ public struct HealthAnalyzerUiState
     public HealthAnalyzerWoundDiagnostics? WoundDiagnostics; // WOLFGATE(Wolfmed): EXT 2, per-part wound findings, null for non-wound-hosts.
     public List<HealthAnalyzerOrganInfo>? Organs; // WOLFGATE(Wolfmed): EXT 2, organ health rows, null for non-wound-hosts.
     public List<HealthAnalyzerChemicalInfo>? Chemicals; // WOLFGATE(Wolfmed): EXT 2, bloodstream/chemical/stomach/lung contents.
+    public Content.Shared._WG.WolfChem.Narcotics.WGAnalyzerConditions? Conditions; // WOLFGATE(WolfChem): drug levels, held effects and dependence
     public FixedPoint2? VitalDamage; // WOLFGATE(Wolfmed): EXT 2, the damage figure that decides crit on a wound host.
 
     public HealthAnalyzerUiState() {}

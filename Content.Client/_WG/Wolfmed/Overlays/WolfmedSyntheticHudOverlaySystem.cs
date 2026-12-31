@@ -120,7 +120,7 @@ public sealed partial class WolfmedSyntheticHudOverlaySystem : EntitySystem
         var strain = WolfmedSyntheticHudLineSystem.Strain(depth, hud.Integrity);
 
         // Neuroware: a running program shows its faults even on an undamaged chassis.
-        const float neuroware = 0f; // WG-PORT(WolfChem): no neuroware programs
+        var neuroware = WGNeurowareIntensity(local);
         if (neuroware > 0f && tier < WolfmedSyntheticTier.Moderate)
             tier = WolfmedSyntheticTier.Moderate;
 
@@ -354,7 +354,7 @@ public sealed partial class WolfmedSyntheticHudOverlaySystem : EntitySystem
 
         // Neuroware: a strong program tears the screen as heavy damage does. The rim stays for damage; the program's own
         // shader carries its colour.
-        var tearing = tier == WolfmedSyntheticTier.Heavy || neuroware >= 0.6f;
+        var tearing = tier == WolfmedSyntheticTier.Heavy || neuroware >= WGNeurowareGlitchAt;
         strain = MathF.Max(strain, neuroware);
 
         Approach(ref _screen.Tint, standby ? 0f : tint, frameTime);

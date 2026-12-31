@@ -63,6 +63,9 @@
   - type: Construction
     graph: smokeableGroundTobaccoShrooms
     node: ground
+  - type: Tag # WOLFGATE(WolfChem): fits a baggie
+    tags:
+    - WGBaggable
 
 - type: entity
   parent: ShroomsDried

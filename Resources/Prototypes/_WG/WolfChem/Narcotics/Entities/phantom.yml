@@ -1,0 +1,11 @@
+# StarHorizon: a figure only a psychedelic's user sees; spawned on their client alone.
+- type: entity
+  id: WGDrugPhantom
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: Mobs/Ghosts/ghost_human.rsi
+    drawdepth: Mobs
+    layers:
+    - state: icon
+      color: "#0a0810E6"

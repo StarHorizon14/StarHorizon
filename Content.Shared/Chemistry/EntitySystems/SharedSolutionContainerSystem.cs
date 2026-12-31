@@ -985,7 +985,7 @@ public abstract partial class SharedSolutionContainerSystem : EntitySystem
         {
             msg.PushNewline();
             msg.AddMarkupOrThrow(Loc.GetString("scannable-solution-chemical"
-                , ("type", proto.LocalizedName)
+                , ("type", Content.Shared._WG.WolfChem.Purity.WGPurityText.Name(proto.LocalizedName, solution.GetPurity(proto.ID))) // WOLFGATE(WolfChem): goggles show grades
                 , ("color", proto.SubstanceColor.ToHexNoAlpha())
                 , ("amount", quantity)));
         }

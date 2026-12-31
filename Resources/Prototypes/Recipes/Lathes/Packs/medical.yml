@@ -26,6 +26,7 @@
   - Jug
   - ChemistryEmptyBottle01
   - ClothingEyesGlassesChemical
+  - WGPurityTester # WOLFGATE(WolfChem): purity testers print with the chemistry kit
 
 - type: latheRecipePack
   id: SurgeryStatic

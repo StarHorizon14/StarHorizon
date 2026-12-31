@@ -36,7 +36,7 @@ public sealed partial class WGReaverCampaignSystem
         return campaign.FundingCrates * Math.Max(1, campaign.FundingBank);
     }
 
-    /// <summary>Banks the contraband of a cargo pallet sale by its appraised value. WG-PORT(WolfChem): Wolfgate counts goods tagged as narcotics.</summary>
+    /// <summary>Banks the contraband of a cargo pallet sale by its appraised value. StarHorizon: all contraband counts, narcotics included; Wolfgate counts narcotics alone.</summary>
     private void OnPalletSale(ref NFEntitySoldEvent args)
     {
         if (!Running

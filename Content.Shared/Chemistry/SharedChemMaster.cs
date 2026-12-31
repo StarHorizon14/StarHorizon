@@ -154,6 +154,8 @@ namespace Content.Shared.Chemistry
 
         public List<ReagentQuantity>? Reagents { get; init; }
 
+        public Dictionary<string, float>? Purity { get; init; } // WOLFGATE(WolfChem): grades of Reagents
+
         public ContainerInfo(string displayName, FixedPoint2 currentVolume, FixedPoint2 maxVolume)
         {
             DisplayName = displayName;
@@ -183,6 +185,8 @@ namespace Content.Shared.Chemistry
         public readonly uint PillDosageLimit;
 
         public readonly bool UpdateLabel;
+
+        public Dictionary<string, float>? WGBufferPurity { get; set; } // WOLFGATE(WolfChem): grades of BufferReagents
 
         public ChemMasterBoundUserInterfaceState(
             ChemMasterMode mode, ChemMasterSortingType sortingType, ContainerInfo? inputContainerInfo, ContainerInfo? outputContainerInfo,

@@ -330,7 +330,7 @@ public abstract partial class SharedStaminaSystem : EntitySystem
 
         if (!component.Critical)
         {
-            if (component.StaminaDamage >= component.CritThreshold)
+            if (component.StaminaDamage >= component.CritThreshold * (TryComp<StamcritResistComponent>(uid, out var stamres) ? stamres.Multiplier : 1f)) // WOLFGATE(WolfChem): stimulants raise the threshold
             {
                 EnterStamCrit(uid, component);
             }

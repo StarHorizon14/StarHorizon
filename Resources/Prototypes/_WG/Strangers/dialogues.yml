@@ -1,6 +1,5 @@
 # What the strangers say (strangers.yml). A node's line is spoken aloud; an option with a cost takes cash in hand, else
 # the bank, and goes to `broke` when the player can't pay; a node with no options ends the talk.
-# WG-PORT(WolfChem): the harder drugs, synth sticks, seeds and purity tester the dealer also sold do not exist here.
 # Only a provocation (an insult, a threat, refusing a mugger once he has made his) turns a stranger hostile. A polite
 # no, being broke or ignoring a hail ends the talk with a grumble at most.
 
@@ -27,50 +26,50 @@
         items: [ JointRainbow, BluntRainbow ] # WG-PORT(MissingProto): CigaretteSpaceDrugs
         next: sold
         broke: broke
-#       - text: wg-stranger-dealer-buy-hard
-#         cost: 7000
-#         items: [ WGBaggieCocaineCut, WGBaggieHeroinCut, WGCrackRockCut, WGCrystalShardCut ]
-#         next: sold
-#         broke: broke
-#       - text: wg-stranger-dealer-buy-stick
-#         next: sticks
-#       - text: wg-stranger-dealer-buy-seeds
-#         cost: 300
-#         items: [ WGCocaSeeds, WGOpiumPoppySeeds ]
-#         next: sold
-#         broke: broke
-#       - text: wg-stranger-dealer-buy-tester
-#         cost: 150
-#         items: [ WGPurityTester ]
-#         next: sold
-#         broke: broke
+      - text: wg-stranger-dealer-buy-hard
+        cost: 7000
+        items: [ WGBaggieCocaineCut, WGBaggieHeroinCut, WGCrackRockCut, WGCrystalShardCut ]
+        next: sold
+        broke: broke
+      - text: wg-stranger-dealer-buy-stick
+        next: sticks
+      - text: wg-stranger-dealer-buy-seeds
+        cost: 300
+        items: [ WGCocaSeeds, WGOpiumPoppySeeds ]
+        next: sold
+        broke: broke
+      - text: wg-stranger-dealer-buy-tester
+        cost: 150
+        items: [ WGPurityTester ]
+        next: sold
+        broke: broke
       - text: wg-stranger-dealer-pass
         next: shrug
-#     sticks:
-#       line: wg-stranger-dealer-sticks
-#       options:
-#       - text: wg-stranger-dealer-stick-whiteline
-#         cost: 1350
-#         items: [ WGNeurowareStickWhitelineCopy ]
-#         next: sold
-#         broke: broke
-#       - text: wg-stranger-dealer-stick-null-loop
-#         cost: 1350
-#         items: [ WGNeurowareStickNullLoopCopy ]
-#         next: sold
-#         broke: broke
-#       - text: wg-stranger-dealer-stick-burst
-#         cost: 1350
-#         items: [ WGNeurowareStickBurstCopy ]
-#         next: sold
-#         broke: broke
-#       - text: wg-stranger-dealer-stick-idle
-#         cost: 1350
-#         items: [ WGNeurowareStickIdleCopy ]
-#         next: sold
-#         broke: broke
-#       - text: wg-stranger-dealer-pass
-#         next: shrug
+    sticks:
+      line: wg-stranger-dealer-sticks
+      options:
+      - text: wg-stranger-dealer-stick-whiteline
+        cost: 1350
+        items: [ WGNeurowareStickWhitelineCopy ]
+        next: sold
+        broke: broke
+      - text: wg-stranger-dealer-stick-null-loop
+        cost: 1350
+        items: [ WGNeurowareStickNullLoopCopy ]
+        next: sold
+        broke: broke
+      - text: wg-stranger-dealer-stick-burst
+        cost: 1350
+        items: [ WGNeurowareStickBurstCopy ]
+        next: sold
+        broke: broke
+      - text: wg-stranger-dealer-stick-idle
+        cost: 1350
+        items: [ WGNeurowareStickIdleCopy ]
+        next: sold
+        broke: broke
+      - text: wg-stranger-dealer-pass
+        next: shrug
     sold:
       line: wg-stranger-dealer-sold
       action: Leave
