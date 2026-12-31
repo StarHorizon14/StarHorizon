@@ -19,25 +19,10 @@
   id: ClothingModsuitChestplateBase
   components:
   - type: AllowSuitStorage
-  - type: Storage
-    grid:
-    - 0,0,1,1
-    maxItemSize: Normal
-    whitelist:
-      components:
-      - GasTank
-    blacklist:
-      components:
-      - Jetpack
-  - type: UserInterface
-    interfaces:
-      enum.StorageUiKey.Key:
-        type: StorageBoundUserInterface
+  # StarHorizon: no 2x2 storage for air tanks; Wolfgate's SuitTank, which breathes from it, is not ported.
   - type: ContainerContainer
     containers:
       mod-part-stored: !type:ContainerSlot
-      storagebase: !type:Container
-        ents: []
 
 - type: entity
   parent: ClothingModsuitChestplateBase
