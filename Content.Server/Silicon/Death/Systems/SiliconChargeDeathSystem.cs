@@ -11,6 +11,7 @@ public sealed class SiliconDeathSystem : EntitySystem
 {
     [Dependency] private readonly SleepingSystem _sleep = default!;
     [Dependency] private readonly SiliconChargeSystem _silicon = default!;
+    [Dependency] private readonly Content.Server._WG.Synthetics.WGLowPowerSystem _lowPower = default!; // WOLFGATE(Synthetics)
     [Dependency] private readonly HumanoidAppearanceSystem _humanoidAppearanceSystem = default!;
 
     public override void Initialize()
@@ -45,7 +46,9 @@ public sealed class SiliconDeathSystem : EntitySystem
         if (deadEvent.Cancelled)
             return;
 
-        EntityManager.EnsureComponent<SleepingComponent>(uid);
+        // WOLFGATE(Synthetics): a synthetic body goes on low power, awake, instead of falling asleep.
+        if (!_lowPower.IsSynthetic(uid))
+            EntityManager.EnsureComponent<SleepingComponent>(uid);
 
         if (TryComp<HumanoidAppearanceComponent>(uid, out var humanoidAppearanceComponent))
         {

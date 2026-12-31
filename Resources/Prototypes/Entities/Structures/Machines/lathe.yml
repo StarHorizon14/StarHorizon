@@ -380,6 +380,7 @@
     - BorgModulesStatic
     - BorgLimbsStatic
     - NFBorgChip # Frontier
+    - WGChassisOrgansStatic # WOLFGATE(Synthetics)
     dynamicPacks:
     - Robotics
     - BorgModules

@@ -70,7 +70,7 @@ public sealed class SharedSiliconChargeSystem : EntitySystem
 
     private void OnRefreshMovespeed(EntityUid uid, SiliconComponent component, RefreshMovementSpeedModifiersEvent args)
     {
-        if (!component.BatteryPowered)
+        if (!component.BatteryPowered || HasComp<Content.Shared._WG.Synthetics.WGLowPowerComponent>(uid)) // WOLFGATE(Synthetics): low power sets the speed itself
             return;
 
         var closest = 0;

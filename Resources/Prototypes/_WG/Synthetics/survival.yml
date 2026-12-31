@@ -1,0 +1,66 @@
+# The survival box a synthetic body is issued in place of the breather boxes: no air, food or medicine, but a spare
+# cell, fluid and cable for the faults a chassis runs into, and the standard flares, crowbar and mass scanner.
+
+- type: loadoutEffectGroup
+  id: WGSyntheticBody
+  effects:
+  - !type:WGBiotypeLoadoutEffect
+    biotypes:
+    - Synthetic
+
+- type: entity
+  parent: BoxSurvival # Horizon: was BoxBaseSurvivalMono
+  id: WGBoxSurvivalSynthetic
+  name: synthetic survival box
+  description: A standard issue survival box for synthetics. A spare power cell, hydraulic fluid and cable to keep a chassis running in an emergency.
+  suffix: Synthetic
+  components:
+  - type: StorageFill
+    contents:
+    - id: PowerCellMedium
+    - id: WGWolfmedHydraulicFluidPack
+    - id: CableApcStack10
+    - id: Flare
+    # Horizon: no signal flares here
+    - id: CrowbarPocket
+    - id: HandHeldMassScanner
+  # The survival box's own list, with cells, fluid packs and cable in place of air and medicine.
+  - type: Storage
+    maxItemSize: Small
+    grid:
+    - 0,0,4,2
+    whitelist:
+      components:
+      - Tool
+      - ToggleCellDraw
+      - RadarConsole
+      - LightBehaviour
+      - PowerCell
+      - DrainableSolution
+      tags:
+      # - SurvivalBox # Horizon: no such tag
+      - CableCoil # CablePlacer is server-only, so the client would predict a refusal
+  - type: Sprite
+    layers:
+    - state: internals
+    - state: circuit
+
+- type: loadout
+  id: WGEmergencySynthetic
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: WGSyntheticBody
+  storage:
+    back:
+    - WGBoxSurvivalSynthetic
+
+# The contractor-style groups are hidden and filled from fallbacks, so the box there hides rather than shows its gate.
+- type: loadout
+  id: WGContractorBoxSurvivalSynthetic
+  name: synthetic survival box
+  hideEffects:
+  - !type:GroupLoadoutEffect
+    proto: WGSyntheticBody
+  storage:
+    back:
+    - WGBoxSurvivalSynthetic

@@ -20,7 +20,9 @@ public sealed partial class BodyPartFunctionalitySystem : EntitySystem
         if (TryComp(part, out CyberneticsComponent? cybernetics) && cybernetics.Disabled)
             return BodyPartFunctionalityState.Disabled;
 
-        // WG-PORT(Synthetics): isolated chassis parts left out
+        // WOLFGATE(Synthetics): a chassis part isolated from the panel has no servos.
+        if (HasComp<Content.Shared._WG.Synthetics.WGIsolatedPartComponent>(part))
+            return BodyPartFunctionalityState.Disabled;
 
         if (!_configuration.GetCVar(CCVars.WoundsBodyPartFunctionalityEnabled))
             return BodyPartFunctionalityState.Functional;

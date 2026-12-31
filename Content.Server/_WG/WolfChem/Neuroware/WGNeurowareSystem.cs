@@ -1,3 +1,4 @@
+using Content.Server._WG.Synthetics;
 using Content.Server._WG.WolfChem.Narcotics;
 using Content.Server._WG.Wolfmed.Hud;
 using Content.Server.Chat.Systems;
@@ -92,9 +93,7 @@ public sealed class WGNeurowareSystem : EntitySystem
         SubscribeLocalEvent<WGNeurowareStickComponent, WGNeurowareLoadDoAfterEvent>(OnLoadDoAfter);
         SubscribeLocalEvent<WGNeurowareStickComponent, WGNeurowareEncodeDoAfterEvent>(OnEncodeDoAfter);
         SubscribeLocalEvent<WolfmedSyntheticHudComponent, WolfmedSyntheticHudCollectEvent>(OnCollectFaults);
-#if WG_PORT_SYNTHETICS
         SubscribeLocalEvent<BodyComponent, WGChassisRebootedEvent>(OnRebooted);
-#endif
     }
 
     public override void Update(float frameTime)
@@ -534,11 +533,9 @@ public sealed class WGNeurowareSystem : EntitySystem
         faults.Add(new WolfmedSyntheticFault(TargetBodyPart.Head, line, severity, AdviceLine));
     }
 
-#if WG_PORT_SYNTHETICS
     private void OnRebooted(Entity<BodyComponent> ent, ref WGChassisRebootedEvent args)
     {
         RemCompDeferred<WGNeurowareComponent>(ent);
         _intox.ClearLevels(ent);
     }
-#endif
 }

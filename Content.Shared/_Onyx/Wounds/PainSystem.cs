@@ -419,7 +419,9 @@ public sealed partial class PainSystem : EntitySystem
 
     public bool CanFeelPain(EntityUid part)
     {
-        // WG-PORT(Synthetics): isolated chassis parts left out
+        // WOLFGATE(Synthetics): a chassis part isolated from the panel has its damage sensors off.
+        if (HasComp<Content.Shared._WG.Synthetics.WGIsolatedPartComponent>(part))
+            return false;
 
         return !TryComp(part, out WoundableComponent? woundable) ||
                !_prototypes.TryIndex(woundable.Profile, out var profile) ||

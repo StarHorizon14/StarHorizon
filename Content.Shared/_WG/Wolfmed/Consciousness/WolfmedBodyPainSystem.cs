@@ -164,7 +164,9 @@ public sealed partial class WolfmedBodyPainSystem : EntitySystem
                 continue;
 
             any = true;
-            // WG-PORT(Synthetics): isolated chassis parts left out
+            // Synthetics: an isolated chassis part has its sensors off; anything it still holds is not felt.
+            if (HasComp<Content.Shared._WG.Synthetics.WGIsolatedPartComponent>(part))
+                continue;
 
             parts.Add(pain.Value.Float());
         }

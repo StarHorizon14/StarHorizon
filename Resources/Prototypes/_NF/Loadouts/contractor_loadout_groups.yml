@@ -980,7 +980,9 @@
   - ContractorNFBoxSurvivalExtendedNitrogen
   - ContractorNFBoxSurvivalSheleg # Horizon Survival box
   - ContractorNFBoxSurvivalExtendedSheleg # Horizon Survival box
+  - WGContractorBoxSurvivalSynthetic # WOLFGATE(Synthetics)
   fallbacks:
+  - WGContractorBoxSurvivalSynthetic # WOLFGATE(Synthetics): first, so a synthetic body gets its own box
   - ContractorNFBoxSurvival
   - ContractorNFBoxSurvivalNitrogen
   - ContractorNFBoxSurvivalSheleg # Horizon Survival box

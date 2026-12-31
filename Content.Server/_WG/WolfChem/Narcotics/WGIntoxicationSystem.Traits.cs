@@ -102,7 +102,7 @@ public sealed partial class WGIntoxicationSystem
 
         var left = down.NextUpdate - _timing.CurTime;
         if (left > TimeSpan.Zero)
-            _stun.SetKnockdownTime((uid, down), left * StunResistance);
+            _stun.SetKnockdownTime((uid, down), _timing.CurTime + left * StunResistance);
     }
 
     private void Grant(Entity<WGIntoxicationComponent> ent, WGDrugTrait trait)

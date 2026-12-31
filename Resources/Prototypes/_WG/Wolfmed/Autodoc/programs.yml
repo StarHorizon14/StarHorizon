@@ -97,7 +97,7 @@
   - WGSurgeryRepairSynthCore
   - WGSurgeryRepairChassisEyes
   - WGSurgeryRepairChassisPump
-  # WG-PORT(Synthetics): - WGSurgeryRepairSynthPump
+  - WGSurgeryRepairSynthPump
 
 - type: autodocProgram
   id: WGWolfmedAutodocProgramCavity

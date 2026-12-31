@@ -13,7 +13,7 @@
     bloodMaxVolume: 250
     bloodRefreshAmount: 0.5
     bloodlossThreshold: 0.5
-    chemicalMaxVolume: 0 # WG-PORT(Synthetics): 30 together with WGChassisFilter
+    chemicalMaxVolume: 30 # WOLFGATE(Synthetics): room for contaminants; WGChassisFilter flushes the rest
     bloodlossDamage:
       types: {}
     bloodlossHealDamage:
@@ -125,6 +125,14 @@
       path: /Audio/Effects/Silicon/startup.ogg
   - type: EmitBuzzWhileDamaged
   - type: WeldingHealable
+  - type: WGChassisFilter # WOLFGATE(Synthetics): only contaminants stay in the chemical stream
+  # WOLFGATE(Synthetics) START: clear speech until the chassis is badly wrecked, and only a nearly flat cell garbles it.
+  - type: DamagedSiliconAccent
+    damageAtStartCorruption: 250
+    damageAtMaxCorruption: 600
+    maxDamageCorruption: 0.35
+    chargeThresholdForPowerCorruption: 0.05
+  # WOLFGATE END
   - type: Carriable
   - type: StatusIcon
     bounds: -0.5,-0.5,0.5,0.5

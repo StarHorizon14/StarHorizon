@@ -1,4 +1,5 @@
 using Content.Shared.Body.Components;
+using Content.Server._WG.Synthetics;
 using Content.Server.Silicon.Charge;
 using Content.Server.Silicon.Death;
 using Content.Server._WG.Wolfmed.Consciousness;
@@ -43,6 +44,7 @@ public sealed partial class WolfmedShutdownSystem : EntitySystem
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private IConfigurationManager _configuration = default!;
     [Dependency] private SharedBodySystem _body = default!;
+    [Dependency] private WGLowPowerSystem _lowPower = default!; // Synthetics
     [Dependency] private WolfmedConsciousnessSystem _consciousness = default!;
     [Dependency] private ItemSlotsSystem _itemSlots = default!;
     [Dependency] private SharedContainerSystem _container = default!;
@@ -74,7 +76,7 @@ public sealed partial class WolfmedShutdownSystem : EntitySystem
     public bool IsMechanical(EntityUid body)
     {
         if (!_consciousness.OwnsMobState(body) ||
-            !HasComp<SiliconComponent>(body)) // WG-PORT(Synthetics): synth batteries are not ported.
+            !HasComp<SiliconComponent>(body)) // StarHorizon has no synth battery organs.
             return false;
 
         foreach (var (organ, _) in _body.GetBodyOrgans(body))
@@ -188,16 +190,20 @@ public sealed partial class WolfmedShutdownSystem : EntitySystem
         // they are two halves of one state and only one of them survives a rejuvenate. SetExternalPressure
         // is itself a no-op when the level has not moved.
         var power = powered ?? HasPower(body);
-        // WG-PORT(Synthetics): low power mode is not ported, so an empty cell shuts the chassis down.
+        // Synthetics: an empty cell puts a synthetic chassis on low power, still up; the pump alone shuts it down.
+        var lowPower = !power && _lowPower.SetLowPower(body, true);
+        if (power)
+            _lowPower.SetLowPower(body, false);
+
         var pump = HasPump(body);
         var dry = pump && IsDry(body);
-        var down = !power || !pump || dry;
+        var down = !power && !lowPower || !pump || dry;
         if (down)
         {
             // M1a: the reason the HUD and the alerts name. An empty cell is the one the player can fix.
             var fresh = !HasComp<WolfmedShutdownComponent>(body);
             var shutdown = EnsureComp<WolfmedShutdownComponent>(body);
-            var reason = !power ? WolfmedCauseSource.Power
+            var reason = !power && !lowPower ? WolfmedCauseSource.Power
                 : !pump ? WolfmedCauseSource.Pump
                 : WolfmedCauseSource.Fluid;
             if (shutdown.Reason != reason)

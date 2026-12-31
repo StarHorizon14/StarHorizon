@@ -350,7 +350,7 @@ public sealed partial class WolfmedConsciousnessSystem : SharedWolfmedConsciousn
         WolfmedLifeSystem.InjuryPressure => mechanical ? WolfmedCause.Core : WolfmedCause.Brain, // M3
         WolfmedOverheatSystem.CoreHeatPressure => WolfmedCause.CoreHeat, // M4
         Wounds.WolfmedInfectionSystem.ShockPressure => WolfmedCause.SepticShock, // Playtest 5
-        // WG-PORT(Synthetics): chassis freezing is not ported.
+        _WG.Synthetics.WGChassisColdSystem.FreezePressure => WolfmedCause.Cold,
         _ => WolfmedCause.Other,
     };
 
@@ -630,7 +630,9 @@ public sealed partial class WolfmedConsciousnessSystem : SharedWolfmedConsciousn
         var total = 0f;
         foreach (var (part, _) in _body.GetBodyChildren(body))
         {
-            if (TryComp(part, out PainComponent? pain)) // WG-PORT(Synthetics): isolated parts are not ported.
+            // Synthetics: an isolated chassis part has its sensors off.
+            if (TryComp(part, out PainComponent? pain) &&
+                !HasComp<Content.Shared._WG.Synthetics.WGIsolatedPartComponent>(part))
                 total += ReadPain(body, (part, pain)).Float();
         }
 

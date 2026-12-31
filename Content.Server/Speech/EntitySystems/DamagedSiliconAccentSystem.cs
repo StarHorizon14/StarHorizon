@@ -122,7 +122,11 @@ public sealed partial class DamagedSiliconAccentSystem : EntitySystem
         }
 
         // Linear interpolation of character damage probability
-        var damagePercent = Math.Clamp((float)totalDamage / (float)damageAtMaxCorruption, 0, 1);
+        // WOLFGATE(Synthetics) START: the chance ramps up from DamageAtStartCorruption, not from the first point of damage.
+        // var damagePercent = Math.Clamp((float)totalDamage / (float)damageAtMaxCorruption, 0, 1);
+        var damagePercent = Math.Clamp(((float)totalDamage - (float)ent.Comp.DamageAtStartCorruption) /
+            MathF.Max(1f, (float)damageAtMaxCorruption - (float)ent.Comp.DamageAtStartCorruption), 0, 1);
+        // WOLFGATE END
         var chanceToCorruptLetter = damagePercent * ent.Comp.MaxDamageCorruption;
         foreach (var letter in message)
         {

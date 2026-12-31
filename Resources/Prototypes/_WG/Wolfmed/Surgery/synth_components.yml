@@ -41,6 +41,25 @@
 
 # A synth keeps its pump in the heart slot.
 - type: entity
+  parent: SurgeryBase
+  id: WGSurgeryRepairSynthPump
+  name: Repair Pump
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Surgery
+    steps:
+    - WGSurgeryStepOpenServicePanel
+    - WGSurgeryStepRepairSynthPump
+    - WGSurgeryStepCloseServicePanel
+  - type: SurgeryPartCondition
+    part: Torso
+  - type: WolfmedSurgeryOrganDamagedCondition
+    slot: heart
+    mechanical: true
+    validWhile:
+    - type: WolfmedServicePanelOpen
+
+- type: entity
   parent: SurgeryStepBase
   id: WGSurgeryStepOpenServicePanel
   name: Unbolt the service panel
@@ -92,6 +111,16 @@
   components:
   - type: WolfmedSurgeryOrganHealEffect
     slot: pump
+    amount: 5
+
+- type: entity
+  parent: WGSurgeryStepRepairChassisBase
+  id: WGSurgeryStepRepairSynthPump
+  name: Re-calibrate the pump
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: WolfmedSurgeryOrganHealEffect
+    slot: heart
     amount: 5
 
 - type: entity

@@ -21,6 +21,7 @@
       organs:
         posbrain: OrganIPCBrain # WOLFGATE(Wolfmed): was brain
         pump: OrganIPCPump # WOLFGATE(Wolfmed): was heart
+        radcollector: WGOrganRadCollector # WOLFGATE(Synthetics): soaks up radiation instead of the body
         vessels_implant: null # Horizon
         blood_pump_implant: null
         skin_implant: null # Horizon

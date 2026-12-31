@@ -58,7 +58,7 @@
     - WGSurgeryRepairSynthCore
     - WGSurgeryRepairChassisEyes
     - WGSurgeryRepairChassisPump
-    # WG-PORT(Synthetics): - WGSurgeryRepairSynthPump
+    - WGSurgeryRepairSynthPump
 
   # 7. Joints back in their sockets before the bones under them are opened.
   - surgeries:

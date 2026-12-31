@@ -51,7 +51,7 @@
     # Low-fluid stutter and dizziness start at the Downed line, as on an IPC, not at 90%.
     bloodlossThreshold: 0.5
     # Room for contaminants such as Letoferol; WGChassisFilter flushes everything else.
-    chemicalMaxVolume: 0 # WG-PORT(Synthetics): 30 together with WGChassisFilter
+    chemicalMaxVolume: 30
     bloodlossDamage:
       types: {}
     bloodlossHealDamage:
@@ -129,7 +129,7 @@
       path: /Audio/Effects/Silicon/startup.ogg
   - type: EmitBuzzWhileDamaged
   - type: WeldingHealable
-  # WG-PORT(Synthetics): - type: WGChassisFilter
+  - type: WGChassisFilter
   - type: Temperature
     heatDamageThreshold: 1800
     coldDamageThreshold: 260
@@ -221,7 +221,7 @@
   - DeadStartupButton
   - EmitBuzzWhileDamaged
   - WeldingHealable
-  # WG-PORT(Synthetics): - WGChassisFilter
+  - WGChassisFilter
   - KillOnOverheat
   - ZombieImmune
   - BlockInjection

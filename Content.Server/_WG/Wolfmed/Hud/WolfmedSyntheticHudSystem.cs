@@ -38,7 +38,11 @@ public sealed partial class WolfmedSyntheticHudSystem : EntitySystem
 
     private static readonly TimeSpan Interval = TimeSpan.FromSeconds(0.5);
 
-    // WG-PORT(Synthetics): panel reboots, low power, isolated parts and the radiation collector are not ported.
+    /// <summary>Synthetics: the standby title while the chassis panel reboots the frame.</summary>
+    private const string RebootLine = "wolfmed-synthetic-cause-reboot";
+
+    /// <summary>Synthetics: the banner while the chassis runs on low power, up but crawling on one arm.</summary>
+    private const string LowPowerLine = "wolfmed-synthetic-cause-low-power";
 
     [Dependency] private BloodstreamSystem _blood = default!;
 
@@ -55,6 +59,7 @@ public sealed partial class WolfmedSyntheticHudSystem : EntitySystem
     [Dependency] private WolfmedLifeSystem _life = default!;
     [Dependency] private WolfmedShutdownSystem _shutdown = default!;
     [Dependency] private WolfmedSyntheticHudLineSystem _lines = default!;
+    [Dependency] private Content.Server._WG.Synthetics.WGRadCollectorSystem _radCollector = default!; // Synthetics
     [Dependency] private WolfmedWoundTraitSystem _traits = default!;
     [Dependency] private WoundSystem _wounds = default!;
     [Dependency] private Content.Shared._WG.Wolfmed.Targeting.WoundTargetResolver _targets = default!;
@@ -156,7 +161,12 @@ public sealed partial class WolfmedSyntheticHudSystem : EntitySystem
                 Add(found, target, line.Line, tag, line.Advice, name);
             }
 
-            if (state == BodyPartFunctionalityState.Disabled)
+            // Synthetics: a part the panel isolated says so, rather than reading as broken; one low power cut says that.
+            if (CompOrNull<Content.Server._WG.Synthetics.WGLowPowerPartComponent>(part) is { UserIsolated: false })
+                AddCondition(found, target, WolfmedSyntheticCondition.LowPower, name);
+            else if (HasComp<Content.Shared._WG.Synthetics.WGIsolatedPartComponent>(part))
+                AddCondition(found, target, WolfmedSyntheticCondition.PartIsolated, name);
+            else if (state == BodyPartFunctionalityState.Disabled)
                 AddCondition(found, target, WolfmedSyntheticCondition.PartDisabled, name);
             else if (state == BodyPartFunctionalityState.Unavailable)
                 AddCondition(found, target, WolfmedSyntheticCondition.PartMissing, name);
@@ -189,6 +199,14 @@ public sealed partial class WolfmedSyntheticHudSystem : EntitySystem
         if (down)
             AddCondition(found, TargetBodyPart.Torso, WolfmedSyntheticCondition.Shutdown);
 
+        // Synthetics: an empty cell no longer shuts the chassis down; it runs on low power.
+        var lowPower = HasComp<Content.Shared._WG.Synthetics.WGLowPowerComponent>(hud.Owner);
+        if (lowPower)
+            AddCondition(found, TargetBodyPart.Torso, WolfmedSyntheticCondition.LowPower);
+
+        // Synthetics: a panel reboot puts the readout on its standby screen, REBOOT PENDING under it.
+        var rebooting = HasComp<Content.Server._WG.Synthetics.WGChassisRebootComponent>(hud.Owner);
+
         var core = _life.GetBrainOrgan(hud.Owner);
         var offline = core is { } organ && organ.Comp.Health <= FixedPoint2.Zero;
         if (offline)
@@ -208,6 +226,15 @@ public sealed partial class WolfmedSyntheticHudSystem : EntitySystem
         if (TryComp(hud.Owner, out BlindableComponent? sight) && sight.EyeDamage > sight.MinDamage)
             AddCondition(found, TargetBodyPart.Head, WolfmedSyntheticCondition.OpticsDamaged);
 
+        // Synthetics: the radiation collector, full or missing.
+        if (HasComp<Content.Shared._WG.Synthetics.WGChassisComponent>(hud.Owner))
+        {
+            if (_radCollector.GetCollector(hud.Owner) is not { } collector)
+                AddCondition(found, TargetBodyPart.Torso, WolfmedSyntheticCondition.RadMissing);
+            else if (collector.Comp1.Charge >= collector.Comp1.Capacity)
+                AddCondition(found, TargetBodyPart.Torso, WolfmedSyntheticCondition.RadSaturated);
+        }
+
         // Neuroware: other modules add their own lines.
         var collect = new WolfmedSyntheticHudCollectEvent(found);
         RaiseLocalEvent(hud.Owner, ref collect);
@@ -220,7 +247,10 @@ public sealed partial class WolfmedSyntheticHudSystem : EntitySystem
 
         var newIntegrity = weight > 0f ? integrity / weight : 1f;
         var newServos = limbs > 0f ? servos / limbs : 1f;
-        var causeLine = CauseLine(hud.Owner);
+        var causeLine = rebooting && !down ? RebootLine : CauseLine(hud.Owner);
+        if (causeLine.Length == 0 && lowPower)
+            causeLine = LowPowerLine;
+        down |= rebooting;
         // Full like every other gauge when nothing is wrong; it empties as the damage sensors overload.
         var sensors = TryComp(hud.Owner, out PainComponent? pain) && pain.SoftPainCap > FixedPoint2.Zero
             ? 1f - Math.Clamp(pain.Value.Float() / pain.SoftPainCap.Float(), 0f, 1f)

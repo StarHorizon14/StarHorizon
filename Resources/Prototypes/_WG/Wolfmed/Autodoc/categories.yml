@@ -82,7 +82,7 @@
   - WGSurgeryRepairSynthCore
   - WGSurgeryRepairChassisEyes
   - WGSurgeryRepairChassisPump
-  # WG-PORT(Synthetics): - WGSurgeryRepairSynthPump
+  - WGSurgeryRepairSynthPump
 
 - type: autodocCategory
   id: WGWolfmedAutodocCategoryLimbs

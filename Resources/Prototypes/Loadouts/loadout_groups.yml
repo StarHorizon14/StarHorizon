@@ -83,6 +83,7 @@
   hidden: true
   loadouts:
   - EmergencyNitrogen
+  - WGEmergencySynthetic # WOLFGATE(Synthetics): a synthetic body's box, in place of the breather ones
   - EmergencyOxygen
   - LoadoutSpeciesVoxNitrogen
 
@@ -502,6 +503,7 @@
   hidden: true
   loadouts:
   - EmergencyNitrogenClown
+  - WGEmergencySynthetic # WOLFGATE(Synthetics): a synthetic body's box, in place of the breather ones
   - EmergencyOxygenClown
   - LoadoutSpeciesVoxNitrogen
 
@@ -558,6 +560,7 @@
   hidden: true
   loadouts:
   - EmergencyNitrogenMime
+  - WGEmergencySynthetic # WOLFGATE(Synthetics): a synthetic body's box, in place of the breather ones
   - EmergencyOxygenMime
   - EmergencySpeciesMothMime
   - LoadoutSpeciesVoxNitrogen
@@ -844,6 +847,7 @@
   hidden: true
   loadouts:
   - EmergencyNitrogenExtended
+  - WGEmergencySynthetic # WOLFGATE(Synthetics): a synthetic body's box, in place of the breather ones
   - EmergencyOxygenExtended
   - LoadoutSpeciesVoxNitrogen
 
@@ -1125,6 +1129,7 @@
   hidden: true
   loadouts:
   - EmergencyNitrogenSecurity
+  - WGEmergencySynthetic # WOLFGATE(Synthetics): a synthetic body's box, in place of the breather ones
   - EmergencyOxygenSecurity
   - LoadoutSpeciesVoxNitrogen
 
@@ -1338,6 +1343,7 @@
   hidden: true
   loadouts:
   - EmergencyNitrogenMedical
+  - WGEmergencySynthetic # WOLFGATE(Synthetics): a synthetic body's box, in place of the breather ones
   - EmergencyOxygenMedical
   - LoadoutSpeciesVoxNitrogen
 
@@ -1380,6 +1386,7 @@
   hidden: true
   loadouts:
   - EmergencyNitrogenSyndicate
+  - WGEmergencySynthetic # WOLFGATE(Synthetics): a synthetic body's box, in place of the breather ones
   - EmergencyOxygenSyndicate
   - LoadoutSpeciesVoxNitrogen
 
