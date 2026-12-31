@@ -229,6 +229,10 @@ public sealed partial class DungeonJob
                 matty = Matrix3x2.Multiply(roomTransform, packTransform);
                 var dungeonMatty = Matrix3x2.Multiply(matty, dungeonTransform);
 
+                // StarHorizon: the grid may have been deleted while the job was suspended
+                if (!ValidateResume())
+                    return Dungeon.Empty;
+
                 // The expensive bit yippy.
                 _dungeon.SpawnRoom(_gridUid, _grid, dungeonMatty, room, reservedTiles);
 

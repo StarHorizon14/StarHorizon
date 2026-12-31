@@ -56,6 +56,10 @@ public sealed partial class BinSystem : EntitySystem
         var xform = Transform(uid);
         foreach (var id in component.InitialContents)
         {
+            // StarHorizon: a bin saved on a map with its paper in it is already full
+            if (component.ItemContainer.ContainedEntities.Count >= component.MaxItems)
+                return;
+
             var ent = Spawn(id, xform.Coordinates);
             if (!TryInsertIntoBin(uid, ent, component))
             {

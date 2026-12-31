@@ -516,7 +516,7 @@
           completed:
             - !type:SpawnPrototype
               prototype: KazmieSheet1
-              amount: 3
+              amount: 1 # was 3, worth more than the chair
             - !type:SpawnPrototype
               prototype: ArdonSheet1
               amount: 1
