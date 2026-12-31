@@ -17,7 +17,6 @@ namespace Content.Shared.Clothing;
 /// </summary>
 public sealed partial class LoadoutSystem : EntitySystem
 {
-    [Dependency] private SharedBodySystem _body = default!; // StarHorizon
     // Shared so we can predict it for placement manager.
 
     [Dependency] private ActorSystem _actors = default!;
@@ -30,9 +29,7 @@ public sealed partial class LoadoutSystem : EntitySystem
         base.Initialize();
 
         // Wait until the character has all their organs before we give them their loadout
-        // StarHorizon: the event bus orders by the exact type of a system, and the one that builds bodies is the server's or
-        // the client's BodySystem. With SharedBodySystem alone gear came before the hands, and weapons fell to the floor.
-        SubscribeLocalEvent<LoadoutComponent, MapInitEvent>(OnMapInit, after: [typeof(SharedBodySystem), _body.GetType()]);
+        SubscribeLocalEvent<LoadoutComponent, MapInitEvent>(OnMapInit, after: [typeof(SharedBodySystem)]);
     }
 
     public static string GetJobPrototype(string? loadout)

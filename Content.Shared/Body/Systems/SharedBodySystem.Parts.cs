@@ -240,7 +240,9 @@ public partial class SharedBodySystem
         if (ent.Comp.Body is null)
             return;
 
-        if (TryComp(insertedUid, out BodyPartComponent? part) && slotId.Contains(PartSlotContainerIdPrefix + GetSlotFromBodyPart(part))) // Shitmed Change
+        // StarHorizon: any part slot will do. Shitmed wants the slot named after the part ("right hand"), and a body that names
+        // its slots otherwise ("right_hand", "left1hand") was left without the use of its limbs, so its weapons fell to the floor.
+        if (TryComp(insertedUid, out BodyPartComponent? part) && slotId.StartsWith(PartSlotContainerIdPrefix, StringComparison.Ordinal)) // Shitmed Change
         {
             AddPart(ent.Comp.Body.Value, (insertedUid, part), slotId);
             RecursiveBodyUpdate((insertedUid, part), ent.Comp.Body.Value);
@@ -265,7 +267,7 @@ public partial class SharedBodySystem
         // Shitmed Change Start
         if (TryComp(removedUid, out BodyPartComponent? part))
         {
-            if (!slotId.Contains(PartSlotContainerIdPrefix + GetSlotFromBodyPart(part)))
+            if (!slotId.StartsWith(PartSlotContainerIdPrefix, StringComparison.Ordinal)) // StarHorizon: as in OnBodyPartInserted
                 return;
 
             DebugTools.Assert(part.Body == ent.Comp.Body);
