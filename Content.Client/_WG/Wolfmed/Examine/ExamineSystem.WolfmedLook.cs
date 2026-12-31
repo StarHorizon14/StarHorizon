@@ -22,7 +22,6 @@ public sealed partial class ExamineSystem
     private const float LookIconSize = 17f;
 
     [Dependency] private IResourceCache _lookResources = default!;
-    [Dependency] private SpriteSystem _lookSprites = default!;
 
     /// <summary>Built on first use: the examine runs long before anyone looks at a wounded body.</summary>
     private WolfmedAnalyzerIcons? _lookIcons;
@@ -179,5 +178,5 @@ public sealed partial class ExamineSystem
     /// <summary>The analyzer's palette, so a cut is the same red on the examine as it is on the scanner.</summary>
     private static Color LookColour(string key) => WolfmedWoundStyle.Look(key);
 
-    private WolfmedAnalyzerIcons LookIcons => _lookIcons ??= new WolfmedAnalyzerIcons(_lookResources, _lookSprites);
+    private WolfmedAnalyzerIcons LookIcons => _lookIcons ??= new WolfmedAnalyzerIcons(_lookResources, _sprite);
 }
