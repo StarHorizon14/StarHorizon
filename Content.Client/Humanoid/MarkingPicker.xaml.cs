@@ -92,6 +92,8 @@ public sealed partial class MarkingPicker : Control
             _currentMarkings.EnsureSpecies(species, skinColor, _markingManager); // should be validated server-side but it can't hurt
         }
 
+        _currentMarkings.EnsureChassis(skinColor, eyeColor, _markingManager); // WOLFGATE(Species)
+
         _currentSpecies = species;
         _currentSex = sex;
         CurrentSkinColor = skinColor;
@@ -109,6 +111,8 @@ public sealed partial class MarkingPicker : Control
         {
             _currentMarkings.EnsureSpecies(species, skinColor, _markingManager); // should be validated server-side but it can't hurt
         }
+
+        _currentMarkings.EnsureChassis(skinColor, eyeColor, _markingManager); // WOLFGATE(Species)
 
         _currentSpecies = species;
         _currentSex = sex;
@@ -231,7 +235,7 @@ public sealed partial class MarkingPicker : Control
             item.Metadata = marking;
         }
 
-        CMarkingPoints.Visible = _currentMarkings.PointsLeft(_selectedMarkingCategory) != -1;
+        CMarkingPoints.Visible = _currentMarkings.PointsLeft(_selectedMarkingCategory) != -1 && !EditingChassis; // WOLFGATE(Species)
     }
 
     // Populate the used marking list. Returns a list of markings that weren't
@@ -350,6 +354,7 @@ public sealed partial class MarkingPicker : Control
         _currentMarkings = new(markingList, speciesPrototype.MarkingPoints, _markingManager, _prototypeManager);
         _currentMarkings.EnsureSpecies(species, null, _markingManager);
         _currentMarkings.EnsureSexes(_currentSex, _markingManager);
+        _currentMarkings.EnsureChassis(CurrentSkinColor, CurrentEyeColor, _markingManager); // WOLFGATE(Species)
 
         Populate(CMarkingSearch.Text);
         PopulateUsed();
@@ -365,6 +370,7 @@ public sealed partial class MarkingPicker : Control
         _currentMarkings = new(markingList, speciesPrototype.MarkingPoints, _markingManager, _prototypeManager);
         _currentMarkings.EnsureSpecies(_currentSpecies, null, _markingManager);
         _currentMarkings.EnsureSexes(_currentSex, _markingManager);
+        _currentMarkings.EnsureChassis(CurrentSkinColor, CurrentEyeColor, _markingManager); // WOLFGATE(Species)
 
         Populate(CMarkingSearch.Text);
         PopulateUsed();
@@ -462,9 +468,32 @@ public sealed partial class MarkingPicker : Control
         OnMarkingColorChange?.Invoke(_currentMarkings);
     }
 
+    // WOLFGATE(Species) START
+    /// <summary>The picked category holds the body itself: a part is swapped in place, never added beside another.</summary>
+    private bool EditingChassis => _selectedMarkingCategory == MarkingCategories.Chassis
+                                   && _currentMarkings.Points.ContainsKey(MarkingCategories.Chassis);
+
+    /// <summary>Takes off the worn part on the same body part as the one about to go on.</summary>
+    private void RemoveChassisPart(HumanoidVisualLayers bodyPart)
+    {
+        if (!_currentMarkings.TryGetCategory(MarkingCategories.Chassis, out var worn))
+            return;
+
+        for (var i = worn.Count - 1; i >= 0; i--)
+        {
+            if (_markingManager.TryGetMarking(worn[i], out var prototype) && prototype.BodyPart == bodyPart)
+                _currentMarkings.Remove(MarkingCategories.Chassis, i);
+        }
+    }
+    // WOLFGATE END
+
     private void MarkingAdd()
     {
         if (_selectedUnusedMarking is null) return;
+
+        // WOLFGATE(Species): frees the point the new part takes
+        if (EditingChassis)
+            RemoveChassisPart(((MarkingPrototype) _selectedUnusedMarking.Metadata!).BodyPart);
 
         if (_currentMarkings.PointsLeft(_selectedMarkingCategory) == 0 && !Forced)
         {
@@ -523,6 +552,16 @@ public sealed partial class MarkingPicker : Control
 
         _currentMarkings.AddBack(_selectedMarkingCategory, markingObject);
 
+        // WOLFGATE(Species) START: the replaced part goes back to the unused list
+        if (EditingChassis)
+        {
+            Populate(CMarkingSearch.Text);
+            PopulateUsed();
+            OnMarkingAdded?.Invoke(_currentMarkings);
+            return;
+        }
+        // WOLFGATE END
+
         UpdatePoints();
 
         CMarkingsUnused.Remove(_selectedUnusedMarking);
@@ -546,6 +585,17 @@ public sealed partial class MarkingPicker : Control
         var marking = (MarkingPrototype) _selectedMarking.Metadata!;
 
         _currentMarkings.Remove(_selectedMarkingCategory, marking.ID);
+
+        // WOLFGATE(Species) START: the species' own part takes the place of the one taken off
+        if (EditingChassis)
+        {
+            _currentMarkings.EnsureChassis(CurrentSkinColor, CurrentEyeColor, _markingManager);
+            Populate(CMarkingSearch.Text);
+            PopulateUsed();
+            OnMarkingRemoved?.Invoke(_currentMarkings);
+            return;
+        }
+        // WOLFGATE END
 
         UpdatePoints();
 

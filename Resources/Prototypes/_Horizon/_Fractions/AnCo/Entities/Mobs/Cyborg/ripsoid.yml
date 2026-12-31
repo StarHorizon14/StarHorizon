@@ -148,6 +148,7 @@
     baseWalkSpeed: 3.4
     baseSprintSpeed: 3.4
   - type: SiliconDownOnDead
+    modifierOnDead: null # keeps its own armour with a dry battery
   - type: Silicon
     entityType: enum.SiliconType.Player
     batteryPowered: true

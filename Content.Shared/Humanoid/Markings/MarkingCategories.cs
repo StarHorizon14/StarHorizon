@@ -21,7 +21,8 @@ namespace Content.Shared.Humanoid.Markings
         Legs,
         Wings,
         Tail,
-        Overlay
+        Overlay,
+        Chassis, // WOLFGATE(Species): IPC body parts get their own points instead of filling the body categories
     }
 
     public static class MarkingCategoriesConversion

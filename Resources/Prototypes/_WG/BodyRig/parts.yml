@@ -61,7 +61,7 @@
 - type: entity
   id: WGBodyRigTailIPC
   name: chassis tail
-  parent: [WGWolfmedPartIpcLeg, PartIPC, BaseEdibleCyberneticLimb, MajorLimb]
+  parent: [WGWolfmedPartIpcLeg, PartIPCBase, BaseEdibleCyberneticLimb, MajorLimb]
   components:
   - type: Sprite
     sprite: Mobs/Customization/reptilian_parts.rsi
@@ -77,7 +77,7 @@
 - type: entity
   id: WGBodyRigSegmentIPC
   name: chassis segment
-  parent: [WGWolfmedPartIpcLeg, PartIPC, BaseEdibleCyberneticLimb, MajorLimb]
+  parent: [WGWolfmedPartIpcLeg, PartIPCBase, BaseEdibleCyberneticLimb, MajorLimb]
   components:
   - type: Sprite
     sprite: Mobs/Species/Human/parts.rsi

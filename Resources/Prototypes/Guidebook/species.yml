@@ -18,6 +18,7 @@
     - Demon # Horizon
     - Katunian # Horizon
     - Tajaran # Horizon
+    - IPC # Einstein Engines
 
 - type: guideEntry
   id: Arachnid
@@ -73,3 +74,8 @@
   id: Tajaran
   name: species-name-tajaran
   text: "/ServerInfo/Guidebook/Mobs/Tajaran.xml"
+
+- type: guideEntry
+  id: IPC
+  name: species-name-ipc
+  text: "/ServerInfo/Guidebook/Mobs/_Horizon/IPC.xml"

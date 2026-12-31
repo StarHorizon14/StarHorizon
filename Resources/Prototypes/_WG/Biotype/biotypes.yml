@@ -1,6 +1,6 @@
 # What a mob of the other biotype becomes. WGBiotypeSystem strips `remove` and `removeItemSlots`, adds `ensure` where
 # the mob has none, adds `components` over whatever it has and rebuilds the body as `body`. Values are copied from the
-# species they come from in StarHorizon: MobIPC (_Horizon/Entities/Mobs/Player/ipc.yml, silicon_base.yml) and the organic
+# species they come from in StarHorizon: MobIPC (_EinsteinEngines/Entities/Mobs/Player/ipc.yml, silicon_base.yml) and the organic
 # species bases (Entities/Mobs/base.yml, Entities/Mobs/Species/base.yml). WoundHost goes last: its startup takes the
 # health alerts over from the MobThresholds added before it.
 

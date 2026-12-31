@@ -1,0 +1,168 @@
+- type: entity
+  id: MobIPC
+  parent: PlayerSiliconHumanoidBase
+  name: Urist McPositronic
+  description: A positronic brain in a metal body.
+  components:
+  # WOLFGATE(Wolfmed) START: IPCs are wound hosts with a hydraulic stream; losing the fluid deals no damage by itself.
+  - type: WoundHost
+  - type: PainShockTarget
+  - type: CPRTraining
+  - type: Bloodstream
+    bloodReagent: WGWolfmedHydraulicFluid
+    bloodMaxVolume: 250
+    bloodRefreshAmount: 0.5
+    bloodlossThreshold: 0.5
+    chemicalMaxVolume: 30 # WOLFGATE(Synthetics): room for contaminants; WGChassisFilter flushes the rest
+    bloodlossDamage:
+      types: {}
+    bloodlossHealDamage:
+      types: {}
+  - type: Damageable
+    damageContainer: WGSiliconWolfmed
+    damageModifierSet: IPC
+  # WOLFGATE END
+  - type: PowerCellSlot
+    cellSlotId: cell_slot
+    fitsInCharger: true
+  - type: ItemSlots
+    slots:
+      cell_slot:
+        locked: true
+        name: power-cell-slot-component-slot-name-default
+        startingItem: PowerCellMedium
+        blacklist: # Mono
+          tags:
+          - PowerCage
+  - type: BatterySlotRequiresLock
+    itemSlot: cell_slot
+  - type: EncryptionHolderRequiresLock
+  - type: SiliconEmitSoundOnDrained
+    sound: "/Audio/_Goobstation/Voice/IPC/energy_low.ogg"
+    minInterval: 8
+    maxInterval: 12
+    popUp: "silicon-power-low"
+  - type: Lock
+    locked: true
+    lockOnClick: false
+    unlockOnClick: false
+    lockTime: 5
+    unlockTime: 5
+  - type: NpcFactionMember
+    factions:
+      - NanoTrasen
+  - type: StandingState
+  - type: MobState
+    allowedStates:
+      - Alive
+      - Critical
+      - Dead
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      # 114.999: Critical # WOLFGATE(Wolfmed): the consciousness of a wound host writes Critical itself
+      100: Dead # Mono
+    stateAlertDict:
+      Alive: BorgHealth
+      Critical: BorgCrit
+      Dead: BorgDead
+  - type: TypingIndicator
+    proto: robot
+  - type: Destructible
+    thresholds:
+      - trigger:
+          !type:DamageTypeTrigger
+          damageType: Blunt
+          damage: 1500 # WOLFGATE(Wolfmed): 400<1500, the damage of all parts adds up on the body
+        behaviors:
+          - !type:GibBehavior { }
+  - type: SlowOnDamage
+    speedModifierThresholds:
+      60: 0.7
+      90: 0.5
+      120: 0.3
+  - type: SiliconDownOnDead
+  - type: Inventory
+    templateId: ipc
+  - type: GuideHelp
+    guides:
+    - IPC
+  - type: Silicon
+    entityType: enum.SiliconType.Player
+    batteryPowered: true
+    drainPerSecond: 0.65
+    chargeThresholdMid: 0.80
+    chargeThresholdLow: 0.35
+    chargeThresholdCritical: 0.10
+    speedModifierThresholds:
+      4: 1
+      3: 1
+      2: 0.80
+      1: 0.45
+      0: 0.00
+  - type: BatteryDrinker
+  - type: EncryptionKeyHolder
+    keySlots: 8 # Mono
+    examineWhileLocked: false
+    keysExtractionMethod: Cutting
+    keysUnlocked: false
+  - type: ActiveRadio
+  - type: IntrinsicRadioReceiver
+  - type: IntrinsicRadioTransmitter
+  - type: ContainerFill
+    containers:
+      key_slots:
+      - EncryptionKeyCommon
+      - EncryptionKeyTraffic
+      - EncryptionKeyGreeting
+  - type: Crawler
+  - type: DeadStartupButton
+    sound:
+      path: /Audio/Effects/Silicon/startup.ogg
+  - type: EmitBuzzWhileDamaged
+  - type: WeldingHealable
+  - type: WGChassisFilter # WOLFGATE(Synthetics): only contaminants stay in the chemical stream
+  # WOLFGATE(Synthetics) START: clear speech until the chassis is badly wrecked, and only a nearly flat cell garbles it.
+  - type: DamagedSiliconAccent
+    damageAtStartCorruption: 250
+    damageAtMaxCorruption: 600
+    maxDamageCorruption: 0.35
+    chargeThresholdForPowerCorruption: 0.05
+  # WOLFGATE END
+  - type: Carriable
+  - type: StatusIcon
+    bounds: -0.5,-0.5,0.5,0.5
+  - type: CanHostGuardian
+  - type: InteractionPopup
+    successChance: 1
+    interactSuccessString: hugging-success-generic
+    interactSuccessSound: /Audio/Effects/thudswoosh.ogg
+    messagePerceivedByOthers: hugging-success-generic-others
+  # An IPC plays MIDI by itself.
+  - type: HarpySinger
+  - type: Instrument
+    allowPercussion: true
+    allowProgramChange: true
+    program: 52
+  - type: SwappableInstrument
+    instrumentList:
+      "Daw": { 0: 0 }
+  - type: Tag
+    tags:
+    - CanPilot
+    - FootstepSound
+    - DoorBumpOpener
+    - SiliconEmotes
+
+- type: entity
+  save: false
+  name: Urist McPositronic
+  parent: PlayerSiliconHumanoidBase
+  id: MobIPCDummy
+  categories: [ HideSpawnMenu ]
+  description: A dummy IPC meant to be used in character setup.
+  components:
+  - type: HumanoidAppearance
+    species: IPC
+  - type: Inventory
+    templateId: ipc

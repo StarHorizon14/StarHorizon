@@ -3,7 +3,9 @@ using Content.Shared.Silicon.Systems;
 using Content.Shared.Bed.Sleep;
 using Content.Server.Silicon.Charge;
 using Content.Server.Humanoid;
+using Content.Shared.Damage;
 using Content.Shared.Humanoid;
+using Content.Shared.Humanoid.Markings;
 
 namespace Content.Server.Silicon.Death;
 
@@ -13,6 +15,7 @@ public sealed class SiliconDeathSystem : EntitySystem
     [Dependency] private readonly SiliconChargeSystem _silicon = default!;
     [Dependency] private readonly Content.Server._WG.Synthetics.WGLowPowerSystem _lowPower = default!; // WOLFGATE(Synthetics)
     [Dependency] private readonly HumanoidAppearanceSystem _humanoidAppearanceSystem = default!;
+    [Dependency] private readonly DamageableSystem _damage = default!; // Mono
 
     public override void Initialize()
     {
@@ -25,7 +28,8 @@ public sealed class SiliconDeathSystem : EntitySystem
     {
         if (!_silicon.TryGetSiliconBattery(uid, out var batteryComp))
         {
-            SiliconDead(uid, siliconDeadComp, null, uid);
+            if (!siliconDeadComp.Dead) // WOLFGATE(Performance): already dead, nothing to redo
+                SiliconDead(uid, siliconDeadComp, null, uid);
             return;
         }
 
@@ -50,10 +54,14 @@ public sealed class SiliconDeathSystem : EntitySystem
         if (!_lowPower.IsSynthetic(uid))
             EntityManager.EnsureComponent<SleepingComponent>(uid);
 
-        if (TryComp<HumanoidAppearanceComponent>(uid, out var humanoidAppearanceComponent))
+        // Mono: a chassis without power is easier to break
+        if (siliconDeadComp.ModifierOnDead is { } weakened && TryComp<DamageableComponent>(uid, out var damageable))
         {
-            // Handle humanoid appearance if needed
+            siliconDeadComp.OriginalModifier = damageable.DamageModifierSetId;
+            _damage.SetDamageModifierSetId(uid, weakened, damageable);
         }
+
+        SetScreen(uid, false);
 
         siliconDeadComp.Dead = true;
 
@@ -64,9 +72,25 @@ public sealed class SiliconDeathSystem : EntitySystem
     {
         _sleep.TryWaking(uid, true);
 
+        if (siliconDeadComp.OriginalModifier is { } original) // Mono
+        {
+            _damage.SetDamageModifierSetId(uid, original);
+            siliconDeadComp.OriginalModifier = null;
+        }
+
+        SetScreen(uid, true);
+
         siliconDeadComp.Dead = false;
 
         RaiseLocalEvent(uid, new SiliconChargeAliveEvent(uid, batteryComp, batteryUid));
+    }
+
+    /// <summary>A chassis's face screen goes dark with the battery. On other species that layer is ears, they stay.</summary>
+    private void SetScreen(EntityUid uid, bool on)
+    {
+        if (TryComp<HumanoidAppearanceComponent>(uid, out var humanoid)
+            && humanoid.MarkingSet.Points.ContainsKey(MarkingCategories.Chassis))
+            _humanoidAppearanceSystem.SetLayerVisibility((uid, humanoid), HumanoidVisualLayers.HeadSide, on);
     }
 }
 

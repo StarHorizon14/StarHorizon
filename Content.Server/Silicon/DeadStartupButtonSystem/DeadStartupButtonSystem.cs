@@ -42,14 +42,16 @@ public sealed class DeadStartupButtonSystem : SharedDeadStartupButtonSystem
             || !TryComp<MobStateComponent>(uid, out var mobStateComponent)
             || !_mobState.IsDead(uid, mobStateComponent)
             || !TryComp<MobThresholdsComponent>(uid, out var mobThresholdsComponent)
-            || !TryComp<DamageableComponent>(uid, out var damageable)
-            || !_mobThreshold.TryGetThresholdForState(uid, MobState.Critical, out var criticalThreshold, mobThresholdsComponent))
+            || !TryComp<DamageableComponent>(uid, out var damageable))
             return;
 
         if (_wolfmedRevival.TryRestart(uid, comp.BuzzSound)) // WOLFGATE(Wolfmed): a wound host restarts by its parts
             return;
 
-        if (damageable.TotalDamage < criticalThreshold)
+        // An IPC has no critical threshold: its dead one counts then, or the button did nothing at all.
+        if ((_mobThreshold.TryGetThresholdForState(uid, MobState.Critical, out var threshold, mobThresholdsComponent)
+             || _mobThreshold.TryGetThresholdForState(uid, MobState.Dead, out threshold, mobThresholdsComponent))
+            && damageable.TotalDamage < threshold)
             _mobState.ChangeMobState(uid, MobState.Alive, mobStateComponent);
         else
         {

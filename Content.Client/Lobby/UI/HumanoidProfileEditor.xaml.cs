@@ -1301,6 +1301,7 @@ namespace Content.Client.Lobby.UI
         {
             if (Profile is null) return;
 
+            var oldSkin = Profile.Appearance.SkinColor; // WOLFGATE(Species)
             var skin = _prototypeManager.Index<SpeciesPrototype>(Profile.Species).SkinColoration;
 
             switch (skin)
@@ -1390,6 +1391,16 @@ namespace Content.Client.Lobby.UI
                 }
                 // End Frontier
             }
+
+            // WOLFGATE(Species) START: an IPC's body is markings, they follow the skin colour
+            var markings = Profile.Appearance.Markings;
+            if (markings.Any(m => _markingManager.TryGetMarking(m, out var proto) && proto.MarkingCategory == MarkingCategories.Chassis))
+            {
+                Profile = Profile.WithCharacterAppearance(Profile.Appearance.WithMarkings(
+                    MarkingSet.RecolorChassis(markings, oldSkin, Profile.Appearance.SkinColor, _markingManager)));
+                UpdateMarkings();
+            }
+            // WOLFGATE END
 
             ReloadProfilePreview();
         }

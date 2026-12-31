@@ -243,9 +243,9 @@ public sealed partial class MarkingSet
     {
         IoCManager.Resolve(ref markingManager);
 
-        var toRemove = new List<int>();
         foreach (var (category, list) in Markings)
         {
+            var toRemove = new List<int>(); // WOLFGATE: per category, one shared list removed the same indices from later ones
             for (var i = 0; i < list.Count; i++)
             {
                 if (!markingManager.TryGetMarking(list[i], out var marking))
@@ -260,9 +260,10 @@ public sealed partial class MarkingSet
                 }
             }
 
-            foreach (var i in toRemove)
+            // WOLFGATE: from the back, so earlier indices stay valid
+            for (var i = toRemove.Count - 1; i >= 0; i--)
             {
-                Remove(category, i);
+                Remove(category, toRemove[i]);
             }
         }
     }
@@ -280,13 +281,21 @@ public sealed partial class MarkingSet
 
         foreach (var (category, points) in Points)
         {
+            // WOLFGATE(Species) START: a chassis is one part on each body part, not a default for each spare point
+            if (category == MarkingCategories.Chassis)
+            {
+                EnsureChassis(skinColor, eyeColor, markingManager);
+                continue;
+            }
+            // WOLFGATE END
+
             if (points.Points <= 0 || points.DefaultMarkings.Count <= 0)
             {
                 continue;
             }
 
             var index = 0;
-            while (points.Points > 0 || index < points.DefaultMarkings.Count)
+            while (points.Points > 0 && index < points.DefaultMarkings.Count) // Mono: || to &&, spare points ran past the list
             {
                 if (markingManager.Markings.TryGetValue(points.DefaultMarkings[index], out var prototype))
                 {
