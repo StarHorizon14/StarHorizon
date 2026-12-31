@@ -158,6 +158,7 @@
   - SyringeCryostasis
   # MechanizedTreatment
   - BorgModuleAdvancedChemical
+  - BorgModuleAdvancedSurgery # WOLFGATE(Wolfmed)
   - BorgModuleAdvancedParamedic
   - BorgModulePill
   # RoboticCleanliness

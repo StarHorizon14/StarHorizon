@@ -356,6 +356,12 @@ public abstract partial class SharedAbsorbentSystem : EntitySystem
 
         SolutionContainer.AddSolution(absorberSoln, puddleSplit);
 
+        // WOLFGATE(BloodTrail) START: the floor can drink all the water, so AddSolution may raise no change event
+        if (!isRemoved)
+            SolutionContainer.UpdateChemicals(puddle.Solution.Value);
+        SolutionContainer.UpdateChemicals(absorberSoln);
+        // WOLFGATE END
+
         _audio.PlayPredicted(absorber.PickupSound, isRemoved ? absorbEnt : target, user);
 
         if (useDelay != null)

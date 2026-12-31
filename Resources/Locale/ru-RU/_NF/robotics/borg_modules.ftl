@@ -21,6 +21,7 @@ borg-slot-lightbulb-empty = Лампочки
 borg-slot-lighter-empty = Зажигалка
 borg-slot-mop-empty = Швабра
 borg-slot-orebag-empty = Сумка для руды
+borg-slot-organ-empty = Орган или конечность
 borg-slot-paper-empty = Бумага
 borg-slot-pen-empty = Ручка
 borg-slot-plant-bag-empty = Сумка для растений

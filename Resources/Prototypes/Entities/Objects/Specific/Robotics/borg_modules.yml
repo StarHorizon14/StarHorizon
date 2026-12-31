@@ -1052,6 +1052,70 @@
   - type: BorgModuleIcon
     icon: { sprite: Interface/Actions/actions_borg.rsi, state: treatment-module }
 
+# WOLFGATE(Wolfmed) START: surgery modules, in this fork's hand format
+- type: entity
+  id: BorgModuleSurgery
+  parent: [ BaseBorgModuleMedical, BaseProviderBorgModule ]
+  name: surgery cyborg module
+  components:
+  - type: Sprite
+    layers:
+    - state: medical
+    - state: icon-surgery
+  - type: ItemBorgModule
+    moduleId: Surgery
+    hands:
+    - item: Scalpel
+    - item: Drill
+    - item: Hemostat
+    - item: Retractor
+    - item: Cautery
+    - item: SawElectric
+    - item: BoneGel
+    - item: BoneSetter
+    - item: WGWolfmedSkinGraft
+    # Holds the organ or limb being moved
+    - hand:
+        emptyLabel: borg-slot-organ-empty
+        emptyRepresentative: OrganHumanBrain
+        whitelist:
+          components:
+          - Organ
+          - BodyPart
+  - type: BorgModuleIcon
+    icon: { sprite: Interface/Actions/actions_borg.rsi, state: surgery-module }
+
+- type: entity
+  id: BorgModuleAdvancedSurgery
+  parent: [ BaseBorgModuleMedical, BaseProviderBorgModule ]
+  name: advanced surgery cyborg module
+  components:
+  - type: Sprite
+    layers:
+    - state: medical
+    - state: icon-advanced-surgery
+  - type: ItemBorgModule
+    moduleId: AdvancedSurgery
+    hands:
+    - item: EnergyScalpel
+    - item: EnergyCautery
+    - item: AdvancedRetractor
+    - item: BoneGel
+    - item: BoneSetter
+    - item: WGWolfmedSkinGraft
+    # Holds the organ or limb being moved
+    - hand:
+        emptyLabel: borg-slot-organ-empty
+        emptyRepresentative: OrganHumanBrain
+        whitelist:
+          components:
+          - Organ
+          - BodyPart
+  - type: BorgModuleIcon
+    icon: { sprite: Interface/Actions/actions_borg.rsi, state: adv-surgery-module }
+
+# WOLFGATE END
+
 - type: entity
   id: BorgModuleRescue
   parent: [ BaseBorgModuleMedical, BaseProviderBorgModule ]

@@ -585,6 +585,7 @@
   recipeUnlocks:
   - BorgModuleAdvancedParamedic
   - BorgModuleAdvancedChemical
+  - BorgModuleAdvancedSurgery # WOLFGATE(Wolfmed)
   - BorgModulePill
   technologyPrerequisites:
   - NFBluespaceChemistry

@@ -942,8 +942,34 @@ Hardpoints, Wolfmed, Planets, ShipModules, Company (обе системы), ка
 ### Отключено
 - `WG_PORT_BEDMARKER`: маркер кроватей ставит `SharedBedSystem.OnHealMapInit`, иначе две подписки на одно событие.
 - `WG_PORT_CLIENTSTOMACH`: клиентский дубль общего `StomachComponent`.
-- `WG-PORT(WolfChem)`: `WGDose`, `WGClearIntoxication`. `WG-PORT(Synthetics)`: `WGSurgeryRepairSynthPump`.
 - Тесты: `WG_PORT_TOPICALS`, `WG_PORT_WOLFMED`.
 
 ### Не проверено
 Shared, Server и Client собираются. В игре не запускалось, интеграционные тесты и YAML-линтер не запускались. Три статьи `ServerInfo/_WG/Wolfmed/Guidebook/Medical/` на английском.
+
+---
+
+## Модули вокруг медицины (2026-12-31)
+
+Перенесены ArmorSpecialization, Biotype, WolfChem, Synthetics, BodyRig, CharacterStudio, GearMounts, Augments, BloodTrail и хирургические модули боргов. Строки выше, где эти модули «не перенесены», устарели.
+
+### База данных
+Миграции написаны вручную (Sqlite и Postgres) и ни разу не применялись. Последняя: `WolfgateAugments` (столбцы `augments`, `augment_unlocks`). Перед запуском на живой базе нужна резервная копия.
+
+### Не перенесено
+| Что | Почему |
+|---|---|
+| Анатомия (Genitals) | сексуальный контент |
+| CustomMarkings (нарисованные игроком маркировки) | отдельный модуль, решает владелец |
+| LegStyle (пальцеходящие ноги) | отдельный модуль, решает владелец |
+| BloodColour (свой цвет крови в анкете) | отдельный модуль со столбцом в БД; кровь красится по реагенту |
+| Случайные криты «Чёрная вспышка» для всех, Lethargy, гемофаги, бионические черты | нет в StarHorizon или меняют общий баланс |
+| Исследования, станки и аплинк для аугментов | завязаны на фракции Wolfgate |
+| Галлюцинации WolfChem с подменой чувств, голоса и радара | не перенесены |
+| Letoferol | не перенесён |
+
+### Хирургические модули боргов
+`BorgModuleSurgery` печатается сразу, `BorgModuleAdvancedSurgery` открывается технологией механизированного лечения. Пустая рука модуля держит орган или конечность. В стартовый набор медборга модули не входят, как и в Wolfgate.
+
+### BloodTrail
+Тест `Tests/_WG/BloodTrail`. Хуки: `SharedAbsorbentSystem` (обновление лужи и швабры после мытья), `WolfmedGoreSystem` (вода смывает следы). Душевых и следов на снегу в StarHorizon нет.

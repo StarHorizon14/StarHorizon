@@ -130,6 +130,7 @@
   cost: 5000
   recipeUnlocks:
   - BorgModuleAdvancedChemical
+  - BorgModuleAdvancedSurgery # WOLFGATE(Wolfmed)
   - BorgModuleAdvancedParamedic # Frontier
 
 - type: technology

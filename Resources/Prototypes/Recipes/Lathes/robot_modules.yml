@@ -87,6 +87,18 @@
   id: BorgModuleAdvancedChemical
   result: BorgModuleAdvancedChemical
 
+# WOLFGATE(Wolfmed) START
+- type: latheRecipe
+  parent: BaseBorgModuleRecipe
+  id: BorgModuleSurgery
+  result: BorgModuleSurgery
+
+- type: latheRecipe
+  parent: BaseGoldBorgModuleRecipe
+  id: BorgModuleAdvancedSurgery
+  result: BorgModuleAdvancedSurgery
+# WOLFGATE END
+
 # Science Modules
 
 # Service Modules

@@ -11,7 +11,7 @@ using Robust.Shared.Map.Components;
 
 namespace Content.Server.Fluids.EntitySystems;
 
-// WOLFGATE(Cleaning): ported from Wolfgate's AbsorbentSystem.BloodTrail.cs; the blood splats of BloodTrail are left out.
+// WOLFGATE(Cleaning): ported from Wolfgate's AbsorbentSystem.BloodTrail.cs.
 public sealed partial class AbsorbentSystem
 {
     [Dependency] private WGDecalCleaningSystem _wgDecalCleaning = default!;

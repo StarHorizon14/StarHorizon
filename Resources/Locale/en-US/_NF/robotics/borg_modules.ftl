@@ -21,6 +21,7 @@ borg-slot-lightbulb-empty = Lights
 borg-slot-lighter-empty = Lighter
 borg-slot-mop-empty = Mop
 borg-slot-orebag-empty = Ore bag
+borg-slot-organ-empty = Organ or limb
 borg-slot-paper-empty = Paper
 borg-slot-pen-empty = Pen
 borg-slot-plant-bag-empty = Plant bag

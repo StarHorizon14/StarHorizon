@@ -1,6 +1,7 @@
 using Content.Shared.Body.Components;
 using System.Linq;
 using System.Numerics;
+using Content.Server._WG.BloodTrail;
 using Content.Server._WG.Cleaning;
 using Content.Server.Body.Components;
 using Content.Server.Decals;
@@ -202,11 +203,8 @@ public sealed partial class WolfmedGoreSystem : EntitySystem
     private static bool IsBloodDecal(string id)
     {
         return id.StartsWith(WolfmedDecalPrefix, StringComparison.Ordinal)
-               || id.StartsWith(FootprintDecalPrefix, StringComparison.Ordinal);
+               || id.StartsWith(FootPrintsSystem.DecalPrefix, StringComparison.Ordinal);
     }
-
-    /// <summary>WG-PORT(BloodTrail): prefix of the footprint decals.</summary>
-    private const string FootprintDecalPrefix = "Footprint";
 
     /// <summary>Reagent units one Wolfmed decal costs to wash away, the same as CleanDecalsReaction charges.</summary>
     private const float DecalCleanCost = 0.25f;
