@@ -4,7 +4,7 @@
   abstract: true
   parent: MarkerBase
   id: WGCrewSpawnPointBase
-  categories: [ HideSpawnMenu ]
+  categories: [ HideSpawnMenu, Spawner ]
   components:
   - type: Sprite
     sprite: Markers/jobs.rsi

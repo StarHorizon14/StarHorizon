@@ -149,7 +149,8 @@ namespace Content.Server.Hands.Systems
 
         private void HandleBodyPartRemoved(EntityUid uid, HandsComponent component, ref BodyPartRemovedEvent args)
         {
-            if (args.Part.Comp is null
+            if (TerminatingOrDeleted(uid) // StarHorizon: what a deleted body holds goes with it, not onto the floor
+                || args.Part.Comp is null
                 || args.Part.Comp.PartType != BodyPartType.Hand)
                 return;
             RemoveHand(uid, args.Slot);

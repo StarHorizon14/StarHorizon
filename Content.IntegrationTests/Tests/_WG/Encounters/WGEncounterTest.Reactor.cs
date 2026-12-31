@@ -52,6 +52,8 @@ public sealed partial class WGEncounterTest
             var grid = SEntMan.GetComponent<MapGridComponent>(ship);
             var maps = Server.System<SharedMapSystem>();
             var tile = new Vector2i((int) MathF.Ceiling(grid.LocalAABB.Right) + 8, 0);
+            // StarHorizon: the plating is an island off the hull, which this engine would split off, from under the pipes.
+            grid.CanSplit = false;
             for (var dx = -1; dx <= 1; dx++)
             {
                 for (var dy = -1; dy <= 1; dy++)
