@@ -414,7 +414,6 @@ public sealed class NpcIntentTest
     }
 
     /// <summary>Reavers cut an organ out of the downed and leave; the victim is alive and short of that organ.</summary>
-#if WG_PORT_WOLFMED // WG-PORT(Wolfmed): organ and limb harvest need Wolfmed bodies.
     [Test]
     public async Task ReaverTakesAnOrganAndLeavesTheVictimAlive()
     {
@@ -455,10 +454,8 @@ public sealed class NpcIntentTest
 
         await pair.CleanReturnAsync();
     }
-#endif
 
     /// <summary>Cultists take a limb as a trophy; the victim lives.</summary>
-#if WG_PORT_WOLFMED // WG-PORT(Wolfmed): organ and limb harvest need Wolfmed bodies.
     [Test]
     public async Task CultistTakesALimb()
     {
@@ -490,7 +487,6 @@ public sealed class NpcIntentTest
 
         await pair.CleanReturnAsync();
     }
-#endif
 
     /// <summary>A lethal NPC never spares a downed target; a non-lethal one cancels its own attacks on one.</summary>
     [Test]

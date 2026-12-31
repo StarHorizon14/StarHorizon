@@ -1,5 +1,3 @@
-// WG-PORT(Wolfmed): Rejected: needs Wolfmed life, Onyx body and the WG ghost. Define WG_PORT_WOLFMED once it is ported.
-#if WG_PORT_WOLFMED
 #nullable enable
 using Content.IntegrationTests.Tests._WG.EngineCompat;
 using System.Collections.Concurrent;
@@ -250,4 +248,3 @@ public sealed partial class WGCrewTest
         }
     }
 }
-#endif

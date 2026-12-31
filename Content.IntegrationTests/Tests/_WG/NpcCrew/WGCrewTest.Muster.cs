@@ -6,9 +6,7 @@ using Content.Server._WG.NpcCrew.Components;
 using Content.Server._WG.NpcCrew.Systems;
 using Content.Server.NPC.HTN;
 using Content.Shared._WG.NpcCrew;
-#if WG_PORT_WOLFMED // WG-PORT(Wolfmed)
 using Content.Shared._WG.Wolfmed.Consciousness;
-#endif
 using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Mobs;
 using Content.Shared.Mobs.Systems;
@@ -20,8 +18,6 @@ namespace Content.IntegrationTests.Tests._WG.NpcCrew;
 
 public sealed partial class WGCrewTest
 {
-#if WG_PORT_WOLFMED // WG-PORT(Wolfmed): Rejected: Wolfmed consciousness.
-#if WG_PORT_WOLFMED // WG-PORT(Wolfmed): Rejected: Wolfmed consciousness.
     /// <summary>
     /// A crew walled off from a hostile it has been turned on, two of its five deckhands then put out of the fight:
     /// critical, or only on the floor. Returns those left standing, the officer a tier above them first if there is
@@ -87,10 +83,7 @@ public sealed partial class WGCrewTest
 
         return (hostile, standing, pilot);
     }
-#endif
-#endif
 
-#if WG_PORT_WOLFMED // WG-PORT(Wolfmed): Rejected: Wolfmed consciousness.
     /// <summary>
     /// A veteran crew that has lost two of its own stops hunting: its fighters gather at a rally point with weapons
     /// drawn and cover the way in, then go after the hostile together once he has left them alone. Its pilot goes
@@ -138,9 +131,7 @@ public sealed partial class WGCrewTest
             Assert.That(weapons.Assess(pilot, hostile), Is.EqualTo(WGCrewEngage.No), "But not the helm.");
         });
     }
-#endif
 
-#if WG_PORT_WOLFMED // WG-PORT(Wolfmed): Rejected: Wolfmed consciousness.
     /// <summary>A regular crew musters too, and a crewman on the floor but conscious is a loss like any other.</summary>
     [Test]
     public async Task RegularCrewMusterWhenTwoAreFloored()
@@ -150,9 +141,7 @@ public sealed partial class WGCrewTest
         await WaitUntil(() => crew.All(member => muster.Posture(member) == WGCrewMusterPosture.Hold), 120,
             () => $"Two on the floor: the crew should muster. {Describe(crew[0])}");
     }
-#endif
 
-#if WG_PORT_WOLFMED // WG-PORT(Wolfmed): Rejected: Wolfmed consciousness.
     /// <summary>A crew with nobody of a skill to call it together fights on as before.</summary>
     [Test]
     public async Task GreenCrewDoNotMuster()
@@ -166,9 +155,7 @@ public sealed partial class WGCrewTest
                 Assert.That(muster.Posture(member), Is.EqualTo(WGCrewMusterPosture.None), Describe(member));
         });
     }
-#endif
 
-#if WG_PORT_WOLFMED // WG-PORT(Wolfmed): Rejected: Wolfmed consciousness.
     /// <summary>An officer a tier above a green crew musters it, and the muster ends when he goes down.</summary>
     [Test]
     public async Task MusterEndsWithItsLeader()
@@ -183,5 +170,4 @@ public sealed partial class WGCrewTest
         await WaitUntil(() => crew.All(member => muster.Posture(member) == WGCrewMusterPosture.None), 120,
             () => $"With the officer down nobody holds the crew together. {Describe(hand)}");
     }
-#endif
 }

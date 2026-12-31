@@ -1,5 +1,3 @@
-// WG-PORT(Wolfmed): Rejected: the surgeon test needs Wolfmed autodoc and Shitmed organs. Define WG_PORT_WOLFMED once it is ported.
-#if WG_PORT_WOLFMED
 #nullable enable
 using System.Linq;
 using System.Numerics;
@@ -378,4 +376,3 @@ public sealed class WGCrewSurgeonTest
         await scene.Pair.CleanReturnAsync();
     }
 }
-#endif

@@ -1,5 +1,3 @@
-// WG-PORT(Wolfmed): Rejected: needs the Wolfmed compat layer. Define WG_PORT_WOLFMED once it is ported.
-#if WG_PORT_WOLFMED
 using System.Linq;
 using Content.Server._WG.NpcCrew.Systems;
 using Content.Shared._WG.Wolfmed.Compat;
@@ -83,4 +81,3 @@ public sealed class WGCrewSuitHelmetTest
         await pair.CleanReturnAsync();
     }
 }
-#endif

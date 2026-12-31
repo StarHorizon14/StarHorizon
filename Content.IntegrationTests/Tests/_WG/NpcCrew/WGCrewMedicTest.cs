@@ -1,5 +1,3 @@
-// WG-PORT(Wolfmed): Rejected: the crew medic system is stubbed out without Wolfmed. Define WG_PORT_WOLFMED once it is ported.
-#if WG_PORT_WOLFMED
 #nullable enable
 using System;
 using System.Linq;
@@ -18,9 +16,7 @@ using Content.Shared.Mobs;
 using Content.Shared.Mobs.Components;
 using Content.Shared.Mobs.Systems;
 using Content.Shared.Traits.Assorted;
-#if WG_PORT_WOLFMED // WG-PORT(Wolfmed)
 using Content.Shared._Onyx.Wounds;
-#endif
 using Robust.Shared.GameObjects;
 using Robust.Shared.Map;
 using Robust.Shared.Maths;
@@ -92,7 +88,6 @@ public sealed class WGCrewMedicTest
         DamageDict = { [new ProtoId<DamageTypePrototype>("Blunt")] = FixedPoint2.New(amount) },
     };
 
-#if WG_PORT_WOLFMED // WG-PORT(Wolfmed): Rejected: Onyx wounds come with Wolfmed.
     [Test]
     public async Task BleedingIsDressedWhereTheyLie()
     {
@@ -120,7 +115,6 @@ public sealed class WGCrewMedicTest
 
         await scene.Pair.CleanReturnAsync();
     }
-#endif
 
     [Test]
     public async Task UnconsciousGetAStimulant()
@@ -206,7 +200,6 @@ public sealed class WGCrewMedicTest
         await scene.Pair.CleanReturnAsync();
     }
 
-#if WG_PORT_WOLFMED // WG-PORT(Wolfmed): Rejected: Onyx wounds come with Wolfmed.
     /// <summary>A body with no free drawer to go to no longer holds the medic: a living patient comes first.</summary>
     [Test]
     public async Task TheLivingComeBeforeABodyWithNowhereToGo()
@@ -241,9 +234,7 @@ public sealed class WGCrewMedicTest
 
         await scene.Pair.CleanReturnAsync();
     }
-#endif
 
-#if WG_PORT_WOLFMED // WG-PORT(Wolfmed): Rejected: Onyx wounds come with Wolfmed.
     [Test]
     public async Task BadlyHurtAreTakenToABed()
     {
@@ -270,9 +261,7 @@ public sealed class WGCrewMedicTest
 
         await scene.Pair.CleanReturnAsync();
     }
-#endif
 
-#if WG_PORT_WOLFMED // WG-PORT(Wolfmed): Rejected: Onyx wounds come with Wolfmed.
     [Test]
     public async Task PatientsInBedsAreFoundAndPatched()
     {
@@ -303,6 +292,4 @@ public sealed class WGCrewMedicTest
 
         await scene.Pair.CleanReturnAsync();
     }
-#endif
 }
-#endif

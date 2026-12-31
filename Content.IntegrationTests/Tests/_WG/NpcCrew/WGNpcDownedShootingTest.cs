@@ -1,5 +1,3 @@
-// WG-PORT(Wolfmed): Rejected: needs Wolfmed consciousness. Define WG_PORT_WOLFMED once it is ported.
-#if WG_PORT_WOLFMED
 using Content.Server.NPC.Systems;
 using Content.Shared._WG.Wolfmed.Consciousness;
 using Content.Shared.ActionBlocker;
@@ -42,4 +40,3 @@ public sealed class WGNpcDownedShootingTest
         await pair.CleanReturnAsync();
     }
 }
-#endif

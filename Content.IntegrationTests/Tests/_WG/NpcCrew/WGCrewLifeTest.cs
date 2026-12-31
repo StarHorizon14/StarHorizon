@@ -5,9 +5,7 @@ using Content.Server.NPC.HTN;
 using Content.Server.NPC.Systems;
 using Content.Server._WG.NpcCrew.Components;
 using Content.Server._WG.NpcCrew.Systems;
-#if WG_PORT_WOLFMED // WG-PORT(Wolfmed)
 using Content.Shared._WG.AdminVessels;
-#endif
 using Content.Shared._WG.NpcCrew;
 using Content.Shared._WG.ShipPa;
 using Content.Shared.Body.Part;
@@ -18,9 +16,7 @@ using Content.Shared.Damage.Prototypes;
 using Content.Shared.Doors.Components;
 using Content.Shared.Doors.Systems;
 using Content.Shared.FixedPoint;
-#if WG_PORT_WOLFMED // WG-PORT(Wolfmed)
 using Content.Shared._Onyx.Wounds;
-#endif
 using Content.Shared.Power;
 using Robust.Shared.Containers;
 using Robust.Shared.GameObjects;
@@ -157,8 +153,6 @@ public sealed partial class WGCrewLifeTest
         await scene.Pair.CleanReturnAsync();
     }
 
-#if WG_PORT_WOLFMED // WG-PORT(Wolfmed): Rejected: Onyx wounds come with Wolfmed.
-#if WG_PORT_WOLFMED // WG-PORT(Wolfmed): Rejected: needs the Wolfmed medic system or WG door interlocks.
     [Test]
     public async Task MedipensGoInAndLandOnTheFloor()
     {
@@ -206,10 +200,7 @@ public sealed partial class WGCrewLifeTest
 
         await scene.Pair.CleanReturnAsync();
     }
-#endif
-#endif
 
-#if WG_PORT_WOLFMED // WG-PORT(Wolfmed): Rejected: needs the Wolfmed medic system or WG door interlocks.
     [Test]
     public async Task APatientWhoWalksOffIsLetGo()
     {
@@ -245,7 +236,6 @@ public sealed partial class WGCrewLifeTest
 
         await scene.Pair.CleanReturnAsync();
     }
-#endif
 
 #if WG_PORT_ADMINVESSELS // WG-PORT(AdminVessels): no holodoor in StarHorizon
     [Test]
@@ -273,7 +263,6 @@ public sealed partial class WGCrewLifeTest
     }
 #endif
 
-#if WG_PORT_WOLFMED // WG-PORT(Wolfmed): Rejected: needs the Wolfmed medic system or WG door interlocks.
     [Test]
     public async Task InterlockedDoorsCycle()
     {
@@ -312,5 +301,4 @@ public sealed partial class WGCrewLifeTest
 
         await scene.Pair.CleanReturnAsync();
     }
-#endif
 }
