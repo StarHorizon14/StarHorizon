@@ -13,6 +13,7 @@ using Content.Shared.Construction.Components;
 using Content.Shared.VendingMachines;
 using Robust.Shared.ContentPack;
 using Robust.Shared.GameObjects;
+using Robust.Shared.Network.Transfer;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Utility;
 using Robust.UnitTesting;
@@ -114,6 +115,18 @@ public sealed class WGGameHubTest
         var client = pair.Client;
         var data = client.ResolveDependency<WGGameDataManager>();
         await ForgetData(client);
+
+        // The in-memory connection of a test skips the transfer handshake, without which no stream opens.
+        Task handshake = default!;
+        await server.WaitPost(() =>
+        {
+            var transfer = server.ResolveDependency<ITransferManager>();
+            var channel = server.PlayerMan.Sessions.Single().Channel;
+            handshake = (Task) transfer.GetType().GetMethod("ServerHandshake")!.Invoke(transfer, new object[] { channel })!;
+        });
+        await RunUntil(pair, () => handshake.IsCompleted, 300);
+        Assert.That(handshake.IsCompleted, Is.True, "Transfer handshake timed out.");
+        await handshake;
 
         await server.WaitPost(() => server.CfgMan.SetCVar(WGGameHubCVars.DownloadRate, 1_000_000));
         await client.WaitPost(() => data.RequestDownload(Game));

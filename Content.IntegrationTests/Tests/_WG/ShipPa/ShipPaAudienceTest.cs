@@ -48,7 +48,8 @@ public sealed class ShipPaAudienceTest : InteractionTest
     public async Task ApproachUsesRotatedHullAndRetainsAssetUntilCut()
     {
         await InitializeTransfer();
-        var otherMap = await Pair.CreateTestMap();
+        // StarHorizon: not Pair.CreateTestMap(), which would replace MapData, the map of the ship.
+        var (otherMapUid, otherMapId) = await CreateOtherMap();
         var id = Interlocked.Increment(ref _nextId);
         object track = default!;
 
@@ -67,7 +68,7 @@ public sealed class ShipPaAudienceTest : InteractionTest
         await Client.WaitAssertion(() => Assert.That(Resources().Has(id), Is.False));
 
         await Server.WaitPost(() =>
-            Transform.SetCoordinates(SPlayer, new EntityCoordinates(otherMap.MapUid, 500, 740)));
+            Transform.SetCoordinates(SPlayer, new EntityCoordinates(otherMapUid, 500, 740)));
         await RunTicks(40);
         await Server.WaitAssertion(() => Assert.That(Recipients(track), Is.Empty,
             "Matching coordinates on another map are not a listener."));
@@ -106,13 +107,14 @@ public sealed class ShipPaAudienceTest : InteractionTest
     public async Task RemoteViewAndEyeOffsetReceivePaWithoutMovingBody()
     {
         await InitializeTransfer();
-        var otherMap = await Pair.CreateTestMap();
+        // StarHorizon: not Pair.CreateTestMap(), which would replace MapData, the map of the ship.
+        var (otherMapUid, otherMapId) = await CreateOtherMap();
         var id = Interlocked.Increment(ref _nextId);
         EntityUid camera = default;
         object track = default!;
         await Server.WaitAssertion(() =>
         {
-            Transform.SetCoordinates(SPlayer, new EntityCoordinates(otherMap.MapUid, 0, 0));
+            Transform.SetCoordinates(SPlayer, new EntityCoordinates(otherMapUid, 0, 0));
             camera = SEntMan.SpawnEntity(null, new EntityCoordinates(MapData.MapUid, 1000, 0));
             SEntMan.AddComponent<EyeComponent>(camera);
             Server.System<ViewSubscriberSystem>().AddViewSubscriber(camera, ServerSession);
@@ -133,7 +135,7 @@ public sealed class ShipPaAudienceTest : InteractionTest
         await Server.WaitAssertion(() =>
         {
             Assert.That(Recipients(track), Has.Count.EqualTo(1));
-            Assert.That(SEntMan.GetComponent<TransformComponent>(SPlayer).MapID, Is.EqualTo(otherMap.MapId));
+            Assert.That(SEntMan.GetComponent<TransformComponent>(SPlayer).MapID, Is.EqualTo(otherMapId));
             Server.System<ViewSubscriberSystem>().RemoveViewSubscriber(camera, ServerSession);
             Server.System<InternetSoundSystem>().StopForGrid(MapData.Grid.Owner);
         });
@@ -252,6 +254,15 @@ public sealed class ShipPaAudienceTest : InteractionTest
             Server.System<InternetSoundSystem>().StopForGrid(MapData.Grid.Owner);
         });
         await RunTicks(20);
+    }
+
+    private async Task<(EntityUid Uid, MapId Id)> CreateOtherMap()
+    {
+        EntityUid uid = default;
+        MapId id = default;
+        await Server.WaitPost(() => uid = MapSystem.CreateMap(out id));
+        await RunTicks(5);
+        return (uid, id);
     }
 
     private async Task InitializeTransfer()

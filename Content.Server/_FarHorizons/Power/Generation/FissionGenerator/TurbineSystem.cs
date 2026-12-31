@@ -111,9 +111,9 @@ public sealed partial class TurbineSystem : SharedTurbineSystem
         supplier.MaxSupply = comp.LastGen;
 
         if (!comp.InletEnt.HasValue || EntityManager.Deleted(comp.InletEnt.Value))
-            comp.InletEnt = SpawnAttachedTo(comp.PipePrototype, new(uid, comp.InletPos), rotation: Angle.FromDegrees(comp.InletRot));
+            comp.InletEnt = WgSpawnPipe(uid, comp.PipePrototype, comp.InletPos, comp.InletRot); // WOLFGATE(Power): on the grid of the machine, so a ship over the ground doesn't anchor it there
         if (!comp.OutletEnt.HasValue || EntityManager.Deleted(comp.OutletEnt.Value))
-            comp.OutletEnt = SpawnAttachedTo(comp.PipePrototype, new(uid, comp.OutletPos), rotation: Angle.FromDegrees(comp.OutletRot));
+            comp.OutletEnt = WgSpawnPipe(uid, comp.PipePrototype, comp.OutletPos, comp.OutletRot); // WOLFGATE(Power): on the grid of the machine, so a ship over the ground doesn't anchor it there
 
         CheckAnchoredPipes(uid, comp);
 
