@@ -14393,22 +14393,6 @@ entities:
       - 16931
       - 16915
       - 16905
-      - invalid
-      - invalid
-      - invalid
-      - invalid
-      - invalid
-      - invalid
-      - invalid
-      - invalid
-      - invalid
-      - invalid
-      - invalid
-      - invalid
-      - invalid
-      - invalid
-      - invalid
-      - invalid
       - 14633
       - 16394
       - 16414
@@ -14464,26 +14448,10 @@ entities:
       parent: 1
     - type: DeviceList
       devices:
-      - invalid
-      - invalid
-      - invalid
-      - invalid
-      - invalid
-      - invalid
       - 708
       - 16874
       - 16914
       - 6409
-      - invalid
-      - invalid
-      - invalid
-      - invalid
-      - invalid
-      - invalid
-      - invalid
-      - invalid
-      - invalid
-      - invalid
       - 19220
       - 19216
       - 3704
@@ -14597,7 +14565,6 @@ entities:
       - 16846
       - 16847
       - 16849
-      - invalid
       - 16840
     - type: Fixtures
       fixtures: {}
@@ -14983,10 +14950,7 @@ entities:
       - 10161
       - 10776
       - 10160
-      - invalid
       - 19286
-      - invalid
-      - invalid
     - type: Fixtures
       fixtures: {}
   - uid: 19354
@@ -17126,7 +17090,6 @@ entities:
     - type: DeviceNetwork
       deviceLists:
       - 17749
-      - invalid
       - 19311
   - uid: 10762
     components:
@@ -17137,7 +17100,6 @@ entities:
     - type: DeviceNetwork
       deviceLists:
       - 17749
-      - invalid
       - 19311
   - uid: 10763
     components:
@@ -17155,9 +17117,6 @@ entities:
       pos: 175.5,114.5
       parent: 1
     - type: DeviceNetwork
-      deviceLists:
-      - invalid
-      - invalid
   - uid: 10766
     components:
     - type: Transform
@@ -17166,7 +17125,6 @@ entities:
       parent: 1
     - type: DeviceNetwork
       deviceLists:
-      - invalid
       - 19304
   - uid: 10767
     components:
@@ -17176,7 +17134,6 @@ entities:
       parent: 1
     - type: DeviceNetwork
       deviceLists:
-      - invalid
       - 19304
   - uid: 10768
     components:
@@ -17185,8 +17142,6 @@ entities:
       pos: 175.5,168.5
       parent: 1
     - type: DeviceNetwork
-      deviceLists:
-      - invalid
   - uid: 10769
     components:
     - type: Transform
@@ -17275,8 +17230,6 @@ entities:
       pos: 88.5,141.5
       parent: 1
     - type: DeviceNetwork
-      deviceLists:
-      - invalid
   - uid: 19177
     components:
     - type: Transform
@@ -17339,7 +17292,6 @@ entities:
     - type: DeviceNetwork
       deviceLists:
       - 19356
-      - invalid
 - proto: AltarTechnology
   entities:
   - uid: 5579
@@ -87117,40 +87069,30 @@ entities:
       pos: 173.5,174.5
       parent: 1
     - type: DeviceNetwork
-      deviceLists:
-      - invalid
   - uid: 16807
     components:
     - type: Transform
       pos: 174.5,174.5
       parent: 1
     - type: DeviceNetwork
-      deviceLists:
-      - invalid
   - uid: 16808
     components:
     - type: Transform
       pos: 175.5,174.5
       parent: 1
     - type: DeviceNetwork
-      deviceLists:
-      - invalid
   - uid: 16809
     components:
     - type: Transform
       pos: 176.5,174.5
       parent: 1
     - type: DeviceNetwork
-      deviceLists:
-      - invalid
   - uid: 16810
     components:
     - type: Transform
       pos: 177.5,174.5
       parent: 1
     - type: DeviceNetwork
-      deviceLists:
-      - invalid
   - uid: 16811
     components:
     - type: Transform
@@ -87203,8 +87145,6 @@ entities:
       pos: 173.5,108.5
       parent: 1
     - type: DeviceNetwork
-      deviceLists:
-      - invalid
   - uid: 16817
     components:
     - type: Transform
@@ -87212,8 +87152,6 @@ entities:
       pos: 176.5,108.5
       parent: 1
     - type: DeviceNetwork
-      deviceLists:
-      - invalid
   - uid: 16818
     components:
     - type: Transform
@@ -87221,8 +87159,6 @@ entities:
       pos: 175.5,108.5
       parent: 1
     - type: DeviceNetwork
-      deviceLists:
-      - invalid
   - uid: 16819
     components:
     - type: Transform
@@ -87230,8 +87166,6 @@ entities:
       pos: 177.5,108.5
       parent: 1
     - type: DeviceNetwork
-      deviceLists:
-      - invalid
   - uid: 16820
     components:
     - type: Transform
@@ -87239,8 +87173,6 @@ entities:
       pos: 174.5,108.5
       parent: 1
     - type: DeviceNetwork
-      deviceLists:
-      - invalid
   - uid: 16821
     components:
     - type: Transform
@@ -87508,16 +87440,12 @@ entities:
       pos: 183.5,164.5
       parent: 1
     - type: DeviceNetwork
-      deviceLists:
-      - invalid
   - uid: 18498
     components:
     - type: Transform
       pos: 184.5,164.5
       parent: 1
     - type: DeviceNetwork
-      deviceLists:
-      - invalid
   - uid: 19121
     components:
     - type: Transform
@@ -88048,16 +87976,12 @@ entities:
       pos: 180.5,171.5
       parent: 1
     - type: DeviceNetwork
-      deviceLists:
-      - invalid
   - uid: 4846
     components:
     - type: Transform
       pos: 180.5,169.5
       parent: 1
     - type: DeviceNetwork
-      deviceLists:
-      - invalid
   - uid: 5746
     components:
     - type: Transform
@@ -88086,8 +88010,6 @@ entities:
       pos: 180.5,170.5
       parent: 1
     - type: DeviceNetwork
-      deviceLists:
-      - invalid
   - uid: 14633
     components:
     - type: Transform
@@ -88146,8 +88068,6 @@ entities:
       pos: 179.5,125.5
       parent: 1
     - type: DeviceNetwork
-      deviceLists:
-      - invalid
   - uid: 16613
     components:
     - type: Transform
@@ -88155,8 +88075,6 @@ entities:
       pos: 179.5,126.5
       parent: 1
     - type: DeviceNetwork
-      deviceLists:
-      - invalid
   - uid: 16614
     components:
     - type: Transform
@@ -88164,8 +88082,6 @@ entities:
       pos: 179.5,127.5
       parent: 1
     - type: DeviceNetwork
-      deviceLists:
-      - invalid
   - uid: 16616
     components:
     - type: Transform
@@ -88227,8 +88143,6 @@ entities:
       pos: 179.5,157.5
       parent: 1
     - type: DeviceNetwork
-      deviceLists:
-      - invalid
   - uid: 16628
     components:
     - type: Transform
@@ -88236,8 +88150,6 @@ entities:
       pos: 179.5,156.5
       parent: 1
     - type: DeviceNetwork
-      deviceLists:
-      - invalid
   - uid: 16629
     components:
     - type: Transform
@@ -88245,8 +88157,6 @@ entities:
       pos: 179.5,155.5
       parent: 1
     - type: DeviceNetwork
-      deviceLists:
-      - invalid
   - uid: 16647
     components:
     - type: Transform
@@ -88355,7 +88265,6 @@ entities:
     - type: DeviceNetwork
       deviceLists:
       - 19356
-      - invalid
   - uid: 16663
     components:
     - type: Transform
@@ -88365,7 +88274,6 @@ entities:
     - type: DeviceNetwork
       deviceLists:
       - 19356
-      - invalid
   - uid: 16664
     components:
     - type: Transform
@@ -88375,7 +88283,6 @@ entities:
     - type: DeviceNetwork
       deviceLists:
       - 19356
-      - invalid
   - uid: 16665
     components:
     - type: Transform
@@ -88383,8 +88290,6 @@ entities:
       pos: 91.5,145.5
       parent: 1
     - type: DeviceNetwork
-      deviceLists:
-      - invalid
   - uid: 16666
     components:
     - type: Transform
@@ -88392,8 +88297,6 @@ entities:
       pos: 90.5,145.5
       parent: 1
     - type: DeviceNetwork
-      deviceLists:
-      - invalid
   - uid: 16667
     components:
     - type: Transform
@@ -88401,32 +88304,24 @@ entities:
       pos: 89.5,145.5
       parent: 1
     - type: DeviceNetwork
-      deviceLists:
-      - invalid
   - uid: 16668
     components:
     - type: Transform
       pos: 93.5,125.5
       parent: 1
     - type: DeviceNetwork
-      deviceLists:
-      - invalid
   - uid: 16669
     components:
     - type: Transform
       pos: 93.5,126.5
       parent: 1
     - type: DeviceNetwork
-      deviceLists:
-      - invalid
   - uid: 16670
     components:
     - type: Transform
       pos: 93.5,127.5
       parent: 1
     - type: DeviceNetwork
-      deviceLists:
-      - invalid
   - uid: 16671
     components:
     - type: Transform
@@ -88458,8 +88353,6 @@ entities:
       pos: 89.5,137.5
       parent: 1
     - type: DeviceNetwork
-      deviceLists:
-      - invalid
   - uid: 16675
     components:
     - type: Transform
@@ -88467,8 +88360,6 @@ entities:
       pos: 91.5,137.5
       parent: 1
     - type: DeviceNetwork
-      deviceLists:
-      - invalid
   - uid: 16676
     components:
     - type: Transform
@@ -88476,8 +88367,6 @@ entities:
       pos: 90.5,137.5
       parent: 1
     - type: DeviceNetwork
-      deviceLists:
-      - invalid
   - uid: 16677
     components:
     - type: Transform
@@ -88487,7 +88376,6 @@ entities:
     - type: DeviceNetwork
       deviceLists:
       - 19356
-      - invalid
   - uid: 16678
     components:
     - type: Transform
@@ -88497,31 +88385,24 @@ entities:
     - type: DeviceNetwork
       deviceLists:
       - 19356
-      - invalid
   - uid: 16679
     components:
     - type: Transform
       pos: 93.5,155.5
       parent: 1
     - type: DeviceNetwork
-      deviceLists:
-      - invalid
   - uid: 16680
     components:
     - type: Transform
       pos: 93.5,156.5
       parent: 1
     - type: DeviceNetwork
-      deviceLists:
-      - invalid
   - uid: 16681
     components:
     - type: Transform
       pos: 93.5,157.5
       parent: 1
     - type: DeviceNetwork
-      deviceLists:
-      - invalid
   - uid: 16682
     components:
     - type: Transform
@@ -88540,7 +88421,6 @@ entities:
     - type: DeviceNetwork
       deviceLists:
       - 19356
-      - invalid
   - uid: 16684
     components:
     - type: Transform
@@ -88574,7 +88454,6 @@ entities:
     - type: DeviceNetwork
       deviceLists:
       - 19356
-      - invalid
   - uid: 16696
     components:
     - type: Transform
@@ -88582,8 +88461,6 @@ entities:
       pos: 126.5,91.5
       parent: 1
     - type: DeviceNetwork
-      deviceLists:
-      - invalid
   - uid: 16704
     components:
     - type: Transform
@@ -88988,7 +88865,6 @@ entities:
       parent: 1
     - type: DeviceNetwork
       deviceLists:
-      - invalid
       - 19304
   - uid: 16762
     components:
@@ -88998,7 +88874,6 @@ entities:
       parent: 1
     - type: DeviceNetwork
       deviceLists:
-      - invalid
       - 19304
   - uid: 16763
     components:
@@ -89008,7 +88883,6 @@ entities:
       parent: 1
     - type: DeviceNetwork
       deviceLists:
-      - invalid
       - 19304
   - uid: 16764
     components:
@@ -103478,7 +103352,6 @@ entities:
     - type: DeviceNetwork
       deviceLists:
       - 19356
-      - invalid
     - type: AtmosPipeLayers
       pipeLayer: Secondary
     - type: AtmosPipeColor
@@ -103708,8 +103581,6 @@ entities:
       pos: 176.5,168.5
       parent: 1
     - type: DeviceNetwork
-      deviceLists:
-      - invalid
     - type: AtmosPipeLayers
       pipeLayer: Secondary
     - type: AtmosPipeColor
@@ -103759,8 +103630,6 @@ entities:
       pos: 176.5,114.5
       parent: 1
     - type: DeviceNetwork
-      deviceLists:
-      - invalid
     - type: AtmosPipeLayers
       pipeLayer: Secondary
     - type: AtmosPipeColor
@@ -103861,8 +103730,6 @@ entities:
       pos: 176.5,132.5
       parent: 1
     - type: DeviceNetwork
-      deviceLists:
-      - invalid
     - type: AtmosPipeLayers
       pipeLayer: Secondary
     - type: AtmosPipeColor
@@ -103874,8 +103741,6 @@ entities:
       pos: 176.5,150.5
       parent: 1
     - type: DeviceNetwork
-      deviceLists:
-      - invalid
     - type: AtmosPipeLayers
       pipeLayer: Secondary
     - type: AtmosPipeColor
@@ -104332,8 +104197,6 @@ entities:
       pos: 89.5,132.5
       parent: 1
     - type: DeviceNetwork
-      deviceLists:
-      - invalid
     - type: AtmosPipeLayers
       pipeLayer: Secondary
     - type: AtmosPipeColor
@@ -104345,8 +104208,6 @@ entities:
       pos: 89.5,150.5
       parent: 1
     - type: DeviceNetwork
-      deviceLists:
-      - invalid
     - type: AtmosPipeLayers
       pipeLayer: Secondary
     - type: AtmosPipeColor
@@ -104371,8 +104232,6 @@ entities:
       pos: 186.5,170.5
       parent: 1
     - type: DeviceNetwork
-      deviceLists:
-      - invalid
     - type: AtmosPipeLayers
       pipeLayer: Secondary
     - type: AtmosPipeColor
@@ -104385,7 +104244,6 @@ entities:
       parent: 1
     - type: DeviceNetwork
       deviceLists:
-      - invalid
       - 17744
     - type: AtmosPipeLayers
       pipeLayer: Secondary
@@ -104798,8 +104656,6 @@ entities:
       pos: 174.5,114.5
       parent: 1
     - type: DeviceNetwork
-      deviceLists:
-      - invalid
     - type: AtmosPipeLayers
       pipeLayer: Tertiary
     - type: AtmosPipeColor
@@ -104811,8 +104667,6 @@ entities:
       pos: 174.5,132.5
       parent: 1
     - type: DeviceNetwork
-      deviceLists:
-      - invalid
     - type: AtmosPipeLayers
       pipeLayer: Tertiary
     - type: AtmosPipeColor
@@ -104824,8 +104678,6 @@ entities:
       pos: 174.5,150.5
       parent: 1
     - type: DeviceNetwork
-      deviceLists:
-      - invalid
     - type: AtmosPipeLayers
       pipeLayer: Tertiary
     - type: AtmosPipeColor
@@ -104837,8 +104689,6 @@ entities:
       pos: 174.5,168.5
       parent: 1
     - type: DeviceNetwork
-      deviceLists:
-      - invalid
     - type: AtmosPipeLayers
       pipeLayer: Tertiary
     - type: AtmosPipeColor
@@ -105260,7 +105110,6 @@ entities:
     - type: DeviceNetwork
       deviceLists:
       - 19356
-      - invalid
     - type: AtmosPipeLayers
       pipeLayer: Tertiary
     - type: AtmosPipeColor
@@ -105273,7 +105122,6 @@ entities:
     - type: DeviceNetwork
       deviceLists:
       - 19356
-      - invalid
     - type: AtmosPipeLayers
       pipeLayer: Tertiary
     - type: AtmosPipeColor
@@ -105353,7 +105201,6 @@ entities:
       parent: 1
     - type: DeviceNetwork
       deviceLists:
-      - invalid
       - 17744
     - type: AtmosPipeLayers
       pipeLayer: Tertiary
@@ -105366,8 +105213,6 @@ entities:
       pos: 91.5,132.5
       parent: 1
     - type: DeviceNetwork
-      deviceLists:
-      - invalid
     - type: AtmosPipeLayers
       pipeLayer: Tertiary
     - type: AtmosPipeColor
@@ -105379,8 +105224,6 @@ entities:
       pos: 91.5,150.5
       parent: 1
     - type: DeviceNetwork
-      deviceLists:
-      - invalid
     - type: AtmosPipeLayers
       pipeLayer: Tertiary
     - type: AtmosPipeColor
@@ -105440,8 +105283,6 @@ entities:
       pos: 186.5,172.5
       parent: 1
     - type: DeviceNetwork
-      deviceLists:
-      - invalid
     - type: AtmosPipeLayers
       pipeLayer: Tertiary
     - type: AtmosPipeColor

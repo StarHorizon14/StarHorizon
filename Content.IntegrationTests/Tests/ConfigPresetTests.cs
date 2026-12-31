@@ -71,6 +71,9 @@ public sealed class ConfigPresetTests
             }
         });
 
+        // StarHorizon: whatever the presets broke comes out here; returning the pair hides it behind an assert.
+        await server.WaitRunTicks(5);
+        await server.WaitIdleAsync();
         await pair.CleanReturnAsync();
     }
 }

@@ -13383,7 +13383,6 @@ entities:
       pos: 7.5,25.5
       parent: 2
     - type: DeviceNetwork
-      deviceLists:
   - uid: 1757
     components:
     - type: Transform
@@ -19532,7 +19531,6 @@ entities:
       pos: 11.5,-2.5
       parent: 2
     - type: DeviceNetwork
-      deviceLists:
     - type: AtmosPipeColor
       color: '#0055CCFF'
   - uid: 3292
@@ -19755,7 +19753,6 @@ entities:
       pos: 13.5,-0.5
       parent: 2
     - type: DeviceNetwork
-      deviceLists:
     - type: AtmosPipeColor
       color: '#990000FF'
   - uid: 3533

@@ -26,8 +26,8 @@
       - !type:SpawnEntitiesBehavior
         spawn:
           MaterialCloth:
-            min: 5
-            max: 5
+            min: 2 # StarHorizon: was 5, twice the price of the flag
+            max: 2
         offset: 0
     # End DeltaV additions
 

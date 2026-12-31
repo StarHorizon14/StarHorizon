@@ -189,7 +189,7 @@
   id: eventArmPointerSpawn
   parent: MarkerBase
   suffix: ИВЕНТ, Технический
-  categories: [ HideSpawnMenu ]
+  categories: [ HideSpawnMenu, Spawner ]
   components:
   - type: Sprite
     state: blue
@@ -230,7 +230,7 @@
   id: eventBombPointerSpawn
   parent: eventArmPointerSpawn
   suffix: ИВЕНТ, Технический
-  categories: [ HideSpawnMenu ]
+  categories: [ HideSpawnMenu, Spawner ]
   components:
   - type: ScatteringGrenade
     fillPrototype: eventBombPointer
@@ -282,7 +282,7 @@
   id: eventMissileExplosion
   name: взрыв
   suffix: ИВЕНТ
-  categories: [ HideSpawnMenu ]
+  categories: [ HideSpawnMenu, Spawner ]
   placement:
     mode: SnapgridCenter
   components:
@@ -538,7 +538,7 @@
   id: eventBigBombExplosion
   name: мощный взрыв
   suffix: ИВЕНТ
-  categories: [ HideSpawnMenu ]
+  categories: [ HideSpawnMenu, Spawner ]
   placement:
     mode: SnapgridCenter
   components:

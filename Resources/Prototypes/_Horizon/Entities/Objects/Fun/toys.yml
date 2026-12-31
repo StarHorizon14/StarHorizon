@@ -1061,7 +1061,7 @@
 
 - type: entity
   id: PlushieLizardAnomalyScatterer
-  categories: [ HideSpawnMenu ]
+  categories: [ HideSpawnMenu, Spawner ]
   components:
   - type: TriggerOnSpawn
     keyOut: timer

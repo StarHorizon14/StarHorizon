@@ -4,7 +4,7 @@
   id: HorizonExpeditionWavePod
   name: syndicate drop pod
   description: A spent syndicate drop pod.
-  categories: [ HideSpawnMenu ]
+  categories: [ HideSpawnMenu, Spawner ]
   components:
   - type: Transform
     noRot: true

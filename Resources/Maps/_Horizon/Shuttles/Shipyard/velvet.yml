@@ -2649,8 +2649,6 @@ entities:
     - type: GasTileOverlay
     - type: RadiationGridResistance
     - type: SalvageMobRestrictionsGrid
-      mobsToKill:
-      - invalid
     - type: BecomesStation
       id: Velvet
 - proto: ActionStartFishing
@@ -14942,8 +14940,6 @@ entities:
     - type: AtmosPipeColor
       color: '#969696FF'
     - type: DeviceNetwork
-      configurators:
-      - invalid
       deviceLists:
       - 8
   - uid: 1933
@@ -14954,8 +14950,6 @@ entities:
     - type: AtmosPipeColor
       color: '#969696FF'
     - type: DeviceNetwork
-      configurators:
-      - invalid
       deviceLists:
       - 8
   - uid: 1934

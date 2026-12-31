@@ -34,7 +34,8 @@ public sealed class MaterialArbitrageTest
         "BaseChemistryEmptyVial", "DrinkShotGlass", "SodiumLightTube", "DrinkGlassCoupeShaped",
         "LedLightBulb", "ExteriorLightTube", "LightTube", "DrinkGlass", "DimLightBulb", "LightBulb", "LedLightTube",
         "SheetRGlass1", "ChemistryEmptyBottle01", "WarmLightBulb",
-        "ExteriorLightBulb", "SodiumLightBulb", "LightTubeUltraviolet" // Frontier
+        "ExteriorLightBulb", "SodiumLightBulb", "LightTubeUltraviolet", // Frontier
+        "SporeEgg", "SporeEggII", "SporeEggIII", "SporeWall", "SporeSpiderWeb" // StarHorizon: grown by the spore infestation, never bought or built; the loot is the reward
     ];
 
     private readonly HashSet<string> _compositionArbitrageIgnore =
@@ -248,6 +249,10 @@ public sealed class MaterialArbitrageTest
             foreach (var (id, (spawnedEnts, spawnedMats)) in spawnedOnDestroy)
             {
                 if (_destructionArbitrageIgnore.Contains(id))
+                    continue;
+
+                // StarHorizon: a slain creature may well leave more than it would sell for alive.
+                if (protoManager.Index(id).HasComp<Content.Shared.Mobs.Components.MobStateComponent>(compFact))
                     continue;
 
                 // Check cargo sell price
