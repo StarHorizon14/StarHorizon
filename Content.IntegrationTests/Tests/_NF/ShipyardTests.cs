@@ -1,4 +1,7 @@
+using System.Linq;
 using Content.Server.Cargo.Systems;
+using Content.Shared._NF.CCVar;
+using Content.Shared._NF.Shipyard.Components;
 using Content.Shared._NF.Shipyard.Prototypes;
 using Robust.Shared.EntitySerialization.Systems;
 using Robust.Shared.GameObjects;
@@ -10,6 +13,9 @@ namespace Content.IntegrationTests.Tests._NF;
 [TestFixture]
 public sealed class ShipyardTest
 {
+    /// <summary>StarHorizon: the ordinary shipyard console, whose sale rate and tax the arbitrage test counts with.</summary>
+    private static readonly EntProtoId BaseConsole = "ComputerShipyard";
+
     [Test]
     public async Task CheckAllShuttleGrids()
     {
@@ -75,6 +81,12 @@ public sealed class ShipyardTest
 
         await server.WaitAssertion(() =>
         {
+            // StarHorizon START: a sold ship doesn't bring its whole appraisal, the console keeps its tax.
+            Assert.That(protoManager.Index(BaseConsole).TryGetComponent<ShipyardConsoleComponent>(out var console, entManager.ComponentFactory), Is.True);
+            var saleRate = console.IgnoreBaseSaleRate ? 1f : console.SaleRate ?? server.CfgMan.GetCVar(NFCCVars.ShipyardSellRate);
+            var resaleShare = saleRate * (1f - console.TaxAccounts.Values.Where(tax => tax > 0f).Sum());
+            // StarHorizon END
+
             Assert.Multiple(() =>
             {
                 foreach (var vessel in protoManager.EnumeratePrototypes<VesselPrototype>())
@@ -106,10 +118,11 @@ public sealed class ShipyardTest
                         appraisePrice += price;
                     });
 
-                    var idealMinPrice = appraisePrice * vessel.MinPriceMarkup;
+                    var resalePrice = appraisePrice * resaleShare; // StarHorizon
+                    var idealMinPrice = resalePrice * vessel.MinPriceMarkup; // StarHorizon: was the appraisal itself
 
                     Assert.That(vessel.Price, Is.AtLeast(idealMinPrice),
-                        $"Arbitrage possible on {vessel.ID}. Minimal price should be {idealMinPrice}, {(vessel.MinPriceMarkup - 1.0f) * 100}% over the appraise price ({appraisePrice}).");
+                        $"Arbitrage possible on {vessel.ID}. Minimal price should be {idealMinPrice}, {(vessel.MinPriceMarkup - 1.0f) * 100}% over the resale price ({resalePrice}, {resaleShare:P0} of the appraised {appraisePrice}).");
 
                     mapSystem.DeleteMap(mapId);
                 }
