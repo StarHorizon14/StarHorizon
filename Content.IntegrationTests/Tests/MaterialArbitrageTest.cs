@@ -43,6 +43,7 @@ public sealed class MaterialArbitrageTest
         "FoodPlateSmall", "AirTank", "FoodPlateTin", "FoodPlateMuffinTin", "WeaponCapacitorRechargerCircuitboard",
         "WeaponCapacitorRechargerCircuitboard", "BorgChargerCircuitboard", "BorgChargerCircuitboard", "FoodPlate",
         "CellRechargerCircuitboard", "CellRechargerCircuitboard",
+        "RustedThruster", // StarHorizon: found on wrecks and only good for scrap; it can't be built, whatever its parent says
     ];
 
     [Test]

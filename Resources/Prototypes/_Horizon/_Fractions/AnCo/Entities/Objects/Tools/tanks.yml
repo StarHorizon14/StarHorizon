@@ -13,6 +13,8 @@
     slots:
       - Back
       - suitStorage
+  - type: StaticPrice
+    price: 15 # what its material is worth
   - type: PhysicalComposition
     materialComposition:
       Kazmie: 300

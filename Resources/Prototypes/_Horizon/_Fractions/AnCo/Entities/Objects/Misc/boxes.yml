@@ -317,8 +317,8 @@
     - 0,0,1,1
   - type: PhysicalComposition
     materialComposition:
-      Ardon: 100
-      Kazmie: 300
+      Ardon: 50 # half of what it was, which sold for more than the box
+      Kazmie: 150
   - type: StaticPrice
     price: 10
     vendPrice: 10

@@ -36,7 +36,11 @@ public sealed class ConfigPresetTests
             {
                 foreach (var preset in presets)
                 {
-                    var stream = resources.ContentFileRead(preset);
+                    // StarHorizon: the deployment fills in %placeholders%. A metrics server on a host named like that brings the
+                    // game down, so it gets a real one here.
+                    using var reader = new StreamReader(resources.ContentFileRead(preset));
+                    var text = reader.ReadToEnd().Replace("%metrics_host%", "localhost");
+                    var stream = new MemoryStream(System.Text.Encoding.UTF8.GetBytes(text));
                     Assert.DoesNotThrow(() => config.LoadDefaultsFromTomlStream(stream));
                 }
             });
