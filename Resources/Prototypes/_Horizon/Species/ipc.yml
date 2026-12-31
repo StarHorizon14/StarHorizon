@@ -1,6 +1,7 @@
 - type: species
   id: IPC
   name: IPC
+  biotype: Synthetic # WOLFGATE(Biotype): a machine by default
   description: "/ServerInfo/_Horizon/SpeciesDesc/IPC.xml" # Horizon
   roundStart: true
   prototype: MobIPC

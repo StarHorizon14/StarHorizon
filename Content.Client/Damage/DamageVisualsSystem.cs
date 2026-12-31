@@ -156,6 +156,15 @@ public sealed partial class DamageVisualsSystem : VisualizerSystem<DamageVisuals
         if (damageComponent.DamageContainerID != null
             && _prototypeManager.TryIndex<DamageContainerPrototype>(damageComponent.DamageContainerID, out var damageContainer))
         {
+            // WOLFGATE(Biotype) START: a converted body keeps its species' visuals, so groups its new container lacks are dropped
+            if (damageVisComp.DamageOverlayGroups is { } wgGroups &&
+                TryComp(entity, out Content.Shared._WG.Biotype.WGBiotypeComponent? wgBiotype) && wgBiotype.Applied != null)
+            {
+                foreach (var group in wgGroups.Keys.Where(g => !damageContainer.SupportedGroups.Contains(g)).ToList())
+                    wgGroups.Remove(group);
+            }
+            // WOLFGATE END
+
             // Are we using damage overlay sprites by group?
             // Check if the container matches the supported groups,
             // and start caching the last threshold.

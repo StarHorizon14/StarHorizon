@@ -46,6 +46,7 @@ public abstract partial class SharedHumanoidAppearanceSystem : EntitySystem
     [Dependency] private readonly GrammarSystem _grammarSystem = default!;
     [Dependency] private readonly SharedIdentitySystem _identity = default!;
     [Dependency] private readonly SharedLanguageSystem _language = default!;    // Horizon
+    [Dependency] private readonly Content.Shared._WG.Biotype.SharedWGBiotypeSystem _biotype = default!; // WOLFGATE(Biotype)
 
     public static readonly ProtoId<BarkPrototype> DefaultBark = "Human1"; // _Horizon
     public static readonly ProtoId<SpeciesPrototype> DefaultSpecies = "Human";
@@ -511,6 +512,7 @@ public abstract partial class SharedHumanoidAppearanceSystem : EntitySystem
         humanoid.AllMarkingsGradientSecondaryColor = profile.Appearance.AllMarkingsGradientSecondaryColor;
         humanoid.AllMarkingsGradientDirection = profile.Appearance.AllMarkingsGradientDirection;
 
+        _biotype.Apply(uid, profile, humanoid); // WOLFGATE(Biotype): converts the body before the profile-load handlers see it
         RaiseLocalEvent(uid, new ProfileLoadFinishedEvent()); // Shitmed Change
         Dirty(uid, humanoid);
     }

@@ -893,6 +893,10 @@ namespace Content.Server.Database.Migrations.Sqlite
                         .HasColumnType("TEXT")
                         .HasColumnName("bark_proto");
 
+                    b.Property<int>("Biotype")
+                        .HasColumnType("INTEGER")
+                        .HasColumnName("biotype");
+
                     b.Property<string>("CharacterName")
                         .IsRequired()
                         .HasColumnType("TEXT")

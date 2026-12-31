@@ -818,6 +818,9 @@ namespace Content.Server.Database
         public int AllMarkingsGradientDirection { get; set; }
         // _Horizon: Hair gradient end
 
+        // WOLFGATE(Biotype): organic or synthetic body, 0 for the species' own.
+        [Column("biotype")] public int Biotype { get; set; }
+
         public int SpawnPriority { get; set; } = 0;
         public List<Job> Jobs { get; } = new();
         public List<Antag> Antags { get; } = new();

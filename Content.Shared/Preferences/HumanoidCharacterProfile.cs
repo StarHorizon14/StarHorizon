@@ -227,6 +227,7 @@ namespace Content.Shared.Preferences
                 other.Bark,
                 other.Languages.ToHashSet()) // Horizon end
         {
+            Biotype = other.Biotype; // WOLFGATE(Biotype)
         }
 
         /// <summary>Copy constructor</summary>
@@ -253,6 +254,7 @@ namespace Content.Shared.Preferences
                 other.Bark,
                 other.Languages.ToHashSet()) // Horizon end
         {
+            Biotype = other.Biotype; // WOLFGATE(Biotype)
         }
 
         /// <summary>
@@ -550,6 +552,7 @@ namespace Content.Shared.Preferences
             if (Sex != other.Sex) return false;
             if (Gender != other.Gender) return false;
             if (Species != other.Species) return false;
+            if (Biotype != other.Biotype) return false; // WOLFGATE(Biotype)
             if (BankBalance != other.BankBalance) return false; // Frontier
             if (PreferenceUnavailable != other.PreferenceUnavailable) return false;
             if (SpawnPriority != other.SpawnPriority) return false;
@@ -587,6 +590,8 @@ namespace Content.Shared.Preferences
                 Sex.Unsexed => Sex.Unsexed,
                 _ => Sex.Male // Invalid enum values.
             };
+
+            Biotype = Content.Shared._WG.Biotype.WGBiotypeRules.Resolve(Biotype, speciesPrototype); // WOLFGATE(Biotype): Default and unknown values become the species' own
 
             // ensure the species can be that sex and their age fits the founds
             if (!speciesPrototype.Sexes.Contains(sex))
@@ -785,6 +790,9 @@ namespace Content.Shared.Preferences
                 if (!protoManager.TryIndex(trait, out var traitProto))
                     continue;
 
+                if (Content.Shared._WG.Biotype.WGBiotypeGates.TraitBlocked(traitProto, this, protoManager)) // WOLFGATE(Biotype): a trait the effective biotype can't take is dropped
+                    continue;
+
                 // Always valid.
                 if (traitProto.Category == null)
                 {
@@ -847,6 +855,7 @@ namespace Content.Shared.Preferences
             hashCode.Add(Name);
             hashCode.Add(FlavorText);
             hashCode.Add(Species);
+            hashCode.Add((int) Biotype); // WOLFGATE(Biotype)
             hashCode.Add(Age);
             hashCode.Add((int)Sex);
             hashCode.Add((int)Gender);

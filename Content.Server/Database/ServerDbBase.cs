@@ -308,7 +308,10 @@ namespace Content.Server.Database
                 profile.ERPFlavorText,
                 new BarkData(profile.BarkProto, profile.BarkPitch, profile.LowBarkVar, profile.HighBarkVar),
                 languages.ToHashSet() // Horizon end
-            );
+            )
+            {
+                Biotype = (Content.Shared._WG.Biotype.WGBiotype) profile.Biotype, // WOLFGATE(Biotype)
+            };
         }
 
         private static Profile ConvertProfiles(HumanoidCharacterProfile humanoid, int slot, Profile? profile = null)
@@ -325,6 +328,7 @@ namespace Content.Server.Database
             profile.CharacterName = humanoid.Name;
             profile.FlavorText = humanoid.FlavorText;
             profile.Species = humanoid.Species;
+            profile.Biotype = (int) humanoid.Biotype; // WOLFGATE(Biotype)
             profile.Age = humanoid.Age;
             profile.Sex = humanoid.Sex.ToString();
             profile.Gender = humanoid.Gender.ToString();

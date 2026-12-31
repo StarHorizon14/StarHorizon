@@ -99,6 +99,7 @@ public sealed partial class WolfmedConsciousnessSystem : SharedWolfmedConsciousn
         SubscribeLocalEvent<WolfmedConsciousnessComponent, DamageChangedEvent>(OnDamageChanged);
         SubscribeLocalEvent<WolfmedConsciousnessComponent, MobStateChangedEvent>(OnMobStateChanged);
         SubscribeLocalEvent<WolfmedConsciousnessComponent, RejuvenateEvent>(OnRejuvenate);
+        SubscribeLocalEvent<WolfmedConsciousnessComponent, Content.Shared._WG.Biotype.WGBiotypeAppliedEvent>(OnBiotypeApplied); // Biotype
         SubscribeLocalEvent<BodyPartFunctionalityComponent, BodyPartFunctionalityChangedEvent>(OnFunctionality);
     }
 
@@ -719,6 +720,17 @@ public sealed partial class WolfmedConsciousnessSystem : SharedWolfmedConsciousn
 
         // M1a: the Dead alert, and the way back out of it, are the condition alert system's.
         _conditionAlerts.Refresh(uid);
+    }
+
+    /// <summary>
+    /// A biotype conversion swaps the whole body, so the moment between the old legs going and the new ones arriving
+    /// is not a lost pair of legs: the dwell it started is dropped and the new body is read as it stands.
+    /// </summary>
+    private void OnBiotypeApplied(Entity<WolfmedConsciousnessComponent> body, ref Content.Shared._WG.Biotype.WGBiotypeAppliedEvent args)
+    {
+        body.Comp.HadLegs = false;
+        body.Comp.DownedUntil = TimeSpan.Zero;
+        Evaluate(body);
     }
 
     private void OnRejuvenate(EntityUid uid, WolfmedConsciousnessComponent comp, RejuvenateEvent args)

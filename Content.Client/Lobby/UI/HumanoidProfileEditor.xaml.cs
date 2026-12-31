@@ -555,6 +555,7 @@ namespace Content.Client.Lobby.UI
             StartupQuirks();    // Horizon tweak
             RefreshQuirks();    // Horizon tweak
 
+            InitializeBiotype(); // WOLFGATE(Biotype)
             RefreshTraits();
 
             #region Markings
@@ -685,6 +686,10 @@ namespace Content.Client.Lobby.UI
 
             foreach (var trait in traits)
             {
+                // WOLFGATE(Biotype): a biotype the trait lists hides it
+                if (Profile != null && Content.Shared._WG.Biotype.WGBiotypeGates.TraitBlocked(trait, Profile, _prototypeManager))
+                    continue;
+
                 if (trait.Category == null)
                 {
                     defaultTraits.Add(trait.ID);
@@ -956,6 +961,7 @@ namespace Content.Client.Lobby.UI
             UpdateFlavorTextEdit();
             UpdateSexControls();
             UpdateGenderControls();
+            UpdateBiotype(); // WOLFGATE(Biotype)
             UpdateSkinColor();
             UpdateSpawnPriorityControls();
             UpdateAgeEdit();
@@ -1442,6 +1448,8 @@ namespace Content.Client.Lobby.UI
         private void SetSpecies(string newSpecies)
         {
             Profile = Profile?.WithSpecies(newSpecies);
+            Profile = Profile?.WithBiotype(Content.Shared._WG.Biotype.WGBiotype.Default); // WOLFGATE(Biotype): a new species starts on its own biotype
+            UpdateBiotype(); // WOLFGATE(Biotype)
             OnSkinColorOnValueChanged(); // Species may have special color prefs, make sure to update it.
             Markings.SetSpecies(newSpecies); // Repopulate the markings tab as well.
             // In case there's job restrictions for the species

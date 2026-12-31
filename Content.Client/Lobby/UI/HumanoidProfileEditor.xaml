@@ -81,6 +81,12 @@
                                     <Control HorizontalExpand="True"/>
                                     <OptionButton Name="PronounsButton" HorizontalAlignment="Right" />
                                 </BoxContainer>
+                                <!-- WOLFGATE(Biotype): organic or synthetic body, a two-way switch (HumanoidProfileEditor.Biotype.cs) -->
+                                <BoxContainer HorizontalExpand="True">
+                                    <Label Text="{Loc 'wg-biotype-label'}" />
+                                    <Control HorizontalExpand="True"/>
+                                    <BoxContainer Name="BiotypeSwitch" MinWidth="240" HorizontalAlignment="Right" ToolTip="{Loc 'wg-biotype-tooltip'}" />
+                                </BoxContainer>
                                 <!-- Show clothing -->
                                 <BoxContainer HorizontalExpand="True">
                                     <Label Text="{Loc 'humanoid-profile-editor-clothing'}" />
