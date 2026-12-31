@@ -262,9 +262,19 @@ public sealed partial class WGAiCampSystem : EntitySystem
                 sides.RemoveAt(3);
             _random.Shuffle(sides);
 
-            foreach (var side in sides)
+            // StarHorizon: failing the sides, the corners, then all of it again further out. Planets here grow dungeons,
+            // which can take every side of a camp.
+            var corners = new List<Vector2> { new(-1f, 1f), new(-1f, -1f), new(1f, 1f), new(1f, -1f) };
+            if (camp.Vehicle != null)
+                corners.RemoveRange(2, 2);
+            _random.Shuffle(corners);
+            sides.AddRange(corners);
+            var spots = sides.Select(side => side * (CampRadius + reach + 1f))
+                .Concat(sides.Select(side => side * (2f * CampRadius + 3f * reach)));
+
+            foreach (var offset in spots)
             {
-                var spot = centre + side * (CampRadius + reach + 1f);
+                var spot = centre + offset;
                 var bounds = new Box2(spot - new Vector2(reach + 1f), spot + new Vector2(reach + 1f));
 
                 var others = new List<Entity<MapGridComponent>>();
