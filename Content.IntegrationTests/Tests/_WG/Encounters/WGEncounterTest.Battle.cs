@@ -64,8 +64,22 @@ public sealed partial class WGEncounterTest
             // Its first target is lost with all hands.
             SEntMan.DeleteEntity(ships["two"].Grid);
         });
-        // Two polls: one for the flown attack to be noticed, one for the new orders.
-        await RunTicks(330);
+        // A few polls: for the lost target to be noticed, for the new orders, and one more when the first poll came before the
+        // crew knew. StarHorizon: up to a minute, since a captain who is evading fire keeps his old orders until it is over.
+        for (var i = 0; i < 60; i++)
+        {
+            var turned = false;
+            await RunTicks(30);
+            await Server.WaitPost(() =>
+            {
+                var ships = SEntMan.GetComponent<WGEncounterComponent>(encounter).Ships;
+                turned = Server.System<WGCrewObjectiveSystem>().TryGetQueue(ships["one"].Grid, ships["one"].Group, out var orders)
+                         && orders.Count > 0 && orders[0].Target == SEntMan.GetNetEntity(ships["three"].Grid);
+            });
+            if (turned)
+                break;
+        }
+
         await Server.WaitAssertion(() =>
         {
             var ships = SEntMan.GetComponent<WGEncounterComponent>(encounter).Ships;
