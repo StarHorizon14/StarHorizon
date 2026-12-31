@@ -271,7 +271,7 @@ public sealed class WGCrewSurgeonTest
                 Assert.That(body.GetBodyOrgans(patient).Any(o => entMan.HasComponent<LiverComponent>(o.Id)), Is.True,
                     "The patient has a liver again.");
                 Assert.That(entMan.GetComponent<BuckleComponent>(patient).BuckledTo, Is.EqualTo(bed), "The patient is back in bed.");
-                Assert.That(entMan.HasComponent<ForcedSleepingComponent>(patient), Is.False, "And is awake.");
+                Assert.That(entMan.System<Content.Shared.StatusEffectNew.StatusEffectsSystem>().HasEffectComp<ForcedSleepingStatusEffectComponent>(patient), Is.False, "And is awake.");
                 Assert.That(entMan.System<InventorySystem>().TryGetSlotEntity(patient, "jumpsuit", out _), Is.False, "The jumpsuit came off.");
                 Assert.That(scene.Surgeon.Comp.Table, Is.Null);
             });
