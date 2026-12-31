@@ -1,6 +1,6 @@
 # WOLFGATE(EnergyShield): the Aegis modsuit, whose control unit projects an energy shield while the suit is sealed. In
 # Wolfgate it belongs to the ASF; StarHorizon has neither the faction nor its Pathfinder suit, so the Pathfinder's plating
-# is folded in here. Like the faction suits it can't be researched, printed or bought.
+# is folded in here. Its technology and recipe are in Modsuits/faction_research.yml.
 
 - type: entity
   parent: ClothingModsuitBase
@@ -22,8 +22,6 @@
     - ModsuitModuleBuiltinAegisShield
     - ModsuitModuleBuiltinNightVision # StarHorizon: a module instead of Mono's NightVision on the helmet
     - ModsuitModuleVoidBoots
-  - type: StaticPrice
-    price: 9000
 
 - type: entity
   parent: WGAsfClothingModsuitAegis

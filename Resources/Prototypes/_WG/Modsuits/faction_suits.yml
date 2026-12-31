@@ -1,5 +1,6 @@
-# WOLFGATE(Modsuits): the faction modsuits of Monolith. StarHorizon keeps them out of research, lathes, crafting, cargo
-# and uplinks: admins and mappers place them. The PowerCell versions come charged and with modules.
+# WOLFGATE(Modsuits): the faction modsuits of Monolith. As there, Mercenary, Varyag and Zastavnik are researched
+# (faction_research.yml), while Rogue and Volta never were: admins and mappers place those. The PowerCell versions come
+# charged and with modules.
 
 # Mercenary
 

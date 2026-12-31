@@ -1,0 +1,98 @@
+# WOLFGATE(Modsuits): research and recipes of the faction modsuits that had them in Wolfgate. The mercenary suit joins
+# NFHardsuitsArmoredAdvanced, the counterpart of the technology that unlocks it there. The factions and disciplines of the
+# others are not in StarHorizon, so their technologies stand with the rest of the modsuits, priced to this tree.
+
+- type: technology
+  id: ModsuitAssaultTech
+  name: research-technology-modsuit-assault
+  entityIcon: ClothingModsuitUSSPZastavnik
+  discipline: NFArsenalNfsd
+  tier: 3
+  cost: 30000 # 85000 in Wolfgate
+  recipeUnlocks:
+  - ClothingModsuitUSSPVaryag
+  - ClothingModsuitUSSPZastavnik
+  prerequisiteLineType: Diagonal
+  position: 1,-3
+  technologyPrerequisites:
+  - ModsuitSecurityTech
+
+- type: technology
+  id: ModsuitAegisTech
+  name: research-technology-modsuit-aegis
+  entityIcon: WGAsfClothingModsuitAegis
+  discipline: NFScience
+  tier: 3
+  cost: 20000 # 45000 in Wolfgate
+  recipeUnlocks:
+  - WGAsfClothingModsuitAegis
+  prerequisiteLineType: Diagonal
+  position: 2,-3
+  technologyPrerequisites:
+  - ModsuitSecurityTech
+
+- type: latheRecipe
+  id: ClothingModsuitMercenaryPowerCell
+  parent: NFBaseHardSuitArmoredRecipe
+  result: ClothingModsuitMercenaryPowerCell
+  completetime: 15
+  materials:
+    Plastic: 2000
+    Steel: 6000
+    Plasteel: 8000
+    Durathread: 4000
+    Silver: 500
+    Gold: 500
+
+- type: latheRecipe
+  id: ClothingModsuitUSSPVaryag
+  result: ClothingModsuitUSSPVaryag
+  categories:
+  - Modsuit
+  completetime: 15
+  materials:
+    Steel: 8500
+    Plasteel: 8000
+    Cloth: 2000
+    Gold: 4000
+    Durathread: 3000
+    Silver: 5000
+    Plastic: 2500
+
+- type: latheRecipe
+  id: ClothingModsuitUSSPZastavnik
+  result: ClothingModsuitUSSPZastavnik
+  categories:
+  - Modsuit
+  completetime: 15
+  materials:
+    Steel: 8500
+    Plasteel: 6000
+    Cloth: 2000
+    Gold: 4000
+    Durathread: 3000
+    Silver: 5000
+    Plastic: 2500
+
+- type: latheRecipe
+  id: WGAsfClothingModsuitAegis
+  result: WGAsfClothingModsuitAegis
+  categories:
+  - Modsuit
+  completetime: 15
+  materials: # suit cost plus the shield emitter
+    Glass: 500
+    Steel: 3500
+    Plastic: 1250
+    Plasteel: 5000
+    Durathread: 2500
+    Silver: 1500
+    Gold: 1000
+    Plasma: 1000
+
+- type: latheRecipePack
+  id: ModsuitFactionSuits
+  recipes:
+  - ClothingModsuitUSSPVaryag
+  - ClothingModsuitUSSPZastavnik
+  - WGAsfClothingModsuitAegis

@@ -168,6 +168,8 @@ research-technology-modsuit-medical = Medical Modular Suits
 research-technology-modsuit-engineering = Engineering Modular Suits
 research-technology-modsuit-advanced-engineering = Advanced Engineering Modular Suits
 research-technology-modsuit-security = Security Modular Suits
+research-technology-modsuit-assault = Assault Modular Suits
+research-technology-modsuit-aegis = Aegis Hardlight Modsuit
 research-technology-modsuit-supply = Supply Modular Suit Equipment
 research-technology-modsuit-service = Service Modular Suit Equipment
 

@@ -151,7 +151,7 @@ ent-ClothingModsuitGauntletsSyndicateElite = перчатки элитного �
 ent-ClothingModsuitBootsSyndicateElite = ботинки элитного синдикатского МОД-скафандра
     .desc = Ботинки элитного синдикатского МОД-скафандра.
 
-# Скафандры фракций Monolith. Их нет в исследованиях, на станках и в продаже.
+# Скафандры фракций Monolith.
 ent-ClothingModsuitMercenary = блок управления МОД-скафандра наёмника «Галлоглас»
     .desc = Блок управления модульного скафандра с усиленными приводами в ногах для быстрых атак и отходов.
 ent-ClothingModsuitMercenaryPowerCell = { ent-ClothingModsuitMercenary }

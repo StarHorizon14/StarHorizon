@@ -1,3 +1,4 @@
+using System.Linq;
 using Content.Shared._WG.Modsuits.Components;
 using Content.Shared._WG.Modsuits.Systems;
 using Content.Shared._Mono.PersonalShield;
@@ -23,7 +24,7 @@ public sealed class FactionModsuitTest
         "ClothingModsuitUSSPVaryagPowerCell", "ClothingModsuitUSSPZastavnikPowerCell", "WGAsfClothingModsuitAegisPowerCell",
     ];
 
-    /// <summary>StarHorizon: the faction suits come with all their parts, can be worn sealed, and no lathe prints them.</summary>
+    /// <summary>StarHorizon: the faction suits come with all their parts, can be worn sealed, and research unlocks those it did in Wolfgate.</summary>
     [Test]
     [TestCaseSource(nameof(Suits))]
     public async Task FactionSuitSeals(string proto)
@@ -43,8 +44,11 @@ public sealed class FactionModsuitTest
             suit = entities.SpawnEntity(proto, coords);
             Assert.That(entities.System<InventorySystem>().TryEquip(human, suit, "back", silent: true, force: true), Is.True);
 
-            foreach (var recipe in server.ProtoMan.EnumeratePrototypes<LatheRecipePrototype>())
-                Assert.That(recipe.Result?.Id, Is.Not.EqualTo(proto).And.Not.EqualTo(proto.Replace("PowerCell", "")), "These suits are not for research.");
+            // Rogue and Volta were never researched in Wolfgate either.
+            var researched = server.ProtoMan.EnumeratePrototypes<TechnologyPrototype>()
+                .SelectMany(tech => tech.RecipeUnlocks)
+                .Any(id => server.ProtoMan.Index(id).Result?.Id is { } result && (result == proto || result == proto.Replace("PowerCell", "")));
+            Assert.That(researched, Is.EqualTo(!proto.Contains("Rogue") && !proto.Contains("Volta")), "Whether research unlocks the suit.");
         });
         await server.WaitRunTicks(1);
         await server.WaitAssertion(() =>

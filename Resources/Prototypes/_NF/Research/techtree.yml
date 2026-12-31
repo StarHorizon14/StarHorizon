@@ -499,6 +499,7 @@
   cost: 20000
   recipeUnlocks:
   - ClothingOuterHardsuitScaf
+  - ClothingModsuitMercenaryPowerCell # WOLFGATE(Modsuits)
   - ClothingOuterHardsuitNoble
   technologyPrerequisites:
   - NFHardsuitsArmored

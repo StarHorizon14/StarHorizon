@@ -392,6 +392,7 @@
     - Modsuits # WOLFGATE(Modsuits): suit parts and cores
     - ModsuitModules # WOLFGATE(Modsuits): module recipes
     - ModsuitPlating # WOLFGATE(Modsuits): plating recipes
+    - ModsuitFactionSuits # WOLFGATE(Modsuits): Varyag, Zastavnik and Aegis
   - type: MaterialStorage
     whitelist:
       tags:

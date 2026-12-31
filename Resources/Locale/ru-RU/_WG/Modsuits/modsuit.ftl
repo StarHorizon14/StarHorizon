@@ -152,6 +152,8 @@ research-technology-modsuit-medical = Медицинские модульные 
 research-technology-modsuit-engineering = Инженерные модульные скафандры
 research-technology-modsuit-advanced-engineering = Продвинутые инженерные модульные скафандры
 research-technology-modsuit-security = Охранные модульные скафандры
+research-technology-modsuit-assault = Штурмовые модульные скафандры
+research-technology-modsuit-aegis = МОД-скафандр «Эгида» с энергощитом
 research-technology-modsuit-supply = Оборудование модульных скафандров снабжения
 research-technology-modsuit-service = Оборудование модульных скафандров обслуживания
 # Строки панели интерфейса МОД.
