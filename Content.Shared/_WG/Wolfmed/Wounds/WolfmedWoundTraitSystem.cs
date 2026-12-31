@@ -1,4 +1,5 @@
 using Content.Shared._Onyx.Wounds;
+using Content.Shared._WG.BodyRig;
 using Content.Shared.Body.Components;
 using Content.Shared.Body.Part;
 using Content.Shared.FixedPoint;
@@ -235,7 +236,8 @@ public sealed partial class WolfmedWoundTraitSystem : EntitySystem
 
         // A segment the torso or head is drawn on is as good as a neck.
         return TryComp(part, out BodyPartComponent? bodyPart) &&
-               behavior.TourniquetableParts.Contains(bodyPart.PartType); // WG-PORT(BodyRig): core segments left out
+               behavior.TourniquetableParts.Contains(bodyPart.PartType) &&
+               !(TryComp(part, out BodyRigSocketsComponent? sockets) && sockets.Core);
     }
 
     /// <summary>Whether a tourniquet on this part would stop any of the bleeding it is currently doing.</summary>

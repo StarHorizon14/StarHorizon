@@ -139,6 +139,11 @@ namespace Content.Server.Preferences.Managers
 
             prefsData.Prefs = new PlayerPreferences(profiles, slot, curPrefs.AdminOOCColor, curPrefs.ConstructionFavorites);
 
+            // WOLFGATE(BodyRig) START: its custom body is at hand when it spawns
+            if (profile is HumanoidCharacterProfile wgBodied)
+                _entityManager.System<Content.Server._WG.BodyRig.BodyRigSystem>().Preload(wgBodied, session);
+            // WOLFGATE END
+
             if (ShouldStorePrefs(session.Channel.AuthType))
                 await _db.SaveCharacterSlotAsync(userId, profile, slot);
         }

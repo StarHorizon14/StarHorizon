@@ -42,6 +42,7 @@ public sealed partial class AtmosphereSystem : SharedAtmosphereSystem
     [Dependency] public readonly PuddleSystem Puddle = default!;
     [Dependency] private readonly GameTicker _gameTicker = default!; // Frontier
     [Dependency] private readonly DamageableSystem _damage = default!;
+    [Dependency] private Content.Shared._WG.BodyRig.BodyRigShapeSystem _wgShape = default!; // WOLFGATE(BodyRig)
 
     private const float ExposedUpdateDelay = 1f;
     private float _exposedTimer = 0f;

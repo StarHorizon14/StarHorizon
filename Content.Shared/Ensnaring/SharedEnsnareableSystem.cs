@@ -30,6 +30,7 @@ public abstract partial class SharedEnsnareableSystem : EntitySystem
     [Dependency] private SharedDoAfterSystem _doAfter = default!;
     [Dependency] private SharedHandsSystem _hands = default!;
     [Dependency] private SharedStaminaSystem _stamina = default!;
+    [Dependency] private Content.Shared.Body.Systems.SharedBodySystem _wgBody = default!; // WOLFGATE(BodyRig)
     [Dependency] protected SharedAppearanceSystem Appearance = default!;
     [Dependency] protected SharedContainerSystem Container = default!;
     [Dependency] protected SharedPopupSystem Popup = default!;
@@ -161,7 +162,7 @@ public abstract partial class SharedEnsnareableSystem : EntitySystem
         {
             BreakOnMove = breakOnMove,
             BreakOnDamage = false,
-            NeedHand = true,
+            NeedHand = user != target || !_wgBody.WgIsHandless(user), // WOLFGATE(BodyRig): a custom body without hands still wriggles out
             BreakOnDropItem = false,
         };
 

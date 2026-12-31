@@ -91,10 +91,12 @@ public partial class InventorySystem : EntitySystem
         if (!_prototypeManager.Resolve(ent.Comp.TemplateId, out var invTemplate))
             return;
 
+        var slots = WgWithMounts(ent.Comp, invTemplate.Slots); // WOLFGATE(GearMounts): a body's mounts follow its template's slots
+
         // Remove any containers that aren't in the new template.
         foreach (var container in ent.Comp.Containers)
         {
-            if (invTemplate.Slots.Any(s => s.Name == container.ID))
+            if (slots.Any(s => s.Name == container.ID))
                 continue;
 
             // Empty container before deletion so the contents don't get deleted.
@@ -104,7 +106,7 @@ public partial class InventorySystem : EntitySystem
         }
 
         // Ensure the containers from the template.
-        ent.Comp.Slots = invTemplate.Slots;
+        ent.Comp.Slots = slots; // WOLFGATE(GearMounts)
         ent.Comp.Containers = new ContainerSlot[ent.Comp.Slots.Length];
         for (var i = 0; i < ent.Comp.Containers.Length; i++)
         {

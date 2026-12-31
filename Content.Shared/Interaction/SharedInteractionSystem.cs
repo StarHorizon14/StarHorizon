@@ -72,6 +72,7 @@ namespace Content.Shared.Interaction
         [Dependency] private SharedPlayerRateLimitManager _rateLimit = default!;
         [Dependency] private TagSystem _tagSystem = default!;
         [Dependency] private UseDelaySystem _useDelay = default!;
+        [Dependency] private Content.Shared._WG.BodyRig.BodyRigShapeSystem _wgShape = default!; // WOLFGATE(BodyRig)
 
         private EntityQuery<IgnoreUIRangeComponent> _ignoreUiRangeQuery;
         private EntityQuery<FixturesComponent> _fixtureQuery;
@@ -799,6 +800,13 @@ namespace Content.Shared.Interaction
                 {
                     inRange = false;
                 }
+                // WOLFGATE(BodyRig) START: a large body reaches, and is reached, as far as any
+                // Only corrects the distance, for the branches below: it is never negative.
+                else if ((distance = _wgShape.Distance(origin, worldPosA, other, targetPos.Position, distance)) < 0f)
+                {
+                    inRange = false;
+                }
+                // WOLFGATE END
                 // Overlap, early out and no raycast.
                 else if (overlapCheck && distance.Equals(0f))
                 {

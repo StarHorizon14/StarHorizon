@@ -30,6 +30,7 @@ public enum SlotFlags
     UNDERWEART = 1 << 16, // Horizon add
     UNDERWEARB = 1 << 17, // Horizon add
     SOCKS = 1 << 18, // Horizon add
+    MOUNT = 1 << 19, // WOLFGATE(GearMounts): gear mounts of custom bodies
     All = ~NONE,
 
     WITHOUT_POCKET = All & ~POCKET

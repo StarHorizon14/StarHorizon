@@ -2,6 +2,7 @@ using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using Content.Client.DisplacementMap;
 using Content.Client.Inventory;
+using Content.Client._WG.BodyRig; // WOLFGATE(BodyRig)
 using Content.Shared.Clothing;
 using Content.Shared.Clothing.Components;
 using Content.Shared.Clothing.EntitySystems;
@@ -53,6 +54,7 @@ public sealed partial class ClientClothingSystem : ClothingSystem
     [Dependency] private IResourceCache _cache = default!;
     [Dependency] private InventorySystem _inventorySystem = default!;
     [Dependency] private DisplacementMapSystem _displacement = default!;
+    [Dependency] private BodyRigSystem _bodyRig = default!; // WOLFGATE(BodyRig)
     [Dependency] private SpriteSystem _sprite = default!;
 
     public override void Initialize()
@@ -106,15 +108,19 @@ public sealed partial class ClientClothingSystem : ClothingSystem
 
         List<PrototypeLayerData>? layers = null;
 
+        var speciesId = _bodyRig.Refits(args.Equipee, uid, args.Slot) ? null : inventory.SpeciesId; // WOLFGATE(BodyRig): clothing refitted to a custom body is drawn as for a human
+
         // first attempt to get species specific data.
-        if (inventory.SpeciesId != null)
-            item.ClothingVisuals.TryGetValue($"{args.Slot}-{inventory.SpeciesId}", out layers);
+        if (speciesId != null) // WOLFGATE(BodyRig): was inventory.SpeciesId
+            item.ClothingVisuals.TryGetValue($"{args.Slot}-{speciesId}", out layers);
 
         // if that returned nothing, attempt to find generic data
         if (layers == null && !item.ClothingVisuals.TryGetValue(args.Slot, out layers))
         {
             // No generic data either. Attempt to generate defaults from the item's RSI & item-prefixes
-            if (!TryGetDefaultVisuals(uid, item, args.Slot, inventory.SpeciesId, out layers))
+            // WOLFGATE(BodyRig): refitted clothing that has only the species' art is drawn with that
+            if (!TryGetDefaultVisuals(uid, item, args.Slot, speciesId, out layers)
+                && (speciesId == inventory.SpeciesId || !TryGetDefaultVisuals(uid, item, args.Slot, inventory.SpeciesId, out layers)))
                 return;
         }
 
@@ -291,6 +297,8 @@ public sealed partial class ClientClothingSystem : ClothingSystem
             }
         }
 
+        displacementData = _bodyRig.GetDisplacement(equipee, equipment, slot, displacementData); // WOLFGATE(BodyRig): a custom body's own maps, none for rigid slots
+
         // add the new layers
         foreach (var (key, layerData) in ev.Layers)
         {
@@ -333,6 +341,7 @@ public sealed partial class ClientClothingSystem : ClothingSystem
             // Frontier: species-specific layering
             if (layer.RSI != null
                 && inventory.SpeciesId != null
+                && !_bodyRig.Refits(equipee, equipment, slot) // WOLFGATE(BodyRig): refitted clothing is drawn as for a human
                 && layerData.State != null
                 && !layerData.State.EndsWith(inventory.SpeciesId))
             {

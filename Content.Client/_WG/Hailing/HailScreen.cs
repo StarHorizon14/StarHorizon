@@ -1,5 +1,5 @@
 using System.Numerics;
-// WG-PORT(BodyRig): using Content.Client._WG.BodyRig;
+using Content.Client._WG.BodyRig;
 using Robust.Client.Graphics;
 using Robust.Client.UserInterface;
 using Robust.Client.UserInterface.Controls;
@@ -47,7 +47,7 @@ public sealed class HailScreen : Control
         });
 
         // Taller than the screen on purpose, so the legs run off the bottom edge.
-        AddChild(_view = new SpriteView // WOLFGATE(Hailing): BodyRigSpriteView in Wolfgate
+        AddChild(_view = new BodyRigSpriteView
         {
             OverrideDirection = Direction.South,
             Scale = new Vector2(SpriteScale, SpriteScale),

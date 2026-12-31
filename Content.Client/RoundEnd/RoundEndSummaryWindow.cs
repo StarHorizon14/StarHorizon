@@ -131,7 +131,7 @@ namespace Content.Client.RoundEnd
 
                 if (playerInfo.PlayerNetEntity != null)
                 {
-                    hBox.AddChild(new SpriteView(playerInfo.PlayerNetEntity.Value, _entityManager)
+                    hBox.AddChild(new Content.Client._WG.BodyRig.BodyRigSpriteView(playerInfo.PlayerNetEntity.Value, _entityManager) // WOLFGATE(BodyRig): places a custom body's hair and items for the facing it shows
                         {
                             OverrideDirection = Direction.South,
                             VerticalAlignment = VAlignment.Center,

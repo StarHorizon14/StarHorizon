@@ -121,7 +121,18 @@ public sealed partial class FractureEffectSystem : EntitySystem
             // on the body, so a foot that came off cost nothing while a loose one put back cost its wound. Feet only (a
             // missing leg is already charged by the body's leg count), and only feet the body's prototype fills: a
             // leg's socket that was always empty is not a loss.
-            // WG-PORT(BodyRig): the custom body branch is left out
+            // WOLFGATE(BodyRig): a custom body has only the feet it was made with, and notes the ones it lost
+            if (TryComp(part, out Content.Shared._WG.BodyRig.BodyRigSocketsComponent? sockets))
+            {
+                foreach (var lost in sockets.Open)
+                {
+                    if (lost.Type == BodyPartType.Foot)
+                        args.ModifySpeed(1f - body.Comp.PartEffectScales.GetValueOrDefault(lost.Type, 1f));
+                }
+
+                continue;
+            }
+
             foreach (var (slotId, slot) in bodyPart.Children)
             {
                 if (slot.Type != BodyPartType.Foot || !PrototypeFills(body, slotId) ||

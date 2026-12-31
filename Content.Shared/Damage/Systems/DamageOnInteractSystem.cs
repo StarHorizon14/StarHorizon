@@ -13,6 +13,11 @@ using Content.Shared.Random;
 using Content.Shared.Movement.Pulling.Components;
 using Content.Shared.Effects;
 using Content.Shared.Stunnable;
+using Content.Shared._Shitmed.Targeting; // Shitmed Change
+using Content.Shared._WG.Wolfmed.Targeting; // WOLFGATE(BodyRig)
+using Content.Shared.Body.Systems; // WOLFGATE(BodyRig)
+using Content.Shared.Hands.Components; // Shitmed Change
+using Content.Shared.Hands.EntitySystems; // Shitmed Change
 
 namespace Content.Shared.Damage.Systems;
 
@@ -27,6 +32,9 @@ public sealed partial class DamageOnInteractSystem : EntitySystem
     [Dependency] private IRobustRandom _random = default!;
     [Dependency] private IGameTiming _gameTiming = default!;
     [Dependency] private SharedStunSystem _stun = default!;
+    [Dependency] private SharedHandsSystem _hands = default!; // Shitmed Change
+    [Dependency] private SharedBodySystem _wgBody = default!; // WOLFGATE(BodyRig)
+    [Dependency] private WoundTargetResolver _wgTargets = default!; // WOLFGATE(BodyRig)
 
     public override void Initialize()
     {
@@ -75,7 +83,29 @@ public sealed partial class DamageOnInteractSystem : EntitySystem
             }
         }
 
-        totalDamage = _damageableSystem.TryChangeDamage(args.User, totalDamage, origin: args.Target);
+        // Shitmed Change, WOLFGATE(BodyRig) START: it hurts the hand that touched it. A custom body may have several on a
+        // side or one in the middle, so it is named itself.
+        TargetBodyPart? targetPart = null;
+        if (_hands.GetActiveHand(args.User) is { } handId && _hands.TryGetHand(args.User, handId, out var hand))
+        {
+            targetPart = hand.Value.Location switch
+            {
+                HandLocation.Left => TargetBodyPart.LeftHand,
+                HandLocation.Right => TargetBodyPart.RightHand,
+                _ => null,
+            };
+            _wgTargets.Exact = _wgBody.WgPartOf(args.User, handId);
+        }
+
+        try
+        {
+            totalDamage = _damageableSystem.TryChangeDamage(args.User, totalDamage, origin: args.Target, targetPart: targetPart);
+        }
+        finally
+        {
+            _wgTargets.Exact = null;
+        }
+        // Shitmed Change, WOLFGATE END
 
         if (totalDamage != null && totalDamage.AnyPositive())
         {

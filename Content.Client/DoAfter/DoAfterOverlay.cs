@@ -24,6 +24,7 @@ public sealed class DoAfterOverlay : Overlay
     private readonly ProgressColorSystem _progressColor;
     private readonly SharedContainerSystem _container;
     private readonly SpriteSystem _sprite;
+    private readonly Content.Client._WG.BodyRig.BodyRigSystem _wgBodies; // WOLFGATE(BodyRig)
 
     private readonly Texture _barTexture;
     private readonly ShaderInstance _unshadedShader;
@@ -49,6 +50,7 @@ public sealed class DoAfterOverlay : Overlay
         _container = _entManager.EntitySysManager.GetEntitySystem<SharedContainerSystem>();
         _progressColor = _entManager.System<ProgressColorSystem>();
         _sprite = _entManager.System<SpriteSystem>();
+        _wgBodies = _entManager.System<Content.Client._WG.BodyRig.BodyRigSystem>(); // WOLFGATE(BodyRig)
         var sprite = new SpriteSpecifier.Rsi(new("/Textures/Interface/Misc/progress_bar.rsi"), "icon");
         _barTexture = _entManager.EntitySysManager.GetEntitySystem<SpriteSystem>().Frame0(sprite);
 
@@ -122,7 +124,10 @@ public sealed class DoAfterOverlay : Overlay
 
                 // Use the sprite itself if we know its bounds. This means short or tall sprites don't get overlapped
                 // by the bar.
-                var yOffset = _sprite.GetLocalBounds((uid, sprite)).Height / 2f + 0.05f;
+                // WOLFGATE(BodyRig) START: a custom body's canvas is larger than what is drawn on it
+                // var yOffset = _sprite.GetLocalBounds((uid, sprite)).Height / 2f + 0.05f;
+                var yOffset = _wgBodies.TopOf((uid, sprite)) + 0.05f;
+                // WOLFGATE END
 
                 // Position above the entity (we've already applied the matrix transform to the entity itself)
                 // Offset by the texture size for every do_after we have.

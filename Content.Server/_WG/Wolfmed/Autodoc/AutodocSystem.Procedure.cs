@@ -135,8 +135,9 @@ public sealed partial class AutodocSystem
 
             foreach (var surgery in _surgery.AllSurgeries)
             {
-                // WG-PORT(BodyRig): custom body reattachment is not ported.
-                if (!_surgery.WolfmedSurgeryValid(body, partId, surgery))
+                // What limb a custom body's part lacks isn't known from the surgery, so that one is done by hand.
+                if (HasComp<Content.Shared._WG.BodyRig.BodyRigReattachConditionComponent>(_surgery.GetSingleton(surgery))
+                    || !_surgery.WolfmedSurgeryValid(body, partId, surgery))
                     continue;
 
                 // Several limbs of one part are one entry; the queue goes to the first that needs it.

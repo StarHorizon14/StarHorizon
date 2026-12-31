@@ -51,6 +51,7 @@ namespace Content.Shared.Weapons.Melee;
 public abstract partial class SharedMeleeWeaponSystem : EntitySystem
 {
     // Horizon
+    [Dependency] private Content.Shared._WG.BodyRig.BodyRigShapeSystem _wgShape = default!; // WOLFGATE(BodyRig)
     [Dependency] protected readonly IGameTiming Timing = default!;
     [Dependency] private   readonly INetManager _netMan = default!;
     [Dependency] private   readonly IPrototypeManager _protoManager = default!;
@@ -903,6 +904,7 @@ public abstract partial class SharedMeleeWeaponSystem : EntitySystem
             chance += malus.Malus;
         }
 
+        chance += _wgShape.ShoveResistance(disarmer, disarmed); // WOLFGATE(BodyRig): a larger body is harder to shove
         return Math.Clamp(chance, 0f, 1f);
     }
 

@@ -556,6 +556,7 @@ namespace Content.Client.Lobby.UI
             RefreshQuirks();    // Horizon tweak
 
             InitializeBiotype(); // WOLFGATE(Biotype)
+            InitializeBodyRig(); // WOLFGATE(BodyRig)
             RefreshTraits();
 
             #region Markings
@@ -931,6 +932,7 @@ namespace Content.Client.Lobby.UI
             PreviewDummy = _controller.LoadProfileEntity(Profile, JobOverride, ShowClothes.Pressed);
             SpriteView.SetEntity(PreviewDummy);
             _entManager.System<MetaDataSystem>().SetEntityName(PreviewDummy, Profile.Name);
+            SetBodyRigDirection(); // WOLFGATE(BodyRig): a custom body's anchors follow the preview's facing
 
             // Check and set the dirty flag to enable the save/reset buttons as appropriate.
             SetDirty();
@@ -962,6 +964,7 @@ namespace Content.Client.Lobby.UI
             UpdateSexControls();
             UpdateGenderControls();
             UpdateBiotype(); // WOLFGATE(Biotype)
+            UpdateBodyRig(); // WOLFGATE(BodyRig)
             UpdateSkinColor();
             UpdateSpawnPriorityControls();
             UpdateAgeEdit();
@@ -1450,6 +1453,7 @@ namespace Content.Client.Lobby.UI
             Profile = Profile?.WithSpecies(newSpecies);
             Profile = Profile?.WithBiotype(Content.Shared._WG.Biotype.WGBiotype.Default); // WOLFGATE(Biotype): a new species starts on its own biotype
             UpdateBiotype(); // WOLFGATE(Biotype)
+            UpdateBodyRigStats(); // WOLFGATE(BodyRig): a species has a size of its own
             OnSkinColorOnValueChanged(); // Species may have special color prefs, make sure to update it.
             Markings.SetSpecies(newSpecies); // Repopulate the markings tab as well.
             // In case there's job restrictions for the species
@@ -2026,6 +2030,7 @@ namespace Content.Client.Lobby.UI
         private void SetPreviewRotation(Direction direction)
         {
             SpriteView.OverrideDirection = (Direction) ((int) direction % 4 * 2);
+            SetBodyRigDirection(); // WOLFGATE(BodyRig): a custom body's anchors follow the preview's facing
         }
 
         private void RandomizeEverything()

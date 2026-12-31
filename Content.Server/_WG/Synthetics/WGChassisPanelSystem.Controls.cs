@@ -1,3 +1,4 @@
+using Content.Server._WG.BodyRig;
 using System.Linq;
 using Content.Server.Power.EntitySystems;
 using Content.Shared.Silicon.Components;
@@ -84,9 +85,7 @@ public sealed partial class WGChassisPanelSystem
     private static readonly SoundSpecifier SparkSound = new SoundCollectionSpecifier("sparks");
 
     [Dependency] private AudioSystem _audio = default!;
-#if WG_PORT_BODYRIG
     [Dependency] private BodyRigSystem _bodyRig = default!;
-#endif
     [Dependency] private BatterySystem _battery = default!;
     [Dependency] private IRobustRandom _random = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
@@ -162,9 +161,7 @@ public sealed partial class WGChassisPanelSystem
         // What holds things drops its hand when cut, and the cuffs with it.
         if (isolate
             && (bodyPart.PartType is BodyPartType.Arm or BodyPartType.Hand
-#if WG_PORT_BODYRIG
                 || _body.GetBodyPartChildren(part, bodyPart).Any(limb => _bodyRig.HandOf(body, limb.Id) != null)
-#endif
                 )
             && CompOrNull<CuffableComponent>(body)?.CuffedHandCount > 0)
         {

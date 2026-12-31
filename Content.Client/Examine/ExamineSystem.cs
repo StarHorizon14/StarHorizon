@@ -227,7 +227,7 @@ namespace Content.Client.Examine
 
             if (HasComp<SpriteComponent>(target))
             {
-                var spriteView = new SpriteView
+                var spriteView = new Content.Client._WG.BodyRig.BodyRigSpriteView // WOLFGATE(BodyRig): places a custom body's hair and items for the facing it shows
                 {
                     OverrideDirection = Direction.South,
                     SetSize = new Vector2(32, 32)

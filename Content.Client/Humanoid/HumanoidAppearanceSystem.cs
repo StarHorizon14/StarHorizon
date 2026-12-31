@@ -22,6 +22,7 @@ public sealed partial class HumanoidAppearanceSystem : SharedHumanoidAppearanceS
     [Dependency] private IConfigurationManager _configurationManager = default!;
     [Dependency] private DisplacementMapSystem _displacement = default!;
     [Dependency] private SpriteSystem _sprite = default!;
+    [Dependency] private Content.Client._WG.BodyRig.BodyRigSystem _bodyRig = default!; // WOLFGATE(BodyRig): a custom body takes the species' place
 
     public override void Initialize()
     {
@@ -55,7 +56,17 @@ public sealed partial class HumanoidAppearanceSystem : SharedHumanoidAppearanceS
         var sprite = entity.Comp2;
 
         sprite[_sprite.LayerMapReserve((entity.Owner, sprite), HumanoidVisualLayers.Eyes)].Color = humanoidAppearance.EyeColor;
+        _bodyRig.Apply(entity.Owner, humanoidAppearance, sprite); // WOLFGATE(BodyRig): a custom body replaces the species' layers just rebuilt
     }
+
+    // WOLFGATE(BodyRig) START
+    /// <summary>Draws a humanoid's body and markings anew.</summary>
+    public void RefreshMarkings(EntityUid uid)
+    {
+        if (TryComp<HumanoidAppearanceComponent>(uid, out var humanoid) && TryComp<SpriteComponent>(uid, out var sprite))
+            UpdateSprite((uid, humanoid, sprite));
+    }
+    // WOLFGATE END
 
     private static bool IsHidden(HumanoidAppearanceComponent humanoid, HumanoidVisualLayers layer)
         => humanoid.HiddenLayers.ContainsKey(layer) || humanoid.PermanentlyHidden.Contains(layer);
@@ -231,6 +242,8 @@ public sealed partial class HumanoidAppearanceSystem : SharedHumanoidAppearanceS
         DebugTools.Assert(IsClientSide(uid));
 
         humanoid.MarkingSet = markings;
+        humanoid.BodyRig = ProfileBodyRig(profile); // WOLFGATE(BodyRig): the doll has the profile's custom body
+        humanoid.BodyRigPresent = ulong.MaxValue; // WOLFGATE(BodyRig)
         humanoid.PermanentlyHidden = new HashSet<HumanoidVisualLayers>();
         humanoid.HiddenLayers = new Dictionary<HumanoidVisualLayers, SlotFlags>();
         humanoid.CustomBaseLayers = customBaseLayers;
@@ -304,6 +317,7 @@ public sealed partial class HumanoidAppearanceSystem : SharedHumanoidAppearanceS
         }
 
         humanoid.ClientOldMarkings.Clear();
+        humanoid.ClientMarkingLayers.Clear(); // WOLFGATE(BodyRig)
 
         foreach (var markingList in humanoid.MarkingSet.Markings.Values)
         {
@@ -397,6 +411,7 @@ public sealed partial class HumanoidAppearanceSystem : SharedHumanoidAppearanceS
             {
                 var layer = _sprite.AddLayer((entity.Owner, sprite), markingSprite, targetLayer + j + 1);
                 _sprite.LayerMapSet((entity.Owner, sprite), layerId, layer);
+                humanoid.ClientMarkingLayers.Add(layerId); // WOLFGATE(BodyRig): a custom body hides these
                 _sprite.LayerSetSprite((entity.Owner, sprite), layerId, rsi);
             }
 

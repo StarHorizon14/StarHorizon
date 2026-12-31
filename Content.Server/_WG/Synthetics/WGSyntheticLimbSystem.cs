@@ -1,3 +1,5 @@
+using Content.Server._WG.BodyRig;
+using Content.Shared._WG.BodyRig;
 using Content.Server.Medical;
 using Content.Shared._Onyx.Wounds;
 using Content.Shared._Shitmed.Body.Events;
@@ -32,9 +34,7 @@ public sealed partial class WGSyntheticLimbSystem : SharedWGSyntheticsSystem
 {
     [Dependency] private SharedAudioSystem _audio = default!;
     [Dependency] private SharedBodySystem _body = default!;
-#if WG_PORT_BODYRIG
     [Dependency] private BodyRigSystem _bodyRig = default!;
-#endif
     [Dependency] private SharedContainerSystem _containers = default!;
     [Dependency] private SharedDoAfterSystem _doAfter = default!;
     [Dependency] private IGameTiming _timing = default!;
@@ -138,7 +138,6 @@ public sealed partial class WGSyntheticLimbSystem : SharedWGSyntheticsSystem
         parent = default;
         slot = SlotId(limb.Comp);
 
-#if WG_PORT_BODYRIG
         // With both left legs off, each goes back where it was.
         if (_bodyRig.OwnPlace(body, limb) is { } own)
         {
@@ -166,7 +165,6 @@ public sealed partial class WGSyntheticLimbSystem : SharedWGSyntheticsSystem
 
         if (custom && limb.Comp.PartType != BodyPartType.Head)
             return false;
-#endif
 
         BodyPartType? parentType = limb.Comp.PartType switch
         {
@@ -217,20 +215,14 @@ public sealed partial class WGSyntheticLimbSystem : SharedWGSyntheticsSystem
 
         // AttachPart's BodyPartAddedEvent brings back the sprite and markings (PartAppearance), the hands, and the
         // limb's wounds and closed stump (WolfmedBodyPartLifecycleSystem).
-#if WG_PORT_BODYRIG
         var stock = _bodyRig.HoldStock(body, limb);
-#endif
         if (!_body.AttachPart(parent, slot, limb, part: part))
         {
-#if WG_PORT_BODYRIG
             stock?.Active = false;
-#endif
             return false;
         }
 
-#if WG_PORT_BODYRIG
         _bodyRig.GiveStock(limb, stock);
-#endif
         var enable = new BodyPartEnableChangedEvent(true);
         RaiseLocalEvent(limb, ref enable);
         var attached = new BodyPartAttachedEvent((limb, part));

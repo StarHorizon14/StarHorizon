@@ -143,6 +143,7 @@ namespace Content.Server.Database
             }
 
             db.Profile.Remove(profile);
+            await ReleaseBodyRigSlot(db, userId.UserId, slot); // WOLFGATE(BodyRig): its own bodies go to every character
         }
 
         public async Task<PlayerPreferences> InitPrefsAsync(NetUserId userId, ICharacterProfile defaultProfile)
@@ -311,6 +312,7 @@ namespace Content.Server.Database
             )
             {
                 Biotype = (Content.Shared._WG.Biotype.WGBiotype) profile.Biotype, // WOLFGATE(Biotype)
+                BodyRig = string.IsNullOrEmpty(profile.BodyRig) ? null : profile.BodyRig, // WOLFGATE(BodyRig)
             };
         }
 
@@ -329,6 +331,7 @@ namespace Content.Server.Database
             profile.FlavorText = humanoid.FlavorText;
             profile.Species = humanoid.Species;
             profile.Biotype = (int) humanoid.Biotype; // WOLFGATE(Biotype)
+            profile.BodyRig = humanoid.BodyRig ?? ""; // WOLFGATE(BodyRig)
             profile.Age = humanoid.Age;
             profile.Sex = humanoid.Sex.ToString();
             profile.Gender = humanoid.Gender.ToString();

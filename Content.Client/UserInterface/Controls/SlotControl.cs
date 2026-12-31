@@ -137,7 +137,8 @@ namespace Content.Client.UserInterface.Controls
             ButtonRect.OnKeyBindDown += OnButtonPressed;
             ButtonRect.OnKeyBindUp += OnButtonUnpressed;
 
-            AddChild(SpriteView = new SpriteView
+            // WOLFGATE(BodyRig): what somebody held wears at anchors is drawn for the facing shown
+            AddChild(SpriteView = new Content.Client._WG.BodyRig.BodyRigSpriteView
             {
                 Scale = new Vector2(2, 2),
                 SetSize = new Vector2(DefaultButtonSize, DefaultButtonSize),

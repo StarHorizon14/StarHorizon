@@ -315,6 +315,7 @@ public sealed partial class LobbyUIController : UIController, IOnStateEntered<Lo
         _characterSetup.DeleteCharacter += args =>
         {
             _preferencesManager.DeleteCharacter(args);
+            EntityManager.System<Content.Client._WG.BodyRig.BodyRigSystem>().ReleaseSlot(args); // WOLFGATE(BodyRig): its own bodies go to every character
 
             // Reload everything
             if (EditedSlot == args)

@@ -82,7 +82,7 @@ public sealed partial class WolfmedExplosionSystem : EntitySystem
         var heads = _cfg.GetCVar(WolfmedCVars.BlastDismemberHead);
 
         // Of a custom body first a kind of limb is picked, so spare limbs of one kind don't shield those of the others.
-        var custom = false; // WG-PORT(BodyRig)
+        var custom = HasComp<Content.Server._WG.BodyRig.BodyRigLimbsComponent>(body);
         var kinds = new List<(BodyPartType Kind, List<EntityUid> Limbs)>();
         foreach (var (id, part) in _body.GetBodyChildren(body))
         {

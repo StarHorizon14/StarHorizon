@@ -5,6 +5,8 @@
   </PropertyGroup>
   <Import Project="../MSBuild/Content.props" />
   <ItemGroup>
+    <!-- WOLFGATE(BodyRig): encodes body art as PNG on the server and in the studio -->
+    <PackageReference Include="SixLabors.ImageSharp" />
     <PackageReference Include="JetBrains.Annotations" PrivateAssets="All" />
     <PackageReference Include="YamlDotNet" />
   </ItemGroup>

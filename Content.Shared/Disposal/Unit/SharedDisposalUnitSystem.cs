@@ -50,6 +50,7 @@ public abstract partial class SharedDisposalUnitSystem : EntitySystem
     [Dependency] private SharedDisposalTubeSystem _disposalTubeSystem = default!;
     [Dependency] private SharedDoAfterSystem _doAfterSystem = default!;
     [Dependency] private SharedHandsSystem _handsSystem = default!;
+    [Dependency] private Content.Shared.Body.Systems.SharedBodySystem _wgBody = default!; // WOLFGATE(BodyRig)
     [Dependency] private SharedMapSystem _map = default!;
     [Dependency] private SharedPopupSystem _popupSystem = default!;
     [Dependency] private SharedPowerReceiverSystem _power = default!;
@@ -192,7 +193,7 @@ public abstract partial class SharedDisposalUnitSystem : EntitySystem
             return;
 
         if (!TryComp(args.Entity, out HandsComponent? hands) ||
-            hands.Count == 0 ||
+            hands.Count == 0 && !_wgBody.WgIsHandless(args.Entity) || // WOLFGATE(BodyRig): a custom body may be made without hands and still climbs out
             currentTime < component.LastExitAttempt + ExitAttemptDelay)
             return;
 

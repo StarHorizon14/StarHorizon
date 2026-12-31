@@ -30,3 +30,5 @@
   - WGOrganRadCollector
   - OrganIPCPump
   - OrganIPCEyes
+  - WGBodyRigTailIPC # WOLFGATE(BodyRig): limbs only custom bodies have
+  - WGBodyRigSegmentIPC # WOLFGATE(BodyRig)

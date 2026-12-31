@@ -1,3 +1,4 @@
+using Content.Client._WG.Stylesheets; // WOLFGATE(CharacterStudio)
 using Robust.Client.ResourceManagement;
 using Robust.Client.UserInterface;
 using Robust.Shared.IoC;
@@ -14,7 +15,8 @@ namespace Content.Client.Stylesheets
 
         public void Initialize()
         {
-            SheetNano = new StyleNano(_resourceCache).Stylesheet;
+            // WOLFGATE(CharacterStudio): its style classes on top of ours
+            SheetNano = new StyleWolfgate(_resourceCache, WolfgateSkins.Default).Apply(new StyleNano(_resourceCache).Stylesheet);
             SheetSpace = new StyleSpace(_resourceCache).Stylesheet;
 
             _userInterfaceManager.Stylesheet = SheetNano;

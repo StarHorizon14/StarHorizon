@@ -14,6 +14,7 @@ public sealed partial class StepTriggerSystem : EntitySystem
     [Dependency] private SharedGravitySystem _gravity = default!;
     [Dependency] private SharedMapSystem _map = default!;
     [Dependency] private EntityWhitelistSystem _whitelistSystem = default!;
+    [Dependency] private Content.Shared._WG.BodyRig.BodyRigShapeSystem _wgShape = default!; // WOLFGATE(BodyRig)
 
     public override void Initialize()
     {
@@ -93,6 +94,7 @@ public sealed partial class StepTriggerSystem : EntitySystem
         // TODO: This shouldn't be calculating based on world AABBs.
         var ourAabb = _entityLookup.GetAABBNoContainer(uid, ownerXform.LocalPosition, ownerXform.LocalRotation);
         var otherAabb = _entityLookup.GetAABBNoContainer(otherUid, otherXform.LocalPosition, otherXform.LocalRotation);
+        otherAabb = _wgShape.Bounds(otherUid, otherAabb); // WOLFGATE(BodyRig): a large body steps where it moves, not where it is hit
 
         if (!ourAabb.Intersects(otherAabb))
         {
@@ -155,6 +157,11 @@ public sealed partial class StepTriggerSystem : EntitySystem
 
         if (!args.OtherFixture.Hard)
             return;
+
+        // WOLFGATE(BodyRig) START: a large body steps where it moves, not where it is hit
+        if (args.OtherFixtureId == Content.Shared._WG.BodyRig.BodyRigShapeSystem.HitFixture)
+            return;
+        // WOLFGATE END
 
         if (!CanTrigger(uid, otherUid, component))
             return;

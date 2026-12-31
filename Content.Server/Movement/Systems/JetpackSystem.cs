@@ -12,6 +12,7 @@ public sealed partial class JetpackSystem : SharedJetpackSystem
 {
     [Dependency] private GasTankSystem _gasTank = default!;
     [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private Content.Shared._WG.BodyRig.BodyRigShapeSystem _wgShape = default!; // WOLFGATE(BodyRig)
 
     protected override bool CanEnable(EntityUid uid, JetpackComponent component)
     {
@@ -39,13 +40,14 @@ public sealed partial class JetpackSystem : SharedJetpackSystem
 
             var gasTank = (uid, gasTankComp);
             active.TargetTime = _timing.CurTime + TimeSpan.FromSeconds(active.EffectCooldown);
-            var usedAir = _gasTank.RemoveAir(gasTank, comp.MoleUsage);
+            var moleUsage = comp.MoleUsage * _wgShape.Needs(comp.JetpackUser); // WOLFGATE(BodyRig): a large body takes more to move
+            var usedAir = _gasTank.RemoveAir(gasTank, moleUsage);
 
             if (usedAir == null)
                 continue;
 
             var usedEnoughAir =
-                MathHelper.CloseTo(usedAir.TotalMoles, comp.MoleUsage, comp.MoleUsage/100);
+                MathHelper.CloseTo(usedAir.TotalMoles, moleUsage, moleUsage/100);
 
             if (!usedEnoughAir)
             {

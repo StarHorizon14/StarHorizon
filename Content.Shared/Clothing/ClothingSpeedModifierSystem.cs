@@ -62,7 +62,11 @@ public sealed partial class ClothingSpeedModifierSystem : EntitySystem
         if (component.Standing != null && !_standing.IsMatchingState(args.Owner, component.Standing.Value))
             return;
 
-        args.Args.ModifySpeed(component.WalkModifier, component.SprintModifier);
+        // WOLFGATE(BodyRig) START: a small body is slowed more by what it wears
+        var ev = new Content.Shared._DV.Clothing.Events.ModifyClothingSlowdownEvent(component.WalkModifier, component.SprintModifier);
+        RaiseLocalEvent(args.Owner, ref ev);
+        args.Args.ModifySpeed(ev.WalkModifier, ev.RunModifier);
+        // WOLFGATE END
     }
 
     private void OnClothingVerbExamine(EntityUid uid, ClothingSpeedModifierComponent component, GetVerbsEvent<ExamineVerb> args)

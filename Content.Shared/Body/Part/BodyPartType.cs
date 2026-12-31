@@ -17,6 +17,6 @@ namespace Content.Shared.Body.Part
         Leg,
         Foot,
         Tail,
-        Segment, // WG-PORT(BodyRig): a large part of a custom body, nothing here has one
+        Segment, // WOLFGATE(BodyRig): a large part of a custom body that is neither a limb nor the torso
     }
 }

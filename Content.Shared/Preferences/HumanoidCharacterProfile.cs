@@ -228,6 +228,7 @@ namespace Content.Shared.Preferences
                 other.Languages.ToHashSet()) // Horizon end
         {
             Biotype = other.Biotype; // WOLFGATE(Biotype)
+            BodyRig = other.BodyRig; // WOLFGATE(BodyRig)
         }
 
         /// <summary>Copy constructor</summary>
@@ -255,6 +256,7 @@ namespace Content.Shared.Preferences
                 other.Languages.ToHashSet()) // Horizon end
         {
             Biotype = other.Biotype; // WOLFGATE(Biotype)
+            BodyRig = other.BodyRig; // WOLFGATE(BodyRig)
         }
 
         /// <summary>
@@ -553,6 +555,7 @@ namespace Content.Shared.Preferences
             if (Gender != other.Gender) return false;
             if (Species != other.Species) return false;
             if (Biotype != other.Biotype) return false; // WOLFGATE(Biotype)
+            if (BodyRig != other.BodyRig) return false; // WOLFGATE(BodyRig)
             if (BankBalance != other.BankBalance) return false; // Frontier
             if (PreferenceUnavailable != other.PreferenceUnavailable) return false;
             if (SpawnPriority != other.SpawnPriority) return false;
@@ -592,6 +595,7 @@ namespace Content.Shared.Preferences
             };
 
             Biotype = Content.Shared._WG.Biotype.WGBiotypeRules.Resolve(Biotype, speciesPrototype); // WOLFGATE(Biotype): Default and unknown values become the species' own
+            EnsureBodyRigValid(); // WOLFGATE(BodyRig)
 
             // ensure the species can be that sex and their age fits the founds
             if (!speciesPrototype.Sexes.Contains(sex))
@@ -856,6 +860,7 @@ namespace Content.Shared.Preferences
             hashCode.Add(FlavorText);
             hashCode.Add(Species);
             hashCode.Add((int) Biotype); // WOLFGATE(Biotype)
+            hashCode.Add(BodyRig); // WOLFGATE(BodyRig)
             hashCode.Add(Age);
             hashCode.Add((int)Sex);
             hashCode.Add((int)Gender);

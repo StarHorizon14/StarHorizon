@@ -45,6 +45,7 @@ public abstract partial class SharedDoorSystem : EntitySystem
     [Dependency] private PryingSystem _pryingSystem = default!;
     [Dependency] protected SharedPopupSystem Popup = default!;
     [Dependency] private SharedMapSystem _mapSystem = default!;
+    [Dependency] private Content.Shared._WG.BodyRig.BodyRigShapeSystem _wgShape = default!; // WOLFGATE(BodyRig)
     [Dependency] private SharedPowerReceiverSystem _powerReceiver = default!;
 
     public static readonly ProtoId<TagPrototype> DoorBumpTag = "DoorBumpOpener";
@@ -599,6 +600,11 @@ public abstract partial class SharedDoorSystem : EntitySystem
 
             if (!otherPhysics.Comp.CanCollide)
                 continue;
+
+            // WOLFGATE(BodyRig) START: a large body is in the way where it moves, not where it is hit
+            if (!_wgShape.IsOnTile(otherPhysics, xform.GridUid.Value, tileRef.GridIndices, mapGridComp.TileSize))
+                continue;
+            // WOLFGATE END
 
             //TODO: Make only shutters ignore these objects upon colliding instead of all airlocks
             // Excludes Glasslayer for windows, GlassAirlockLayer for windoors, TableLayer for tables

@@ -1,3 +1,4 @@
+using Content.Client._WG.BodyRig;
 using Content.Client.Clothing;
 using Content.Client.Hands.Systems;
 using Content.Client.Inventory;
@@ -23,6 +24,7 @@ public sealed partial class WGAvatarVisualsSystem : EntitySystem
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private IPrototypeManager _prototypes = default!;
     [Dependency] private AppearanceSystem _appearance = default!;
+    [Dependency] private BodyRigSystem _bodies = default!;
     [Dependency] private ClientClothingSystem _clothing = default!;
     [Dependency] private HandsSystem _hands = default!;
     [Dependency] private SpriteSystem _sprite = default!;
@@ -99,7 +101,7 @@ public sealed partial class WGAvatarVisualsSystem : EntitySystem
         else if (look.Kind == WGAvatarKind.Character && TryComp<SpriteComponent>(look.Body, out var body))
         {
             ForgetWorn(ent, strip: false);
-            _sprite.CopySprite((look.Body.Value, body), (ent.Owner, ent.Comp)); // WG-PORT(BodyRig): custom bodies keep their own facing
+            _bodies.CopyFacing((look.Body.Value, body), (ent.Owner, ent.Comp), _bodies.FacingOf(ent, ent.Comp));
             visuals.Replaced = true;
         }
         else if (visuals.Replaced)
@@ -121,7 +123,7 @@ public sealed partial class WGAvatarVisualsSystem : EntitySystem
                 ent.Comp.LayerSetShader(i, "unshaded");
         }
 
-        // WG-PORT(BodyRig): fire layers keep their own shader
+        _bodies.KeepFire((ent, ent.Comp));
     }
 
     /// <summary>Puts an entity's sprite back to its own prototype's, and lets its visualizers run again.</summary>
@@ -166,7 +168,7 @@ public sealed partial class WGAvatarVisualsSystem : EntitySystem
 
         if (TryComp<HandsComponent>(ent, out var hands))
         {
-            foreach (var keys in hands.RevealedLayers.Values)
+            foreach (var keys in hands.WgHeldLayers.Values)
             {
                 Forget(ent, keys, strip);
             }

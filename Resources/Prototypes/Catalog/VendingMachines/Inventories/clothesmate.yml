@@ -2,6 +2,8 @@
 - type: vendingMachineInventory
   id: ClothesMateInventory
   startingInventory:
+    WGClothingMountSaddlebags: 4 # WOLFGATE(GearMounts): gear for the mounts of custom bodies
+    WGClothingMountBand: 6 # WOLFGATE(GearMounts)
     ClothingBackpack: 5
     ClothingBackpackDuffel: 5
     ClothingBackpackSatchel: 3

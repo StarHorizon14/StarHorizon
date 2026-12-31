@@ -439,6 +439,7 @@
     runningState: building
     staticPacks:
     - FriendlyCubesStatic
+    - WGBioSyntheticStatic # WOLFGATE(Wolfmed): grown organs and limbs
   - type: EmagLatheRecipes
     emagStaticPacks:
     - HostileCubesStatic

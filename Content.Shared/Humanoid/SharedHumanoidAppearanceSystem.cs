@@ -162,6 +162,7 @@ public abstract partial class SharedHumanoidAppearanceSystem : EntitySystem
         targetHumanoid.Age = sourceHumanoid.Age;
         targetHumanoid.CustomBaseLayers = new(sourceHumanoid.CustomBaseLayers);
         targetHumanoid.MarkingSet = new(sourceHumanoid.MarkingSet);
+        targetHumanoid.BodyRig = sourceHumanoid.BodyRig; // WOLFGATE(BodyRig): copies have the same custom body
         // _Horizon: Hair gradient
         targetHumanoid.HairGradientEnabled = sourceHumanoid.HairGradientEnabled;
         targetHumanoid.HairGradientSecondaryColor = sourceHumanoid.HairGradientSecondaryColor;
@@ -481,6 +482,8 @@ public abstract partial class SharedHumanoidAppearanceSystem : EntitySystem
         }
 
         EnsureDefaultMarkings(uid, humanoid);
+        humanoid.BodyRig = ProfileBodyRig(profile); // WOLFGATE(BodyRig): the profile's custom body
+        humanoid.BodyRigPresent = ulong.MaxValue; // WOLFGATE(BodyRig): a loaded body has all its parts
         // _Horizon start
         SetBarkData(uid, profile.Bark, humanoid);
         SetLanguages(uid, profile.Languages.ToList());
@@ -513,6 +516,7 @@ public abstract partial class SharedHumanoidAppearanceSystem : EntitySystem
         humanoid.AllMarkingsGradientDirection = profile.Appearance.AllMarkingsGradientDirection;
 
         _biotype.Apply(uid, profile, humanoid); // WOLFGATE(Biotype): converts the body before the profile-load handlers see it
+        ApplyBodyRig(uid, profile); // WOLFGATE(BodyRig): fits the limbs to the custom body before anything goes in them
         RaiseLocalEvent(uid, new ProfileLoadFinishedEvent()); // Shitmed Change
         Dirty(uid, humanoid);
     }

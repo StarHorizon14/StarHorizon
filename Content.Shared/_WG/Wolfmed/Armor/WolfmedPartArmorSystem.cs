@@ -5,6 +5,7 @@ using Content.Shared.Damage;
 using Content.Shared.Inventory;
 using Content.Shared._Onyx.Wounds;
 using Content.Shared._Shitmed.Targeting;
+using Content.Shared._WG.BodyRig;
 using Content.Shared._WG.Wolfmed.Targeting;
 using Robust.Shared.Containers;
 
@@ -84,8 +85,14 @@ public sealed partial class WolfmedPartArmorSystem : EntitySystem
         if (_targets.IsHidden(body, part) && _targets.TryResolveExact(body, TargetBodyPart.Torso, out var torso))
             return Worn(item, torso) ?? InTorso;
 
-        // WG-PORT(BodyRig): what a custom body wears in each slot goes here
-        return null;
+        if (!TryComp<BodyRigWearsComponent>(part, out var wears)
+            || !_containers.TryGetContainingContainer((item, null, null), out var slot)
+            || BodyRigRules.WarpedIndex(slot.ID) is var index && (index < 0 || index >= wears.Armor.Length))
+        {
+            return null;
+        }
+
+        return wears.Armor[index];
     }
 
     /// <summary>As <see cref="Includes(HashSet{BodyPartType}, BodyPartType)"/>, for a part that wears something there.</summary>
