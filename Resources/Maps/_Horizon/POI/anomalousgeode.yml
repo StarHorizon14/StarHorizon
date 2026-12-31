@@ -7184,6 +7184,46 @@ entities:
     - type: BecomesStation
       id: AnomalousGeode
     - type: ImplicitRoof
+- proto: APCBasic
+  entities:
+  - uid: 53
+    components:
+    - type: Transform
+      pos: 30.5,1.5
+      parent: 1
+  - uid: 463
+    components:
+    - type: Transform
+      rot: 1.5707963267948966 rad
+      pos: 6.5,6.5
+      parent: 1
+  - uid: 1618
+    components:
+    - type: Transform
+      pos: -7.5,2.5
+      parent: 1
+  - uid: 1619
+    components:
+    - type: Transform
+      pos: 6.5,12.5
+      parent: 1
+  - uid: 1620
+    components:
+    - type: Transform
+      pos: -5.5,16.5
+      parent: 1
+  - uid: 1621
+    components:
+    - type: Transform
+      rot: -1.5707963267948966 rad
+      pos: 4.5,-5.5
+      parent: 1
+  - uid: 1879
+    components:
+    - type: Transform
+      rot: 1.5707963267948966 rad
+      pos: 22.5,-5.5
+      parent: 1
 - proto: AirCanister
   entities:
   - uid: 1499
@@ -7474,48 +7514,6 @@ entities:
     components:
     - type: Transform
       pos: -0.3769256,22.259459
-      parent: 1
-- proto: APCHyperCapacity
-  entities:
-  - uid: 53
-    components:
-    - type: Transform
-      pos: 30.5,1.5
-      parent: 1
-  - uid: 463
-    components:
-    - type: Transform
-      rot: 1.5707963267948966 rad
-      pos: 6.5,6.5
-      parent: 1
-  - uid: 1879
-    components:
-    - type: Transform
-      rot: 1.5707963267948966 rad
-      pos: 22.5,-5.5
-      parent: 1
-- proto: APCSuperCapacity
-  entities:
-  - uid: 1618
-    components:
-    - type: Transform
-      pos: -7.5,2.5
-      parent: 1
-  - uid: 1619
-    components:
-    - type: Transform
-      pos: 6.5,12.5
-      parent: 1
-  - uid: 1620
-    components:
-    - type: Transform
-      pos: -5.5,16.5
-      parent: 1
-  - uid: 1621
-    components:
-    - type: Transform
-      rot: -1.5707963267948966 rad
-      pos: 4.5,-5.5
       parent: 1
 - proto: ArtifactFragment
   entities:

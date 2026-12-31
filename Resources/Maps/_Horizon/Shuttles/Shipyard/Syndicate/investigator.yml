@@ -5201,7 +5201,7 @@ entities:
       rot: 1.5707963267948966 rad
       pos: 1.5,-2.5
       parent: 1
-- proto: GyroscopeSecurity
+- proto: Gyroscope
   entities:
   - uid: 358
     components:
@@ -6856,7 +6856,7 @@ entities:
       rot: -1.5707963267948966 rad
       pos: 3.5,-19.5
       parent: 1
-- proto: ThrusterSecurity
+- proto: Thruster
   entities:
   - uid: 42
     components:
