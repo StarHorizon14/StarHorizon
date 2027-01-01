@@ -138,6 +138,12 @@ public sealed partial class InternetSoundSystem : EntitySystem
         base.Initialize();
 
         _resources = InternetSoundResources.For(_resourceManager);
+        if (!_resources.Mounted)
+        {
+            // Only possible here: the client sandbox doesn't let content mount anything.
+            _resourceManager.AddRoot(InternetSoundResources.Prefix, _resources.Root);
+            _resources.Mounted = true;
+        }
 
         // Send-only here; clients register the receiving side.
         _transfer.RegisterTransferMessage(InternetSoundProtocol.TransferKey);

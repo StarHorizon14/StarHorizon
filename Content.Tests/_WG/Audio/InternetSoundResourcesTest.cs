@@ -1,6 +1,5 @@
 using System;
 using System.Runtime.CompilerServices;
-using System.Collections.Generic;
 using System.IO;
 using Robust.Shared.Utility;
 using Content.Shared._WG.Audio.InternetSound;
@@ -20,7 +19,7 @@ public sealed class InternetSoundResourcesTest
         var mounted = InternetSoundResources.For(manager);
         var reused = InternetSoundResources.For(manager);
         Assert.That(reused, Is.SameAs(mounted),
-            "A live manager must reuse its mounted root across reconnects.");
+            "A live manager must keep a single store.");
         var discarded = CreateDiscardedManager();
         GC.Collect();
         GC.WaitForPendingFinalizers();
@@ -30,23 +29,18 @@ public sealed class InternetSoundResourcesTest
     }
 
     [Test]
-    public void MountedRootSurvivesReconnectAndDelegatesFileAccess()
+    public void StoreNeverMountsItselfAndServesFiles()
     {
-        var mounts = new List<IContentRoot>();
         var manager = new Mock<IResourceManager>();
-        manager.Setup(x => x.AddRoot(InternetSoundResources.Prefix, It.IsAny<IContentRoot>()))
-            .Callback<ResPath, IContentRoot>((_, root) => mounts.Add(root));
-        var rootReference = MountTrack(manager.Object);
-        GC.Collect();
-        GC.WaitForPendingFinalizers();
-        GC.Collect();
-
         var root = InternetSoundResources.For(manager.Object);
-        Assert.That(rootReference.TryGetTarget(out var original), Is.True);
-        Assert.That(root, Is.SameAs(original));
-        Assert.That(mounts, Has.Count.EqualTo(1), "Reconnect must not add another permanent root.");
-        var mounted = mounts[0];
-        mounted.Mount();
+        root.Store(123, new byte[] { 1, 2, 3 });
+        manager.Verify(x => x.AddRoot(It.IsAny<ResPath>(), It.IsAny<IContentRoot>()), Times.Never,
+            "The client sandbox rejects content that mounts roots; only the server may.");
+        Assert.That(typeof(IContentRoot).IsAssignableFrom(typeof(InternetSoundResources)), Is.False,
+            "The client sandbox rejects content that implements IContentRoot.");
+        Assert.That(root.FileExists(manager.Object, new ResPath(InternetSoundResources.PathFor(123))), Is.True);
+        Assert.That(root.FileExists(manager.Object, new ResPath(InternetSoundResources.PathFor(124))), Is.False);
+        IContentRoot mounted = root.Root;
         var path = new ResPath("123.ogg");
         Assert.That(mounted.FileExists(path), Is.True);
         Assert.That(mounted.FindFiles(ResPath.Self), Does.Contain(path));
@@ -61,14 +55,6 @@ public sealed class InternetSoundResourcesTest
         root.Clear();
         Assert.That(mounted.FileExists(path), Is.False);
         GC.KeepAlive(manager);
-    }
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static WeakReference<InternetSoundResources> MountTrack(IResourceManager manager)
-    {
-        var root = InternetSoundResources.For(manager);
-        root.Store(123, new byte[] { 1, 2, 3 });
-        return new WeakReference<InternetSoundResources>(root);
     }
 
     [MethodImpl(MethodImplOptions.NoInlining)]

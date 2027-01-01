@@ -1,3 +1,4 @@
+using Content.Client._WG.Companies; // StarHorizon
 using Content.Shared.StatusIcon;
 using Content.Shared.StatusIcon.Components;
 using Robust.Client.GameObjects;
@@ -78,7 +79,7 @@ public sealed partial class StatusIconOverlay : Overlay
                     continue;
 
                 var curTime = _timing.RealTime;
-                var texture = _sprite.GetFrame(proto.Icon, curTime);
+                var texture = proto is WGRankStatusIconData rankIcon ? rankIcon.Texture : _sprite.GetFrame(proto.Icon, curTime); // StarHorizon: company rank icons
 
                 float yOffset;
                 float xOffset;

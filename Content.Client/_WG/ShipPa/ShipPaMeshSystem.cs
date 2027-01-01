@@ -2,6 +2,7 @@ using Content.Client._WG.Announcements;
 using Content.Shared._WG.Announcements;
 // WG-PORT(ShuttleCamera): using Content.Client._WG.Shuttles.Systems;
 using System.Numerics;
+using Content.Shared._WG.Audio.InternetSound;
 using Content.Shared._WG.ShipPa;
 using Robust.Client.Audio;
 using Robust.Client.Graphics;
@@ -58,6 +59,7 @@ public sealed partial class ShipPaMeshSystem : EntitySystem
     private string? _lastCaption;
     private TimeSpan _lastCaptionAt;
     private bool _shuttingDown;
+    private InternetSoundResources _sounds = default!;
 
     private sealed class Voice
     {
@@ -73,6 +75,7 @@ public sealed partial class ShipPaMeshSystem : EntitySystem
     public override void Initialize()
     {
         base.Initialize();
+        _sounds = InternetSoundResources.For(_resources);
         UpdatesAfter.Add(typeof(AudioSystem));
         Subs.CVar(_cfg, ShipPaCVars.Volume, value => _personalVolume = Math.Clamp(value, ShipPaCVars.MinVolume, 1f), true);
     }
@@ -205,7 +208,7 @@ public sealed partial class ShipPaMeshSystem : EntitySystem
 
                 var candidate = new Candidate(grid, uid, broadcast, score);
                 var hasAsset = !string.IsNullOrEmpty(broadcast.Path)
-                               && _resources.ContentFileExists(new ResPath(broadcast.Path));
+                               && _sounds.FileExists(_resources, new ResPath(broadcast.Path));
                 // Do not query the resource cache before the file arrives: its missing-file cache would
                 // otherwise poison later playback. An incomplete download must not block other audio.
                 if (!broadcast.IsActive(_timing.CurTime) || !hasAsset)
