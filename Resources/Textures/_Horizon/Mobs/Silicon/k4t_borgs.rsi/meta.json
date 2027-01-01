@@ -1,0 +1,283 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Taken from BlueMoon-Station, modular_splurt/icons/mob/robots_32x64.dmi, converted to RSI. k4tsyndi_l edited: side-view lamp position fixed.",
+  "size": {
+    "x": 32,
+    "y": 64
+  },
+  "states": [
+    {
+      "name": "k4tpeace",
+      "directions": 4
+    },
+    {
+      "name": "k4tpeace_e",
+      "directions": 4
+    },
+    {
+      "name": "k4tpeace_e_r",
+      "directions": 4
+    },
+    {
+      "name": "k4tpeace_l",
+      "directions": 4
+    },
+    {
+      "name": "k4tengi",
+      "directions": 4
+    },
+    {
+      "name": "k4tengi_e",
+      "directions": 4
+    },
+    {
+      "name": "k4tengi_e_r",
+      "directions": 4
+    },
+    {
+      "name": "k4tengi_l",
+      "directions": 4
+    },
+    {
+      "name": "k4tengi_alt1",
+      "directions": 4
+    },
+    {
+      "name": "k4tengi_alt1_e",
+      "directions": 4
+    },
+    {
+      "name": "k4tengi_alt1_e_r",
+      "directions": 4
+    },
+    {
+      "name": "k4tengi_alt1_l",
+      "directions": 4
+    },
+    {
+      "name": "k4tmine",
+      "directions": 4
+    },
+    {
+      "name": "k4tmine_e",
+      "directions": 4
+    },
+    {
+      "name": "k4tmine_e_r",
+      "directions": 4
+    },
+    {
+      "name": "k4tmine_l",
+      "directions": 4
+    },
+    {
+      "name": "k4tmine_alt1",
+      "directions": 4
+    },
+    {
+      "name": "k4tmine_alt1_e",
+      "directions": 4
+    },
+    {
+      "name": "k4tmine_alt1_e_r",
+      "directions": 4
+    },
+    {
+      "name": "k4tmine_alt1_l",
+      "directions": 4
+    },
+    {
+      "name": "k4tcargo",
+      "directions": 4
+    },
+    {
+      "name": "k4tcargo_e",
+      "directions": 4
+    },
+    {
+      "name": "k4tcargo_e_r",
+      "directions": 4
+    },
+    {
+      "name": "k4tcargo_l",
+      "directions": 4
+    },
+    {
+      "name": "k4tcargo_alt1",
+      "directions": 4
+    },
+    {
+      "name": "k4tcargo_alt1_e",
+      "directions": 4
+    },
+    {
+      "name": "k4tcargo_alt1_e_r",
+      "directions": 4
+    },
+    {
+      "name": "k4tcargo_alt1_l",
+      "directions": 4
+    },
+    {
+      "name": "k4tjani",
+      "directions": 4
+    },
+    {
+      "name": "k4tjani_e",
+      "directions": 4
+    },
+    {
+      "name": "k4tjani_e_r",
+      "directions": 4
+    },
+    {
+      "name": "k4tjani_l",
+      "directions": 4
+    },
+    {
+      "name": "k4tjani_alt1",
+      "directions": 4
+    },
+    {
+      "name": "k4tjani_alt1_e",
+      "directions": 4
+    },
+    {
+      "name": "k4tjani_alt1_e_r",
+      "directions": 4
+    },
+    {
+      "name": "k4tjani_alt1_l",
+      "directions": 4
+    },
+    {
+      "name": "k4tmed",
+      "directions": 4
+    },
+    {
+      "name": "k4tmed_e",
+      "directions": 4
+    },
+    {
+      "name": "k4tmed_e_r",
+      "directions": 4
+    },
+    {
+      "name": "k4tmed_l",
+      "directions": 4
+    },
+    {
+      "name": "k4tmed_alt1",
+      "directions": 4
+    },
+    {
+      "name": "k4tmed_alt1_e",
+      "directions": 4
+    },
+    {
+      "name": "k4tmed_alt1_e_r",
+      "directions": 4
+    },
+    {
+      "name": "k4tmed_alt1_l",
+      "directions": 4
+    },
+    {
+      "name": "k4tserve",
+      "directions": 4
+    },
+    {
+      "name": "k4tserve_e",
+      "directions": 4
+    },
+    {
+      "name": "k4tserve_e_r",
+      "directions": 4
+    },
+    {
+      "name": "k4tserve_l",
+      "directions": 4
+    },
+    {
+      "name": "k4tserve_alt1",
+      "directions": 4
+    },
+    {
+      "name": "k4tserve_alt1_e",
+      "directions": 4
+    },
+    {
+      "name": "k4tserve_alt1_e_r",
+      "directions": 4
+    },
+    {
+      "name": "k4tserve_alt1_l",
+      "directions": 4
+    },
+    {
+      "name": "k4tserve_alt2",
+      "directions": 4
+    },
+    {
+      "name": "k4tserve_alt2_e",
+      "directions": 4
+    },
+    {
+      "name": "k4tserve_alt2_e_r",
+      "directions": 4
+    },
+    {
+      "name": "k4tserve_alt2_l",
+      "directions": 4
+    },
+    {
+      "name": "k4tninja",
+      "directions": 4
+    },
+    {
+      "name": "k4tninja_e",
+      "directions": 4
+    },
+    {
+      "name": "k4tninja_e_r",
+      "directions": 4
+    },
+    {
+      "name": "k4tninja_l",
+      "directions": 4
+    },
+    {
+      "name": "k4tsec",
+      "directions": 4
+    },
+    {
+      "name": "k4tsec_e",
+      "directions": 4
+    },
+    {
+      "name": "k4tsec_e_r",
+      "directions": 4
+    },
+    {
+      "name": "k4tsec_l",
+      "directions": 4
+    },
+    {
+      "name": "k4tsyndi",
+      "directions": 4
+    },
+    {
+      "name": "k4tsyndi_e",
+      "directions": 4
+    },
+    {
+      "name": "k4tsyndi_e_r",
+      "directions": 4
+    },
+    {
+      "name": "k4tsyndi_l",
+      "directions": 4
+    }
+  ]
+}

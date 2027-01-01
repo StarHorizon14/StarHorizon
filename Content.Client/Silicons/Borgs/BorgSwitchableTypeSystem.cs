@@ -41,8 +41,23 @@ public sealed partial class BorgSwitchableTypeSystem : SharedBorgSwitchableTypeS
     {
         if (TryComp(entity, out SpriteComponent? sprite))
         {
-            _sprite.LayerSetRsiState((entity, sprite), BorgVisualLayers.Body, entity.Comp.SelectedBorgSkin.SpriteBodyState);
-            _sprite.LayerSetRsiState((entity, sprite), BorgVisualLayers.LightStatus, entity.Comp.SelectedBorgSkin.SpriteToggleLightState);
+            var skin = entity.Comp.SelectedBorgSkin;
+            if (skin.Sprite is { } rsi)
+            {
+                _sprite.LayerSetRsi((entity, sprite), BorgVisualLayers.Body, rsi, skin.SpriteBodyState);
+                _sprite.LayerSetRsi((entity, sprite), BorgVisualLayers.Light, rsi, skin.SpriteNoMindState);
+                _sprite.LayerSetRsi((entity, sprite), BorgVisualLayers.LightStatus, rsi, skin.SpriteToggleLightState);
+
+                // Offset the layers and not the whole sprite: animations reset the sprite offset.
+                _sprite.LayerSetOffset((entity, sprite), BorgVisualLayers.Body, skin.SpriteOffset);
+                _sprite.LayerSetOffset((entity, sprite), BorgVisualLayers.Light, skin.SpriteOffset);
+                _sprite.LayerSetOffset((entity, sprite), BorgVisualLayers.LightStatus, skin.SpriteOffset);
+            }
+            else
+            {
+                _sprite.LayerSetRsiState((entity, sprite), BorgVisualLayers.Body, skin.SpriteBodyState);
+                _sprite.LayerSetRsiState((entity, sprite), BorgVisualLayers.LightStatus, skin.SpriteToggleLightState);
+            }
         }
 
         if (TryComp(entity, out BorgChassisComponent? chassis))
