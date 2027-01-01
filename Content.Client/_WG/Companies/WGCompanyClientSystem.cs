@@ -2,9 +2,6 @@ using Content.Shared._WG.Companies;
 using Robust.Client.GameObjects;
 using Robust.Client.Graphics;
 using Robust.Shared.Graphics;
-using System.IO;
-using Robust.Client.ResourceManagement;
-using Robust.Shared.ContentPack;
 using Robust.Shared.Utility;
 using SixLabors.ImageSharp;
 using SixLabors.ImageSharp.PixelFormats;
@@ -15,9 +12,7 @@ namespace Content.Client._WG.Companies;
 public sealed partial class WGCompanyClientSystem : EntitySystem
 {
     [Dependency] private IClyde _clyde = default!;
-    [Dependency] private IResourceManager _resources = default!;
     [Dependency] private SpriteSystem _sprites = default!;
-    [Dependency] private IResourceCache _cache = default!;
 
     /// <summary>The latest snapshot for this connection.</summary>
     public WGCompanyState? State { get; private set; }
@@ -33,7 +28,7 @@ public sealed partial class WGCompanyClientSystem : EntitySystem
     private WGCompanyWindow? _window;
     private readonly Dictionary<int, (int Version, Texture? Texture, byte[]? Pixels)> _logos = new();
     private readonly HashSet<(int, int)> _requested = new();
-    private readonly Dictionary<int, (int Version, ResPath? Path, byte[]? Pixels)> _rankIcons = new();
+    private readonly Dictionary<int, (int Version, Texture? Texture, byte[]? Pixels)> _rankIcons = new();
     private readonly HashSet<int> _requestedIcons = new();
 
     public override void Initialize()
@@ -75,31 +70,29 @@ public sealed partial class WGCompanyClientSystem : EntitySystem
 
     private void OnRankIcon(WGCompanyRankIconEvent args)
     {
-        ResPath? path = null;
+        Texture? texture = null;
         if (args.Icon is { Length: WGCompanyPolicy.IconBytes } pixels)
         {
             using var image = new Image<Rgba32>(WGCompanyPolicy.IconSize, WGCompanyPolicy.IconSize);
             for (var i = 0; i < WGCompanyPolicy.IconSize * WGCompanyPolicy.IconSize; i++)
                 image[i % WGCompanyPolicy.IconSize, i / WGCompanyPolicy.IconSize] = new Rgba32(pixels[i * 4], pixels[i * 4 + 1], pixels[i * 4 + 2], pixels[i * 4 + 3]);
-            using var stream = new MemoryStream();
-            image.SaveAsPng(stream);
-            path = WGCompanyIconResources.For(_resources).Store($"rank{args.RankId}-{args.Version}", stream.ToArray());
+            texture = _clyde.LoadTextureFromImage(image, $"wg-company-rank-icon-{args.RankId}", TextureLoadParameters.Default);
         }
-        _rankIcons[args.RankId] = (args.Version, path, args.Icon);
+        _rankIcons[args.RankId] = (args.Version, texture, args.Icon);
         LogosChanged?.Invoke();
     }
 
-    /// <summary>The path of a rank's job icon, asking the server once if it isn't known; null when it has none.</summary>
-    public ResPath? GetRankIconPath(int rankId)
+    /// <summary>A rank's current job icon, fetched once and kept current by change broadcasts; null when it has none.</summary>
+    public Texture? GetRankIconLatest(int rankId)
     {
         if (_rankIcons.TryGetValue(rankId, out var known))
-            return known.Path;
+            return known.Texture;
         if (_requestedIcons.Add(rankId))
             Send(new WGCompanyRequest(WGCompanyAction.RequestRankIcon) { RankId = rankId });
         return null;
     }
 
-    /// <summary>A rank's job icon as a texture for the window, fetched like <see cref="GetRankIconPath"/>.</summary>
+    /// <summary>A rank's job icon as a texture for the window, fetched like <see cref="GetRankIconLatest"/>.</summary>
     public Texture? GetRankIcon(int rankId, int version)
     {
         if (version == 0)
@@ -109,12 +102,8 @@ public sealed partial class WGCompanyClientSystem : EntitySystem
             _rankIcons.Remove(rankId);
             _requestedIcons.Remove(rankId);
         }
-        return GetRankIconPath(rankId) is { } path ? _cache.GetResource<TextureResource>(path).Texture : null;
+        return GetRankIconLatest(rankId);
     }
-
-    /// <summary>A rank's current job icon, fetched once and kept current by change broadcasts; null when it has none.</summary>
-    public Texture? GetRankIconLatest(int rankId) =>
-        GetRankIconPath(rankId) is { } path ? _cache.GetResource<TextureResource>(path).Texture : null;
 
     /// <summary>A rank icon's pixels, if they have arrived; for the editor.</summary>
     public byte[]? GetRankIconPixels(int rankId) => _rankIcons.TryGetValue(rankId, out var known) ? known.Pixels : null;

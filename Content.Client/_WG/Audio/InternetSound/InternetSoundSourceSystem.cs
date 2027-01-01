@@ -31,10 +31,13 @@ public sealed partial class InternetSoundSourceSystem : EntitySystem
     private readonly Dictionary<EntityUid, (EntityUid Stream, int Track)> _voices = new();
     private readonly HashSet<int> _released = new();
     private float _accumulator;
+    private InternetSoundResources _sounds = default!;
 
     public override void Initialize()
     {
         base.Initialize();
+
+        _sounds = InternetSoundResources.For(_resources);
 
         SubscribeNetworkEvent<InternetSoundStopEvent>(ev => Release(ev.Id));
         SubscribeNetworkEvent<InternetSoundReleaseEvent>(ev => Release(ev.Id));
@@ -102,7 +105,7 @@ public sealed partial class InternetSoundSourceSystem : EntitySystem
     private void StartVoice(EntityUid uid, InternetSoundSourceComponent source, float gain)
     {
         // Querying the cache before the file arrives would cache it as missing and poison later playback.
-        if (source.Path is not { } path || !_resources.ContentFileExists(new ResPath(path)))
+        if (source.Path is not { } path || !_sounds.FileExists(_resources, new ResPath(path)))
             return;
 
         AudioResource resource;
