@@ -2052,7 +2052,7 @@ public sealed class ModsuitModuleTest
         await pair.CleanReturnAsync();
     }
 
-    /// <summary>Every MODsuit protects its wearer from vacuum once sealed, except the loader, which is unsealed by design.</summary>
+    /// <summary>Every MODsuit protects its wearer from vacuum only while sealed, except the loader, which is unsealed by design.</summary>
     [Test]
     public async Task EverySealedSuitProtectsFromVacuum()
     {
@@ -2088,9 +2088,22 @@ public sealed class ModsuitModuleTest
                         Assert.That(modSuit.TryDeployPart((suit, comp), slot, null, true), Is.True, $"{id}: {slot}");
                     }
 
+                    var barotrauma = entMan.GetComponent<BarotraumaComponent>(human);
+                    Assert.That(barotraumaSystem.GetFeltLowPressure(human, barotrauma, 1f),
+                        Is.LessThanOrEqualTo(Atmospherics.HazardLowPressure), $"{id} protects from vacuum before it is sealed");
+                    foreach (var part in comp.PartEntities.Values)
+                    {
+                        Assert.That(entMan.HasComponent<PressureProtectionComponent>(part), Is.False,
+                            $"{entMan.ToPrettyString(part)} has pressure protection before it is sealed");
+                    }
+
                     modSuit.ForceActivate((suit, comp));
-                    var felt = barotraumaSystem.GetFeltLowPressure(human, entMan.GetComponent<BarotraumaComponent>(human), 1f);
-                    Assert.That(felt, Is.GreaterThan(Atmospherics.WarningLowPressure), $"{id} does not protect from vacuum when sealed");
+                    Assert.That(barotraumaSystem.GetFeltLowPressure(human, barotrauma, 1f),
+                        Is.GreaterThan(Atmospherics.WarningLowPressure), $"{id} does not protect from vacuum when sealed");
+
+                    modSuit.ForceDeactivate((suit, comp), true);
+                    Assert.That(barotraumaSystem.GetFeltLowPressure(human, barotrauma, 1f),
+                        Is.LessThanOrEqualTo(Atmospherics.HazardLowPressure), $"{id} protects from vacuum after it is unsealed");
 
                     entMan.DeleteEntity(human);
                 }
