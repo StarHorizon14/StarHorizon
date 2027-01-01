@@ -1,3 +1,4 @@
+using Content.Client.Administration.Managers;
 using Content.Client.Gameplay;
 using Content.Client.Outline;
 using Content.Client.Viewport;
@@ -17,10 +18,12 @@ namespace Content.Client._Horizon.Administration.ConsoleEntityPicker;
 ///     Пока открыта консоль, объект под курсором обводится зелёным, а клик ЛКМ вставляет его айди в строку консоли.
 ///     Колесо мыши перебирает все объекты под курсором. Если объектов нет, выбирается грид.
 ///     Shift+ЛКМ выбирает грид, на котором стоит объект.
-///     Клик по варианту в списке автодополнения консоли вставляет его.
+///     Выбор объектов доступен только активным администраторам.
+///     Клик по варианту в списке автодополнения консоли вставляет его (доступно всем).
 /// </summary>
 public sealed partial class ConsoleEntityPickerSystem : EntitySystem
 {
+    [Dependency] private readonly IClientAdminManager _admin = default!;
     [Dependency] private readonly IInputManager _input = default!;
     [Dependency] private readonly SharedMapSystem _mapManager = default!;
     [Dependency] private readonly IOverlayManager _overlay = default!;
@@ -34,6 +37,11 @@ public sealed partial class ConsoleEntityPickerSystem : EntitySystem
     private const float OutlineWidth = 2f;
 
     private DebugConsole? _console;
+
+    /// <summary>Консоль открыта.</summary>
+    private bool _consoleOpen;
+
+    /// <summary>Консоль открыта, и игрок - активный администратор.</summary>
     private bool _active;
 
     /// <summary>Объекты под курсором, сверху вниз.</summary>
@@ -86,7 +94,14 @@ public sealed partial class ConsoleEntityPickerSystem : EntitySystem
         HoveredIndex = -1;
 
         var console = GetConsole();
-        var active = console != null && console.Visible && console.IsInsideTree;
+        _consoleOpen = console != null && console.Visible && console.IsInsideTree;
+
+        if (_consoleOpen)
+            UpdateCompletionHover();
+        else
+            ClearCompletionHover();
+
+        var active = _consoleOpen && _admin.IsActive();
         if (active != _active)
         {
             _active = active;
@@ -99,11 +114,8 @@ public sealed partial class ConsoleEntityPickerSystem : EntitySystem
             _candidates.Clear();
             _selected = null;
             SetOutline(null, 1);
-            ClearCompletionHover();
             return;
         }
-
-        UpdateCompletionHover();
 
         var renderScale = UpdateHovered(_input.IsKeyDown(Keyboard.Key.Shift));
         SetOutline(Hovered, renderScale);
@@ -248,7 +260,7 @@ public sealed partial class ConsoleEntityPickerSystem : EntitySystem
         if (type != KeyEventType.Down || args.Key != Keyboard.Key.MouseLeft)
             return;
 
-        if (!_active)
+        if (!_consoleOpen)
             return;
 
         if (TryClickCompletion())
@@ -257,7 +269,7 @@ public sealed partial class ConsoleEntityPickerSystem : EntitySystem
             return;
         }
 
-        if (Hovered is not { } target || Deleted(target))
+        if (!_active || Hovered is not { } target || Deleted(target))
             return;
 
         // Не даём клику уйти в игру (взаимодействие, атака и т.п.) и не снимаем фокус с консоли.
