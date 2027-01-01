@@ -1447,6 +1447,10 @@ namespace Content.Shared.Interaction
             if (uidA == uidB.Value)
                 return;
 
+            // WOLFGATE(HelmLink): a click through a ship's cameras touches nothing
+            if (WgReachedByHelm(uidA, uidB.Value))
+                return;
+
             if (!TryComp(uidA, out MetaDataComponent? metaA) || metaA.EntityPaused)
                 return;
 

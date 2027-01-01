@@ -25,7 +25,7 @@ public sealed partial class XAEChargeBatterySystem : BaseXAESystem<XAEChargeBatt
         _lookup.GetEntitiesInRange(args.Coordinates, chargeBatteryComponent.Radius, _batteryEntities);
         foreach (var battery in _batteryEntities)
         {
-            _battery.SetCharge(battery, battery.Comp.MaxCharge, battery);
+            _battery.SetCharge(battery, battery.Comp.CurrentCharge + _battery.WgFillAmount(battery, battery.Comp.MaxCharge - battery.Comp.CurrentCharge), battery); // WOLFGATE(RaceIpc)
         }
     }
 }

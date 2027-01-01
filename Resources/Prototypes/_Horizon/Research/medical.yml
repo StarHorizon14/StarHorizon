@@ -25,6 +25,7 @@
   tier: 1
   cost: 2500
   recipeUnlocks:
+    - WGOrganSurgePump # WOLFGATE(Synthetics)
     - LeftArmCyber
     - RightArmCyber
     - LeftHandCyber

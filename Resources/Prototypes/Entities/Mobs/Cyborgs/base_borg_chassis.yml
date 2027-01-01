@@ -108,11 +108,13 @@
     - Binary
     - Common
     - Science
+    - Trinary # WOLFGATE(Trinary): the machines' channel
   - type: ActiveRadio
     channels:
     - Binary
     - Common
     - Science
+    - Trinary # WOLFGATE(Trinary): the machines' channel
   # WOLFGATE(Cyborgs) START: encryption key slots behind the chassis lock and panel, adding to the built-in channels
   - type: EncryptionKeyHolder
     keySlots: 8

@@ -901,6 +901,10 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
             if (HasComp<GhostComponent>(child))
                 continue;
 
+            // WOLFGATE(CoreUpload): a living body whose mind is in an AI core is someone's, though nobody is in it
+            if (HasComp<Content.Server._WG.CoreUpload.WGEmptyBodyComponent>(child) && mobQuery.TryGetComponent(child, out var wgEmpty) && wgEmpty.CurrentState != Content.Shared.Mobs.MobState.Dead)
+                return Name(child);
+
             // Check if we have a player entity that's either still around or alive and may come back
             if (_mind.TryGetMind(child, out _, out var mindComp)
                 && (mindComp.UserId != null && _player.ValidSessionId(mindComp.UserId.Value)

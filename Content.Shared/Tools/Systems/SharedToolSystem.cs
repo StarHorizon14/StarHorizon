@@ -284,7 +284,7 @@ public abstract partial class SharedToolSystem : EntitySystem
     #region DoAfterEvents
 
     [Serializable, NetSerializable]
-    protected sealed partial class ToolDoAfterEvent : DoAfterEvent
+    public sealed partial class ToolDoAfterEvent /* WOLFGATE(RaceSynth): was protected */ : DoAfterEvent
     {
         [DataField]
         public float Fuel;

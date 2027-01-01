@@ -100,7 +100,8 @@ public sealed class SiliconChargeSystem : EntitySystem
 
             // If the silicon ghosted or is SSD while still being powered, skip it.
             if (TryComp<MindContainerComponent>(silicon, out var mindContComp)
-                && !mindContComp.HasMind)
+                && !mindContComp.HasMind
+                && !HasComp<Content.Server._WG.CoreUpload.WGEmptyBodyComponent>(silicon)) // WOLFGATE(CoreUpload): a body whose mind is in an AI core idles on
                 continue;
 
             var drainRate = siliconComp.DrainPerSecond;
@@ -120,7 +121,7 @@ public sealed class SiliconChargeSystem : EntitySystem
             drainRate += Math.Clamp(drainRateFinalAddi, drainRate * -0.9f, batteryComp.MaxCharge / 240);
 
             // Drain the battery.
-            _powerCell.TryUseCharge(silicon, frameTime * drainRate);
+            _powerCell.TryUseCharge(silicon, frameTime * drainRate * siliconComp.WgDrawShare); // WOLFGATE(RaceSynth): programs draw more
 
             // Figure out the current state of the Silicon.
             var chargePercent = (short) MathF.Round(batteryComp.CurrentCharge / batteryComp.MaxCharge * 10f);

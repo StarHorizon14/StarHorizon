@@ -723,6 +723,7 @@ public sealed partial class BodyRigSystem
         PlaceAll(sprite, worn);
         ShowGear(sprite, worn);
         ShowWounds(sprite, worn);
+        PlaceVisor(sprite, worn); // WOLFGATE(RaceProtogen): the face goes with its part
     }
 
     /// <summary>

@@ -239,6 +239,7 @@ public sealed partial class CharacterStudioWindow
 
         ForgetOldDrafts();
         _bakedArt = _committed;
+        OnBodyShown?.Invoke(); // WOLFGATE(RaceProtogen): the visor window shows the body too
         ShowPoses();
         UpdateStack();
         UpdateDrawing();
@@ -422,6 +423,7 @@ public sealed partial class CharacterStudioWindow
         humanoid.BodyRig = _doc.Body == null ? null : _localKey;
         humanoid.BodyRigPresent = ulong.MaxValue;
         _bodies.Refresh(doll);
+        DressVisor(doll); // WOLFGATE(RaceProtogen): the visor as it was changed beside the studio
         if (uid != _body)
             DressMounts(doll);
     }

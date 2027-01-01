@@ -76,7 +76,8 @@ public sealed partial class RadioSystem : EntitySystem
 
     private void OnIntrinsicReceive(EntityUid uid, IntrinsicRadioReceiverComponent component, ref RadioReceiveEvent args)
     {
-        if (TryComp(uid, out ActorComponent? actor))
+        if (TryComp(uid, out ActorComponent? actor)
+            && WgFirstTime(args.ChatMsg.Message, actor.PlayerSession.UserId)) // WOLFGATE(Trinary): not again after their headset
             // Horizon
             _netMan.ServerSendMessage(_language.CanUnderstand(uid, args.Language) ? args.ChatMsg : args.UnknownLanguageChatMsg, actor.PlayerSession.Channel);   // Horizon languages
     }
@@ -138,7 +139,7 @@ public sealed partial class RadioSystem : EntitySystem
                 ? FormattedMessage.EscapeText(message)
                 : message;
 
-            var wgChannelName = WGCompanyChannelName(messageSource, channel); // WOLFGATE(Companies): each company's channel carries its tag
+            var wgChannelName = WGCompanyChannelName(transformEv.WgChannelSource ?? messageSource, channel); // WOLFGATE(Companies): each company's channel carries its tag
 
             // Frontier: append frequency if the channel requests it
             string channelText;

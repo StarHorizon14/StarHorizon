@@ -123,7 +123,17 @@ public sealed partial class BodyRigSystem
         SetToughness(limb, Toughness(rig, index));
     }
 
-    private void SetToughness(EntityUid limb, float toughness)
+    /// <summary>How tough a limb is now beside its prototype.</summary>
+    public float ToughnessOf(EntityUid limb)
+    {
+        return MetaData(limb).EntityPrototype is { } proto
+               && proto.TryComp(out WolfmedBodyPartComponent? stock, EntityManager.ComponentFactory)
+               && stock.MaxDamage > 0 && TryComp<WolfmedBodyPartComponent>(limb, out var part)
+            ? part.MaxDamage.Float() / stock.MaxDamage.Float()
+            : 1f;
+    }
+
+    public void SetToughness(EntityUid limb, float toughness)
     {
         if (MetaData(limb).EntityPrototype is not { } proto
             || !proto.TryComp(out WolfmedBodyPartComponent? stock, EntityManager.ComponentFactory)

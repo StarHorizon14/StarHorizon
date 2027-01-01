@@ -99,6 +99,7 @@
     - type: BlockMovement
     - type: Examiner
     - type: BorgBrain
+    - type: WGSynthCore # WOLFGATE(RaceSynth): runs programs in an IPC
     - type: IntrinsicRadioReceiver
     - type: IntrinsicRadioTransmitter
       channels:

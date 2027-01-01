@@ -381,6 +381,7 @@
     - BorgLimbsStatic
     - NFBorgChip # Frontier
     - WGChassisOrgansStatic # WOLFGATE(Synthetics)
+    - WGIpcMakerKitsStatic # WOLFGATE(RaceIpc): limb kits from the seven chassis makers
     dynamicPacks:
     - Robotics
     - BorgModules

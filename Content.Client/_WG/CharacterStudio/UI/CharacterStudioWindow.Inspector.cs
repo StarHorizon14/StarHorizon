@@ -274,6 +274,7 @@ public sealed partial class CharacterStudioWindow
             _moves,
             Field("wg-character-studio-tint", _tint),
             _tintColourRow,
+            BuildVisor(), // WOLFGATE(RaceProtogen): a decoration can be the screen of a visor
             Row(FieldLabel("wg-character-studio-mount"), _mount, _placeMount));
         // Few bodies need these, so they are put away until asked for.
         cells.Visible = false;
@@ -448,6 +449,7 @@ public sealed partial class CharacterStudioWindow
         FillAbility(body, part, _holds, BodyRigAbility.Holds, _bodies.Limits.MaxHolders);
         FillAbility(body, part, _moves, BodyRigAbility.Moves, _bodies.Limits.MaxMovers);
         FillMount(body, part);
+        FillVisor(part); // WOLFGATE(RaceProtogen)
         for (var f = 0; f < BodyRigRules.Facings; f++)
         {
             _depth[f].SelectId((int) part.Depth[f]);

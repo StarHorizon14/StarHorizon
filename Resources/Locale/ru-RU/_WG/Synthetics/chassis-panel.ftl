@@ -37,3 +37,8 @@ wg-chassis-status-reboot = Перезагрузка...
 wg-chassis-status-bay-open = Отсек открыт. Обшивка снята.
 wg-chassis-status-overclocked = Приводы разогнаны.
 wg-chassis-status-low-power = Низкое питание. Одна рука, ползком. Вставьте заряженную батарею.
+
+wg-chassis-mute-software-on = Сбои программ скрыты.
+wg-chassis-mute-software-off = Сбои программ показаны.
+wg-chassis-mute-battery-on = Звук низкого заряда выключен.
+wg-chassis-mute-battery-off = Звук низкого заряда включён.

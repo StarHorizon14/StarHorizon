@@ -928,6 +928,7 @@ namespace Content.Client.Lobby.UI
             _entManager.DeleteEntity(PreviewDummy);
             PreviewDummy = EntityUid.Invalid;
 
+            UpdateVisor(); // WOLFGATE(RaceProtogen): the Visor tab comes and goes with the species
             if (Profile == null || !_prototypeManager.HasIndex(Profile.Species))
                 return;
 
@@ -935,6 +936,7 @@ namespace Content.Client.Lobby.UI
             SpriteView.SetEntity(PreviewDummy);
             _entManager.System<MetaDataSystem>().SetEntityName(PreviewDummy, Profile.Name);
             SetBodyRigDirection(); // WOLFGATE(BodyRig): a custom body's anchors follow the preview's facing
+            ShowVisorMood(); // WOLFGATE(RaceProtogen): the mood being edited stays on the new doll
 
             // Check and set the dirty flag to enable the save/reset buttons as appropriate.
             SetDirty();
@@ -955,6 +957,7 @@ namespace Content.Client.Lobby.UI
         /// </summary>
         public void SetProfile(HumanoidCharacterProfile? profile, int? slot)
         {
+            ForgetVisor(); // WOLFGATE(RaceProtogen): a visor that was switched off is that character's too
             Profile = profile?.Clone();
             CharacterSlot = slot;
             IsDirty = false;
@@ -1294,6 +1297,7 @@ namespace Content.Client.Lobby.UI
 
             Profile = Profile.WithCharacterAppearance(Profile.Appearance.WithMarkings(markings.GetForwardEnumerator().ToList()));
             UpdateGradientContainersVisibility();
+            ShowVisorTab(); // WOLFGATE(RaceProtogen): another head of an IPC can have a screen or none
             ReloadProfilePreview();
         }
 

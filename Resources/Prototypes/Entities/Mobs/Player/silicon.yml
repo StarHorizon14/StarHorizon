@@ -16,6 +16,7 @@
     - Security
     - Service
     - Supply
+    - Trinary # WOLFGATE(Trinary): the machines' channel
   - type: ActiveRadio
     channels:
     - Binary
@@ -27,6 +28,7 @@
     - Security
     - Service
     - Supply
+    - Trinary # WOLFGATE(Trinary): the machines' channel
   - type: IgnoreUIRange
   - type: StationAiHeld
   - type: StationAiOverlay
@@ -248,6 +250,7 @@
     batteryRechargeRate: 1000
     batteryRechargeEfficiency: 0 # Setting to zero until the light flickering issue associated with dynamic power loads is fixed
   - type: StationAiCore
+  - type: WGCoreHost # WOLFGATE(CoreUpload): a machine person can move in
   - type: StationAiVision
   - type: InteractionOutline
   - type: Sprite

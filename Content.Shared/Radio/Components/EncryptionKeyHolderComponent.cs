@@ -3,13 +3,14 @@ using Content.Shared.Chat;
 using Content.Shared.Tools;
 using Robust.Shared.Audio;
 using Robust.Shared.Containers;
+using Robust.Shared.GameStates;
 
 namespace Content.Shared.Radio.Components;
 
 /// <summary>
 ///     This component is by entities that can contain encryption keys
 /// </summary>
-[RegisterComponent]
+[RegisterComponent, NetworkedComponent, AutoGenerateComponentState(true)] // WOLFGATE(BuiltInRadio): networked, for the channels it has without keys
 public sealed partial class EncryptionKeyHolderComponent : Component
 {
     /// <summary>

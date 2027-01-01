@@ -3,6 +3,7 @@
   startingInventory:
     # WOLFGATE(Wolfmed) START: field medicine
     WGMedkitSyntheticFilled: 2
+    WGProgramStickBatch: 2 # WOLFGATE(RaceSynth): a program for machine people
     # WOLFGATE END
     CableApcStack: 4
     SciFlash: 4

@@ -1,0 +1,8 @@
+# The machines' own radio channel: cyborgs, AIs and everyone with a synthetic body.
+- type: radioChannel
+  id: Trinary
+  name: chat-radio-trinary
+  keycode: 'э'
+  frequency: 6907
+  color: "#1fb0ff"
+  longRange: true

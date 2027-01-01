@@ -32,6 +32,9 @@
     contents:
       - id: ClothingHeadHelmetBasic
       - id: ClothingOuterArmorBasic
+      # WOLFGATE(RaceSynth): a program for machine people
+      - id: WGProgramStickHeatRouting
+        prob: 0.1
 
 - type: entity
   id: NFClosetBombFilled

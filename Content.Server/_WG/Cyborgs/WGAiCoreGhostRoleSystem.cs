@@ -114,7 +114,7 @@ public sealed class WGAiCoreGhostRoleSystem : EntitySystem
     }
 
     /// <summary>Whether this AI's mind is out controlling a borg.</summary>
-    private bool IsInBorg(EntityUid ai)
+    public bool IsInBorg(EntityUid ai)
     {
         var query = EntityQueryEnumerator<AiRemoteControllerComponent>();
         while (query.MoveNext(out var borg, out var remote))

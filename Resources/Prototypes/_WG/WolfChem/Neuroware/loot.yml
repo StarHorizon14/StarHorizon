@@ -24,3 +24,6 @@
       - id: WGNeurowareStickChoir
       - id: WGNeurowareStickHalo
       - id: WGNeurowareStickIdle
+    - !type:NestedSelector # RaceSynth: programs for machine people
+      weight: 1
+      tableId: WGProgramStickLoot

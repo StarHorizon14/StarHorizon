@@ -21,3 +21,4 @@ chat-radio-handheld = Портативный
 chat-radio-xenoborg = Ксеноборг
 chat-radio-mothership = Материнский корабль
 chat-radio-binary = Двоичный
+chat-radio-trinary = Троичный

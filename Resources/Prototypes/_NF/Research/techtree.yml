@@ -219,6 +219,7 @@
   cost: 2500
   recipeUnlocks:
   - BorgModuleAdvancedTool
+  - WGProgramStickTwoHands # WOLFGATE(RaceSynth): a program for machine people
   technologyPrerequisites:
   - NFAdvancedToolsTechnology
   position: 3, 4

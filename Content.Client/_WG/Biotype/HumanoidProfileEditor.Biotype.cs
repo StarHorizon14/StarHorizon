@@ -74,6 +74,12 @@ public sealed partial class HumanoidProfileEditor
         if (Profile == null || !_prototypeManager.TryIndex<SpeciesPrototype>(Profile.Species, out var species))
             return;
 
+        // A button leaves its group when the editor is closed, and the in-round editor is opened again.
+        foreach (var grouped in _wgBiotypeButtons.Values)
+        {
+            grouped.Group = _wgBiotypeGroup;
+        }
+
         if (_wgBiotypeButtons.TryGetValue(WGBiotypeRules.Resolve(Profile.Biotype, species), out var button))
             button.Pressed = true; // the group unpresses the other
     }
@@ -92,6 +98,9 @@ public sealed partial class HumanoidProfileEditor
 
         // The other biotype's body has other parts and organs.
         UpdateAugments();
+
+        // A synthetic body can have a visor.
+        SwitchVisor();
     }
 
     /// <summary>The tooltip line naming the biotypes that can't take the trait, or null when it lists none.</summary>

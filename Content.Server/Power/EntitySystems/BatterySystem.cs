@@ -96,7 +96,7 @@ namespace Content.Server.Power.EntitySystems
                 if (comp.AutoRechargeRate > 0)
                 {
                     if (IsFull(uid, batt)) continue;
-                    SetCharge(uid, batt.CurrentCharge + comp.AutoRechargeRate * frameTime, batt);
+                    SetCharge(uid, batt.CurrentCharge + WgFillAmount(uid, comp.AutoRechargeRate * frameTime), batt); // WOLFGATE(RaceIpc)
                 }
                 if (comp.AutoRechargeRate < 0) //self discharging
                 {

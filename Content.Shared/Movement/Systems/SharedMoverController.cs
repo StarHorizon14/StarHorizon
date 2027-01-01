@@ -156,9 +156,11 @@ public abstract partial class SharedMoverController : VirtualController
                 dirtied = true;
             }
 
-            if (relayTargetMover.CanMove != mover.CanMove)
+            // WOLFGATE(HelmLink): a seat holds the body of someone plugged into a helm, not their view
+            var wgCanMove = WgRelayCanMove(uid, mover, relay.RelayEntity);
+            if (relayTargetMover.CanMove != wgCanMove)
             {
-                relayTargetMover.CanMove = mover.CanMove;
+                relayTargetMover.CanMove = wgCanMove;
                 dirtied = true;
             }
 

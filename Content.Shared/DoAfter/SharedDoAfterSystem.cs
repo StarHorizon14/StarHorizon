@@ -1,3 +1,4 @@
+using Content.Shared._WG.RaceHuman.Jobs; // WOLFGATE(RaceSynth)
 using Content.Shared._Goobstation.DoAfter;
 using System.Diagnostics.CodeAnalysis;
 using System.Threading.Tasks;
@@ -85,6 +86,14 @@ public abstract partial class SharedDoAfterSystem : EntitySystem
             RaiseLocalEvent(doAfter.Args.EventTarget.Value, (object)ev, doAfter.Args.Broadcast);
         else if (doAfter.Args.Broadcast)
             RaiseLocalEvent((object)ev);
+
+        // WOLFGATE(RaceSynth) START: programs follow a job to its end
+        if (!TerminatingOrDeleted(doAfter.Args.User))
+        {
+            var wgEnded = new WGDoAfterEndedEvent(doAfter);
+            RaiseLocalEvent(doAfter.Args.User, ref wgEnded);
+        }
+        // WOLFGATE END
 
         if (component.AwaitedDoAfters.Remove(doAfter.Index, out var tcs))
             tcs.SetResult(doAfter.Cancelled ? DoAfterStatus.Cancelled : DoAfterStatus.Finished);
@@ -195,12 +204,14 @@ public abstract partial class SharedDoAfterSystem : EntitySystem
             return false;
         }
 
+        var wgMultiplier = 1f; // WOLFGATE(RaceSynth)
         // Goobstation start
         if (args.MultiplyDelay)
         {
             var delayMultiplierEv = new GetDoAfterDelayMultiplierEvent();
             RaiseLocalEvent(args.User, delayMultiplierEv);
             args.Delay *= delayMultiplierEv.Multiplier;
+            wgMultiplier = delayMultiplierEv.Multiplier; // WOLFGATE(RaceSynth)
         }
         // Goobstation end
 
@@ -260,6 +271,10 @@ public abstract partial class SharedDoAfterSystem : EntitySystem
         EnsureComp<ActiveDoAfterComponent>(args.User);
         Dirty(args.User, comp);
         args.Event.DoAfter = doAfter;
+        // WOLFGATE(RaceSynth) START: programs and the helm act on a job once it has begun
+        var wgStarted = new WGDoAfterStartedEvent(doAfter, wgMultiplier);
+        RaiseLocalEvent(args.User, ref wgStarted);
+        // WOLFGATE END
         return true;
     }
 

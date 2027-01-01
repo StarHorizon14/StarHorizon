@@ -30,5 +30,8 @@
   - WGOrganRadCollector
   - OrganIPCPump
   - OrganIPCEyes
+  - WGOrganIpcEnergyCoil # WOLFGATE(RaceSynth): what its chassis is fitted with
+  - WGOrganIpcConverter
+  - WGIpcSpareCradle
   - WGBodyRigTailIPC # WOLFGATE(BodyRig): limbs only custom bodies have
   - WGBodyRigSegmentIPC # WOLFGATE(BodyRig)

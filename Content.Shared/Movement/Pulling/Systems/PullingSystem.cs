@@ -285,16 +285,19 @@ public sealed partial class PullingSystem : EntitySystem
 
     private void OnRefreshMovespeed(EntityUid uid, PullerComponent component, RefreshMovementSpeedModifiersEvent args)
     {
-        if (TryComp<HeldSpeedModifierComponent>(component.Pulling, out var heldMoveSpeed) && component.Pulling.HasValue)
-        {
-            var (walkMod, sprintMod) =
-                _clothingMoveSpeed.GetHeldMovementSpeedModifiers(component.Pulling.Value, heldMoveSpeed);
-            args.ModifySpeed(walkMod, sprintMod);
-            return;
-        }
-
-        args.ModifySpeed(component.WalkSpeedModifier, component.SprintSpeedModifier);
+        var (walk, sprint) = WgDragModifiers(component, component.Pulling); // WOLFGATE(RaceIpc): shared with the haul habit
+        args.ModifySpeed(walk, sprint);
     }
+
+    // WOLFGATE(RaceIpc) START
+    /// <summary>What pulling this costs. The haul habit that cancels it must use exactly the same modifiers.</summary>
+    public (float Walk, float Sprint) WgDragModifiers(PullerComponent puller, EntityUid? load)
+    {
+        return load is { } pulled && TryComp<HeldSpeedModifierComponent>(pulled, out var held)
+            ? _clothingMoveSpeed.GetHeldMovementSpeedModifiers(pulled, held)
+            : (puller.WalkSpeedModifier, puller.SprintSpeedModifier);
+    }
+    // WOLFGATE END
 
     private void OnPullableMoveInput(EntityUid uid, PullableComponent component, ref MoveInputEvent args)
     {

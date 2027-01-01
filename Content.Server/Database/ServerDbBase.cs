@@ -238,6 +238,9 @@ namespace Content.Server.Database
             {
                 foreach (var marking in markingsRaw)
                 {
+                    if (marking.StartsWith("wg-", StringComparison.Ordinal)) // WOLFGATE(RaceProtogen, RaceSynth): the visor and programs, read below
+                        continue;
+
                     var parsed = Marking.ParseFromDbString(marking);
 
                     if (parsed is null) continue;
@@ -314,6 +317,8 @@ namespace Content.Server.Database
             {
                 Biotype = (Content.Shared._WG.Biotype.WGBiotype) profile.Biotype, // WOLFGATE(Biotype)
                 BodyRig = string.IsNullOrEmpty(profile.BodyRig) ? null : profile.BodyRig, // WOLFGATE(BodyRig)
+                Visor = Content.Shared._WG.RaceProtogen.Visor.WGVisorCode.FromStored(markingsRaw), // WOLFGATE(RaceProtogen)
+                Programs = HumanoidCharacterProfile.ProgramsFromStored(markingsRaw), // WOLFGATE(RaceSynth)
                 // WOLFGATE(Augments) START
                 Augments = WGAugmentRules.FromStored(profile.Augments),
                 AugmentImplants = WGAugmentRules.ImplantsFromStored(profile.Augments),
@@ -332,6 +337,12 @@ namespace Content.Server.Database
             {
                 markingStrings.Add(marking.ToString());
             }
+            // WOLFGATE(RaceProtogen, RaceSynth) START: kept among the markings, so that the database needs no new column
+            if (Content.Shared._WG.RaceProtogen.Visor.WGVisorCode.ToStored(humanoid.Visor) is { } wgVisor)
+                markingStrings.Add(wgVisor);
+
+            markingStrings.AddRange(humanoid.ProgramsToStored());
+            // WOLFGATE END
             var markings = JsonSerializer.SerializeToDocument(markingStrings);
 
             profile.CharacterName = humanoid.Name;

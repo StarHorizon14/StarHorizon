@@ -162,6 +162,7 @@ public abstract partial class SharedHumanoidAppearanceSystem : EntitySystem
         targetHumanoid.Age = sourceHumanoid.Age;
         targetHumanoid.CustomBaseLayers = new(sourceHumanoid.CustomBaseLayers);
         targetHumanoid.MarkingSet = new(sourceHumanoid.MarkingSet);
+        targetHumanoid.Visor = sourceHumanoid.Visor; // WOLFGATE(RaceProtogen): copies wear the same visor
         targetHumanoid.BodyRig = sourceHumanoid.BodyRig; // WOLFGATE(BodyRig): copies have the same custom body
         // _Horizon: Hair gradient
         targetHumanoid.HairGradientEnabled = sourceHumanoid.HairGradientEnabled;
@@ -483,6 +484,7 @@ public abstract partial class SharedHumanoidAppearanceSystem : EntitySystem
         }
 
         EnsureDefaultMarkings(uid, humanoid);
+        humanoid.Visor = profile.Visor; // WOLFGATE(RaceProtogen): the visor the player made
         humanoid.BodyRig = ProfileBodyRig(profile); // WOLFGATE(BodyRig): the profile's custom body
         humanoid.BodyRigPresent = ulong.MaxValue; // WOLFGATE(BodyRig): a loaded body has all its parts
         // _Horizon start

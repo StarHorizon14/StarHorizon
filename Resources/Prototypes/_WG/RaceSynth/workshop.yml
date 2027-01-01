@@ -1,0 +1,67 @@
+# What a converter takes, and what it can learn: a recipe not listed here can't be. An IPC's converter has this part.
+- type: entity
+  abstract: true
+  id: WGConverterPart
+  components:
+  - type: WGConverter
+    accepts:
+      Steel: Steel
+      Glass: Glass
+      Plastic: Plastic
+      RawIron: Steel
+      RawQuartz: Glass
+    recipes:
+    # tools
+    - Wirecutter
+    - Screwdriver
+    - Wrench
+    - CrowbarGreen
+    - Welder
+    - Multitool
+    - NetworkConfigurator
+    - HandHeldMassScanner
+    - HandheldGPSBasic
+    - HandheldStationMap
+    - TRayScanner
+    - GasAnalyzer
+    - SprayPainter
+    - FireExtinguisher
+    # cable, cells and machine parts
+    - CableStack
+    - CableMVStack
+    - CableHVStack
+    - PowerCellSmall
+    - CapacitorStockPart
+    - MatterBinStockPart
+    - MicroManipulatorStockPart
+    # lights
+    - LightTube
+    - LedLightTube
+    - SodiumLightTube
+    - ExteriorLightTube
+    - LightBulb
+    - LedLightBulb
+    - DimLightBulb
+    - WarmLightBulb
+    - GlowstickRed
+    - Flare
+    - FlashlightLantern
+    # cleaning and the table
+    - MopItem
+    - Bucket
+    - WetFloorSign
+    - SprayBottle
+    - LightReplacer
+    - DrinkMug
+    - DrinkMugMetal
+    - DrinkGlass
+    - FoodPlate
+    - FoodPlateTin
+    # a spare hand
+    - LeftHandIPC
+    - RightHandIPC
+    samples:
+      Crowbar: CrowbarGreen
+      CrowbarRed: CrowbarGreen
+      CrowbarOrange: CrowbarGreen
+      CrowbarYellow: CrowbarGreen

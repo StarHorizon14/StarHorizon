@@ -144,6 +144,13 @@ namespace Content.Server.Preferences.Managers
             }
             // WOLFGATE END
 
+            // WOLFGATE(RaceSynth): a client save can't add programs or drop them
+            if (validateFields && profile is HumanoidCharacterProfile wgProgrammed)
+            {
+                profile = wgProgrammed.WithPrograms(
+                    (curPrefs.Characters.GetValueOrDefault(slot) as HumanoidCharacterProfile)?.Programs ?? new HashSet<string>());
+            }
+
             var profiles = new Dictionary<int, ICharacterProfile>(curPrefs.Characters)
             {
                 [slot] = profile

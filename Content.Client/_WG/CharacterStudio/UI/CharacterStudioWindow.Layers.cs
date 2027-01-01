@@ -213,6 +213,10 @@ public sealed partial class CharacterStudioWindow
             if (part.Mount.Length > 0)
                 chips.Add(Loc.GetString("wg-character-studio-chip-mount"));
 
+            // WOLFGATE(RaceProtogen)
+            if (part.Visor)
+                chips.Add(Loc.GetString("wg-visor-studio-chip", VisorName));
+
             if (part.Depth[Facing] != BodyRigDepth.Body)
                 chips.Add(Loc.GetString($"wg-character-studio-chip-{part.Depth[Facing].ToString().ToLowerInvariant()}"));
 

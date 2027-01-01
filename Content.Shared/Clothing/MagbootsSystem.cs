@@ -57,6 +57,11 @@ public sealed partial class SharedMagbootsSystem : EntitySystem
             _alerts.ShowAlert(user, ent.Comp.MagbootsAlert);
         else
             _alerts.ClearAlert(user, ent.Comp.MagbootsAlert);
+
+        // WOLFGATE(RaceIpc) START: the body's own magnets act on it
+        var wgEv = new MagbootsToggledEvent(state);
+        RaiseLocalEvent(user, ref wgEv);
+        // WOLFGATE END
     }
 
     private void OnIsWeightless(Entity<MagbootsComponent> ent, ref IsWeightlessEvent args)
@@ -77,3 +82,7 @@ public sealed partial class SharedMagbootsSystem : EntitySystem
         OnIsWeightless(ent, ref args.Args);
     }
 }
+
+/// <summary>WOLFGATE(RaceIpc): raised on the wearer when magboots begin or stop to hold them.</summary>
+[ByRefEvent]
+public readonly record struct MagbootsToggledEvent(bool State);

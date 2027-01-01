@@ -114,7 +114,8 @@ public sealed partial class HeadsetSystem : SharedHeadsetSystem
             RaiseLocalEvent(parent, ref relayEvent);
         }
 
-        if (TryComp(parent, out ActorComponent? actor))
+        if (TryComp(parent, out ActorComponent? actor)
+            && _radio.WgFirstTime(args.ChatMsg.Message, actor.PlayerSession.UserId)) // WOLFGATE(Trinary): not again after the radio in their body
             _netMan.ServerSendMessage(_language.CanUnderstand(Transform(uid).ParentUid, args.Language) ? args.ChatMsg : args.UnknownLanguageChatMsg, actor.PlayerSession.Channel);   // Horizon languages
     }
 

@@ -1,6 +1,8 @@
 using System.Linq;
 using Content.Shared._WG.Augments;
+using Content.Shared.Humanoid.Prototypes;
 using Content.Shared.Preferences;
+using Robust.Shared.Prototypes;
 
 namespace Content.Shared.Humanoid;
 
@@ -88,5 +90,17 @@ public abstract partial class SharedHumanoidAppearanceSystem
         }
 
         Dirty(uid, humanoid);
+    }
+
+    /// <summary>Stops drawing a layer as a prosthetic that came off. The layer goes back to its species.</summary>
+    public void WgForgetPartLook(Entity<HumanoidAppearanceComponent> body, HumanoidVisualLayers layer, ProtoId<HumanoidSpeciesSpriteLayer>? look)
+    {
+        var humanoid = body.Comp;
+        if (look == null || !humanoid.CustomBaseLayers.TryGetValue(layer, out var drawn) || drawn.Id != look)
+            return;
+
+        humanoid.CustomBaseLayers.Remove(layer);
+        humanoid.AugmentLayers.Remove(layer);
+        Dirty(body);
     }
 }

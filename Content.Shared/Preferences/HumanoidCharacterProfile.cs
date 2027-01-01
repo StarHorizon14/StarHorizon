@@ -228,6 +228,8 @@ namespace Content.Shared.Preferences
                 other.Languages.ToHashSet()) // Horizon end
         {
             Biotype = other.Biotype; // WOLFGATE(Biotype)
+            Visor = other.Visor; // WOLFGATE(RaceProtogen)
+            Programs = new(other.Programs); // WOLFGATE(RaceSynth)
             Augments = new(other.Augments); // WOLFGATE(Augments)
             AugmentImplants = new(other.AugmentImplants); // WOLFGATE(Augments)
             AugmentUnlocks = new(other.AugmentUnlocks); // WOLFGATE(Augments)
@@ -260,6 +262,8 @@ namespace Content.Shared.Preferences
                 other.Languages.ToHashSet()) // Horizon end
         {
             Biotype = other.Biotype; // WOLFGATE(Biotype)
+            Visor = other.Visor; // WOLFGATE(RaceProtogen)
+            Programs = new(other.Programs); // WOLFGATE(RaceSynth)
             Augments = new(other.Augments); // WOLFGATE(Augments)
             AugmentImplants = new(other.AugmentImplants); // WOLFGATE(Augments)
             AugmentUnlocks = new(other.AugmentUnlocks); // WOLFGATE(Augments)
@@ -563,6 +567,8 @@ namespace Content.Shared.Preferences
             if (Gender != other.Gender) return false;
             if (Species != other.Species) return false;
             if (Biotype != other.Biotype) return false; // WOLFGATE(Biotype)
+            if (Visor != other.Visor) return false; // WOLFGATE(RaceProtogen)
+            if (!Programs.SetEquals(other.Programs)) return false; // WOLFGATE(RaceSynth)
             if (!AugmentsEqual(other)) return false; // WOLFGATE(Augments)
             if (BodyRig != other.BodyRig) return false; // WOLFGATE(BodyRig)
             if (BankBalance != other.BankBalance) return false; // Frontier
@@ -605,6 +611,8 @@ namespace Content.Shared.Preferences
 
             Biotype = Content.Shared._WG.Biotype.WGBiotypeRules.Resolve(Biotype, speciesPrototype); // WOLFGATE(Biotype): Default and unknown values become the species' own
             EnsureBodyRigValid(); // WOLFGATE(BodyRig)
+            Visor = Content.Shared._WG.RaceProtogen.Visor.WGVisorCode.Validate(Visor, Species, prototypeManager, collection.Resolve<IComponentFactory>(), Biotype); // WOLFGATE(RaceProtogen): a visor only on a body that has one
+            Programs = WGValidPrograms(Programs, prototypeManager); // WOLFGATE(RaceSynth)
             EnsureAugmentsValid(prototypeManager, collection.Resolve<IComponentFactory>()); // WOLFGATE(Augments): augments the species can't take are dropped
 
             // ensure the species can be that sex and their age fits the founds
@@ -870,6 +878,7 @@ namespace Content.Shared.Preferences
             hashCode.Add(FlavorText);
             hashCode.Add(Species);
             hashCode.Add((int) Biotype); // WOLFGATE(Biotype)
+            hashCode.Add(Visor); // WOLFGATE(RaceProtogen)
             hashCode.Add(Augments.Count); // WOLFGATE(Augments)
             hashCode.Add(BodyRig); // WOLFGATE(BodyRig)
             hashCode.Add(Age);

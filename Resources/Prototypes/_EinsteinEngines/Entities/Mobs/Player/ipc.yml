@@ -1,6 +1,6 @@
 - type: entity
   id: MobIPC
-  parent: PlayerSiliconHumanoidBase
+  parent: [ PlayerSiliconHumanoidBase, WGIpcBody ] # WOLFGATE(RaceIpc): the live screen, readings and the rest
   name: Urist McPositronic
   description: A positronic brain in a metal body.
   components:
@@ -106,6 +106,7 @@
     examineWhileLocked: false
     keysExtractionMethod: Cutting
     keysUnlocked: false
+    wgBuiltInChannels: [ Traffic ] # WOLFGATE(BuiltInRadio): synthetics have shortband
   - type: ActiveRadio
   - type: IntrinsicRadioReceiver
   - type: IntrinsicRadioTransmitter
@@ -129,6 +130,10 @@
     maxDamageCorruption: 0.35
     chargeThresholdForPowerCorruption: 0.05
   # WOLFGATE END
+  # WOLFGATE(HelmLink): plugging into a helm takes little from a cell
+  - type: WGHelmPort
+    draw: 0.35
+  - type: WGProgramHost # WOLFGATE(RaceSynth): its core runs programs
   - type: Carriable
   - type: StatusIcon
     bounds: -0.5,-0.5,0.5,0.5
@@ -157,7 +162,7 @@
 - type: entity
   save: false
   name: Urist McPositronic
-  parent: PlayerSiliconHumanoidBase
+  parent: [ PlayerSiliconHumanoidBase, WGIpcScreenBody ] # WOLFGATE(RaceIpc): the screen its player made shows in the creator
   id: MobIPCDummy
   categories: [ HideSpawnMenu ]
   description: A dummy IPC meant to be used in character setup.

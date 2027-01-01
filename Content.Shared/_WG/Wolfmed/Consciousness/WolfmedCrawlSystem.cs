@@ -22,7 +22,8 @@ namespace Content.Shared._WG.Wolfmed.Consciousness;
 /// modifiers; the base speeds are there to turn a floor speed into a modifier.
 /// </summary>
 [ByRefEvent]
-public record struct WolfmedSpeedFloorEvent(float BaseWalk, float BaseSprint, float Walk, float Sprint);
+public record struct WolfmedSpeedFloorEvent(float BaseWalk, float BaseSprint, float Walk, float Sprint,
+    float WalkSlowdown = 1f, float SprintSlowdown = 1f);
 
 /// <summary>Lets a Downed body always crawl, however hurt, until it is Unconscious or has no working limbs.</summary>
 // While Downed the crawl never falls under wolfmed.crawl_floor of the normal Downed crawl; with no working leg the

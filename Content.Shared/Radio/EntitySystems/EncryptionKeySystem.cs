@@ -42,6 +42,7 @@ public sealed partial class EncryptionKeySystem : EntitySystem
         SubscribeLocalEvent<EncryptionKeyHolderComponent, EntInsertedIntoContainerMessage>(OnContainerModified);
         SubscribeLocalEvent<EncryptionKeyHolderComponent, EntRemovedFromContainerMessage>(OnContainerModified);
         SubscribeLocalEvent<EncryptionKeyHolderComponent, EncryptionRemovalFinishedEvent>(OnKeyRemoval);
+        SubscribeLocalEvent<EncryptionKeyHolderComponent, AfterAutoHandleStateEvent>((uid, comp, ref _) => UpdateChannels(uid, comp)); // WOLFGATE(BuiltInRadio)
     }
 
     private void OnKeyRemoval(EntityUid uid, EncryptionKeyHolderComponent component, EncryptionRemovalFinishedEvent args)
@@ -76,6 +77,11 @@ public sealed partial class EncryptionKeySystem : EntitySystem
                 component.DefaultChannel ??= key.DefaultChannel;
             }
         }
+
+        // WOLFGATE(BuiltInRadio) START: channels the radio has without a key
+        foreach (var channel in component.WgBuiltInChannels)
+            component.Channels.Add(channel);
+        // WOLFGATE END
 
         RaiseLocalEvent(uid, new EncryptionChannelsChangedEvent(component));
     }
@@ -175,13 +181,14 @@ public sealed partial class EncryptionKeySystem : EntitySystem
         if (!args.IsInDetailsRange)
             return;
 
-        // WOLFGATE(Cyborgs) START: a cyborg's keys stay unseen behind its lock and closed panel
-        if (!component.ExamineWhileLocked && (!component.KeysUnlocked
+        // WOLFGATE(Cyborgs) START: a cyborg's keys stay unseen behind its lock and closed panel, but not to itself
+        if (args.Examiner != uid && !component.ExamineWhileLocked && (!component.KeysUnlocked
                 || TryComp<Content.Shared.Wires.WiresPanelComponent>(uid, out var panel) && !panel.Open))
             return;
         // WOLFGATE END
 
-        if (component.KeyContainer.ContainedEntities.Count == 0)
+        if (component.KeyContainer.ContainedEntities.Count == 0
+            && component.Channels.Count == 0) // WOLFGATE(BuiltInRadio): a keyless radio still lists its built-in channels
         {
             args.PushMarkup(Loc.GetString("encryption-keys-no-keys"));
             return;

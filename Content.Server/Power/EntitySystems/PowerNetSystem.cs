@@ -325,6 +325,7 @@ namespace Content.Server.Power.EntitySystems
         {
             return !comp.PowerDisabled
                    && (!comp.NeedsPower
+                       || comp.WgHandPowered // WOLFGATE(RaceSynth): someone runs it on their energy coil
                        || MathHelper.CloseToPercent(comp.NetworkLoad.ReceivingPower,
                            comp.Load));
         }
@@ -357,7 +358,7 @@ namespace Content.Server.Power.EntitySystems
                         _battery.SetCharge(uid, battery.CurrentCharge - apcBattery.IdleLoad * frameTime, battery);
                     }
                     // Otherwise try to charge the battery
-                    else if (powered && !_battery.IsFull(uid, battery))
+                    else if (powered && !_battery.IsFull(uid, battery) && !apcReceiver.WgHandPowered) // WOLFGATE(RaceSynth): a hand runs a machine, it doesn't fill it
                     {
                         apcReceiver.Load += apcBattery.BatteryRechargeRate * apcBattery.BatteryRechargeEfficiency;
                         _battery.SetCharge(uid, battery.CurrentCharge + apcBattery.BatteryRechargeRate * frameTime, battery);

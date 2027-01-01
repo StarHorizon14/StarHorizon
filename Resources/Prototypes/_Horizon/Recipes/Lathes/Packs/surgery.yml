@@ -45,6 +45,7 @@
 - type: latheRecipePack
   id: StarlightSurgeryLimbs
   recipes:
+  - WGOrganSurgePump # WOLFGATE(Synthetics)
   - LeftArmCyber
   - RightArmCyber
   - LeftHandCyber

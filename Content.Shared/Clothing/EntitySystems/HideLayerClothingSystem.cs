@@ -1,3 +1,4 @@
+using Content.Shared._WG.RaceProtogen.Visor; // WOLFGATE(RaceProtogen)
 using Content.Shared.Clothing.Components;
 using Content.Shared.Humanoid;
 using Content.Shared.Inventory;
@@ -61,12 +62,13 @@ public sealed partial class HideLayerClothingSystem : EntitySystem
         DebugTools.AssertNotEqual(inSlot, SlotFlags.NONE);
 
         var dirty = false;
+        TryComp<WGProtogenVisorComponent>(user, out var visor); // WOLFGATE(RaceProtogen): a visor its player made is covered with the snout
 
         // iterate the HideLayerClothingComponent's layers map and check that
         // the clothing is (or was)equipped in a matching slot.
         foreach (var (layer, validSlots) in clothing.Comp1.Layers)
         {
-            if (!hideable.Contains(layer))
+            if (!hideable.Contains(layer) && !(hideLayers && WGVisorHeads.HidesLayer(visor, user.Comp!, layer))) // WOLFGATE(RaceProtogen)
                 continue;
 
             // Only update this layer if we are currently equipped to the relevant slot.
@@ -82,7 +84,7 @@ public sealed partial class HideLayerClothingSystem : EntitySystem
         {
             foreach (var layer in slots)
             {
-                if (hideable.Contains(layer))
+                if (hideable.Contains(layer) || WGVisorHeads.HidesLayer(visor, user.Comp!, layer)) // WOLFGATE(RaceProtogen)
                     _humanoid.SetLayerVisibility(user!, layer, !hideLayers, inSlot, ref dirty);
             }
         }

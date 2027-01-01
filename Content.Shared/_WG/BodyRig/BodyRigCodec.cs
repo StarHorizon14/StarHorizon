@@ -48,6 +48,11 @@ public static class BodyRigCodec
     /// <summary>The version that added parts with a colour of their own. Likewise only written for bodies with any.</summary>
     private const byte ColourVersion = 10;
 
+    // WOLFGATE(RaceProtogen) START: the visor of a body. 11 is Wolfgate's scaled items, which StarHorizon has not.
+    /// <summary>The version that added a part that is a visor. Only written for bodies with one.</summary>
+    private const byte VisorVersion = 12;
+    // WOLFGATE END
+
     /// <summary>Which of a slot's anchors one is. So far there is only the first.</summary>
     private const byte FirstAnchor = 0;
 
@@ -79,7 +84,8 @@ public static class BodyRigCodec
     {
         var stream = new MemoryStream();
         stream.Write(Magic);
-        var version = BodyRigRules.Takes(rig, BodyRigTint.Custom) ? ColourVersion
+        var version = rig.Parts.Exists(part => part.Visor) ? VisorVersion // WOLFGATE(RaceProtogen)
+            : BodyRigRules.Takes(rig, BodyRigTint.Custom) ? ColourVersion
             : Flips(rig) ? FlipVersion
             : Turns(rig) ? TurnVersion
             : rig.Count(BodyRigTrigger.Loop) > 0 ? LoopVersion
@@ -113,6 +119,9 @@ public static class BodyRigCodec
             }
 
             WriteText(stream, part.Mount);
+            if (version >= VisorVersion) // WOLFGATE(RaceProtogen)
+                stream.WriteByte(part.Visor ? (byte) 1 : (byte) 0);
+
             for (var f = 0; f < BodyRigRules.Facings; f++)
             {
                 stream.WriteByte((byte) part.Depth[f]);
@@ -298,7 +307,7 @@ public static class BodyRigCodec
             }
 
             var version = bytes[at++];
-            if (version is < FirstVersion or > ColourVersion)
+            if (version is < FirstVersion or > ColourVersion and not VisorVersion)
                 return null;
 
             var png = bytes[at++] == 1;
@@ -344,6 +353,17 @@ public static class BodyRigCodec
 
                 if (version >= MountVersion)
                     part.Mount = ReadText(bytes, ref at);
+
+                // WOLFGATE(RaceProtogen) START
+                if (version >= VisorVersion)
+                {
+                    var visor = bytes[at++];
+                    if (visor > 1)
+                        return null;
+
+                    part.Visor = visor == 1;
+                }
+                // WOLFGATE END
 
                 for (var f = 0; f < BodyRigRules.Facings; f++)
                 {

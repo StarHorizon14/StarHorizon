@@ -199,7 +199,7 @@ public sealed partial class BorgSystem : SharedBorgSystem
     {
         if (args.NewMobState == MobState.Alive)
         {
-            if (_mind.TryGetMind(uid, out _, out _))
+            if (_mind.TryGetMind(uid, out _, out _) || HasComp<Content.Server._WG.CoreUpload.WGEmptyBodyComponent>(uid)) // WOLFGATE(CoreUpload): it idles on while its mind is in an AI core
                 _powerCell.SetDrawEnabled(uid, true);
         }
         else
@@ -260,7 +260,7 @@ public sealed partial class BorgSystem : SharedBorgSystem
             DisableAllModules(uid, comp);
 
         // only enable the powerdraw if there is a player in the chassis
-        var drawing = _mind.TryGetMind(uid, out _, out _) && _mobState.IsAlive(ent);
+        var drawing = (_mind.TryGetMind(uid, out _, out _) || HasComp<Content.Server._WG.CoreUpload.WGEmptyBodyComponent>(uid)) && _mobState.IsAlive(ent); // WOLFGATE(CoreUpload)
         _powerCell.SetDrawEnabled(uid, drawing);
 
         UpdateUI(uid, comp);

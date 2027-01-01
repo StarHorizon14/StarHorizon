@@ -23,6 +23,7 @@ public sealed partial class HumanoidAppearanceSystem : SharedHumanoidAppearanceS
     [Dependency] private DisplacementMapSystem _displacement = default!;
     [Dependency] private SpriteSystem _sprite = default!;
     [Dependency] private Content.Client._WG.BodyRig.BodyRigSystem _bodyRig = default!; // WOLFGATE(BodyRig): a custom body takes the species' place
+    [Dependency] private Content.Client._WG.Biotype.WGBiotypeSystem _wgBiotype = default!; // WOLFGATE(Biotype)
 
     public override void Initialize()
     {
@@ -57,6 +58,7 @@ public sealed partial class HumanoidAppearanceSystem : SharedHumanoidAppearanceS
 
         sprite[_sprite.LayerMapReserve((entity.Owner, sprite), HumanoidVisualLayers.Eyes)].Color = humanoidAppearance.EyeColor;
         _bodyRig.Apply(entity.Owner, humanoidAppearance, sprite); // WOLFGATE(BodyRig): a custom body replaces the species' layers just rebuilt
+        RaiseLocalEvent(entity.Owner, new Content.Shared._WG.RaceIpc.HumanoidMarkingsAppliedEvent()); // WOLFGATE(RaceIpc): live screens and visors are drawn over them
     }
 
     // WOLFGATE(BodyRig) START
@@ -244,6 +246,8 @@ public sealed partial class HumanoidAppearanceSystem : SharedHumanoidAppearanceS
         humanoid.MarkingSet = markings;
         humanoid.BodyRig = ProfileBodyRig(profile); // WOLFGATE(BodyRig): the doll has the profile's custom body
         humanoid.BodyRigPresent = ulong.MaxValue; // WOLFGATE(BodyRig)
+        humanoid.Visor = profile.Visor; // WOLFGATE(RaceProtogen): the doll wears the visor the player made
+        _wgBiotype.DressDoll(uid, profile); // WOLFGATE(Biotype): such as that visor on a synthetic body of a species that is flesh
         humanoid.PermanentlyHidden = new HashSet<HumanoidVisualLayers>();
         humanoid.HiddenLayers = new Dictionary<HumanoidVisualLayers, SlotFlags>();
         humanoid.CustomBaseLayers = customBaseLayers;
@@ -533,5 +537,10 @@ public sealed partial class HumanoidAppearanceSystem : SharedHumanoidAppearanceS
                     ApplyMarking(markingPrototype, marking.MarkingColors, marking.Visible, (ent, ent.Comp, sprite));
             }
         }
+
+        // WOLFGATE(RaceProtogen) START: a visor goes and comes back with the layer it is on, before the server confirms it
+        var redrawn = new Content.Client._WG.RaceProtogen.WGLayerRedrawnEvent(layer);
+        RaiseLocalEvent(ent.Owner, ref redrawn);
+        // WOLFGATE END
     }
 }

@@ -110,6 +110,10 @@ public sealed partial class AiRemoteControlSystem : SharedAiRemoteControlSystem
         if (!TryComp<AiRemoteControllerComponent>(entity, out var aiRemoteComp))
             return;
 
+        // WOLFGATE(CoreUpload): someone else's body, whose mind is in a core
+        if (HasComp<Content.Server._WG.CoreUpload.WGEmptyBodyComponent>(entity))
+            return;
+
         // WOLFGATE(Cyborgs) START: a borg the AI already controlled stays reachable off the core's grid
         // if (!_map.TryFindGridAt(Transform(ai).MapPosition, out var grid, out var _) || Transform(entity).GridUid != grid)
         //     return; // Mono no controlling borgs outside the ai's grid.
