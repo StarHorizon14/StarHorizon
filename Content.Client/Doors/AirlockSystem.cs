@@ -16,7 +16,9 @@ public sealed partial class AirlockSystem : SharedAirlockSystem
     {
         base.Initialize();
         SubscribeLocalEvent<AirlockComponent, ComponentStartup>(OnComponentStartup);
-        SubscribeLocalEvent<AirlockComponent, AppearanceChangeEvent>(OnAppearanceChange);
+        // _Horizon: DoorSystem has to run last, so that its static open/closed light states win over the ones set here.
+        // Without an explicit order it could change between connections.
+        SubscribeLocalEvent<AirlockComponent, AppearanceChangeEvent>(OnAppearanceChange, before: [typeof(DoorSystem)]);
     }
 
     private void OnComponentStartup(EntityUid uid, AirlockComponent comp, ComponentStartup args)
@@ -115,6 +117,11 @@ public sealed partial class AirlockSystem : SharedAirlockSystem
                 && !boltedVisible
             );
         }
+
+        // _Horizon: these are the first frames of the opening/closing animations, they must not play on their own,
+        // otherwise the lights of an idle airlock blink forever.
+        if (state is DoorState.Open or DoorState.Closed)
+            _sprite.LayerSetAutoAnimated((uid, args.Sprite), DoorVisualLayers.BaseUnlit, false);
 
         switch (state)
         {
