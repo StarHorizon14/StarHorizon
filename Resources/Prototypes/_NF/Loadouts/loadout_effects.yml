@@ -70,6 +70,15 @@
     - JobPlantManager
     - JobPlantTechnician
 
+# Horizon start
+- type: loadoutEffectGroup
+  id: NotShipCutter
+  effects:
+  - !type:RoleBlacklistLoadoutEffect
+    blacklist:
+    - JobShipCutter
+# Horizon end
+
 - type: loadoutEffectGroup
   id: NFNotStationRep
   effects:

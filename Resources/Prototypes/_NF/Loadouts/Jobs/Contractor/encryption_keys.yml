@@ -25,6 +25,8 @@
   hideEffects:
   - !type:GroupLoadoutEffect
     proto: NFNotEngineering
+  - !type:GroupLoadoutEffect # Horizon: ship cutters get this key for free
+    proto: NotShipCutter
   encryptionKeys:
   - EncryptionKeyEngineering
 
