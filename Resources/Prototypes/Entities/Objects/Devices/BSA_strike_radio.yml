@@ -22,7 +22,7 @@
     keysIn:
     - timer
     sound:
-      path: /Audio/_StarHorizon/SoundCollection/ERTJuggernautSpeech/ExosuitSpech4.ogg
+      path: /Audio/_Horizon/SoundCollection/ERTJuggernautSpeech/ExosuitSpech4.ogg
     positional: true
   - type: SpawnAfterInteract
     prototype: BSAStrike

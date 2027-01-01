@@ -70,19 +70,19 @@
     sprite: _Horizon/Objects/Fun/plushiedemocracyeagle.rsi
   - type: EmitSoundOnUse
     sound:
-      path: /Audio/_StarHorizon/Items/Toys/WHATTHEFUCKISTHEKILOMETER.ogg
+      path: /Audio/_Horizon/Items/Toys/WHATTHEFUCKISTHEKILOMETER.ogg
   - type: EmitSoundOnActivate
     sound:
-      path: /Audio/_StarHorizon/Items/Toys/WHATTHEFUCKISTHEKILOMETER.ogg
+      path: /Audio/_Horizon/Items/Toys/WHATTHEFUCKISTHEKILOMETER.ogg
   - type: EmitSoundOnCollide
     sound:
-      path: /Audio/_StarHorizon/Items/Toys/WHATTHEFUCKISTHEKILOMETER.ogg
+      path: /Audio/_Horizon/Items/Toys/WHATTHEFUCKISTHEKILOMETER.ogg
   - type: EmitSoundOnLand
     sound:
-      path: /Audio/_StarHorizon/Items/Toys/WHATTHEFUCKISTHEKILOMETER.ogg
+      path: /Audio/_Horizon/Items/Toys/WHATTHEFUCKISTHEKILOMETER.ogg
   - type: EmitSoundOnTrigger
     sound:
-      path: /Audio/_StarHorizon/Items/Toys/WHATTHEFUCKISTHEKILOMETER.ogg
+      path: /Audio/_Horizon/Items/Toys/WHATTHEFUCKISTHEKILOMETER.ogg
 
 - type: entity
   parent: BasePlushie
@@ -101,19 +101,19 @@
     sprite: _Horizon/Objects/Fun/plushieammayakiama.rsi
   - type: EmitSoundOnUse
     sound:
-      path: /Audio/_StarHorizon/Items/Toys/nya1.ogg
+      path: /Audio/_Horizon/Items/Toys/nya1.ogg
   - type: EmitSoundOnActivate
     sound:
-      path: /Audio/_StarHorizon/Items/Toys/nya1.ogg
+      path: /Audio/_Horizon/Items/Toys/nya1.ogg
   - type: EmitSoundOnCollide
     sound:
-      path: /Audio/_StarHorizon/Items/Toys/nya1.ogg
+      path: /Audio/_Horizon/Items/Toys/nya1.ogg
   - type: EmitSoundOnLand
     sound:
-      path: /Audio/_StarHorizon/Items/Toys/nya1.ogg
+      path: /Audio/_Horizon/Items/Toys/nya1.ogg
   - type: EmitSoundOnTrigger
     sound:
-      path: /Audio/_StarHorizon/Items/Toys/nya1.ogg
+      path: /Audio/_Horizon/Items/Toys/nya1.ogg
   - type: MeleeWeapon
     soundHit:
       path: /Audio/Nyanotrasen/Voice/Felinid/cat_scream2.ogg
@@ -269,19 +269,19 @@
     sprite: _Horizon/Objects/Fun/plushieadv.rsi
   - type: EmitSoundOnUse
     sound:
-      path: /Audio/_StarHorizon/Items/Toys/vulp_exclaim.ogg
+      path: /Audio/_Horizon/Items/Toys/vulp_exclaim.ogg
   - type: EmitSoundOnLand
     sound:
-      path: /Audio/_StarHorizon/Items/Toys/vulp_exclaim.ogg
+      path: /Audio/_Horizon/Items/Toys/vulp_exclaim.ogg
   - type: EmitSoundOnActivate
     sound:
-      path: /Audio/_StarHorizon/Items/Toys/vulp_exclaim.ogg
+      path: /Audio/_Horizon/Items/Toys/vulp_exclaim.ogg
   - type: EmitSoundOnTrigger
     sound:
-      path: /Audio/_StarHorizon/Items/Toys/vulp_exclaim.ogg
+      path: /Audio/_Horizon/Items/Toys/vulp_exclaim.ogg
   - type: EmitSoundOnCollide
     sound:
-      path: /Audio/_StarHorizon/Items/Toys/vulp_exclaim.ogg
+      path: /Audio/_Horizon/Items/Toys/vulp_exclaim.ogg
 
 - type: entity
   parent: BasePlushie
@@ -600,24 +600,24 @@
     sprite: _Horizon/Objects/Fun/plushiemaleandgun.rsi
   - type: EmitSoundOnUse
     sound:
-      path: /Audio/_StarHorizon/Items/Toys/chainsawsound.ogg
+      path: /Audio/_Horizon/Items/Toys/chainsawsound.ogg
   - type: EmitSoundOnActivate
     sound:
-      path: /Audio/_StarHorizon/Items/Toys/chainsawsound.ogg
+      path: /Audio/_Horizon/Items/Toys/chainsawsound.ogg
   - type: EmitSoundOnCollide
     sound:
-      path: /Audio/_StarHorizon/Items/Toys/chainsawsound.ogg
+      path: /Audio/_Horizon/Items/Toys/chainsawsound.ogg
   - type: EmitSoundOnLand
     sound:
-      path: /Audio/_StarHorizon/Items/Toys/chainsawsound.ogg
+      path: /Audio/_Horizon/Items/Toys/chainsawsound.ogg
   - type: EmitSoundOnTrigger
     sound:
-      path: /Audio/_StarHorizon/Items/Toys/chainsawsound.ogg
+      path: /Audio/_Horizon/Items/Toys/chainsawsound.ogg
   - type: UseDelay
     delay: 1.0
   - type: MeleeWeapon
     soundHit:
-      path: /Audio/_StarHorizon/Items/Toys/chainsawsound.ogg
+      path: /Audio/_Horizon/Items/Toys/chainsawsound.ogg
     damage:
       types:
         Blunt: 0
@@ -686,25 +686,25 @@
     state: icon
   - type: EmitSoundOnLand
     sound:
-      path: /Audio/_StarHorizon/Items/Toys/plushiescientist.ogg
+      path: /Audio/_Horizon/Items/Toys/plushiescientist.ogg
       params:
         variation: 0.125
         pitch: 0.75
   - type: EmitSoundOnActivate
     sound:
-      path: /Audio/_StarHorizon/Items/Toys/plushiescientist.ogg
+      path: /Audio/_Horizon/Items/Toys/plushiescientist.ogg
       params:
         variation: 0.125
         pitch: 0.75
   - type: EmitSoundOnUse
     sound:
-      path: /Audio/_StarHorizon/Items/Toys/plushiescientist.ogg
+      path: /Audio/_Horizon/Items/Toys/plushiescientist.ogg
       params:
         variation: 0.125
         pitch: 0.75
   - type: EmitSoundOnCollide
     sound:
-      path: /Audio/_StarHorizon/Items/Toys/plushiescientist.ogg
+      path: /Audio/_Horizon/Items/Toys/plushiescientist.ogg
       params:
         variation: 0.125
         pitch: 0.75
