@@ -438,12 +438,6 @@
       prototype: AnCoComputerWithdrawBankATM
     - type: ComputerWallmountBoard # Frontier
       prototype: AnCoComputerWallmountWithdrawBankATM # Frontier
-      stackRequirements:
-        ArdonSheetStack: 30
-        KazmieSheetStack: 10
-      requirements:
-        MatterBin: 5
-        Manipulator: 2
 
 - type: entity
   id: AnCoDoorElectronics
