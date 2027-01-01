@@ -15,6 +15,7 @@ guide-entry-shipyard-medical = Медицинские корабли
 guide-entry-shipyard-expedition = Экспедиционные корабли
 guide-entry-shipyard-nfsd = Корабли ДШНФ
 guide-entry-shipyard-scrap = Корабли из лома
+guide-entry-frontier-rules = Правила сервера
 guide-entry-frontier-definitions = Определения
 guide-entry-preflightchecklist = Предполетная подготовка
 # Engineering entries
@@ -137,6 +138,20 @@ guide-entry-shipyard-surveyor = Геодезист
 guide-entry-shipyard-tide = Волна
 guide-entry-shipyard-vagabond = Бродяга
 guide-entry-shipyard-vitalis = Виталис
+# Rules entries
+guide-entry-frontier-rule-1 = 1. Ожидания от сообщества
+guide-entry-frontier-rule-2 = 2. Игровой контекст
+guide-entry-frontier-rule-3 = 3. Эскалация
+guide-entry-frontier-rule-4 = 4. Чат
+guide-entry-frontier-rule-5 = 5. Ролевая игра
+guide-entry-frontier-rule-6 = 6. Безопасная зона
+guide-entry-frontier-rule-7 = 7. Антагонизм
+guide-entry-frontier-rule-8 = 8. PvP
+guide-entry-frontier-rule-9 = 9. Пиратство
+guide-entry-frontier-rule-10 = 10. Преступления
+guide-entry-frontier-rule-11 = 11. Силиконы
+guide-entry-frontier-rule-12 = 12. Безопасность
+guide-entry-frontier-rule-13 = 13. Командование
 # Unlisted entries
 nf-guide-blood-cult-staves = Руководство по активации посохов культа крови
 nf-guide-wizard-federation-staves = Руководство по активации посохов волшебников

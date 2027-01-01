@@ -15,6 +15,7 @@ guide-entry-shipyard-medical = Medical ships
 guide-entry-shipyard-expedition = Expedition ships
 guide-entry-shipyard-nfsd = NFSD ships
 guide-entry-shipyard-scrap = Scrap ships
+guide-entry-frontier-rules = Server Rules
 guide-entry-frontier-definitions = Definitions
 guide-entry-preflightchecklist = Preflight Checklist
 
@@ -148,6 +149,20 @@ guide-entry-shipyard-prowler = Prowler
 guide-entry-shipyard-rogue = Rogue
 guide-entry-shipyard-templar = Templar
 
+# Rules entries
+guide-entry-frontier-rule-1 = 1. Community
+guide-entry-frontier-rule-2 = 2. IC Info
+guide-entry-frontier-rule-3 = 3. Escalation
+guide-entry-frontier-rule-4 = 4. Chat
+guide-entry-frontier-rule-5 = 5. Roleplay
+guide-entry-frontier-rule-6 = 6. Safe Zone
+guide-entry-frontier-rule-7 = 7. Antagonism
+guide-entry-frontier-rule-8 = 8. PVP
+guide-entry-frontier-rule-9 = 9. Piracy
+guide-entry-frontier-rule-10 = 10. Crimes
+guide-entry-frontier-rule-11 = 11. Silicons
+guide-entry-frontier-rule-12 = 12. Security
+guide-entry-frontier-rule-13 = 13. Command
 # Unlisted entries
 nf-guide-blood-cult-staves = Blood Cult Staff Activation Guide
 nf-guide-wizard-federation-staves = Wizard Staff Activation Guide
