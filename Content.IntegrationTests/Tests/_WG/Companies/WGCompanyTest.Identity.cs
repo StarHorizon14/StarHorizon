@@ -125,7 +125,7 @@ public sealed partial class WGCompanyTest
                 Assert.That(em.HasComponent<WGCompanyRankHudComponent>(body), Is.True);
             });
             // The HUD swaps the ID's job icon for the rank icon once the client has fetched it.
-            await pair.Client.WaitPost(() => client.GetRankIconPath(topRank));
+            await pair.Client.WaitPost(() => client.GetRankIconLatest(topRank));
             await pair.RunTicksSync(pair.SecondsToTicks(1f));
             await pair.Client.WaitAssertion(() =>
             {
@@ -134,9 +134,9 @@ public sealed partial class WGCompanyTest
                 var job = pair.Client.ResolveDependency<Robust.Shared.Prototypes.IPrototypeManager>().Index<JobIconPrototype>(JobIconContractorProto);
                 var icons = new GetStatusIconsEvent(new System.Collections.Generic.List<StatusIconData> { job });
                 clientEm.EventBus.RaiseLocalEvent(clientBody, ref icons);
-                Assert.That(client.GetRankIconPath(topRank), Is.Not.Null);
+                Assert.That(client.GetRankIconLatest(topRank), Is.Not.Null);
                 Assert.That(icons.StatusIcons.OfType<JobIconPrototype>(), Is.Empty, "The rank icon replaces the job icon.");
-                Assert.That(icons.StatusIcons[0].Icon, Is.EqualTo(new Robust.Shared.Utility.SpriteSpecifier.Texture(client.GetRankIconPath(topRank)!.Value)));
+                Assert.That((icons.StatusIcons[0] as Content.Client._WG.Companies.WGRankStatusIconData)?.Texture, Is.SameAs(client.GetRankIconLatest(topRank)));
             });
             await pair.RunTicksSync(pair.SecondsToTicks(1.5f));
             await server.WaitAssertion(() =>

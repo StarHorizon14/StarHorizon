@@ -5,7 +5,7 @@ using Content.Shared.Access.Systems;
 using Content.Shared.PDA;
 using Content.Shared.StatusIcon;
 using Content.Shared.StatusIcon.Components;
-using Robust.Shared.Utility;
+using Robust.Client.Graphics;
 
 namespace Content.Client._WG.Companies;
 
@@ -15,7 +15,7 @@ public sealed partial class WGCompanyRankHudSystem : EntitySystem
     [Dependency] private AccessReaderSystem _accessReader = default!;
     [Dependency] private WGCompanyClientSystem _companies = default!;
 
-    private readonly Dictionary<(ResPath, JobIconPrototype), StatusIconData> _icons = new();
+    private readonly Dictionary<(int Rank, JobIconPrototype Job), WGRankStatusIconData> _icons = new();
 
     public override void Initialize()
     {
@@ -26,19 +26,19 @@ public sealed partial class WGCompanyRankHudSystem : EntitySystem
     private void OnGetStatusIcons(Entity<WGCompanyRankHudComponent> body, ref GetStatusIconsEvent args)
     {
         var index = args.StatusIcons.FindIndex(icon => icon is JobIconPrototype);
-        if (index < 0 || RankIcon(body) is not { } rank || _companies.GetRankIconPath(rank) is not { } path)
+        if (index < 0 || RankIcon(body) is not { } rank || _companies.GetRankIconLatest(rank) is not { } texture)
             return;
         var job = (JobIconPrototype) args.StatusIcons[index];
-        if (!_icons.TryGetValue((path, job), out var icon))
+        if (!_icons.TryGetValue((rank, job), out var icon) || icon.Texture != texture)
         {
             // Same placement and layer as the job icon it replaces, only the picture changes.
-            icon = new StatusIconData
+            icon = new WGRankStatusIconData(texture)
             {
-                Icon = new SpriteSpecifier.Texture(path), Priority = job.Priority, VisibleToGhosts = job.VisibleToGhosts,
+                Icon = job.Icon, Priority = job.Priority, VisibleToGhosts = job.VisibleToGhosts,
                 HideInContainer = job.HideInContainer, HideOnStealth = job.HideOnStealth, ShowTo = job.ShowTo,
                 LocationPreference = job.LocationPreference, Layer = job.Layer, Offset = job.Offset, IsShaded = job.IsShaded,
             };
-            _icons[(path, job)] = icon;
+            _icons[(rank, job)] = icon;
         }
         args.StatusIcons[index] = icon;
     }
@@ -58,4 +58,10 @@ public sealed partial class WGCompanyRankHudSystem : EntitySystem
         }
         return null;
     }
+}
+
+/// <summary>A status icon drawn from a texture the server sent, which has no resource path to point <see cref="StatusIconData.Icon"/> at.</summary>
+public sealed partial class WGRankStatusIconData(Texture texture) : StatusIconData
+{
+    public readonly Texture Texture = texture;
 }
