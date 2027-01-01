@@ -3,6 +3,8 @@ using System.Linq;
 using System.Numerics;
 using Content.Client._WG.Modsuits;
 using Content.Client.Overlays;
+using Content.Server.Atmos.Components;
+using Content.Server.Atmos.EntitySystems;
 using Content.Server.Cargo.Systems;
 using Content.Server.Damage.Systems;
 using Content.Server.Medical.Components;
@@ -17,6 +19,7 @@ using Content.Shared._WG.Modsuits.Support; // StarHorizon: TryGetActionData comp
 using Content.Shared.Trigger.Components.Effects;
 using Content.Shared.Actions;
 using Content.Shared.Armor;
+using Content.Shared.Atmos;
 using Content.Shared.Atmos.Components;
 using Content.Shared.Body.Components;
 using Content.Shared.Clothing;
@@ -1983,6 +1986,115 @@ public sealed class ModsuitModuleTest
             Assert.That(modSuit.TryStartActivation((suit, comp), human), Is.False,
                 "the suit should refuse to seal while a hardsuit is worn");
             Assert.That(comp.State, Is.EqualTo(ModSuitState.Inactive));
+        });
+
+        await pair.CleanReturnAsync();
+    }
+
+    /// <summary>Sealing a worn suit protects the wearer from vacuum, and unsealing it removes the protection.</summary>
+    [TestCase("ClothingModsuitStandardPowerCell")]
+    [TestCase("ClothingModsuitSecurityPowerCell")]
+    public async Task SealedSuitProtectsFromVacuum(string suitId)
+    {
+        await using var pair = await PoolManager.GetServerClient();
+        var server = pair.Server;
+        var entMan = server.EntMan;
+        var modSuit = entMan.System<ModSuitSystem>();
+        var inventory = entMan.System<InventorySystem>();
+        var barotraumaSystem = entMan.System<BarotraumaSystem>();
+        var map = await pair.CreateTestMap();
+
+        EntityUid human = default;
+        EntityUid suit = default;
+
+        float FeltPressure()
+        {
+            return barotraumaSystem.GetFeltLowPressure(human, entMan.GetComponent<BarotraumaComponent>(human), 1f);
+        }
+
+        await server.WaitAssertion(() =>
+        {
+            human = entMan.SpawnEntity("MobHuman", map.GridCoords);
+            suit = entMan.SpawnEntity(suitId, map.GridCoords);
+            Assert.That(inventory.TryEquip(human, suit, "back", silent: true, force: true), Is.True);
+        });
+        await server.WaitRunTicks(1);
+
+        await server.WaitAssertion(() =>
+        {
+            modSuit.ToggleAllParts((suit, entMan.GetComponent<ModSuitComponent>(suit)), human);
+        });
+        await server.WaitRunTicks(120);
+
+        await server.WaitAssertion(() =>
+        {
+            var comp = entMan.GetComponent<ModSuitComponent>(suit);
+            Assert.That(modSuit.AllPartsDeployed((suit, comp)), Is.True);
+            Assert.That(FeltPressure(), Is.LessThanOrEqualTo(Atmospherics.HazardLowPressure),
+                "an unsealed suit should not protect from vacuum");
+
+            Assert.That(modSuit.TryToggleActivation((suit, comp), human), Is.True);
+        });
+        await server.WaitRunTicks(360);
+
+        await server.WaitAssertion(() =>
+        {
+            var comp = entMan.GetComponent<ModSuitComponent>(suit);
+            Assert.That(comp.State, Is.EqualTo(ModSuitState.Active));
+            Assert.That(FeltPressure(), Is.GreaterThan(Atmospherics.WarningLowPressure),
+                "a sealed suit should protect from vacuum");
+
+            modSuit.ForceDeactivate((suit, comp), true);
+            Assert.That(FeltPressure(), Is.LessThanOrEqualTo(Atmospherics.HazardLowPressure),
+                "the protection should end when the suit is unsealed");
+        });
+
+        await pair.CleanReturnAsync();
+    }
+
+    /// <summary>Every MODsuit protects its wearer from vacuum once sealed, except the loader, which is unsealed by design.</summary>
+    [Test]
+    public async Task EverySealedSuitProtectsFromVacuum()
+    {
+        await using var pair = await PoolManager.GetServerClient();
+        var server = pair.Server;
+        var entMan = server.EntMan;
+        var factory = server.ResolveDependency<IComponentFactory>();
+        var prototypes = server.ResolveDependency<IPrototypeManager>();
+        var modSuit = entMan.System<ModSuitSystem>();
+        var inventory = entMan.System<InventorySystem>();
+        var barotraumaSystem = entMan.System<BarotraumaSystem>();
+        var map = await pair.CreateTestMap();
+
+        await server.WaitAssertion(() =>
+        {
+            var ids = prototypes.EnumeratePrototypes<EntityPrototype>()
+                .Where(p => !p.Abstract && p.ID != "ClothingModsuitLoader" && p.TryComp<ModSuitComponent>(out _, factory))
+                .Select(p => p.ID)
+                .ToList();
+            Assert.That(ids, Is.Not.Empty);
+
+            Assert.Multiple(() =>
+            {
+                foreach (var id in ids)
+                {
+                    var human = entMan.SpawnEntity("MobHuman", map.GridCoords);
+                    var suit = entMan.SpawnEntity(id, map.GridCoords);
+                    Assert.That(inventory.TryEquip(human, suit, "back", silent: true, force: true), Is.True, id);
+
+                    var comp = entMan.GetComponent<ModSuitComponent>(suit);
+                    foreach (var slot in comp.PartEntities.Keys.ToList())
+                    {
+                        Assert.That(modSuit.TryDeployPart((suit, comp), slot, null, true), Is.True, $"{id}: {slot}");
+                    }
+
+                    modSuit.ForceActivate((suit, comp));
+                    var felt = barotraumaSystem.GetFeltLowPressure(human, entMan.GetComponent<BarotraumaComponent>(human), 1f);
+                    Assert.That(felt, Is.GreaterThan(Atmospherics.WarningLowPressure), $"{id} does not protect from vacuum when sealed");
+
+                    entMan.DeleteEntity(human);
+                }
+            });
         });
 
         await pair.CleanReturnAsync();
