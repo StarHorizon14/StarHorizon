@@ -3,6 +3,7 @@
   name: job-name-traumamedtech
   description: job-description-traumamedtech
   playTimeTracker: JobTraumaMedTech
+  salary: 60000
   whitelisted: true
   startingGear: TraumaMedTechGear
   alwaysUseSpawner: true
