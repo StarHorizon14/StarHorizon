@@ -5,9 +5,9 @@
   description: простой и удобный
   components:
   - type: Sprite
-    sprite: _StarHorizon/Clothing/Head/Hardsuits/damiro.rsi
+    sprite: _Horizon/Clothing/Head/Hardsuits/damiro.rsi
   - type: Clothing
-    sprite: _StarHorizon/Clothing/Head/Hardsuits/damiro.rsi
+    sprite: _Horizon/Clothing/Head/Hardsuits/damiro.rsi
   - type: PointLight
     color: "#9e1126"
   - type: PressureProtection

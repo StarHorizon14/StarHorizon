@@ -6,6 +6,6 @@
   description: Старая и грязная форма шахтёра.
   components:
   - type: Sprite
-    sprite: _StarHorizon/Clothing/Uniforms/minersuit.rsi
+    sprite: _Horizon/Clothing/Uniforms/minersuit.rsi
   - type: Clothing
-    sprite: _StarHorizon/Clothing/Uniforms/minersuit.rsi
+    sprite: _Horizon/Clothing/Uniforms/minersuit.rsi

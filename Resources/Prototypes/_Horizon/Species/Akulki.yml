@@ -266,89 +266,89 @@
 - type: humanoidBaseSprite
   id: MobAkulkiEars
   baseSprite:
-    sprite: _StarHorizon/Mobs/Species/Akulki/parts.rsi
+    sprite: _Horizon/Mobs/Species/Akulki/parts.rsi
     state: ears
 
 - type: humanoidBaseSprite
   id: MobAkulkiHead
   baseSprite:
-    sprite: _StarHorizon/Mobs/Species/Akulki/parts.rsi
+    sprite: _Horizon/Mobs/Species/Akulki/parts.rsi
     state: head_m
 
 - type: humanoidBaseSprite
   id: MobAkulkiHeadMale
   baseSprite:
-    sprite: _StarHorizon/Mobs/Species/Akulki/parts.rsi
+    sprite: _Horizon/Mobs/Species/Akulki/parts.rsi
     state: head_m
 
 - type: humanoidBaseSprite
   id: MobAkulkiHeadFemale
   baseSprite:
-    sprite: _StarHorizon/Mobs/Species/Akulki/parts.rsi
+    sprite: _Horizon/Mobs/Species/Akulki/parts.rsi
     state: head_f
 
 - type: humanoidBaseSprite
   id: MobAkulkiTorso
   baseSprite:
-    sprite: _StarHorizon/Mobs/Species/Akulki/parts.rsi
+    sprite: _Horizon/Mobs/Species/Akulki/parts.rsi
     state: torso_m
 
 - type: humanoidBaseSprite
   id: MobAkulkiTorsoMale
   baseSprite:
-    sprite: _StarHorizon/Mobs/Species/Akulki/parts.rsi
+    sprite: _Horizon/Mobs/Species/Akulki/parts.rsi
     state: torso_m
 
 - type: humanoidBaseSprite
   id: MobAkulkiTorsoFemale
   baseSprite:
-    sprite: _StarHorizon/Mobs/Species/Akulki/parts.rsi
+    sprite: _Horizon/Mobs/Species/Akulki/parts.rsi
     state: torso_f
 
 - type: humanoidBaseSprite
   id: MobAkulkiLLeg
   baseSprite:
-    sprite: _StarHorizon/Mobs/Species/Akulki/parts.rsi
+    sprite: _Horizon/Mobs/Species/Akulki/parts.rsi
     state: l_leg
 
 - type: humanoidBaseSprite
   id: MobAkulkiLArm
   baseSprite:
-    sprite: _StarHorizon/Mobs/Species/Akulki/parts.rsi
+    sprite: _Horizon/Mobs/Species/Akulki/parts.rsi
     state: l_arm
 
 - type: humanoidBaseSprite
   id: MobAkulkiLHand
   baseSprite:
-    sprite: _StarHorizon/Mobs/Species/Akulki/parts.rsi
+    sprite: _Horizon/Mobs/Species/Akulki/parts.rsi
     state: l_hand
 
 - type: humanoidBaseSprite
   id: MobAkulkiLFoot
   baseSprite:
-    sprite: _StarHorizon/Mobs/Species/Akulki/parts.rsi
+    sprite: _Horizon/Mobs/Species/Akulki/parts.rsi
     state: l_foot
 
 - type: humanoidBaseSprite
   id: MobAkulkiRLeg
   baseSprite:
-    sprite: _StarHorizon/Mobs/Species/Akulki/parts.rsi
+    sprite: _Horizon/Mobs/Species/Akulki/parts.rsi
     state: r_leg
 
 - type: humanoidBaseSprite
   id: MobAkulkiRArm
   baseSprite:
-    sprite: _StarHorizon/Mobs/Species/Akulki/parts.rsi
+    sprite: _Horizon/Mobs/Species/Akulki/parts.rsi
     state: r_arm
 
 - type: humanoidBaseSprite
   id: MobAkulkiRHand
   baseSprite:
-    sprite: _StarHorizon/Mobs/Species/Akulki/parts.rsi
+    sprite: _Horizon/Mobs/Species/Akulki/parts.rsi
     state: r_hand
 
 - type: humanoidBaseSprite
   id: MobAkulkiRFoot
   baseSprite:
-    sprite: _StarHorizon/Mobs/Species/Akulki/parts.rsi
+    sprite: _Horizon/Mobs/Species/Akulki/parts.rsi
     state: r_foot

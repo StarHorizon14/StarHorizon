@@ -6,7 +6,7 @@
   description: Просто розовое худи... Кажется, в нём умер ангел.
   components:
   - type: Sprite
-    sprite: _StarHorizon/Clothing/OuterClothing/Coats/hoodie.rsi
+    sprite: _Horizon/Clothing/OuterClothing/Coats/hoodie.rsi
   - type: Clothing
-    sprite: _StarHorizon/Clothing/OuterClothing/Coats/hoodie.rsi
+    sprite: _Horizon/Clothing/OuterClothing/Coats/hoodie.rsi
   - type: AllowSuitStorage

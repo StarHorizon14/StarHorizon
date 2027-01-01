@@ -6,7 +6,7 @@
   suffix: StarHorizon
   components:
     - type: Sprite
-      sprite: _StarHorizon/Objects/Devices/ertjuggernautidcard.rsi
+      sprite: _Horizon/Objects/Devices/ertjuggernautidcard.rsi
       layers:
         - state: ID_ERT_Juggernaut
     - type: Item

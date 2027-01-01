@@ -31,10 +31,10 @@
   - type: Clickable
   - type: InteractionOutline
   - type: Sprite
-    sprite: _StarHorizon/Objects/Specific/Fishing/fishing_spot.rsi
+    sprite: _Horizon/Objects/Specific/Fishing/fishing_spot.rsi
     state: water
   - type: Icon
-    sprite: _StarHorizon/Objects/Specific/Fishing/fishing_spot.rsi
+    sprite: _Horizon/Objects/Specific/Fishing/fishing_spot.rsi
     state: water
 
 - type: entity

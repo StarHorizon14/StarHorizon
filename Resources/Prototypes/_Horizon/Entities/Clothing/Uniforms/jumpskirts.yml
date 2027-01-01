@@ -95,9 +95,9 @@
   suffix: StarHorizon
   components:
   - type: Sprite
-    sprite: _StarHorizon/Clothing/Uniforms/Jumpskirt/ecmo.rsi
+    sprite: _Horizon/Clothing/Uniforms/Jumpskirt/ecmo.rsi
   - type: Clothing
-    sprite: _StarHorizon/Clothing/Uniforms/Jumpskirt/ecmo.rsi
+    sprite: _Horizon/Clothing/Uniforms/Jumpskirt/ecmo.rsi
 
 - type: entity
   parent: ClothingUniformSkirtBase
@@ -107,9 +107,9 @@
   description: Выдаётся почётным и опытным членам экипажа.
   components:
   - type: Sprite
-    sprite: _StarHorizon/Clothing/Uniforms/Jumpskirt/gold_captain_jumpskirt.rsi
+    sprite: _Horizon/Clothing/Uniforms/Jumpskirt/gold_captain_jumpskirt.rsi
   - type: Clothing
-    sprite: _StarHorizon/Clothing/Uniforms/Jumpskirt/gold_captain_jumpskirt.rsi
+    sprite: _Horizon/Clothing/Uniforms/Jumpskirt/gold_captain_jumpskirt.rsi
 
 - type: entity
   parent: ClothingUniformSkirtBase
@@ -119,9 +119,9 @@
   description: Классическая чёрная версия из плотной гидрофобной ткани. Чтобы не запачкать кровью.
   components:
   - type: Sprite
-    sprite: _StarHorizon/Clothing/Uniforms/Jumpskirt/blueshield_jumpskirt.rsi
+    sprite: _Horizon/Clothing/Uniforms/Jumpskirt/blueshield_jumpskirt.rsi
   - type: Clothing
-    sprite: _StarHorizon/Clothing/Uniforms/Jumpskirt/blueshield_jumpskirt.rsi
+    sprite: _Horizon/Clothing/Uniforms/Jumpskirt/blueshield_jumpskirt.rsi
 
 - type: entity
   parent: ClothingUniformSkirtBase
@@ -131,9 +131,9 @@
   description: Синяя версия из плотной гидрофобной ткани. Чтобы не запачкать кровью.
   components:
   - type: Sprite
-    sprite: _StarHorizon/Clothing/Uniforms/Jumpskirt/blueshield_jumpskirt_blue.rsi
+    sprite: _Horizon/Clothing/Uniforms/Jumpskirt/blueshield_jumpskirt_blue.rsi
   - type: Clothing
-    sprite: _StarHorizon/Clothing/Uniforms/Jumpskirt/blueshield_jumpskirt_blue.rsi
+    sprite: _Horizon/Clothing/Uniforms/Jumpskirt/blueshield_jumpskirt_blue.rsi
 
 - type: entity
   parent: ClothingUniformSkirtBase
@@ -143,9 +143,9 @@
   description: Маркер особо отличившихся сотрудников. Как и прочие версии, устойчива к крови и другим жидкостям.
   components:
   - type: Sprite
-    sprite: _StarHorizon/Clothing/Uniforms/Jumpskirt/blueshield_jumpskirt_white.rsi
+    sprite: _Horizon/Clothing/Uniforms/Jumpskirt/blueshield_jumpskirt_white.rsi
   - type: Clothing
-    sprite: _StarHorizon/Clothing/Uniforms/Jumpskirt/blueshield_jumpskirt_white.rsi
+    sprite: _Horizon/Clothing/Uniforms/Jumpskirt/blueshield_jumpskirt_white.rsi
 
 - type: entity
   parent: ClothingUniformSkirtBase

@@ -48,10 +48,10 @@
   suffix: StarHorizon
   components:
   - type: Item
-    sprite: _StarHorizon/Objects/Specific/Medical/ertjuggernautmedipen.rsi
+    sprite: _Horizon/Objects/Specific/Medical/ertjuggernautmedipen.rsi
     size: Normal
   - type: Sprite
-    sprite: _StarHorizon/Objects/Specific/Medical/ertjuggernautmedipen.rsi
+    sprite: _Horizon/Objects/Specific/Medical/ertjuggernautmedipen.rsi
     layers:
     - state: red
       map: [ "enum.SolutionContainerLayers.Fill" ]
@@ -103,10 +103,10 @@
   suffix: StarHorizon
   components:
   - type: Item
-    sprite: _StarHorizon/Objects/Specific/Medical/ertjuggernautmedipen.rsi
+    sprite: _Horizon/Objects/Specific/Medical/ertjuggernautmedipen.rsi
     size: Normal
   - type: Sprite
-    sprite: _StarHorizon/Objects/Specific/Medical/ertjuggernautmedipen.rsi
+    sprite: _Horizon/Objects/Specific/Medical/ertjuggernautmedipen.rsi
     layers:
     - state: orange
       map: [ "enum.SolutionContainerLayers.Fill" ]
@@ -164,10 +164,10 @@
   suffix: StarHorizon
   components:
   - type: Item
-    sprite: _StarHorizon/Objects/Specific/Medical/ertjuggernautmedipen.rsi
+    sprite: _Horizon/Objects/Specific/Medical/ertjuggernautmedipen.rsi
     size: Small
   - type: Sprite
-    sprite: _StarHorizon/Objects/Specific/Medical/ertjuggernautmedipen.rsi
+    sprite: _Horizon/Objects/Specific/Medical/ertjuggernautmedipen.rsi
     layers:
     - state: dark_green
       map: [ "enum.SolutionContainerLayers.Fill" ]
@@ -211,10 +211,10 @@
   suffix: StarHorizon
   components:
   - type: Item
-    sprite: _StarHorizon/Objects/Specific/Medical/ertjuggernautmedipen.rsi
+    sprite: _Horizon/Objects/Specific/Medical/ertjuggernautmedipen.rsi
     size: Small
   - type: Sprite
-    sprite: _StarHorizon/Objects/Specific/Medical/ertjuggernautmedipen.rsi
+    sprite: _Horizon/Objects/Specific/Medical/ertjuggernautmedipen.rsi
     layers:
     - state: light_green
       map: [ "enum.SolutionContainerLayers.Fill" ]
@@ -256,10 +256,10 @@
   suffix: StarHorizon
   components:
   - type: Item
-    sprite: _StarHorizon/Objects/Specific/Medical/ertjuggernautmedipen.rsi
+    sprite: _Horizon/Objects/Specific/Medical/ertjuggernautmedipen.rsi
     size: Small
   - type: Sprite
-    sprite: _StarHorizon/Objects/Specific/Medical/ertjuggernautmedipen.rsi
+    sprite: _Horizon/Objects/Specific/Medical/ertjuggernautmedipen.rsi
     layers:
     - state: brown
       map: [ "enum.SolutionContainerLayers.Fill" ]

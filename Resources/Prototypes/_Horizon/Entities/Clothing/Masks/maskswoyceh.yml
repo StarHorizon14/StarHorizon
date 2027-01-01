@@ -5,9 +5,9 @@
   description: Респираторный противогаз, покрывающий левую половину лица. Изготовлен в единичном экземпляре для некоего Воцеха.
   components:
   - type: Sprite
-    sprite: _StarHorizon/Clothing/Masks/gasmaskWoyceh.rsi
+    sprite: _Horizon/Clothing/Masks/gasmaskWoyceh.rsi
   - type: Clothing
-    sprite: _StarHorizon/Clothing/Masks/gasmaskWoyceh.rsi
+    sprite: _Horizon/Clothing/Masks/gasmaskWoyceh.rsi
   - type: FlashImmunity
   - type: EyeProtection
   - type: Armor

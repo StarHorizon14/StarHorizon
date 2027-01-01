@@ -6,9 +6,9 @@
   suffix: StarHorizon
   components:
   - type: Sprite
-    sprite: _StarHorizon/Clothing/Head/Hardsuits/centspace.rsi
+    sprite: _Horizon/Clothing/Head/Hardsuits/centspace.rsi
   - type: Clothing
-    sprite: _StarHorizon/Clothing/Head/Hardsuits/centspace.rsi
+    sprite: _Horizon/Clothing/Head/Hardsuits/centspace.rsi
   - type: PressureProtection
     highPressureMultiplier: 0.3
     lowPressureMultiplier: 1000
@@ -31,9 +31,9 @@
   suffix: StarHorizon
   components:
   - type: Sprite
-    sprite: _StarHorizon/Clothing/Head/Hardsuits/shadowdark.rsi
+    sprite: _Horizon/Clothing/Head/Hardsuits/shadowdark.rsi
   - type: Clothing
-    sprite: _StarHorizon/Clothing/Head/Hardsuits/shadowdark.rsi
+    sprite: _Horizon/Clothing/Head/Hardsuits/shadowdark.rsi
   - type: PointLight
     color: violet
     radius: 7
@@ -46,9 +46,9 @@
   categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
-    sprite: _StarHorizon/Clothing/Head/Hardsuits/blueshield.rsi
+    sprite: _Horizon/Clothing/Head/Hardsuits/blueshield.rsi
   - type: Clothing
-    sprite: _StarHorizon/Clothing/Head/Hardsuits/blueshield.rsi
+    sprite: _Horizon/Clothing/Head/Hardsuits/blueshield.rsi
   - type: PointLight
     color: blue
 
@@ -59,9 +59,9 @@
   description: древний шлем
   components:
   - type: Sprite
-    sprite: _StarHorizon/Clothing/Head/Hardsuits/old.rsi
+    sprite: _Horizon/Clothing/Head/Hardsuits/old.rsi
   - type: Clothing
-    sprite: _StarHorizon/Clothing/Head/Hardsuits/old.rsi
+    sprite: _Horizon/Clothing/Head/Hardsuits/old.rsi
   - type: PointLight
     color: "#ffdbad"
   - type: PressureProtection
@@ -75,9 +75,9 @@
   description: защищает от всего
   components:
   - type: Sprite
-    sprite: _StarHorizon/Clothing/Head/Hardsuits/indeep.rsi
+    sprite: _Horizon/Clothing/Head/Hardsuits/indeep.rsi
   - type: Clothing
-    sprite: _StarHorizon/Clothing/Head/Hardsuits/indeep.rsi
+    sprite: _Horizon/Clothing/Head/Hardsuits/indeep.rsi
   - type: PNV
     color: "#CC5500"
   - type: PressureProtection
@@ -91,9 +91,9 @@
   description: защищает от всего
   components:
   - type: Sprite
-    sprite: _StarHorizon/Clothing/Head/Hardsuits/indeep2.rsi
+    sprite: _Horizon/Clothing/Head/Hardsuits/indeep2.rsi
   - type: Clothing
-    sprite: _StarHorizon/Clothing/Head/Hardsuits/indeep2.rsi
+    sprite: _Horizon/Clothing/Head/Hardsuits/indeep2.rsi
   - type: PointLight
     color: "#CC5500"
   - type: PressureProtection
@@ -107,9 +107,9 @@
   description: старая модель
   components:
   - type: Sprite
-    sprite: _StarHorizon/Clothing/Head/Hardsuits/fight.rsi
+    sprite: _Horizon/Clothing/Head/Hardsuits/fight.rsi
   - type: Clothing
-    sprite: _StarHorizon/Clothing/Head/Hardsuits/fight.rsi
+    sprite: _Horizon/Clothing/Head/Hardsuits/fight.rsi
   - type: PointLight
     color: "#F4C430"
   - type: PressureProtection
@@ -124,9 +124,9 @@
   description: прочный, удобный, красивый
   components:
   - type: Sprite
-    sprite: _StarHorizon/Clothing/Head/Hardsuits/syndicateramzi.rsi
+    sprite: _Horizon/Clothing/Head/Hardsuits/syndicateramzi.rsi
   - type: Clothing
-    sprite: _StarHorizon/Clothing/Head/Hardsuits/syndicateramzi.rsi
+    sprite: _Horizon/Clothing/Head/Hardsuits/syndicateramzi.rsi
   - type: PointLight
     color: "#F4C430"
   - type: PressureProtection
@@ -140,9 +140,9 @@
   description: красный шлем,выглядит опасно
   components:
   - type: Sprite
-    sprite: _StarHorizon/Clothing/Head/Hardsuits/cybersunhelmet.rsi
+    sprite: _Horizon/Clothing/Head/Hardsuits/cybersunhelmet.rsi
   - type: Clothing
-    sprite: _StarHorizon/Clothing/Head/Hardsuits/cybersunhelmet.rsi
+    sprite: _Horizon/Clothing/Head/Hardsuits/cybersunhelmet.rsi
   - type: PointLight
     color: "#FFF5EE"
   - type: PressureProtection
@@ -156,9 +156,9 @@
   description: черный как и душа
   components:
   - type: Sprite
-    sprite: _StarHorizon/Clothing/Head/Hardsuits/corpsec.rsi
+    sprite: _Horizon/Clothing/Head/Hardsuits/corpsec.rsi
   - type: Clothing
-    sprite: _StarHorizon/Clothing/Head/Hardsuits/corpsec.rsi
+    sprite: _Horizon/Clothing/Head/Hardsuits/corpsec.rsi
   - type: PointLight
     color: "#FFA812"
   - type: PressureProtection
@@ -172,9 +172,9 @@
   description: снабжен ПНВ
   components:
   - type: Sprite
-    sprite: _StarHorizon/Clothing/Head/Hardsuits/hardsuit.rsi
+    sprite: _Horizon/Clothing/Head/Hardsuits/hardsuit.rsi
   - type: Clothing
-    sprite: _StarHorizon/Clothing/Head/Hardsuits/hardsuit.rsi
+    sprite: _Horizon/Clothing/Head/Hardsuits/hardsuit.rsi
   - type: PNV
     color: "#CC5500"
   - type: PressureProtection
@@ -188,9 +188,9 @@
   description: снабжен ПНВ
   components:
   - type: Sprite
-    sprite: _StarHorizon/Clothing/Head/Hardsuits/hardsuitelite.rsi
+    sprite: _Horizon/Clothing/Head/Hardsuits/hardsuitelite.rsi
   - type: Clothing
-    sprite: _StarHorizon/Clothing/Head/Hardsuits/hardsuitelite.rsi
+    sprite: _Horizon/Clothing/Head/Hardsuits/hardsuitelite.rsi
   - type: PNV
     color: "#CC5500"
   - type: PressureProtection
@@ -204,9 +204,9 @@
   description: снабжен ПНВ
   components:
   - type: Sprite
-    sprite: _StarHorizon/Clothing/Head/Hardsuits/zhanshi.rsi
+    sprite: _Horizon/Clothing/Head/Hardsuits/zhanshi.rsi
   - type: Clothing
-    sprite: _StarHorizon/Clothing/Head/Hardsuits/zhanshi.rsi
+    sprite: _Horizon/Clothing/Head/Hardsuits/zhanshi.rsi
   - type: PNV
     color: "#CC5500"
   - type: PressureProtection

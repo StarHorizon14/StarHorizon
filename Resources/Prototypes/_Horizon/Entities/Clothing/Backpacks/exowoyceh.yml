@@ -5,7 +5,7 @@
   description: Экспериментальный образец грузового экзоскелета. В нём устранены конструктивные недостатки, кардинально снижавшие подвижность.
   components:
   - type: Sprite
-    sprite: _StarHorizon/Clothing/Backpacks/exowoyceh.rsi
+    sprite: _Horizon/Clothing/Backpacks/exowoyceh.rsi
   - type: ClothingSpeedModifier
     walkModifier: 1.10
     sprintModifier: 1.30

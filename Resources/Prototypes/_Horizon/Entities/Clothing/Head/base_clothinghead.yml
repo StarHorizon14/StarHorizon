@@ -6,9 +6,9 @@
   suffix: StarHorizon
   components:
   - type: Sprite
-    sprite: _StarHorizon/Clothing/Head/stellnya.rsi
+    sprite: _Horizon/Clothing/Head/stellnya.rsi
   - type: Clothing
-    sprite: _StarHorizon/Clothing/Head/stellnya.rsi
+    sprite: _Horizon/Clothing/Head/stellnya.rsi
   - type: AddAccentClothing
     accent: OwOAccent
 
@@ -19,9 +19,9 @@
   description: Красивый венок, созданный для роскошных свадеб.
   components:
   - type: Sprite
-    sprite: _StarHorizon/Clothing/Head/weddingveil.rsi
+    sprite: _Horizon/Clothing/Head/weddingveil.rsi
   - type: Clothing
-    sprite: _StarHorizon/Clothing/Head/weddingveil.rsi
+    sprite: _Horizon/Clothing/Head/weddingveil.rsi
 
 - type: entity
   parent: ClothingHeadBase
@@ -30,6 +30,6 @@
   description: Цветочный венок.
   components:
   - type: Sprite
-    sprite: _StarHorizon/Clothing/Head/veil.rsi
+    sprite: _Horizon/Clothing/Head/veil.rsi
   - type: Clothing
-    sprite: _StarHorizon/Clothing/Head/veil.rsi
+    sprite: _Horizon/Clothing/Head/veil.rsi

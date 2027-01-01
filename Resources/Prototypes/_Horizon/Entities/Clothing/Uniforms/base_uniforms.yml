@@ -6,9 +6,9 @@
   suffix: StarHorizon
   components:
   - type: Sprite
-    sprite: _StarHorizon/Clothing/Uniforms/weddingdress.rsi
+    sprite: _Horizon/Clothing/Uniforms/weddingdress.rsi
   - type: Clothing
-    sprite: _StarHorizon/Clothing/Uniforms/weddingdress.rsi
+    sprite: _Horizon/Clothing/Uniforms/weddingdress.rsi
 
 - type: entity
   parent: ClothingUniformBase
@@ -18,9 +18,9 @@
   suffix: StarHorizon
   components:
   - type: Sprite
-    sprite: _StarHorizon/Clothing/Uniforms/weddingtuxedo.rsi
+    sprite: _Horizon/Clothing/Uniforms/weddingtuxedo.rsi
   - type: Clothing
-    sprite: _StarHorizon/Clothing/Uniforms/weddingtuxedo.rsi
+    sprite: _Horizon/Clothing/Uniforms/weddingtuxedo.rsi
 
 - type: entity
   parent: ClothingUniformSkirtBase
@@ -30,9 +30,9 @@
   suffix: StarHorizon
   components:
     - type: Sprite
-      sprite: _StarHorizon/Clothing/Uniforms/Jumpskirt/femalejapaneschoolblue.rsi
+      sprite: _Horizon/Clothing/Uniforms/Jumpskirt/femalejapaneschoolblue.rsi
     - type: Clothing
-      sprite: _StarHorizon/Clothing/Uniforms/Jumpskirt/femalejapaneschoolblue.rsi
+      sprite: _Horizon/Clothing/Uniforms/Jumpskirt/femalejapaneschoolblue.rsi
 
 - type: entity
   parent: ClothingUniformJumpskirtFemaleJapaneSchoolBlue
@@ -42,9 +42,9 @@
   suffix: StarHorizon
   components:
     - type: Sprite
-      sprite: _StarHorizon/Clothing/Uniforms/Jumpskirt/femalejapaneschoolwhite.rsi
+      sprite: _Horizon/Clothing/Uniforms/Jumpskirt/femalejapaneschoolwhite.rsi
     - type: Clothing
-      sprite: _StarHorizon/Clothing/Uniforms/Jumpskirt/femalejapaneschoolwhite.rsi
+      sprite: _Horizon/Clothing/Uniforms/Jumpskirt/femalejapaneschoolwhite.rsi
 
 - type: entity
   parent: ClothingUniformJumpskirtFemaleJapaneSchoolBlue
@@ -53,9 +53,9 @@
   suffix: StarHorizon
   components:
     - type: Sprite
-      sprite: _StarHorizon/Clothing/Uniforms/Jumpskirt/femalejapaneschoolbrown.rsi
+      sprite: _Horizon/Clothing/Uniforms/Jumpskirt/femalejapaneschoolbrown.rsi
     - type: Clothing
-      sprite: _StarHorizon/Clothing/Uniforms/Jumpskirt/femalejapaneschoolbrown.rsi
+      sprite: _Horizon/Clothing/Uniforms/Jumpskirt/femalejapaneschoolbrown.rsi
 
 - type: entity
   parent: ClothingUniformJumpskirtFemaleJapaneSchoolBlue
@@ -64,9 +64,9 @@
   suffix: StarHorizon
   components:
     - type: Sprite
-      sprite: _StarHorizon/Clothing/Uniforms/Jumpskirt/femalejapaneschoolpurpish.rsi
+      sprite: _Horizon/Clothing/Uniforms/Jumpskirt/femalejapaneschoolpurpish.rsi
     - type: Clothing
-      sprite: _StarHorizon/Clothing/Uniforms/Jumpskirt/femalejapaneschoolpurpish.rsi
+      sprite: _Horizon/Clothing/Uniforms/Jumpskirt/femalejapaneschoolpurpish.rsi
 
 - type: entity
   parent: ClothingUniformJumpskirtFemaleJapaneSchoolBlue
@@ -76,9 +76,9 @@
   description: Розовый спортивный костюм с белыми полосами.
   components:
     - type: Sprite
-      sprite: _StarHorizon/Clothing/Uniforms/Jumpskirt/purplewhitestripsportsuit.rsi
+      sprite: _Horizon/Clothing/Uniforms/Jumpskirt/purplewhitestripsportsuit.rsi
     - type: Clothing
-      sprite: _StarHorizon/Clothing/Uniforms/Jumpskirt/purplewhitestripsportsuit.rsi
+      sprite: _Horizon/Clothing/Uniforms/Jumpskirt/purplewhitestripsportsuit.rsi
 
 - type: entity
   parent: ClothingUniformJumpskirtFemaleJapaneSchoolBlue
@@ -88,9 +88,9 @@
   suffix: StarHorizon
   components:
     - type: Sprite
-      sprite: _StarHorizon/Clothing/Uniforms/Jumpskirt/redveryloosedress.rsi
+      sprite: _Horizon/Clothing/Uniforms/Jumpskirt/redveryloosedress.rsi
     - type: Clothing
-      sprite: _StarHorizon/Clothing/Uniforms/Jumpskirt/redveryloosedress.rsi
+      sprite: _Horizon/Clothing/Uniforms/Jumpskirt/redveryloosedress.rsi
 
 - type: entity
   parent: ClothingUniformBase
@@ -100,9 +100,9 @@
   suffix: StarHorizon
   components:
     - type: Sprite
-      sprite: _StarHorizon/Clothing/Uniforms/Jumpsuit/strangebunnysuit.rsi
+      sprite: _Horizon/Clothing/Uniforms/Jumpsuit/strangebunnysuit.rsi
     - type: Clothing
-      sprite: _StarHorizon/Clothing/Uniforms/Jumpsuit/strangebunnysuit.rsi
+      sprite: _Horizon/Clothing/Uniforms/Jumpsuit/strangebunnysuit.rsi
 
 - type: entity
   parent: ClothingUniformJumpsuitStrangeBunny
@@ -112,9 +112,9 @@
   suffix: StarHorizon
   components:
     - type: Sprite
-      sprite: _StarHorizon/Clothing/Uniforms/Jumpsuit/redgalaxysuit.rsi
+      sprite: _Horizon/Clothing/Uniforms/Jumpsuit/redgalaxysuit.rsi
     - type: Clothing
-      sprite: _StarHorizon/Clothing/Uniforms/Jumpsuit/redgalaxysuit.rsi
+      sprite: _Horizon/Clothing/Uniforms/Jumpsuit/redgalaxysuit.rsi
 
 - type: entity
   parent: ClothingUniformJumpsuitStrangeBunny
@@ -124,9 +124,9 @@
   suffix: StarHorizon
   components:
     - type: Sprite
-      sprite: _StarHorizon/Clothing/Uniforms/Jumpsuit/bluegalaxysuit.rsi
+      sprite: _Horizon/Clothing/Uniforms/Jumpsuit/bluegalaxysuit.rsi
     - type: Clothing
-      sprite: _StarHorizon/Clothing/Uniforms/Jumpsuit/bluegalaxysuit.rsi
+      sprite: _Horizon/Clothing/Uniforms/Jumpsuit/bluegalaxysuit.rsi
 
 - type: entity
   parent: ClothingUniformJumpsuitStrangeBunny
@@ -136,9 +136,9 @@
   suffix: StarHorizon
   components:
     - type: Sprite
-      sprite: _StarHorizon/Clothing/Uniforms/Jumpsuit/malejapaneblackschool.rsi
+      sprite: _Horizon/Clothing/Uniforms/Jumpsuit/malejapaneblackschool.rsi
     - type: Clothing
-      sprite: _StarHorizon/Clothing/Uniforms/Jumpsuit/malejapaneblackschool.rsi
+      sprite: _Horizon/Clothing/Uniforms/Jumpsuit/malejapaneblackschool.rsi
 
 - type: entity
   parent: ClothingUniformJumpsuitStrangeBunny
@@ -148,9 +148,9 @@
   suffix: StarHorizon
   components:
     - type: Sprite
-      sprite: _StarHorizon/Clothing/Uniforms/Jumpsuit/bluewaterswimsuit.rsi
+      sprite: _Horizon/Clothing/Uniforms/Jumpsuit/bluewaterswimsuit.rsi
     - type: Clothing
-      sprite: _StarHorizon/Clothing/Uniforms/Jumpsuit/bluewaterswimsuit.rsi
+      sprite: _Horizon/Clothing/Uniforms/Jumpsuit/bluewaterswimsuit.rsi
 
 - type: entity
   parent: ClothingUniformJumpsuitStrangeBunny
@@ -160,9 +160,9 @@
   suffix: StarHorizon
   components:
     - type: Sprite
-      sprite: _StarHorizon/Clothing/Uniforms/Jumpsuit/blackwhitestripesportsuit.rsi
+      sprite: _Horizon/Clothing/Uniforms/Jumpsuit/blackwhitestripesportsuit.rsi
     - type: Clothing
-      sprite: _StarHorizon/Clothing/Uniforms/Jumpsuit/blackwhitestripesportsuit.rsi
+      sprite: _Horizon/Clothing/Uniforms/Jumpsuit/blackwhitestripesportsuit.rsi
 
 - type: entity
   parent: ClothingUniformBase

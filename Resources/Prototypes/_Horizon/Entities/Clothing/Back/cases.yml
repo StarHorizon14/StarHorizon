@@ -6,11 +6,11 @@
   suffix: StarHorizon
   components:
   - type: Sprite
-    sprite: _StarHorizon/Clothing/Back/Backpacks/guitarcase.rsi
+    sprite: _Horizon/Clothing/Back/Backpacks/guitarcase.rsi
   - type: Clothing
-    sprite: _StarHorizon/Clothing/Back/Backpacks/guitarcase.rsi
+    sprite: _Horizon/Clothing/Back/Backpacks/guitarcase.rsi
   - type: Item
-    sprite: _StarHorizon/Clothing/Back/Backpacks/guitarcase.rsi
+    sprite: _Horizon/Clothing/Back/Backpacks/guitarcase.rsi
     size: Ginormous
   - type: Storage
     maxItemSize: Huge
@@ -46,7 +46,7 @@
     grid:
     - 0,0,5,3
   - type: Sprite
-    sprite: _StarHorizon/Clothing/Back/Backpack/pokercase.rsi
+    sprite: _Horizon/Clothing/Back/Backpack/pokercase.rsi
     state: icon
   - type: Item
-    sprite: _StarHorizon/Clothing/Back/Backpack/pokercase.rsi
+    sprite: _Horizon/Clothing/Back/Backpack/pokercase.rsi

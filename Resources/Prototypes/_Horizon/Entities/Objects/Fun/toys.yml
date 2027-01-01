@@ -8,11 +8,11 @@
   - type: StaticPrice
     price: 50
   - type: Sprite
-    sprite: _StarHorizon/Objects/Fun/plushierobomechanic.rsi
+    sprite: _Horizon/Objects/Fun/plushierobomechanic.rsi
     state: icon
   - type: Item
     size: Small
-    sprite: _StarHorizon/Objects/Fun/plushierobomechanic.rsi
+    sprite: _Horizon/Objects/Fun/plushierobomechanic.rsi
   - type: Extractable
     juiceSolution:
       reagents:
@@ -31,11 +31,11 @@
   - type: StaticPrice
     price: 50
   - type: Sprite
-    sprite: _StarHorizon/Objects/Fun/plushieparamedic.rsi
+    sprite: _Horizon/Objects/Fun/plushieparamedic.rsi
     state: icon
   - type: Item
     size: Small
-    sprite: _StarHorizon/Objects/Fun/plushieparamedic.rsi
+    sprite: _Horizon/Objects/Fun/plushieparamedic.rsi
 
 - type: entity
   parent: BasePlushie
@@ -47,11 +47,11 @@
   - type: StaticPrice
     price: 50
   - type: Sprite
-    sprite: _StarHorizon/Objects/Fun/plushiechemist.rsi
+    sprite: _Horizon/Objects/Fun/plushiechemist.rsi
     state: icon
   - type: Item
     size: Small
-    sprite: _StarHorizon/Objects/Fun/plushiechemist.rsi
+    sprite: _Horizon/Objects/Fun/plushiechemist.rsi
 
 - type: entity
   parent: BasePlushie
@@ -63,11 +63,11 @@
   - type: StaticPrice
     price: 50
   - type: Sprite
-    sprite: _StarHorizon/Objects/Fun/plushiedemocracyeagle.rsi
+    sprite: _Horizon/Objects/Fun/plushiedemocracyeagle.rsi
     state: eagle
   - type: Item
     size: Small
-    sprite: _StarHorizon/Objects/Fun/plushiedemocracyeagle.rsi
+    sprite: _Horizon/Objects/Fun/plushiedemocracyeagle.rsi
   - type: EmitSoundOnUse
     sound:
       path: /Audio/_StarHorizon/Items/Toys/WHATTHEFUCKISTHEKILOMETER.ogg
@@ -94,11 +94,11 @@
   - type: StaticPrice
     price: 50
   - type: Sprite
-    sprite: _StarHorizon/Objects/Fun/plushieammayakiama.rsi
+    sprite: _Horizon/Objects/Fun/plushieammayakiama.rsi
     state: icon
   - type: Item
     size: Small
-    sprite: _StarHorizon/Objects/Fun/plushieammayakiama.rsi
+    sprite: _Horizon/Objects/Fun/plushieammayakiama.rsi
   - type: EmitSoundOnUse
     sound:
       path: /Audio/_StarHorizon/Items/Toys/nya1.ogg
@@ -133,11 +133,11 @@
   - type: StaticPrice
     price: 50
   - type: Sprite
-    sprite: _StarHorizon/Objects/Fun/plushiepaintor.rsi
+    sprite: _Horizon/Objects/Fun/plushiepaintor.rsi
     state: icon
   - type: Item
     size: Small
-    sprite: _StarHorizon/Objects/Fun/plushiepaintor.rsi
+    sprite: _Horizon/Objects/Fun/plushiepaintor.rsi
   - type: Storage
     maxItemSize: Small
     grid:
@@ -178,7 +178,7 @@
       collection: PaintorUse
   - type: Clothing
     quickEquip: false
-    sprite: _StarHorizon/Objects/Fun/plushiepaintor.rsi
+    sprite: _Horizon/Objects/Fun/plushiepaintor.rsi
     slots:
     - HEAD
 
@@ -192,11 +192,11 @@
   - type: StaticPrice
     price: 50
   - type: Sprite
-    sprite: _StarHorizon/Objects/Fun/plushieselectionist.rsi
+    sprite: _Horizon/Objects/Fun/plushieselectionist.rsi
     state: icon
   - type: Item
     size: Small
-    sprite: _StarHorizon/Objects/Fun/plushieselectionist.rsi
+    sprite: _Horizon/Objects/Fun/plushieselectionist.rsi
   - type: Storage
     maxItemSize: Small
     grid:
@@ -230,11 +230,11 @@
   - type: StaticPrice
     price: 50
   - type: Sprite
-    sprite: _StarHorizon/Objects/Fun/plushiecadet.rsi
+    sprite: _Horizon/Objects/Fun/plushiecadet.rsi
     state: icon
   - type: Item
     size: Small
-    sprite: _StarHorizon/Objects/Fun/plushiecadet.rsi
+    sprite: _Horizon/Objects/Fun/plushiecadet.rsi
 
 - type: entity
   parent: BasePlushie
@@ -246,11 +246,11 @@
   - type: StaticPrice
     price: 50
   - type: Sprite
-    sprite: _StarHorizon/Objects/Fun/plushiefelfos.rsi
+    sprite: _Horizon/Objects/Fun/plushiefelfos.rsi
     state: icon
   - type: Item
     size: Small
-    sprite: _StarHorizon/Objects/Fun/plushiefelfos.rsi
+    sprite: _Horizon/Objects/Fun/plushiefelfos.rsi
 
 - type: entity
   parent: BasePlushie
@@ -262,11 +262,11 @@
   - type: StaticPrice
     price: 50
   - type: Sprite
-    sprite: _StarHorizon/Objects/Fun/plushieadv.rsi
+    sprite: _Horizon/Objects/Fun/plushieadv.rsi
     state: icon
   - type: Item
     size: Small
-    sprite: _StarHorizon/Objects/Fun/plushieadv.rsi
+    sprite: _Horizon/Objects/Fun/plushieadv.rsi
   - type: EmitSoundOnUse
     sound:
       path: /Audio/_StarHorizon/Items/Toys/vulp_exclaim.ogg
@@ -293,11 +293,11 @@
   - type: StaticPrice
     price: 50
   - type: Sprite
-    sprite: _StarHorizon/Objects/Fun/plushiefelsci.rsi
+    sprite: _Horizon/Objects/Fun/plushiefelsci.rsi
     state: icon
   - type: Item
     size: Small
-    sprite: _StarHorizon/Objects/Fun/plushiefelsci.rsi
+    sprite: _Horizon/Objects/Fun/plushiefelsci.rsi
 
 - type: entity
   parent: BasePlushie
@@ -309,11 +309,11 @@
   - type: StaticPrice
     price: 50
   - type: Sprite
-    sprite: _StarHorizon/Objects/Fun/plushienukemar.rsi
+    sprite: _Horizon/Objects/Fun/plushienukemar.rsi
     state: icon
   - type: Item
     size: Small
-    sprite: _StarHorizon/Objects/Fun/plushienukemar.rsi
+    sprite: _Horizon/Objects/Fun/plushienukemar.rsi
   - type: PointLight
     netsync: false
     radius: 1.5
@@ -330,11 +330,11 @@
   - type: StaticPrice
     price: 50
   - type: Sprite
-    sprite: _StarHorizon/Objects/Fun/plushienukecom.rsi
+    sprite: _Horizon/Objects/Fun/plushienukecom.rsi
     state: icon
   - type: Item
     size: Small
-    sprite: _StarHorizon/Objects/Fun/plushienukecom.rsi
+    sprite: _Horizon/Objects/Fun/plushienukecom.rsi
   - type: PointLight
     netsync: false
     radius: 1.5
@@ -351,11 +351,11 @@
   - type: StaticPrice
     price: 50
   - type: Sprite
-    sprite: _StarHorizon/Objects/Fun/plushienukemed.rsi
+    sprite: _Horizon/Objects/Fun/plushienukemed.rsi
     state: icon
   - type: Item
     size: Small
-    sprite: _StarHorizon/Objects/Fun/plushienukemed.rsi
+    sprite: _Horizon/Objects/Fun/plushienukemed.rsi
   - type: PointLight
     netsync: false
     radius: 1.5
@@ -372,11 +372,11 @@
   - type: StaticPrice
     price: 50
   - type: Sprite
-    sprite: _StarHorizon/Objects/Fun/plushienukejagg.rsi
+    sprite: _Horizon/Objects/Fun/plushienukejagg.rsi
     state: icon
   - type: Item
     size: Small
-    sprite: _StarHorizon/Objects/Fun/plushienukejagg.rsi
+    sprite: _Horizon/Objects/Fun/plushienukejagg.rsi
   - type: PointLight
     netsync: false
     radius: 1.5
@@ -393,11 +393,11 @@
   - type: StaticPrice
     price: 50
   - type: Sprite
-    sprite: _StarHorizon/Objects/Fun/plushieinquizitor.rsi
+    sprite: _Horizon/Objects/Fun/plushieinquizitor.rsi
     state: icon
   - type: Item
     size: Small
-    sprite: _StarHorizon/Objects/Fun/plushieinquizitor.rsi
+    sprite: _Horizon/Objects/Fun/plushieinquizitor.rsi
   - type: EmitSoundOnLand
     sound:
       collection: InquizitorUse
@@ -421,11 +421,11 @@
   - type: StaticPrice
     price: 50
   - type: Sprite
-    sprite: _StarHorizon/Objects/Fun/plushiedivers.rsi
+    sprite: _Horizon/Objects/Fun/plushiedivers.rsi
     state: icon
   - type: Item
     size: Small
-    sprite: _StarHorizon/Objects/Fun/plushiedivers.rsi
+    sprite: _Horizon/Objects/Fun/plushiedivers.rsi
 
 - type: entity
   parent: BasePlushie
@@ -470,11 +470,11 @@
     - type: StaticPrice
       price: 50
     - type: Sprite
-      sprite: _StarHorizon/Objects/Fun/plushbunnyx.rsi
+      sprite: _Horizon/Objects/Fun/plushbunnyx.rsi
       state: icon
     - type: Item
       size: Small
-      sprite: _StarHorizon/Objects/Fun/plushbunnyx.rsi
+      sprite: _Horizon/Objects/Fun/plushbunnyx.rsi
 
 - type: entity
   parent: BaseItem
@@ -484,10 +484,10 @@
   suffix: StarHorizon
   components:
   - type: Sprite
-    sprite: _StarHorizon/Objects/Fun/plushielemird.rsi
+    sprite: _Horizon/Objects/Fun/plushielemird.rsi
     state: icon
   - type: Item
-    sprite: _StarHorizon/Objects/Fun/plushielemird.rsi
+    sprite: _Horizon/Objects/Fun/plushielemird.rsi
   - type: EmitSoundOnUse
     sound:
       collection: PlushieLemird
@@ -508,7 +508,7 @@
       collection: PlushieLemird
   - type: Clothing
     quickEquip: false
-    sprite: _StarHorizon/Objects/Fun/plushielemird.rsi
+    sprite: _Horizon/Objects/Fun/plushielemird.rsi
     slots:
     - HEAD
 
@@ -520,13 +520,13 @@
   suffix: StarHorizon
   components:
   - type: Sprite
-    sprite: _StarHorizon/Objects/Fun/plushielemirdschoolgirl.rsi
+    sprite: _Horizon/Objects/Fun/plushielemirdschoolgirl.rsi
     state: icon
   - type: Item
-    sprite: _StarHorizon/Objects/Fun/plushielemirdschoolgirl.rsi
+    sprite: _Horizon/Objects/Fun/plushielemirdschoolgirl.rsi
   - type: Clothing
     quickEquip: false
-    sprite: _StarHorizon/Objects/Fun/plushielemirdschoolgirl.rsi
+    sprite: _Horizon/Objects/Fun/plushielemirdschoolgirl.rsi
     slots:
     - HEAD
 
@@ -538,11 +538,11 @@
   suffix: StarHorizon
   components:
   - type: Sprite
-    sprite: _StarHorizon/Objects/Fun/plushielemird3.rsi
+    sprite: _Horizon/Objects/Fun/plushielemird3.rsi
     state: icon
   - type: Item
     size: Small
-    sprite: _StarHorizon/Objects/Fun/plushielemird3.rsi
+    sprite: _Horizon/Objects/Fun/plushielemird3.rsi
   - type: StaticPrice
     price: 1500
   - type: PointLight
@@ -561,10 +561,10 @@
   - type: StaticPrice
     price: 50
   - type: Item
-    sprite: _StarHorizon/Objects/Fun/maletoy.rsi
+    sprite: _Horizon/Objects/Fun/maletoy.rsi
     size: Small
   - type: Sprite
-    sprite: _StarHorizon/Objects/Fun/maletoy.rsi
+    sprite: _Horizon/Objects/Fun/maletoy.rsi
     state: icon
 
 - type: entity
@@ -577,10 +577,10 @@
   - type: StaticPrice
     price: 50
   - type: Item
-    sprite: _StarHorizon/Objects/Fun/plushiebear.rsi
+    sprite: _Horizon/Objects/Fun/plushiebear.rsi
     size: Small
   - type: Sprite
-    sprite: _StarHorizon/Objects/Fun/plushiebear.rsi
+    sprite: _Horizon/Objects/Fun/plushiebear.rsi
     state: icon
 
 - type: entity
@@ -593,11 +593,11 @@
   - type: StaticPrice
     price: 50
   - type: Sprite
-    sprite: _StarHorizon/Objects/Fun/plushiemaleandgun.rsi
+    sprite: _Horizon/Objects/Fun/plushiemaleandgun.rsi
     state: icon
   - type: Item
     size: Small
-    sprite: _StarHorizon/Objects/Fun/plushiemaleandgun.rsi
+    sprite: _Horizon/Objects/Fun/plushiemaleandgun.rsi
   - type: EmitSoundOnUse
     sound:
       path: /Audio/_StarHorizon/Items/Toys/chainsawsound.ogg
@@ -632,10 +632,10 @@
   - type: StaticPrice
     price: 50
   - type: Item
-    sprite: _StarHorizon/Objects/Fun/plushierd.rsi
+    sprite: _Horizon/Objects/Fun/plushierd.rsi
     size: Small
   - type: Sprite
-    sprite: _StarHorizon/Objects/Fun/plushierd.rsi
+    sprite: _Horizon/Objects/Fun/plushierd.rsi
     state: icon
   - type: EmitSoundOnUse
     sound:
@@ -679,10 +679,10 @@
   - type: StaticPrice
     price: 50
   - type: Item
-    sprite: _StarHorizon/Objects/Fun/plushiescientist.rsi
+    sprite: _Horizon/Objects/Fun/plushiescientist.rsi
     size: Small
   - type: Sprite
-    sprite: _StarHorizon/Objects/Fun/plushiescientist.rsi
+    sprite: _Horizon/Objects/Fun/plushiescientist.rsi
     state: icon
   - type: EmitSoundOnLand
     sound:
@@ -719,11 +719,11 @@
   - type: StaticPrice
     price: 50
   - type: Sprite
-    sprite: _StarHorizon/Objects/Fun/plushiegirl.rsi
+    sprite: _Horizon/Objects/Fun/plushiegirl.rsi
     state: icon
   - type: Item
     size: Small
-    sprite: _StarHorizon/Objects/Fun/plushiegirl.rsi
+    sprite: _Horizon/Objects/Fun/plushiegirl.rsi
 
 - type: entity
   parent: BasePlushie
@@ -733,13 +733,13 @@
   suffix: StarHorizon
   components:
   - type: Sprite
-    sprite: _StarHorizon/Objects/Fun/dakka.rsi
+    sprite: _Horizon/Objects/Fun/dakka.rsi
     state: icon
   - type: StaticPrice
     price: 500
   - type: Item
     size: Small
-    sprite: _StarHorizon/Objects/Fun/dakka.rsi
+    sprite: _Horizon/Objects/Fun/dakka.rsi
 
 - type: entity
   parent: BasePlushie
@@ -749,13 +749,13 @@
   suffix: StarHorizon
   components:
   - type: Sprite
-    sprite: _StarHorizon/Objects/Fun/dakka.rsi
+    sprite: _Horizon/Objects/Fun/dakka.rsi
     state: icon2
   - type: StaticPrice
     price: 500
   - type: Item
     size: Small
-    sprite: _StarHorizon/Objects/Fun/dakka.rsi
+    sprite: _Horizon/Objects/Fun/dakka.rsi
 
 - type: entity
   parent: BaseItem
@@ -805,11 +805,11 @@
   - type: StaticPrice
     price: 50
   - type: Sprite
-    sprite: _StarHorizon/Objects/Fun/plushiebotanist.rsi
+    sprite: _Horizon/Objects/Fun/plushiebotanist.rsi
     state: icon
   - type: Item
     size: Small
-    sprite: _StarHorizon/Objects/Fun/plushiebotanist.rsi
+    sprite: _Horizon/Objects/Fun/plushiebotanist.rsi
   - type: EmitSoundOnActivate
     sound:
       path: /Audio/Effects/Footsteps/slime1.ogg
@@ -832,11 +832,11 @@
   - type: StaticPrice
     price: 150
   - type: Sprite
-    sprite: _StarHorizon/Objects/Fun/plushieshadowlord.rsi
+    sprite: _Horizon/Objects/Fun/plushieshadowlord.rsi
     state: icon
   - type: Item
     size: Small
-    sprite: _StarHorizon/Objects/Fun/plushieshadowlord.rsi
+    sprite: _Horizon/Objects/Fun/plushieshadowlord.rsi
   - type: PointLight
     netsync: false
     radius: 1.5
@@ -853,11 +853,11 @@
   - type: StaticPrice
     price: 150
   - type: Sprite
-    sprite: _StarHorizon/Objects/Fun/plushiewisdom.rsi
+    sprite: _Horizon/Objects/Fun/plushiewisdom.rsi
     state: icon
   - type: Item
     size: Small
-    sprite: _StarHorizon/Objects/Fun/plushiewisdom.rsi
+    sprite: _Horizon/Objects/Fun/plushiewisdom.rsi
 
 - type: entity
   parent: BasePlushie
@@ -869,11 +869,11 @@
   - type: StaticPrice
     price: 150
   - type: Sprite
-    sprite: _StarHorizon/Objects/Fun/plushiemalanisa.rsi
+    sprite: _Horizon/Objects/Fun/plushiemalanisa.rsi
     state: icon
   - type: Item
     size: Small
-    sprite: _StarHorizon/Objects/Fun/plushiemalanisa.rsi
+    sprite: _Horizon/Objects/Fun/plushiemalanisa.rsi
 
 - type: entity
   parent: BasePlushie
@@ -885,11 +885,11 @@
   - type: StaticPrice
     price: 150
   - type: Sprite
-    sprite: _StarHorizon/Objects/Fun/plushievulpa.rsi
+    sprite: _Horizon/Objects/Fun/plushievulpa.rsi
     state: icon
   - type: Item
     size: Small
-    sprite: _StarHorizon/Objects/Fun/plushievulpa.rsi
+    sprite: _Horizon/Objects/Fun/plushievulpa.rsi
 
 - type: entity
   parent: BasePlushie
@@ -901,11 +901,11 @@
   - type: StaticPrice
     price: 150
   - type: Sprite
-    sprite: _StarHorizon/Objects/Fun/plushiechel.rsi
+    sprite: _Horizon/Objects/Fun/plushiechel.rsi
     state: icon
   - type: Item
     size: Small
-    sprite: _StarHorizon/Objects/Fun/plushiechel.rsi
+    sprite: _Horizon/Objects/Fun/plushiechel.rsi
 
 - type: entity
   parent: BaseItem
@@ -1003,7 +1003,7 @@
   description: Мягкая плюшевая игрушка в виде атмосферного техника эльфийки с длинными ушками и беретом на голове. За спиной у неё миниатюрный пожарный топорик, а на груди аккуратно вышит бейджик с именем — "Диана".
   components:
   - type: Sprite
-    sprite: _StarHorizon/Objects/Fun/plusieatmoself.rsi
+    sprite: _Horizon/Objects/Fun/plusieatmoself.rsi
     state: plushie_elfatmos
 
 - type: entity

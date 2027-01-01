@@ -6,9 +6,9 @@
   suffix: StarHorizon, неснимаемый
   components:
   - type: Sprite
-    sprite: _StarHorizon/Clothing/Mask/ertjuggernautmask.rsi
+    sprite: _Horizon/Clothing/Mask/ertjuggernautmask.rsi
   - type: Clothing
-    sprite: _StarHorizon/Clothing/Mask/ertjuggernautmask.rsi
+    sprite: _Horizon/Clothing/Mask/ertjuggernautmask.rsi
   - type: Armor
     modifiers:
       coefficients:
