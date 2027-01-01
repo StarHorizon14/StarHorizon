@@ -158,7 +158,9 @@
   - type: PointLight
     color: "#930396"
   - type: GatheringProjectile
+    preserveOre: true # Horizon
   - type: MiningGatheringSoft
+  - type: MiningGatheringHard # Horizon: mines supercompacted rock
     
 # RUBICON
 
