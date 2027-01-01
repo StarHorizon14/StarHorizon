@@ -47,6 +47,14 @@ public sealed partial class DepartmentPrototype : IPrototype
     /// </summary>
     [DataField]
     public bool EditorHidden;
+
+    // Horizon start
+    /// <summary>
+    /// Roles left out of the crew manifest and the shift intro for everyone whose own role isn't in this list.
+    /// </summary>
+    [DataField]
+    public List<ProtoId<JobPrototype>> ManifestHiddenRoles = new();
+    // Horizon end
 }
 
 /// <summary>
