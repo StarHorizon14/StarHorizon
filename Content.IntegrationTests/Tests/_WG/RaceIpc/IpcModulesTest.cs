@@ -34,6 +34,7 @@ using Content.Shared.Buckle;
 using Content.Shared.Containers.ItemSlots;
 using Content.Shared.DoAfter;
 using Content.Shared.Hands.Components;
+using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Humanoid;
 using Content.Shared.Humanoid.Markings;
 using Content.Shared.Humanoid.Prototypes;
@@ -262,8 +263,8 @@ public sealed class IpcModulesTest
             Assert.That(workshop.TryPrint(s.Ent<WGConverterBodyComponent>(), pattern.ID), Is.True);
         });
         await s.Seconds(8);
-        await s.Run(() => Assert.That(s.Comp<HandsComponent>().Hands.Values
-            .Any(hand => hand.HeldEntity is { } held && s.Comp<MetaDataComponent>(held).EntityPrototype?.ID == Wrench), Is.True, "nothing was printed."));
+        await s.Run(() => Assert.That(s.Sys<SharedHandsSystem>().EnumerateHeld((s.Ipc, null))
+            .Any(held => s.Comp<MetaDataComponent>(held).EntityPrototype?.ID == Wrench), Is.True, "nothing was printed."));
     }
 
     /// <summary>Programs load, run and close, every job on the list exists, and a character keeps what it knows.</summary>
@@ -379,7 +380,7 @@ public sealed class IpcModulesTest
             await s.Seconds(11);
             await s.Run(() =>
             {
-                Assert.That(s.Sys<SharedStationAiSystem>().TryGetHeld((core, null), out var held), Is.True, "there is no brain in the core.");
+                Assert.That(s.Sys<SharedStationAiSystem>().TryGetHeld(new Entity<StationAiCoreComponent?>(core, null), out var held), Is.True, "there is no brain in the core.");
                 brain = held!.Value;
                 Assert.That(s.Pair.Player!.AttachedEntity, Is.EqualTo(brain), "the player isn't in the core.");
                 Assert.That(s.Comp<MetaDataComponent>(brain).EntityName, Is.EqualTo("Testing Machine"));
