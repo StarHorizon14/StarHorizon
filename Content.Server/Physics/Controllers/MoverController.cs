@@ -494,12 +494,28 @@ public sealed partial class MoverController : SharedMoverController
             {
                 var (strafe, rotation, brakes) = GetPilotVelocityInput(pilot);
 
+                // WOLFGATE(Mono) START: a player's traits, augments and drugs change how they fly
+                var pilotAngularMul = 1f;
+                var pilotAccelMul = 1f;
+                if (HasComp<ActorComponent>(pilotUid))
+                {
+                    ShuttleInput? given = brakes > 0f || strafe.Length() > 0f || rotation != 0f
+                        ? new ShuttleInput(strafe, rotation, brakes)
+                        : null;
+                    var pilotEv = new GetShuttleInputsEvent(frameTime, shuttleUid, given, true);
+                    RaiseLocalEvent(pilotUid, ref pilotEv);
+                    (strafe, rotation, brakes) = pilotEv.Input ?? new ShuttleInput(Vector2.Zero, 0f, 0f);
+                    pilotAngularMul = pilotEv.AngularMul;
+                    pilotAccelMul = pilotEv.AccelMul;
+                }
+                // WOLFGATE END
+
                 if (brakes > 0f || strafe.Length() > 0f || rotation != 0f) // Mono
                 {
                     activeSources++;
-                    // WOLFGATE(Mono): a player at the console turns and thrusts at the shuttle's own rate, uncapped
-                    angularMul += 1f;
-                    accelMul += 1f;
+                    // WOLFGATE(Mono): a player at the console has no speed cap
+                    angularMul += pilotAngularMul;
+                    accelMul += pilotAccelMul;
                     mulCount++;
                     setMaxVel = null;
                 }

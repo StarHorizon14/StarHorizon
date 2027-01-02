@@ -1,0 +1,13 @@
+- type: entity
+  parent: BaseAction
+  id: ActionJuggle
+  name: Juggle
+  description: Toss some items in the air.
+  components:
+  - type: Action
+    itemIconStyle: NoItem
+    icon:
+      sprite: Objects/Fun/bikehorn.rsi
+      state: icon
+  - type: InstantAction
+    event: !type:JuggleActionEvent

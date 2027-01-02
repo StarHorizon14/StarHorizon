@@ -319,6 +319,10 @@ public sealed partial class IngestionSystem
         solution = ev.Solution;
         time = ev.Time;
 
+        // Mono: a voracious eater takes less time
+        if (TryComp<Content.Shared._Mono.Traits.Physical.VoraciousComponent>(user, out var voracious))
+            time = ev.Time / voracious.ConsumptionSpeedMultiplier;
+
         return !ev.Cancelled && solution != null;
     }
 

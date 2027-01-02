@@ -197,7 +197,7 @@ public sealed class WGNeurowareSystem : EntitySystem
             return false;
         }
 
-        if (!_intox.IsNeurowareHost(target))
+        if (!RunsPrograms(target))
         {
             _popup.PopupEntity(Loc.GetString("wg-neuroware-no-port", ("target", Identity.Entity(target, EntityManager))),
                 target, user);
@@ -206,6 +206,9 @@ public sealed class WGNeurowareSystem : EntitySystem
 
         return true;
     }
+
+    /// <summary>Whether a body can load a stick: a synthetic brain, or an organic one with a jack.</summary>
+    public bool RunsPrograms(EntityUid body) => HasComp<WGNeurowarePortComponent>(body) || _intox.IsNeurowareHost(body);
 
     private void OnLoadDoAfter(Entity<WGNeurowareStickComponent> ent, ref WGNeurowareLoadDoAfterEvent args)
     {

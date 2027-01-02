@@ -29,6 +29,12 @@ public sealed partial class BankSystem : SharedBankSystem
         SubscribeLocalEvent<BankAccountComponent, ComponentInit>(OnInit); // For late-add bank accounts
         SubscribeLocalEvent<BankAccountComponent, PlayerAttachedEvent>(OnPlayerAttached);
         SubscribeLocalEvent<BankAccountComponent, PlayerDetachedEvent>(OnPlayerDetached);
+        // Mono: show an empty account as soon as the trait is there
+        SubscribeLocalEvent<Content.Shared._Mono.Traits.Physical.IronmanComponent, ComponentStartup>((uid, _, _) =>
+        {
+            if (TryComp<BankAccountComponent>(uid, out var account))
+                UpdateBankBalance(uid, account);
+        });
         SubscribeLocalEvent<PlayerJoinedLobbyEvent>(OnPlayerLobbyJoin);
         SubscribeLocalEvent<SectorBankComponent, ComponentInit>(OnSectorInit);
 
@@ -65,6 +71,13 @@ public sealed partial class BankSystem : SharedBankSystem
         if (!TryComp<BankAccountComponent>(mobUid, out var bank))
         {
             _log.Info($"TryBankWithdraw: {mobUid} has no bank account");
+            return false;
+        }
+
+        // Mono: the Ironman trait lives on cash
+        if (HasComp<Content.Shared._Mono.Traits.Physical.IronmanComponent>(mobUid))
+        {
+            _log.Info($"TryBankWithdraw: {mobUid} is blocked from withdrawals (Ironman)");
             return false;
         }
 
@@ -230,6 +243,13 @@ public sealed partial class BankSystem : SharedBankSystem
     /// <returns>true if the account was successfully queried.</returns>
     public bool TryGetBalance(EntityUid ent, out int balance)
     {
+        // Mono
+        if (HasComp<Content.Shared._Mono.Traits.Physical.IronmanComponent>(ent))
+        {
+            balance = 0;
+            return true;
+        }
+
         if (!_playerManager.TryGetSessionByEntity(ent, out var session) ||
             !_prefsManager.TryGetCachedPreferences(session.UserId, out var prefs))
         {
@@ -257,6 +277,13 @@ public sealed partial class BankSystem : SharedBankSystem
     /// <returns>true if the account was successfully queried.</returns>
     public bool TryGetBalance(ICommonSession session, out int balance)
     {
+        // Mono
+        if (session.AttachedEntity is { } attached && HasComp<Content.Shared._Mono.Traits.Physical.IronmanComponent>(attached))
+        {
+            balance = 0;
+            return true;
+        }
+
         if (!_prefsManager.TryGetCachedPreferences(session.UserId, out var prefs))
         {
             _log.Info($"{session.UserId} has no cached prefs");

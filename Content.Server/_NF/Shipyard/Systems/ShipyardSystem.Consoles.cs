@@ -579,6 +579,12 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
                 if (bill > 0 && component.CurrencyStackType != null)
                     _stack.Spawn(bill, new ProtoId<StackPrototype>(component.CurrencyStackType), Transform(uid).Coordinates);
             }
+            // Mono: an Ironman can't reach their account, so the ship is paid for in cash
+            else if (HasComp<Content.Shared._Mono.Traits.Physical.IronmanComponent>(player))
+            {
+                if (bill > 0)
+                    _stack.Spawn(bill, new ProtoId<StackPrototype>("Credit"), Transform(uid).Coordinates);
+            }
             else
             {
                 _bank.TryBankDeposit(player, bill);

@@ -78,6 +78,10 @@ public sealed partial class InteractionPopupSystem : EntitySystem
 
         component.LastInteractTime = curTime;
 
+        // WOLFGATE(Traits): the touch traits answer with their own lines
+        if (WgTouch(uid, component, user))
+            return;
+
         // TODO: Should be an attempt event
         // TODO: Need to handle pausing with an accumulator.
 

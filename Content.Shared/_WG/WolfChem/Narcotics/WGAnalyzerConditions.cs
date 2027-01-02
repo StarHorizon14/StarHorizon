@@ -1,3 +1,4 @@
+using Content.Shared._WG.Allergies;
 using Content.Shared.FixedPoint;
 using Robust.Shared.Serialization;
 
@@ -10,6 +11,7 @@ namespace Content.Shared._WG.WolfChem.Narcotics;
 [Serializable, NetSerializable]
 public sealed class WGAnalyzerConditions
 {
+    public WGAllergyStage Allergy;
     public List<WGAnalyzerDrug> Drugs = new();
     public List<WGAnalyzerHeld> Held = new();
     public List<WGAnalyzerCrash> Crashes = new();

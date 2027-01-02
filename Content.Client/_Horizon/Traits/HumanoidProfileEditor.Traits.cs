@@ -115,6 +115,20 @@ public sealed partial class HumanoidProfileEditor
 
             foreach (var quirk in quirks)
             {
+                // WOLFGATE(Biotype) START: a biotype the trait lists hides it, and drops it if it was picked before
+                if (Content.Shared._WG.Biotype.WGBiotypeGates.TraitBlocked(quirk, Profile, _prototypeManager))
+                {
+                    if (Profile.TraitPreferences.Contains(quirk.ID))
+                    {
+                        Profile = Profile.WithoutTraitPreference(quirk.ID, _prototypeManager);
+                        SetDirty();
+                        UpdateSaveButton();
+                    }
+
+                    continue;
+                }
+                // WOLFGATE END
+
                 if (!quirk.RequirmentsMet(Profile, _entManager))
                 {
                     Profile = Profile.WithoutTraitPreference(quirk.ID, _prototypeManager);

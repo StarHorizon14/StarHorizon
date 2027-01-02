@@ -1,0 +1,256 @@
+# Traits ported from Wolfgate that had no counterpart here. Allergies are in allergies.yml.
+# region Positive
+
+- type: trait
+  id: Voracious
+  name: trait-voracious-name
+  description: trait-voracious-desc
+  category: HorizonPositive
+  cost: 1
+  biotypeBlacklist:
+  - Synthetic
+  blacklist:
+    components:
+    - BorgChassis
+  components:
+  - type: Voracious
+    consumptionSpeedMultiplier: 2.0
+
+- type: trait
+  id: SelfAware
+  name: trait-self-aware-name
+  description: trait-self-aware-desc
+  category: HorizonPositive
+  cost: 2
+  blacklist:
+    components:
+    - BorgChassis
+  components:
+  - type: SelfAware
+
+- type: trait
+  id: Thieving
+  name: trait-thieving-name
+  description: trait-thieving-desc
+  category: HorizonPositive
+  cost: 2
+  blacklist:
+    components:
+    - BorgChassis
+  components:
+  - type: WGDeftHands
+
+- type: trait
+  id: Helmsmanship
+  name: trait-helmsmanship-name
+  description: trait-helmsmanship-desc
+  category: HorizonPositive
+  cost: 6
+  blacklist:
+    components:
+    - BorgChassis
+  components:
+  - type: ShuttleBoostingPilot
+    angularMultiplier: 1.1
+    accelerationMultiplier: 1.1
+
+- type: trait
+  id: WGNeuralJack
+  name: trait-wg-neural-jack-name
+  description: trait-wg-neural-jack-desc
+  category: HorizonPositive
+  cost: 2
+  biotypeBlacklist:
+  - Synthetic
+  blacklist:
+    components:
+    - BorgChassis
+  components:
+  - type: WGNeurowarePort
+
+- type: trait
+  id: Clown
+  name: trait-clown-name
+  description: trait-clown-desc
+  category: HorizonPositive
+  cost: 1
+  group: TraitPerformer
+  blacklist:
+    components:
+    - BorgChassis
+  components:
+  - type: Juggling
+
+- type: trait
+  id: Mime
+  name: trait-mime-name
+  description: trait-mime-desc
+  category: HorizonPositive
+  cost: 2
+  group: TraitPerformer
+  blacklist:
+    components:
+    - BorgChassis
+  components:
+  - type: MimePowers
+    vowAlert: VowOfSilenceUnbreakable
+  - type: MimeAbilities
+    actions:
+    - ActionMimeInvisibleBox
+    - ActionMimeFingerGun
+
+# region Neutral
+
+- type: trait
+  id: WGPseudobulbarAffect
+  name: trait-wg-pseudobulbar-affect-name
+  description: trait-wg-pseudobulbar-affect-desc
+  category: HorizonNeutral
+  whitelist:
+    components:
+    - Vocal
+  blacklist:
+    components:
+    - BorgChassis
+  components:
+  - type: AutoEmote
+    emotes:
+    - WGPseudobulbarLaugh
+
+- type: trait
+  id: WGIlluminated
+  name: trait-wg-illuminated-name
+  description: trait-wg-illuminated-desc
+  category: HorizonNeutral
+  blacklist:
+    components:
+    - BorgChassis
+  components:
+  - type: PointLight
+    radius: 1.5
+    energy: 0.6
+    color: "#FFF4D6"
+
+- type: trait
+  id: WGPettable
+  name: trait-wg-pettable-name
+  description: trait-wg-pettable-desc
+  category: HorizonNeutral
+  group: TraitTouch
+  blacklist:
+    components:
+    - BorgChassis
+  components:
+  - type: WGTouch
+    userMessage: wg-touch-pettable-user
+    othersMessage: wg-touch-pettable-others
+
+- type: trait
+  id: WGTouchAverse
+  name: trait-wg-touch-averse-name
+  description: trait-wg-touch-averse-desc
+  category: HorizonNeutral
+  group: TraitTouch
+  blacklist:
+    components:
+    - BorgChassis
+  components:
+  - type: WGTouch
+    userMessage: wg-touch-averse-user
+    othersMessage: wg-touch-averse-others
+    averse: true
+
+- type: trait
+  id: WGTheobromineTolerance
+  name: trait-wg-theobromine-tolerance-name
+  description: trait-wg-theobromine-tolerance-desc
+  category: HorizonNeutral
+  biotypeBlacklist:
+  - Synthetic
+  blacklist:
+    components:
+    - BorgChassis
+  components:
+  - type: WGReagentTolerance
+    reagents: [ Theobromine ]
+
+# region Negative
+
+- type: trait
+  id: WGFragility
+  name: trait-wg-fragility-name
+  description: trait-wg-fragility-desc
+  category: HorizonNegative
+  cost: -4
+  blacklist:
+    components:
+    - BorgChassis
+  components:
+  - type: DamageProtectionBuff
+    modifiers:
+      fragility:
+        id: WGFragilityTrait
+        coefficients:
+          Blunt: 1.25
+          Heat: 1.25
+
+- type: trait
+  id: WGFaintOfHeart
+  name: trait-wg-faint-of-heart-name
+  description: trait-wg-faint-of-heart-desc
+  category: HorizonNegative
+  cost: -3
+  biotypeBlacklist:
+  - Synthetic
+  blacklist:
+    components:
+    - BorgChassis
+  components:
+  - type: WolfmedFaintHeart
+
+# Wolfgate also hands out a voucher for a cheap ship; ours buy any ship of a console, so this one pays more points instead.
+- type: trait
+  id: Ironman
+  name: trait-ironman-name
+  description: trait-ironman-desc
+  category: HorizonNegative
+  cost: -3
+  blacklist:
+    components:
+    - BorgChassis
+  components:
+  - type: Ironman
+
+# region Speech
+
+- type: trait
+  id: StiltedSpeech
+  name: trait-stiltedspeech-name
+  description: trait-stiltedspeech-desc
+  category: SpeechTraits
+  components:
+  - type: StiltedSpeech
+
+- type: trait
+  id: WGCanineTraits
+  name: trait-wg-canine-traits-name
+  description: trait-wg-canine-traits-desc
+  category: SpeechTraits
+  cost: 1
+  components:
+  - type: BarkAccent
+
+- type: trait
+  id: WGAvianTraits
+  name: trait-wg-avian-traits-name
+  description: trait-wg-avian-traits-desc
+  category: SpeechTraits
+  cost: 1
+  components:
+  - type: WGSquawkAccent
+
+- type: autoEmote
+  id: WGPseudobulbarLaugh
+  emote: Laugh
+  interval: 60.0
+  chance: 0.15

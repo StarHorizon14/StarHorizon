@@ -1,5 +1,6 @@
 using Content.Server.Body.Components;
 using Content.Shared.Body.Components;
+using Content.Server._WG.Allergies;
 using Content.Shared._WG.WolfChem.Narcotics;
 using Content.Shared.Body.Systems;
 using Content.Shared.Chemistry.EntitySystems;
@@ -17,6 +18,7 @@ namespace Content.Server._WG.WolfChem.Narcotics;
 /// </summary>
 public sealed class WGAnalyzerConditionsSystem : EntitySystem
 {
+    [Dependency] private WGAllergySystem _allergies = default!;
     [Dependency] private IPrototypeManager _proto = default!;
     [Dependency] private SharedBodySystem _body = default!;
     [Dependency] private SharedSolutionContainerSystem _solutions = default!;
@@ -53,7 +55,7 @@ public sealed class WGAnalyzerConditionsSystem : EntitySystem
     public WGAnalyzerConditions Build(EntityUid target)
     {
         var index = _index ??= BuildIndex();
-        var result = new WGAnalyzerConditions();
+        var result = new WGAnalyzerConditions { Allergy = _allergies.GetStage(target) };
         var found = Contents(target);
 
         TryComp<WGIntoxicationComponent>(target, out var intox);
