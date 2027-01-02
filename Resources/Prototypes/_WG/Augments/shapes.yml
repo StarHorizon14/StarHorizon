@@ -72,6 +72,16 @@
   - MobMothRHand
 
 - type: wgAugmentShape
+  id: WGAugmentShapeProtogenLLeg
+  baseSprites:
+  - MobProtogenLLeg
+
+- type: wgAugmentShape
+  id: WGAugmentShapeProtogenRLeg
+  baseSprites:
+  - MobProtogenRLeg
+
+- type: wgAugmentShape
   id: WGAugmentShapeVoxLHand
   baseSprites:
   - MobVoxLHand

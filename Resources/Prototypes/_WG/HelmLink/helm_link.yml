@@ -25,7 +25,7 @@
 - type: wgBiotypeExtra
   id: WGHelmPortOfFlesh
   biotype: Organic
-  species: [ IPC ]
+  species: [ IPC, Protogen ]
   components:
   - type: WGHelmPort
     daze: 10

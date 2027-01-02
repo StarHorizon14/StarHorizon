@@ -37,6 +37,7 @@
       LFoot: 0, -1
       RFoot: 0, -1
     Oni: {}
+    Protogen: {}
     Reptilian:
       LLeg: 0, 1
       RLeg: 0, 1

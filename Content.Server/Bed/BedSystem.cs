@@ -47,7 +47,8 @@ namespace Content.Server.Bed
 
                     var damage = bedComponent.Damage;
 
-                    if (_sleepingQuery.HasComp(healedEntity))
+                    if (_sleepingQuery.HasComp(healedEntity)
+                        && !HasComp<Content.Server._WG.RaceProtogen.Watch.WGKeepingWatchComponent>(healedEntity)) // WOLFGATE(RaceProtogen): half asleep on a Night Watch
                         damage *= bedComponent.SleepMultiplier;
 
                     _damageableSystem.TryChangeDamage(healedEntity, damage, true, origin: uid);

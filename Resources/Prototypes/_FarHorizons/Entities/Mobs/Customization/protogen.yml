@@ -1,0 +1,56 @@
+# WOLFGATE(Species): ported from HardLight. Only the markings of the Protogen itself.
+# WG-PORT(RaceProtogen): our markings are drawn on the layer of their body part, so the round visor sits on SnoutCover and
+# the LED faces on FacialHair, one above the other and both above the snout.
+- type: marking
+  id: ProtogenLights
+  bodyPart: RHand
+  markingCategory: Special
+  speciesRestriction: [Protogen]
+  sprites:
+  - sprite: _FarHorizons/Mobs/Customization/protogen/led_shapes_body.rsi
+    state: body
+
+- type: marking
+  id: ProtogenVisorRound
+  bodyPart: SnoutCover
+  markingCategory: Special
+  speciesRestriction: [Protogen]
+  sprites:
+    - sprite: _FarHorizons/Mobs/Customization/protogen/visor_shapes.rsi
+      state: rounded
+
+- type: marking
+  id: ProtogenLEDFace
+  bodyPart: FacialHair
+  markingCategory: Special
+  speciesRestriction: [Protogen]
+  sprites:
+    - sprite: _FarHorizons/Mobs/Customization/protogen/led_shapes_face.rsi
+      state: face
+
+- type: marking
+  id: ProtogenLEDFaceNoseless
+  bodyPart: FacialHair
+  markingCategory: Special
+  speciesRestriction: [Protogen]
+  sprites:
+    - sprite: _FarHorizons/Mobs/Customization/protogen/led_shapes_face.rsi
+      state: noseless
+
+- type: marking
+  id: ProtogenLEDFaceRound
+  bodyPart: FacialHair
+  markingCategory: Special
+  speciesRestriction: [Protogen]
+  sprites:
+    - sprite: _FarHorizons/Mobs/Customization/protogen/led_shapes_face.rsi
+      state: rounded
+
+- type: marking
+  id: ProtogenMediumArmor
+  bodyPart: Chest
+  markingCategory: Special
+  speciesRestriction: [Protogen]
+  sprites:
+    - sprite: _FarHorizons/Mobs/Customization/protogen/body_armor.rsi
+      state: medium

@@ -19,6 +19,7 @@
     - Moth
     - Reptilian
     - TajaranSpecies
+    - Protogen
 
 - type: loadoutEffectGroup
   id: EffectSpeciesVox
@@ -77,6 +78,7 @@
     - Human
     - Reptilian
     - TajaranSpecies
+    - Protogen
 
 - type: loadoutEffectGroup
   id: OxygenBreatherMimeMoth

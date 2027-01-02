@@ -1,0 +1,4 @@
+- files: ["arrow-down.svg.192dpi.png", "clipboard-list.svg.192dpi.png", "ear-listen.svg.192dpi.png", "house.svg.192dpi.png", "lightbulb.svg.192dpi.png", "masks-theater.svg.192dpi.png", "microchip.svg.192dpi.png", "plug.svg.192dpi.png", "screwdriver-wrench.svg.192dpi.png", "stethoscope.svg.192dpi.png", "terminal.svg.192dpi.png", "tower-broadcast.svg.192dpi.png"]
+  license: "CC-BY-4.0"
+  copyright: "Font Awesome Free 6.7.2 icons by Fonticons, Inc. (https://fontawesome.com), recoloured white and rendered to PNG. Full licence in ../LICENSE.txt."
+  source: "https://github.com/FortAwesome/Font-Awesome/tree/6.7.2/svgs/solid"

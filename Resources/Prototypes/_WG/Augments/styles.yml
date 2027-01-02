@@ -29,6 +29,8 @@
     WGAugmentShapeMothLHand: WGMobAugmentCyborgMothLHand
     WGAugmentShapeMothRFoot: WGMobAugmentCyborgMothRFoot
     WGAugmentShapeMothRHand: WGMobAugmentCyborgMothRHand
+    WGAugmentShapeProtogenLLeg: WGMobAugmentCyborgProtogenLLeg
+    WGAugmentShapeProtogenRLeg: WGMobAugmentCyborgProtogenRLeg
     WGAugmentShapeVoxLHand: WGMobAugmentCyborgVoxLHand
     WGAugmentShapeVoxRHand: WGMobAugmentCyborgVoxRHand
 
@@ -59,6 +61,8 @@
     WGAugmentShapeMothLHand: WGMobAugmentSurplusMothLHand
     WGAugmentShapeMothRFoot: WGMobAugmentSurplusMothRFoot
     WGAugmentShapeMothRHand: WGMobAugmentSurplusMothRHand
+    WGAugmentShapeProtogenLLeg: WGMobAugmentSurplusProtogenLLeg
+    WGAugmentShapeProtogenRLeg: WGMobAugmentSurplusProtogenRLeg
     WGAugmentShapeVoxLHand: WGMobAugmentSurplusVoxLHand
     WGAugmentShapeVoxRHand: WGMobAugmentSurplusVoxRHand
 
@@ -89,6 +93,8 @@
     WGAugmentShapeMothLHand: WGMobAugmentAdvancedMothLHand
     WGAugmentShapeMothRFoot: WGMobAugmentAdvancedMothRFoot
     WGAugmentShapeMothRHand: WGMobAugmentAdvancedMothRHand
+    WGAugmentShapeProtogenLLeg: WGMobAugmentAdvancedProtogenLLeg
+    WGAugmentShapeProtogenRLeg: WGMobAugmentAdvancedProtogenRLeg
     WGAugmentShapeVoxLHand: WGMobAugmentAdvancedVoxLHand
     WGAugmentShapeVoxRHand: WGMobAugmentAdvancedVoxRHand
 
@@ -121,6 +127,8 @@
     WGAugmentShapeMothLHand: WGMobAugmentEngineeringMothLHand
     WGAugmentShapeMothRFoot: WGMobAugmentEngineeringMothRFoot
     WGAugmentShapeMothRHand: WGMobAugmentEngineeringMothRHand
+    WGAugmentShapeProtogenLLeg: WGMobAugmentEngineeringProtogenLLeg
+    WGAugmentShapeProtogenRLeg: WGMobAugmentEngineeringProtogenRLeg
     WGAugmentShapeVoxLHand: WGMobAugmentEngineeringVoxLHand
     WGAugmentShapeVoxRHand: WGMobAugmentEngineeringVoxRHand
 
@@ -153,6 +161,8 @@
     WGAugmentShapeMothLHand: WGMobAugmentMiningMothLHand
     WGAugmentShapeMothRFoot: WGMobAugmentMiningMothRFoot
     WGAugmentShapeMothRHand: WGMobAugmentMiningMothRHand
+    WGAugmentShapeProtogenLLeg: WGMobAugmentMiningProtogenLLeg
+    WGAugmentShapeProtogenRLeg: WGMobAugmentMiningProtogenRLeg
     WGAugmentShapeVoxLHand: WGMobAugmentMiningVoxLHand
     WGAugmentShapeVoxRHand: WGMobAugmentMiningVoxRHand
 
@@ -185,6 +195,8 @@
     WGAugmentShapeMothLHand: WGMobAugmentSecurityMothLHand
     WGAugmentShapeMothRFoot: WGMobAugmentSecurityMothRFoot
     WGAugmentShapeMothRHand: WGMobAugmentSecurityMothRHand
+    WGAugmentShapeProtogenLLeg: WGMobAugmentSecurityProtogenLLeg
+    WGAugmentShapeProtogenRLeg: WGMobAugmentSecurityProtogenRLeg
     WGAugmentShapeVoxLHand: WGMobAugmentSecurityVoxLHand
     WGAugmentShapeVoxRHand: WGMobAugmentSecurityVoxRHand
 
@@ -217,6 +229,8 @@
     WGAugmentShapeMothLHand: WGMobAugmentScrappyMothLHand
     WGAugmentShapeMothRFoot: WGMobAugmentScrappyMothRFoot
     WGAugmentShapeMothRHand: WGMobAugmentScrappyMothRHand
+    WGAugmentShapeProtogenLLeg: WGMobAugmentScrappyProtogenLLeg
+    WGAugmentShapeProtogenRLeg: WGMobAugmentScrappyProtogenRLeg
     WGAugmentShapeVoxLHand: WGMobAugmentScrappyVoxLHand
     WGAugmentShapeVoxRHand: WGMobAugmentScrappyVoxRHand
 
@@ -249,6 +263,8 @@
     WGAugmentShapeMothLHand: WGMobAugmentScrappyTintedMothLHand
     WGAugmentShapeMothRFoot: WGMobAugmentScrappyTintedMothRFoot
     WGAugmentShapeMothRHand: WGMobAugmentScrappyTintedMothRHand
+    WGAugmentShapeProtogenLLeg: WGMobAugmentScrappyTintedProtogenLLeg
+    WGAugmentShapeProtogenRLeg: WGMobAugmentScrappyTintedProtogenRLeg
     WGAugmentShapeVoxLHand: WGMobAugmentScrappyTintedVoxLHand
     WGAugmentShapeVoxRHand: WGMobAugmentScrappyTintedVoxRHand
 
@@ -281,6 +297,8 @@
     WGAugmentShapeMothLHand: WGMobAugmentMorpheusMothLHand
     WGAugmentShapeMothRFoot: WGMobAugmentMorpheusMothRFoot
     WGAugmentShapeMothRHand: WGMobAugmentMorpheusMothRHand
+    WGAugmentShapeProtogenLLeg: WGMobAugmentMorpheusProtogenLLeg
+    WGAugmentShapeProtogenRLeg: WGMobAugmentMorpheusProtogenRLeg
     WGAugmentShapeVoxLHand: WGMobAugmentMorpheusVoxLHand
     WGAugmentShapeVoxRHand: WGMobAugmentMorpheusVoxRHand
 
@@ -313,6 +331,8 @@
     WGAugmentShapeMothLHand: WGMobAugmentBishopMothLHand
     WGAugmentShapeMothRFoot: WGMobAugmentBishopMothRFoot
     WGAugmentShapeMothRHand: WGMobAugmentBishopMothRHand
+    WGAugmentShapeProtogenLLeg: WGMobAugmentBishopProtogenLLeg
+    WGAugmentShapeProtogenRLeg: WGMobAugmentBishopProtogenRLeg
     WGAugmentShapeVoxLHand: WGMobAugmentBishopVoxLHand
     WGAugmentShapeVoxRHand: WGMobAugmentBishopVoxRHand
 
@@ -345,6 +365,8 @@
     WGAugmentShapeMothLHand: WGMobAugmentBishop2MothLHand
     WGAugmentShapeMothRFoot: WGMobAugmentBishop2MothRFoot
     WGAugmentShapeMothRHand: WGMobAugmentBishop2MothRHand
+    WGAugmentShapeProtogenLLeg: WGMobAugmentBishop2ProtogenLLeg
+    WGAugmentShapeProtogenRLeg: WGMobAugmentBishop2ProtogenRLeg
     WGAugmentShapeVoxLHand: WGMobAugmentBishop2VoxLHand
     WGAugmentShapeVoxRHand: WGMobAugmentBishop2VoxRHand
 
@@ -377,6 +399,8 @@
     WGAugmentShapeMothLHand: WGMobAugmentE3NMothLHand
     WGAugmentShapeMothRFoot: WGMobAugmentE3NMothRFoot
     WGAugmentShapeMothRHand: WGMobAugmentE3NMothRHand
+    WGAugmentShapeProtogenLLeg: WGMobAugmentE3NProtogenLLeg
+    WGAugmentShapeProtogenRLeg: WGMobAugmentE3NProtogenRLeg
     WGAugmentShapeVoxLHand: WGMobAugmentE3NVoxLHand
     WGAugmentShapeVoxRHand: WGMobAugmentE3NVoxRHand
 
@@ -409,6 +433,8 @@
     WGAugmentShapeMothLHand: WGMobAugmentHephaestusMothLHand
     WGAugmentShapeMothRFoot: WGMobAugmentHephaestusMothRFoot
     WGAugmentShapeMothRHand: WGMobAugmentHephaestusMothRHand
+    WGAugmentShapeProtogenLLeg: WGMobAugmentHephaestusProtogenLLeg
+    WGAugmentShapeProtogenRLeg: WGMobAugmentHephaestusProtogenRLeg
     WGAugmentShapeVoxLHand: WGMobAugmentHephaestusVoxLHand
     WGAugmentShapeVoxRHand: WGMobAugmentHephaestusVoxRHand
 
@@ -441,6 +467,8 @@
     WGAugmentShapeMothLHand: WGMobAugmentHephaestus2MothLHand
     WGAugmentShapeMothRFoot: WGMobAugmentHephaestus2MothRFoot
     WGAugmentShapeMothRHand: WGMobAugmentHephaestus2MothRHand
+    WGAugmentShapeProtogenLLeg: WGMobAugmentHephaestus2ProtogenLLeg
+    WGAugmentShapeProtogenRLeg: WGMobAugmentHephaestus2ProtogenRLeg
     WGAugmentShapeVoxLHand: WGMobAugmentHephaestus2VoxLHand
     WGAugmentShapeVoxRHand: WGMobAugmentHephaestus2VoxRHand
 
@@ -473,6 +501,8 @@
     WGAugmentShapeMothLHand: WGMobAugmentShellguardMothLHand
     WGAugmentShapeMothRFoot: WGMobAugmentShellguardMothRFoot
     WGAugmentShapeMothRHand: WGMobAugmentShellguardMothRHand
+    WGAugmentShapeProtogenLLeg: WGMobAugmentShellguardProtogenLLeg
+    WGAugmentShapeProtogenRLeg: WGMobAugmentShellguardProtogenRLeg
     WGAugmentShapeVoxLHand: WGMobAugmentShellguardVoxLHand
     WGAugmentShapeVoxRHand: WGMobAugmentShellguardVoxRHand
 
@@ -505,6 +535,8 @@
     WGAugmentShapeMothLHand: WGMobAugmentWardTakahashiMothLHand
     WGAugmentShapeMothRFoot: WGMobAugmentWardTakahashiMothRFoot
     WGAugmentShapeMothRHand: WGMobAugmentWardTakahashiMothRHand
+    WGAugmentShapeProtogenLLeg: WGMobAugmentWardTakahashiProtogenLLeg
+    WGAugmentShapeProtogenRLeg: WGMobAugmentWardTakahashiProtogenRLeg
     WGAugmentShapeVoxLHand: WGMobAugmentWardTakahashiVoxLHand
     WGAugmentShapeVoxRHand: WGMobAugmentWardTakahashiVoxRHand
 
@@ -537,6 +569,8 @@
     WGAugmentShapeMothLHand: WGMobAugmentXionMothLHand
     WGAugmentShapeMothRFoot: WGMobAugmentXionMothRFoot
     WGAugmentShapeMothRHand: WGMobAugmentXionMothRHand
+    WGAugmentShapeProtogenLLeg: WGMobAugmentXionProtogenLLeg
+    WGAugmentShapeProtogenRLeg: WGMobAugmentXionProtogenRLeg
     WGAugmentShapeVoxLHand: WGMobAugmentXionVoxLHand
     WGAugmentShapeVoxRHand: WGMobAugmentXionVoxRHand
 
@@ -569,6 +603,8 @@
     WGAugmentShapeMothLHand: WGMobAugmentXion2MothLHand
     WGAugmentShapeMothRFoot: WGMobAugmentXion2MothRFoot
     WGAugmentShapeMothRHand: WGMobAugmentXion2MothRHand
+    WGAugmentShapeProtogenLLeg: WGMobAugmentXion2ProtogenLLeg
+    WGAugmentShapeProtogenRLeg: WGMobAugmentXion2ProtogenRLeg
     WGAugmentShapeVoxLHand: WGMobAugmentXion2VoxLHand
     WGAugmentShapeVoxRHand: WGMobAugmentXion2VoxRHand
 
@@ -601,6 +637,8 @@
     WGAugmentShapeMothLHand: WGMobAugmentZengHuMothLHand
     WGAugmentShapeMothRFoot: WGMobAugmentZengHuMothRFoot
     WGAugmentShapeMothRHand: WGMobAugmentZengHuMothRHand
+    WGAugmentShapeProtogenLLeg: WGMobAugmentZengHuProtogenLLeg
+    WGAugmentShapeProtogenRLeg: WGMobAugmentZengHuProtogenRLeg
     WGAugmentShapeVoxLHand: WGMobAugmentZengHuVoxLHand
     WGAugmentShapeVoxRHand: WGMobAugmentZengHuVoxRHand
 
@@ -633,6 +671,8 @@
     WGAugmentShapeMothLHand: WGMobAugmentMariinskyMothLHand
     WGAugmentShapeMothRFoot: WGMobAugmentMariinskyMothRFoot
     WGAugmentShapeMothRHand: WGMobAugmentMariinskyMothRHand
+    WGAugmentShapeProtogenLLeg: WGMobAugmentMariinskyProtogenLLeg
+    WGAugmentShapeProtogenRLeg: WGMobAugmentMariinskyProtogenRLeg
     WGAugmentShapeVoxLHand: WGMobAugmentMariinskyVoxLHand
     WGAugmentShapeVoxRHand: WGMobAugmentMariinskyVoxRHand
 
@@ -701,6 +741,8 @@
     WGAugmentShapeMothLHand: WGMobAugmentEEBishopMothLHand
     WGAugmentShapeMothRFoot: WGMobAugmentEEBishopMothRFoot
     WGAugmentShapeMothRHand: WGMobAugmentEEBishopMothRHand
+    WGAugmentShapeProtogenLLeg: WGMobAugmentEEBishopProtogenLLeg
+    WGAugmentShapeProtogenRLeg: WGMobAugmentEEBishopProtogenRLeg
     WGAugmentShapeVoxLHand: WGMobAugmentEEBishopVoxLHand
     WGAugmentShapeVoxRHand: WGMobAugmentEEBishopVoxRHand
 
@@ -733,6 +775,8 @@
     WGAugmentShapeMothLHand: WGMobAugmentEEHephaestusMothLHand
     WGAugmentShapeMothRFoot: WGMobAugmentEEHephaestusMothRFoot
     WGAugmentShapeMothRHand: WGMobAugmentEEHephaestusMothRHand
+    WGAugmentShapeProtogenLLeg: WGMobAugmentEEHephaestusProtogenLLeg
+    WGAugmentShapeProtogenRLeg: WGMobAugmentEEHephaestusProtogenRLeg
     WGAugmentShapeVoxLHand: WGMobAugmentEEHephaestusVoxLHand
     WGAugmentShapeVoxRHand: WGMobAugmentEEHephaestusVoxRHand
 
@@ -765,6 +809,8 @@
     WGAugmentShapeMothLHand: WGMobAugmentEEMorpheusMothLHand
     WGAugmentShapeMothRFoot: WGMobAugmentEEMorpheusMothRFoot
     WGAugmentShapeMothRHand: WGMobAugmentEEMorpheusMothRHand
+    WGAugmentShapeProtogenLLeg: WGMobAugmentEEMorpheusProtogenLLeg
+    WGAugmentShapeProtogenRLeg: WGMobAugmentEEMorpheusProtogenRLeg
     WGAugmentShapeVoxLHand: WGMobAugmentEEMorpheusVoxLHand
     WGAugmentShapeVoxRHand: WGMobAugmentEEMorpheusVoxRHand
 
@@ -797,6 +843,8 @@
     WGAugmentShapeMothLHand: WGMobAugmentEEShellguardMothLHand
     WGAugmentShapeMothRFoot: WGMobAugmentEEShellguardMothRFoot
     WGAugmentShapeMothRHand: WGMobAugmentEEShellguardMothRHand
+    WGAugmentShapeProtogenLLeg: WGMobAugmentEEShellguardProtogenLLeg
+    WGAugmentShapeProtogenRLeg: WGMobAugmentEEShellguardProtogenRLeg
     WGAugmentShapeVoxLHand: WGMobAugmentEEShellguardVoxLHand
     WGAugmentShapeVoxRHand: WGMobAugmentEEShellguardVoxRHand
 
@@ -829,6 +877,8 @@
     WGAugmentShapeMothLHand: WGMobAugmentEEWardTakahashiMothLHand
     WGAugmentShapeMothRFoot: WGMobAugmentEEWardTakahashiMothRFoot
     WGAugmentShapeMothRHand: WGMobAugmentEEWardTakahashiMothRHand
+    WGAugmentShapeProtogenLLeg: WGMobAugmentEEWardTakahashiProtogenLLeg
+    WGAugmentShapeProtogenRLeg: WGMobAugmentEEWardTakahashiProtogenRLeg
     WGAugmentShapeVoxLHand: WGMobAugmentEEWardTakahashiVoxLHand
     WGAugmentShapeVoxRHand: WGMobAugmentEEWardTakahashiVoxRHand
 
@@ -861,6 +911,8 @@
     WGAugmentShapeMothLHand: WGMobAugmentEEXionMothLHand
     WGAugmentShapeMothRFoot: WGMobAugmentEEXionMothRFoot
     WGAugmentShapeMothRHand: WGMobAugmentEEXionMothRHand
+    WGAugmentShapeProtogenLLeg: WGMobAugmentEEXionProtogenLLeg
+    WGAugmentShapeProtogenRLeg: WGMobAugmentEEXionProtogenRLeg
     WGAugmentShapeVoxLHand: WGMobAugmentEEXionVoxLHand
     WGAugmentShapeVoxRHand: WGMobAugmentEEXionVoxRHand
 
@@ -893,5 +945,7 @@
     WGAugmentShapeMothLHand: WGMobAugmentEEZengHuMothLHand
     WGAugmentShapeMothRFoot: WGMobAugmentEEZengHuMothRFoot
     WGAugmentShapeMothRHand: WGMobAugmentEEZengHuMothRHand
+    WGAugmentShapeProtogenLLeg: WGMobAugmentEEZengHuProtogenLLeg
+    WGAugmentShapeProtogenRLeg: WGMobAugmentEEZengHuProtogenRLeg
     WGAugmentShapeVoxLHand: WGMobAugmentEEZengHuVoxLHand
     WGAugmentShapeVoxRHand: WGMobAugmentEEZengHuVoxRHand

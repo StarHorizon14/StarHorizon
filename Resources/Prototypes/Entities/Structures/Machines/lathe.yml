@@ -152,6 +152,7 @@
     - NFServiceStatic # Frontier
     - ReportingStatic # DeltaV
     - WGTetherStatic # WOLFGATE(Tether)
+    - WGRamstickStatic # WOLFGATE(RaceProtogen): ramstick snacks
     - NFPaperAndPaperAccessories # Frontier
     - NFChemistryBasicStatic # Frontier
     - NFMedicalMobilityStatic # Frontier

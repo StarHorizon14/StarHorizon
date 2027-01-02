@@ -193,6 +193,22 @@
     state: r_hand_mothrhand
 
 - type: humanoidBaseSprite
+  id: WGMobAugmentCyborgProtogenLLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/cyborg.rsi
+    state: l_leg_protogenlleg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentCyborgProtogenRLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/cyborg.rsi
+    state: r_leg_protogenrleg
+
+- type: humanoidBaseSprite
   id: WGMobAugmentCyborgVoxLHand
   matchSkin: false
   allowsMarkings: false
@@ -385,6 +401,22 @@
     state: r_hand_mothrhand
 
 - type: humanoidBaseSprite
+  id: WGMobAugmentSurplusProtogenLLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/surplus.rsi
+    state: l_leg_protogenlleg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentSurplusProtogenRLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/surplus.rsi
+    state: r_leg_protogenrleg
+
+- type: humanoidBaseSprite
   id: WGMobAugmentSurplusVoxLHand
   matchSkin: false
   allowsMarkings: false
@@ -575,6 +607,22 @@
   baseSprite:
     sprite: _WG/Augments/advanced.rsi
     state: r_hand_mothrhand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentAdvancedProtogenLLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/advanced.rsi
+    state: l_leg_protogenlleg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentAdvancedProtogenRLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/advanced.rsi
+    state: r_leg_protogenrleg
 
 - type: humanoidBaseSprite
   id: WGMobAugmentAdvancedVoxLHand
@@ -785,6 +833,22 @@
     state: r_hand_mothrhand
 
 - type: humanoidBaseSprite
+  id: WGMobAugmentEngineeringProtogenLLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/engineering.rsi
+    state: l_leg_protogenlleg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEngineeringProtogenRLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/engineering.rsi
+    state: r_leg_protogenrleg
+
+- type: humanoidBaseSprite
   id: WGMobAugmentEngineeringVoxLHand
   matchSkin: false
   allowsMarkings: false
@@ -991,6 +1055,22 @@
   baseSprite:
     sprite: _WG/Augments/mining.rsi
     state: r_hand_mothrhand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentMiningProtogenLLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/mining.rsi
+    state: l_leg_protogenlleg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentMiningProtogenRLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/mining.rsi
+    state: r_leg_protogenrleg
 
 - type: humanoidBaseSprite
   id: WGMobAugmentMiningVoxLHand
@@ -1201,6 +1281,22 @@
     state: r_hand_mothrhand
 
 - type: humanoidBaseSprite
+  id: WGMobAugmentSecurityProtogenLLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/security.rsi
+    state: l_leg_protogenlleg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentSecurityProtogenRLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/security.rsi
+    state: r_leg_protogenrleg
+
+- type: humanoidBaseSprite
   id: WGMobAugmentSecurityVoxLHand
   matchSkin: false
   allowsMarkings: false
@@ -1407,6 +1503,22 @@
   baseSprite:
     sprite: _WG/Augments/scrappy.rsi
     state: r_hand_mothrhand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentScrappyProtogenLLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/scrappy.rsi
+    state: l_leg_protogenlleg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentScrappyProtogenRLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/scrappy.rsi
+    state: r_leg_protogenrleg
 
 - type: humanoidBaseSprite
   id: WGMobAugmentScrappyVoxLHand
@@ -1617,6 +1729,22 @@
     state: r_hand_mothrhand
 
 - type: humanoidBaseSprite
+  id: WGMobAugmentScrappyTintedProtogenLLeg
+  matchSkin: true
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/scrappytinted.rsi
+    state: l_leg_protogenlleg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentScrappyTintedProtogenRLeg
+  matchSkin: true
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/scrappytinted.rsi
+    state: r_leg_protogenrleg
+
+- type: humanoidBaseSprite
   id: WGMobAugmentScrappyTintedVoxLHand
   matchSkin: true
   allowsMarkings: false
@@ -1823,6 +1951,22 @@
   baseSprite:
     sprite: _WG/Augments/morpheus.rsi
     state: r_hand_mothrhand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentMorpheusProtogenLLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/morpheus.rsi
+    state: l_leg_protogenlleg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentMorpheusProtogenRLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/morpheus.rsi
+    state: r_leg_protogenrleg
 
 - type: humanoidBaseSprite
   id: WGMobAugmentMorpheusVoxLHand
@@ -2033,6 +2177,22 @@
     state: r_hand_mothrhand
 
 - type: humanoidBaseSprite
+  id: WGMobAugmentBishopProtogenLLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/bishop.rsi
+    state: l_leg_protogenlleg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentBishopProtogenRLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/bishop.rsi
+    state: r_leg_protogenrleg
+
+- type: humanoidBaseSprite
   id: WGMobAugmentBishopVoxLHand
   matchSkin: false
   allowsMarkings: false
@@ -2239,6 +2399,22 @@
   baseSprite:
     sprite: _WG/Augments/bishop2.rsi
     state: r_hand_mothrhand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentBishop2ProtogenLLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/bishop2.rsi
+    state: l_leg_protogenlleg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentBishop2ProtogenRLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/bishop2.rsi
+    state: r_leg_protogenrleg
 
 - type: humanoidBaseSprite
   id: WGMobAugmentBishop2VoxLHand
@@ -2449,6 +2625,22 @@
     state: r_hand_mothrhand
 
 - type: humanoidBaseSprite
+  id: WGMobAugmentE3NProtogenLLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/e3n.rsi
+    state: l_leg_protogenlleg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentE3NProtogenRLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/e3n.rsi
+    state: r_leg_protogenrleg
+
+- type: humanoidBaseSprite
   id: WGMobAugmentE3NVoxLHand
   matchSkin: false
   allowsMarkings: false
@@ -2655,6 +2847,22 @@
   baseSprite:
     sprite: _WG/Augments/hephaestus.rsi
     state: r_hand_mothrhand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentHephaestusProtogenLLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/hephaestus.rsi
+    state: l_leg_protogenlleg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentHephaestusProtogenRLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/hephaestus.rsi
+    state: r_leg_protogenrleg
 
 - type: humanoidBaseSprite
   id: WGMobAugmentHephaestusVoxLHand
@@ -2865,6 +3073,22 @@
     state: r_hand_mothrhand
 
 - type: humanoidBaseSprite
+  id: WGMobAugmentHephaestus2ProtogenLLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/hephaestus2.rsi
+    state: l_leg_protogenlleg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentHephaestus2ProtogenRLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/hephaestus2.rsi
+    state: r_leg_protogenrleg
+
+- type: humanoidBaseSprite
   id: WGMobAugmentHephaestus2VoxLHand
   matchSkin: false
   allowsMarkings: false
@@ -3071,6 +3295,22 @@
   baseSprite:
     sprite: _WG/Augments/shellguard.rsi
     state: r_hand_mothrhand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentShellguardProtogenLLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/shellguard.rsi
+    state: l_leg_protogenlleg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentShellguardProtogenRLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/shellguard.rsi
+    state: r_leg_protogenrleg
 
 - type: humanoidBaseSprite
   id: WGMobAugmentShellguardVoxLHand
@@ -3281,6 +3521,22 @@
     state: r_hand_mothrhand
 
 - type: humanoidBaseSprite
+  id: WGMobAugmentWardTakahashiProtogenLLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/wardtakahashi.rsi
+    state: l_leg_protogenlleg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentWardTakahashiProtogenRLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/wardtakahashi.rsi
+    state: r_leg_protogenrleg
+
+- type: humanoidBaseSprite
   id: WGMobAugmentWardTakahashiVoxLHand
   matchSkin: false
   allowsMarkings: false
@@ -3487,6 +3743,22 @@
   baseSprite:
     sprite: _WG/Augments/xion.rsi
     state: r_hand_mothrhand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentXionProtogenLLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/xion.rsi
+    state: l_leg_protogenlleg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentXionProtogenRLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/xion.rsi
+    state: r_leg_protogenrleg
 
 - type: humanoidBaseSprite
   id: WGMobAugmentXionVoxLHand
@@ -3697,6 +3969,22 @@
     state: r_hand_mothrhand
 
 - type: humanoidBaseSprite
+  id: WGMobAugmentXion2ProtogenLLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/xion2.rsi
+    state: l_leg_protogenlleg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentXion2ProtogenRLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/xion2.rsi
+    state: r_leg_protogenrleg
+
+- type: humanoidBaseSprite
   id: WGMobAugmentXion2VoxLHand
   matchSkin: false
   allowsMarkings: false
@@ -3905,6 +4193,22 @@
     state: r_hand_mothrhand
 
 - type: humanoidBaseSprite
+  id: WGMobAugmentZengHuProtogenLLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/zenghu.rsi
+    state: l_leg_protogenlleg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentZengHuProtogenRLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/zenghu.rsi
+    state: r_leg_protogenrleg
+
+- type: humanoidBaseSprite
   id: WGMobAugmentZengHuVoxLHand
   matchSkin: false
   allowsMarkings: false
@@ -4111,6 +4415,22 @@
   baseSprite:
     sprite: _WG/Augments/mariinsky.rsi
     state: r_hand_mothrhand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentMariinskyProtogenLLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/mariinsky.rsi
+    state: l_leg_protogenlleg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentMariinskyProtogenRLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/mariinsky.rsi
+    state: r_leg_protogenrleg
 
 - type: humanoidBaseSprite
   id: WGMobAugmentMariinskyVoxLHand
@@ -4513,6 +4833,22 @@
     state: r_hand_mothrhand
 
 - type: humanoidBaseSprite
+  id: WGMobAugmentEEBishopProtogenLLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eebishop.rsi
+    state: l_leg_protogenlleg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEBishopProtogenRLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eebishop.rsi
+    state: r_leg_protogenrleg
+
+- type: humanoidBaseSprite
   id: WGMobAugmentEEBishopVoxLHand
   matchSkin: false
   allowsMarkings: false
@@ -4719,6 +5055,22 @@
   baseSprite:
     sprite: _WG/Augments/eehephaestus.rsi
     state: r_hand_mothrhand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEHephaestusProtogenLLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eehephaestus.rsi
+    state: l_leg_protogenlleg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEHephaestusProtogenRLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eehephaestus.rsi
+    state: r_leg_protogenrleg
 
 - type: humanoidBaseSprite
   id: WGMobAugmentEEHephaestusVoxLHand
@@ -4929,6 +5281,22 @@
     state: r_hand_mothrhand
 
 - type: humanoidBaseSprite
+  id: WGMobAugmentEEMorpheusProtogenLLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eemorpheus.rsi
+    state: l_leg_protogenlleg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEMorpheusProtogenRLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eemorpheus.rsi
+    state: r_leg_protogenrleg
+
+- type: humanoidBaseSprite
   id: WGMobAugmentEEMorpheusVoxLHand
   matchSkin: false
   allowsMarkings: false
@@ -5135,6 +5503,22 @@
   baseSprite:
     sprite: _WG/Augments/eeshellguard.rsi
     state: r_hand_mothrhand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEShellguardProtogenLLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eeshellguard.rsi
+    state: l_leg_protogenlleg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEShellguardProtogenRLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eeshellguard.rsi
+    state: r_leg_protogenrleg
 
 - type: humanoidBaseSprite
   id: WGMobAugmentEEShellguardVoxLHand
@@ -5345,6 +5729,22 @@
     state: r_hand_mothrhand
 
 - type: humanoidBaseSprite
+  id: WGMobAugmentEEWardTakahashiProtogenLLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eewardtakahashi.rsi
+    state: l_leg_protogenlleg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEWardTakahashiProtogenRLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eewardtakahashi.rsi
+    state: r_leg_protogenrleg
+
+- type: humanoidBaseSprite
   id: WGMobAugmentEEWardTakahashiVoxLHand
   matchSkin: false
   allowsMarkings: false
@@ -5553,6 +5953,22 @@
     state: r_hand_mothrhand
 
 - type: humanoidBaseSprite
+  id: WGMobAugmentEEXionProtogenLLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eexion.rsi
+    state: l_leg_protogenlleg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEXionProtogenRLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eexion.rsi
+    state: r_leg_protogenrleg
+
+- type: humanoidBaseSprite
   id: WGMobAugmentEEXionVoxLHand
   matchSkin: false
   allowsMarkings: false
@@ -5759,6 +6175,22 @@
   baseSprite:
     sprite: _WG/Augments/eezenghu.rsi
     state: r_hand_mothrhand
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEZengHuProtogenLLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eezenghu.rsi
+    state: l_leg_protogenlleg
+
+- type: humanoidBaseSprite
+  id: WGMobAugmentEEZengHuProtogenRLeg
+  matchSkin: false
+  allowsMarkings: false
+  baseSprite:
+    sprite: _WG/Augments/eezenghu.rsi
+    state: r_leg_protogenrleg
 
 - type: humanoidBaseSprite
   id: WGMobAugmentEEZengHuVoxLHand

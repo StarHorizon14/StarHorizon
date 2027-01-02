@@ -19,6 +19,7 @@
     - Katunian # Horizon
     - Tajaran # Horizon
     - IPC # Einstein Engines
+    - Protogen # WOLFGATE(RaceProtogen)
 
 - type: guideEntry
   id: Arachnid
@@ -79,3 +80,8 @@
   id: IPC
   name: species-name-ipc
   text: "/ServerInfo/Guidebook/Mobs/_Horizon/IPC.xml"
+
+- type: guideEntry
+  id: Protogen
+  name: species-name-protogen
+  text: "/ServerInfo/Guidebook/Mobs/_Horizon/Protogen.xml"
