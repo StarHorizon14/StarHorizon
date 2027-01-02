@@ -14,6 +14,7 @@ using Content.Shared.Mind;
 using Content.Shared.Preferences;
 using Robust.Shared.Enums;
 using Robust.Shared.GameObjects;
+using Robust.Shared.Localization;
 using Robust.Shared.Network;
 using Robust.Shared.Player;
 
@@ -28,6 +29,7 @@ public sealed partial class WGCompanyTest
         await using var pair = await PoolManager.GetServerClient(new PoolSettings { InLobby = true });
         var server = pair.Server;
         var em = server.EntMan;
+        var loc = server.ResolveDependency<ILocalizationManager>(); // Horizon: the server isn't English
         var companies = server.System<WGCompanySystem>();
         var ticker = server.System<GameTicker>();
         var preferences = server.ResolveDependency<IServerPreferencesManager>();
@@ -180,8 +182,13 @@ public sealed partial class WGCompanyTest
                 var report = new RoundEndTextAppendEvent();
                 em.EventBus.RaiseEvent(EventSource.Local, report);
                 Assert.That(report.Text, Does.Contain("Payday Works"));
-                Assert.That(report.Text, Does.Contain("Wages paid 1000, payments 40, cuts earned 200, deposits 1000"), report.Text);
-                Assert.That(report.Text, Does.Contain("1 member played 2"), report.Text);
+                Assert.That(report.Text, Does.Contain(loc.GetString("wg-company-round-end-money",
+                    ("wages", 1000), ("payments", 40), ("cuts", 200), ("deposits", 1000), ("withdrawals", 0),
+                    ("start", 0), ("end", 200), ("change", 200))), report.Text);
+                // Only the part after the coloured name, the colour doesn't matter here.
+                var played = loc.GetString("wg-company-round-end-company", ("colour", "#FFFFFFFF"), ("tag", "PAY"),
+                    ("name", "Payday Works"), ("members", 1), ("hours", 2.0), ("joined", 1)).Split("[/color]")[1];
+                Assert.That(report.Text, Does.Contain(played), report.Text);
             });
         }
         finally

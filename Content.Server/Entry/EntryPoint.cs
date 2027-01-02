@@ -206,6 +206,9 @@ namespace Content.Server.Entry
         protected override void Dispose(bool disposing)
         {
             _playTimeTracking?.Shutdown();
+            // Horizon: queued character saves need the database, so finish them first.
+            if (_dbManager != null)
+                IoCManager.Resolve<IServerPreferencesManager>().Shutdown();
             _dbManager?.Shutdown();
             IoCManager.Resolve<ServerApi>().Shutdown();
 

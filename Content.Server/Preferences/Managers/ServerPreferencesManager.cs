@@ -2,12 +2,14 @@ using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
+using Content.Server._Horizon.Preferences; // Horizon
 using Content.Server.Database;
 using Content.Shared._NF.CCVar;
 using Content.Shared.CCVar;
 using Content.Shared.Construction.Prototypes;
 using Content.Shared.Preferences;
 using Robust.Server.Player;
+using Robust.Shared.Asynchronous; // Horizon
 using Robust.Shared.Configuration;
 using Robust.Shared.Network;
 using Robust.Shared.Player;
@@ -31,10 +33,14 @@ namespace Content.Server.Preferences.Managers
         [Dependency] private UserDbDataManager _userDb = default!;
         [Dependency] private IPrototypeManager _prototypeManager = default!;
         [Dependency] private IEntityManager _entityManager = default!; // Frontier
+        [Dependency] private ITaskManager _task = default!; // Horizon
 
         // Cache player prefs on the server so we don't need as much async hell related to them.
         private readonly Dictionary<NetUserId, PlayerPrefData> _cachedPlayerPrefs =
             new();
+
+        // Horizon: overlapping saves of one user break unique indexes in the database.
+        private readonly UserSaveQueue _saveQueue = new();
 
         private ISawmill _sawmill = default!;
 
@@ -48,6 +54,12 @@ namespace Content.Server.Preferences.Managers
             _netManager.RegisterNetMessage<MsgDeleteCharacter>(HandleDeleteCharacterMessage);
             _netManager.RegisterNetMessage<MsgUpdateConstructionFavorites>(HandleUpdateConstructionFavoritesMessage);
             _sawmill = _log.GetSawmill("prefs");
+        }
+
+        // Horizon: don't lose the saves still waiting in the queue.
+        public void Shutdown()
+        {
+            _task.BlockWaitOnTask(_saveQueue.WaitAllPending());
         }
 
         private async void HandleSelectCharacterMessage(MsgSelectCharacter message)
@@ -78,7 +90,7 @@ namespace Content.Server.Preferences.Managers
 
             if (ShouldStorePrefs(message.MsgChannel.AuthType))
             {
-                await _db.SaveSelectedCharacterIndexAsync(message.MsgChannel.UserId, message.SelectedCharacterIndex);
+                await _saveQueue.Enqueue(userId, () => _db.SaveSelectedCharacterIndexAsync(userId, index)); // Horizon: queue
             }
         }
 
@@ -140,7 +152,7 @@ namespace Content.Server.Preferences.Managers
             prefsData.Prefs = new PlayerPreferences(profiles, slot, curPrefs.AdminOOCColor, curPrefs.ConstructionFavorites);
 
             if (ShouldStorePrefs(session.Channel.AuthType))
-                await _db.SaveCharacterSlotAsync(userId, profile, slot);
+                await _saveQueue.Enqueue(userId, () => _db.SaveCharacterSlotAsync(userId, profile, slot)); // Horizon: queue
         }
 
         public async Task SetConstructionFavorites(NetUserId userId, List<ProtoId<ConstructionPrototype>> favorites)
@@ -156,7 +168,7 @@ namespace Content.Server.Preferences.Managers
 
             var session = _playerManager.GetSessionById(userId);
             if (ShouldStorePrefs(session.Channel.AuthType))
-                await _db.SaveConstructionFavoritesAsync(userId, favorites);
+                await _saveQueue.Enqueue(userId, () => _db.SaveConstructionFavoritesAsync(userId, favorites)); // Horizon: queue
         }
 
         private async void HandleDeleteCharacterMessage(MsgDeleteCharacter message)
@@ -202,11 +214,11 @@ namespace Content.Server.Preferences.Managers
             {
                 if (nextSlot != null)
                 {
-                    await _db.DeleteSlotAndSetSelectedIndex(userId, slot, nextSlot.Value);
+                    await _saveQueue.Enqueue(userId, () => _db.DeleteSlotAndSetSelectedIndex(userId, slot, nextSlot.Value)); // Horizon: queue
                 }
                 else
                 {
-                    await _db.SaveCharacterSlotAsync(userId, null, slot);
+                    await _saveQueue.Enqueue(userId, () => _db.SaveCharacterSlotAsync(userId, null, slot)); // Horizon: queue
                 }
             }
         }
@@ -241,7 +253,7 @@ namespace Content.Server.Preferences.Managers
 
             if (ShouldStorePrefs(message.MsgChannel.AuthType))
             {
-                await _db.SaveConstructionFavoritesAsync(userId, validatedList);
+                await _saveQueue.Enqueue(userId, () => _db.SaveConstructionFavoritesAsync(userId, validatedList)); // Horizon: queue
             }
         }
 
@@ -271,6 +283,8 @@ namespace Content.Server.Preferences.Managers
 
                 async Task LoadPrefs()
                 {
+                    // Horizon: after a quick reconnect the last saves may still be in the queue, don't load older data.
+                    await _saveQueue.WaitPending(session.UserId);
                     var prefs = await GetOrCreatePreferencesAsync(session.UserId, cancel);
                     prefsData.Prefs = prefs;
                 }
