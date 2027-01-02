@@ -253,9 +253,9 @@ public sealed partial class TurbineSystem : SharedTurbineSystem
             if (comp.Overspeed && _random.NextFloat() < 0.15 * Math.Min(comp.RPM / comp.BestRPM, 3))
             {
                 // TODO: damage flash
-                _audio.PlayPvs(new SoundPathSpecifier(_damageSoundList[_random.Next(0, _damageSoundList.Count - 1)]), uid, AudioParams.Default.WithVariation(0.25f).WithVolume(-1));
                 comp.BladeHealth--;
                 UpdateHealthIndicators(uid, comp);
+                _audio.PlayPvs(new SoundPathSpecifier(_random.Pick(_damageSoundList)), uid, AudioParams.Default.WithVariation(0.25f).WithVolume(-1)); // Horizon: pick any sound, play after the damage
             }
 
             _atmosphereSystem.Merge(outlet.Air, AirContents);

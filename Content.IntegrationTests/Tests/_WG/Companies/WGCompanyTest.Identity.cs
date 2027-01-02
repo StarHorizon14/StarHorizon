@@ -19,6 +19,7 @@ using Content.Server.Radio.Components;
 using Content.Shared.StatusIcon;
 using Content.Shared.StatusIcon.Components;
 using Robust.Shared.GameObjects;
+using Robust.Shared.Localization;
 using Robust.Shared.Prototypes;
 
 namespace Content.IntegrationTests.Tests._WG.Companies;
@@ -35,6 +36,7 @@ public sealed partial class WGCompanyTest
         await using var pair = await PoolManager.GetServerClient(new PoolSettings { InLobby = true });
         var server = pair.Server;
         var em = server.EntMan;
+        var loc = server.ResolveDependency<ILocalizationManager>(); // Horizon: the server isn't English
         var companies = server.System<WGCompanySystem>();
         var shuttles = server.System<Content.Shared.Shuttles.Systems.SharedShuttleSystem>();
         var client = pair.Client.System<WGCompanyClientSystem>();
@@ -97,7 +99,7 @@ public sealed partial class WGCompanyTest
             icon[3] = 255;
             // The owner sets up their own rank: title, base job and icon.
             var topRank = state.Own!.OwnerRank!.Id;
-            Assert.That(state.Own.OwnerRank.Title, Is.EqualTo("Owner"));
+            Assert.That(state.Own.OwnerRank.Title, Is.EqualTo(loc.GetString("wg-company-owner")));
             state = await Send(new(WGCompanyAction.UpsertRank) { CompanyId = id.Value, RankId = topRank, Name = "Captain", BaseJob = "Contractor" });
             Assert.That(state.Own!.OwnerRank!.Title, Is.EqualTo("Captain"), state.Message);
             state = await Send(new(WGCompanyAction.SetRankIcon) { CompanyId = id.Value, RankId = topRank, Logo = icon });
@@ -143,7 +145,7 @@ public sealed partial class WGCompanyTest
             {
                 var body = owner.AttachedEntity!.Value;
                 Assert.That(em.GetComponent<ActiveRadioComponent>(body).Channels, Does.Contain(WGCompanySystem.CompanyChannel));
-                Assert.That(companies.CompanyRadioName(body), Is.EqualTo("Company · RANK"));
+                Assert.That(companies.CompanyRadioName(body), Is.EqualTo(loc.GetString("wg-company-radio-channel", ("tag", "RANK"))));
                 // The channel's key has to reach it; `:h` is taken by the headset default and never would.
                 var radio = server.ProtoMan.Index<RadioChannelPrototype>(WGCompanySystem.CompanyChannel);
                 server.System<ChatSystem>().TryProccessRadioMessage(body, $"{SharedChatSystem.RadioChannelPrefix}{radio.KeyCode} hello", out _, out var typed, quiet: true);

@@ -119,8 +119,9 @@ public sealed partial class RadarBlipSystem : EntitySystem
                 if (blipXform.ParentUid != blipXform.MapUid && blipXform.ParentUid != blipGrid)
                     coord = _xform.WithEntityId(coord, blipGrid ?? blipXform.MapUid!.Value);
                 // we're parented to either the map or a grid and this is relative velocity so account for grid movement
-                if (blipGrid != null)
-                    blipVelocity -= _physics.GetLinearVelocity(blipGrid.Value, coord.Position);
+                // Horizon: planet maps are grids without physics, they don't move
+                if (blipGrid != null && TryComp<PhysicsComponent>(blipGrid, out var gridPhysics))
+                    blipVelocity -= _physics.GetLinearVelocity(blipGrid.Value, coord.Position, gridPhysics);
 
                 blips.Add((netBlipUid, GetNetCoordinates(coord), blipVelocity, blip.Scale, blip.RadarColor, blip.Shape));
             }
