@@ -9,7 +9,7 @@
   components:
   - type: WGProtogenVisor
     optional: true
-    above: [ Head, Snout, Eyes ]
+    above: [ Head, Snout ]
     # Smooth dark glass without a rim.
     start: "1|Classic,100,100,0,0,0,0,100|1b1f2a,7fe0ff,8a93a3,0,1,6,0,1,1,0,0"
 

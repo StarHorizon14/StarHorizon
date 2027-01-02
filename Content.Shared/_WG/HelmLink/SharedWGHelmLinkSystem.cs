@@ -48,7 +48,7 @@ public abstract partial class SharedWGHelmLinkSystem : EntitySystem
     /// The windows it opens are a holopad's, an air alarm's, which checks its card itself, and an APC's, which it can only read. Opening
     /// a window is a message too, so an APC takes that one for its power window and no other. Closing one is never asked about.
     /// </summary>
-    private void OnWindowMessage(ref BoundUserInterfaceMessageAttempt args)
+    private void OnWindowMessage(BoundUserInterfaceMessageAttempt args)
     {
         if (!HasComp<WGHelmLinkComponent>(args.Actor))
             return;

@@ -15,6 +15,7 @@ using Content.Server._WG.RaceSynth.Workshop;
 using Content.Server._WG.Synthetics;
 using Content.Server.Atmos.Components;
 using Content.Server.Mind;
+using Content.Server.Power.Components;
 using Content.Server.Power.EntitySystems;
 using Content.Shared._WG.Biotype;
 using Content.Shared._WG.CoreUpload;
