@@ -20,6 +20,13 @@
                                         <LineEdit Name="NameEdit" MinSize="270 0" VerticalAlignment="Center" Margin="5 0 0 0" />
                                         <Button Name="NameRandomize" Text="{Loc 'humanoid-profile-editor-name-random-button'}" />
                                     </BoxContainer>
+                                    <!-- Horizon -->
+                                    <BoxContainer Orientation="Horizontal" VerticalExpand="True" Margin="0 4">
+                                        <Label Text="{Loc 'horizon-callsign-editor-label'}" />
+                                        <LineEdit Name="CallsignEdit" HorizontalExpand="True" Margin="5 0 0 0"
+                                                  PlaceHolder="{Loc 'horizon-callsign-editor-placeholder'}"
+                                                  ToolTip="{Loc 'horizon-callsign-editor-tooltip'}" VerticalAlignment="Center" />
+                                    </BoxContainer>
                                     <Button Name="RandomizeEverythingButton" HorizontalAlignment="Center"
                                             HorizontalExpand="False" MaxWidth="256"
                                             Text="{Loc 'humanoid-profile-editor-randomize-everything-button'}" />

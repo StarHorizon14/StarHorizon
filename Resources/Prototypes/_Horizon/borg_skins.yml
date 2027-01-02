@@ -1,0 +1,658 @@
+# 32x64 borg skins
+- type: borgSkins
+  id: genericTall
+  borgType: generic
+  skins:
+  - name: borg-skin-meka
+    sprite: _Horizon/Mobs/Silicon/meka_borgs.rsi
+    spriteOffset: 0, 0.5
+    inventoryTemplateId: borgSkinTall
+    spriteBodyState: mekapeace
+    spriteHasMindState: mekapeace_e
+    spriteNoMindState: mekapeace_e_r
+    spriteToggleLightState: mekapeace_l
+  - name: borg-skin-fmeka
+    sprite: _Horizon/Mobs/Silicon/meka_borgs.rsi
+    spriteOffset: 0, 0.5
+    inventoryTemplateId: borgSkinTall
+    spriteBodyState: fmekapeace
+    spriteHasMindState: fmekapeace_e
+    spriteNoMindState: fmekapeace_e_r
+    spriteToggleLightState: fmekapeace_l
+  - name: borg-skin-mmeka
+    sprite: _Horizon/Mobs/Silicon/meka_borgs.rsi
+    spriteOffset: 0, 0.5
+    inventoryTemplateId: borgSkinTall
+    spriteBodyState: mmekapeace
+    spriteHasMindState: mmekapeace_e
+    spriteNoMindState: mmekapeace_e_r
+    spriteToggleLightState: mmekapeace_l
+  - name: borg-skin-meka-serv
+    sprite: _Horizon/Mobs/Silicon/meka_borgs.rsi
+    spriteOffset: 0, 0.5
+    inventoryTemplateId: borgSkinTall
+    spriteBodyState: sfmekaserv
+    spriteHasMindState: sfmekaserv_e
+    spriteNoMindState: sfmekaserv_e_r
+    spriteToggleLightState: sfmekaserv_l
+  - name: borg-skin-k4t
+    sprite: _Horizon/Mobs/Silicon/k4t_borgs.rsi
+    spriteOffset: 0, 0.5
+    inventoryTemplateId: borgSkinTall
+    spriteBodyState: k4tpeace
+    spriteHasMindState: k4tpeace_e
+    spriteNoMindState: k4tpeace_e_r
+    spriteToggleLightState: k4tpeace_l
+  - name: borg-skin-dullahan
+    sprite: _Horizon/Mobs/Silicon/dullahan_borgs.rsi
+    spriteOffset: 0, 0.5
+    inventoryTemplateId: borgSkinTall
+    spriteBodyState: dullahanpeace
+    spriteHasMindState: dullahanpeace_e
+    spriteNoMindState: dullahanpeace_e_r
+    spriteToggleLightState: dullahanpeace_l
+  - name: borg-skin-dullahan-sci
+    sprite: _Horizon/Mobs/Silicon/dullahan_borgs.rsi
+    spriteOffset: 0, 0.5
+    inventoryTemplateId: borgSkinTall
+    spriteBodyState: dullahansci
+    spriteHasMindState: dullahansci_e
+    spriteNoMindState: dullahansci_e_r
+    spriteToggleLightState: dullahansci_l
+
+- type: borgSkins
+  id: engineeringTall
+  borgType: engineering
+  skins:
+  - name: borg-skin-meka
+    sprite: _Horizon/Mobs/Silicon/meka_borgs.rsi
+    spriteOffset: 0, 0.5
+    inventoryTemplateId: borgSkinTall
+    spriteBodyState: mekaengi
+    spriteHasMindState: mekaengi_e
+    spriteNoMindState: mekaengi_e_r
+    spriteToggleLightState: mekaengi_l
+  - name: borg-skin-meka-alt
+    sprite: _Horizon/Mobs/Silicon/meka_borgs.rsi
+    spriteOffset: 0, 0.5
+    inventoryTemplateId: borgSkinTall
+    spriteBodyState: mekaengi_alt
+    spriteHasMindState: mekaengi_alt_e
+    spriteNoMindState: mekaengi_alt_e_r
+    spriteToggleLightState: mekaengi_alt_l
+  - name: borg-skin-fmeka
+    sprite: _Horizon/Mobs/Silicon/meka_borgs.rsi
+    spriteOffset: 0, 0.5
+    inventoryTemplateId: borgSkinTall
+    spriteBodyState: fmekaeng
+    spriteHasMindState: fmekaeng_e
+    spriteNoMindState: fmekaeng_e_r
+    spriteToggleLightState: fmekaeng_l
+  - name: borg-skin-mmeka
+    sprite: _Horizon/Mobs/Silicon/meka_borgs.rsi
+    spriteOffset: 0, 0.5
+    inventoryTemplateId: borgSkinTall
+    spriteBodyState: mmekaeng
+    spriteHasMindState: mmekaeng_e
+    spriteNoMindState: mmekaeng_e_r
+    spriteToggleLightState: mmekaeng_l
+  - name: borg-skin-meka-ratvar
+    sprite: _Horizon/Mobs/Silicon/meka_borgs.rsi
+    spriteOffset: 0, 0.5
+    inventoryTemplateId: borgSkinTall
+    spriteBodyState: ratvrarmeka
+    spriteHasMindState: ratvrarmeka_e
+    spriteNoMindState: ratvrarmeka_e_r
+    spriteToggleLightState: ratvrarmeka_l
+  - name: borg-skin-k4t
+    sprite: _Horizon/Mobs/Silicon/k4t_borgs.rsi
+    spriteOffset: 0, 0.5
+    inventoryTemplateId: borgSkinTall
+    spriteBodyState: k4tengi
+    spriteHasMindState: k4tengi_e
+    spriteNoMindState: k4tengi_e_r
+    spriteToggleLightState: k4tengi_l
+  - name: borg-skin-k4t-alt
+    sprite: _Horizon/Mobs/Silicon/k4t_borgs.rsi
+    spriteOffset: 0, 0.5
+    inventoryTemplateId: borgSkinTall
+    spriteBodyState: k4tengi_alt1
+    spriteHasMindState: k4tengi_alt1_e
+    spriteNoMindState: k4tengi_alt1_e_r
+    spriteToggleLightState: k4tengi_alt1_l
+  - name: borg-skin-dullahan
+    sprite: _Horizon/Mobs/Silicon/dullahan_borgs.rsi
+    spriteOffset: 0, 0.5
+    inventoryTemplateId: borgSkinTall
+    spriteBodyState: dullahaneng
+    spriteHasMindState: dullahaneng_e
+    spriteNoMindState: dullahaneng_e_r
+    spriteToggleLightState: dullahaneng_l
+
+- type: borgSkins
+  id: miningTall
+  borgType: mining
+  skins:
+  - name: borg-skin-meka
+    sprite: _Horizon/Mobs/Silicon/meka_borgs.rsi
+    spriteOffset: 0, 0.5
+    inventoryTemplateId: borgSkinTall
+    spriteBodyState: mekamine
+    spriteHasMindState: mekamine_e
+    spriteNoMindState: mekamine_e
+    spriteToggleLightState: mekamine_l
+  - name: borg-skin-meka-alt
+    sprite: _Horizon/Mobs/Silicon/meka_borgs.rsi
+    spriteOffset: 0, 0.5
+    inventoryTemplateId: borgSkinTall
+    spriteBodyState: mekamine_alt
+    spriteHasMindState: mekamine_alt_e
+    spriteNoMindState: mekamine_alt_e
+    spriteToggleLightState: mekamine_alt_l
+  - name: borg-skin-fmeka
+    sprite: _Horizon/Mobs/Silicon/meka_borgs.rsi
+    spriteOffset: 0, 0.5
+    inventoryTemplateId: borgSkinTall
+    spriteBodyState: fmekamine
+    spriteHasMindState: fmekamine_e
+    spriteNoMindState: fmekamine_e_r
+    spriteToggleLightState: fmekamine_l
+  - name: borg-skin-mmeka
+    sprite: _Horizon/Mobs/Silicon/meka_borgs.rsi
+    spriteOffset: 0, 0.5
+    inventoryTemplateId: borgSkinTall
+    spriteBodyState: mmekamine
+    spriteHasMindState: mmekamine_e
+    spriteNoMindState: mmekamine_e_r
+    spriteToggleLightState: mmekamine_l
+  - name: borg-skin-meka-cargo
+    sprite: _Horizon/Mobs/Silicon/meka_borgs.rsi
+    spriteOffset: 0, 0.5
+    inventoryTemplateId: borgSkinTall
+    spriteBodyState: mekacargo
+    spriteHasMindState: mekacargo_e
+    spriteNoMindState: mekacargo_e_r
+    spriteToggleLightState: mekacargo_l
+  - name: borg-skin-fmeka-cargo
+    sprite: _Horizon/Mobs/Silicon/meka_borgs.rsi
+    spriteOffset: 0, 0.5
+    inventoryTemplateId: borgSkinTall
+    spriteBodyState: fmekacargo
+    spriteHasMindState: fmekacargo_e
+    spriteNoMindState: fmekacargo_e_r
+    spriteToggleLightState: fmekacargo_l
+  - name: borg-skin-mmeka-cargo
+    sprite: _Horizon/Mobs/Silicon/meka_borgs.rsi
+    spriteOffset: 0, 0.5
+    inventoryTemplateId: borgSkinTall
+    spriteBodyState: mmekacargo
+    spriteHasMindState: mmekacargo_e
+    spriteNoMindState: mmekacargo_e_r
+    spriteToggleLightState: mmekacargo_l
+  - name: borg-skin-k4t
+    sprite: _Horizon/Mobs/Silicon/k4t_borgs.rsi
+    spriteOffset: 0, 0.5
+    inventoryTemplateId: borgSkinTall
+    spriteBodyState: k4tmine
+    spriteHasMindState: k4tmine_e
+    spriteNoMindState: k4tmine_e_r
+    spriteToggleLightState: k4tmine_l
+  - name: borg-skin-k4t-alt
+    sprite: _Horizon/Mobs/Silicon/k4t_borgs.rsi
+    spriteOffset: 0, 0.5
+    inventoryTemplateId: borgSkinTall
+    spriteBodyState: k4tmine_alt1
+    spriteHasMindState: k4tmine_alt1_e
+    spriteNoMindState: k4tmine_alt1_e_r
+    spriteToggleLightState: k4tmine_alt1_l
+  - name: borg-skin-k4t-cargo
+    sprite: _Horizon/Mobs/Silicon/k4t_borgs.rsi
+    spriteOffset: 0, 0.5
+    inventoryTemplateId: borgSkinTall
+    spriteBodyState: k4tcargo
+    spriteHasMindState: k4tcargo_e
+    spriteNoMindState: k4tcargo_e_r
+    spriteToggleLightState: k4tcargo_l
+  - name: borg-skin-k4t-cargo-alt
+    sprite: _Horizon/Mobs/Silicon/k4t_borgs.rsi
+    spriteOffset: 0, 0.5
+    inventoryTemplateId: borgSkinTall
+    spriteBodyState: k4tcargo_alt1
+    spriteHasMindState: k4tcargo_alt1_e
+    spriteNoMindState: k4tcargo_alt1_e_r
+    spriteToggleLightState: k4tcargo_alt1_l
+  - name: borg-skin-dullahan
+    sprite: _Horizon/Mobs/Silicon/dullahan_borgs.rsi
+    spriteOffset: 0, 0.5
+    inventoryTemplateId: borgSkinTall
+    spriteBodyState: dullahanmine
+    spriteHasMindState: dullahanmine_e
+    spriteNoMindState: dullahanmine_e_r
+    spriteToggleLightState: dullahanmine_l
+  - name: borg-skin-dullahan-cargo
+    sprite: _Horizon/Mobs/Silicon/dullahan_borgs.rsi
+    spriteOffset: 0, 0.5
+    inventoryTemplateId: borgSkinTall
+    spriteBodyState: dullahancargo
+    spriteHasMindState: dullahancargo_e
+    spriteNoMindState: dullahancargo_e_r
+    spriteToggleLightState: dullahancargo_l
+
+- type: borgSkins
+  id: janitorTall
+  borgType: janitor
+  skins:
+  - name: borg-skin-meka
+    sprite: _Horizon/Mobs/Silicon/meka_borgs.rsi
+    spriteOffset: 0, 0.5
+    inventoryTemplateId: borgSkinTall
+    spriteBodyState: mekajani
+    spriteHasMindState: mekajani_e
+    spriteNoMindState: mekajani_e_r
+    spriteToggleLightState: mekajani_l
+  - name: borg-skin-fmeka
+    sprite: _Horizon/Mobs/Silicon/meka_borgs.rsi
+    spriteOffset: 0, 0.5
+    inventoryTemplateId: borgSkinTall
+    spriteBodyState: fmekajani
+    spriteHasMindState: fmekajani_e
+    spriteNoMindState: fmekajani_e_r
+    spriteToggleLightState: fmekajani_l
+  - name: borg-skin-mmeka
+    sprite: _Horizon/Mobs/Silicon/meka_borgs.rsi
+    spriteOffset: 0, 0.5
+    inventoryTemplateId: borgSkinTall
+    spriteBodyState: mmekajani
+    spriteHasMindState: mmekajani_e
+    spriteNoMindState: mmekajani_e_r
+    spriteToggleLightState: mmekajani_l
+  - name: borg-skin-k4t
+    sprite: _Horizon/Mobs/Silicon/k4t_borgs.rsi
+    spriteOffset: 0, 0.5
+    inventoryTemplateId: borgSkinTall
+    spriteBodyState: k4tjani
+    spriteHasMindState: k4tjani_e
+    spriteNoMindState: k4tjani_e_r
+    spriteToggleLightState: k4tjani_l
+  - name: borg-skin-k4t-alt
+    sprite: _Horizon/Mobs/Silicon/k4t_borgs.rsi
+    spriteOffset: 0, 0.5
+    inventoryTemplateId: borgSkinTall
+    spriteBodyState: k4tjani_alt1
+    spriteHasMindState: k4tjani_alt1_e
+    spriteNoMindState: k4tjani_alt1_e_r
+    spriteToggleLightState: k4tjani_alt1_l
+  - name: borg-skin-dullahan
+    sprite: _Horizon/Mobs/Silicon/dullahan_borgs.rsi
+    spriteOffset: 0, 0.5
+    inventoryTemplateId: borgSkinTall
+    spriteBodyState: dullahanjani
+    spriteHasMindState: dullahanjani_e
+    spriteNoMindState: dullahanjani_e_r
+    spriteToggleLightState: dullahanjani_l
+
+- type: borgSkins
+  id: medicalTall
+  borgType: medical
+  skins:
+  - name: borg-skin-meka
+    sprite: _Horizon/Mobs/Silicon/meka_borgs.rsi
+    spriteOffset: 0, 0.5
+    inventoryTemplateId: borgSkinTall
+    spriteBodyState: mekamed
+    spriteHasMindState: mekamed_e
+    spriteNoMindState: mekamed_e_r
+    spriteToggleLightState: mekamed_l
+  - name: borg-skin-meka-alt
+    sprite: _Horizon/Mobs/Silicon/meka_borgs.rsi
+    spriteOffset: 0, 0.5
+    inventoryTemplateId: borgSkinTall
+    spriteBodyState: mekamed_alt
+    spriteHasMindState: mekamed_alt_e
+    spriteNoMindState: mekamed_alt_e_r
+    spriteToggleLightState: mekamed_alt_l
+  - name: borg-skin-fmeka
+    sprite: _Horizon/Mobs/Silicon/meka_borgs.rsi
+    spriteOffset: 0, 0.5
+    inventoryTemplateId: borgSkinTall
+    spriteBodyState: fmekamed
+    spriteHasMindState: fmekamed_e
+    spriteNoMindState: fmekamed_e_r
+    spriteToggleLightState: fmekamed_l
+  - name: borg-skin-mmeka
+    sprite: _Horizon/Mobs/Silicon/meka_borgs.rsi
+    spriteOffset: 0, 0.5
+    inventoryTemplateId: borgSkinTall
+    spriteBodyState: mmekamed
+    spriteHasMindState: mmekamed_e
+    spriteNoMindState: mmekamed_e_r
+    spriteToggleLightState: mmekamed_l
+  - name: borg-skin-meka-heretic
+    sprite: _Horizon/Mobs/Silicon/meka_borgs.rsi
+    spriteOffset: 0, 0.5
+    inventoryTemplateId: borgSkinTall
+    spriteBodyState: epmeka
+    spriteHasMindState: epmeka_e
+    spriteNoMindState: epmeka_e_r
+    spriteToggleLightState: epmeka_l
+  - name: borg-skin-k4t
+    sprite: _Horizon/Mobs/Silicon/k4t_borgs.rsi
+    spriteOffset: 0, 0.5
+    inventoryTemplateId: borgSkinTall
+    spriteBodyState: k4tmed
+    spriteHasMindState: k4tmed_e
+    spriteNoMindState: k4tmed_e_r
+    spriteToggleLightState: k4tmed_l
+  - name: borg-skin-k4t-alt
+    sprite: _Horizon/Mobs/Silicon/k4t_borgs.rsi
+    spriteOffset: 0, 0.5
+    inventoryTemplateId: borgSkinTall
+    spriteBodyState: k4tmed_alt1
+    spriteHasMindState: k4tmed_alt1_e
+    spriteNoMindState: k4tmed_alt1_e_r
+    spriteToggleLightState: k4tmed_alt1_l
+  - name: borg-skin-dullahan
+    sprite: _Horizon/Mobs/Silicon/dullahan_borgs.rsi
+    spriteOffset: 0, 0.5
+    inventoryTemplateId: borgSkinTall
+    spriteBodyState: dullahanmed
+    spriteHasMindState: dullahanmed_e
+    spriteNoMindState: dullahanmed_e_r
+    spriteToggleLightState: dullahanmed_l
+
+- type: borgSkins
+  id: serviceTall
+  borgType: service
+  skins:
+  - name: borg-skin-meka
+    sprite: _Horizon/Mobs/Silicon/meka_borgs.rsi
+    spriteOffset: 0, 0.5
+    inventoryTemplateId: borgSkinTall
+    spriteBodyState: mekaserve
+    spriteHasMindState: mekaserve_e
+    spriteNoMindState: mekaserve_e_r
+    spriteToggleLightState: mekaserve_l
+  - name: borg-skin-meka-alt
+    sprite: _Horizon/Mobs/Silicon/meka_borgs.rsi
+    spriteOffset: 0, 0.5
+    inventoryTemplateId: borgSkinTall
+    spriteBodyState: mekaserve_alt
+    spriteHasMindState: mekaserve_alt_e
+    spriteNoMindState: mekaserve_alt_e_r
+    spriteToggleLightState: mekaserve_alt_l
+  - name: borg-skin-fmeka
+    sprite: _Horizon/Mobs/Silicon/meka_borgs.rsi
+    spriteOffset: 0, 0.5
+    inventoryTemplateId: borgSkinTall
+    spriteBodyState: fmekaserv
+    spriteHasMindState: fmekaserv_e
+    spriteNoMindState: fmekaserv_e_r
+    spriteToggleLightState: fmekaserv_l
+  - name: borg-skin-mmeka
+    sprite: _Horizon/Mobs/Silicon/meka_borgs.rsi
+    spriteOffset: 0, 0.5
+    inventoryTemplateId: borgSkinTall
+    spriteBodyState: mmekaserv
+    spriteHasMindState: mmekaserv_e
+    spriteNoMindState: mmekaserv_e_r
+    spriteToggleLightState: mmekaserv_l
+  - name: borg-skin-meka-serv
+    sprite: _Horizon/Mobs/Silicon/meka_borgs.rsi
+    spriteOffset: 0, 0.5
+    inventoryTemplateId: borgSkinTall
+    spriteBodyState: sfmekaserv
+    spriteHasMindState: sfmekaserv_e
+    spriteNoMindState: sfmekaserv_e_r
+    spriteToggleLightState: sfmekaserv_l
+  - name: borg-skin-k4t
+    sprite: _Horizon/Mobs/Silicon/k4t_borgs.rsi
+    spriteOffset: 0, 0.5
+    inventoryTemplateId: borgSkinTall
+    spriteBodyState: k4tserve
+    spriteHasMindState: k4tserve_e
+    spriteNoMindState: k4tserve_e_r
+    spriteToggleLightState: k4tserve_l
+  - name: borg-skin-k4t-alt
+    sprite: _Horizon/Mobs/Silicon/k4t_borgs.rsi
+    spriteOffset: 0, 0.5
+    inventoryTemplateId: borgSkinTall
+    spriteBodyState: k4tserve_alt1
+    spriteHasMindState: k4tserve_alt1_e
+    spriteNoMindState: k4tserve_alt1_e_r
+    spriteToggleLightState: k4tserve_alt1_l
+  - name: borg-skin-k4t-alt2
+    sprite: _Horizon/Mobs/Silicon/k4t_borgs.rsi
+    spriteOffset: 0, 0.5
+    inventoryTemplateId: borgSkinTall
+    spriteBodyState: k4tserve_alt2
+    spriteHasMindState: k4tserve_alt2_e
+    spriteNoMindState: k4tserve_alt2_e_r
+    spriteToggleLightState: k4tserve_alt2_l
+  - name: borg-skin-dullahan
+    sprite: _Horizon/Mobs/Silicon/dullahan_borgs.rsi
+    spriteOffset: 0, 0.5
+    inventoryTemplateId: borgSkinTall
+    spriteBodyState: dullahanserv
+    spriteHasMindState: dullahanserv_e
+    spriteNoMindState: dullahanserv_e_r
+    spriteToggleLightState: dullahanserv_l
+  - name: borg-skin-dullahan-clown
+    sprite: _Horizon/Mobs/Silicon/dullahan_borgs.rsi
+    spriteOffset: 0, 0.5
+    inventoryTemplateId: borgSkinTall
+    spriteBodyState: dullahanclown
+    spriteHasMindState: dullahanclown_e
+    spriteNoMindState: dullahanclown_e_r
+    spriteToggleLightState: dullahanclown_l
+
+- type: borgSkins
+  id: assassinTall
+  borgType: assassin
+  skins:
+  - name: borg-skin-meka
+    sprite: _Horizon/Mobs/Silicon/meka_borgs.rsi
+    spriteOffset: 0, 0.5
+    inventoryTemplateId: borgSkinTall
+    spriteBodyState: mekaninja
+    spriteHasMindState: mekaninja_e
+    spriteNoMindState: mekaninja_e_r
+    spriteToggleLightState: mekaninja_l
+  - name: borg-skin-fmeka
+    sprite: _Horizon/Mobs/Silicon/meka_borgs.rsi
+    spriteOffset: 0, 0.5
+    inventoryTemplateId: borgSkinTall
+    spriteBodyState: fmekaninja
+    spriteHasMindState: fmekaninja_e
+    spriteNoMindState: fmekaninja_e_r
+    spriteToggleLightState: fmekaninja_l
+  - name: borg-skin-mmeka
+    sprite: _Horizon/Mobs/Silicon/meka_borgs.rsi
+    spriteOffset: 0, 0.5
+    inventoryTemplateId: borgSkinTall
+    spriteBodyState: mmekaninja
+    spriteHasMindState: mmekaninja_e
+    spriteNoMindState: mmekaninja_e_r
+    spriteToggleLightState: mmekaninja_l
+  - name: borg-skin-k4t
+    sprite: _Horizon/Mobs/Silicon/k4t_borgs.rsi
+    spriteOffset: 0, 0.5
+    inventoryTemplateId: borgSkinTall
+    spriteBodyState: k4tninja
+    spriteHasMindState: k4tninja_e
+    spriteNoMindState: k4tninja_e_r
+    spriteToggleLightState: k4tninja_l
+  - name: borg-skin-dullahan
+    sprite: _Horizon/Mobs/Silicon/dullahan_borgs.rsi
+    spriteOffset: 0, 0.5
+    inventoryTemplateId: borgSkinTall
+    spriteBodyState: dullahanninja
+    spriteHasMindState: dullahanninja_e
+    spriteNoMindState: dullahanninja_e_r
+    spriteToggleLightState: dullahanninja_l
+
+- type: borgSkins
+  id: scoutTall
+  borgType: scout
+  skins:
+  - name: borg-skin-meka
+    sprite: _Horizon/Mobs/Silicon/meka_borgs.rsi
+    spriteOffset: 0, 0.5
+    inventoryTemplateId: borgSkinTall
+    spriteBodyState: mekasec
+    spriteHasMindState: mekasec_e
+    spriteNoMindState: mekasec_e_r
+    spriteToggleLightState: mekasec_l
+  - name: borg-skin-fmeka
+    sprite: _Horizon/Mobs/Silicon/meka_borgs.rsi
+    spriteOffset: 0, 0.5
+    inventoryTemplateId: borgSkinTall
+    spriteBodyState: fmekasec
+    spriteHasMindState: fmekasec_e
+    spriteNoMindState: fmekasec_e_r
+    spriteToggleLightState: fmekasec_l
+  - name: borg-skin-mmeka
+    sprite: _Horizon/Mobs/Silicon/meka_borgs.rsi
+    spriteOffset: 0, 0.5
+    inventoryTemplateId: borgSkinTall
+    spriteBodyState: mmekasec
+    spriteHasMindState: mmekasec_e
+    spriteNoMindState: mmekasec_e_r
+    spriteToggleLightState: mmekasec_l
+  - name: borg-skin-meka-swat
+    sprite: _Horizon/Mobs/Silicon/meka_borgs.rsi
+    spriteOffset: 0, 0.5
+    inventoryTemplateId: borgSkinTall
+    spriteBodyState: swatmeka
+    spriteHasMindState: swatmeka_e
+    spriteNoMindState: swatmeka_e_r
+    spriteToggleLightState: swatmeka_l
+  - name: borg-skin-meka-plasma
+    sprite: _Horizon/Mobs/Silicon/meka_borgs.rsi
+    spriteOffset: 0, 0.5
+    inventoryTemplateId: borgSkinTall
+    spriteBodyState: flmekagas
+    spriteHasMindState: flmekagas_e
+    spriteNoMindState: flmekagas_e_r
+    spriteToggleLightState: flmekagas_l
+  - name: borg-skin-k4t
+    sprite: _Horizon/Mobs/Silicon/k4t_borgs.rsi
+    spriteOffset: 0, 0.5
+    inventoryTemplateId: borgSkinTall
+    spriteBodyState: k4tsec
+    spriteHasMindState: k4tsec_e
+    spriteNoMindState: k4tsec_e_r
+    spriteToggleLightState: k4tsec_l
+
+- type: borgSkins
+  id: walkerassaultTall
+  borgType: walkerassault
+  skins:
+  - name: borg-skin-meka
+    sprite: _Horizon/Mobs/Silicon/meka_borgs.rsi
+    spriteOffset: 0, 0.5
+    inventoryTemplateId: borgSkinTall
+    spriteBodyState: mekasyndi
+    spriteHasMindState: mekasyndi_e
+    spriteNoMindState: mekasyndi_e_r
+    spriteToggleLightState: mekasyndi_l
+  - name: borg-skin-fmeka
+    sprite: _Horizon/Mobs/Silicon/meka_borgs.rsi
+    spriteOffset: 0, 0.5
+    inventoryTemplateId: borgSkinTall
+    spriteBodyState: fmekasyndi
+    spriteHasMindState: fmekasyndi_e
+    spriteNoMindState: fmekasyndi_e_r
+    spriteToggleLightState: fmekasyndi_l
+  - name: borg-skin-mmeka
+    sprite: _Horizon/Mobs/Silicon/meka_borgs.rsi
+    spriteOffset: 0, 0.5
+    inventoryTemplateId: borgSkinTall
+    spriteBodyState: mmekasyndi
+    spriteHasMindState: mmekasyndi_e
+    spriteNoMindState: mmekasyndi_e_r
+    spriteToggleLightState: mmekasyndi_l
+  - name: borg-skin-meka-ani
+    sprite: _Horizon/Mobs/Silicon/meka_borgs.rsi
+    spriteOffset: 0, 0.5
+    inventoryTemplateId: borgSkinTall
+    spriteBodyState: mekafl
+    spriteHasMindState: mekafl_e
+    spriteNoMindState: mekafl_e_r
+    spriteToggleLightState: mekafl_l
+  - name: borg-skin-k4t
+    sprite: _Horizon/Mobs/Silicon/k4t_borgs.rsi
+    spriteOffset: 0, 0.5
+    inventoryTemplateId: borgSkinTall
+    spriteBodyState: k4tsyndi
+    spriteHasMindState: k4tsyndi_e
+    spriteNoMindState: k4tsyndi_e_r
+    spriteToggleLightState: k4tsyndi_l
+  - name: borg-skin-dullahan
+    sprite: _Horizon/Mobs/Silicon/dullahan_borgs.rsi
+    spriteOffset: 0, 0.5
+    inventoryTemplateId: borgSkinTall
+    spriteBodyState: dullahansyndi
+    spriteHasMindState: dullahansyndi_e
+    spriteNoMindState: dullahansyndi_e_r
+    spriteToggleLightState: dullahansyndi_l
+
+- type: borgSkins
+  id: servicekTall
+  borgType: servicek
+  skins:
+  - name: borg-skin-meka
+    sprite: _Horizon/Mobs/Silicon/meka_borgs.rsi
+    spriteOffset: 0, 0.5
+    inventoryTemplateId: borgSkinTall
+    spriteBodyState: mekapeace
+    spriteHasMindState: mekapeace_e
+    spriteNoMindState: mekapeace_e_r
+    spriteToggleLightState: mekapeace_l
+  - name: borg-skin-fmeka
+    sprite: _Horizon/Mobs/Silicon/meka_borgs.rsi
+    spriteOffset: 0, 0.5
+    inventoryTemplateId: borgSkinTall
+    spriteBodyState: fmekapeace
+    spriteHasMindState: fmekapeace_e
+    spriteNoMindState: fmekapeace_e_r
+    spriteToggleLightState: fmekapeace_l
+  - name: borg-skin-mmeka
+    sprite: _Horizon/Mobs/Silicon/meka_borgs.rsi
+    spriteOffset: 0, 0.5
+    inventoryTemplateId: borgSkinTall
+    spriteBodyState: mmekapeace
+    spriteHasMindState: mmekapeace_e
+    spriteNoMindState: mmekapeace_e_r
+    spriteToggleLightState: mmekapeace_l
+  - name: borg-skin-meka-serv
+    sprite: _Horizon/Mobs/Silicon/meka_borgs.rsi
+    spriteOffset: 0, 0.5
+    inventoryTemplateId: borgSkinTall
+    spriteBodyState: sfmekaserv
+    spriteHasMindState: sfmekaserv_e
+    spriteNoMindState: sfmekaserv_e_r
+    spriteToggleLightState: sfmekaserv_l
+  - name: borg-skin-meka-moth
+    sprite: _Horizon/Mobs/Silicon/meka_borgs.rsi
+    spriteOffset: 0, 0.5
+    inventoryTemplateId: borgSkinTall
+    spriteBodyState: mekamoth
+    spriteHasMindState: mekamoth_e
+    spriteNoMindState: mekamoth_e
+    spriteToggleLightState: mekamoth_l
+  - name: borg-skin-k4t
+    sprite: _Horizon/Mobs/Silicon/k4t_borgs.rsi
+    spriteOffset: 0, 0.5
+    inventoryTemplateId: borgSkinTall
+    spriteBodyState: k4tpeace
+    spriteHasMindState: k4tpeace_e
+    spriteNoMindState: k4tpeace_e_r
+    spriteToggleLightState: k4tpeace_l
+  - name: borg-skin-dullahan
+    sprite: _Horizon/Mobs/Silicon/dullahan_borgs.rsi
+    spriteOffset: 0, 0.5
+    inventoryTemplateId: borgSkinTall
+    spriteBodyState: dullahanpeace
+    spriteHasMindState: dullahanpeace_e
+    spriteNoMindState: dullahanpeace_e_r
+    spriteToggleLightState: dullahanpeace_l

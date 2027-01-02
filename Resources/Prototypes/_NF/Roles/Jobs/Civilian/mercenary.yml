@@ -24,7 +24,7 @@
 - type: job
   id: MercenaryInterview
   name: job-name-mercenary-interview
-  description: job-mercenary-pilot
+  description: job-description-mercenary
   playTimeTracker: JobMercenaryInterview
   requirements:
     - !type:OverallPlaytimeRequirement

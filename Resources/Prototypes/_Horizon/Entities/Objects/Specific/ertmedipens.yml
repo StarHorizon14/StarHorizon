@@ -48,10 +48,10 @@
   suffix: StarHorizon
   components:
   - type: Item
-    sprite: _StarHorizon/Objects/Specific/Medical/ertjuggernautmedipen.rsi
+    sprite: _Horizon/Objects/Specific/Medical/ertjuggernautmedipen.rsi
     size: Normal
   - type: Sprite
-    sprite: _StarHorizon/Objects/Specific/Medical/ertjuggernautmedipen.rsi
+    sprite: _Horizon/Objects/Specific/Medical/ertjuggernautmedipen.rsi
     layers:
     - state: red
       map: [ "enum.SolutionContainerLayers.Fill" ]
@@ -64,7 +64,7 @@
     solutionName: pen
     transferAmount: 250
     injectSound:
-      path: "/Audio/_StarHorizon/SoundCollection/ertmedipen/redmedipen.ogg"
+      path: "/Audio/_Horizon/SoundCollection/ertmedipen/redmedipen.ogg"
   - type: SolutionContainerManager
     solutions:
       pen:
@@ -103,10 +103,10 @@
   suffix: StarHorizon
   components:
   - type: Item
-    sprite: _StarHorizon/Objects/Specific/Medical/ertjuggernautmedipen.rsi
+    sprite: _Horizon/Objects/Specific/Medical/ertjuggernautmedipen.rsi
     size: Normal
   - type: Sprite
-    sprite: _StarHorizon/Objects/Specific/Medical/ertjuggernautmedipen.rsi
+    sprite: _Horizon/Objects/Specific/Medical/ertjuggernautmedipen.rsi
     layers:
     - state: orange
       map: [ "enum.SolutionContainerLayers.Fill" ]
@@ -119,7 +119,7 @@
     solutionName: pen
     transferAmount: 250
     injectSound:
-      path: "/Audio/_StarHorizon/SoundCollection/ertmedipen/orangemedipen.ogg"
+      path: "/Audio/_Horizon/SoundCollection/ertmedipen/orangemedipen.ogg"
   - type: SolutionContainerManager
     solutions:
       pen:
@@ -164,10 +164,10 @@
   suffix: StarHorizon
   components:
   - type: Item
-    sprite: _StarHorizon/Objects/Specific/Medical/ertjuggernautmedipen.rsi
+    sprite: _Horizon/Objects/Specific/Medical/ertjuggernautmedipen.rsi
     size: Small
   - type: Sprite
-    sprite: _StarHorizon/Objects/Specific/Medical/ertjuggernautmedipen.rsi
+    sprite: _Horizon/Objects/Specific/Medical/ertjuggernautmedipen.rsi
     layers:
     - state: dark_green
       map: [ "enum.SolutionContainerLayers.Fill" ]
@@ -180,7 +180,7 @@
     solutionName: pen
     transferAmount: 100
     injectSound:
-      path: "/Audio/_StarHorizon/SoundCollection/ertmedipen/darkgreenmedipen.ogg"
+      path: "/Audio/_Horizon/SoundCollection/ertmedipen/darkgreenmedipen.ogg"
   - type: SolutionContainerManager
     solutions:
       pen:
@@ -211,10 +211,10 @@
   suffix: StarHorizon
   components:
   - type: Item
-    sprite: _StarHorizon/Objects/Specific/Medical/ertjuggernautmedipen.rsi
+    sprite: _Horizon/Objects/Specific/Medical/ertjuggernautmedipen.rsi
     size: Small
   - type: Sprite
-    sprite: _StarHorizon/Objects/Specific/Medical/ertjuggernautmedipen.rsi
+    sprite: _Horizon/Objects/Specific/Medical/ertjuggernautmedipen.rsi
     layers:
     - state: light_green
       map: [ "enum.SolutionContainerLayers.Fill" ]
@@ -227,7 +227,7 @@
     solutionName: pen
     transferAmount: 100
     injectSound:
-      path: "/Audio/_StarHorizon/SoundCollection/ertmedipen/lightgreenmedipen.ogg"
+      path: "/Audio/_Horizon/SoundCollection/ertmedipen/lightgreenmedipen.ogg"
   - type: SolutionContainerManager
     solutions:
       pen:
@@ -256,10 +256,10 @@
   suffix: StarHorizon
   components:
   - type: Item
-    sprite: _StarHorizon/Objects/Specific/Medical/ertjuggernautmedipen.rsi
+    sprite: _Horizon/Objects/Specific/Medical/ertjuggernautmedipen.rsi
     size: Small
   - type: Sprite
-    sprite: _StarHorizon/Objects/Specific/Medical/ertjuggernautmedipen.rsi
+    sprite: _Horizon/Objects/Specific/Medical/ertjuggernautmedipen.rsi
     layers:
     - state: brown
       map: [ "enum.SolutionContainerLayers.Fill" ]
@@ -272,7 +272,7 @@
     solutionName: pen
     transferAmount: 100
     injectSound:
-      path: "/Audio/_StarHorizon/SoundCollection/ertmedipen/brownmedipen.ogg"
+      path: "/Audio/_Horizon/SoundCollection/ertmedipen/brownmedipen.ogg"
   - type: SolutionContainerManager
     solutions:
       pen:

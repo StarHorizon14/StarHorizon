@@ -19,6 +19,7 @@ public sealed partial class BorgSwitchableTypeSystem : SharedBorgSwitchableTypeS
     protected override void SelectBorgModule(Entity<BorgSwitchableTypeComponent> ent, ProtoId<BorgTypePrototype> borgType, int skin)    // Horizon borg skins
     {
         var prototype = Prototypes.Index(borgType);
+        var selectedSkin = GetSkins(prototype)[skin];   // Horizon borg skins
 
         // Assign radio channels
         string[] radioChannels = [.. ent.Comp.InherentRadioChannels, .. prototype.RadioChannels];
@@ -33,7 +34,7 @@ public sealed partial class BorgSwitchableTypeSystem : SharedBorgSwitchableTypeS
         {
             _borgSystem.SetTransponderSprite(
                 (ent.Owner, transponder),
-                new SpriteSpecifier.Rsi(new ResPath("Mobs/Silicon/chassis.rsi"), prototype.Skins[skin].SpriteBodyState));   // Horizon borg skins
+                new SpriteSpecifier.Rsi(selectedSkin.Sprite ?? new ResPath("Mobs/Silicon/chassis.rsi"), selectedSkin.SpriteBodyState));   // Horizon borg skins
 
             _borgSystem.SetTransponderName(
                 (ent.Owner, transponder),
@@ -72,7 +73,7 @@ public sealed partial class BorgSwitchableTypeSystem : SharedBorgSwitchableTypeS
         }
 
         // Horizon borg skins start
-        if (prototype.Skins[skin].AddComponents is { } skinComponents)
+        if (selectedSkin.AddComponents is { } skinComponents)
         {
             EntityManager.AddComponents(ent, skinComponents);
         }
@@ -81,7 +82,7 @@ public sealed partial class BorgSwitchableTypeSystem : SharedBorgSwitchableTypeS
         // Configure inventory template (used for hat spacing)
         if (TryComp(ent, out InventoryComponent? inventory))
         {
-            _inventorySystem.SetTemplateId((ent.Owner, inventory), prototype.InventoryTemplateId);
+            _inventorySystem.SetTemplateId((ent.Owner, inventory), selectedSkin.InventoryTemplateId ?? prototype.InventoryTemplateId);   // Horizon borg skins
         }
 
         base.SelectBorgModule(ent, borgType, skin); // Horizon borg skins

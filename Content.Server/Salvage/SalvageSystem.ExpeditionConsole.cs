@@ -6,6 +6,7 @@ using Content.Shared.Dataset;
 using Robust.Shared.Prototypes;
 using Content.Server.Salvage.Expeditions; // Frontier
 using Content.Server._NF.Salvage; // Frontier
+using Content.Server._Horizon.ExpeditionEvac; // Horizon
 using Content.Server._Horizon.SpaceHazards; // Horizon
 using Content.Shared._Horizon.SpaceHazards; // Horizon
 using Content.Shared.Mind.Components; // Frontier
@@ -32,6 +33,7 @@ public sealed partial class SalvageSystem
     [Dependency] private readonly SharedPopupSystem _popupSystem = default!; // Frontier
     [Dependency] private readonly SalvageSystem _salvage = default!; // Frontier
     [Dependency] private readonly ExpeditionPlanetSystem _expeditionPlanets = default!; // Horizon
+    [Dependency] private ExpeditionEvacSystem _expeditionEvac = default!; // Horizon
 
 
     private void OnSalvageClaimMessage(EntityUid uid, SalvageExpeditionConsoleComponent component, ClaimSalvageMessage args)
@@ -166,6 +168,16 @@ public sealed partial class SalvageSystem
             return;
         }
 
+        // Horizon: a rescue shuttle on its way here would be left with nowhere to land.
+        if (xform.MapUid is { } expeditionMap && _expeditionEvac.BlocksEarlyFinish(expeditionMap))
+        {
+            PlayDenySound((entity, component));
+            _popupSystem.PopupEntity(Loc.GetString("expedition-evac-blocks-finish"), entity, PopupType.MediumCaution);
+            UpdateConsoles((station.Value, data));
+            return;
+        }
+        // End Horizon
+
         // Frontier: check if any player characters or friendly ghost roles are outside
         var query = EntityQueryEnumerator<MindContainerComponent, MobStateComponent, TransformComponent>();
         while (query.MoveNext(out var uid, out var mindContainer, out var _, out var mobXform))
@@ -190,7 +202,7 @@ public sealed partial class SalvageSystem
             }
 
             // Okay they're on salvage, so are they on the shuttle.
-            if (mobXform.GridUid != xform.GridUid)
+            if (mobXform.GridUid != xform.GridUid && !HasComp<ExpeditionEvacShuttleComponent>(mobXform.GridUid)) // Horizon: or on a rescue shuttle
             {
                 PlayDenySound((entity, component));
                 _popupSystem.PopupEntity(Loc.GetString("salvage-expedition-not-everyone-aboard", ("target", uid)), entity, PopupType.MediumCaution);

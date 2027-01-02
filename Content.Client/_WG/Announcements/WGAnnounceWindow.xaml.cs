@@ -26,7 +26,13 @@ public sealed partial class WGAnnounceWindow : DefaultWindow
     private const int MaxSoundRows = 300;
 
     private static readonly ResPath AudioRoot = new("/Audio");
-    private static readonly ResPath AnnouncementAudio = new("/Audio/Announcements");
+
+    /// <summary>Folders listed before everything else, in this order.</summary>
+    private static readonly ResPath[] PriorityAudio =
+    {
+        new("/Audio/_Horizon/Announcements"),
+        new("/Audio/Announcements"),
+    };
 
     private static readonly (string Loc, Color Color)[] AccentPresets =
     {
@@ -180,17 +186,23 @@ public sealed partial class WGAnnounceWindow : DefaultWindow
         Refresh();
     }
 
-    /// <summary>Lists every sound file under /Audio, announcement sounds first.</summary>
+    /// <summary>Lists every sound file under /Audio, <see cref="PriorityAudio"/> folders first.</summary>
     private void LoadSounds()
     {
         _sounds.Clear();
         _sounds.AddRange(_resources.ContentFindFiles(AudioRoot)
             .Where(path => path.Extension is "ogg" or "wav")
-            .OrderBy(path => path.TryRelativeTo(AnnouncementAudio, out _) ? 0 : 1)
+            .OrderBy(SoundPriority)
             .ThenBy(path => path.ToString(), StringComparer.OrdinalIgnoreCase)
             .Select(path => path.ToString())
             .Distinct());
         PopulateSounds();
+    }
+
+    private static int SoundPriority(ResPath path)
+    {
+        var index = Array.FindIndex(PriorityAudio, folder => path.TryRelativeTo(folder, out _));
+        return index >= 0 ? index : PriorityAudio.Length;
     }
 
     private void PopulateSounds()

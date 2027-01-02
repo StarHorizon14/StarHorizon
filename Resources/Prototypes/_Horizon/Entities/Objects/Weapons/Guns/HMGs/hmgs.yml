@@ -6,14 +6,14 @@
   suffix: StarHorizon
   components:
   - type: Sprite
-    sprite: _StarHorizon/Objects/Weapons/Guns/HMGs/minigunert.rsi
+    sprite: _Horizon/Objects/Weapons/Guns/HMGs/minigunert.rsi
     layers:
     - state: icon
       map: ["enum.GunVisualLayers.Base"]
     - state: mag-0
       map: ["enum.GunVisualLayers.Mag"]
   - type: Item
-    sprite: _StarHorizon/Objects/Weapons/Guns/HMGs/minigunert.rsi
+    sprite: _Horizon/Objects/Weapons/Guns/HMGs/minigunert.rsi
   - type: Gun
     fireRate: 20
     minAngle: 6
@@ -54,7 +54,7 @@
       gun_magazine: !type:ContainerSlot
       gun_chamber: !type:ContainerSlot
   - type: Clothing
-    sprite: _StarHorizon/Objects/Weapons/Guns/HMGs/minigunert.rsi
+    sprite: _Horizon/Objects/Weapons/Guns/HMGs/minigunert.rsi
     quickEquip: false
     slots:
     - Back

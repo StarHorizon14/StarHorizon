@@ -5,8 +5,8 @@
   id: TraumaAV4C
   parent: BaseVessel
   name: TTI AV-4C
-  description: Стандартный АВИ переработанный под службу в условиях безвоздушного пространства. # Описание шаттла
-  price: 50000
+  description: Стандартный АВИ переработанный под службу в условиях безвоздушного пространства.
+  price: 25000
   category: Small
   group: Custom
   shuttlePath: /Maps/_Horizon/_Fraction/TTI/TTI.yml
@@ -14,6 +14,8 @@
   - Medical
   engine:
   - Uranium
+  addComponents:
+  - type: ExpeditionEvacShuttle
 
 - type: gameMap
   id: TraumaAV4C
@@ -28,4 +30,4 @@
           mapNameTemplate: 'TTI AV-4C {1}'
           nameGenerator:
             !type:NanotrasenNameGenerator
-            prefixCreator: '14'
+            prefixCreator: 'SH'

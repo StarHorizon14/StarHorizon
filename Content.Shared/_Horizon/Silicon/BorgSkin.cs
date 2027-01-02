@@ -1,6 +1,9 @@
+using System.Numerics;
+using Content.Shared.Inventory;
 using Robust.Shared.Audio;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization;
+using Robust.Shared.Utility;
 
 namespace Content.Shared._Horizon.Silicon;
 
@@ -13,6 +16,24 @@ public sealed partial class BorgSkin
     /// </summary>
     [DataField]
     public string Name { get; set; } = "Default";
+
+    /// <summary>
+    /// RSI containing the states of this skin. If null, the RSI of the chassis entity is used.
+    /// </summary>
+    [DataField]
+    public ResPath? Sprite { get; set; }
+
+    /// <summary>
+    /// Offset of the borg's layers, for skins that are not 32x32.
+    /// </summary>
+    [DataField]
+    public Vector2 SpriteOffset { get; set; }
+
+    /// <summary>
+    /// Inventory template (hat position) override. If null, the template of the borg type is used.
+    /// </summary>
+    [DataField]
+    public ProtoId<InventoryTemplatePrototype>? InventoryTemplateId { get; set; }
 
     /// <summary>
     /// The sprite state for the main borg body.

@@ -7,7 +7,7 @@
   - type: Sprite
     layers:
      - state: green
-     - sprite: _StarHorizon/Markers/Jobs/syndicate.rsi
+     - sprite: _Horizon/Markers/Jobs/syndicate.rsi
        state: SyndicateOfficerTeleCommunication
 
 - type: entity
@@ -19,7 +19,7 @@
   - type: Sprite
     layers:
      - state: green
-     - sprite: _StarHorizon/Markers/Jobs/syndicate.rsi
+     - sprite: _Horizon/Markers/Jobs/syndicate.rsi
        state: SyndicateOperative
 
 - type: entity
@@ -31,7 +31,7 @@
   - type: Sprite
     layers:
      - state: green
-     - sprite: _StarHorizon/Markers/Jobs/syndicate.rsi
+     - sprite: _Horizon/Markers/Jobs/syndicate.rsi
        state: SyndicateMedic
 
 - type: entity
@@ -43,5 +43,5 @@
   - type: Sprite
     layers:
      - state: green
-     - sprite: _StarHorizon/Markers/Jobs/syndicate.rsi
+     - sprite: _Horizon/Markers/Jobs/syndicate.rsi
        state: SyndicateCargo

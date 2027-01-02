@@ -48,3 +48,6 @@ rmc-attachable-examine-size = [color={ $colour }]{ $sign }{ $size }[/color] ра
 rmc-attachable-examine-speed-walk = [color={ $colour }]{ $sign }{ TOSTRING($speed, "F2") }[/color] множитель скорости ходьбы.
 rmc-attachable-examine-speed-sprint = [color={ $colour }]{ $sign }{ TOSTRING($speed, "F2") }[/color] множитель скорости бега.
 rmc-attachable-examine-wield-delay = [color={ $colour }]{ $sign }{ $delay }[/color] секунд задержки экипировки.
+
+# StarHorizon: ключи, на которые ссылается код, но которых не было в локализации
+rmc-toggleable-ammo-firing = Режим стрельбы: { $ammo }

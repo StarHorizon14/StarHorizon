@@ -5,9 +5,9 @@
   description: Turquoise beret with a cross on the front. The sight of it calms you down and makes it clear that you will be cured.
   components:
   - type: Sprite
-    sprite: _StarHorizon/Clothing/Head/Hats/beret_ecmo.rsi
+    sprite: _Horizon/Clothing/Head/Hats/beret_ecmo.rsi
   - type: Clothing
-    sprite: _StarHorizon/Clothing/Head/Hats/beret_ecmo.rsi
+    sprite: _Horizon/Clothing/Head/Hats/beret_ecmo.rsi
 
 - type: entity
   parent: ClothingHeadBase
@@ -17,9 +17,9 @@
   description: Выдаётся почётным и опытным членам экипажа.
   components:
   - type: Sprite
-    sprite: _StarHorizon/Clothing/Head/Hats/gold_cap_hat.rsi
+    sprite: _Horizon/Clothing/Head/Hats/gold_cap_hat.rsi
   - type: Clothing
-    sprite: _StarHorizon/Clothing/Head/Hats/gold_cap_hat.rsi
+    sprite: _Horizon/Clothing/Head/Hats/gold_cap_hat.rsi
 
 - type: entity
   parent: ClothingHeadBase
@@ -29,9 +29,9 @@
   description: Излучает белый свет профессионализма.
   components:
   - type: Sprite
-    sprite: _StarHorizon/Clothing/Head/Hats/white_cap_hat.rsi
+    sprite: _Horizon/Clothing/Head/Hats/white_cap_hat.rsi
   - type: Clothing
-    sprite: _StarHorizon/Clothing/Head/Hats/white_cap_hat.rsi
+    sprite: _Horizon/Clothing/Head/Hats/white_cap_hat.rsi
 
 - type: entity
   parent: ClothingHeadBase
@@ -41,9 +41,9 @@
   description: Идеальный головной убор для идеального телохранителя.
   components:
   - type: Sprite
-    sprite: _StarHorizon/Clothing/Head/Hats/blueshield_beret.rsi
+    sprite: _Horizon/Clothing/Head/Hats/blueshield_beret.rsi
   - type: Clothing
-    sprite: _StarHorizon/Clothing/Head/Hats/blueshield_beret.rsi
+    sprite: _Horizon/Clothing/Head/Hats/blueshield_beret.rsi
 
 - type: entity
   parent: ClothingHeadBase
@@ -53,9 +53,9 @@
   description: Для тех, кто гордится своей военной выправкой.
   components:
   - type: Sprite
-    sprite: _StarHorizon/Clothing/Head/Hats/blueshieldcap.rsi
+    sprite: _Horizon/Clothing/Head/Hats/blueshieldcap.rsi
   - type: Clothing
-    sprite: _StarHorizon/Clothing/Head/Hats/blueshieldcap.rsi
+    sprite: _Horizon/Clothing/Head/Hats/blueshieldcap.rsi
 
 - type: entity
   parent: ClothingHeadBase
@@ -65,9 +65,9 @@
   description: Если хотите выглядеть значимее, чем обычно. Великолепно смотрится вместе с тренчем.
   components:
   - type: Sprite
-    sprite: _StarHorizon/Clothing/Head/Hats/seccap.rsi
+    sprite: _Horizon/Clothing/Head/Hats/seccap.rsi
   - type: Clothing
-    sprite: _StarHorizon/Clothing/Head/Hats/seccap.rsi
+    sprite: _Horizon/Clothing/Head/Hats/seccap.rsi
 
 - type: entity
   parent: ClothingHeadBase
@@ -77,9 +77,9 @@
   description: Одним только внешним видом способна заставить пошатнуться.
   components:
   - type: Sprite
-    sprite: _StarHorizon/Clothing/Head/Hats/inspectorcap.rsi
+    sprite: _Horizon/Clothing/Head/Hats/inspectorcap.rsi
   - type: Clothing
-    sprite: _StarHorizon/Clothing/Head/Hats/inspectorcap.rsi
+    sprite: _Horizon/Clothing/Head/Hats/inspectorcap.rsi
 
 - type: entity
   parent: ClothingHeadBase
@@ -112,6 +112,6 @@
   description: Голубой берет с вышитой эмблемой атмосферного отдела. Пахнет фрезоном.
   components:
   - type: Sprite
-    sprite: _StarHorizon/Clothing/Head/Hats/beret_atmospheric_technician.rsi
+    sprite: _Horizon/Clothing/Head/Hats/beret_atmospheric_technician.rsi
   - type: Clothing
-    sprite: _StarHorizon/Clothing/Head/Hats/beret_atmospheric_technician.rsi
+    sprite: _Horizon/Clothing/Head/Hats/beret_atmospheric_technician.rsi

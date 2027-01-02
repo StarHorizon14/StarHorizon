@@ -49,7 +49,7 @@ hub_urls = "https://hub.spacestation14.com/,https://hub.playss14.com/"
 #server="https://auth.playss14.com/"
 
 [server]
-rules_file = "FrontierRuleset"
+rules_file = "HorizonRuleset"
 lobby_name = "StarHorizon"
 
 [console]
@@ -102,7 +102,7 @@ map_enabled = true
 restart_not_allowed_when_admin_online = false
 
 [shuttle]
-auto_call_time = 2880 # 48 hours
+auto_call_time = 4320 # 60 hours
 emergency_authorize_time = 30
 impact.enabled = true
 impact.tile_break_energy = 3000.0

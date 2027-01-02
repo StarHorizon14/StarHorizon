@@ -59,6 +59,18 @@ namespace Content.Server.Atmos.EntitySystems
             {
                 UpdateCachedResistances(uid, barotrauma);
             }
+
+            // StarHorizon start: worn clothing can gain or lose protection without being re-equipped (e.g. MODsuit sealing)
+            if (_inventorySystem.TryGetContainingSlot(uid, out var slot))
+            {
+                var wearer = Transform(uid).ParentUid;
+                if (TryComp<BarotraumaComponent>(wearer, out var wearerBarotrauma)
+                    && wearerBarotrauma.ProtectionSlots.Contains(slot.Name))
+                {
+                    UpdateCachedResistances(wearer, wearerBarotrauma);
+                }
+            }
+            // StarHorizon end
         }
 
         private void OnPressureProtectionEquipped(EntityUid uid, PressureProtectionComponent pressureProtection, GotEquippedEvent args)
@@ -179,6 +191,10 @@ namespace Content.Server.Atmos.EntitySystems
             lowMultiplier = null;
             lowModifier = null;
             if (!Resolve(ent, ref ent.Comp, false))
+                return false;
+
+            // StarHorizon: a component being removed still resolves during ComponentRemove, but must not protect anymore
+            if (ent.Comp.LifeStage >= ComponentLifeStage.Stopping)
                 return false;
 
             var comp = ent.Comp;

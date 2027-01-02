@@ -1,0 +1,985 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Taken from BlueMoon-Station, modular_splurt/icons/mob/robots_32x64.dmi, converted to RSI.",
+  "size": {
+    "x": 32,
+    "y": 64
+  },
+  "states": [
+    {
+      "name": "mekapeace",
+      "directions": 4
+    },
+    {
+      "name": "mekapeace_e",
+      "directions": 4,
+      "delays": [
+        [5.0, 0.1, 0.5, 0.1],
+        [5.0, 0.1, 0.5, 0.1],
+        [5.0, 0.1, 0.5, 0.1],
+        [5.0, 0.1, 0.5, 0.1]
+      ]
+    },
+    {
+      "name": "mekapeace_e_r",
+      "directions": 4,
+      "delays": [
+        [5.0, 0.1, 0.5, 0.1],
+        [5.0, 0.1, 0.5, 0.1],
+        [5.0, 0.1, 0.5, 0.1],
+        [5.0, 0.1, 0.5, 0.1]
+      ]
+    },
+    {
+      "name": "mekapeace_l",
+      "directions": 4,
+      "delays": [
+        [5.0, 0.1, 0.5, 0.1],
+        [5.0, 0.1, 0.5, 0.1],
+        [5.0, 0.1, 0.5, 0.1],
+        [5.0, 0.1, 0.5, 0.1]
+      ]
+    },
+    {
+      "name": "fmekapeace",
+      "directions": 4
+    },
+    {
+      "name": "fmekapeace_e",
+      "directions": 4
+    },
+    {
+      "name": "fmekapeace_e_r",
+      "directions": 4
+    },
+    {
+      "name": "fmekapeace_l",
+      "directions": 4
+    },
+    {
+      "name": "mmekapeace",
+      "directions": 4
+    },
+    {
+      "name": "mmekapeace_e",
+      "directions": 4
+    },
+    {
+      "name": "mmekapeace_e_r",
+      "directions": 4
+    },
+    {
+      "name": "mmekapeace_l",
+      "directions": 4
+    },
+    {
+      "name": "sfmekaserv",
+      "directions": 4
+    },
+    {
+      "name": "sfmekaserv_e",
+      "directions": 4
+    },
+    {
+      "name": "sfmekaserv_e_r",
+      "directions": 4
+    },
+    {
+      "name": "sfmekaserv_l",
+      "directions": 4
+    },
+    {
+      "name": "mekaengi",
+      "directions": 4
+    },
+    {
+      "name": "mekaengi_e",
+      "directions": 4,
+      "delays": [
+        [5.0, 0.1, 0.5, 0.1],
+        [5.0, 0.1, 0.5, 0.1],
+        [5.0, 0.1, 0.5, 0.1],
+        [5.0, 0.1, 0.5, 0.1]
+      ]
+    },
+    {
+      "name": "mekaengi_e_r",
+      "directions": 4,
+      "delays": [
+        [5.0, 0.1, 0.5, 0.1],
+        [5.0, 0.1, 0.5, 0.1],
+        [5.0, 0.1, 0.5, 0.1],
+        [5.0, 0.1, 0.5, 0.1]
+      ]
+    },
+    {
+      "name": "mekaengi_l",
+      "directions": 4,
+      "delays": [
+        [5.0, 0.1, 0.5, 0.1],
+        [5.0, 0.1, 0.5, 0.1],
+        [5.0, 0.1, 0.5, 0.1],
+        [5.0, 0.1, 0.5, 0.1]
+      ]
+    },
+    {
+      "name": "mekaengi_alt",
+      "directions": 4
+    },
+    {
+      "name": "mekaengi_alt_e",
+      "directions": 4,
+      "delays": [
+        [5.0, 0.1, 0.5, 0.1],
+        [5.0, 0.1, 0.5, 0.1],
+        [5.0, 0.1, 0.5, 0.1],
+        [5.0, 0.1, 0.5, 0.1]
+      ]
+    },
+    {
+      "name": "mekaengi_alt_e_r",
+      "directions": 4,
+      "delays": [
+        [5.0, 0.1, 0.5, 0.1],
+        [5.0, 0.1, 0.5, 0.1],
+        [5.0, 0.1, 0.5, 0.1],
+        [5.0, 0.1, 0.5, 0.1]
+      ]
+    },
+    {
+      "name": "mekaengi_alt_l",
+      "directions": 4,
+      "delays": [
+        [5.0, 0.1, 0.5, 0.1],
+        [5.0, 0.1, 0.5, 0.1],
+        [5.0, 0.1, 0.5, 0.1],
+        [5.0, 0.1, 0.5, 0.1]
+      ]
+    },
+    {
+      "name": "fmekaeng",
+      "directions": 4
+    },
+    {
+      "name": "fmekaeng_e",
+      "directions": 4
+    },
+    {
+      "name": "fmekaeng_e_r",
+      "directions": 4
+    },
+    {
+      "name": "fmekaeng_l",
+      "directions": 4
+    },
+    {
+      "name": "mmekaeng",
+      "directions": 4
+    },
+    {
+      "name": "mmekaeng_e",
+      "directions": 4
+    },
+    {
+      "name": "mmekaeng_e_r",
+      "directions": 4
+    },
+    {
+      "name": "mmekaeng_l",
+      "directions": 4
+    },
+    {
+      "name": "ratvrarmeka",
+      "directions": 4
+    },
+    {
+      "name": "ratvrarmeka_e",
+      "directions": 4,
+      "delays": [
+        [2.0, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.3, 0.3],
+        [2.0, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.3, 0.3],
+        [2.0, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.3, 0.3],
+        [2.0, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.3, 0.3]
+      ]
+    },
+    {
+      "name": "ratvrarmeka_e_r",
+      "directions": 4,
+      "delays": [
+        [2.0, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.3, 0.3],
+        [2.0, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.3, 0.3],
+        [2.0, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.3, 0.3],
+        [2.0, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.3, 0.3]
+      ]
+    },
+    {
+      "name": "ratvrarmeka_l",
+      "directions": 4,
+      "delays": [
+        [2.0, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.3, 0.3],
+        [2.0, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.3, 0.3],
+        [2.0, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.3, 0.3],
+        [2.0, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.3, 0.3]
+      ]
+    },
+    {
+      "name": "mekamine",
+      "directions": 4,
+      "delays": [
+        [0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1],
+        [0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1],
+        [0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1],
+        [0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1]
+      ]
+    },
+    {
+      "name": "mekamine_e",
+      "directions": 4,
+      "delays": [
+        [5.0, 0.1, 0.5, 0.1],
+        [5.0, 0.1, 0.5, 0.1],
+        [5.0, 0.1, 0.5, 0.1],
+        [5.0, 0.1, 0.5, 0.1]
+      ]
+    },
+    {
+      "name": "mekamine_l",
+      "directions": 4,
+      "delays": [
+        [5.0, 0.1, 0.5, 0.1],
+        [5.0, 0.1, 0.5, 0.1],
+        [5.0, 0.1, 0.5, 0.1],
+        [5.0, 0.1, 0.5, 0.1]
+      ]
+    },
+    {
+      "name": "mekamine_alt",
+      "directions": 4
+    },
+    {
+      "name": "mekamine_alt_e",
+      "directions": 4,
+      "delays": [
+        [5.0, 0.1, 0.5, 0.1],
+        [5.0, 0.1, 0.5, 0.1],
+        [5.0, 0.1, 0.5, 0.1],
+        [5.0, 0.1, 0.5, 0.1]
+      ]
+    },
+    {
+      "name": "mekamine_alt_l",
+      "directions": 4,
+      "delays": [
+        [5.0, 0.1, 0.5, 0.1],
+        [5.0, 0.1, 0.5, 0.1],
+        [5.0, 0.1, 0.5, 0.1],
+        [5.0, 0.1, 0.5, 0.1]
+      ]
+    },
+    {
+      "name": "fmekamine",
+      "directions": 4
+    },
+    {
+      "name": "fmekamine_e",
+      "directions": 4
+    },
+    {
+      "name": "fmekamine_e_r",
+      "directions": 4
+    },
+    {
+      "name": "fmekamine_l",
+      "directions": 4
+    },
+    {
+      "name": "mmekamine",
+      "directions": 4
+    },
+    {
+      "name": "mmekamine_e",
+      "directions": 4
+    },
+    {
+      "name": "mmekamine_e_r",
+      "directions": 4
+    },
+    {
+      "name": "mmekamine_l",
+      "directions": 4
+    },
+    {
+      "name": "mekacargo",
+      "directions": 4
+    },
+    {
+      "name": "mekacargo_e",
+      "directions": 4,
+      "delays": [
+        [5.0, 0.1, 0.5, 0.1],
+        [5.0, 0.1, 0.5, 0.1],
+        [5.0, 0.1, 0.5, 0.1],
+        [5.0, 0.1, 0.5, 0.1]
+      ]
+    },
+    {
+      "name": "mekacargo_e_r",
+      "directions": 4,
+      "delays": [
+        [5.0, 0.1, 0.5, 0.1],
+        [5.0, 0.1, 0.5, 0.1],
+        [5.0, 0.1, 0.5, 0.1],
+        [5.0, 0.1, 0.5, 0.1]
+      ]
+    },
+    {
+      "name": "mekacargo_l",
+      "directions": 4,
+      "delays": [
+        [5.0, 0.1, 0.5, 0.1],
+        [5.0, 0.1, 0.5, 0.1],
+        [5.0, 0.1, 0.5, 0.1],
+        [5.0, 0.1, 0.5, 0.1]
+      ]
+    },
+    {
+      "name": "fmekacargo",
+      "directions": 4
+    },
+    {
+      "name": "fmekacargo_e",
+      "directions": 4
+    },
+    {
+      "name": "fmekacargo_e_r",
+      "directions": 4
+    },
+    {
+      "name": "fmekacargo_l",
+      "directions": 4
+    },
+    {
+      "name": "mmekacargo",
+      "directions": 4
+    },
+    {
+      "name": "mmekacargo_e",
+      "directions": 4
+    },
+    {
+      "name": "mmekacargo_e_r",
+      "directions": 4
+    },
+    {
+      "name": "mmekacargo_l",
+      "directions": 4
+    },
+    {
+      "name": "flmekagas",
+      "directions": 4,
+      "delays": [
+        [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4],
+        [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4],
+        [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4],
+        [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4]
+      ]
+    },
+    {
+      "name": "flmekagas_e",
+      "directions": 4
+    },
+    {
+      "name": "flmekagas_e_r",
+      "directions": 4
+    },
+    {
+      "name": "flmekagas_l",
+      "directions": 4
+    },
+    {
+      "name": "mekajani",
+      "directions": 4
+    },
+    {
+      "name": "mekajani_e",
+      "directions": 4,
+      "delays": [
+        [5.0, 0.1, 0.5, 0.1],
+        [5.0, 0.1, 0.5, 0.1],
+        [5.0, 0.1, 0.5, 0.1],
+        [5.0, 0.1, 0.5, 0.1]
+      ]
+    },
+    {
+      "name": "mekajani_e_r",
+      "directions": 4,
+      "delays": [
+        [5.0, 0.1, 0.5, 0.1],
+        [5.0, 0.1, 0.5, 0.1],
+        [5.0, 0.1, 0.5, 0.1],
+        [5.0, 0.1, 0.5, 0.1]
+      ]
+    },
+    {
+      "name": "mekajani_l",
+      "directions": 4,
+      "delays": [
+        [5.0, 0.1, 0.5, 0.1],
+        [5.0, 0.1, 0.5, 0.1],
+        [5.0, 0.1, 0.5, 0.1],
+        [5.0, 0.1, 0.5, 0.1]
+      ]
+    },
+    {
+      "name": "fmekajani",
+      "directions": 4
+    },
+    {
+      "name": "fmekajani_e",
+      "directions": 4
+    },
+    {
+      "name": "fmekajani_e_r",
+      "directions": 4
+    },
+    {
+      "name": "fmekajani_l",
+      "directions": 4
+    },
+    {
+      "name": "mmekajani",
+      "directions": 4
+    },
+    {
+      "name": "mmekajani_e",
+      "directions": 4
+    },
+    {
+      "name": "mmekajani_e_r",
+      "directions": 4
+    },
+    {
+      "name": "mmekajani_l",
+      "directions": 4
+    },
+    {
+      "name": "mekamed",
+      "directions": 4,
+      "delays": [
+        [6.4, 0.1, 0.2, 0.3],
+        [6.4, 0.1, 0.2, 0.3],
+        [6.4, 0.1, 0.2, 0.3],
+        [6.4, 0.1, 0.2, 0.3]
+      ]
+    },
+    {
+      "name": "mekamed_e",
+      "directions": 4,
+      "delays": [
+        [5.0, 0.1, 0.5, 0.1],
+        [5.0, 0.1, 0.5, 0.1],
+        [5.0, 0.1, 0.5, 0.1],
+        [5.0, 0.1, 0.5, 0.1]
+      ]
+    },
+    {
+      "name": "mekamed_e_r",
+      "directions": 4,
+      "delays": [
+        [5.0, 0.1, 0.5, 0.1],
+        [5.0, 0.1, 0.5, 0.1],
+        [5.0, 0.1, 0.5, 0.1],
+        [5.0, 0.1, 0.5, 0.1]
+      ]
+    },
+    {
+      "name": "mekamed_l",
+      "directions": 4,
+      "delays": [
+        [5.0, 0.1, 0.5, 0.1],
+        [5.0, 0.1, 0.5, 0.1],
+        [5.0, 0.1, 0.5, 0.1],
+        [5.0, 0.1, 0.5, 0.1]
+      ]
+    },
+    {
+      "name": "mekamed_alt",
+      "directions": 4,
+      "delays": [
+        [6.4, 0.07, 0.07, 0.07],
+        [6.4, 0.07, 0.07, 0.07],
+        [6.4, 0.07, 0.07, 0.07],
+        [6.4, 0.07, 0.07, 0.07]
+      ]
+    },
+    {
+      "name": "mekamed_alt_e",
+      "directions": 4,
+      "delays": [
+        [5.0, 0.1, 0.5, 0.1],
+        [5.0, 0.1, 0.5, 0.1],
+        [5.0, 0.1, 0.5, 0.1],
+        [5.0, 0.1, 0.5, 0.1]
+      ]
+    },
+    {
+      "name": "mekamed_alt_e_r",
+      "directions": 4,
+      "delays": [
+        [5.0, 0.1, 0.5, 0.1],
+        [5.0, 0.1, 0.5, 0.1],
+        [5.0, 0.1, 0.5, 0.1],
+        [5.0, 0.1, 0.5, 0.1]
+      ]
+    },
+    {
+      "name": "mekamed_alt_l",
+      "directions": 4,
+      "delays": [
+        [5.0, 0.1, 0.5, 0.1],
+        [5.0, 0.1, 0.5, 0.1],
+        [5.0, 0.1, 0.5, 0.1],
+        [5.0, 0.1, 0.5, 0.1]
+      ]
+    },
+    {
+      "name": "fmekamed",
+      "directions": 4
+    },
+    {
+      "name": "fmekamed_e",
+      "directions": 4
+    },
+    {
+      "name": "fmekamed_e_r",
+      "directions": 4
+    },
+    {
+      "name": "fmekamed_l",
+      "directions": 4
+    },
+    {
+      "name": "mmekamed",
+      "directions": 4
+    },
+    {
+      "name": "mmekamed_e",
+      "directions": 4
+    },
+    {
+      "name": "mmekamed_e_r",
+      "directions": 4
+    },
+    {
+      "name": "mmekamed_l",
+      "directions": 4
+    },
+    {
+      "name": "mekamoth",
+      "directions": 4
+    },
+    {
+      "name": "mekamoth_e",
+      "directions": 4
+    },
+    {
+      "name": "mekamoth_l",
+      "directions": 4
+    },
+    {
+      "name": "epmeka",
+      "directions": 4
+    },
+    {
+      "name": "epmeka_e",
+      "directions": 4,
+      "delays": [
+        [1.0, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.3],
+        [1.0, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.3],
+        [1.0, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.3],
+        [1.0, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.3]
+      ]
+    },
+    {
+      "name": "epmeka_e_r",
+      "directions": 4,
+      "delays": [
+        [1.0, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.3],
+        [1.0, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.3],
+        [1.0, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.3],
+        [1.0, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.3]
+      ]
+    },
+    {
+      "name": "epmeka_l",
+      "directions": 4,
+      "delays": [
+        [1.0, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.3],
+        [1.0, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.3],
+        [1.0, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.3],
+        [1.0, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.3]
+      ]
+    },
+    {
+      "name": "mekaserve",
+      "directions": 4,
+      "delays": [
+        [0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1],
+        [0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1],
+        [0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1],
+        [0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1]
+      ]
+    },
+    {
+      "name": "mekaserve_e",
+      "directions": 4,
+      "delays": [
+        [5.0, 0.1, 0.5, 0.1],
+        [5.0, 0.1, 0.5, 0.1],
+        [5.0, 0.1, 0.5, 0.1],
+        [5.0, 0.1, 0.5, 0.1]
+      ]
+    },
+    {
+      "name": "mekaserve_e_r",
+      "directions": 4,
+      "delays": [
+        [5.0, 0.1, 0.5, 0.1],
+        [5.0, 0.1, 0.5, 0.1],
+        [5.0, 0.1, 0.5, 0.1],
+        [5.0, 0.1, 0.5, 0.1]
+      ]
+    },
+    {
+      "name": "mekaserve_l",
+      "directions": 4,
+      "delays": [
+        [5.0, 0.1, 0.5, 0.1],
+        [5.0, 0.1, 0.5, 0.1],
+        [5.0, 0.1, 0.5, 0.1],
+        [5.0, 0.1, 0.5, 0.1]
+      ]
+    },
+    {
+      "name": "mekaserve_alt",
+      "directions": 4,
+      "delays": [
+        [0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1],
+        [0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1],
+        [0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1],
+        [0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1]
+      ]
+    },
+    {
+      "name": "mekaserve_alt_e",
+      "directions": 4,
+      "delays": [
+        [5.0, 0.1, 0.5, 0.1],
+        [5.0, 0.1, 0.5, 0.1],
+        [5.0, 0.1, 0.5, 0.1],
+        [5.0, 0.1, 0.5, 0.1]
+      ]
+    },
+    {
+      "name": "mekaserve_alt_e_r",
+      "directions": 4,
+      "delays": [
+        [5.0, 0.1, 0.5, 0.1],
+        [5.0, 0.1, 0.5, 0.1],
+        [5.0, 0.1, 0.5, 0.1],
+        [5.0, 0.1, 0.5, 0.1]
+      ]
+    },
+    {
+      "name": "mekaserve_alt_l",
+      "directions": 4,
+      "delays": [
+        [5.0, 0.1, 0.5, 0.1],
+        [5.0, 0.1, 0.5, 0.1],
+        [5.0, 0.1, 0.5, 0.1],
+        [5.0, 0.1, 0.5, 0.1]
+      ]
+    },
+    {
+      "name": "fmekaserv",
+      "directions": 4
+    },
+    {
+      "name": "fmekaserv_e",
+      "directions": 4
+    },
+    {
+      "name": "fmekaserv_e_r",
+      "directions": 4
+    },
+    {
+      "name": "fmekaserv_l",
+      "directions": 4
+    },
+    {
+      "name": "mmekaserv",
+      "directions": 4
+    },
+    {
+      "name": "mmekaserv_e",
+      "directions": 4
+    },
+    {
+      "name": "mmekaserv_e_r",
+      "directions": 4
+    },
+    {
+      "name": "mmekaserv_l",
+      "directions": 4
+    },
+    {
+      "name": "mekaninja",
+      "directions": 4
+    },
+    {
+      "name": "mekaninja_e",
+      "directions": 4,
+      "delays": [
+        [5.0, 0.1, 0.5, 0.1],
+        [5.0, 0.1, 0.5, 0.1],
+        [5.0, 0.1, 0.5, 0.1],
+        [5.0, 0.1, 0.5, 0.1]
+      ]
+    },
+    {
+      "name": "mekaninja_e_r",
+      "directions": 4,
+      "delays": [
+        [5.0, 0.1, 0.5, 0.1],
+        [5.0, 0.1, 0.5, 0.1],
+        [5.0, 0.1, 0.5, 0.1],
+        [5.0, 0.1, 0.5, 0.1]
+      ]
+    },
+    {
+      "name": "mekaninja_l",
+      "directions": 4,
+      "delays": [
+        [5.0, 0.1, 0.5, 0.1],
+        [5.0, 0.1, 0.5, 0.1],
+        [5.0, 0.1, 0.5, 0.1],
+        [5.0, 0.1, 0.5, 0.1]
+      ]
+    },
+    {
+      "name": "fmekaninja",
+      "directions": 4
+    },
+    {
+      "name": "fmekaninja_e",
+      "directions": 4
+    },
+    {
+      "name": "fmekaninja_e_r",
+      "directions": 4
+    },
+    {
+      "name": "fmekaninja_l",
+      "directions": 4
+    },
+    {
+      "name": "mmekaninja",
+      "directions": 4
+    },
+    {
+      "name": "mmekaninja_e",
+      "directions": 4
+    },
+    {
+      "name": "mmekaninja_e_r",
+      "directions": 4
+    },
+    {
+      "name": "mmekaninja_l",
+      "directions": 4
+    },
+    {
+      "name": "mekasec",
+      "directions": 4
+    },
+    {
+      "name": "mekasec_e",
+      "directions": 4,
+      "delays": [
+        [5.0, 0.1, 0.5, 0.1],
+        [5.0, 0.1, 0.5, 0.1],
+        [5.0, 0.1, 0.5, 0.1],
+        [5.0, 0.1, 0.5, 0.1]
+      ]
+    },
+    {
+      "name": "mekasec_e_r",
+      "directions": 4,
+      "delays": [
+        [5.0, 0.1, 0.5, 0.1],
+        [5.0, 0.1, 0.5, 0.1],
+        [5.0, 0.1, 0.5, 0.1],
+        [5.0, 0.1, 0.5, 0.1]
+      ]
+    },
+    {
+      "name": "mekasec_l",
+      "directions": 4,
+      "delays": [
+        [5.0, 0.1, 0.5, 0.1],
+        [5.0, 0.1, 0.5, 0.1],
+        [5.0, 0.1, 0.5, 0.1],
+        [5.0, 0.1, 0.5, 0.1]
+      ]
+    },
+    {
+      "name": "fmekasec",
+      "directions": 4
+    },
+    {
+      "name": "fmekasec_e",
+      "directions": 4
+    },
+    {
+      "name": "fmekasec_e_r",
+      "directions": 4
+    },
+    {
+      "name": "fmekasec_l",
+      "directions": 4
+    },
+    {
+      "name": "mmekasec",
+      "directions": 4
+    },
+    {
+      "name": "mmekasec_e",
+      "directions": 4
+    },
+    {
+      "name": "mmekasec_e_r",
+      "directions": 4
+    },
+    {
+      "name": "mmekasec_l",
+      "directions": 4
+    },
+    {
+      "name": "swatmeka",
+      "directions": 4
+    },
+    {
+      "name": "swatmeka_e",
+      "directions": 4,
+      "delays": [
+        [1.0, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.3],
+        [1.0, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.3],
+        [1.0, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.3],
+        [1.0, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.3]
+      ]
+    },
+    {
+      "name": "swatmeka_e_r",
+      "directions": 4,
+      "delays": [
+        [1.0, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.3],
+        [1.0, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.3],
+        [1.0, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.3],
+        [1.0, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.3]
+      ]
+    },
+    {
+      "name": "swatmeka_l",
+      "directions": 4,
+      "delays": [
+        [1.0, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.3],
+        [1.0, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.3],
+        [1.0, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.3],
+        [1.0, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.3]
+      ]
+    },
+    {
+      "name": "mekasyndi",
+      "directions": 4
+    },
+    {
+      "name": "mekasyndi_e",
+      "directions": 4,
+      "delays": [
+        [5.0, 0.1, 0.5, 0.1],
+        [5.0, 0.1, 0.5, 0.1],
+        [5.0, 0.1, 0.5, 0.1],
+        [5.0, 0.1, 0.5, 0.1]
+      ]
+    },
+    {
+      "name": "mekasyndi_e_r",
+      "directions": 4,
+      "delays": [
+        [5.0, 0.1, 0.5, 0.1],
+        [5.0, 0.1, 0.5, 0.1],
+        [5.0, 0.1, 0.5, 0.1],
+        [5.0, 0.1, 0.5, 0.1]
+      ]
+    },
+    {
+      "name": "mekasyndi_l",
+      "directions": 4,
+      "delays": [
+        [5.0, 0.1, 0.5, 0.1],
+        [5.0, 0.1, 0.5, 0.1],
+        [5.0, 0.1, 0.5, 0.1],
+        [5.0, 0.1, 0.5, 0.1]
+      ]
+    },
+    {
+      "name": "fmekasyndi",
+      "directions": 4
+    },
+    {
+      "name": "fmekasyndi_e",
+      "directions": 4
+    },
+    {
+      "name": "fmekasyndi_e_r",
+      "directions": 4
+    },
+    {
+      "name": "fmekasyndi_l",
+      "directions": 4
+    },
+    {
+      "name": "mmekasyndi",
+      "directions": 4
+    },
+    {
+      "name": "mmekasyndi_e",
+      "directions": 4
+    },
+    {
+      "name": "mmekasyndi_e_r",
+      "directions": 4
+    },
+    {
+      "name": "mmekasyndi_l",
+      "directions": 4
+    },
+    {
+      "name": "mekafl",
+      "directions": 4
+    },
+    {
+      "name": "mekafl_e",
+      "directions": 4
+    },
+    {
+      "name": "mekafl_e_r",
+      "directions": 4
+    },
+    {
+      "name": "mekafl_l",
+      "directions": 4
+    }
+  ]
+}

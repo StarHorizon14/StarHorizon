@@ -48,3 +48,6 @@ public-transit-shuttle-name = Bus {$number}{$suffix}
 public-transit-shuttle-screen-text = {" "}BUS  {$number}{$suffix}
 public-transit-departure = Now departing for {$destination}. Estimated travel time: {$flytime} seconds.
 public-transit-arrival = Thank you for choosing NT Public Transit. Next stop: {$destination}. Bus departs in {$waittime} seconds.
+
+# StarHorizon: ключи, на которые ссылается код, но которых не было в локализации
+accept = Accept

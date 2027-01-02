@@ -6,9 +6,9 @@
   suffix: StarHorizon
   components:
   - type: Sprite
-    sprite: _StarHorizon/Clothing/Mask/balaclava.rsi
+    sprite: _Horizon/Clothing/Mask/balaclava.rsi
   - type: Clothing
-    sprite: _StarHorizon/Clothing/Mask/balaclava.rsi
+    sprite: _Horizon/Clothing/Mask/balaclava.rsi
   - type: IngestionBlocker
   - type: IdentityBlocker
   - type: Tag
@@ -23,9 +23,9 @@
   suffix: StarHorizon
   components:
     - type: Sprite
-      sprite: _StarHorizon/Clothing/Mask/bluefestivalmask.rsi
+      sprite: _Horizon/Clothing/Mask/bluefestivalmask.rsi
     - type: Clothing
-      sprite: _StarHorizon/Clothing/Mask/bluefestivalmask.rsi
+      sprite: _Horizon/Clothing/Mask/bluefestivalmask.rsi
     - type: IdentityBlocker
 
 - type: entity
@@ -35,9 +35,9 @@
   suffix: StarHorizon
   components:
     - type: Sprite
-      sprite: _StarHorizon/Clothing/Mask/redfestivalmask.rsi
+      sprite: _Horizon/Clothing/Mask/redfestivalmask.rsi
     - type: Clothing
-      sprite: _StarHorizon/Clothing/Mask/redfestivalmask.rsi
+      sprite: _Horizon/Clothing/Mask/redfestivalmask.rsi
 
 - type: entity
   parent: ClothingMaskGasCentcom
@@ -47,9 +47,9 @@
   suffix: StarHorizon
   components:
   - type: Sprite
-    sprite: _StarHorizon/Clothing/Mask/blueshield_mask.rsi
+    sprite: _Horizon/Clothing/Mask/blueshield_mask.rsi
   - type: Clothing
-    sprite: _StarHorizon/Clothing/Mask/blueshield_mask.rsi
+    sprite: _Horizon/Clothing/Mask/blueshield_mask.rsi
   - type: FlashImmunity
   - type: Armor
     modifiers:
@@ -67,9 +67,9 @@
   suffix: StarHorizon
   components:
   - type: Sprite
-    sprite: _StarHorizon/Clothing/Mask/pilot_mask.rsi
+    sprite: _Horizon/Clothing/Mask/pilot_mask.rsi
   - type: Clothing
-    sprite: _StarHorizon/Clothing/Mask/pilot_mask.rsi
+    sprite: _Horizon/Clothing/Mask/pilot_mask.rsi
 
 - type: entity
   parent: ClothingMaskGasAtmos
@@ -78,6 +78,6 @@
   description: Улучшенныый противогаз атмоса в угоду комфорта и стиля.
   components:
   - type: Sprite
-    sprite: _StarHorizon/Clothing/Masks/gasatmos.rsi
+    sprite: _Horizon/Clothing/Masks/gasatmos.rsi
   - type: Clothing
-    sprite: _StarHorizon/Clothing/Masks/gasatmos.rsi
+    sprite: _Horizon/Clothing/Masks/gasatmos.rsi

@@ -159,7 +159,8 @@ public sealed partial class CrewManifestSystem : EntitySystem
     /// <param name="station">Station that we're displaying the crew manifest for.</param>
     /// <param name="session">The player's session.</param>
     /// <param name="owner">If this EUI should be 'owned' by an entity.</param>
-    public void OpenEui(EntityUid station, ICommonSession session, EntityUid? owner = null)
+    /// <param name="showHidden">Horizon: include roles hidden from the manifest, for admins.</param>
+    public void OpenEui(EntityUid station, ICommonSession session, EntityUid? owner = null, bool showHidden = false)
     {
         if (!HasComp<StationRecordsComponent>(station))
         {
@@ -177,7 +178,7 @@ public sealed partial class CrewManifestSystem : EntitySystem
             return;
         }
 
-        var eui = new CrewManifestEui(station, owner, this);
+        var eui = new CrewManifestEui(station, owner, this, showHidden);
         euis.Add(session, eui);
 
         _euiManager.OpenEui(eui, session);
@@ -276,7 +277,7 @@ public sealed class CrewManifestCommand : LocalizedEntityCommands
             return;
         }
 
-        _manifestSystem.OpenEui(uid.Value, session);
+        _manifestSystem.OpenEui(uid.Value, session, showHidden: true); // Horizon: showHidden
     }
 
     public override CompletionResult GetCompletion(IConsoleShell shell, string[] args)

@@ -119,6 +119,8 @@ public sealed partial class SalvageSystem
     {
         // component.Stream = _audio.Stop(component.Stream); // Frontier: moved to client
 
+        _expeditionEvac.OnExpeditionEnded(uid); // Horizon: rescue shuttles on their way here turn back
+
         // First wipe any disks referencing us
         var disks = AllEntityQuery<ShuttleDestinationCoordinatesComponent>();
         while (disks.MoveNext(out var disk, out var diskComp)

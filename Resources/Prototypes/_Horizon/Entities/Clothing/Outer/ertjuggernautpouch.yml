@@ -6,10 +6,10 @@
   suffix: StarHorizon, неснимаемый
   components:
     - type: Item
-      sprite: _StarHorizon/Clothing/Outer/ertjuggernautsuitstorage.rsi
+      sprite: _Horizon/Clothing/Outer/ertjuggernautsuitstorage.rsi
       size: Huge
     - type: Sprite
-      sprite: _StarHorizon/Clothing/Outer/ertjuggernautsuitstorage.rsi
+      sprite: _Horizon/Clothing/Outer/ertjuggernautsuitstorage.rsi
     - type: Storage
       maxItemSize: Large
       grid:
@@ -33,7 +33,7 @@
         enum.SharedGasTankUiKey.Key:
           type: GasTankBoundUserInterface
     - type: Clothing
-      sprite: _StarHorizon/Clothing/Outer/ertjuggernautsuitstorage.rsi
+      sprite: _Horizon/Clothing/Outer/ertjuggernautsuitstorage.rsi
       slots:
         - SuitStorage
     - type: Unremoveable

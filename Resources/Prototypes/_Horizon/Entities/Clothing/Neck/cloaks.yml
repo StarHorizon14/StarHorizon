@@ -5,7 +5,7 @@
   description: A sterile blue cloak with a green cross, radiating with a sense of duty and willingness to help others.
   components:
   - type: Sprite
-    sprite: _StarHorizon/Clothing/Neck/Cloaks/ecmo.rsi
+    sprite: _Horizon/Clothing/Neck/Cloaks/ecmo.rsi
 
 - type: entity
   parent: ClothingNeckBase
@@ -15,7 +15,7 @@
   description: Красивый зелёный плащ, сотканный из самых прочных тканей.
   components:
   - type: Sprite
-    sprite: _StarHorizon/Clothing/Neck/Cloaks/botanist.rsi
+    sprite: _Horizon/Clothing/Neck/Cloaks/botanist.rsi
 
 - type: entity
   parent: ClothingNeckBase
@@ -25,7 +25,7 @@
   description: Станьте космическим папой.
   components:
   - type: Sprite
-    sprite: _StarHorizon/Clothing/Neck/Cloaks/bishop.rsi
+    sprite: _Horizon/Clothing/Neck/Cloaks/bishop.rsi
 
 - type: entity
   parent: ClothingNeckBase
@@ -35,7 +35,7 @@
   description: Станьте космическим папой.
   components:
   - type: Sprite
-    sprite: _StarHorizon/Clothing/Neck/Cloaks/bishopblack.rsi
+    sprite: _Horizon/Clothing/Neck/Cloaks/bishopblack.rsi
 
 - type: entity
   parent: ClothingNeckBase
@@ -45,7 +45,7 @@
   description: Носит представитель NanoTrasen. Из-под плаща доносится слабый обличительный шепот.
   components:
   - type: Sprite
-    sprite: _StarHorizon/Clothing/Neck/Cloaks/ntrcloak.rsi
+    sprite: _Horizon/Clothing/Neck/Cloaks/ntrcloak.rsi
 
 - type: entity
   parent: ClothingNeckBase
@@ -55,7 +55,7 @@
   description: Изысканная шаль для знати, изготовленная из высококачественных материалов.
   components:
   - type: Sprite
-    sprite: _StarHorizon/Clothing/Neck/Cloaks/royalbluecloak.rsi
+    sprite: _Horizon/Clothing/Neck/Cloaks/royalbluecloak.rsi
 
 - type: entity
   parent: ClothingNeckBase
@@ -65,7 +65,7 @@
   description: Изысканная шаль для знати, изготовленная из высококачественных материалов.
   components:
   - type: Sprite
-    sprite: _StarHorizon/Clothing/Neck/Cloaks/royalredcloak.rsi
+    sprite: _Horizon/Clothing/Neck/Cloaks/royalredcloak.rsi
 
 - type: entity
   parent: ClothingNeckBase
@@ -75,7 +75,7 @@
   description: Изысканная шаль для знати, изготовленная из высококачественных материалов.
   components:
   - type: Sprite
-    sprite: _StarHorizon/Clothing/Neck/Cloaks/royalviocloak.rsi
+    sprite: _Horizon/Clothing/Neck/Cloaks/royalviocloak.rsi
 
 - type: entity
   parent: ClothingNeckBase
@@ -85,7 +85,7 @@
   description: Носим сотрудниками службы безопасности.
   components:
   - type: Sprite
-    sprite: _StarHorizon/Clothing/Neck/Cloaks/seccloak.rsi
+    sprite: _Horizon/Clothing/Neck/Cloaks/seccloak.rsi
 
 - type: entity
   parent: ClothingNeckBase
@@ -95,7 +95,7 @@
   description: Носим сотрудниками службы безопасности.
   components:
   - type: Sprite
-    sprite: _StarHorizon/Clothing/Neck/Cloaks/sencloak.rsi
+    sprite: _Horizon/Clothing/Neck/Cloaks/sencloak.rsi
 
 - type: entity
   parent: ClothingNeckBase
@@ -105,7 +105,7 @@
   description: Тёмный плащ, сделанный на заказ для старших офицеров. Состоит из очень прочной кожи и бронеткани. На внутренней стороне воротника есть бирка с надписью «V».
   components:
   - type: Sprite
-    sprite: _StarHorizon/Clothing/Neck/Cloaks/syndadmiral.rsi
+    sprite: _Horizon/Clothing/Neck/Cloaks/syndadmiral.rsi
 
 - type: entity
   parent: ClothingNeckBase
@@ -115,7 +115,7 @@
   description: Плащ, ранее носимый величайшим офицером Синдиката. Внушает страх сотрудникам NanoTrasen.
   components:
   - type: Sprite
-    sprite: _StarHorizon/Clothing/Neck/Cloaks/syndcapt.rsi
+    sprite: _Horizon/Clothing/Neck/Cloaks/syndcapt.rsi
 
 - type: entity
   parent: ClothingNeckBase
@@ -125,7 +125,7 @@
   description: Утончённость этого плащ подчёркивает невероятно качественно вышитая буква "S", идеально мимикрирующая под очертания кобры.
   components:
   - type: Sprite
-    sprite: _StarHorizon/Clothing/Neck/Cloaks/cobra.rsi
+    sprite: _Horizon/Clothing/Neck/Cloaks/cobra.rsi
 
 - type: entity
   parent: ClothingNeckBase
@@ -135,7 +135,7 @@
   description: При создании плаща ни один Ианчик не пострадал! Вуф!
   components:
   - type: Sprite
-    sprite: _StarHorizon/Clothing/Neck/Cloaks/ian.rsi
+    sprite: _Horizon/Clothing/Neck/Cloaks/ian.rsi
 
 - type: entity
   parent: ClothingNeckBase
@@ -145,7 +145,7 @@
   description: Магма течёт в наших венах, раскаляя сердца!
   components:
   - type: Sprite
-    sprite: _StarHorizon/Clothing/Neck/Cloaks/fire.rsi
+    sprite: _Horizon/Clothing/Neck/Cloaks/fire.rsi
   - type: TypingIndicatorClothing
     proto: alien
 
@@ -157,7 +157,7 @@
   description: Иногда и Бесконечность всматривается в вас!
   components:
   - type: Sprite
-    sprite: _StarHorizon/Clothing/Neck/Cloaks/whitehole.rsi
+    sprite: _Horizon/Clothing/Neck/Cloaks/whitehole.rsi
 
 - type: entity
   parent: ClothingNeckBase
@@ -167,7 +167,7 @@
   description: Какая интересная синичка...
   components:
   - type: Sprite
-    sprite: _StarHorizon/Clothing/Neck/Cloaks/sinitsa.rsi
+    sprite: _Horizon/Clothing/Neck/Cloaks/sinitsa.rsi
 
 - type: entity
   parent: ClothingNeckBase
@@ -177,7 +177,7 @@
   description: Выдаётся самым ответственным и выдающимся инженерам. Пахнет сингулярностью.
   components:
   - type: Sprite
-    sprite: _StarHorizon/Clothing/Neck/Cloaks/ce_elite.rsi
+    sprite: _Horizon/Clothing/Neck/Cloaks/ce_elite.rsi
 
 - type: entity
   parent: ClothingNeckBase
@@ -187,7 +187,7 @@
   description: Создан, чтобы Вы воссияли.
   components:
   - type: Sprite
-    sprite: _StarHorizon/Clothing/Neck/Cloaks/cap_white.rsi
+    sprite: _Horizon/Clothing/Neck/Cloaks/cap_white.rsi
 
 - type: entity
   parent: ClothingNeckBase
@@ -197,7 +197,7 @@
   description: Великолепная пластичная синяя ткань не помешает выхватить оружие из кобуры.
   components:
   - type: Sprite
-    sprite: _StarHorizon/Clothing/Neck/Cloaks/blueshield_cloak.rsi
+    sprite: _Horizon/Clothing/Neck/Cloaks/blueshield_cloak.rsi
 
 - type: entity
   parent: ClothingNeckBase
@@ -207,7 +207,7 @@
   description: Был сплетён и покрашен самым ловким хвостом.
   components:
   - type: Sprite
-    sprite: _StarHorizon/Clothing/Neck/Cloaks/spriter.rsi
+    sprite: _Horizon/Clothing/Neck/Cloaks/spriter.rsi
 
 - type: entity
   parent: ClothingNeckBase

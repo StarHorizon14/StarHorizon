@@ -1,3 +1,4 @@
+using Content.Shared._Horizon.Callsigns; // Horizon
 using Content.Shared.DetailExaminable;
 using Content.Shared.Forensics.Systems;
 using Content.Shared.Humanoid;
@@ -54,6 +55,7 @@ public sealed partial class DnaScrambleOnTriggerSystem : EntitySystem
         _forensics.RandomizeFingerprint(target.Value);
 
         RemComp<DetailExaminableComponent>(target.Value); // remove MRP+ custom description if one exists
+        RemComp<CallsignComponent>(target.Value); // Horizon
         _identity.QueueIdentityUpdate(target.Value); // manually queue identity update since we don't raise the event
 
         // Can't use PopupClient or PopupPredicted because the trigger might be unpredicted.

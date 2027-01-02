@@ -150,7 +150,6 @@ guide-entry-shipyard-rogue = Rogue
 guide-entry-shipyard-templar = Templar
 
 # Rules entries
-guide-entry-frontier-rule-zero-tolerance = Zero Tolerance
 guide-entry-frontier-rule-1 = 1. Community
 guide-entry-frontier-rule-2 = 2. IC Info
 guide-entry-frontier-rule-3 = 3. Escalation

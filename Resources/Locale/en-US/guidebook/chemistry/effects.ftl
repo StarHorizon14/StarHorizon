@@ -428,3 +428,20 @@ reagent-effect-guidebook-plant-seeds-remove =
         [1] Removes the
         *[other] remove the
     } seeds of the plant
+
+# StarHorizon: ключи, на которые ссылается код, но которых не было в локализации
+reagent-effect-guidebook-deal-stamina-damage =
+    { $chance ->
+        [1] { $deltasign ->
+                [1] Deals
+               *[other] Heals
+            }
+       *[other] { $deltasign ->
+                [1] deal
+               *[other] heal
+            }
+    } { $amount } { $immediate ->
+        [true] immediate
+       *[false] gradual
+    } stamina damage
+pain-fade-effect = Dulls pain

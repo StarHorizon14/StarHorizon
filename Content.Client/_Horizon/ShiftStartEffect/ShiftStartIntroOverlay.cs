@@ -3,6 +3,7 @@ using Content.Shared._Horizon.ShiftStartEffect;
 using Robust.Client.Audio;
 using Robust.Client.Graphics;
 using Robust.Client.ResourceManagement;
+using Robust.Client.UserInterface;
 using Robust.Shared.Enums;
 using Robust.Shared.Timing;
 
@@ -15,7 +16,6 @@ namespace Content.Client._Horizon.ShiftStartEffect;
 public sealed class ShiftStartIntroOverlay : Overlay
 {
     [Dependency] private readonly IAudioManager _audio = default!;
-    [Dependency] private readonly IClyde _clyde = default!;
     [Dependency] private readonly IGameTiming _timing = default!;
     [Dependency] private readonly IResourceCache _cache = default!;
 
@@ -90,12 +90,12 @@ public sealed class ShiftStartIntroOverlay : Overlay
         _typedChars = 0;
         var alpha = Math.Clamp(t / FadeIn, 0f, 1f) * Math.Clamp((Total - t) / (Total - FadeOutAt), 0f, 1f);
         var h = args.ScreenHandle;
-        // ViewportBounds — это размер рендер-таргета вьюпорта, он может быть больше окна
-        // (по ширине и по высоте), тогда центр уезжает вправо, а края обрезаются.
-        // Оверлей экранный, поэтому рисуем строго по реальному размеру окна.
-        var size = (Vector2) args.ViewportBounds.Size;
-        if (_clyde.MainWindow != null)
-            size = Vector2.Min(size, (Vector2) _clyde.MainWindow.Size);
+        // ViewportBounds — это размер картинки мира, она бывает больше видимой области
+        // (например, уходит под чат справа), тогда центр уезжает, а края обрезаются.
+        // Координаты здесь отсчитываются от угла контрола вьюпорта, поэтому рисуем по его размеру.
+        var size = args.ViewportControl is Control control
+            ? (Vector2) control.PixelSize
+            : (Vector2) args.ViewportBounds.Size;
         var mid = size.X / 2f;
 
         h.DrawRect(new UIBox2(Vector2.Zero, size), Color.Black.WithAlpha(0.88f * alpha));

@@ -8,5 +8,5 @@
   - type: Sprite
     layers:
      - state: green
-     - sprite: _StarHorizon/Markers/Jobs/ertjuggernaut.rsi
+     - sprite: _Horizon/Markers/Jobs/ertjuggernaut.rsi
        state: ertjuggernaut

@@ -6,7 +6,7 @@
   suffix: StarHorizon, неснимаемый
   components:
   - type: Sprite
-    sprite: _StarHorizon/Objects/Devices/pda-ertjuggernaut.rsi
+    sprite: _Horizon/Objects/Devices/pda-ertjuggernaut.rsi
     layers:
     - map: [ "enum.PdaVisualLayers.Base" ]
     - state: "light_overlay"
@@ -24,6 +24,6 @@
     accentHColor: "#191970"
     accentVColor: "#191970"
   - type: Icon
-    sprite: _StarHorizon/Objects/Devices/pda-ertjuggernaut.rsi
+    sprite: _Horizon/Objects/Devices/pda-ertjuggernaut.rsi
     state: pda-ERTJuggernaut
   - type: Unremoveable

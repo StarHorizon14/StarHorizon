@@ -804,6 +804,7 @@ namespace Content.Server.Database
         public string Faction { get; set; } = null!; // _Horizon
         public string OOCFlavorText { get; set; } = null!; // _Horizon
         public string ERPFlavorText { get; set; } = null!; // _Horizon
+        public string Callsign { get; set; } = string.Empty; // Horizon
     }
 
     public class Job

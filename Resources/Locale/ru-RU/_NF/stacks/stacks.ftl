@@ -118,15 +118,15 @@ stack-fungal-whiff-tobacco = табак "Грибной дымок"
 stack-sweet-dreams-tobacco = табак "Сладкие сны"
 stack-nf-credit =
     { $amount ->
-        [one] спесо
-        [few] спесо
-       *[other] спесо
+        [one] кредит
+        [few] кредита
+       *[other] кредитов
     }
 stack-counterfeit-credit =
     { $amount ->
-        [one] фальшивое спесо
-        [few] фальшивых спесо
-       *[other] фальшивых спесо
+        [one] фальшивый кредит
+        [few] фальшивых кредита
+       *[other] фальшивых кредитов
     }
 stack-frontier-uplink-coin =
     { $amount ->

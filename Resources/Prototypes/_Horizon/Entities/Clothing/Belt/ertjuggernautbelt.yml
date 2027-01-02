@@ -6,9 +6,9 @@
   suffix: StarHorizon, неснимаемый
   components:
   - type: Sprite
-    sprite: _StarHorizon/Clothing/Belt/ertjuggernautbeltmercwebbing.rsi
+    sprite: _Horizon/Clothing/Belt/ertjuggernautbeltmercwebbing.rsi
   - type: Clothing
-    sprite: _StarHorizon/Clothing/Belt/ertjuggernautbeltmercwebbing.rsi
+    sprite: _Horizon/Clothing/Belt/ertjuggernautbeltmercwebbing.rsi
   - type: Storage
     grid:
     - 0,0,7,7

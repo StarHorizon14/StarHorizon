@@ -3,6 +3,7 @@
   name: job-name-ship-cutter
   description: job-description-ship-cutter
   playTimeTracker: JobShipCutter
+  salary: 30000
   forceFaction: FactionEdison
   requirements:
     - !type:OverallPlaytimeRequirement
@@ -18,10 +19,9 @@
 
 - type: startingGear
   id: ShipCutterGear
-  equipment:
-    jumpsuit: ClothingUniformJumpsuitSalvageSpecialist
-    id: ShipCutterPDA
-    ears: ClothingHeadsetCargo
+  equipment: {}
+  encryptionKeys:
+  - EncryptionKeyEngineering
 
 - type: chameleonOutfit
   id: ShipCutterChameleonOutfit

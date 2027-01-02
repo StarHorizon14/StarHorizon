@@ -53,7 +53,7 @@ public sealed class ShiftStartEffectSystem : EntitySystem
         if (stationUid is { } station)
         {
             var name = MetaData(station).EntityName;
-            var (_, entries) = _crewManifest.GetCrewManifest(station);
+            var (_, entries) = _crewManifest.GetVisibleCrewManifest(station, ev.JobId);
             if (!string.IsNullOrEmpty(name))
                 title = name;
 

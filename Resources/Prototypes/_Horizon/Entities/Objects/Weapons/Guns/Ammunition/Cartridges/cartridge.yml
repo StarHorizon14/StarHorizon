@@ -278,7 +278,7 @@
   - type: CartridgeAmmo
     proto: BulletMinigunERT15
   - type: Sprite
-    sprite: _StarHorizon/Objects/Weapons/Guns/Ammunition/Casings/minigunert15bullet.rsi
+    sprite: _Horizon/Objects/Weapons/Guns/Ammunition/Casings/minigunert15bullet.rsi
     layers:
     - state: base
       map: ["enum.AmmoVisualLayers.Base"]

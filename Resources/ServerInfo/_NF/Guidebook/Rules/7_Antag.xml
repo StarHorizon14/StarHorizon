@@ -1,14 +1,14 @@
 <Document>
+# 7. Antagonism
 
-  # 7. Правила антагонизма.
+Even bad guys follow their own rules.
 
-  Даже плохие парни соблюдают свои правила.
-  - Принимая роль призрака, следуйте установленным для неё правилам, если администратор не указал иное.
-  -- Спам в ahelp с просьбами об исключении, скорее всего, приведёт к бану.
-  -- Одиночные антагонисты (например, космический дракон) и свободные агенты не должны сотрудничать с командными антагонистами (например, пиратами).
-  - Не-антагонисты не должны сотрудничать с антагонистами, и наоборот. Исключение составляют только Пираты, согласно их Кодексу.
-  - От антагонистических ролей [bold]ожидается[/bold] враждебность по отношению к не-антагонистам.
-  -- К антагонистам относятся ксеноморфы, ядерные оперативники, космические драконы, зомби и пираты.
-  - Свободные агенты [bold]могут[/bold] по своему усмотрению проявлять враждебность к не-антагонистам или нет.
+    - When taking a ghost role, follow its set of rules unless told otherwise by an admin.
+    -- Spamming ahelp asking for an exception will likely lead to a ban.
+    -- Solo antags (e.g. space dragon) and free agents should not work with team antagonists (e.g. pirates).
+    - Non-antagonists must not work with antagonists and vice-versa.
+    - Antagonist roles are [bold]expected[/bold] to act hostile towards non-antagonists.
+    -- Antagonists include xenomorphs, nuclear operatives, space dragons, zombies and pirates.
+    - Free agents [bold]may[/bold] act hostile towards non-antagonists or not, at their discretion.
 
 </Document>

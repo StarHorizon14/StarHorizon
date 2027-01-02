@@ -5,9 +5,9 @@
   description: прочный,удобный,красивый,обновлённый
   components:
   - type: Sprite
-    sprite: _StarHorizon/Clothing/Head/Hardsuits/draug.rsi
+    sprite: _Horizon/Clothing/Head/Hardsuits/draug.rsi
   - type: Clothing
-    sprite: _StarHorizon/Clothing/Head/Hardsuits/draug.rsi
+    sprite: _Horizon/Clothing/Head/Hardsuits/draug.rsi
   - type: PointLight
     color: "#9e1126"
   - type: PressureProtection

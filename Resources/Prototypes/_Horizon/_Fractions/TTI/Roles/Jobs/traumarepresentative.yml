@@ -3,6 +3,7 @@
   name: job-name-traumarepresentative
   description: job-description-traumarepresentative
   playTimeTracker: JobTraumaRepresentative
+  salary: 80000
   whitelisted: true
   startingGear: TraumaRepresentativeGear
   alwaysUseSpawner: true

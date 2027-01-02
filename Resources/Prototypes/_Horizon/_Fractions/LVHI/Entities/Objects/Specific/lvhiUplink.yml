@@ -33,7 +33,7 @@
   parent: [BaseItem, StorePresetUplink]
   id: LVHIUplinkRadio
   name: "Терминал заказов LVHI"
-  description: "Портативный планшет связи с отделом снабжения Langstad-Voigt. Принимает кристаллизованные алмазы и спесо."
+  description: "Портативный планшет связи с отделом снабжения Langstad-Voigt. Принимает кристаллизованные алмазы и кредиты."
   suffix: LVHI
   components:
   - type: Sprite

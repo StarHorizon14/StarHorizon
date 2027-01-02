@@ -5,9 +5,9 @@
   description: White cloth footwraps made of durable and soft fabric, designed to protect your sensitive feet or paws.
   components:
   - type: Sprite
-    sprite: _StarHorizon/Clothing/Shoes/Clothfootwraps/clothfootwraps_white.rsi
+    sprite: _Horizon/Clothing/Shoes/Clothfootwraps/clothfootwraps_white.rsi
   - type: Clothing
-    sprite: _StarHorizon/Clothing/Shoes/Clothfootwraps/clothfootwraps_white.rsi
+    sprite: _Horizon/Clothing/Shoes/Clothfootwraps/clothfootwraps_white.rsi
 
 - type: entity
   parent: ClothingShoesBaseButcherable
@@ -16,9 +16,9 @@
   description: Black cloth footwraps made of durable and soft fabric, designed to protect your sensitive feet or paws.
   components:
   - type: Sprite
-    sprite: _StarHorizon/Clothing/Shoes/Clothfootwraps/clothfootwraps_black.rsi
+    sprite: _Horizon/Clothing/Shoes/Clothfootwraps/clothfootwraps_black.rsi
   - type: Clothing
-    sprite: _StarHorizon/Clothing/Shoes/Clothfootwraps/clothfootwraps_black.rsi
+    sprite: _Horizon/Clothing/Shoes/Clothfootwraps/clothfootwraps_black.rsi
 
 - type: entity
   parent: ClothingShoesBaseButcherable
@@ -27,9 +27,9 @@
   description: Blue cloth footwraps made of durable and soft fabric, designed to protect your sensitive feet or paws.
   components:
   - type: Sprite
-    sprite: _StarHorizon/Clothing/Shoes/Clothfootwraps/clothfootwraps_blue.rsi
+    sprite: _Horizon/Clothing/Shoes/Clothfootwraps/clothfootwraps_blue.rsi
   - type: Clothing
-    sprite: _StarHorizon/Clothing/Shoes/Clothfootwraps/clothfootwraps_blue.rsi
+    sprite: _Horizon/Clothing/Shoes/Clothfootwraps/clothfootwraps_blue.rsi
 
 - type: entity
   parent: ClothingShoesBaseButcherable
@@ -38,9 +38,9 @@
   description: Brown cloth footwraps made of durable and soft fabric, designed to protect your sensitive feet or paws.
   components:
   - type: Sprite
-    sprite: _StarHorizon/Clothing/Shoes/Clothfootwraps/clothfootwraps_brown.rsi
+    sprite: _Horizon/Clothing/Shoes/Clothfootwraps/clothfootwraps_brown.rsi
   - type: Clothing
-    sprite: _StarHorizon/Clothing/Shoes/Clothfootwraps/clothfootwraps_brown.rsi
+    sprite: _Horizon/Clothing/Shoes/Clothfootwraps/clothfootwraps_brown.rsi
 
 - type: entity
   parent: ClothingShoesBaseButcherable
@@ -49,9 +49,9 @@
   description: Red cloth footwraps made of durable and soft fabric, designed to protect your sensitive feet or paws.
   components:
   - type: Sprite
-    sprite: _StarHorizon/Clothing/Shoes/Clothfootwraps/clothfootwraps_red.rsi
+    sprite: _Horizon/Clothing/Shoes/Clothfootwraps/clothfootwraps_red.rsi
   - type: Clothing
-    sprite: _StarHorizon/Clothing/Shoes/Clothfootwraps/clothfootwraps_red.rsi
+    sprite: _Horizon/Clothing/Shoes/Clothfootwraps/clothfootwraps_red.rsi
 
 - type: entity
   parent: ClothingShoesBaseButcherable
@@ -60,9 +60,9 @@
   description: Silver cloth footwraps made of durable and soft fabric, designed to protect your sensitive feet or paws.
   components:
   - type: Sprite
-    sprite: _StarHorizon/Clothing/Shoes/Clothfootwraps/clothfootwraps_silver.rsi
+    sprite: _Horizon/Clothing/Shoes/Clothfootwraps/clothfootwraps_silver.rsi
   - type: Clothing
-    sprite: _StarHorizon/Clothing/Shoes/Clothfootwraps/clothfootwraps_silver.rsi
+    sprite: _Horizon/Clothing/Shoes/Clothfootwraps/clothfootwraps_silver.rsi
 
 - type: entity
   parent: ClothingShoesBaseButcherable
@@ -71,6 +71,6 @@
   description: Yellow cloth footwraps made of durable and soft fabric, designed to protect your sensitive feet or paws.
   components:
   - type: Sprite
-    sprite: _StarHorizon/Clothing/Shoes/Clothfootwraps/clothfootwraps_yellow.rsi
+    sprite: _Horizon/Clothing/Shoes/Clothfootwraps/clothfootwraps_yellow.rsi
   - type: Clothing
-    sprite: _StarHorizon/Clothing/Shoes/Clothfootwraps/clothfootwraps_yellow.rsi
+    sprite: _Horizon/Clothing/Shoes/Clothfootwraps/clothfootwraps_yellow.rsi

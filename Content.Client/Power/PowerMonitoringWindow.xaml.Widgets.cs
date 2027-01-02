@@ -103,8 +103,15 @@ public sealed partial class PowerMonitoringWindow
         button.ToolTip = name;
 
         // Update power value
-        // Don't use SI prefixes, just give the number in W, so that it is readily apparent which consumer is using a lot of power.
-        button.PowerValue.Text = Loc.GetString("power-monitoring-window-button-value", ("value", Math.Round(entry.PowerValue).ToString("N0")));
+        // Below 1 MW just give the number in W, so that it is readily apparent which consumer is using a lot of power.
+        // Horizon: larger values are shown in MW or GW, as they don't fit in the label otherwise.
+        var power = Math.Round(entry.PowerValue);
+        button.PowerValue.Text = power switch
+        {
+            >= 1_000_000_000 => Loc.GetString("power-monitoring-window-button-value-gw", ("value", (power / 1_000_000_000).ToString("N2"))),
+            >= 1_000_000 => Loc.GetString("power-monitoring-window-button-value-mw", ("value", (power / 1_000_000).ToString("N2"))),
+            _ => Loc.GetString("power-monitoring-window-button-value", ("value", power.ToString("N0"))),
+        };
 
         // Update battery level if applicable
         if (entry.BatteryLevel != null)

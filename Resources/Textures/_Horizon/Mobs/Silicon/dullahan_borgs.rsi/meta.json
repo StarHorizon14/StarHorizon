@@ -1,0 +1,187 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Taken from BlueMoon-Station, modular_splurt/icons/mob/robots_32x64.dmi, converted to RSI.",
+  "size": {
+    "x": 32,
+    "y": 64
+  },
+  "states": [
+    {
+      "name": "dullahanpeace",
+      "directions": 4
+    },
+    {
+      "name": "dullahanpeace_e",
+      "directions": 4
+    },
+    {
+      "name": "dullahanpeace_e_r",
+      "directions": 4
+    },
+    {
+      "name": "dullahanpeace_l",
+      "directions": 4
+    },
+    {
+      "name": "dullahansci",
+      "directions": 4
+    },
+    {
+      "name": "dullahansci_e",
+      "directions": 4
+    },
+    {
+      "name": "dullahansci_e_r",
+      "directions": 4
+    },
+    {
+      "name": "dullahansci_l",
+      "directions": 4
+    },
+    {
+      "name": "dullahaneng",
+      "directions": 4
+    },
+    {
+      "name": "dullahaneng_e",
+      "directions": 4
+    },
+    {
+      "name": "dullahaneng_e_r",
+      "directions": 4
+    },
+    {
+      "name": "dullahaneng_l",
+      "directions": 4
+    },
+    {
+      "name": "dullahanmine",
+      "directions": 4
+    },
+    {
+      "name": "dullahanmine_e",
+      "directions": 4
+    },
+    {
+      "name": "dullahanmine_e_r",
+      "directions": 4
+    },
+    {
+      "name": "dullahanmine_l",
+      "directions": 4
+    },
+    {
+      "name": "dullahancargo",
+      "directions": 4
+    },
+    {
+      "name": "dullahancargo_e",
+      "directions": 4
+    },
+    {
+      "name": "dullahancargo_e_r",
+      "directions": 4
+    },
+    {
+      "name": "dullahancargo_l",
+      "directions": 4
+    },
+    {
+      "name": "dullahanjani",
+      "directions": 4
+    },
+    {
+      "name": "dullahanjani_e",
+      "directions": 4
+    },
+    {
+      "name": "dullahanjani_e_r",
+      "directions": 4
+    },
+    {
+      "name": "dullahanjani_l",
+      "directions": 4
+    },
+    {
+      "name": "dullahanmed",
+      "directions": 4
+    },
+    {
+      "name": "dullahanmed_e",
+      "directions": 4
+    },
+    {
+      "name": "dullahanmed_e_r",
+      "directions": 4
+    },
+    {
+      "name": "dullahanmed_l",
+      "directions": 4
+    },
+    {
+      "name": "dullahanserv",
+      "directions": 4
+    },
+    {
+      "name": "dullahanserv_e",
+      "directions": 4
+    },
+    {
+      "name": "dullahanserv_e_r",
+      "directions": 4
+    },
+    {
+      "name": "dullahanserv_l",
+      "directions": 4
+    },
+    {
+      "name": "dullahanclown",
+      "directions": 4
+    },
+    {
+      "name": "dullahanclown_e",
+      "directions": 4
+    },
+    {
+      "name": "dullahanclown_e_r",
+      "directions": 4
+    },
+    {
+      "name": "dullahanclown_l",
+      "directions": 4
+    },
+    {
+      "name": "dullahanninja",
+      "directions": 4
+    },
+    {
+      "name": "dullahanninja_e",
+      "directions": 4
+    },
+    {
+      "name": "dullahanninja_e_r",
+      "directions": 4
+    },
+    {
+      "name": "dullahanninja_l",
+      "directions": 4
+    },
+    {
+      "name": "dullahansyndi",
+      "directions": 4
+    },
+    {
+      "name": "dullahansyndi_e",
+      "directions": 4
+    },
+    {
+      "name": "dullahansyndi_e_r",
+      "directions": 4
+    },
+    {
+      "name": "dullahansyndi_l",
+      "directions": 4
+    }
+  ]
+}

@@ -20,16 +20,22 @@ public sealed class CrewManifestEui : BaseEui
     /// </summary>
     public readonly EntityUid? Owner;
 
-    public CrewManifestEui(EntityUid station, EntityUid? owner, CrewManifestSystem crewManifestSystem)
+    private readonly bool _showHidden; // Horizon
+
+    public CrewManifestEui(EntityUid station, EntityUid? owner, CrewManifestSystem crewManifestSystem, bool showHidden = false) // Horizon: showHidden
     {
         _station = station;
         Owner = owner;
+        _showHidden = showHidden; // Horizon
         _crewManifest = crewManifestSystem;
     }
 
     public override CrewManifestEuiState GetNewState()
     {
-        var (name, entries) = _crewManifest.GetCrewManifest(_station);
+        // Horizon: hidden roles
+        var (name, entries) = _showHidden
+            ? _crewManifest.GetCrewManifest(_station)
+            : _crewManifest.GetVisibleCrewManifest(_station, _crewManifest.GetViewerJob(Player));
         return new(name, entries);
     }
 

@@ -39,9 +39,9 @@
   description: Выдаётся почётным и опытным членам экипажа.
   components:
   - type: Sprite
-    sprite: _StarHorizon/Clothing/Uniforms/Jumpsuit/gold_captain_jumpsuit.rsi
+    sprite: _Horizon/Clothing/Uniforms/Jumpsuit/gold_captain_jumpsuit.rsi
   - type: Clothing
-    sprite: _StarHorizon/Clothing/Uniforms/Jumpsuit/gold_captain_jumpsuit.rsi
+    sprite: _Horizon/Clothing/Uniforms/Jumpsuit/gold_captain_jumpsuit.rsi
 
 - type: entity
   parent: ClothingUniformBase
@@ -51,9 +51,9 @@
   description: Одним своим видом заставляет остальных повиноваться Вашей воле.
   components:
   - type: Sprite
-    sprite: _StarHorizon/Clothing/Uniforms/Jumpsuit/white_captain_jumpsuit.rsi
+    sprite: _Horizon/Clothing/Uniforms/Jumpsuit/white_captain_jumpsuit.rsi
   - type: Clothing
-    sprite: _StarHorizon/Clothing/Uniforms/Jumpsuit/white_captain_jumpsuit.rsi
+    sprite: _Horizon/Clothing/Uniforms/Jumpsuit/white_captain_jumpsuit.rsi
 
 - type: entity
   parent: ClothingUniformBase
@@ -63,9 +63,9 @@
   suffix: StarHorizon
   components:
   - type: Sprite
-    sprite: _StarHorizon/Clothing/Uniforms/Jumpsuit/blueshield_jumpsuit.rsi
+    sprite: _Horizon/Clothing/Uniforms/Jumpsuit/blueshield_jumpsuit.rsi
   - type: Clothing
-    sprite: _StarHorizon/Clothing/Uniforms/Jumpsuit/blueshield_jumpsuit.rsi
+    sprite: _Horizon/Clothing/Uniforms/Jumpsuit/blueshield_jumpsuit.rsi
 
 - type: entity
   parent: ClothingUniformBase
@@ -75,9 +75,9 @@
   suffix: StarHorizon
   components:
   - type: Sprite
-    sprite: _StarHorizon/Clothing/Uniforms/Jumpsuit/blueshield_jumpsuit_blue.rsi
+    sprite: _Horizon/Clothing/Uniforms/Jumpsuit/blueshield_jumpsuit_blue.rsi
   - type: Clothing
-    sprite: _StarHorizon/Clothing/Uniforms/Jumpsuit/blueshield_jumpsuit_blue.rsi
+    sprite: _Horizon/Clothing/Uniforms/Jumpsuit/blueshield_jumpsuit_blue.rsi
 
 - type: entity
   parent: ClothingUniformBase
@@ -87,9 +87,9 @@
   suffix: StarHorizon
   components:
   - type: Sprite
-    sprite: _StarHorizon/Clothing/Uniforms/Jumpsuit/blueshield_jumpsuit_white.rsi
+    sprite: _Horizon/Clothing/Uniforms/Jumpsuit/blueshield_jumpsuit_white.rsi
   - type: Clothing
-    sprite: _StarHorizon/Clothing/Uniforms/Jumpsuit/blueshield_jumpsuit_white.rsi
+    sprite: _Horizon/Clothing/Uniforms/Jumpsuit/blueshield_jumpsuit_white.rsi
 
 - type: entity
   parent: ClothingUniformJumpsuitCMO
@@ -99,9 +99,9 @@
   suffix: StarHorizon
   components:
   - type: Sprite
-    sprite: _StarHorizon/Clothing/Uniforms/Jumpsuit/ecmo.rsi
+    sprite: _Horizon/Clothing/Uniforms/Jumpsuit/ecmo.rsi
   - type: Clothing
-    sprite: _StarHorizon/Clothing/Uniforms/Jumpsuit/ecmo.rsi
+    sprite: _Horizon/Clothing/Uniforms/Jumpsuit/ecmo.rsi
 
 - type: entity
   parent: ClothingUniformJumpsuitSec
@@ -111,9 +111,9 @@
   suffix: StarHorizon
   components:
   - type: Sprite
-    sprite: _StarHorizon/Clothing/Uniforms/Jumpsuit/pilot.rsi
+    sprite: _Horizon/Clothing/Uniforms/Jumpsuit/pilot.rsi
   - type: Clothing
-    sprite: _StarHorizon/Clothing/Uniforms/Jumpsuit/pilot.rsi
+    sprite: _Horizon/Clothing/Uniforms/Jumpsuit/pilot.rsi
 
 - type: entity
   parent: ClothingUniformBase

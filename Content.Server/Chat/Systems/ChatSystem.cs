@@ -1,6 +1,7 @@
 using System.Globalization;
 using System.Linq;
 using System.Text;
+using Content.Shared._Horizon.Callsigns; // Horizon
 using Content.Shared.Chat.Components;  // Добавьте эту строку
 using Content.Server.Administration.Logs;
 using Content.Server.Administration.Managers;
@@ -64,6 +65,7 @@ public sealed partial class ChatSystem : SharedChatSystem
     [Dependency] private readonly EntityWhitelistSystem _whitelistSystem = default!;
     [Dependency] private readonly ExamineSystemShared _examineSystem = default!;
     [Dependency] private readonly OocSpamProtectionSystem _oocSpamProtection = default!;
+    [Dependency] private readonly CallsignSystem _callsign = default!; // Horizon
 
     private bool _loocEnabled = true;
     private bool _deadLoocEnabled;
@@ -561,7 +563,7 @@ public sealed partial class ChatSystem : SharedChatSystem
         var obfuscatedMessage = ObfuscateMessageReadability(message, 0.2f);
 
         // get the entity's name by visual identity (if no override provided).
-        string nameIdentity = FormattedMessage.EscapeText(nameOverride ?? Identity.Name(source, EntityManager));
+        string nameIdentity = FormattedMessage.EscapeText(nameOverride ?? _callsign.ChatName(source)); // Horizon
         // get the entity's name by voice (if no override provided).
         string name;
         if (nameOverride != null)
@@ -663,7 +665,7 @@ public sealed partial class ChatSystem : SharedChatSystem
 
         // get the entity's apparent name (if no override provided).
         var ent = Identity.Entity(source, EntityManager);
-        string name = FormattedMessage.EscapeText(nameOverride ?? Name(ent));
+        string name = FormattedMessage.EscapeText(nameOverride ?? _callsign.ChatName(source)); // Horizon
 
         // Emotes use Identity.Name, since it doesn't actually involve your voice at all.
         var wrappedMessage = Loc.GetString("chat-manager-entity-me-wrap-message",
@@ -697,7 +699,7 @@ public sealed partial class ChatSystem : SharedChatSystem
     // ReSharper disable once InconsistentNaming
     private void SendLOOC(EntityUid source, ICommonSession player, string message, bool hideChat)
     {
-        var name = FormattedMessage.EscapeText(Identity.Name(source, EntityManager));
+        var name = FormattedMessage.EscapeText(_callsign.ChatName(source)); // Horizon
 
         if (_adminManager.IsAdmin(player))
         {

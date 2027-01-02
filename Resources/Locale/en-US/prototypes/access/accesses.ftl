@@ -53,3 +53,6 @@ id-card-access-level-borg = Cyborg
 id-card-access-level-basic-silicon = Robot
 
 id-card-access-level-basic-xenoborg = Xenoborg
+
+# StarHorizon: ключи, на которые ссылается код, но которых не было в локализации
+id-card-access-level-ipc = IPC
