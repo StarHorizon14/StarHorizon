@@ -111,7 +111,11 @@ public sealed class AnCoBiofabricatorSystem : EntitySystem
             return false;
         }
 
-        if (_prefsManager.GetPreferences(card.OwnerUserId.Value).SelectedCharacter is not HumanoidCharacterProfile profile)
+        // The owner may be offline, then their preferences aren't cached. Restoration starts once they come back.
+        if (!_prefsManager.TryGetCachedPreferences(card.OwnerUserId.Value, out var prefs))
+            return false;
+
+        if (prefs.SelectedCharacter is not HumanoidCharacterProfile profile)
         {
             if (user != null)
                 _popup.PopupEntity(Loc.GetString("anco-biofabricator-error-card-not-bound"), fab.Owner, user.Value);

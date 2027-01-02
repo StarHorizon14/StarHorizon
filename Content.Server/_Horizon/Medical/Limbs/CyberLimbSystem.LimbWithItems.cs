@@ -41,11 +41,17 @@ public sealed partial class CyberLimbSystem
         {"Heat", 0.75f},
         {"Piercing", 0.75f},
         {"Poison", 0.5f},
+        {"Radiation", 0.2f},
         {"Shock", 0.75f},
         {"Slash", 0.75f},
         {"Structural", 1f},
         {"Holy", 1f},
     };
+
+    /// <summary>
+    /// Ограничение для типов урона, которых нет в <see cref="_armorBlockers"/>
+    /// </summary>
+    private const float DefaultArmorBlocker = 0.5f;
 
     private void InitializeLimbWithItems()
     {
@@ -205,26 +211,28 @@ public sealed partial class CyberLimbSystem
             {
                 foreach (var (type, coefficient) in list.Coefficients)
                 {
+                    var blocker = _armorBlockers.GetValueOrDefault(type, DefaultArmorBlocker);
                     if (isFirst)
                     {
-                        totalResistance.Coefficients[type] = Math.Max(_armorBlockers[type], coefficient);
+                        totalResistance.Coefficients[type] = Math.Max(blocker, coefficient);
                         isFirst = false;
                     }
                     else
                     {
                         if (totalResistance.Coefficients.TryAdd(type, coefficient))
                         {
-                            totalResistance.Coefficients[type] = Math.Max(_armorBlockers[type], totalResistance.Coefficients[type]);
+                            totalResistance.Coefficients[type] = Math.Max(blocker, totalResistance.Coefficients[type]);
                             continue;
                         }
 
                         totalResistance.Coefficients[type] -= 1f - coefficient;
-                        totalResistance.Coefficients[type] = Math.Max(_armorBlockers[type], totalResistance.Coefficients[type]);
+                        totalResistance.Coefficients[type] = Math.Max(blocker, totalResistance.Coefficients[type]);
                     }
                 }
                 foreach (var (type, reduction) in list.FlatReductions)
                 {
-                    totalResistance.FlatReductions[type] += Math.Max(0, reduction);
+                    totalResistance.FlatReductions[type] =
+                        totalResistance.FlatReductions.GetValueOrDefault(type) + Math.Max(0, reduction);
                 }
             }
         }

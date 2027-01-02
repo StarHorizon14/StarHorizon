@@ -114,7 +114,8 @@ public sealed class AutomenderSystem : EntitySystem
         var healingDict = automender.Damage.DamageDict;
         foreach (var type in healingDict)
         {
-            if (damageableDict[type.Key].Value > 0)
+            // Horizon: not every damage container supports every damage type
+            if (damageableDict.TryGetValue(type.Key, out var damage) && damage > 0)
                 return true;
         }
 
