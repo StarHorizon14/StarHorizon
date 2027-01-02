@@ -47,3 +47,8 @@ device-net-id-wireless = Беспроводные
 device-net-id-apc = ЛКП
 device-net-id-atmos-devices = Атмос-устройства
 device-net-id-reserved = Резерв
+
+# StarHorizon: ключи, на которые ссылается код, но которых не было в локализации
+device-frequency-prototype-name-shuttle-timer = Таймер шаттла
+device-frequency-prototype-name-arrivals-shuttle-timer = Таймер шаттла прибытия
+device-frequency-prototype-name-surveillance-camera = Камеры наблюдения

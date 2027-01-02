@@ -8,3 +8,8 @@ voice-mask-name-change-set-description = Change the name others hear to somethin
 
 voice-mask-popup-success = Name set successfully.
 voice-mask-popup-failure = Name could not be set.
+
+# StarHorizon: ключи, на которые ссылается код, но которых не было в локализации
+voice-mask-voice-change-info = Voice
+voice-mask-pitch-change-info = Voice pitch
+voice-mask-voice-popup-success = Voice changed successfully.

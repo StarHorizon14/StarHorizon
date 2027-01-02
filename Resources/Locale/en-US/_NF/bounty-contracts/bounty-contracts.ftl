@@ -63,3 +63,6 @@ bounty-contracts-ui-create-error-description-too-long = Error: Description too l
 bounty-contracts-ui-create-ready = Your contract is ready to be published!
 
 
+
+# StarHorizon: ключи, на которые ссылается код, но которых не было в локализации
+bounty-contracts-ui-create-dna-unknown = Unknown

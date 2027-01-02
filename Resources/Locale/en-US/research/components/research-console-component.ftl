@@ -20,3 +20,7 @@ research-console-prereqs-list-entry = - [color=orchid]{$text}[/color]
 
 research-console-no-access-popup = No access!
 research-console-unlock-technology-radio-broadcast = Unlocked [bold]{$technology}[/bold] for [bold]{$amount}[/bold] research by [bold]{$approver}[/bold].
+
+# StarHorizon: ключи, на которые ссылается код, но которых не было в локализации
+research-console-need-items-list = Items required in the server:
+research-console-research-target = - [color={ $markup }]{ $target }[/color]

@@ -307,7 +307,8 @@ namespace Content.Server.Database
                 profile.OOCFlavorText,
                 profile.ERPFlavorText,
                 new BarkData(profile.BarkProto, profile.BarkPitch, profile.LowBarkVar, profile.HighBarkVar),
-                languages.ToHashSet() // Horizon end
+                languages.ToHashSet(), // Horizon end
+                profile.Callsign // Horizon
             );
         }
 
@@ -323,6 +324,7 @@ namespace Content.Server.Database
             var markings = JsonSerializer.SerializeToDocument(markingStrings);
 
             profile.CharacterName = humanoid.Name;
+            profile.Callsign = humanoid.Callsign; // Horizon
             profile.FlavorText = humanoid.FlavorText;
             profile.Species = humanoid.Species;
             profile.Age = humanoid.Age;

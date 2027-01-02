@@ -5,9 +5,9 @@
   description: Сверхтяжёлый бронескафандр, созданный неизвестными умельцами по заказу некого Войцеха.
   components:
   - type: Sprite
-    sprite: _StarHorizon/Clothing/OuterClothing/Hardsuits/wojciech_hardsuit.rsi
+    sprite: _Horizon/Clothing/OuterClothing/Hardsuits/wojciech_hardsuit.rsi
   - type: Clothing
-    sprite: _StarHorizon/Clothing/OuterClothing/Hardsuits/wojciech_hardsuit.rsi
+    sprite: _Horizon/Clothing/OuterClothing/Hardsuits/wojciech_hardsuit.rsi
   - type: PressureProtection
     highPressureMultiplier: 0.1
     lowPressureMultiplier: 1000

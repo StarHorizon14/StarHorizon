@@ -1,0 +1,106 @@
+- type: guideEntry
+  id: HorizonRuleset
+  name: guide-entry-Horizon-rules
+  text: "/ServerInfo/_Horizon/Guidebook/Rules/HorizonRuleset.xml"
+  priority: -2
+  ruleEntry: true
+  children:
+  - HorizonRuleZeroTolerance
+  - HorizonRule1
+  - HorizonRule2
+  - HorizonRule3
+  - HorizonRule4
+  - HorizonRule5
+  - HorizonRule6
+  - HorizonRule7
+  - HorizonRule8
+  - HorizonRule9
+  - HorizonRule10
+  - HorizonRule11
+  - HorizonRule12
+
+- type: guideEntry
+  id: HorizonRuleZeroTolerance
+  name: guide-entry-Horizon-rule-zero-tolerance
+  ruleEntry: true
+  text: "/ServerInfo/_Horizon/Guidebook/Rules/Zero_Tolerance.xml"
+
+- type: guideEntry
+  id: HorizonRule1
+  name: guide-entry-Horizon-rule-1
+  ruleEntry: true
+  text: "/ServerInfo/_Horizon/Guidebook/Rules/1_Community.xml"
+
+- type: guideEntry
+  id: HorizonRule2
+  name: guide-entry-Horizon-rule-2
+  ruleEntry: true
+  text: "/ServerInfo/_Horizon/Guidebook/Rules/2_ICInfo.xml"
+
+- type: guideEntry
+  id: HorizonRule3
+  name: guide-entry-Horizon-rule-3
+  ruleEntry: true
+  text: "/ServerInfo/_Horizon/Guidebook/Rules/3_Chat.xml"
+
+- type: guideEntry
+  id: HorizonRule4
+  name: guide-entry-Horizon-rule-4
+  ruleEntry: true
+  text: "/ServerInfo/_Horizon/Guidebook/Rules/4_Character.xml"
+
+- type: guideEntry
+  id: HorizonRule5
+  name: guide-entry-Horizon-rule-5
+  ruleEntry: true
+  text: "/ServerInfo/_Horizon/Guidebook/Rules/5_Zones.xml"
+
+- type: guideEntry
+  id: HorizonRule6
+  name: guide-entry-Horizon-rule-6
+  ruleEntry: true
+  text: "/ServerInfo/_Horizon/Guidebook/Rules/6_Escalation.xml"
+
+- type: guideEntry
+  id: HorizonRule7
+  name: guide-entry-Horizon-rule-7
+  ruleEntry: true
+  text: "/ServerInfo/_Horizon/Guidebook/Rules/7_Antag.xml"
+  children:
+  - HorizonRulePirateCode
+
+- type: guideEntry
+  id: HorizonRulePirateCode
+  name: guide-entry-Horizon-rule-pirate-code
+  ruleEntry: true
+  text: "/ServerInfo/_Horizon/Guidebook/Rules/Pirate_Code.xml"
+
+- type: guideEntry
+  id: HorizonRule8
+  name: guide-entry-Horizon-rule-8
+  ruleEntry: true
+  text: "/ServerInfo/_Horizon/Guidebook/Rules/8_Crimes.xml"
+
+- type: guideEntry
+  id: HorizonRule9
+  name: guide-entry-Horizon-rule-9
+  ruleEntry: true
+  text: "/ServerInfo/_Horizon/Guidebook/Rules/9_Silicons.xml"
+
+- type: guideEntry
+  id: HorizonRule10
+  name: guide-entry-Horizon-rule-10
+  ruleEntry: true
+  text: "/ServerInfo/_Horizon/Guidebook/Rules/10_Security.xml"
+
+- type: guideEntry
+  id: HorizonRule11
+  name: guide-entry-Horizon-rule-11
+  ruleEntry: true
+  text: "/ServerInfo/_Horizon/Guidebook/Rules/11_Command.xml"
+
+- type: guideEntry
+  id: HorizonRule12
+  name: guide-entry-Horizon-rule-12
+  ruleEntry: true
+  text: "/ServerInfo/_Horizon/Guidebook/Rules/12_ERP.xml"

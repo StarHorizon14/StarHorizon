@@ -11,3 +11,7 @@ wg-ship-repair-reattached = section reattached
 
 # StarHorizon: ключи, на которые ссылается код, но которых не было в локализации
 ship-repair-tool-fail-whitelist = can't reattach: this tool doesn't work on this ship
+repair-ghost-name = { $proto } (projection)
+ship-repair-tool-insufficient-ammo = not enough charge: { $cost } required
+ship-repair-tool-entity-exists = unable to repair: this object is already in place
+ship-repair-tool-no-data = unable to repair: no data on the ship's original state

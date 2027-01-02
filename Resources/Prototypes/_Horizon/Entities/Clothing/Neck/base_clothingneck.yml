@@ -6,9 +6,9 @@
   suffix: StarHorizon
   components:
   - type: Sprite
-    sprite: _StarHorizon/Clothing/Neck/chocker.rsi
+    sprite: _Horizon/Clothing/Neck/chocker.rsi
   - type: Clothing
-    sprite: _StarHorizon/Clothing/Neck/chocker.rsi
+    sprite: _Horizon/Clothing/Neck/chocker.rsi
   - type: Item
     size: Small
 
@@ -20,6 +20,6 @@
   suffix: StarHorizon
   components:
   - type: Sprite
-    sprite: _StarHorizon/Clothing/Neck/sharfvetra.rsi
+    sprite: _Horizon/Clothing/Neck/sharfvetra.rsi
   - type: Clothing
-    sprite: _StarHorizon/Clothing/Neck/sharfvetra.rsi
+    sprite: _Horizon/Clothing/Neck/sharfvetra.rsi

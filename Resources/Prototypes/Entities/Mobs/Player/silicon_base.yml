@@ -95,7 +95,7 @@
           behaviors:
             - !type:GibBehavior { }
     - type: Icon
-      sprite: _StarHorizon/Mobs/Species/IPC/parts.rsi
+      sprite: _Horizon/Mobs/Species/IPC/parts.rsi
       state: full
     - type: Sprite
       noRot: true

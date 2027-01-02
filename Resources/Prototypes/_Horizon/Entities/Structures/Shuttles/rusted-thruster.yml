@@ -20,7 +20,7 @@
         layer:
         - MachineLayer
   - type: Sprite
-    sprite: _StarHorizon/Structures/Shuttles/old_thruster.rsi
+    sprite: _Horizon/Structures/Shuttles/old_thruster.rsi
     layers:
     - state: base
       map: ["enum.ThrusterVisualLayers.Base"]

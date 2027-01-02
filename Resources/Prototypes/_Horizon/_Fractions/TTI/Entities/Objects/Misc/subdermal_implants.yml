@@ -2,7 +2,7 @@
   parent: BaseSubdermalImplant
   id: TraumaTrackingImplant
   name: биометрический имплант траумы
-  description: Клиентский имплант который передает биометрику на сервера Траумы.
+  description: Клиентский имплант который передает биометрику на сервера Траумы. При критическом состоянии или смерти на экспедиции вызывает спасательный шаттл.
   categories: [ HideSpawnMenu ]
   components:
     - type: SubdermalImplant
@@ -13,3 +13,4 @@
     - type: RattleOnTrigger
       targetUser: true
       radioChannel: Trauma
+    - type: ExpeditionEvacImplant

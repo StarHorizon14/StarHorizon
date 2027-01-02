@@ -21,3 +21,17 @@
       state: cpu_service
     - type: ComputerBoard
       prototype: RemoteControllerComputer
+
+- type: entity
+  parent: BaseComputerCircuitboard
+  id: ExpeditionEvacComputerCircuitboard
+  name: печатная плата консоли эвакуации
+  description: Печатная плата для сборки консоли экспедиционной эвакуации.
+  suffix: Horizon
+  components:
+  - type: Sprite
+    state: cpu_medical
+  - type: ComputerBoard
+    prototype: ComputerExpeditionEvac
+  - type: ComputerTabletopBoard
+    prototype: ComputerTabletopExpeditionEvac

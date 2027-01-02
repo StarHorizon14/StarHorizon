@@ -120,3 +120,13 @@ petting-success-pneumaj-cyborg = Вы гладите { $target } по { POSS-ADJ
 petting-failure-pneumaj-cyborg = Вы тянетесь погладить { $target }, но { $target } занимается готовкой!
 petting-success-pneumas-cyborg = Вы гладите { $target } по { POSS-ADJ($target) } изящной металлической голове.
 petting-failure-pneumas-cyborg = Вы тянетесь погладить { $target }, но { $target } спешит разносить напитки!
+
+# StarHorizon: ключи, на которые ссылается код, но которых не было в локализации
+petting-success-mining-cyborg = Вы гладите { $target } по { POSS-ADJ($target) } грязной металлической голове.
+petting-failure-mining-cyborg = Вы тянетесь погладить { $target }, но { $target } занимается бурением!
+petting-success-medicalg-cyborg = Вы гладите { $target } по { POSS-ADJ($target) } стерильной металлической голове.
+petting-success-medicals-cyborg = Вы гладите { $target } по { POSS-ADJ($target) } стерильной металлической голове.
+petting-success-medicalv-cyborg = Вы гладите { $target } по { POSS-ADJ($target) } стерильной металлической голове.
+petting-failure-medicalg-cyborg = Вы тянетесь погладить { $target }, но { $target } занимается спасением жизней!
+petting-failure-medicals-cyborg = Вы тянетесь погладить { $target }, но { $target } занимается спасением жизней!
+petting-failure-medicalv-cyborg = Вы тянетесь погладить { $target }, но { $target } занимается спасением жизней!

@@ -7,3 +7,7 @@ entity-category-name-donotmap = Do not map
 entity-category-name-status-effects = Status Effects
 
 entity-category-suffix-donotmap = DO NOT MAP
+
+# StarHorizon: ключи, на которые ссылается код, но которых не было в локализации
+categories-surgeries = Surgeries
+categories-surgery-steps = Surgery Steps

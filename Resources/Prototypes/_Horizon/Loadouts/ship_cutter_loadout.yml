@@ -1,16 +1,190 @@
+# region Role
 - type: roleLoadout
   id: JobShipCutter
   groups:
-  - GroupTankHarness
-  - SalvageSpecialistBackpack
-  - SalvageSpecialistOuterClothing
-  - SalvageSpecialistShoes
-  - Glasses
-  - Survival
-  - ContractorImplanter
-  - ContractorBackpackItems
-  - ContractorHandItems
-  - GroupSpeciesBreathTool
+  - ContractorHead
+  - ContractorNeck
+  - ShipCutterJumpsuit
   - Top
   - Bottom
   - Socks
+  - ContractorGloves
+  - ShipCutterBackpack
+  - ShipCutterOuterClothing
+  - ShipCutterForcedOuterClothing
+  - ShipCutterShoes
+  - ContractorFace
+  - ContractorGlasses
+  - ContractorBelt
+  - ShipCutterEars
+  - ContractorEncryptionKey
+  - ContractorBoxSurvival
+  - ShipCutterPDA
+  - ContractorWallet
+  - ContractorCartridge
+  - ContractorImplanter
+  - ContractorBackpackItems
+  - ContractorHandItems
+  - ContractorSupportPets
+  - NFSpeciesSpecific
+
+# region Groups
+- type: loadoutGroup
+  id: ShipCutterJumpsuit
+  name: loadout-group-contractor-jumpsuit
+  loadouts:
+  - ShipCutterClothingUniformJumpsuitSalvageSpecialist
+  subgroups:
+  - ContractorJumpsuit
+  fallbacks:
+  - ShipCutterClothingUniformJumpsuitSalvageSpecialist
+
+- type: loadoutGroup
+  id: ShipCutterBackpack
+  name: loadout-group-contractor-backpack
+  loadouts:
+  - ShipCutterClothingBackpackSalvage
+  - ShipCutterClothingBackpackDuffelSalvage
+  - ShipCutterClothingBackpackSatchelSalvage
+  - ShipCutterClothingBackpackMessengerSalvage
+  subgroups:
+  - ContractorBackpack
+  fallbacks:
+  - ShipCutterClothingBackpackSalvage
+
+- type: loadoutGroup
+  id: ShipCutterOuterClothing
+  name: loadout-group-contractor-outerclothing
+  minLimit: 0
+  loadouts:
+  - ShipCutterClothingOuterWinterMiner
+  subgroups:
+  - ContractorOuterClothing
+
+- type: loadoutGroup
+  id: ShipCutterForcedOuterClothing
+  name: loadout-group-contractor-outerclothing
+  hidden: true
+  loadouts:
+  - ShipCutterForcedClothingOuterEVASuitSalvage
+  fallbacks:
+  - ShipCutterForcedClothingOuterEVASuitSalvage
+
+- type: loadoutGroup
+  id: ShipCutterShoes
+  name: loadout-group-contractor-shoes
+  loadouts:
+  - ShipCutterClothingShoesBootsSalvage
+  - ShipCutterClothingShoesBootsWinterCargo
+  subgroups:
+  - ContractorShoes
+  fallbacks:
+  - ShipCutterClothingShoesBootsSalvage
+
+- type: loadoutGroup
+  id: ShipCutterEars
+  name: loadout-group-contractor-ears
+  loadouts:
+  - ShipCutterClothingHeadsetCargo
+  subgroups:
+  - ContractorEars
+  fallbacks:
+  - ShipCutterClothingHeadsetCargo
+
+- type: loadoutGroup
+  id: ShipCutterPDA
+  name: loadout-group-contractor-pda
+  hidden: true
+  loadouts:
+  - ShipCutterShipCutterPDA
+  fallbacks:
+  - ShipCutterShipCutterPDA
+
+# region Loadouts
+- type: loadout
+  id: ShipCutterClothingUniformJumpsuitSalvageSpecialist
+  price: 0
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitSalvageSpecialist
+  groupBy: "UniformJumpsuits"
+
+- type: loadout
+  id: ShipCutterClothingBackpackSalvage
+  price: 0
+  equipment:
+    back: ClothingBackpackSalvage
+  groupBy: "backpacks"
+
+- type: loadout
+  id: ShipCutterClothingBackpackDuffelSalvage
+  price: 0
+  equipment:
+    back: ClothingBackpackDuffelSalvage
+  groupBy: "duffels"
+
+- type: loadout
+  id: ShipCutterClothingBackpackSatchelSalvage
+  price: 0
+  equipment:
+    back: ClothingBackpackSatchelSalvage
+  groupBy: "satchels"
+
+- type: loadout
+  id: ShipCutterClothingBackpackMessengerSalvage
+  price: 0
+  equipment:
+    back: ClothingBackpackMessengerSalvage
+  groupBy: "messenger bags"
+
+- type: loadout
+  id: ShipCutterClothingOuterWinterMiner
+  hideEffects:
+  - !type:GroupLoadoutEffect
+    proto: NFCoatCapable
+  price: 0
+  equipment:
+    outerClothing: ClothingOuterWinterMiner
+  groupBy: "OuterWinterCoats"
+
+- type: loadout
+  id: ShipCutterForcedClothingOuterEVASuitSalvage
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: NFOuterSuitRequired
+  price: 0
+  equipment:
+    outerClothing: ClothingOuterEVASuitSalvage
+  groupBy: "OuterEVASuits"
+
+- type: loadout
+  id: ShipCutterClothingShoesBootsSalvage
+  hideEffects:
+  - !type:GroupLoadoutEffect
+    proto: ShoesCapableNF
+  price: 0
+  equipment:
+    shoes: ClothingShoesBootsSalvage
+  groupBy: "ShoesBoots"
+
+- type: loadout
+  id: ShipCutterClothingShoesBootsWinterCargo
+  hideEffects:
+  - !type:GroupLoadoutEffect
+    proto: ShoesCapableNF
+  price: 0
+  equipment:
+    shoes: ClothingShoesBootsWinterCargo
+  groupBy: "ShoesBootsWinter"
+
+- type: loadout
+  id: ShipCutterClothingHeadsetCargo
+  price: 0
+  equipment:
+    ears: ClothingHeadsetCargo
+  groupBy: "EarHeadset"
+
+- type: loadout
+  id: ShipCutterShipCutterPDA
+  price: 0
+  equipment:
+    id: ShipCutterPDA

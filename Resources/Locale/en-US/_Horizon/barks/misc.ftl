@@ -1,0 +1,20 @@
+# StarHorizon: ключи, на которые ссылается код, но которых не было в локализации
+bark-ghost-radio-name = Ghost radio
+bark-bark-name = Bark
+bark-meow-name = Meow
+bark-stats-name = Stats (Undertale)
+bark-default-name = Default (Undertale)
+bark-oneshot-name = Default (OneShot)
+bark-oneshot-robot-name = Robot (OneShot)
+bark-angryflowey-name = Angry Flowey (Undertale)
+bark-ace-name = Ace (Undertale Yellow)
+bark-skeleton-first-name = Skeleton 1
+bark-skeleton-second-name = Skeleton 2
+bark-skeleton-third-name = Skeleton 3
+bark-skeleton-fourth-name = Skeleton 4
+bark-skeleton-fith-name = Skeleton 5
+bark-skeleton-sixth-name = Skeleton 6
+bark-skeleton-seventh-name = Skeleton 7
+bark-skeleton-Eights-name = Skeleton 8
+bark-skeleton-nine-name = Skeleton 9
+bark-skeleton-ten-name = Skeleton 10

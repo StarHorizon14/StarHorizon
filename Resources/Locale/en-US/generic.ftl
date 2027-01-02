@@ -19,3 +19,6 @@ generic-seconds = seconds
 generic-playtime-title = Playtime
 
 generic-confirm = Confirm
+
+# StarHorizon: ключи, на которые ссылается код, но которых не было в локализации
+unknown = Unknown

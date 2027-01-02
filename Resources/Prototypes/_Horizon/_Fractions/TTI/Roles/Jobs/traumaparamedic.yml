@@ -3,6 +3,7 @@
   name: job-name-traumaparamedic
   description: job-description-traumaparamedic
   playTimeTracker: JobTraumaParamedic
+  salary: 60000
   whitelisted: true
   startingGear: TraumaParamedicGear
   alwaysUseSpawner: true

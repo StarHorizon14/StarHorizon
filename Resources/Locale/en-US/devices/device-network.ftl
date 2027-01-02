@@ -55,3 +55,8 @@ device-net-id-apc = Apc
 device-net-id-atmos-devices = Atmos Devices
 device-net-id-reserved = Reserved
 
+
+# StarHorizon: ключи, на которые ссылается код, но которых не было в локализации
+device-frequency-prototype-name-shuttle-timer = Shuttle Timer
+device-frequency-prototype-name-arrivals-shuttle-timer = Arrivals Shuttle Timer
+device-frequency-prototype-name-surveillance-camera = Surveillance Cameras

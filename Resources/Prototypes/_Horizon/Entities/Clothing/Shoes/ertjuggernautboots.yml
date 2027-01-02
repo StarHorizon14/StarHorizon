@@ -6,12 +6,12 @@
   suffix: StarHorizon, неснимаемый
   components:
   - type: Sprite
-    sprite: _StarHorizon/Clothing/Shoes/ertjuggernautboots.rsi
+    sprite: _Horizon/Clothing/Shoes/ertjuggernautboots.rsi
     layers:
     - state: icon
       map: [ "enum.ToggleableVisuals.Layer" ]
   - type: Clothing
-    sprite: _StarHorizon/Clothing/Shoes/ertjuggernautboots.rsi
+    sprite: _Horizon/Clothing/Shoes/ertjuggernautboots.rsi
   - type: Magboots
   - type: ClothingSpeedModifier
     walkModifier: 1.1

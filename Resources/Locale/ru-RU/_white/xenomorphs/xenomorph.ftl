@@ -5,3 +5,6 @@ xenomorph-pickup-item-fail = Наша рука не приспособлена �
 xenomorphs-acid-not-corrodible = { $target } нельзя разъесть.
 xenomorphs-acid-already-corroding = { $target } уже растворяется!
 xenomorphs-acid-apply = { $target } обрызгано разъедающей кислотой.
+
+# StarHorizon: ключи, на которые ссылается код, но которых не было в локализации
+xenomorphs-acid-not-enough-plasma = Недостаточно плазмы!

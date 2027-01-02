@@ -14,3 +14,6 @@ lvhi-store-category-mining = Снаряжение шахтёров
 lvhi-store-category-drilling = Буровые установки
 lvhi-store-category-medical = Медицина
 lvhi-store-category-currency = Валюта
+
+# StarHorizon: ключи, на которые ссылается код, но которых не было в локализации
+bank-currency-display-spesos-fake = Фальшивые кредиты

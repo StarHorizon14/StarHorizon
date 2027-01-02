@@ -6,7 +6,7 @@
   description: Выдаётся почётным и опытным членам экипажа.
   components:
   - type: Sprite
-    sprite: _StarHorizon/Clothing/Back/Backpacks/gold_captain_backpack.rsi
+    sprite: _Horizon/Clothing/Back/Backpacks/gold_captain_backpack.rsi
 
 - type: entity
   parent: ClothingBackpack
@@ -16,7 +16,7 @@
   suffix: StarHorizon
   components:
   - type: Sprite
-    sprite: _StarHorizon/Clothing/Back/Backpacks/blueshield.rsi
+    sprite: _Horizon/Clothing/Back/Backpacks/blueshield.rsi
 
 - type: entity
   parent: ClothingBackpack
@@ -26,7 +26,7 @@
   suffix: StarHorizon
   components:
   - type: Sprite
-    sprite: _StarHorizon/Clothing/Back/Backpacks/roboticist.rsi
+    sprite: _Horizon/Clothing/Back/Backpacks/roboticist.rsi
 
 - type: entity
   parent: ClothingBackpackMedical
@@ -36,7 +36,7 @@
   description: Стерильный рюкзак с золотой окантовкой и предназначенными для медикаментов отделениями и карманами.
   components:
   - type: Sprite
-    sprite: _StarHorizon/Clothing/Back/Backpacks/ecmo.rsi
+    sprite: _Horizon/Clothing/Back/Backpacks/ecmo.rsi
 
 - type: entity
   parent: ClothingBackpack
@@ -46,7 +46,7 @@
   description: Сделан из лучшей взрывоустойчивой ткани. Изнутри, зачем-то, обшит гидрофобной тканью.
   components:
   - type: Sprite
-    sprite: _StarHorizon/Clothing/Back/Backpacks/centcom.rsi
+    sprite: _Horizon/Clothing/Back/Backpacks/centcom.rsi
   - type: ExplosionResistance
     damageCoefficient: 0.6
 
@@ -57,5 +57,5 @@
   description: Роскошный рюкзак, пахнет деньгами.
   components:
   - type: Sprite
-    sprite: _StarHorizon/Clothing/Back/Backpacks/oldcentcom.rsi
+    sprite: _Horizon/Clothing/Back/Backpacks/oldcentcom.rsi
 

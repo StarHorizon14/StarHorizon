@@ -258,7 +258,7 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
         }
 
         // Horizon
-        if (!TryPurchaseShuttleToDock(shipyardConsoleUid, station, vessel.ShuttlePath, out var shuttleUidOut)) // Lua: dock to the port selected on the console radar, if any
+        if (!TryPurchaseShuttleToDock(shipyardConsoleUid, station, vessel.ShuttlePath, out var shuttleUidOut, atmosphere)) // Lua: dock to the port selected on the console radar, if any
         {
             PlayDenySound(player, shipyardConsoleUid, component);
             return;

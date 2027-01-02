@@ -139,23 +139,20 @@ guide-entry-shipyard-tide = Волна
 guide-entry-shipyard-vagabond = Бродяга
 guide-entry-shipyard-vitalis = Виталис
 # Rules entries
-guide-entry-frontier-rule-zero-tolerance = Нетерпимость
-# Rules entries
-guide-entry-frontier-rule-0 = Режим фронтира
-guide-entry-frontier-rule-1 = 0. Не будь мудаком
-guide-entry-frontier-rule-2 = 1. Нечестная игра
-guide-entry-frontier-rule-3 = 2. Ценность жизни
-guide-entry-frontier-rule-4 = 3. Метагейминг
-guide-entry-frontier-rule-5 = 4. РП-отыгрыш
-guide-entry-frontier-rule-6 = 5. Убийство, косвенное убийство, РДМ
-guide-entry-frontier-rule-7 = 6. Неприемлемое поведение для занимаемой должности
+guide-entry-frontier-rule-1 = 1. Ожидания от сообщества
+guide-entry-frontier-rule-2 = 2. Игровой контекст
+guide-entry-frontier-rule-3 = 3. Эскалация
+guide-entry-frontier-rule-4 = 4. Чат
+guide-entry-frontier-rule-5 = 5. Ролевая игра
+guide-entry-frontier-rule-6 = 6. Безопасная зона
+guide-entry-frontier-rule-7 = 7. Антагонизм
+guide-entry-frontier-rule-8 = 8. PvP
+guide-entry-frontier-rule-9 = 9. Пиратство
+guide-entry-frontier-rule-10 = 10. Преступления
+guide-entry-frontier-rule-11 = 11. Силиконы
+guide-entry-frontier-rule-12 = 12. Безопасность
+guide-entry-frontier-rule-13 = 13. Командование
 # Unlisted entries
 nf-guide-blood-cult-staves = Руководство по активации посохов культа крови
 nf-guide-wizard-federation-staves = Руководство по активации посохов волшебников
 guide-entry-shipyard-swordfish = Меч-рыба
-guide-entry-frontier-rule-8 = 7. Мародерство
-guide-entry-frontier-rule-9 = 8. Самоантагонизм
-guide-entry-frontier-rule-10 = 9. Игра за пиратов
-guide-entry-frontier-rule-11 = 10. Кража имущества
-guide-entry-frontier-rule-13 = 13. Стандарты командования
-guide-entry-frontier-rule-12 = 11. Злоупотреблеение АХелпом / Спам

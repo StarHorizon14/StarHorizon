@@ -188,6 +188,9 @@ namespace Content.Client.Lobby.UI
 
             NameEdit.OnTextChanged += args => { SetName(args.Text); };
             NameEdit.IsValid = args => args.Length <= _maxNameLength;
+            // Horizon
+            CallsignEdit.OnTextChanged += args => { SetCallsign(args.Text); };
+            CallsignEdit.IsValid = args => args.Length <= HumanoidCharacterProfile.MaxCallsignLength;
             NameRandomize.OnPressed += args => RandomizeName();
             RandomizeEverythingButton.OnPressed += args => { RandomizeEverything(); };
             WarningLabel.SetMarkup($"[color=red]{Loc.GetString("humanoid-profile-editor-naming-rules-warning")}[/color]");
@@ -953,6 +956,7 @@ namespace Content.Client.Lobby.UI
             UpdateCompanyCard(); // WOLFGATE(Companies)
 
             UpdateNameEdit();
+            CallsignEdit.Text = Profile?.Callsign ?? string.Empty; // Horizon
             UpdateFlavorTextEdit();
             UpdateSexControls();
             UpdateGenderControls();
@@ -1465,6 +1469,13 @@ namespace Content.Client.Lobby.UI
                 return;
 
             _entManager.System<MetaDataSystem>().SetEntityName(PreviewDummy, newName);
+        }
+
+        // Horizon
+        private void SetCallsign(string callsign)
+        {
+            Profile = Profile?.WithCallsign(callsign);
+            SetDirty();
         }
 
         private void SetSpawnPriority(SpawnPriorityPreference newSpawnPriority)

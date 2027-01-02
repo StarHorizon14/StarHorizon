@@ -67,10 +67,10 @@
   components:
   - type: Item
   - type: Sprite
-    sprite: _StarHorizon/Clothing/Eyes/nvgjugert.rsi
+    sprite: _Horizon/Clothing/Eyes/nvgjugert.rsi
     state: icon
   - type: Clothing
-    sprite: _StarHorizon/Clothing/Eyes/nvgjugert.rsi
+    sprite: _Horizon/Clothing/Eyes/nvgjugert.rsi
   - type: ShowHealthBars
     damageContainers:
     - Biological

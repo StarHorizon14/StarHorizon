@@ -43,9 +43,9 @@
   name: капюшон зимней куртки офицера "Синий щит"
   components:
   - type: Sprite
-    sprite: _StarHorizon/Clothing/Head/Hoods/Coat/hood_blueshield.rsi
+    sprite: _Horizon/Clothing/Head/Hoods/Coat/hood_blueshield.rsi
   - type: Clothing
-    sprite: _StarHorizon/Clothing/Head/Hoods/Coat/hood_blueshield.rsi
+    sprite: _Horizon/Clothing/Head/Hoods/Coat/hood_blueshield.rsi
   - type: Armor
     modifiers:
       coefficients:

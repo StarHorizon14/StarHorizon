@@ -6,7 +6,7 @@
   suffix: StarHorizon
   components:
   - type: Sprite
-    sprite: _StarHorizon/Objects/Storage/Boxes/ertjuggernautbox.rsi
+    sprite: _Horizon/Objects/Storage/Boxes/ertjuggernautbox.rsi
     layers:
      - state: box
   - type: Storage

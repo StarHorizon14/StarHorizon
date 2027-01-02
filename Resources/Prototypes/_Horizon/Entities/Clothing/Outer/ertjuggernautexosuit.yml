@@ -15,12 +15,12 @@
         Shock: 0.65
         Radiation: 0.95
   - type: Sprite
-    sprite: _StarHorizon/Clothing/Outer/exosuit.rsi
+    sprite: _Horizon/Clothing/Outer/exosuit.rsi
   - type: Item
-    sprite: _StarHorizon/Clothing/Outer/exosuit.rsi
+    sprite: _Horizon/Clothing/Outer/exosuit.rsi
     size: Ginormous
   - type: Clothing
-    sprite: _StarHorizon/Clothing/Outer/exosuit.rsi
+    sprite: _Horizon/Clothing/Outer/exosuit.rsi
     equipSound:
     unequipSound:
     slots:
@@ -76,11 +76,11 @@
   description: Крепкий шлем экзоскелета, обеспечивающий превосходную защиту головы и глаз.
   components:
   - type: Sprite
-    sprite: _StarHorizon/Clothing/Outer/exosuithelemt.rsi
+    sprite: _Horizon/Clothing/Outer/exosuithelemt.rsi
     layers:
     - state: icon
   - type: Clothing
-    sprite: _StarHorizon/Clothing/Outer/exosuithelemt.rsi
+    sprite: _Horizon/Clothing/Outer/exosuithelemt.rsi
     equipSound: /Audio/Mecha/mechmove03.ogg
     unequipSound: /Audio/Mecha/mechmove03.ogg
     quickEquip: false

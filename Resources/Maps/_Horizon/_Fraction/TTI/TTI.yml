@@ -5,7 +5,7 @@ meta:
   forkId: ""
   forkVersion: ""
   time: 09/24/2026 20:18:58
-  entityCount: 253
+  entityCount: 251
 maps: []
 grids:
 - 1
@@ -550,13 +550,6 @@ entities:
     - type: Transform
       pos: 6.964025,11.5
       parent: 1
-- proto: ButtonFrameCautionSecurity
-  entities:
-  - uid: 323
-    components:
-    - type: Transform
-      pos: 7.997054,11.5
-      parent: 1
 - proto: CableApcExtension
   entities:
   - uid: 259
@@ -998,9 +991,9 @@ entities:
       rot: 3.141592653589793 rad
       pos: 7.5,3.5
       parent: 1
-- proto: ComputerTabletopIFFPOI
+- proto: ComputerTabletopExpeditionEvac
   entities:
-  - uid: 27
+  - uid: 394
     components:
     - type: Transform
       pos: 6.5,11.5
@@ -1401,17 +1394,6 @@ entities:
         319:
         - - Pressed
           - Toggle
-    - type: Fixtures
-      fixtures: {}
-- proto: LockableButtonMedical
-  entities:
-  - uid: 324
-    components:
-    - type: MetaData
-      name: ОРУД
-    - type: Transform
-      pos: 8.011812,11.5
-      parent: 1
     - type: Fixtures
       fixtures: {}
 - proto: LockerMedicineFilled

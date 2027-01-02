@@ -106,3 +106,6 @@ seeds-diamondcarrot-display-name = алмазная морковь
 seeds-bluespace-tomato-name = блюспейс томат
 seeds-bluespace-tomato-display-name = блюспейс томат
 seeds-peach-display-name = персик
+
+# StarHorizon: ключи, на которые ссылается код, но которых не было в локализации
+seeds-peach-name = персик

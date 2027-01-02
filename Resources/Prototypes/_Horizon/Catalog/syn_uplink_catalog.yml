@@ -15,7 +15,7 @@
   id: UplinkPlushieLemirdSchoolGirl
   name: Плюшевая школьница Лемирд
   description: При одном взгляде на неё готова задушить ляжками и убить милотой.
-  icon: { sprite: /Textures/_StarHorizon/Objects/Fun/plushielemirdschoolgirl.rsi, state: icon }
+  icon: { sprite: /Textures/_Horizon/Objects/Fun/plushielemirdschoolgirl.rsi, state: icon }
   productEntity: PlushieLemirdSchoolGirl
   cost:
     Telecrystal: 5
@@ -113,7 +113,7 @@
   id: UplinkHardsuitExperimentalSyndyRamzi
   name: uplink-hardsuit-experimental-syndy-ramzi-name
   description: uplink-hardsuit-experimental-syndy-ramzi-desc
-  icon: { sprite: _StarHorizon/Clothing/OuterClothing/Hardsuits/syndicateramzi.rsi, state: icon }
+  icon: { sprite: _Horizon/Clothing/OuterClothing/Hardsuits/syndicateramzi.rsi, state: icon }
   productEntity: ClothingOuterExperimentalSyndy
   discountCategory: veryRareDiscounts
   discountDownTo:
@@ -127,7 +127,7 @@
   id: UplinkHardsuitCybersunResearch
   name: uplink-hardsuit-cybersun-research-name
   description: uplink-hardsuit-cybersun-research-desc
-  icon: { sprite: _StarHorizon/Clothing/OuterClothing/Hardsuits/syndicatecybersun.rsi, state: icon }
+  icon: { sprite: _Horizon/Clothing/OuterClothing/Hardsuits/syndicatecybersun.rsi, state: icon }
   productEntity: ClothingOuterCybersunResearch
   discountCategory: veryRareDiscounts
   discountDownTo:

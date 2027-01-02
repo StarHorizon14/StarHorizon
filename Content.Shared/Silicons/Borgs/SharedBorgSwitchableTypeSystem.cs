@@ -1,3 +1,4 @@
+using System.Linq;
 using Content.Shared._Horizon.Silicon;
 using Content.Shared.Actions;
 using Content.Shared.Interaction;
@@ -78,12 +79,33 @@ public abstract partial class SharedBorgSwitchableTypeSystem : EntitySystem
         if (!Prototypes.TryIndex(args.Prototype, out var proto))    // Horizon borg skins - prototype resolving
             return;
 
-        SelectBorgModule(ent, args.Prototype, proto.Skins.TryGetValue(args.Skin, out _) ? args.Skin : 0);  // Horizon borg skins
+        SelectBorgModule(ent, args.Prototype, GetSkins(proto).TryGetValue(args.Skin, out _) ? args.Skin : 0);  // Horizon borg skins
     }
 
     //
     // Implementation
     //
+
+    // Horizon start
+    /// <summary>
+    /// All skins of a borg type: its own ones, then those from <see cref="BorgSkinsPrototype"/>s.
+    /// The order is the same on the client and the server, as skins are selected by index.
+    /// </summary>
+    public List<BorgSkin> GetSkins(BorgTypePrototype borgType)
+    {
+        var skins = new List<BorgSkin>(borgType.Skins);
+        var extra = Prototypes.EnumeratePrototypes<BorgSkinsPrototype>()
+            .Where(p => p.BorgType == borgType.ID)
+            .OrderBy(p => p.ID, StringComparer.Ordinal);
+
+        foreach (var proto in extra)
+        {
+            skins.AddRange(proto.Skins);
+        }
+
+        return skins;
+    }
+    // Horizon end
 
     protected virtual void SelectBorgModule(
         Entity<BorgSwitchableTypeComponent> ent,
@@ -92,7 +114,7 @@ public abstract partial class SharedBorgSwitchableTypeSystem : EntitySystem
     {
         // Horizon start
         if (Prototypes.TryIndex(borgType, out var proto))
-            ent.Comp.SelectedBorgSkin = proto.Skins[skin];
+            ent.Comp.SelectedBorgSkin = GetSkins(proto)[skin];
         // Horizon end
         ent.Comp.SelectedBorgType = borgType;
 

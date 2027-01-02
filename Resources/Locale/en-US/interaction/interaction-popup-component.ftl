@@ -112,3 +112,13 @@ petting-failure-tesla = You reach out towards {THE($target)}, but {SUBJECT($targ
 
 petting-success-mail-teleporter = You pet {THE($target)} on {POSS-ADJ($target)} dutiful, cold exterior.
 petting-failure-mail-teleporter = You reach out to pet {THE($target)}, but {SUBJECT($target)} {CONJUGATE-BE($target)} busy sorting mail!
+
+# StarHorizon: ключи, на которые ссылается код, но которых не было в локализации
+petting-success-mining-cyborg = You pet {THE($target)} on {POSS-ADJ($target)} dirty metal head.
+petting-failure-mining-cyborg = You reach out to pet {THE($target)}, but {SUBJECT($target)} {CONJUGATE-BE($target)} busy drilling!
+petting-success-medicalg-cyborg = You pet {THE($target)} on {POSS-ADJ($target)} sterile metal head.
+petting-success-medicals-cyborg = You pet {THE($target)} on {POSS-ADJ($target)} sterile metal head.
+petting-success-medicalv-cyborg = You pet {THE($target)} on {POSS-ADJ($target)} sterile metal head.
+petting-failure-medicalg-cyborg = You reach out to pet {THE($target)}, but {SUBJECT($target)} {CONJUGATE-BE($target)} busy saving lives!
+petting-failure-medicals-cyborg = You reach out to pet {THE($target)}, but {SUBJECT($target)} {CONJUGATE-BE($target)} busy saving lives!
+petting-failure-medicalv-cyborg = You reach out to pet {THE($target)}, but {SUBJECT($target)} {CONJUGATE-BE($target)} busy saving lives!

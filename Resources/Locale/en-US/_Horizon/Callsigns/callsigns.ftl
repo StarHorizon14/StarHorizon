@@ -1,0 +1,10 @@
+horizon-callsign-editor-label = Callsign:
+horizon-callsign-editor-placeholder = Optional
+horizon-callsign-editor-tooltip = In game you can show your callsign instead of your name when examined and in chat. Your ID card and records always keep your name.
+horizon-callsign-examine = "{ $callsign }"
+horizon-callsign-verb-show = Show callsign
+horizon-callsign-verb-show-message = Examining you and chat will show the callsign "{ $callsign }" instead of your name.
+horizon-callsign-verb-hide = Show name
+horizon-callsign-verb-hide-message = Examining you and chat will show your name instead of the callsign "{ $callsign }".
+horizon-callsign-popup-shown = Examining you and chat now show your callsign "{ $callsign }".
+horizon-callsign-popup-hidden = Examining you and chat now show your name.

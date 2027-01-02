@@ -15,6 +15,9 @@ Unscratched tickets stack to 20 and show as a banded pile. Using a pile in hand 
 opens it. Each ticket is rolled when it leaves the pile, and one that has been opened no longer stacks, so a known
 ticket can't be swapped for a fresh one.
 
+A scratched loser becomes trash: trash bags pick it up and a recycler takes it, giving no materials. Fresh tickets and
+unpaid winners don't.
+
 Tickets turn up in maintenance loot, the dearer ones less often, and Scratches-to-Win sells all three, singly and in
 packs of 10 and 20, at the card table in the Caelestinus Central bar lounge. He is an ordinary trader (`Traders`), so payment is cash or an ID on his table.
 

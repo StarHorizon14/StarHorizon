@@ -7,3 +7,7 @@ set-mind-command-help-text = Использование: { $command } <entityUid
 set-mind-command-target-has-no-content-data-message = Целевой игрок не имеет данных о содержимом (wtf?)
 set-mind-command-target-has-no-mind-message = Целевая сущность не обладает разумом (Вы забыли сделать ее разумной?)
 cmd-mind-command-hint = CKey
+
+# StarHorizon: ключи, на которые ссылается код, но которых не было в локализации
+cmd-setmind-target-has-no-mind-message = У указанной сущности нет компонента разума.
+cmd-setmind-target-has-no-content-data-message = У указанного игрока нет данных контента.

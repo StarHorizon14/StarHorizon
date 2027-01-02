@@ -30,6 +30,7 @@ public sealed partial class CrewManifestCartridgeSystem : EntitySystem
         SubscribeLocalEvent<CrewManifestCartridgeComponent, CartridgeMessageEvent>(OnUiMessage);
         SubscribeLocalEvent<CrewManifestCartridgeComponent, CartridgeUiReadyEvent>(OnUiReady);
         SubscribeLocalEvent<ProgramInstallationAttempt>(OnInstallationAttempt);
+        InitializeHorizon(); // Horizon: refresh on ID change
         Subs.CVar(_configManager, CCVars.CrewManifestUnsecure, OnCrewManifestUnsecureChanged, true);
     }
 
@@ -62,7 +63,7 @@ public sealed partial class CrewManifestCartridgeSystem : EntitySystem
         if (owningStation is null)
             return;
 
-        var (stationName, entries) = _crewManifest.GetCrewManifest(owningStation.Value);
+        var (stationName, entries) = _crewManifest.GetVisibleCrewManifest(owningStation.Value, _crewManifest.GetPdaJob(loaderUid)); // Horizon: hidden roles
 
         var state = new CrewManifestUiState(stationName, entries);
         _cartridgeLoader.UpdateCartridgeUiState(loaderUid, state);

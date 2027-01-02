@@ -6,9 +6,9 @@
   description: Выдаётся почётным и опытным членам экипажа.
   components:
   - type: Sprite
-    sprite: _StarHorizon/Clothing/OuterClothing/Armor/captain_carapace_gold.rsi
+    sprite: _Horizon/Clothing/OuterClothing/Armor/captain_carapace_gold.rsi
   - type: Clothing
-    sprite: _StarHorizon/Clothing/OuterClothing/Armor/captain_carapace_gold.rsi
+    sprite: _Horizon/Clothing/OuterClothing/Armor/captain_carapace_gold.rsi
   - type: Armor
     modifiers:
       coefficients:
@@ -29,9 +29,9 @@
   suffix: StarHorizon
   components:
   - type: Sprite
-    sprite: _StarHorizon/Clothing/OuterClothing/Armor/blueshield_armor.rsi
+    sprite: _Horizon/Clothing/OuterClothing/Armor/blueshield_armor.rsi
   - type: Clothing
-    sprite: _StarHorizon/Clothing/OuterClothing/Armor/blueshield_armor.rsi
+    sprite: _Horizon/Clothing/OuterClothing/Armor/blueshield_armor.rsi
   - type: Item
     size: Huge
   - type: Armor

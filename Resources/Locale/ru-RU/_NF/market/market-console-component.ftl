@@ -17,3 +17,6 @@ market-search = Поиск товаров:
 market-no-crate-machine-available = Нет доступных устройств для упаковки
 market-insufficient-funds = Недостаточно средств
 market-item-count = { $count }/{ $capacity }
+
+# StarHorizon: ключи, на которые ссылается код, но которых не было в локализации
+market-no-cart-found = Корзина не найдена

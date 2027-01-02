@@ -69,7 +69,7 @@
     makeSentient: true
     name: ghost-role-information-xenomorph-hunter-name
     description: ghost-role-information-xenomorph-hunter-description
-    rules: ghost-role-information-rules-default-team-antagonist
+    rules: ghost-role-information-rules-team-antagonist
     mindRoles:
     - MindRoleGhostRoleTeamAntagonist
     raffle:

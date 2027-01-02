@@ -1485,9 +1485,23 @@
   components:
     - type: Sprite
       sprite: _EinsteinEngines/Clothing/NanoTrasen/Modsuits/apocryphal.rsi
-    - type: PressureProtection
-      highPressureMultiplier: 0.08
-      lowPressureMultiplier: 1000
+    - type: ModSealedComponents
+      components:
+      - type: BreathMask
+      - type: PressureProtection
+        highPressureMultiplier: 0.08
+        lowPressureMultiplier: 1000
+      - type: TemperatureProtection
+        heatingCoefficient: 0.01
+        coolingCoefficient: 0.01
+      - type: IdentityBlocker
+      - type: IngestionBlocker
+      - type: HideLayerClothing
+        slots:
+        - Hair
+        - Snout
+        - HeadTop
+        - HeadSide
     - type: Armor
       modifiers:
         coefficients:
@@ -1562,9 +1576,14 @@
         - state: equipped-OUTERCLOTHING-sealed-vox
     - type: StaminaResistance # StarHorizon: upstream equivalent of Goob StaminaDamageResistance
       damageCoefficient: 0 # 100%
-    - type: PressureProtection
-      highPressureMultiplier: 0.02
-      lowPressureMultiplier: 1000
+    - type: ModSealedComponents
+      components:
+      - type: PressureProtection
+        highPressureMultiplier: 0.02
+        lowPressureMultiplier: 1000
+      - type: TemperatureProtection
+        heatingCoefficient: 0.01
+        coolingCoefficient: 0.01
     - type: ExplosionResistance
       damageCoefficient: 0.1
     - type: FireProtection
@@ -1672,9 +1691,23 @@
   components:
     - type: Sprite
       sprite: _EinsteinEngines/Clothing/NanoTrasen/Modsuits/inquisitory.rsi
-    - type: PressureProtection
-      highPressureMultiplier: 0.08
-      lowPressureMultiplier: 1000
+    - type: ModSealedComponents
+      components:
+      - type: BreathMask
+      - type: PressureProtection
+        highPressureMultiplier: 0.08
+        lowPressureMultiplier: 1000
+      - type: TemperatureProtection
+        heatingCoefficient: 0.01
+        coolingCoefficient: 0.01
+      - type: IdentityBlocker
+      - type: IngestionBlocker
+      - type: HideLayerClothing
+        slots:
+        - Hair
+        - Snout
+        - HeadTop
+        - HeadSide
     - type: Armor
       modifiers:
         coefficients:
@@ -1897,9 +1930,23 @@
         - state: equipped-HEAD-reptilian
     - type: Sprite
       sprite: _EinsteinEngines/Clothing/NanoTrasen/Modsuits/praetorian.rsi
-    - type: PressureProtection
-      highPressureMultiplier: 0.05
-      lowPressureMultiplier: 1000
+    - type: ModSealedComponents
+      components:
+      - type: BreathMask
+      - type: PressureProtection
+        highPressureMultiplier: 0.05
+        lowPressureMultiplier: 1000
+      - type: TemperatureProtection
+        heatingCoefficient: 0.01
+        coolingCoefficient: 0.01
+      - type: IdentityBlocker
+      - type: IngestionBlocker
+      - type: HideLayerClothing
+        slots:
+        - Hair
+        - Snout
+        - HeadTop
+        - HeadSide
     - type: Armor
       modifiers:
         coefficients:
@@ -1972,9 +2019,14 @@
         - state: equipped-OUTERCLOTHING-sealed-vox
         outerClothing-reptilian:
         - state: equipped-OUTERCLOTHING-sealed-reptilian
-    - type: PressureProtection
-      highPressureMultiplier: 0.05
-      lowPressureMultiplier: 1000
+    - type: ModSealedComponents
+      components:
+      - type: PressureProtection
+        highPressureMultiplier: 0.05
+        lowPressureMultiplier: 1000
+      - type: TemperatureProtection
+        heatingCoefficient: 0.01
+        coolingCoefficient: 0.01
     - type: ExplosionResistance
       damageCoefficient: 0.45
 
@@ -2092,9 +2144,23 @@
   components:
     - type: Sprite
       sprite: _EinsteinEngines/Clothing/NanoTrasen/Modsuits/engineering-responsory.rsi
-    - type: PressureProtection
-      highPressureMultiplier: 0.08
-      lowPressureMultiplier: 1000
+    - type: ModSealedComponents
+      components:
+      - type: BreathMask
+      - type: PressureProtection
+        highPressureMultiplier: 0.08
+        lowPressureMultiplier: 1000
+      - type: TemperatureProtection
+        heatingCoefficient: 0.01
+        coolingCoefficient: 0.01
+      - type: IdentityBlocker
+      - type: IngestionBlocker
+      - type: HideLayerClothing
+        slots:
+        - Hair
+        - Snout
+        - HeadTop
+        - HeadSide
     - type: Armor
       modifiers:
         coefficients:
@@ -2284,9 +2350,23 @@
   components:
     - type: Sprite
       sprite: _EinsteinEngines/Clothing/NanoTrasen/Modsuits/janitorial-responsory.rsi
-    - type: PressureProtection
-      highPressureMultiplier: 0.08
-      lowPressureMultiplier: 1000
+    - type: ModSealedComponents
+      components:
+      - type: BreathMask
+      - type: PressureProtection
+        highPressureMultiplier: 0.08
+        lowPressureMultiplier: 1000
+      - type: TemperatureProtection
+        heatingCoefficient: 0.01
+        coolingCoefficient: 0.01
+      - type: IdentityBlocker
+      - type: IngestionBlocker
+      - type: HideLayerClothing
+        slots:
+        - Hair
+        - Snout
+        - HeadTop
+        - HeadSide
     - type: Armor
       modifiers:
         coefficients:
@@ -2472,9 +2552,23 @@
   components:
     - type: Sprite
       sprite: _EinsteinEngines/Clothing/NanoTrasen/Modsuits/leader-responsory.rsi
-    - type: PressureProtection
-      highPressureMultiplier: 0.08
-      lowPressureMultiplier: 1000
+    - type: ModSealedComponents
+      components:
+      - type: BreathMask
+      - type: PressureProtection
+        highPressureMultiplier: 0.08
+        lowPressureMultiplier: 1000
+      - type: TemperatureProtection
+        heatingCoefficient: 0.01
+        coolingCoefficient: 0.01
+      - type: IdentityBlocker
+      - type: IngestionBlocker
+      - type: HideLayerClothing
+        slots:
+        - Hair
+        - Snout
+        - HeadTop
+        - HeadSide
     - type: Armor
       modifiers:
         coefficients:
@@ -2663,9 +2757,23 @@
   components:
     - type: Sprite
       sprite: _EinsteinEngines/Clothing/NanoTrasen/Modsuits/medical-responsory.rsi
-    - type: PressureProtection
-      highPressureMultiplier: 0.08
-      lowPressureMultiplier: 1000
+    - type: ModSealedComponents
+      components:
+      - type: BreathMask
+      - type: PressureProtection
+        highPressureMultiplier: 0.08
+        lowPressureMultiplier: 1000
+      - type: TemperatureProtection
+        heatingCoefficient: 0.01
+        coolingCoefficient: 0.01
+      - type: IdentityBlocker
+      - type: IngestionBlocker
+      - type: HideLayerClothing
+        slots:
+        - Hair
+        - Snout
+        - HeadTop
+        - HeadSide
     - type: Armor
       modifiers:
         coefficients:
@@ -2851,9 +2959,23 @@
   components:
     - type: Sprite
       sprite: _EinsteinEngines/Clothing/NanoTrasen/Modsuits/security-responsory.rsi
-    - type: PressureProtection
-      highPressureMultiplier: 0.08
-      lowPressureMultiplier: 1000
+    - type: ModSealedComponents
+      components:
+      - type: BreathMask
+      - type: PressureProtection
+        highPressureMultiplier: 0.08
+        lowPressureMultiplier: 1000
+      - type: TemperatureProtection
+        heatingCoefficient: 0.01
+        coolingCoefficient: 0.01
+      - type: IdentityBlocker
+      - type: IngestionBlocker
+      - type: HideLayerClothing
+        slots:
+        - Hair
+        - Snout
+        - HeadTop
+        - HeadSide
     - type: Armor
       modifiers:
         coefficients:

@@ -33,7 +33,7 @@ advertise = false
 #server="https://auth.playss14.com/"
 
 [server]
-rules_file = "FrontierRuleset"
+rules_file = "HorizonRuleset"
 lobby_name = "StarHorizon"
 
 [console]

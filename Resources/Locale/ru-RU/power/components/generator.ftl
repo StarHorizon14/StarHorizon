@@ -34,3 +34,7 @@ power-switchable-voltage =
     }
 power-switchable-switch-voltage = Переключить на { $voltage }
 fuel-generator-verb-disable-on = Сначала выключите генератор!
+
+# StarHorizon: ключи, на которые ссылается код, но которых не было в локализации
+portable-generator-ui-power-switch = Питание:
+portable-generator-ui-switch = Выход:

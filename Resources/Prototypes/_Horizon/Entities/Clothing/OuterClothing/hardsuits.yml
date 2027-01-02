@@ -6,9 +6,9 @@
   suffix: StarHorizon
   components:
   - type: Sprite
-    sprite: _StarHorizon/Clothing/OuterClothing/Hardsuits/centspace.rsi
+    sprite: _Horizon/Clothing/OuterClothing/Hardsuits/centspace.rsi
   - type: Clothing
-    sprite: _StarHorizon/Clothing/OuterClothing/Hardsuits/centspace.rsi
+    sprite: _Horizon/Clothing/OuterClothing/Hardsuits/centspace.rsi
   - type: PressureProtection
     highPressureMultiplier: 0.02
     lowPressureMultiplier: 1000
@@ -38,9 +38,9 @@
   suffix: StarHorizon
   components:
   - type: Sprite
-    sprite: _StarHorizon/Clothing/OuterClothing/Hardsuits/shadowdark.rsi
+    sprite: _Horizon/Clothing/OuterClothing/Hardsuits/shadowdark.rsi
   - type: Clothing
-    sprite: _StarHorizon/Clothing/OuterClothing/Hardsuits/shadowdark.rsi
+    sprite: _Horizon/Clothing/OuterClothing/Hardsuits/shadowdark.rsi
   - type: ToggleableClothing
     clothingPrototype: ClothingHeadHelmetHardsuitShadowDark
 
@@ -51,9 +51,9 @@
   description: Стильный скафандр, созданный специально для спасения глав из открытого космоса.
   components:
   - type: Sprite
-    sprite: _StarHorizon/Clothing/OuterClothing/Hardsuits/blueshield.rsi
+    sprite: _Horizon/Clothing/OuterClothing/Hardsuits/blueshield.rsi
   - type: Clothing
-    sprite: _StarHorizon/Clothing/OuterClothing/Hardsuits/blueshield.rsi
+    sprite: _Horizon/Clothing/OuterClothing/Hardsuits/blueshield.rsi
   - type: ToggleableClothing
     clothingPrototype: ClothingHeadHelmetHardsuitBlueshield
   - type: ClothingSpeedModifier
@@ -68,9 +68,9 @@
   suffix: StarHorizon
   components:
   - type: Sprite
-    sprite: _StarHorizon/Clothing/OuterClothing/Hardsuits/old.rsi
+    sprite: _Horizon/Clothing/OuterClothing/Hardsuits/old.rsi
   - type: Clothing
-    sprite: _StarHorizon/Clothing/OuterClothing/Hardsuits/old.rsi
+    sprite: _Horizon/Clothing/OuterClothing/Hardsuits/old.rsi
   - type: PressureProtection
     highPressureMultiplier: 0.02
     lowPressureMultiplier: 1000
@@ -100,9 +100,9 @@
   suffix: StarHorizon
   components:
   - type: Sprite
-    sprite: _StarHorizon/Clothing/OuterClothing/Hardsuits/indeep.rsi
+    sprite: _Horizon/Clothing/OuterClothing/Hardsuits/indeep.rsi
   - type: Clothing
-    sprite: _StarHorizon/Clothing/OuterClothing/Hardsuits/indeep.rsi
+    sprite: _Horizon/Clothing/OuterClothing/Hardsuits/indeep.rsi
   - type: PressureProtection
     highPressureMultiplier: 0.02
     lowPressureMultiplier: 1000
@@ -132,9 +132,9 @@
   suffix: StarHorizon
   components:
   - type: Sprite
-    sprite: _StarHorizon/Clothing/OuterClothing/Hardsuits/indeep2.rsi
+    sprite: _Horizon/Clothing/OuterClothing/Hardsuits/indeep2.rsi
   - type: Clothing
-    sprite: _StarHorizon/Clothing/OuterClothing/Hardsuits/indeep2.rsi
+    sprite: _Horizon/Clothing/OuterClothing/Hardsuits/indeep2.rsi
   - type: PressureProtection
     highPressureMultiplier: 0.02
     lowPressureMultiplier: 1000
@@ -164,9 +164,9 @@
   suffix: StarHorizon
   components:
   - type: Sprite
-    sprite: _StarHorizon/Clothing/OuterClothing/Hardsuits/fight.rsi
+    sprite: _Horizon/Clothing/OuterClothing/Hardsuits/fight.rsi
   - type: Clothing
-    sprite: _StarHorizon/Clothing/OuterClothing/Hardsuits/fight.rsi
+    sprite: _Horizon/Clothing/OuterClothing/Hardsuits/fight.rsi
   - type: PressureProtection
     highPressureMultiplier: 0.02
     lowPressureMultiplier: 1000
@@ -197,9 +197,9 @@
   suffix: StarHorizon
   components:
   - type: Sprite
-    sprite: _StarHorizon/Clothing/OuterClothing/Hardsuits/syndicateramzi.rsi
+    sprite: _Horizon/Clothing/OuterClothing/Hardsuits/syndicateramzi.rsi
   - type: Clothing
-    sprite: _StarHorizon/Clothing/OuterClothing/Hardsuits/syndicateramzi.rsi
+    sprite: _Horizon/Clothing/OuterClothing/Hardsuits/syndicateramzi.rsi
   - type: PressureProtection
     highPressureMultiplier: 0.02
     lowPressureMultiplier: 1000
@@ -230,9 +230,9 @@
   suffix: StarHorizon
   components:
   - type: Sprite
-    sprite: _StarHorizon/Clothing/OuterClothing/Hardsuits/syndicatecybersun.rsi
+    sprite: _Horizon/Clothing/OuterClothing/Hardsuits/syndicatecybersun.rsi
   - type: Clothing
-    sprite: _StarHorizon/Clothing/OuterClothing/Hardsuits/syndicatecybersun.rsi
+    sprite: _Horizon/Clothing/OuterClothing/Hardsuits/syndicatecybersun.rsi
   - type: PressureProtection
     highPressureMultiplier: 0.02
     lowPressureMultiplier: 1000
@@ -262,9 +262,9 @@
   suffix: StarHorizon
   components:
   - type: Sprite
-    sprite: _StarHorizon/Clothing/OuterClothing/Hardsuits/corpsec.rsi
+    sprite: _Horizon/Clothing/OuterClothing/Hardsuits/corpsec.rsi
   - type: Clothing
-    sprite: _StarHorizon/Clothing/OuterClothing/Hardsuits/corpsec.rsi
+    sprite: _Horizon/Clothing/OuterClothing/Hardsuits/corpsec.rsi
   - type: PressureProtection
     highPressureMultiplier: 0.02
     lowPressureMultiplier: 1000
@@ -294,9 +294,9 @@
   suffix: StarHorizon
   components:
   - type: Sprite
-    sprite: _StarHorizon/Clothing/OuterClothing/Hardsuits/hardsuit.rsi
+    sprite: _Horizon/Clothing/OuterClothing/Hardsuits/hardsuit.rsi
   - type: Clothing
-    sprite: _StarHorizon/Clothing/OuterClothing/Hardsuits/hardsuit.rsi
+    sprite: _Horizon/Clothing/OuterClothing/Hardsuits/hardsuit.rsi
   - type: PressureProtection
     highPressureMultiplier: 0.02
     lowPressureMultiplier: 1000
@@ -326,9 +326,9 @@
   suffix: StarHorizon
   components:
   - type: Sprite
-    sprite: _StarHorizon/Clothing/OuterClothing/Hardsuits/hardsuitelite.rsi
+    sprite: _Horizon/Clothing/OuterClothing/Hardsuits/hardsuitelite.rsi
   - type: Clothing
-    sprite: _StarHorizon/Clothing/OuterClothing/Hardsuits/hardsuitelite.rsi
+    sprite: _Horizon/Clothing/OuterClothing/Hardsuits/hardsuitelite.rsi
   - type: PressureProtection
     highPressureMultiplier: 0.02
     lowPressureMultiplier: 1000
@@ -359,9 +359,9 @@
   suffix: StarHorizon
   components:
   - type: Sprite
-    sprite: _StarHorizon/Clothing/OuterClothing/Hardsuits/zhanshi.rsi
+    sprite: _Horizon/Clothing/OuterClothing/Hardsuits/zhanshi.rsi
   - type: Clothing
-    sprite: _StarHorizon/Clothing/OuterClothing/Hardsuits/zhanshi.rsi
+    sprite: _Horizon/Clothing/OuterClothing/Hardsuits/zhanshi.rsi
   - type: PressureProtection
     highPressureMultiplier: 0.02
     lowPressureMultiplier: 1000

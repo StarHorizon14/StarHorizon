@@ -19,7 +19,7 @@
     containers:
       ballistic-ammo: !type:Container
   - type: Sprite
-    sprite: _StarHorizon/Objects/Weapons/Guns/Ammunition/Casings/minigun_ert_mag.rsi
+    sprite: _Horizon/Objects/Weapons/Guns/Ammunition/Casings/minigun_ert_mag.rsi
     layers:
     - state: base
       map: ["enum.GunVisualLayers.Base"]

@@ -16,6 +16,7 @@ using Robust.Shared.Map; // Frontier
 using Content.Server.GameTicking; // Frontier
 using Content.Server._NF.Salvage.Expeditions.Structure; // Frontier
 using Content.Server._NF.Salvage.Expeditions;
+using Content.Server._Horizon.ExpeditionEvac; // Horizon
 using Content.Shared.Salvage; // Frontier
 
 namespace Content.Server.Salvage;
@@ -70,7 +71,7 @@ public sealed partial class SalvageSystem
     /// <summary>
     /// Announces status updates to salvage crewmembers on the state of the expedition.
     /// </summary>
-    private void Announce(EntityUid mapUid, string text)
+    public void Announce(EntityUid mapUid, string text) // Horizon: private<public
     {
         var mapId = Comp<MapComponent>(mapUid).MapId;
 
@@ -194,7 +195,9 @@ public sealed partial class SalvageSystem
             return;
         }
 
-        station.CanFinish = false; // Frontier
+        // Horizon: a rescue shuttle that leaves does not end the expedition for the crew that is still there.
+        if (!HasComp<ExpeditionEvacShuttleComponent>(ev.Entity))
+            station.CanFinish = false; // Frontier
 
         // Check if any shuttles remain.
         var query = EntityQueryEnumerator<ShuttleComponent, TransformComponent>();

@@ -23,6 +23,10 @@
   - NFPirateFirstMate
   - NFPirate
   - Prisoner #nyano
+  manifestHiddenRoles: # Horizon
+  - NFPirateCaptain
+  - NFPirateFirstMate
+  - NFPirate
 
 - type: department
   id: Syndicate
@@ -34,6 +38,11 @@
   # Horizon start
   # editorHidden: true # Frontier
   roles:
+  - SyndicateOfficerTeleCommunication
+  - SyndicateOperative
+  - SyndicateMedic
+  - SyndicateCargo
+  manifestHiddenRoles:
   - SyndicateOfficerTeleCommunication
   - SyndicateOperative
   - SyndicateMedic

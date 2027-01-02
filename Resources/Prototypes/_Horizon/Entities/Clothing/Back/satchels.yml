@@ -6,7 +6,7 @@
   description: A sterile satchel used in medical departments.
   components:
   - type: Sprite
-    sprite: _StarHorizon/Clothing/Back/Satchels/ecmo.rsi
+    sprite: _Horizon/Clothing/Back/Satchels/ecmo.rsi
 
 - type: entity
   parent: ClothingBackpackSatchelEliteCMO
@@ -44,7 +44,7 @@
   suffix: StarHorizon
   components:
   - type: Sprite
-    sprite: _StarHorizon/Clothing/Back/Satchels/blueshield.rsi
+    sprite: _Horizon/Clothing/Back/Satchels/blueshield.rsi
 
 - type: entity
   parent: ClothingBackpackSatchel
@@ -54,7 +54,7 @@
   suffix: StarHorizon
   components:
   - type: Sprite
-    sprite: _StarHorizon/Clothing/Back/Satchels/roboticist.rsi
+    sprite: _Horizon/Clothing/Back/Satchels/roboticist.rsi
 
 - type: entity
   parent: ClothingBackpackSatchel
@@ -64,7 +64,7 @@
   description: Сделана из лучшей взрывоустойчивой ткани. Крайне удобна для извлечения стопок увольнительных документов.
   components:
   - type: Sprite
-    sprite: _StarHorizon/Clothing/Back/Satchels/centcom.rsi
+    sprite: _Horizon/Clothing/Back/Satchels/centcom.rsi
   - type: ExplosionResistance
     damageCoefficient: 0.6
 
@@ -75,5 +75,5 @@
   description: На страже бюрократической моды.
   components:
   - type: Sprite
-    sprite: _StarHorizon/Clothing/Back/Satchels/oldcentcom.rsi
+    sprite: _Horizon/Clothing/Back/Satchels/oldcentcom.rsi
 

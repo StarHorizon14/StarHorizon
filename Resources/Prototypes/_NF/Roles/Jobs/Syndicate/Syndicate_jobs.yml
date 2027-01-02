@@ -155,7 +155,7 @@
       department: Security
       time: 10800 # 3 hrs
   startingGear: BaseSyndicateCargoGear
-  whitelisted: true
+  # whitelisted: true снято на тестовую смену
   alwaysUseSpawner: true
   hideConsoleVisibility: true
   canBeAntag: true

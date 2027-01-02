@@ -1,0 +1,15 @@
+guide-entry-Horizon-rules = Server Rules
+guide-entry-Horizon-rule-zero-tolerance = Zero Tolerance
+guide-entry-Horizon-rule-1 = 1. Community
+guide-entry-Horizon-rule-2 = 2. IC Info
+guide-entry-Horizon-rule-3 = 3. Chat
+guide-entry-Horizon-rule-4 = 4. Character
+guide-entry-Horizon-rule-5 = 5. Zones and Stations
+guide-entry-Horizon-rule-6 = 6. Escalation and Conflict
+guide-entry-Horizon-rule-7 = 7. Antagonism
+guide-entry-Horizon-rule-pirate-code = Pirate Code
+guide-entry-Horizon-rule-8 = 8. Crimes
+guide-entry-Horizon-rule-9 = 9. Silicons
+guide-entry-Horizon-rule-10 = 10. Security
+guide-entry-Horizon-rule-11 = 11. Command
+guide-entry-Horizon-rule-12 = 12. ERP

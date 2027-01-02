@@ -39,3 +39,6 @@ public-transit-shuttle-screen-text = { " " }ТАКСИ  { $number }{ $suffix }
 public-transit-shuttle-name = Общественный транспорт NT
 public-transit-departure = Транспорт направляется в { $destination }. Ориентировочное время в пути: { $flytime } секунд.
 public-transit-arrival = Благодарим за выбор общественного транспорта NT. Следующий шаттл до { $destination } отправляется через { $waittime } секунд.
+
+# StarHorizon: ключи, на которые ссылается код, но которых не было в локализации
+accept = Принять

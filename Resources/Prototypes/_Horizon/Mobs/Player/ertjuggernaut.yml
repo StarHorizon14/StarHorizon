@@ -37,7 +37,7 @@
   suffix: Роль ОБР, Броня EVA, StarHorizon
   components:
     - type: Sprite
-      sprite: _StarHorizon/Markers/Jobs/ertjuggernaut.rsi
+      sprite: _Horizon/Markers/Jobs/ertjuggernaut.rsi
       state: ertjuggernaut
     - type: RandomMetadata
       nameSegments:

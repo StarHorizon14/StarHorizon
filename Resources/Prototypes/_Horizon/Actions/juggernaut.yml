@@ -5,7 +5,7 @@
   components:
   - type: Action
     icon:
-      sprite: _StarHorizon/Interface/Actions/ertjuggaction.rsi
+      sprite: _Horizon/Interface/Actions/ertjuggaction.rsi
       state: jugg_interface
     itemIconStyle: NoItem
   - type: InstantAction

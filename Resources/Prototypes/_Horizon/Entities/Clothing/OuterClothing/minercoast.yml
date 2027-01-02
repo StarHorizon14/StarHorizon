@@ -6,9 +6,9 @@
   description: Старое пальто. Ткань, закономерно, в плохом состоянии.
   components:
   - type: Sprite
-    sprite: _StarHorizon/Clothing/OuterClothing/Coats/minercoat.rsi
+    sprite: _Horizon/Clothing/OuterClothing/Coats/minercoat.rsi
   - type: Clothing
-    sprite: _StarHorizon/Clothing/OuterClothing/Coats/minercoat.rsi
+    sprite: _Horizon/Clothing/OuterClothing/Coats/minercoat.rsi
   - type: Armor
     modifiers:
       coefficients:

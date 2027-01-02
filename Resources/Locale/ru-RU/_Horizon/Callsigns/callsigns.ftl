@@ -1,0 +1,10 @@
+horizon-callsign-editor-label = Позывной:
+horizon-callsign-editor-placeholder = Необязательно
+horizon-callsign-editor-tooltip = В игре можно показывать позывной вместо имени при осмотре и в чате. В ID-карте и документах всегда остаётся имя.
+horizon-callsign-examine = «{ $callsign }»
+horizon-callsign-verb-show = Показывать позывной
+horizon-callsign-verb-show-message = При осмотре и в чате вместо имени будет виден позывной «{ $callsign }».
+horizon-callsign-verb-hide = Показывать имя
+horizon-callsign-verb-hide-message = При осмотре и в чате вместо позывного «{ $callsign }» будет видно имя.
+horizon-callsign-popup-shown = Теперь при осмотре и в чате виден ваш позывной «{ $callsign }».
+horizon-callsign-popup-hidden = Теперь при осмотре и в чате видно ваше имя.
