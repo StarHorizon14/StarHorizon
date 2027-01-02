@@ -30,9 +30,12 @@ namespace Content.Shared.Preferences
     public sealed partial class HumanoidCharacterProfile : ICharacterProfile
     {
         private static readonly Regex RestrictedNameRegex = new(@"[^A-Z,a-z,А-Я,а-я,0-9, -, ']"); // Horizon
+        private static readonly Regex RestrictedCallsignRegex = new(@"[^A-Za-zА-Яа-яЁё0-9 '\-]"); // Horizon
         private static readonly Regex ICNameCaseRegex = new(@"^(?<word>\w)|\b(?<word>\w)(?=\w*$)");
 
         public const int DefaultBalance = 30000; // Frontier
+
+        public const int MaxCallsignLength = 24; // Horizon
 
         /// <summary>
         /// Job preferences for initial spawn.
@@ -67,6 +70,13 @@ namespace Content.Shared.Preferences
 
         [DataField]
         public string Name { get; set; } = "John Doe";
+
+        // Horizon
+        /// <summary>
+        /// Optional callsign the player can show in place of their name when examined. Never used on IDs or records.
+        /// </summary>
+        [DataField]
+        public string Callsign { get; set; } = string.Empty;
 
         /// <summary>
         /// Detailed text that can appear for the character if <see cref="CCVars.FlavorText"/> is enabled.
@@ -172,7 +182,8 @@ namespace Content.Shared.Preferences
             string oocFlavor,
             string erpFlavor,
             BarkData bark,
-            HashSet<ProtoId<LanguagePrototype>> languages) // Horizon end
+            HashSet<ProtoId<LanguagePrototype>> languages, // Horizon end
+            string callsign) // Horizon
         {
             Name = name;
             FlavorText = flavortext;
@@ -196,6 +207,7 @@ namespace Content.Shared.Preferences
             Bark = bark;
             _languages = languages;
             // Horizon end
+            Callsign = callsign; // Horizon
         }
 
         /// <summary>Copy constructor but with overridable references (to prevent useless copies)</summary>
@@ -225,7 +237,8 @@ namespace Content.Shared.Preferences
                 other.OOCFlavorText,
                 other.ERPFlavorText,
                 other.Bark,
-                other.Languages.ToHashSet()) // Horizon end
+                other.Languages.ToHashSet(), // Horizon end
+                other.Callsign) // Horizon
         {
         }
 
@@ -251,7 +264,8 @@ namespace Content.Shared.Preferences
                 other.OOCFlavorText,
                 other.ERPFlavorText,
                 other.Bark,
-                other.Languages.ToHashSet()) // Horizon end
+                other.Languages.ToHashSet(), // Horizon end
+                other.Callsign) // Horizon
         {
         }
 
@@ -341,6 +355,12 @@ namespace Content.Shared.Preferences
         public HumanoidCharacterProfile WithName(string name)
         {
             return new(this) { Name = name };
+        }
+
+        // Horizon
+        public HumanoidCharacterProfile WithCallsign(string callsign)
+        {
+            return new(this) { Callsign = callsign };
         }
 
         public HumanoidCharacterProfile WithFlavorText(string flavorText)
@@ -546,6 +566,7 @@ namespace Content.Shared.Preferences
         {
             if (maybeOther is not HumanoidCharacterProfile other) return false;
             if (Name != other.Name) return false;
+            if (Callsign != other.Callsign) return false; // Horizon
             if (Age != other.Age) return false;
             if (Sex != other.Sex) return false;
             if (Gender != other.Gender) return false;
@@ -706,7 +727,13 @@ namespace Content.Shared.Preferences
                          .Where(prototypeManager.HasIndex)
                          .ToList();
 
+            // Horizon
+            var callsign = RestrictedCallsignRegex.Replace(Callsign, string.Empty).Trim();
+            if (callsign.Length > MaxCallsignLength)
+                callsign = callsign[..MaxCallsignLength].TrimEnd();
+
             Name = name;
+            Callsign = callsign; // Horizon
             FlavorText = flavortext;
             Age = age;
             Sex = sex;
@@ -845,6 +872,7 @@ namespace Content.Shared.Preferences
             hashCode.Add(_traitPreferences);
             hashCode.Add(_loadouts);
             hashCode.Add(Name);
+            hashCode.Add(Callsign); // Horizon
             hashCode.Add(FlavorText);
             hashCode.Add(Species);
             hashCode.Add(Age);

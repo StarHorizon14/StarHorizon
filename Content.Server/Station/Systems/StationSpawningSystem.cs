@@ -5,6 +5,7 @@ using Content.Server.IdentityManagement;
 using Content.Server.Mind;
 using Content.Server.PDA;
 using Content.Server.Station.Components;
+using Content.Shared._Horizon.Callsigns; // Horizon
 using Content.Shared.Access.Components;
 using Content.Shared.Access.Systems;
 using Content.Shared.CCVar;
@@ -64,6 +65,7 @@ public sealed partial class StationSpawningSystem : SharedStationSpawningSystem
     [Dependency] private readonly SharedContainerSystem _container = default!; // Frontier
     [Dependency] private readonly SharedImplanterSystem _implanter = default!; // Frontier
     [Dependency] private readonly InternalEncryptionKeySpawner _internalKeys = default!; // Horizon
+    [Dependency] private readonly CallsignSystem _callsign = default!; // Horizon
 
     /// <summary>
     /// Attempts to spawn a player character onto the given station.
@@ -169,6 +171,7 @@ public sealed partial class StationSpawningSystem : SharedStationSpawningSystem
         {
             _humanoidSystem.LoadProfile(entity.Value, profile);
             _metaSystem.SetEntityName(entity.Value, profile.Name);
+            _callsign.SetCallsign(entity.Value, profile.Callsign); // Horizon
 
             // Horizon - немного переписал для флавора всё
             if (/*profile.FlavorText != "" && */_configurationManager.GetCVar(CCVars.FlavorText))

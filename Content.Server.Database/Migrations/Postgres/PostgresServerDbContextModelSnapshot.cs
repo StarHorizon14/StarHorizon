@@ -946,6 +946,11 @@ namespace Content.Server.Database.Migrations.Postgres
                         .HasColumnType("text")
                         .HasColumnName("bark_proto");
 
+                    b.Property<string>("Callsign")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("callsign");
+
                     b.Property<string>("CharacterName")
                         .IsRequired()
                         .HasColumnType("text")

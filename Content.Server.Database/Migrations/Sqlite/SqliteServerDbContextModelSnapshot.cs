@@ -893,6 +893,11 @@ namespace Content.Server.Database.Migrations.Sqlite
                         .HasColumnType("TEXT")
                         .HasColumnName("bark_proto");
 
+                    b.Property<string>("Callsign")
+                        .IsRequired()
+                        .HasColumnType("TEXT")
+                        .HasColumnName("callsign");
+
                     b.Property<string>("CharacterName")
                         .IsRequired()
                         .HasColumnType("TEXT")
